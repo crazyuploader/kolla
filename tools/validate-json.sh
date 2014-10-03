@@ -10,8 +10,7 @@ function clean {
 trap clean EXIT
 
 for f in $(find docker/ -type f -name '*.json');do
-    jsonlint -s ${f} >${TMPFILE}
-    egrep -q 'has errors$' ${TMPFILE} && { cat ${TMPFILE}; ret=1 ;}
+    jq . ${f} > /dev/null 2> $TMPFILE || { echo $f; cat $TMPFILE; ret=1; }
 done
 
 cat ${TMPFILE}
