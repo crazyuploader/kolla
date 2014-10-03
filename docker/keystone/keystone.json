@@ -1,26 +1,36 @@
 {
-  "id": "keystone",
-  "desiredState": {
-    "manifest": {
-      "version": "v1beta1",
-      "id": "keystone-1",
-      "containers": [{
-        "name": "keystone",
-        "image": "kollaglue/fedora-rdo-keystone",
-        "ports": [
-		{"containerPort": 5000},
-		{"containerPort": 35357},
-        ],
-	"env": [
-		{"name": "DB_ROOT_PASSWORD",
-		"value": "password"},
-		{"name": "KEYSTONE_ADMIN_TOKEN",
-		"value": "ADMINTOKEN"},
-	]
-      }]
-    }
-  },
   "labels": {
     "name": "keystone-master"
-  }
+  },
+  "desiredState": {
+    "manifest": {
+      "containers": [
+        {
+          "env": [
+            {
+              "value": "password",
+              "name": "DB_ROOT_PASSWORD"
+            },
+            {
+              "value": "ADMINTOKEN",
+              "name": "KEYSTONE_ADMIN_TOKEN"
+            }
+          ],
+          "ports": [
+            {
+              "containerPort": 5000
+            },
+            {
+              "containerPort": 35357
+            }
+          ],
+          "image": "kollaglue/fedora-rdo-keystone",
+          "name": "keystone"
+        }
+      ],
+      "id": "keystone-1",
+      "version": "v1beta1"
+    }
+  },
+  "id": "keystone"
 }
