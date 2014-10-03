@@ -54,9 +54,9 @@ just enough to verify that services are running and may have bugs in their confi
 To get Keystone running start by downloading the pod and service json files for MariaDB
 to a running kubernetes cluster.
 ```
-curl https://raw.githubusercontent.com/stackforge/kolla/master/docker/mariadb/mariadb-service.json >
+curl https://raw.githubusercontent.com/stackforge/kolla/master/k8s/mariadb/mariadb-service.json >
 mariadb-service.json
-curl https://raw.githubusercontent.com/stackforge/kolla/master/docker/mariadb/mariadb.json > mariadb.json
+curl https://raw.githubusercontent.com/stackforge/kolla/master/k8s/mariadb/mariadb.json > mariadb.json
 ```
 
 Next launch the MariaDB pod and service files.
@@ -115,11 +115,11 @@ try restarting openvswitch on both nodes. This has usually fixed the connection 
 If you're able to connect to mysql though both proxies then you're ready to launch keystone. Download and 
 use the pod and service files to launch the pods and services for keystone.
 ```
-$ curl https://raw.githubusercontent.com/stackforge/kolla/master/docker/keystone/keystone-service-35357.json >
+$ curl https://raw.githubusercontent.com/stackforge/kolla/master/k8s/keystone/keystone-service-35357.json >
 keystone-service-35357.json
-$ curl https://raw.githubusercontent.com/stackforge/kolla/master/docker/keystone/keystone-service-5000.json >
+$ curl https://raw.githubusercontent.com/stackforge/kolla/master/k8s/keystone/keystone-service-5000.json >
 keystone-service-5000.json
-$ curl https://raw.githubusercontent.com/stackforge/kolla/master/docker/keystone/keystone.json > keystone.json
+$ curl https://raw.githubusercontent.com/stackforge/kolla/master/k8s/keystone/keystone.json > keystone.json
 $ kubecfg -c keystone.json create pods
 $ kubecfg -c keystone-service-5000.json create services
 $ kubecfg -c keystone-service-35357.json create services
@@ -132,3 +132,5 @@ Directories
 ===========
 
 * docker - contains artifacts for use with docker build to build appropriate images
+* k8s - contains JSON (soon to be YAML) data for feeding k8s via kubecfg
+* tools - contains tools for working with the repository
