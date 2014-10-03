@@ -1,5 +1,9 @@
 Kolla
+<<<<<<< HEAD
 =====
+=======
+=================
+>>>>>>> ddd07d4... Heat Dockerfile package installations. Changes to README.md.
 
 The Kolla project is part of the OpenStack TripleO effort, focused on
 deploying OpenStack environments using [Kubernetes][] and [Docker][]
