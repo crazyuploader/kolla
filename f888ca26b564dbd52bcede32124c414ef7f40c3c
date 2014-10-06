@@ -16,6 +16,24 @@
       "revId": "f888ca26b564dbd52bcede32124c414ef7f40c3c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baa201ad_3c06da1d",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 8745
+      },
+      "writtenOn": "2014-10-06T17:07:59Z",
+      "side": 1,
+      "message": "Kill -TERM should be perfectly safe; this is how things are shutdown e.g. at system shutdown time.\n\nA sleep operation is not terribly robust; it the sleep operation finished before the database is available, you lose.  You can make the sleep operation ridiculously long, but then you annoy people who don\u0027t want to wait...and reallly, you *still* need the api check, because maybe the database never comes up successfully due to problems.\n\nI think getting a successful response from keystone is sufficient (I think keystone will fail if it is unable to contact the database).",
+      "parentUuid": "baa201ad_66438842",
+      "revId": "f888ca26b564dbd52bcede32124c414ef7f40c3c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
