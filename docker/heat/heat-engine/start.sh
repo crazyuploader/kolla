@@ -7,24 +7,24 @@
 : ${ADMIN_TENANT_NAME:=admin}
 
 if ! [ "$KEYSTONE_ADMIN_TOKEN" ]; then
-	echo "*** Missing KEYSTONE_ADMIN_TOKEN" >&2
-	exit 1
+        echo "*** Missing KEYSTONE_ADMIN_TOKEN" >&2
+        exit 1
 fi
 
 if ! [ "$DB_ROOT_PASSWORD" ]; then
-	echo "*** Missing DB_ROOT_PASSWORD" >&2
-	exit 1
+        echo "*** Missing DB_ROOT_PASSWORD" >&2
+        exit 1
 fi
 
 if ! [ "$GLANCE_DB_PASSWORD" ]; then
-	GLANCE_DB_PASSWORD=$(openssl rand -hex 15)
-	export GLANCE_DB_PASSWORD
+        GLANCE_DB_PASSWORD=$(openssl rand -hex 15)
+        export GLANCE_DB_PASSWORD
 fi
 
 sh /opt/heat/config-heat.sh engine
 
 mysql -h ${MARIADB_PORT_3306_TCP_ADDR} -u root \
-	-p${DB_ROOT_PASSWORD} mysql <<EOF
+        -p${DB_ROOT_PASSWORD} mysql <<EOF
 CREATE DATABASE IF NOT EXISTS ${GLANCE_DB_NAME};
 GRANT ALL PRIVILEGES ON heat* TO
 	'${GLANCE_DB_USER}'@'%' IDENTIFIED BY '${GLANCE_DB_PASSWORD}'
