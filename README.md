@@ -18,7 +18,7 @@ deployment tool that can be
 found [here](https://github.com/larsks/heat-kubernetes).
 
 
-Build Docker Images 
+Build Docker Images
 -------------------
 
 Within the docker directory is a tool called build.  This tool will build
