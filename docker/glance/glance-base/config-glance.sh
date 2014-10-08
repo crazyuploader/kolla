@@ -59,7 +59,7 @@ for cfg in /etc/glance/glance-api.conf /etc/glance/glance-registry.conf; do
     crudini --set $cfg \
         keystone_authtoken \
         admin_tenant_name \
-           "${ADMIN_TENANT_NAME}"
+        "${ADMIN_TENANT_NAME}"
     crudini --set $cfg \
         keystone_authtoken \
         admin_user \
