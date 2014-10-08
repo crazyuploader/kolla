@@ -1,5 +1,4 @@
-#!/bin/bash -e                                                                                         
-
+#!/bin/bash -e
 : ${CINDER_DB_USER%:=cinder}
 : ${CINDER_DB_NAME:=cinder}
 : ${KEYSTONE_AUTH_PROTOCOL:=http}
@@ -7,7 +6,7 @@
 : ${ADMIN_TENANT_NAME:=admin}
 
 if ! [ "$KEYSTONE_ADMIN_TOKEN" ]; then
-    echo "*** Missing KEYSTONE_ADMIN_TOKEN" >&2
+        echo "*** Missing KEYSTONE_ADMIN_TOKEN" >&2
         exit 1
 fi
 
@@ -23,123 +22,123 @@ fi
 
 mysql -h ${MARIADB_PORT_3306_TCP_ADDR} -u root \
         -p${DB_ROOT_PASSWORD} mysql <<EOF
-EOF                                                                
-CREATE DATABASE IF NOT EXISTS ${CINDER_DB_NAME};                                                        
-GRANT ALL PRIVILEGES ON glance* TO                                                                      
-        '${CINDER_DB_USER}'@'%' IDENTIFIED BY '${CINDER_DB_PASSWORD}'                                   
+EOF
+CREATE DATABASE IF NOT EXISTS ${CINDER_DB_NAME};
+GRANT ALL PRIVILEGES ON glance* TO
+        '${CINDER_DB_USER}'@'%' IDENTIFIED BY '${CINDER_DB_PASSWORD}'
 EOF
 
 #-----Cinder.conf setup-----
 
 # Cinder database
-crudini --set /etc/cinder/cinder.conf \ 
-	DEFAULT \
-	db_driver \
-	"cinder.db"
+crudini --set /etc/cinder/cinder.conf \
+        DEFAULT \
+        db_driver \
+        "cinder.db"
 
 # Rabbit
-crudini --set /etc/cinder/cinder.conf \ 
-	DEFAULT \
-	rabbit_host \
-	"127.0.0.1"
-crudini --set /etc/cinder/cinder.conf \ 
-	DEFAULT \
-	rabbit_port \
-	"5672"
-crudini --set /etc/cinder/cinder.conf \ 
-	DEFAULT \
-	rabbit_hosts \
-	"127.0.0.1:5672"
-crudini --set /etc/cinder/cinder.conf \ 
-	DEFAULT \
-	rabbit_userid \
-	"guest"
-crudini --set /etc/cinder/cinder.conf \ 
-	DEFAULT \
+crudini --set /etc/cinder/cinder.conf \
+        DEFAULT \
+        rabbit_host \
+        "127.0.0.1"
+crudini --set /etc/cinder/cinder.conf \
+        DEFAULT \
+        rabbit_port \
+        "5672"
+crudini --set /etc/cinder/cinder.conf \
+        DEFAULT \
+        rabbit_hosts \
+        "127.0.0.1:5672"
+crudini --set /etc/cinder/cinder.conf \
+        DEFAULT \
+        rabbit_userid \
+        "guest"
+crudini --set /etc/cinder/cinder.conf \
+        DEFAULT \
         rabbit_password \
-	"guest"
-crudini --set /etc/cinder/cinder.conf \ 
-	DEFAULT \
-	rabbit_virtual_host \
-	"/"
-crudini --set /etc/cinder/cinder.conf \ 
-	DEFAULT \	
-	rabbit_ha_queues \
-	"False"
+        "guest"
+crudini --set /etc/cinder/cinder.conf \
+        DEFAULT \
+        rabbit_virtual_host \
+        "/"
+crudini --set /etc/cinder/cinder.conf \
+        DEFAULT \
+        rabbit_ha_queues \
+        "False"
 
 # backend
 crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	rpc_backend \
-	"cinder.openstack.common.rpc.impl_kombu"
+        DEFAULT \
+        rpc_backend \
+        "cinder.openstack.common.rpc.impl_kombu"
 
 # control_exchange
 crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	control_exchange \
-	"openstack"
+        DEFAULT \
+        control_exchange \
+        "openstack"
 
 # osapi
 crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
+        DEFAULT \
         osapi_volume_listen \
-	"0.0.0.0"
+        "0.0.0.0"
 
 # api_paste_config
 crudini --set /etc/cinder/cinder.conf \
-	DEFUALT \
-	api_paste_config \
+        DEFUALT \
+        api_paste_config \
         "/etc/cinder/api-paste.ini"
 
 # auth_strategy
 crudini --set /etc/cinder/cinder.conf \
-	DEFUALT \
-	auth_strategy \
-	"keystone"
+        DEFUALT \
+        auth_strategy \
+        "keystone"
 
 # debug
 crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	debug \
-	"False"
+        DEFAULT \
+        debug \
+        "False"
 
 # verbose
 crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
+        DEFAULT \
         verbose \
-	"True"
+        "True"
 
 # logs
 crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	log_dir \
-	"/var/log/cinder/"
+        DEFAULT \
+        log_dir \
+        "/var/log/cinder/"
 crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	log_file \
-	"/var/log/cinder/cinder.log"
+        DEFAULT \
+        log_file \
+        "/var/log/cinder/cinder.log"
 
 # use_sysloge
 crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	use_syslog \
-	"False"
+        DEFAULT \
+        use_syslog \
+        "False"
 
 # iscsi
 crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	iscsi_ip_address \
-	"127.0.0.1"
+        DEFAULT \
+        iscsi_ip_address \
+        "127.0.0.1"
 crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-    	iscsi_helper \
-	"tgtadm"
+        DEFAULT \
+            iscsi_helper \
+        "tgtadm"
 
 # volume_group
 crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	volume_group \
-    	"cinder-volumes"
+        DEFAULT \
+        volume_group \
+            "cinder-volumes"
 
 
 export SERVICE_TOKEN="${KEYSTONE_ADMIN_TOKEN}"
