@@ -22,6 +22,13 @@ GRANT ALL PRIVILEGES ON keystone.* TO
     'keystone'@'%' IDENTIFIED BY '${KEYSTONE_DB_PASSWORD}'
 EOF
 
+# Exit if mysql command didn't succeed.  This is indicative of MySQL not
+# having been started.
+if [ $? != "0" ];
+then
+        exit 2
+fi
+
 crudini --set /etc/keystone/keystone.conf \
     database \
     connection \
