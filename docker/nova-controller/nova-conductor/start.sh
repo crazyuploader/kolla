@@ -8,18 +8,18 @@
 : ${ADMIN_TENANT_NAME:=admin}
 
 if ! [ "$KEYSTONE_ADMIN_TOKEN" ]; then
-	echo "*** Missing KEYSTONE_ADMIN_TOKEN" >&2
-	exit 1
+    echo "*** Missing KEYSTONE_ADMIN_TOKEN" >&2
+    exit 1
 fi
 
 if ! [ "$DB_ROOT_PASSWORD" ]; then
-	echo "*** Missing DB_ROOT_PASSWORD" >&2
-	exit 1
+    echo "*** Missing DB_ROOT_PASSWORD" >&2
+    exit 1
 fi
 
 if ! [ "$NOVA_DB_PASSWORD" ]; then
-	NOVA_DB_PASSWORD=$(openssl rand -hex 15)
-	export NOVA_DB_PASSWORD
+    NOVA_DB_PASSWORD=$(openssl rand -hex 15)
+    export NOVA_DB_PASSWORD
 fi
 
 sh /opt/nova/config-nova.sh conductor
