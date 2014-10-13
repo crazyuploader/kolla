@@ -7,8 +7,7 @@ set -e
 
 check_required_vars KEYSTONE_ADMIN_TOKEN KEYSTONE_ADMIN_SERVICE_HOST \
                     GLANCE_KEYSTONE_USER GLANCE_KEYSTONE_PASSWORD \
-                    ADMIN_TENANT_NAME GLANCE_API_SERVICE_HOST \
-                    PUBLIC_IP
+                    ADMIN_TENANT_NAME GLANCE_API_SERVICE_HOST
 check_for_keystone
 
 export SERVICE_TOKEN="${KEYSTONE_ADMIN_TOKEN}"
@@ -23,7 +22,7 @@ crux user-create --update \
 crux endpoint-create --remove-all \
     -n glance -t image \
     -I "http://${GLANCE_API_SERVICE_HOST}:9292" \
-    -P "http://${PUBLIC_IP}:9292" \
+    -P "http://${GLANCE_API_SERVICE_HOST}:9292" \
     -A "http://${GLANCE_API_SERVICE_HOST}:9292"
 
 exec /usr/bin/glance-api
