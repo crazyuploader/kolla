@@ -1,14 +1,13 @@
-FROM kollaglue/fedora-rdo-base
+FROM kollaglue/fedora-rdo-heat-base
 MAINTAINER James Labocki <jlabocki@redhat.com>
 
-RUN yum install -y openstack-heat-api \
-	openstack-heat-api-cfn \
-	openstack-heat-common \
-	openstack-heat-api-cloudwatch \
-	openstack-utils \
-	python-openstackclient \
-	&& yum clean all
+# TODO: configure cfn and cloudwatch
+RUN yum -y install \
+    openstack-heat-api \
+    python-keystoneclient \
+    ; yum clean all
 
 ADD ./start.sh /start.sh
+ADD ./check.sh /check.sh
 
 CMD ["/start.sh"]
