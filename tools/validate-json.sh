@@ -1,34 +1,9 @@
-#!/bin/bash
-set -e
-ret=0
+#!/bin/sh
 
-# For MacOSX users the freebsd's mktemp by default behave diferently,
-# installing the coreutils from brew would give you this but that would be
-# renamed to gmktemp to don't conflict with the stand mktemp, so let just use
-# that if available.
-if type -p gmktemp &>/dev/null; then
-    TMPFILE=$(gmktemp)
-else
-    TMPFILE=$(mktemp)
-fi
+TOPLEVEL=$(git rev-parse --show-toplevel)
 
-function clean {
-    rm -f ${TMPFILE}
-}
-trap clean EXIT
+cd $TOPLEVEL
 
-linter=jsonlint
-type -p jsonlint &>/dev/null || linter=python
+find * -type f -name '*.json' -print0 |
+	xargs -0 python tools/validate-json.py || exit 1
 
-for f in $(find docker -type f -name '*.json');do
-    if [[ ${linter} == jsonlint ]];then
-        jsonlint -s ${f} >${TMPFILE}
-        egrep -q 'has errors$' ${TMPFILE} && { cat ${TMPFILE}; ret=1 ;}
-    else
-        python -m json.tool ${f} &>/dev/null || { echo "$f: has json errors"; ret=1; }
-    fi
-done
-
-cat ${TMPFILE}
-
-exit ${ret}
