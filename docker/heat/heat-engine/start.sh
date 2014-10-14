@@ -1,40 +1,34 @@
 #!/bin/sh
 
-: ${GLANCE_DB_USER:=heat}
-: ${GLANCE_DB_NAME:=heat}
-: ${KEYSTONE_AUTH_PROTOCOL:=http}
-: ${GLANCE_KEYSTONE_USER:=heat}
-: ${ADMIN_TENANT_NAME:=admin}
-
-if ! [ "$KEYSTONE_ADMIN_TOKEN" ]; then
-	echo "*** Missing KEYSTONE_ADMIN_TOKEN" >&2
-	exit 1
-fi
+: ${HEAT_DB_USER:=heat}
+: ${HEAT_DB_NAME:=heat}
 
 if ! [ "$DB_ROOT_PASSWORD" ]; then
 	echo "*** Missing DB_ROOT_PASSWORD" >&2
 	exit 1
 fi
 
-if ! [ "$GLANCE_DB_PASSWORD" ]; then
-	GLANCE_DB_PASSWORD=$(openssl rand -hex 15)
-	export GLANCE_DB_PASSWORD
+if ! [ "$HEAT_DB_PASSWORD" ]; then
+	HEAT_DB_PASSWORD=$(openssl rand -hex 15)
+	export HEAT_DB_PASSWORD
 fi
 
-sh /opt/heat/config-heat.sh engine
+#sh /opt/heat/config-heat.sh engine
 
 mysql -h ${MARIADB_PORT_3306_TCP_ADDR} -u root \
 	-p${DB_ROOT_PASSWORD} mysql <<EOF
-CREATE DATABASE IF NOT EXISTS ${GLANCE_DB_NAME};
+CREATE DATABASE IF NOT EXISTS ${HEAT_DB_NAME};
 GRANT ALL PRIVILEGES ON heat* TO
-	'${GLANCE_DB_USER}'@'%' IDENTIFIED BY '${GLANCE_DB_PASSWORD}'
+	'${HEAT_DB_USER}'@'%' IDENTIFIED BY '${HEAT_DB_PASSWORD}'
 EOF
 
-export SERVICE_TOKEN="${KEYSTONE_ADMIN_TOKEN}"
-export SERVICE_ENDPOINT="${KEYSTONE_AUTH_PROTOCOL}://${KEYSTONE_ADMIN_PORT_35357_TCP_ADDR}:35357/v2.0"
+crudini --set /etc/heat/heat.conf database connection \
+    mysql://heat:${HEAT_DB_PASSWORD}@${MARIADB_SERVICE_HOST}/heat
+heat-manage db_sync
 
-/bin/keystone user-create --name ${GLANCE_KEYSTONE_USER} --pass ${GLANCE_ADMIN_PASSWORD}
-/bin/keystone role-create --name ${GLANCE_KEYSTONE_USER}
-/bin/keystone user-role-add --user ${GLANCE_KEYSTONE_USER} --role admin --tenant ${ADMIN_TENANT_NAME}
+crudini --set /etc/heat/heat.conf DEFAULT heat_metadata_server_url \
+    http://${HEAT_CFN_API_SERVICE_HOST}:8000
+crudini --set /etc/heat/heat.conf DEFAULT heat_waitcondition_server_url \
+    http://${HEAT_CFN_API_SERVICE_HOST}:8000/v1/waitcondition
 
 exec /usr/bin/heat-engine

@@ -1,4 +1,4 @@
-FROM kollaglue/fedora-rdo-base
+FROM jpeeler/fedora-rdo-heat-base
 MAINTAINER James Labocki <jlabocki@redhat.com>
 
 RUN yum install -y openstack-heat-api \
