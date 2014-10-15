@@ -8,19 +8,6 @@ desiredState:
         value: novadbpassword
       - name: KEYSTONE_ADMIN_TOKEN
         value: ADMINTOKEN
-      image: kollaglue/fedora-rdo-nova-controller
-      name: nova-controller
-      ports:
-      - containerPort: 8773
-      - containerPort: 8774
-      - containerPort: 8775
-    - env:
-      - name: DB_ROOT_PASSWORD
-        value: password
-      - name: NOVA_DB_PASSWORD
-        value: novadbpassword
-      - name: KEYSTONE_ADMIN_TOKEN
-        value: ADMINTOKEN
       image: kollaglue/fedora-rdo-nova-conductor
       name: nova-conductor
     - env:
@@ -41,6 +28,10 @@ desiredState:
         value: ADMINTOKEN
       image: kollaglue/fedora-rdo-nova-api
       name: nova-api
+      ports:
+      - containerPort: 8773
+      - containerPort: 8774
+      - containerPort: 8775
     id: nova-1
     version: v1beta1
 id: nova
