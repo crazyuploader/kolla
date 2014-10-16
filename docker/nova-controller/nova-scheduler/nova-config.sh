@@ -1,3 +1,4 @@
+#!/bin/sh
 
 crudini --set /etc/nova/nova.conf DEFAULT amqp_durable_queues False
 crudini --set /etc/nova/nova.conf DEFAULT rabbit_host ${RABBITMQ_SERVICE_HOST}
