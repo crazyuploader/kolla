@@ -1,4 +1,4 @@
-FROM kollaglue/fedora-rdo-nova-controller
+FROM kollaglue/fedora-rdo-n-c-base
 MAINTAINER Ryan Hallisey <rhallise@redhat.com>
 
 RUN yum -y install \
