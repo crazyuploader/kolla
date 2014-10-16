@@ -2,7 +2,8 @@ FROM kollaglue/fedora-rdo-base
 MAINTAINER Ryan Hallisey <rhallise@redhat.com>
 
 RUN yum -y install \
-        openstack-nova-api && yum clean all
+        openstack-nova-api \
+        python-cinderclient && yum clean all
 
 EXPOSE 8773 8774 8775
 
