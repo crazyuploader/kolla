@@ -1,4 +1,4 @@
-FROM kollaglue/fedora-rdo-base
+FROM kollaglue/fedora-rdo-nova-ctr-base
 MAINTAINER Ryan Hallisey <rhallise@redhat.com>
 
 RUN yum -y install \
@@ -8,6 +8,5 @@ RUN yum -y install \
 EXPOSE 8773 8774 8775
 
 ADD ./start.sh /start.sh
-ADD ./nova-config.sh ./nova-config.sh
 
 CMD ["/start.sh"]

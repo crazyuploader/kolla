@@ -1,5 +1,7 @@
 #!/bin/sh
 
+. /opt/kolla/kolla-common.sh
+
 : ${NOVA_DB_USER:=nova}
 : ${NOVA_DB_NAME:=nova}
 : ${KEYSTONE_AUTH_PROTOCOL:=http}
@@ -22,7 +24,10 @@ if ! [ "$NOVA_DB_PASSWORD" ]; then
 	export NOVA_DB_PASSWORD
 fi
 
-./nova-config.sh
+. /opt/kolla/config-nova.sh
+
+echo "Displaying configuration."
+cat /etc/nova/nova.conf
 
 export SERVICE_TOKEN="${KEYSTONE_ADMIN_TOKEN}"
 export SERVICE_ENDPOINT="${KEYSTONE_AUTH_PROTOCOL}://${KEYSTONEMASTER_35357_PORT_35357_TCP_ADDR}:35357/v2.0"
