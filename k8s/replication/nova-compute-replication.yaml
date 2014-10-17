@@ -13,10 +13,8 @@ desiredState:
             value: novadbpassword
           - name: KEYSTONE_ADMIN_TOKEN
             value: ADMINTOKEN
-        - name: nova-libvirt
-          image: kollaglue/fedora-rdo-nova-libvirt
-          ports:
-          - containerPort: 16509
+        - name: nova-network
+          image: kollaglue/fedora-rdo-nova-network
           env:
           - name: DB_ROOT_PASSWORD
             value: password
