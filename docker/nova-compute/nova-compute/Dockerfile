@@ -16,7 +16,7 @@ RUN yum -y install curl \
 	genisoimage \
 	bridge-utils \
 	openstack-nova-compute \
-	; yum clean all
+        ; yum clean all
 
 ADD config-nova-compute.sh /opt/kolla/config-nova-compute.sh
 ADD ./start.sh /start.sh
