@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9aa7fdbe_580fd1e1",
+        "filename": "docker/ceilometer/ceilometer-controller/start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2014-10-18T02:10:03Z",
+      "side": 1,
+      "message": "each of these separate execs should be separate containers possibly in the same pod.  We ideally want a one process per container model, except where that isn\u0027t totally possible because not enough information is shared between the containers in a pod on the minion.",
+      "revId": "218e2f930d2f67c08decd90ca87b835349369624",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa7fdbe_b8f51dcd",
+        "filename": "k8s/pod/ceilometer-compute-pod.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2014-10-18T02:10:03Z",
+      "side": 1,
+      "message": "only one of these pods gets the containerPort.  Probably the one with the API in it.",
+      "revId": "218e2f930d2f67c08decd90ca87b835349369624",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa7fdbe_d802e1b3",
+        "filename": "k8s/pod/ceilometer-controller-pod.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2014-10-18T02:10:03Z",
+      "side": 1,
+      "message": "only one of these pods gets the containerPort.  Probably the one with the API in it.",
+      "revId": "218e2f930d2f67c08decd90ca87b835349369624",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
