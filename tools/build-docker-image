@@ -87,8 +87,14 @@ if [ "$MODE" = "release" ]; then
     echo
 fi
 
+CWD=`pwd`
+TMPDIR=$(mktemp -d /tmp/output.XXXXXXXXXX)
+cp -H * $TMPDIR
+cd $TMPDIR
+
 if ! docker build ${BUILDFLAGS} -t "$FULLIMAGE" .; then
     echo "ERROR: failed to build $FULLIMAGE"
+    cd $CWD
     exit 1
 fi
 
@@ -97,8 +103,10 @@ echo "Built: $FULLIMAGE"
 if [ "$PUSH" = 1 ]; then
     if ! docker push "$FULLIMAGE"; then
         echo "ERROR: failed to push $FULLIMAGE"
+        cd $CWD
         exit 1
     fi
 
     echo "Pushed: $FULLIMAGE"
 fi
+cd $CWD
