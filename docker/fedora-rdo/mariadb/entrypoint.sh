@@ -1,0 +1,1 @@
+../../docker-base/mariadb/entrypoint.sh

@@ -1,0 +1,1 @@
+../../docker-base/kolla-common.sh
