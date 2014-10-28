@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9aa7fdbe_8e5745c9",
+        "filename": "docker/ceilometer/ceilometer-alarm/start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2014-10-28T15:50:35Z",
+      "side": 1,
+      "message": "I am not certain, but I suspect exec  does an execve call here, exiting the script.  Hence the line 10 is never executed.  You can make these two containers or start alarm-evaluator in the background (\u0026) to workaround.",
+      "revId": "40908ff9904b6af559693e06472dbb977974e291",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa7fdbe_8e0e65e3",
+        "filename": "docker/ceilometer/ceilometer-api/start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2014-10-28T15:50:35Z",
+      "side": 1,
+      "message": "mongodb should be a separate container and blueprint.  I\u0027ll file a blueprint for that.",
+      "revId": "40908ff9904b6af559693e06472dbb977974e291",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa7fdbe_8eb3c508",
+        "filename": "docker/ceilometer/ceilometer-base/Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2014-10-28T15:50:35Z",
+      "side": 1,
+      "message": "can you change this to match the rest of the openstack continers so you don\u0027t get bombarded with email?  We standardized on one email address (git pull should show).",
+      "revId": "40908ff9904b6af559693e06472dbb977974e291",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa7fdbe_2ea739a8",
+        "filename": "docker/ceilometer/ceilometer-central/start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2014-10-28T15:50:35Z",
+      "side": 1,
+      "message": "may want a check_for_db?",
+      "revId": "40908ff9904b6af559693e06472dbb977974e291",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa7fdbe_8e98256b",
+        "filename": "docker/ceilometer/ceilometer-central/start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2014-10-28T15:50:35Z",
+      "side": 1,
+      "message": "you should only need to create the keystone user and endpoints in one service.  I suggest anything that communicates with  a database would be a good choice for that.",
+      "revId": "40908ff9904b6af559693e06472dbb977974e291",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa7fdbe_2e99f978",
+        "filename": "docker/ceilometer/ceilometer-central/start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2014-10-28T15:50:35Z",
+      "side": 1,
+      "message": "this looks a little suspecious.   I would expect this wouldn\u0027t run ceilometer-api.",
+      "revId": "40908ff9904b6af559693e06472dbb977974e291",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa7fdbe_6e1861d3",
+        "filename": "k8s/pod/ceilometer-controller-pod.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2014-10-28T15:50:35Z",
+      "side": 1,
+      "message": "I don\u0027t know a ton about the ceilometer architecture, but doesn\u0027t something need to run on each node to generate alarms?  If so, that will have to be a replication controller.",
+      "revId": "40908ff9904b6af559693e06472dbb977974e291",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
