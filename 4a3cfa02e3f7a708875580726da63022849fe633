@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a890539_5293df4e",
+        "filename": "docker/ceilometer/ceilometer-central/start.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2014-11-12T18:33:59Z",
+      "side": 1,
+      "message": "I don\u0027t see KEYSTONEMASTER when I do a docker inspect on my running containers. For consistency, I think it\u0027s best to use the following:\n\n           \"KEYSTONE_ADMIN_SERVICE_HOST\u003d10.10.10.4\",\n            \"KEYSTONE_ADMIN_SERVICE_PORT\u003d35357\",",
+      "revId": "4a3cfa02e3f7a708875580726da63022849fe633",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a890539_124a37ac",
+        "filename": "k8s/pod/ceilometer-compute-pod.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2014-11-12T18:33:59Z",
+      "side": 1,
+      "message": "I don\u0027t understand the reason for a stand-alone ceil-compute pod. I would think the ceil-compute container would also include the manifest definitions in the nova-compute pod or the nova-compute pod would be updated to include the ceil-compute container def\u0027s. Do you agree?",
+      "revId": "4a3cfa02e3f7a708875580726da63022849fe633",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
