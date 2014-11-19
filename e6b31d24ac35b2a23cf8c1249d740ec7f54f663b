@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "5a890539_3bed99f0",
+        "filename": "docker/neutron/agents/l3/sudoers.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2014-11-19T01:46:04Z",
+      "side": 1,
+      "message": "Thanks for the advice here. I will rework the script based on your feedback.",
+      "parentUuid": "5a890539_16027d0b",
+      "revId": "e6b31d24ac35b2a23cf8c1249d740ec7f54f663b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a890539_3925aaae",
         "filename": "docker/neutron/agents/linux-bridge/sudoers.sh",
         "patchSetId": 1
@@ -132,6 +150,24 @@
       "writtenOn": "2014-11-18T20:53:04Z",
       "side": 1,
       "message": "will this no longer work with nova networking then?  If that is the case, maybe we need a nova-api-net and nova-api-neutron ?",
+      "revId": "e6b31d24ac35b2a23cf8c1249d740ec7f54f663b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a890539_7e354ff6",
+        "filename": "docker/nova-controller/nova-api/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2014-11-19T01:46:04Z",
+      "side": 1,
+      "message": "kolla will work with either nova-networking or neutron. I used the l3_ovs_wip tag on all the images that I modified so the release image (i.e. latest) would not be effected. My plan was to rebuild using the latest tag on all the images that I modified once we agree the code is ready to merge. Let me know if you have a better way of tackling not negatively impacting release images during dev.",
+      "parentUuid": "5a890539_d9bf46fb",
       "revId": "e6b31d24ac35b2a23cf8c1249d740ec7f54f663b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
