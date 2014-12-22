@@ -1,6 +1,9 @@
 #!/bin/sh
 
-kubecfg list pods |
-    awk 'NR>2 {print $1}' |
-    xargs -i kubecfg delete pods/{}
+cd $(git rev-parse --show-toplevel)
 
+pods=$(ls k8s/pod/ | awk '{print $1}')
+
+for pod in $pods; do
+    echo $pod | sed 's/\..*$//' | kubectl delete -f "k8s/pod/${pod}"
+done
