@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a961159_182f028a",
+        "filename": "tools/stop-all-pods",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2014-12-26T02:01:54Z",
+      "side": 1,
+      "message": "I think it is more reliable to depend on the list of running pods returned by k8s.\n\nSomething like the following should work:\n\nkubectl get pods |\n awk \u0027NR\u003e1 {print $1}\u0027 |\n xargs -i kubectl delete pod {}",
+      "revId": "acd9edd2a113eee6685e9f8ec00bea0c89658e30",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
