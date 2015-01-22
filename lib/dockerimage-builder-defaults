@@ -1,0 +1,18 @@
+export PATH=$PATH:/dib/elements/dib-utils/bin/
+export IMAGE_ELEMENT=
+export IMAGE_NAME='image'
+
+export TMP_MOUNT_PATH="/"
+export TMP_HOOKS_PATH="/tmp/hooks"
+
+export DIB_ROOT_LABEL=${DIB_ROOT_LABEL:-}
+export DIB_IMAGE_CACHE=${DIB_IMAGE_CACHE:-~/.cache/image-create}
+export DIB_ELEMENTS_FILE=${DIB_ELEMENTS_FILE:-/etc/dib-elements}
+export DIB_MANIFEST_IMAGE_DIR=${DIB_MANIFEST_IMAGE_DIR:-/etc/dib-manifests}
+export DIB_MANIFEST_PIP_DIR=${DIB_MANIFEST_PIP_DIR:-/etc/dib-manifests-pip}
+export DIB_DEFAULT_INSTALLTYPE=${DIB_DEFAULT_INSTALLTYPE:-source}
+
+for dir in kolla tripleo-image-elements diskimage-builder; do
+    ELEMENTS_PATH=${ELEMENTS_PATH:+$ELEMENTS_PATH:}/dib/elements/$dir/elements/
+done
+export ELEMENTS_PATH

@@ -1,0 +1,200 @@
+#!/bin/bash
+
+set -eu
+set -o pipefail
+
+MAINTAINER="Kolla Project (https://launchpad.net/kolla)"
+NAMESPACE=kollaglue
+TAG=$(git rev-parse --short HEAD)
+PUSH=
+BUILDFLAGS=
+
+function usage {
+    cat <<EOF
+Usage: $0 [options] base_image[:tag] target
+
+Options:
+
+--maintainer, -m <maintainer>
+--namespace, -n <namespace>
+--tag, -t <tag>
+--push, -p
+--no-cache, -N
+EOF
+}
+
+
+function dockerfile_element_portion {
+  local element=$1
+  echo "RUN [\"./add_element\", \"$element\"]"
+}
+
+function dockerfile_elements {
+  for element in $(dependencies); do
+    dockerfile_element_portion $element
+  done
+}
+
+function dockerfile_pre {
+  cat ./targets/$TARGET/Dockerfile-pre 2>/dev/null
+}
+
+function dockerfile_post {
+  cat ./targets/$TARGET/Dockerfile-post 2>/dev/null
+}
+
+# Necessary for element-info
+for dir in kolla tripleo-image-elements diskimage-builder; do
+  ELEMENTS_PATH=${ELEMENTS_PATH:+$ELEMENTS_PATH:}./elements/$dir/elements/
+done
+export ELEMENTS_PATH
+
+function dependencies_from_dib {
+  # TODO make element-info output usable dependencies list
+  # At the moment, they are not ordered and element 'B' depending on element
+  # 'A' may come before it in the list.
+  ./elements/diskimage-builder/bin/element-info --expand-dependencies base ${BASE_IMAGE%:*} $TARGET
+}
+
+function dependencies_from_elements_file {
+  # Remove comments and merge files
+  sed "s/#.*$//" ./targets/${BASE_IMAGE%:*}/elements ./targets/$TARGET/elements 2>/dev/null
+}
+
+function dependencies {
+  # TODO switch to dependencies_from_dib once it is able to generate a proper
+  # dependency tree
+  dependencies_from_elements_file
+}
+
+# This only export variables that differ from the default
+function export_dib_vars {
+  local dib_vars=$(env | grep ^DIB_ | cut -d'=' -f1 || echo "")
+  # Cache exported variables so that they are not overwritten by defaults
+  for var in $dib_vars; do
+    local exported_$var=${!var}
+    unset $var
+  done
+  source lib/dockerimage-builder-defaults
+
+  # Only keep variables that differ from default value
+  for var in $dib_vars; do
+    local exported_var=exported_$var
+    if [ "${!exported_var}" != "${!var:-}" ]; then
+      local to_export="${to_export:+$to_export }$var=\"${!exported_var}\""
+    fi
+  done
+
+  if [ -n "${to_export:-}" ]; then
+    echo ENV $to_export
+  fi
+}
+
+function copy_files {
+  # Copy all available elements so that the directory hash stays the same
+  # between builds and we can leverage cache
+  for src in elements lib add_element; do
+    cp -aL $src $WORK_DIR
+    echo COPY ./$src /dib/$src
+  done
+}
+
+function write_dockerfile {
+  cat >"$WORK_DIR/Dockerfile" <<EOF
+FROM $BASE_IMAGE
+MAINTAINER $MAINTAINER
+
+WORKDIR /dib
+$(copy_files)
+
+$(export_dib_vars)
+
+$(dockerfile_pre)
+$(dockerfile_elements)
+$(dockerfile_post)
+EOF
+}
+
+ARGS=$(getopt -o hm:n:t:pN -l help,maintainer:,namespace:,push,tag:,no-cache -- "$@") || { usage >&2; exit 2; }
+
+eval set -- "$ARGS"
+
+while :; do
+    case "$1" in
+
+    (--help|-h) usage
+                exit 0
+                ;;
+
+    (--maintainer|-m)
+                shift
+                MAINTAINER="$1"
+                ;;
+
+    (--tag|-t)  shift
+                TAG="$1"
+                ;;
+
+    (--push|-p) PUSH=1
+                ;;
+
+    (--no-cache|-N)
+                BUILDFLAGS="${BUILDFLAGS} --no-cache"
+                ;;
+
+    (--namespace|-n)
+                shift
+                NAMESPACE="$1"
+                ;;
+
+    (--)        break
+                ;;
+
+    esac
+
+    shift
+done
+
+shift
+
+if [ $# -ne 2 ]; then
+  usage
+  exit 1
+fi
+
+BASE_IMAGE=$1
+TARGET=$2
+PREFIX=${BASE_IMAGE/:/_}-
+IMAGE="${PREFIX}${TARGET}"
+FULLIMAGE="${NAMESPACE}/${IMAGE}${TAG:+:${TAG}}"
+
+
+cat <<EOF
+======================================================================
+$FULLIMAGE
+======================================================================
+
+EOF
+
+WORK_DIR=$(mktemp -d tmp.XXXXXXXXXX)
+
+write_dockerfile
+
+if ! docker build ${BUILDFLAGS} -t "$FULLIMAGE" $WORK_DIR; then
+    echo "ERROR: failed to build $FULLIMAGE"
+    rm -rf $WORK_DIR
+    exit 1
+fi
+
+rm -rf $WORK_DIR
+
+echo "Built: $FULLIMAGE"
+
+if [ "$PUSH" = 1 ]; then
+    if ! docker push "$FULLIMAGE"; then
+        echo "ERROR: failed to push $FULLIMAGE"
+        exit 1
+    fi
+
+    echo "Pushed: $FULLIMAGE"
+fi

@@ -1,0 +1,123 @@
+# Create required files and folders for elements to run
+function prepare_for_dib {
+    mkdir -p $DIB_IMAGE_CACHE
+    mkdir -p $TMP_HOOKS_PATH
+    # Workaround for scripts looking for executables in $TMP_HOOKS_PATH/bin/
+    ln -sf /usr/local/bin $TMP_HOOKS_PATH/
+}
+
+function find_element_dir {
+    for src in kolla tripleo-image-elements diskimage-builder; do
+        if [ -d "/dib/elements/$src/elements/$ELEMENT/" ]; then
+            ELEMENT_DIR="/dib/elements/$src/elements/$ELEMENT/"
+            break
+        fi
+    done
+    if [ -z ${ELEMENT_DIR:-} ]; then
+        echo "element $ELEMENT not found"
+        exit 1
+    fi
+}
+
+function setup_for_element {
+    ELEMENT=$1
+    [ -n $ELEMENT ] && find_element_dir
+}
+
+function command_exists {
+    [ -n $1 ] && command -v $1
+}
+
+# Implements base/extra-data.d/99-enable-install-types
+function enable_install_types {
+    local dir=$1
+    for install_type_dir in $dir/*-install/; do
+        [ -d $install_type_dir ] || continue
+        local install_dirname=$(basename $install_type_dir)
+        local split_dirname=(${install_dirname//-/ })
+        local install_type=${split_dirname[-2]}
+        local pkg=${install_dirname%-${install_type}-install}
+        local install_type_var="DIB_INSTALLTYPE_${pkg//-/_}"
+        local prefered_install_type=${!install_type_var:-$DIB_DEFAULT_INSTALLTYPE}
+        if [ $prefered_install_type = $install_type ]; then
+            ln -sf $install_type_dir/* $dir
+        fi
+    done
+}
+
+# Implements package-installs/*/00-package-installs
+function install_dependencies {
+    local phase=$1
+    if command_exists get_source_repositories; then
+        get_source_repositories $ELEMENT_DIR
+    fi
+    if command_exists package-installs; then
+        enable_install_types $ELEMENT_DIR/${phase}.d/
+        package-installs -d $ELEMENT_DIR/${phase}.d/
+    fi
+    if command_exists package-installs-squash && [ $phase != "extra-data" ]; then
+        package-installs-squash --elements="$ELEMENT" --path=$(dirname $ELEMENT_DIR) /tmp/package-installs.json
+        if [ -f /tmp/package-installs.json ]; then
+            package-installs-v2 --phase ${phase}.d /tmp/package-installs.json
+            rm -f /tmp/package-installs.json
+        fi
+    fi
+}
+
+# Implements os-apply-config/install.d/99-install-config-templates
+function install_os_apply_config_templates {
+    if command_exists os-apply-config; then
+        local template_root=$(os-apply-config --print-templates)
+        if [ -d $ELEMENT_DIR/os-apply-config ]; then
+            rsync --exclude='.*.swp' -Cr $ELEMENT_DIR/os-apply-config/ $template_root/
+        fi
+    fi
+}
+
+# Implements os-refresh-config/install.d/99-os-refresh-config-install-scripts
+function install_os_refresh_config_scripts {
+    if command_exists os-refresh-config; then
+        local script_base=$(os-refresh-config --print-base)
+        if [ -d $ELEMENT_DIR/os-refresh-config ]; then
+            rsync -r $ELEMENT_DIR/os-refresh-config/ $script_base/
+        fi
+    fi
+}
+
+# Save all environment variables defined in elements' environment.d to
+# /etc/profile.d/fib-environment.sh and make them available for next layers
+function persist_env_vars {
+    if [ -d $ELEMENT_DIR/environment.d ]; then
+        for file in $ELEMENT_DIR/environment.d/*; do
+            source $file
+            for var in $(gawk 'match($0, /^\s*export\s+([^=]+)/, matches) {print matches[1]}' $file); do
+                echo "export $var=${!var}" >> /etc/profile.d/dib-environment.sh
+            done
+        done
+    fi
+}
+
+function install_binaries {
+    if [ -d ${ELEMENT_DIR}/bin ]; then
+        install -m 0755 -o root -g root ${ELEMENT_DIR}/bin/* /usr/local/bin
+    fi
+}
+
+function copy_files {
+    install_os_apply_config_templates
+    install_os_refresh_config_scripts
+    persist_env_vars
+    install_binaries
+}
+
+function run {
+    local phase=$1
+    install_dependencies $phase
+    if [ -d ${ELEMENT_DIR}/${phase}.d ] ; then
+        dib-run-parts ${ELEMENT_DIR}/${phase}.d
+    fi
+}
+
+function finalize {
+    echo $ELEMENT >> $DIB_ELEMENTS_FILE
+}

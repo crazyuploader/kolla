@@ -1,0 +1,17 @@
+cache-url            # no-deps
+source-repositories  # depends on cache-url, manifests, and package-installs
+svc-map              # no-deps
+
+iptables             # no-deps
+pip-manifest         # depends on manifests
+pip-and-virtualenv   # depends on package-installs and source-repositories
+os-apply-config      # depends on os-refresh-config, package-installs and pip-manifest !!!! depends on virtualenv
+os-is-bootstrap-host # no-deps
+mysql-dev            # depends on pkg-map
+os-svc-install       # depends on mysql-dev, pip-and-virtualenv, pip-manifest and svc-map
+os-collect-config    # depends on os-apply-config, os-refresh-config, os-svc-install, package-installs, pip-manifest and source-repositories
+os-refresh-config    # depends on os-apply-config, os-collect-config, package-installs, pip-and-virtualenv, pip-manifest and source-repositories
+sysctl               # depends on os-refresh-config
+use-ephemeral        # depends on os-refresh-config
+ntp                  # depends on os-apply-config and os-refresh-config
+rabbitmq-server      # depends on iptables, os-apply-config, os-is-bootstrap-host, os-refresh-config, os-svc-install, package-installs, sysctl, use-ephemeral and ntp

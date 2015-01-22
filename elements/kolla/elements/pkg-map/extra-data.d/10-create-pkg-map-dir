@@ -1,0 +1,14 @@
+#!/bin/bash
+set -eu
+set -o pipefail
+
+sudo mkdir -p $TMP_MOUNT_PATH/usr/share/pkg-map/
+
+for DIR in ${ELEMENTS_PATH//:/ }; do
+    for ELEMENT in $DIR/* ; do
+        ELEMENT=${ELEMENT##*/}
+        if [ -f "$DIR/$ELEMENT/pkg-map" ]; then
+            sudo cp "$DIR/$ELEMENT/pkg-map" "$TMP_MOUNT_PATH/usr/share/pkg-map/$ELEMENT"
+        fi
+    done
+done

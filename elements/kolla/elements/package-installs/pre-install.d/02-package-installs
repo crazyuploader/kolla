@@ -1,0 +1,10 @@
+#!/bin/bash
+
+set -eux
+set -o pipefail
+
+if [[ "ubuntu debian" =~ "$DISTRO_NAME" ]]; then
+    install-packages python-yaml
+else
+    install-packages PyYAML
+fi
