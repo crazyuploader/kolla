@@ -1,0 +1,1 @@
+../../../diskimage-builder/elements/yum/root.d

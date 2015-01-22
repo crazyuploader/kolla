@@ -1,0 +1,23 @@
+#!/bin/bash
+
+element=$1
+
+source /dib/elements/diskimage-builder/lib/common-defaults
+source /dib/lib/dockerimage-builder-defaults
+if [ -f /etc/profile.d/dib-environment.sh ]; then
+    source /etc/profile.d/dib-environment.sh
+fi
+
+source /dib/lib/dockerimage-builder-functions
+
+set -eu
+set -o pipefail
+
+find_element_dir $element
+run extra-data
+run pre-install
+copy_files
+# do_extra_package_install
+run install
+run post-install
+finalize

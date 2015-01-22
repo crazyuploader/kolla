@@ -1,0 +1,11 @@
+#!/bin/bash
+
+set -eux
+
+source /dib/lib/dockerimage-builder-functions
+
+for element in $(cat /etc/dib-elements); do
+    find_element_dir $element
+    install_os_apply_config_templates
+done
+

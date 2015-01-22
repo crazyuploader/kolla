@@ -1,0 +1,1 @@
+../../../diskimage-builder/elements/fedora/pre-install.d
