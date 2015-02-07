@@ -2,6 +2,142 @@
   "comments": [
     {
       "key": {
+        "uuid": "da86d52c_233653e8",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-07T23:48:46Z",
+      "side": 1,
+      "message": "The point you\u0027re trying to make here is lost purely by the flow of the description, I think.  You should be saying \u0027we normally use package upgrade, but it\u0027s not atomic and has many steps with equally many ways of failing; we\u0027d like to move to image upgrade, which is much simpler.  In TripleO, we replace a whole machine\u0027s image and there\u0027s a long wait, so we\u0027d like to use containers which can be replaced and running in seconds.\u0027",
+      "revId": "2843bcfbf5c252528c211a2db810d69c4f856464",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_431c276b",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-07T23:48:46Z",
+      "side": 1,
+      "message": "Define \u0027node\u0027.  Upgrade is not universally by \u0027node\u0027 - usually per-service or a number of services (perhaps in a defined order).",
+      "revId": "2843bcfbf5c252528c211a2db810d69c4f856464",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_83737fb3",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-07T23:48:46Z",
+      "side": 1,
+      "message": "Not sure your use of \u0027container sets\u0027 is actually coming across clearly.",
+      "revId": "2843bcfbf5c252528c211a2db810d69c4f856464",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_0076a5d8",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-07T23:48:46Z",
+      "side": 1,
+      "message": "...is part of a highly available subsystem (individual container redundancy sounds exactly like one hand clapping) - or you intended to say \u0027container set\u0027 here, though even then it\u0027s complex.\n\nI\u0027m presuming you\u0027re saying that\n\n- a container set provides a single logical service; these services should be the minimum set of components\n- container sets are orchestrated to come up, shut down and regrade as a unit\n- multiple container sets will be required to implement openstack\n- container sets are frequently used to implement HA\n\nAlso, I think there should be a split between control and compute/network containers - control containers are frequently HA, isolated from the physical hardware (beyond consuming storage) and frequently (but not always) stateless, containers involved with compute are not usually HA, and are very much involved with privileged operations, and network is also somewhat funny.\n\nIt\u0027s important, because there\u0027s no requirement for privilege when you\u0027re running a lot of controller containment but there usually is for the other two.  If you lump everything in as one type of thing, you muddy the benefits of what you\u0027re suggesting.",
+      "revId": "2843bcfbf5c252528c211a2db810d69c4f856464",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_205ac950",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-07T23:48:46Z",
+      "side": 1,
+      "message": "How many of these should run in one container?  Do we really upgrade and downgrade them simultaneously?",
+      "revId": "2843bcfbf5c252528c211a2db810d69c4f856464",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_4057bd26",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-07T23:48:46Z",
+      "side": 1,
+      "message": "... and OVS - and OVS and LB are compute/network not control, and arguably DHCP and L3 agents are also not control: they\u0027re providing services and consuming tenant traffic, which is subtly different.",
+      "revId": "2843bcfbf5c252528c211a2db810d69c4f856464",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_6054c121",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-07T23:48:46Z",
+      "side": 1,
+      "message": "OVS too.",
+      "revId": "2843bcfbf5c252528c211a2db810d69c4f856464",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_8030d508",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-07T23:48:46Z",
+      "side": 1,
+      "message": "bind-mounts alone don\u0027t require privilege.  And I think that\u0027s important, because there are lot of containers that have persistent data but wouldn\u0027t need to be privileged (DBs in particular).\n\nijw@iawells-0:~$ docker run --privileged\u003dfalse -t -i -v `pwd`/test:/mnt  ubuntu /bin/bash\nroot@11e94aed5e0d:/# ls -l /mnt/a\n-rw-rw-r-- 1 1001 1001 0 Feb  7 23:37 /mnt/a\nroot@11e94aed5e0d:/# exit\nijw@iawells-0:~$ docker inspect 11e94aed5e0d | fgrep -i privil\n        \"Privileged\": false,\nijw@iawells-0:~$\n\nI think we need to establish what needs to be privileged, and also keep that privilege down to a minimum set to do the job.  The less privilege something has the few side effects it is capable of causing and the easier it is to test it.",
+      "revId": "2843bcfbf5c252528c211a2db810d69c4f856464",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da86d52c_63192b79",
         "filename": "specs/containerize-openstack.rst",
         "patchSetId": 1
@@ -19,6 +155,23 @@
     },
     {
       "key": {
+        "uuid": "da86d52c_a035d9f8",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-07T23:48:46Z",
+      "side": 1,
+      "message": "We need a monitor to assassinate containers that appear to be running but aren\u0027t providing service.",
+      "revId": "2843bcfbf5c252528c211a2db810d69c4f856464",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da86d52c_433347f6",
         "filename": "specs/containerize-openstack.rst",
         "patchSetId": 1
@@ -30,6 +183,23 @@
       "writtenOn": "2015-02-07T23:26:48Z",
       "side": 1,
       "message": "Can we also add a section for serviceability. With the services running in containers where will the logs and other tracing/logging be saved. Will we mount the host directory eg /var/log to the container.",
+      "revId": "2843bcfbf5c252528c211a2db810d69c4f856464",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_c03acde6",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-07T23:48:46Z",
+      "side": 1,
+      "message": "Question: is containment supposed to address security or isolate components for assured independence of operation?  You should probably address that requirement discussion early on, and then you can say \u0027containment is not a security feature\u0027 here.",
       "revId": "2843bcfbf5c252528c211a2db810d69c4f856464",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
