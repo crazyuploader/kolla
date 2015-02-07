@@ -1,0 +1,238 @@
+..
+   This work is licensed under a Creative Commons Attribution 3.0 Unported
+ License.
+
+ http://creativecommons.org/licenses/by/3.0/legalcode
+
+======================
+Containerize OpenStack
+======================
+
+WHen upgrading or downgrading OpenStack, it is possible to use package based
+management or image-based management.  Containerizing OpenStack is meant to
+optimize image-based management of OpenStack.  Containerizing OpenStack
+solves a manageability and availability problem with the current state of the
+art deployment systems in OpenStack.
+
+Problem description
+===================
+
+Current state of the art deployment systems use either image based or package
+based upgrade.
+
+Image based upgrades are utilized by TripleO.  When TripleO updates a system,
+it re-images the system and reboots.  This results in significant loss of
+availability.  Further running VMs are shut down in the imaging process.
+However, image based systems offer atomicity, because all related software for
+a service is updated in one atomic action by reimaging the system.
+
+Older systems use package based upgrade.  Package based upgrades suffer from
+a non-atomic nature.  An update may update 1 or more RPM packages.  The update
+process could fail for any number of reasons, and there is no way to back
+out the existing changes.  Typically in an OpenStack deployment it is
+desireable to update a service that does one thing including it's dependencies
+as an atomic unit.  Package based upgrades do not offer atomicity.
+
+Clearly atomic updates are superior to package based updates in a running live
+system.  The downside of TripleO is it images the entire disk for the system
+rather then just the parts that compose the OpenStack deployment.
+
+To solve this problem, containers can be used to provide an image-based update
+approach which offers atomic upgrade of a running system with minimal
+interruption in service.  A rough prototype of compute upgrade [1] shows
+approximately a 10 second window of unavailability during a software update.
+The prototype keeps virtual machines running without interruption.
+
+Use cases
+---------
+1. Upgrade or Downgrade OpenStack deployments atomically.  End-user wants to
+   change the running software versions in her system to deploy a new upstream
+   release without interrupting service for significant periods.
+2. Upgrade OpenStack based by component.  End-user wants to upgrade her system
+   in small grained chunks to limit damage from a failed upgrade.
+3. Downgrade OpenStack based by component.  End-user experienced a failed
+   upgrade and wishes to downgrade to the last known good working version.
+
+
+Proposed change
+===============
+An OpenStack deployment based on containers are stored in a tree structure
+with each node representing a container set, and each leaf representing a
+container.
+
+The full properties of a container set:
+
+* A container set is composed of more container subsets or one or more
+  individual containers
+* A container set provides a single logical service
+* A container set is managed as a unit during startup, shutdown, and version
+* Each container set is launched together as one unit
+* A container set with subsets is launched as one unit including all subsets
+* A container set is not atomically managed
+* A container has a single responsibility
+* A container set provides appropriate hooks for high availability monitoring
+
+The full properties of a container:
+
+* A container is atomically managed
+* A container may be super-privileged when it needs significant access to the
+  host including:
+  * the network namespace of the host
+  * The UUID namespace of the host
+  * THe IPC namespace of the host
+  * Filesystem sharing of the host for persistent storage
+* A container may lack any privileges when it does not require significant
+  access to the host.
+* A container should include a check function for evaluating its own health.
+
+The top level container sets are composed of:
+
+* database control
+* messaging control
+* high availability control
+* OpenStack control
+* Openstack compute operation
+* OpenStack storage operation
+
+The various container sets are composed in more detail as follows:
+
+* Database control
+  * galera
+  * mariadb
+  * mongodb
+
+* Messaging control
+  * rabbitmq
+
+* High availability control
+  * Corosync
+  * Pacemaker
+  * HAProxy
+
+* OpenStack control
+  * keystone
+  * glance-controller
+    * glance-api
+    * glance-registry
+  * nova-controller
+    * nova-api
+    * nova-conductor
+    * nova-scheduler
+  * neutron-controller
+    * neutron-server
+  * neutron-agents
+    * dhcp
+    * l3
+    * metadata
+  * ceiloemter-controller
+    * ceilometer-alarm
+    * ceilometer-api
+    * ceilometer-base
+    * ceilometer-central
+    * ceilometer-collector
+    * ceilometer-notification
+  * heat-controller
+    * heat-api
+    * heat-engine
+
+* Openstack compute operation
+  * nova-compute
+  * nova-libvirt
+  * neutron-agents-linux-bridge
+  * neutron-agents-ovs
+
+* OpenStack storage operation
+  * Cinder
+  * Swift
+    * swift-account
+    * swift-base
+    * swift-container
+    * swift-object
+    * swift-proxy-server
+
+In order to achieve the results desired, we plan to permit super-privileged
+containers.  A super-privileged container is defined as any container launched
+with the --privileged=true flag to docker that:
+
+* bind-mounts specific securuity-crucial host operating system directories
+  with -v.  This includes nearly all directories in the filesystem except for
+  leaf directories with no other host openarting system use.
+* shares any namespace with the --ipc=host, --pid=host, or --net=host flags
+
+We will use the docker flag --restart=always to provide some measure of
+high availability for the individual containers and ensure they operate
+correctly as currently designed.
+
+A host tool will run and monitor the container's built-in check script via
+docker exec to validate the container is operational on a pre-configured timer.
+If the container does not pass its healthcheck operation, , it should be
+restarted.
+
+A small python or shell deploy tool will be created to launch a container
+set on a single node.  Even though the deploy script only executes on a
+single node, the containers will be designed to run multi-node and the
+deploy tool should take some form of information to allow it to operate
+multi-node.  The deploy tool should take a set of key/value pairs as inputs
+and convert them into inputs into the environment passed to Docker.  These
+key/value pairs could be a file or environment variables.
+
+The technique for launching the deploy script is not handled by Kolla.  This
+is a problem for a higher level deployment tool such as TripleO or Fuel to
+tackle.
+
+Logs from the individual containers will be retrievable in some consistent way.
+
+Security impact
+---------------
+
+Container usage with super-privileged mode may possibly impact security.  For
+example, when using --net=host mode and bind-mounting /run which is necessary
+for a compute node, it is possible that a compute breakout could corrupt the
+host operating system.
+
+To mitigate security concerns, solutions such as SELinux and AppArmor should
+be used where appropriate to contain the security privileges of the containers.
+
+Performance Impact
+------------------
+
+The upgrade or downgrade process changes from a multi-hour outtage to a 10
+second outage across the system.
+
+Implementation
+==============
+
+
+Assignee(s)
+-----------
+
+Primary assignee:
+
+kolla maintainers
+
+Work Items
+----------
+
+1. Container Sets
+2. Containers
+3. A minimal proof of concept single-node deployment tool
+4. A minimal proof of concept healthchecking tool
+
+Testing
+=======
+
+Functional tests will be implemented in the OpenStack check/gating system to
+automatically check that containers pass each container's functional tests
+stored in the project's repositories.
+
+Documentation Impact
+====================
+
+The documentation impact is unclear as this project is a proof of concept
+with no clear delivery consumer.
+
+
+References
+==========
+
+* [1] https://github.com/sdake/compute-upgrade
