@@ -124,6 +124,42 @@
     },
     {
       "key": {
+        "uuid": "da86d52c_3a62c8d8",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-02-09T19:54:25Z",
+      "side": 1,
+      "message": "See my comment above about the concept of individual mysql server containers for each service. If we bindmount to the host, we need a way to snapshot the data before upgrading. Is this more easily done by creating a data container or LVM snapshotting on the host?",
+      "parentUuid": "da86d52c_f4d5aeb7",
+      "revId": "8f2fbfdf044d074341e262487e7ac17e4c81c235",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_ba86bdd9",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-02-09T19:54:25Z",
+      "side": 1,
+      "message": "I was thinking more rolling back the configuration, but you bring up a good point with the database. If we take the service out of service before switching to the new container, the database scheme for that service could get upgraded. In your experience, does a schema upgrade cause problems if we need to revert the service back to the previous version?\n\nIf so, what about the thought of each service having it\u0027s own mysql server? Micro databases for micro services. Backend the mysql data directory to an LVM volume and snapshot before upgrading the associated service. Another option is to use Docker data containers for the mysql data vol.",
+      "parentUuid": "da86d52c_470ed835",
+      "revId": "8f2fbfdf044d074341e262487e7ac17e4c81c235",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da86d52c_ff43e369",
         "filename": "specs/containerize-openstack.rst",
         "patchSetId": 3
