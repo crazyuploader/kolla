@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "da86d52c_f4d5aeb7",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-02-09T17:49:58Z",
+      "side": 1,
+      "message": "The plan is to put the database in a container and bindmount /var/lib/mysql.",
+      "parentUuid": "da86d52c_01e763e5",
+      "revId": "8f2fbfdf044d074341e262487e7ac17e4c81c235",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da86d52c_ff43e369",
         "filename": "specs/containerize-openstack.rst",
         "patchSetId": 3
@@ -100,6 +118,24 @@
       "writtenOn": "2015-02-09T07:50:40Z",
       "side": 1,
       "message": "I have never been a fan of organizing based on node name, i.e Compute, Storage, etc.. Different deployments organize services differently and naming based on node types implies a common understanding of services running on the node. I prefer to organize by top-level service, i.e. Neutron, Nova, etc..",
+      "revId": "8f2fbfdf044d074341e262487e7ac17e4c81c235",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_f4aa0e19",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-02-09T17:49:58Z",
+      "side": 1,
+      "message": "I suspect we can do both to permit our tools to operate in a way that is natural to us.",
+      "parentUuid": "da86d52c_ff43e369",
       "revId": "8f2fbfdf044d074341e262487e7ac17e4c81c235",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -153,6 +189,24 @@
       "side": 1,
       "message": "Has the PID 1 problem that containers present as described here: http://blog.phusion.nl/2015/01/20/docker-and-the-pid-1-zombie-reaping-problem/ been solved? I believe I heard that docker was going to handle this in the future, but hasn\u0027t yet.",
       "parentUuid": "da86d52c_477338b1",
+      "revId": "8f2fbfdf044d074341e262487e7ac17e4c81c235",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_3453c63a",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-02-09T17:49:58Z",
+      "side": 1,
+      "message": "It is not handled by docker (yet).  It is a bit of a problem but could be solved with that small python script the phusion people produce.\n\nFor compute, we don\u0027t want to use their script, since systemd takes care of reaping processes with --pid\u003dhost docker option.",
+      "parentUuid": "da86d52c_318bd869",
       "revId": "8f2fbfdf044d074341e262487e7ac17e4c81c235",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -240,6 +294,24 @@
       "writtenOn": "2015-02-09T17:26:39Z",
       "side": 1,
       "message": "Perhaps including the cloudwatch server would be good too (not done in kolla yet).",
+      "revId": "8f2fbfdf044d074341e262487e7ac17e4c81c235",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_d476ead7",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-02-09T17:49:58Z",
+      "side": 1,
+      "message": "can you doublecheck that hasn\u0027t been obsoleted by ceilometer?",
+      "parentUuid": "da86d52c_11adf488",
       "revId": "8f2fbfdf044d074341e262487e7ac17e4c81c235",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
