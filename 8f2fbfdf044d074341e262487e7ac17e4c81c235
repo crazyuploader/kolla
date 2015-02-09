@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da86d52c_7fa9b323",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-02-09T07:50:40Z",
+      "side": 1,
+      "message": "Instead of downgrade, what do you think about using the term rollback? I think of rollback, because we will not only downgrade to the service\u0027s previous package version, but also rollback configuration file contents, etc..",
+      "revId": "8f2fbfdf044d074341e262487e7ac17e4c81c235",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_ff43e369",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-02-09T07:50:40Z",
+      "side": 1,
+      "message": "I have never been a fan of organizing based on node name, i.e Compute, Storage, etc.. Different deployments organize services differently and naming based on node types implies a common understanding of services running on the node. I prefer to organize by top-level service, i.e. Neutron, Nova, etc..",
+      "revId": "8f2fbfdf044d074341e262487e7ac17e4c81c235",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_3a12e958",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-02-09T07:50:40Z",
+      "side": 1,
+      "message": "I\u0027m confused on this one. Shouldn\u0027t we do 1 container per service (micro service approach) and a container set represents a group of co-located services?",
+      "revId": "8f2fbfdf044d074341e262487e7ac17e4c81c235",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_1f40b755",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-02-09T07:50:40Z",
+      "side": 1,
+      "message": "Since this is a container and not a container set, should it go in the section below?",
+      "revId": "8f2fbfdf044d074341e262487e7ac17e4c81c235",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_7a8f0176",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-02-09T07:50:40Z",
+      "side": 1,
+      "message": "Many deployments run the Neutron dhcp/l3 agents on Compute Nodes instead of controller nodes. This way controllers do not sit within the data path.",
+      "revId": "8f2fbfdf044d074341e262487e7ac17e4c81c235",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_fadcd148",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-02-09T07:50:40Z",
+      "side": 1,
+      "message": "Since we are talking about multiple hosts, should we consider including Swarm:\n\nhttps://github.com/docker/swarm\n\nWork is being done in Magnum to update the heat template for Swarm support:\n\nhttps://review.openstack.org/#/c/153671/",
+      "revId": "8f2fbfdf044d074341e262487e7ac17e4c81c235",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
