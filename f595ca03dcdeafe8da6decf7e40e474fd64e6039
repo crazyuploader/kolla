@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "da86d52c_d4bdf403",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 9352
+      },
+      "writtenOn": "2015-02-10T03:25:43Z",
+      "side": 1,
+      "message": "s/Older/Other/",
+      "revId": "f595ca03dcdeafe8da6decf7e40e474fd64e6039",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_b445e016",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 9352
+      },
+      "writtenOn": "2015-02-10T03:25:43Z",
+      "side": 1,
+      "message": "Suggestion:\n\"Package based upgrades do not offer atomicity when multiple services are colocated on a single node\"",
+      "revId": "f595ca03dcdeafe8da6decf7e40e474fd64e6039",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da86d52c_081bf1ca",
         "filename": "specs/containerize-openstack.rst",
         "patchSetId": 4
@@ -30,6 +64,57 @@
       "writtenOn": "2015-02-10T01:02:28Z",
       "side": 1,
       "message": "^ remove \u0027system\u0027",
+      "revId": "f595ca03dcdeafe8da6decf7e40e474fd64e6039",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_b4c40042",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 9352
+      },
+      "writtenOn": "2015-02-10T03:25:43Z",
+      "side": 1,
+      "message": "I think there are legions of people doing package based updates today who would argue that this point is not \"clear\". I\u0027m not sure of the value in this paragraph. The \"con\" of the image being an entire disk could just be added to the first paragraph that already talks about image based updates.",
+      "revId": "f595ca03dcdeafe8da6decf7e40e474fd64e6039",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_7ea50203",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 9352
+      },
+      "writtenOn": "2015-02-10T03:25:43Z",
+      "side": 1,
+      "message": "re: \"A host tool...\" and \"A small python or shell deploy tool..\"\nI think those are outside of the scope of Kolla. Perhaps this is a bigger discussion but I think Kolla should have two very specific goals (in line with what I believe it does today):\n\n1) produce containers hosting OpenStack services which *where possible* can be run using selected container orchestration tools e.g. \neither on single nodes: e.g. list of docker run commands, http://www.fig.sh/ , https://github.com/michaelsauter/crane\nor on multiple nodes: e.g. Kubernetes, Apache Mesos + Marathon\n[Note: *where possible* is important above. Just because K8s doesn\u0027t support super privileged containers doesn\u0027t mean we can\u0027t build containers that rely on it, given its necessary to support the full lifecycle for nova-compute for example]\n\n2) supply the *meta data* necessary to run those containers using any of those selected container orchestration tools. So far that has mostly meant K8s metadata.\n\nI believe it is the responsibility of the container orchestration tools to provide such things as container HA. If there is a need to write a better orchestration tool or augment an existing one (e.g. add support to fig for calling in-container health scripts) than we should do that, just not as part of the Kolla project. If we don\u0027t draw these distinctions then this could be a slippery slope into turning Kolla into another container orchestration tool.\n\nNote: I think the contents of kolla/tools represent a good level of automation/orchestration for kolla i.e. *small* wrapper scripts around existing tools i.e. docker/K8s.",
+      "revId": "f595ca03dcdeafe8da6decf7e40e474fd64e6039",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_7e58a2fa",
+        "filename": "specs/containerize-openstack.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 9352
+      },
+      "writtenOn": "2015-02-10T03:25:43Z",
+      "side": 1,
+      "message": "See point above, I think we should be supplying metadata to existing tools or enhancing those tools, not creating new ones.",
       "revId": "f595ca03dcdeafe8da6decf7e40e474fd64e6039",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
