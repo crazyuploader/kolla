@@ -1,4 +1,4 @@
-FROM kollaglue/fedora-rdo-base
+FROM %%KOLLA_BASE%%base
 MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
 RUN mkdir -p /opt/kolla
