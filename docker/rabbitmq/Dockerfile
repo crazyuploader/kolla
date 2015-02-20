@@ -1,4 +1,4 @@
-FROM kollaglue/fedora-rdo-base
+FROM %%KOLLA_BASE%%base
 MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
 RUN yum -y install rabbitmq-server; yum clean all
