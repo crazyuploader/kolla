@@ -12,7 +12,7 @@ When upgrading or downgrading OpenStack, it is possible to use package based
 management or image-based management.  Containerizing OpenStack is meant to
 optimize image-based management of OpenStack.  Containerizing OpenStack
 solves a manageability and availability problem with the current state of the
-art deployment systems in OpenStack.
+art deployment systems in OpenStack..
 
 Problem description
 ===================
