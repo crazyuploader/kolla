@@ -72,7 +72,7 @@ function init_image {
     local base_image=$(cat $img_dir/Dockerfile | gawk 'match($0, /^\s*FROM\s+(\S+)/, matches) {print matches[1]}' )
 
     img_dirs[$image]=$img_dir
-    dependency[$image]=$base_image
+    dependency[$image]=${base_image#*/}
 
     # Restore defaults to minimize risk of side effects
     set_defaults
