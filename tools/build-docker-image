@@ -75,7 +75,6 @@ fi
 
 IMAGE="${PREFIX}${IMGDIR##*/}"
 FULLIMAGE="${NAMESPACE}/${IMAGE}${TAG:+:${TAG}}"
-
 cat <<EOF
 ======================================================================
 $FULLIMAGE
@@ -88,8 +87,11 @@ if [ "$MODE" = "release" ]; then
     echo
 fi
 
+# Customize files for multios
 TMPDIR=$(mktemp -d /tmp/output.XXXXXXXXXX)
 cp -aL $IMGDIR/* $TMPDIR
+sed -i "s/fedora-rdo-/${PREFIX}/g" $TMPDIR/Dockerfile
+sed -i "s/kollaglue/${NAMESPACE}/g" $TMPDIR/Dockerfile
 
 if ! docker build ${BUILDFLAGS} -t "$FULLIMAGE" $TMPDIR; then
     echo "ERROR: failed to build $FULLIMAGE"
