@@ -2,8 +2,6 @@ FROM kollaglue/fedora-rdo-base
 MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
 #Install required packages
-RUN yum -y install dnf dnf-plugins-core; yum clean all
-RUN dnf copr enable -y larsks/crux
 RUN yum install -y openstack-keystone \
 	openstack-utils \
 	mariadb \
