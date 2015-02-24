@@ -41,6 +41,7 @@ function requires_build {
     # - it has instructions to build the image
     # - it hasn't been processed yet
     # - its dependency was rebuilt or its build instruction was modified
+
     [[ ${img_dirs[$image]} && -z ${status[$image]} ]] && \
         ([[ ${status[$dep]} == "rebuilt" ]] || has_changed $image)
 }
@@ -64,11 +65,15 @@ function init_image {
     local img_dir=$1
 
     set_defaults
-    [ -f $TOPDIR/.buildconf ]  && . $TOPDIR/.buildconf
     [ -f $img_dir/.buildconf ] && . $img_dir/.buildconf
     [ -n $FORCE_NAMESPACE ]    && NAMESPACE=$FORCE_NAMESPACE
 
     local image="${NAMESPACE:+${NAMESPACE}/}${PREFIX}${img_dir##*/}"
+
+    # Hack to strip off extra stuff put on by the build scripts
+    image=${image//centos-rdo-centos-rdo/centos-rdo}
+    image=${image//fedora-rdo-fedora-rdo/fedora-rdo}
+
     local base_image=$(cat $img_dir/Dockerfile | gawk 'match($0, /^\s*FROM\s+(\S+)/, matches) {print matches[1]}' )
 
     img_dirs[$image]=$img_dir
@@ -160,6 +165,30 @@ while :; do
     esac
 
     shift
+done
+
+
+# create a git tree for the single build script to work from
+# based upon the full contents of the curent git tree. 
+[ -f $TOPDIR/.buildconf ]  && . $TOPDIR/.buildconf
+
+TMPDIR=$(mktemp -d /tmp/output.XXXXXXXXXX)
+git init $TMPDIR
+cp $TOPDIR/.buildconf $TMPDIR
+cp -aL $DOCKERDIR $TMPDIR
+pushd $TMPDIR
+git add $TMPDIR/*
+git commit -a -m build
+popd
+TOPDIR=$TMPDIR
+DOCKERDIR=$TMPDIR/docker
+
+info "Building from $DOCKERDIR"
+
+# replace namespace and prefix with proper values depending on .buildconf
+for dockerfile in $(find $DOCKERDIR -name Dockerfile); do
+    sed -i "s/fedora-rdo-/$PREFIX/g" $dockerfile
+    sed -i "s/kollaglue/$NAMESPACE/g" $dockerfile
 done
 
 # Do a first pass to find images to build and their dependencies
