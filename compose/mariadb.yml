@@ -1,0 +1,21 @@
+MariaDbData:
+  image: kollaglue/fedora-rdo-mariadb-data
+  name: mariadb-data
+  restart: always
+  volumes:
+    - /var/lib/mysql
+    - /var/log/mariadb
+  net: "host"
+  privileged: true
+MariaDbApp:
+  image: kollaglue/fedora-rdo-mariadb
+  name: mariadb-app
+  restart: always
+  volumes_from:
+    - MariaDbData
+  net: "host"
+  privileged: true
+  ports:
+    - "3306:3306"
+  env_file:
+    - openstack.env
