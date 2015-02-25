@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba7be1f8_bec2ca82",
+        "filename": "tools/build-all-docker-images",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-02-25T05:52:03Z",
+      "side": 0,
+      "message": "This line should be restored. It ensures the correct environment variables are set when working an an image.\n\nLet\u0027s imagine a top level .buildconf that sets NAMESPACE to foo, image A that has a .buildconf in its image dir containing NAMESPACE\u003dbar, and image B that has no specific .buildconf (thus using the top-level one).\n\nNow, without this line, if I build image B after image A, the NAMESPACE remains \"bar\" which is wrong. Sourcing the top-level .buildconf restores it to \"foo\".",
+      "revId": "fb300581226f75d2f13c282d41a4e4011972ffa0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
