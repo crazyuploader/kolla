@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "ba7be1f8_d2501f0d",
+        "filename": "tools/build-all-docker-images",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-02-26T02:34:00Z",
+      "side": 1,
+      "message": "build-docker-image uses git to find its TLD.  As a result, if there is no TLD (which happens in the new build system when run with this script) build-docker-image spits out a bunch of errors and does nothing.  This sanitizes the result so the build-docker-image tool has a TLD to work with.",
+      "parentUuid": "ba7be1f8_1b9768ed",
+      "revId": "8e853e5c2179e0657728cc09efe0ba592c208caf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba7be1f8_7b5dc478",
         "filename": "tools/build-all-docker-images",
         "patchSetId": 5
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "ba7be1f8_926147d5",
+        "filename": "tools/build-all-docker-images",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-02-26T02:34:00Z",
+      "side": 1,
+      "message": "It isn\u0027t possible to do there.  The next major code piece a few lines do\"Do a first pass to find images to build\" this encodes the namespace and distro into the dependency tree.",
+      "parentUuid": "ba7be1f8_7b5dc478",
+      "revId": "8e853e5c2179e0657728cc09efe0ba592c208caf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba7be1f8_fb1a94c4",
         "filename": "tools/build-docker-image",
         "patchSetId": 5
@@ -64,6 +100,24 @@
       "writtenOn": "2015-02-25T05:52:03Z",
       "side": 1,
       "message": "Instead of replacing common strings like \"fedora-rdo-\" or \"kollaglue\" from the Dockerfile, which can be dangerous, I\u0027d rather have a real unique string like you did before with %%KOLLABASE%% or use a small utility that convert a Dockerfile template to a Dockerfile like Lars suggested.",
+      "revId": "8e853e5c2179e0657728cc09efe0ba592c208caf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_127c7771",
+        "filename": "tools/build-docker-image",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-02-26T02:34:00Z",
+      "side": 1,
+      "message": "I prefer an out of tree build rather then changing all of the files in the tree.  The problem with changing all of the files in tree is git is then unusable during a building operation.  I will change everything to %%kOLLA_NAMESPACE%% and %%KOLLA_PREFIX%%.",
+      "parentUuid": "ba7be1f8_fb1a94c4",
       "revId": "8e853e5c2179e0657728cc09efe0ba592c208caf",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
