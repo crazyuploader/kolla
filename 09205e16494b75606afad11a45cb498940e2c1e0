@@ -33,6 +33,24 @@
       "revId": "09205e16494b75606afad11a45cb498940e2c1e0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_154a4f27",
+        "filename": "docker/mariadb/data/Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 9352
+      },
+      "writtenOn": "2015-02-27T15:57:13Z",
+      "side": 1,
+      "message": "A container has to do *something* when it\u0027s run, the CMD line here just gives it a default thing to do if a container is run from this image with no other arguments.\nYou don\u0027t *have* to specify CMD here but you are going to need to tell the container what to do somehow. Some options:\n-ENTRYPOINT in Dockerfile\n-specifying args in docker run command/fig.yml\n-specifying --entrypoint in docker run command/fig.yml\n-perhaps inheriting a default behaviour via the FROM image",
+      "parentUuid": "ba7be1f8_3994d0e7",
+      "revId": "09205e16494b75606afad11a45cb498940e2c1e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
