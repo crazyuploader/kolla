@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba7be1f8_80ac3537",
+        "filename": "docker/nova-base/config-nova.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-02-27T19:54:35Z",
+      "side": 1,
+      "message": "It would be nice to set reasonable defaults for flat and public interfaces. Typical deployment with use eth0 for flat and eth1 for public.",
+      "revId": "a35b236c3223d07d1c4aefad28d9d9a6bfd2760b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_c02b8d92",
+        "filename": "docker/nova-compute/nova-compute/Dockerfile",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-02-27T19:54:35Z",
+      "side": 1,
+      "message": "Does nova-compute use all 3 volume mounts or just /var/lib/nova? I think the other 2 volumes are used by libvirt. If so, then shouldn\u0027t those only reside in the libvirt container?",
+      "revId": "a35b236c3223d07d1c4aefad28d9d9a6bfd2760b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_d3fe0505",
+        "filename": "docker/nova-compute/nova-libvirt/Dockerfile",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-02-27T19:54:35Z",
+      "side": 1,
+      "message": "Does libvirt need the nova volume?",
+      "revId": "a35b236c3223d07d1c4aefad28d9d9a6bfd2760b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_931c8d6c",
+        "filename": "docker/nova-compute/nova-network/Dockerfile",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-02-27T19:54:35Z",
+      "side": 1,
+      "message": "Does nova-net the libvirt volume?",
+      "revId": "a35b236c3223d07d1c4aefad28d9d9a6bfd2760b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_80d7d5be",
+        "filename": "docker/nova-compute/nova-network/config-nova-network.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-02-27T19:54:35Z",
+      "side": 1,
+      "message": "1 too many /",
+      "revId": "a35b236c3223d07d1c4aefad28d9d9a6bfd2760b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
