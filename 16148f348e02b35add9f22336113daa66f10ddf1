@@ -1,0 +1,446 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba7be1f8_5da2269b",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "You may care to define your terms of \u0027package based\u0027 or \u0027image based\u0027.  I suspect you mean that the whole image is replaced as opposed to the content of that image being changed to reflect the upgrade, and if you wanted to bang home the advantages the obvious one is that a freshly installed v2 may not be the same as running a bunch of upgrade scripts on a previously running v1 (leaving you with many more scenarios to test to ensure correct operation).",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_3db572cd",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "typo",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_5dd066f7",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "Further + \u0027,\u0027",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_bdd7a2ec",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "... in the case of compute nodes only, presumably.  And this is addressable (though perhaps not actually addressed) with live migration.",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_20354946",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "\u0027its\u0027",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_bd45e2b4",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "... no guarantee that v2 fresh \u003d v1 + upgrade (per above) and I\u0027ve never seen anyone ever test for that.",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_7d228a02",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "Why is it better in terms of \u0027minimal interruption\u0027?  And (how) does it address the VM issue above?  Also, \u0027unavailability\u0027 has a funny meaning here.  If you\u0027re upgrading a compute node, you may be slightly delaying the time between a VM start request being accepted and a VM starting, but \u0027unavailability\u0027 is usually the case where the API cannot be made at all.",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_fdf2fa6d",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "The finer grade nature of containment (more and smaller services in more and simpler containers, giving simpler containers with less complex behaviour that can be more thoroughly tested) is also worth mentioning.  Not really an option for baremetal deployment as the number of hosts rockets, but OK for containers if the walls between them prevent side effects.",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_7dac4a36",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "... but not a mixture?",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_bd7de2b3",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "Meaning what precisely?  That its component containers can change version one by one?  And in the case that container versions are inconsistent, are we expecting normal operation?",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_3d401256",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "HA maintenance of a logical service is usually done by monitoring its constituent components, and not the service itself (e.g. in Heat / cloudscaling where you monitor individual VMs to ensure the service that the VMs implement remains active by replacing faulting ones).  Thus this should probably read \u0027Consistuents of a container set\u0027...",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_9d2e5ea4",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": ".. by replacement?  (i.e. kill and restart)",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_3d173253",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "Rollback increases the generation number?",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_e0fed104",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "Sharing the FS (in docker, via mounts) requires no container privilege.",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_002be582",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "This is a dangerous precedent to set.  There are cases where instrumenting a container with health checks is a good idea.  There are cases where testing the service a container is running using external probes is a good idea.  I don\u0027t know that we want to exclude either summarily.",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_a033f9f4",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "Since this requires both the DB and the messaging, why are they top level and not under this?",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_a06139d5",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "The definition below makes this rather clearer but I have to say the distinction in this list between \u0027network operation\u0027 and \u0027Openstack control plane\u0027 is lost.",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_e081714e",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "Galera is not a separate process from mysql/mariadb and is unlikely to be in separate containers.  I would argue \u0027an HA, fault tolerant SQL database\u0027 would be a better definiton.",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_40cf9db0",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "Two containers, or one container (plus more copies for hardware redundancy)?  Perhaps again better declared in terms of function than implementation.",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_c0ff0da9",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "There\u0027s a Nova metadata service in a Neutron-based setup?",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_003125a2",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "... and the dataplanes (LB, FW, L3, L2, DHCP, metadata)?  And what happened to VPNs?",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_e0b971ed",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "Cinder backend(s)?  You\u0027ve included the swift API and backend, but only the Cinder API.",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_c0c46d61",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "If a directory is critical to host operation, why would you give it to many containers to corrupt?  Isn\u0027t it better to keep the host isolated from the container(s) and the containers isolated from each other to limit the problems that bugs cause?",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_a075b933",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "... or simply exported from the container to a single log server, which makes a lot more sense when containers are largely expendable and probably shouldn\u0027t all have persistent storage.",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_80c6f547",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "Seems that containerisation is not done for security but for software isolation reasons.  That being the case you\u0027d be better off stating that earlier as opposed to having to put this hedge in here.\n\nPrivilege reduces isolation and that\u0027s a trade-off - one privileged container can have untoward and unexpected effects on the operation of other services on the system.  An unprivileged container may still manage that but the likelihood is significantly reduced which means that isolated tests of containers and services are more likely to give results that apply to a system where they\u0027re brought together.",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_00e205d5",
+        "filename": "specs/openstack-in-containers-take-2.spec",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 3217
+      },
+      "writtenOn": "2015-02-27T19:51:48Z",
+      "side": 1,
+      "message": "Define \u0027outage\u0027.",
+      "revId": "16148f348e02b35add9f22336113daa66f10ddf1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
