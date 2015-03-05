@@ -19,6 +19,108 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_03e2ddd4",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 9352
+      },
+      "writtenOn": "2015-03-05T23:28:51Z",
+      "side": 1,
+      "message": "Would this be better named KEYSTONE_UNIX_USER? To differentiate it from a user kept in keystone\u0027s own store?",
+      "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_6d939a4f",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 9352
+      },
+      "writtenOn": "2015-03-05T23:28:51Z",
+      "side": 1,
+      "message": "Token !\u003d Password so I think its confusing to default them to the same thing.\nHow about:\n\n${KEYSTONE_ADMIN_TOKEN:\u003d123456}",
+      "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_28141e4d",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 9352
+      },
+      "writtenOn": "2015-03-05T23:28:51Z",
+      "side": 1,
+      "message": "Should this env var be scoped to Keystone, or will the same one be used across all the containers?",
+      "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_ad167253",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 9352
+      },
+      "writtenOn": "2015-03-05T23:28:51Z",
+      "side": 1,
+      "message": "The user which will be created in keystone and the user used to access the database used be keystone are completely independent. I think defaulting them to the same thing is potentially confusing. If we want them to be the same lets just default both to \"keystone\".",
+      "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_88cd0a60",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 9352
+      },
+      "writtenOn": "2015-03-05T23:28:51Z",
+      "side": 1,
+      "message": "If mariadb is running in a different container than keystone then it will not be listening on $PUBLIC_IP right? This was basically the problem service-hosts.sh was trying to solve I believe. If we don\u0027t want to use that then I think we need something like:\n\n${MARIADB_SERVICE_HOST:\u003d$MARIADB_PORT_3306_TCP_ADDR}\n\nThis container will obviously need to be \"link\"ed to the mariadb one for this to work.",
+      "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_402dbd45",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 9352
+      },
+      "writtenOn": "2015-03-05T23:28:51Z",
+      "side": 1,
+      "message": "Again these two items are independent. I think defaulting them to be the same could cause confusion by implying some coupling which just isn\u0027t there. Let just pick a password e.g. \"keydbpwd\" and use that as the default.",
+      "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_4c598659",
         "filename": "docker/keystone/start.sh",
         "patchSetId": 3
@@ -30,6 +132,40 @@
       "writtenOn": "2015-03-05T13:48:30Z",
       "side": 1,
       "message": "Back up the  \"  to get rid of the extra line",
+      "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_0331fda1",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 9352
+      },
+      "writtenOn": "2015-03-05T23:28:51Z",
+      "side": 1,
+      "message": "Why are we parameterizing the unix user but not the group? I vote for not parameterizing the user here, since we\u0027re not using it below. Do we have a specific use case for this parameterization? Perhaps it can come in a later patch?",
+      "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_83f40d88",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 9352
+      },
+      "writtenOn": "2015-03-05T23:28:51Z",
+      "side": 1,
+      "message": "Using ADMIN_TENANT_NAME for both the tenant name and the user name doesn\u0027t seem right, maybe we need another variable? e.g. ADMIN_USER_NAME",
       "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
