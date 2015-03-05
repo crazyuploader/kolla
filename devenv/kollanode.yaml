@@ -156,6 +156,10 @@ resources:
             systemctl enable ntpd
             systemctl start ntpd
 
+            # kolla source
+            mkdir -p /opt/kolla
+            git clone https://github.com/stackforge/kolla /opt/kolla
+
             # Directory where the fig container reads yaml files
             mkdir -p /opt/docker-compose
 
@@ -167,13 +171,23 @@ resources:
                 RABBITMQ_NODENAME: rabbit01
                 RABBITMQ_USER: rabbit
                 RABBITMQ_PASS: password
-              net: "host"
               ports:
                 - "5672:5672"
                 - "15672:15672"
                 - "4369:4369"
                 - "25672:25672"
               privileged: true
+            testenv:
+              image: kollaglue/fedora-rdo-testenv:d79eb60
+              environment:
+                RABBITMQ_NODENAME: rabbit01
+                RABBITMQ_USER: rabbit
+                RABBITMQ_PASS: password
+                RABBITMQ_MGMT_PORT: 15672
+            links:
+              - rabbitmq
+            volumes:
+              - /opt/kolla/tests:/tests
             EOF
 
             # Pull the fig image
