@@ -5,5 +5,6 @@ VOLUME /var/lib/glance
 
 ADD ./start.sh /start.sh
 ADD ./check.sh /check.sh
+ADD ./wait_for /wait_for
 
 CMD ["/start.sh"]
