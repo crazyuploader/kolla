@@ -1,4 +1,4 @@
-FROM fedora:20
+FROM fedora
 MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
 # Set up repositories
