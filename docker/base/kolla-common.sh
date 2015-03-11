@@ -19,6 +19,41 @@ check_required_vars() {
     done
 }
 
+wait_for() {
+    LOOPS=${1:-""}
+    SLEEPTIME=${2:-""}
+    FAIL_MATCH_OUTPUT=${FAIL_MATCH_OUTPUT:-""}
+    SUCCESSFUL_MATCH_OUTPUT=${SUCCESSFUL_MATCH_OUTPUT:-""}
+    shift 2 || true
+    COMMAND="$@"
+
+    if [ -z "$LOOPS" -o -z "$SLEEPTIME" -o -z "$COMMAND" ]; then
+	show_options
+    fi
+
+    i=0
+    while [ $i -lt $LOOPS ]; do
+	i=$((i + 1))
+	STATUS=0
+	OUTPUT=$(eval $COMMAND 2>&1) || STATUS=$?
+	if [[ -n "$SUCCESSFUL_MATCH_OUTPUT" ]] \
+            && [[ $OUTPUT =~ $SUCCESSFUL_MATCH_OUTPUT ]]; then
+            exit 0
+	elif [[ -n "$FAIL_MATCH_OUTPUT" ]] \
+            && [[ $OUTPUT =~ $FAIL_MATCH_OUTPUT ]]; then
+            echo "Command output matched '$FAIL_MATCH_OUTPUT'. Exiting..."
+            exit 1
+	elif [[ -z "$SUCCESSFUL_MATCH_OUTPUT" ]] && [[ $STATUS -eq 0 ]]; then
+            exit 0
+	fi
+	sleep $SLEEPTIME
+    done
+    SECONDS=$((LOOPS * SLEEPTIME))
+    printf 'Timing out after %d seconds:\nCOMMAND=%s\nOUTPUT=%s\n' \
+	"$SECONDS" "$COMMAND" "$OUTPUT"
+    exit 1
+}
+
 # Exit unless we receive a successful response from corresponding OpenStack
 # service.
 check_for_os_service() {
