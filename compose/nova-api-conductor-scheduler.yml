@@ -1,0 +1,23 @@
+novaconductor:
+  image: kollaglue/fedora-rdo-nova-conductor:latest
+  name: nova-conductor
+  net: "host"
+  env_file:
+   - openstack.env
+
+# Unfortunately nova api needs to be privileged as it wants to run
+# a firewall command.
+novaapi:
+  image: kollaglue/fedora-rdo-nova-api:latest
+  name: nova-api
+  privileged: True
+  net: "host"
+  env_file:
+   - openstack.env
+
+novascheduler:
+  image: kollaglue/fedora-rdo-nova-scheduler:latest
+  name: nova-scheduler
+  net: "host"
+  env_file:
+   - openstack.env
