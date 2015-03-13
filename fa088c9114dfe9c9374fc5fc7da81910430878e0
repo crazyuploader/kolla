@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_8e2dcd48",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-03-13T17:04:43Z",
+      "side": 1,
+      "message": "I have not seen other projcts reference this user account as KEYSTONE_UNIX_USER. I think KEYSTONE_UNIX_USER would casue confusion. The account is associated to the keystone service. We could use KEYSTONE_SERVICE_USER. Other projects simply use the KEYSTONE_USER and I thought it would be a good idea to have consistency across projects so it simplifies adoption:\n\nhttps://github.com/stackforge/puppet-keystone",
+      "parentUuid": "9a80dd14_03e2ddd4",
+      "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_6d939a4f",
         "filename": "docker/keystone/start.sh",
         "patchSetId": 3
@@ -81,6 +99,24 @@
       "writtenOn": "2015-03-05T23:28:51Z",
       "side": 1,
       "message": "Token !\u003d Password so I think its confusing to default them to the same thing.\nHow about:\n\n${KEYSTONE_ADMIN_TOKEN:\u003d123456}",
+      "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_ce7fc515",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-03-13T17:04:43Z",
+      "side": 1,
+      "message": "I changed the default from KEYSTONE_ADMIN_PASSWORD to changeme",
+      "parentUuid": "9a80dd14_6d939a4f",
       "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -104,6 +140,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_4e1d95bd",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-03-13T17:04:43Z",
+      "side": 1,
+      "message": "After setting-up the primary cluster node in an HA deployment, additional nodes should not sync the db. Instead of using an obscure VAR such as PRIMARY_NODE, etc.. I thought it would be best to expose the actual function. Most services have to sync the DB initially, so most services will need this VAR and associated functionality in HA deployments.",
+      "parentUuid": "9a80dd14_28141e4d",
+      "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_ad167253",
         "filename": "docker/keystone/start.sh",
         "patchSetId": 3
@@ -121,6 +175,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_ee5c897f",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-03-13T17:04:43Z",
+      "side": 1,
+      "message": "Most deployments I have been involved in have used the same username for both. However, I will change to avoid any possible confusion.",
+      "parentUuid": "9a80dd14_ad167253",
+      "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_88cd0a60",
         "filename": "docker/keystone/start.sh",
         "patchSetId": 3
@@ -132,6 +204,24 @@
       "writtenOn": "2015-03-05T23:28:51Z",
       "side": 1,
       "message": "If mariadb is running in a different container than keystone then it will not be listening on $PUBLIC_IP right? This was basically the problem service-hosts.sh was trying to solve I believe. If we don\u0027t want to use that then I think we need something like:\n\n${MARIADB_SERVICE_HOST:\u003d$MARIADB_PORT_3306_TCP_ADDR}\n\nThis container will obviously need to be \"link\"ed to the mariadb one for this to work.",
+      "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_d9430d11",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-03-13T17:04:43Z",
+      "side": 1,
+      "message": "The mariadb container set will be bound to the PUBLIC_IP by default:\n\nhttps://review.openstack.org/#/c/159004/3/docker/mariadb/app/config-mysql.sh\n\nI used PUBLIC_IP instead of the normal default of 127.0.0.1 since that default does not make sense in a micro service containerized world. Since we are using netns sharing, we could get away with binding to the loopback address. However, I feel that some operators will not want to use SPC\u0027s and we need to prepare ourselves for this.",
+      "parentUuid": "9a80dd14_88cd0a60",
       "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -172,6 +262,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_f9e7f10f",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-03-13T17:04:43Z",
+      "side": 1,
+      "message": "I think it may be wrapping due to line length.",
+      "parentUuid": "9a80dd14_4c598659",
+      "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_0331fda1",
         "filename": "docker/keystone/start.sh",
         "patchSetId": 3
@@ -189,6 +297,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_9f95f534",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-03-13T17:04:43Z",
+      "side": 1,
+      "message": "Thanks for making me look into this further. The pki_setup docs seem a bit incomplete:\n\nhttp://docs.openstack.org/admin-guide-cloud/content/certificates-for-pki.html\n\nWhat I have gathered, is that this is the Linux username/password of the Keystone service. I will modify ${KEYSTONE_USER} to keystone since these params should not be changed by the deployer.",
+      "parentUuid": "9a80dd14_0331fda1",
+      "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_83f40d88",
         "filename": "docker/keystone/start.sh",
         "patchSetId": 3
@@ -200,6 +326,24 @@
       "writtenOn": "2015-03-05T23:28:51Z",
       "side": 1,
       "message": "Using ADMIN_TENANT_NAME for both the tenant name and the user name doesn\u0027t seem right, maybe we need another variable? e.g. ADMIN_USER_NAME",
+      "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_1f6bc51e",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-03-13T17:04:43Z",
+      "side": 1,
+      "message": "Changing username from ADMIN_TENANT to KEYSTONE_USER. Thanks.",
+      "parentUuid": "9a80dd14_83f40d88",
       "revId": "fa088c9114dfe9c9374fc5fc7da81910430878e0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
