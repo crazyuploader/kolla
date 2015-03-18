@@ -7,7 +7,7 @@ compose directory.
 To start, setup your environment variables.
 
     $ cd kolla
-    $ ./tools/genenv.sh
+    $ ./compose/genenv.sh
 
 The `genenv.sh` script will create an openstack.env file
 and an openrc file in your current directory. The openstack.env
