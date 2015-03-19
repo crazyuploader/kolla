@@ -10,7 +10,7 @@
 setenforce permissive
 
 # This directory is shared with the host to allow qemu instance
-# configs to remain accross restarts.  This is needed in the event libvirt
+# configs to remain across restarts.  This is needed in the event libvirt
 # is not installed in the system.
 mkdir -p /etc/libvirt/qemu
 
@@ -45,7 +45,7 @@ docker-compose -f nova-compute-network.yml up -d
 IMAGE_URL=http://download.cirros-cloud.net/0.3.3/
 IMAGE=cirros-0.3.3-x86_64-disk.img
 if ! [ -f "$IMAGE" ]; then
-    curl -o $IMAGE $IMAGE_URL/$IMAGE
+    wget $IMAGE_URL/$IMAGE
 fi
 
 until keystone user-list | grep glance
@@ -54,13 +54,9 @@ do
     sleep 2
 done
 
-sleep 3
-
-echo Creating glance image.
-glance image-create --name cirros --is-public false --disk-format qcow2 --container-format bare --file $IMAGE
-
 echo Example usage:
 echo
+echo glance image-create --name cirros --is-public true --disk-format qcow2 --container-format bare --file $IMAGE
 echo nova secgroup-add-rule default tcp 22 22 0.0.0.0/0
 echo nova secgroup-add-rule default icmp -1 -1 0.0.0.0/0
 echo nova network-create vmnet --fixed-range-v4=10.0.0.0/24 --bridge=br100 --multi-host=T
