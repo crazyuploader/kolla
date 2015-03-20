@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a80dd14_a51aa26c",
+        "filename": "compose/mariadb.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-03-20T01:25:18Z",
+      "side": 1,
+      "message": "i\u0027d rather not bindmount logging at this point.  We can possibly tackle that in milestone 4 by bindmounting in /var/lib/kolla/log or something similar.",
+      "revId": "bdbc3fb7e9b1e7093f239a1ed14112c77bbeef19",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_85367ee5",
+        "filename": "compose/mariadb.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-03-20T01:25:18Z",
+      "side": 1,
+      "message": "you dont need a port forward when using net: host.  It just introduces an extra layer of network memcpy that is unnecessary because it involves the docker proxy server.",
+      "revId": "bdbc3fb7e9b1e7093f239a1ed14112c77bbeef19",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_05528e12",
+        "filename": "docker/mariadb-app/docker-entrypoint.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-03-20T01:25:18Z",
+      "side": 1,
+      "message": "all tabs should be spaces",
+      "revId": "bdbc3fb7e9b1e7093f239a1ed14112c77bbeef19",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_8564bee5",
+        "filename": "docker/mariadb-data/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-03-20T01:25:18Z",
+      "side": 1,
+      "message": "are you sure these mkdirs are necessary?  Since this is just a data volume, won\u0027t it come from the main container\u0027s bindmount?",
+      "revId": "bdbc3fb7e9b1e7093f239a1ed14112c77bbeef19",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
