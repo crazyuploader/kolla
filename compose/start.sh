@@ -47,6 +47,9 @@ docker-compose -f nova-api-conductor-scheduler.yml up -d
 echo Starting nova compute with nova networking.
 docker-compose -f nova-compute-network.yml up -d
 
+echo Starting heat.
+docker-compose -f heat-api-engine.yml up -d
+
 IMAGE_URL=http://download.cirros-cloud.net/0.3.3/
 IMAGE=cirros-0.3.3-x86_64-disk.img
 if ! [ -f "$IMAGE" ]; then
