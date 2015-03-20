@@ -104,14 +104,6 @@ crudini --set $cfg \
     driver \
     keystone.contrib.revoke.backends."${TOKEN_DRIVER}".Revoke
 
-# Setup the openrc auth file
-cat > /openrc <<EOF
-export OS_AUTH_URL=http://"${KEYSTONE_PUBLIC_SERVICE_HOST}":"${KEYSTONE_PUBLIC_SERVICE_PORT}/v"${KEYSTONE_API_VERSION}"
-export OS_USERNAME=admin
-export OS_PASSWORD=${KEYSTONE_ADMIN_PASSWORD}
-export OS_TENANT_NAME=${ADMIN_TENANT_NAME}
-EOF
-
 # Run PKI Setup script
 echo "Setting up PKI"
 /usr/bin/keystone-manage pki_setup --keystone-user keystone --keystone-group keystone
@@ -127,22 +119,29 @@ if [ "${INIT_DB}" == "true" ] ; then
   su -s /bin/sh -c "keystone-manage db_sync" keystone
 fi
 
+# Setup the openrc auth file
+cat > /openrc <<EOF
+export OS_AUTH_URL=http://${KEYSTONE_ADMIN_SERVICE_HOST}:${KEYSTONE_ADMIN_SERVICE_PORT}/v${KEYSTONE_API_VERSION}
+export OS_USERNAME=${KEYSTONE_USER}
+export OS_PASSWORD=${KEYSTONE_ADMIN_PASSWORD}
+export OS_TENANT_NAME=${ADMIN_TENANT_NAME}
+EOF
+
 # Start Keystone
 echo "Starting Keystone"
-/usr/bin/keystone-all &
-PID=$!
+/usr/bin/keystone-all
 
 # Export Keystone service environment variables
-export SERVICE_TOKEN="${KEYSTONE_ADMIN_TOKEN}"
-export SERVICE_ENDPOINT="http://${KEYSTONE_ADMIN_SERVICE_HOST}:${KEYSTONE_ADMIN_SERVICE_PORT}/v${KEYSTONE_API_VERSION}"
+export OS_SERVICE_TOKEN="${KEYSTONE_ADMIN_TOKEN}"
+export OS_SERVICE_ENDPOINT="http://${KEYSTONE_ADMIN_SERVICE_HOST}:${KEYSTONE_ADMIN_SERVICE_PORT}/v${KEYSTONE_API_VERSION}"
 
 # Check to make sure the service is running
 echo "Verifying Keystone is running"
-while ! curl -o /dev/null -s --fail ${SERVICE_ENDPOINT}; do
-    echo "waiting for Keystone @ ${SERVICE_ENDPOINT}"
+while ! curl -o /dev/null -s --fail ${OS_SERVICE_ENDPOINT}; do
+    echo "waiting for Keystone @ ${OS_SERVICE_ENDPOINT}"
     sleep 1;
 done
-echo "keystone is active @ ${SERVICE_ENDPOINT}"
+echo "keystone is active @ ${OS_SERVICE_ENDPOINT}"
 
 # Create Keystone tenant, user, role, service and endpoints
 echo "Creating Keystone tenant, user, role, service and endpoints"
@@ -157,18 +156,3 @@ crux endpoint-create --remove-all \
     -I "http://${KEYSTONE_PUBLIC_SERVICE_HOST}:${KEYSTONE_PUBLIC_SERVICE_PORT}/v${KEYSTONE_API_VERSION}" \
     -A "http://${KEYSTONE_ADMIN_SERVICE_HOST}:${KEYSTONE_ADMIN_SERVICE_PORT}/v${KEYSTONE_API_VERSION}" \
     -P "http://${KEYSTONE_PUBLIC_SERVICE_HOST}:${KEYSTONE_PUBLIC_SERVICE_PORT}/v${KEYSTONE_API_VERSION}"
-
-# Stop Keystone service
-echo "Stopping Keystone for changes to take effect."
-kill -TERM $PID
-
-# Check to make sure the service is stopped
-echo "Making sure the Keystone service is stopped."
-while curl -o /dev/null -s --fail ${SERVICE_ENDPOINT}; do
-    echo "waiting for keystone @ ${SERVICE_ENDPOINT} to exit"
-    sleep 1;
-done
-
-# Start Keystone again for final changes to take effect
-echo "Running keystone service."
-exec /usr/bin/keystone-all
