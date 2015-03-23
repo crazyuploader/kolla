@@ -81,6 +81,8 @@ all containers.  This allows a simple method of ensuring every type of node
     RABBITMQ_USER=<rabbit> - The RabbitMQ user name
     RABBIT_PASSWORD=<password> - The RabbitMQ password
     RABBIT_USERID=<rabbit> - The RabbitMQ user id on the host
+    HEAT_API_CFN_SERVICE_HOST=<IP> - The location of heat meta data
+
 
 
 ## Launching a container set
