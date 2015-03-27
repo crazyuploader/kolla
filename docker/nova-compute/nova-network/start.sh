@@ -2,6 +2,8 @@
 
 set -e
 
+modprobe ebtables
+
 . /opt/kolla/config-nova-network.sh
 
 # Start nova-network

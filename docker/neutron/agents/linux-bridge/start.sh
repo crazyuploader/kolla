@@ -2,6 +2,8 @@
 
 set -e
 
+modprobe ebtables
+
 . /opt/kolla/config-neutron.sh
 . /sudoers.sh
 
