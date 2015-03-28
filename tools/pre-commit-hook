@@ -41,4 +41,13 @@ echo "=== maintainer checks ==="
 
 ${TOPLEVEL}/tools/validate-all-maintainer.sh || RES=1
 
+echo "=== genenv checks ==="
+
+apt-get install iproute2
+${TOPLEVEL}/tools/genenv || RES=1
+
+echo "=== start checks ==="
+
+${TOPLEVEL}/tools/start || RES=1
+
 exit $RES
