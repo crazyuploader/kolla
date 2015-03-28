@@ -188,6 +188,12 @@ with the --privileged=true flag to docker that:
   leaf directories with no other host operating system use.
 * shares any namespace with the --ipc=host, --pid=host, or --net=host flags
 
+We will not use the Docker EXPOSE operation since all containers will use
+--net=host.  If EXPOSE functionality is desired, it can be added back by
+referencing the default list of OpenStack ports to each Dockerfile:
+
+    http://docs.openstack.org/trunk/config-reference/content/firewalls-default-ports.html
+
 We will use the docker flag --restart=always to provide some measure of
 high availability for the individual containers and ensure they operate
 correctly as currently designed.
