@@ -14,6 +14,7 @@ libvirt:
    volumes:
     - /run:/run
     - /sys/fs/cgroup:/sys/fs/cgroup
+    - /lib/modules:/lib/modules
    volumes_from:
     - computedata
 
@@ -28,6 +29,7 @@ novanetwork:
    volumes:
     - /run:/run
     - /sys/fs/cgroup:/sys/fs/cgroup
+    - /lib/modules:/lib/modules
    volumes_from:
     - computedata
 
@@ -42,5 +44,6 @@ novacompute:
    volumes:
     - /run:/run
     - /sys/fs/cgroup:/sys/fs/cgroup
+    - /lib/modules:/lib/modules
    volumes_from:
     - computedata
