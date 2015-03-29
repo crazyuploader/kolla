@@ -1,0 +1,10 @@
+neutronmetadataagent:
+  image: kollaglue/centos-rdo-metadata:latest
+  name: neutron-metadata-agent
+  net: "host"
+  restart: always
+  volumes:
+    - /var/lock/neutron:/var/lock/neutron
+    - /var/run/netns/:/var/run/netns/
+  env_file:
+   - openstack.env
