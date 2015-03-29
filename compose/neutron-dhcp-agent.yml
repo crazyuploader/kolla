@@ -1,0 +1,7 @@
+neutrondhcpagent:
+  image: kollaglue/centos-rdo-dhcp:latest
+  name: neutron-dhcp-agent
+  restart: always
+  net: "host"
+  env_file:
+   - openstack.env

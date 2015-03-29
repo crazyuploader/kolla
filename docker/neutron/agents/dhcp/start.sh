@@ -7,9 +7,9 @@ set -e
 
 : ${INTERFACE_DRIVER:=neutron.agent.linux.interface.BridgeInterfaceDriver}
 : ${DHCP_DRIVER:=neutron.agent.linux.dhcp.Dnsmasq}
-: ${USE_NAMESPACES:=false}
-
-check_required_vars VERBOSE_LOGGING DEBUG_LOGGING
+: ${USE_NAMESPACES:=true}
+: ${DELETE_NAMESPACES:=true}
+: ${DNSMASQ_CONFIG_FILE:=/etc/neutron/dnsmasq-neutron.conf}
 
 cfg=/etc/neutron/dhcp_agent.ini
 
@@ -34,6 +34,18 @@ crudini --set $cfg \
         DEFAULT \
         use_namespaces \
         "${USE_NAMESPACES}"
+crudini --set $cfg \
+        DEFAULT \
+        delete_namespaces \
+        "${DELETE_NAMESPACES}"
+crudini --set $cfg \
+        DEFAULT \
+        dnsmasq_config_file \
+        "${DNSMASQ_CONFIG_FILE}"
+
+cat > ${DNSMASQ_CONFIG_FILE} <<EOF
+dhcp-option-force=26,1454
+EOF
 
 # Start DHCP Agent
 exec /usr/bin/neutron-dhcp-agent
