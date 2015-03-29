@@ -163,7 +163,8 @@ resources:
 
             # Install Docker binaries
             # TODO Use pkg when API 1.18 is available
-            wget https://master.dockerproject.com/linux/amd64/docker-1.5.0-dev -O docker
+            curl https://fedorapeople.org/groups/heat/kolla/docker-1.6.0-rc2 -o docker-1.6.0-rc2
+            mv docker-1.6.0-rc2 docker
             chmod +x docker
             ./docker -d &
 
