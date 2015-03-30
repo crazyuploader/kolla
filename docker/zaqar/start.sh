@@ -13,8 +13,8 @@ check_required_vars ZAQAR_KEYSTONE_PASSWORD ZAQAR_SERVER_SERVICE_HOST \
                     PUBLIC_IP
 dump_vars
 
-#check_for_mongodb
-check_for_keystone
+#fail_unless_os_service_running mongodb
+fail_unless_os_service_running keystone
 
 cat > /openrc <<EOF
 export OS_AUTH_URL="http://${KEYSTONE_PUBLIC_SERVICE_HOST}:5000/v2.0"
