@@ -22,8 +22,5 @@ crudini --set $cfg \
         physical_interface_mappings \
         "${NEUTRON_FLAT_NETWORK_NAME}:${NEUTRON_FLAT_NETWORK_INTERFACE}"
 
-#Initialization scripts expect a symbolic link
-/usr/bin/ln -s /etc/neutron/plugins/ml2/ml2_conf.ini /etc/neutron/plugin.ini
-
 # Start the linux bridge agent.
-exec /usr/bin/neutron-linuxbridge-agent
+exec /usr/bin/neutron-linuxbridge-agent --config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugins/ml2/ml2_conf.ini
