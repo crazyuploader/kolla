@@ -33,6 +33,15 @@ $ cd ./kolla/ansible
 $ ansible-playbook -i inventory/all-in-one site.yml
 ```
 
+To run the playbooks for only a particular service, you can us ansible tags.
+Multiple tags may be specified, and order is still determined by the playbooks.
+
+```
+$ cd ./kolla/ansible
+$ ansible-playbook -i inventory/all-in-one site.yml --tags message-broker
+$ ansible-playbook -i inventory/all-in-one site.yml --tags message-broker,database
+```
+
 
 Further Reading
 ===============
