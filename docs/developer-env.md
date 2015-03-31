@@ -3,10 +3,12 @@
 If you are developing Kolla on an existing OpenStack cloud
 that supports Heat, then follow the Heat template [README][].
 Otherwise, follow the instructions below to manually create
-your Kolla development environment.
+your Kolla development environment on your host.
 
 [README]: https://github.com/stackforge/kolla/tree/version-m3/devenv/README.md
 
+## Host Prerequisites
+#### docker-compose
 In order to run Kolla, it is mandatory to run a version of
 `docker-compose` that includes pid: host support.  One of the
 authors of Kolla has a pull request outstanding that the
@@ -25,6 +27,7 @@ Until then, it must be retrieved via git and installed:
     sudo pip install -e .
     sudo pip install six==1.7.3
 
+#### docker
 The docker-compose version available via the sdake repository has been
 rebased on to a master version of docker-compose which requires the
 docker API 1.18.  the docker API 1.18 is not available in distro
@@ -50,15 +53,30 @@ running on your system, stop it:
 
 Next, download and run the Docker 1.6 lk4d4 (Docker Inc Employee) built binary:
 
-    Login to dropbox and download https://www.dropbox.com/s/vyz79t4r7nicltc/docker-1.6.0-rc2?dl=0
+    curl -LO https://www.dropbox.com/s/vyz79t4r7nicltc/docker-1.6.0-rc2
     mv docker-1.6.-rc2 docker
     sudo ./docker -d &
 
+#### libvirt
 Finally stop libvirt on the host machine.  Only one copy of libvirt may be
 running at a time.
 
     service libvirt stop
 
+or on an Ubuntu host
+
+    sudo service libvirt-bin stop
+    sudo service libvirt-bin disable
+    # comment out line beginning 'start' in  /etc/init/libvirt-bin.conf
+
+#### apparmor
+If you are running on an Ubuntu host you need to make sure that AppArmor is disabled:
+    
+    sudo service apparmor stop
+    sudo update-rc.d -f apparmor remove
+    sudo service apparmor teardown
+
+## Running Kolla
 The basic starting environment will be created using `docker-compose`.
 This environment will start up the openstack services listed in the
 compose directory.
@@ -105,3 +123,4 @@ container.
     $ sudo ./docker run --name glance-api -d \
              --net=host
              --env-file=openstack.env kollaglue/fedora-rdo-glance-api:latest
+
