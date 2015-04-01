@@ -5,6 +5,9 @@
 
 cfg=/etc/nova/nova.conf
 
+# configure logging
+crudini --set $cfg DEFAULT log_file "${NOVA_COMPUTE_LOG_FILE}"
+
 # set qmeu emulation if no hardware acceleration found
 if [[ `egrep -c '(vmx|svm)' /proc/cpuinfo` == 0 ]]
 then

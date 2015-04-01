@@ -34,7 +34,11 @@ ml2_cfg=/etc/neutron/plugins/ml2/ml2_conf.ini
 crudini --set $core_cfg \
         DEFAULT \
         log_dir \
-        "/var/log/neutron"
+        "${NEUTRON_LOG_DIR}"
+crudini --set $core_cfg \
+        DEFAULT \
+        use_stderr \
+        "${USE_STDERR}"
 crudini --set $core_cfg \
         DEFAULT \
         verbose \
