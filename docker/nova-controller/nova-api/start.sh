@@ -14,6 +14,11 @@ fail_unless_db $NOVA_DB_NAME
 export SERVICE_TOKEN="${KEYSTONE_ADMIN_TOKEN}"
 export SERVICE_ENDPOINT="http://${KEYSTONE_ADMIN_SERVICE_HOST}:35357/v2.0"
 
+cfg=/etc/nova/nova.conf
+
+# configure logging
+crudini --set $cfg DEFAULT log_file "${NOVA_API_LOG_FILE}"
+
 crux user-create --update \
     -n "${NOVA_KEYSTONE_USER}" \
     -p "${NOVA_KEYSTONE_PASSWORD}" \

@@ -11,6 +11,13 @@ set -e
 check_required_vars PUBLIC_IP
 
 cfg=/etc/neutron/plugins/ml2/ml2_conf.ini
+neutron_conf=/etc/neutron/neutron.conf
+
+# Logging
+crudini --set $neutron_conf \
+        DEFAULT \
+        log_file \
+        "${NEUTRON_LINUXBRIDGE_AGENT_LOG_FILE}"
 
 # Configure ml2_conf.ini
 crudini --set $cfg \

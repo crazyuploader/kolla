@@ -35,6 +35,12 @@ crux endpoint-create -n neutron -t network \
     -P "${KEYSTONE_AUTH_PROTOCOL}://${PUBLIC_IP}:9696" \
     -A "${KEYSTONE_AUTH_PROTOCOL}://${NEUTRON_SERVER_SERVICE_HOST}:9696"
 
+# Logging
+crudini --set /etc/neutron/neutron.conf \
+        DEFAULT \
+        log_file \
+        "${NEUTRON_SERVER_LOG_FILE}"
+
 # Database
 crudini --set /etc/neutron/neutron.conf \
         database \
