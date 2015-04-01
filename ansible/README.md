@@ -25,8 +25,11 @@ to setup ssh-keys. More information on the ansible inventory file can be found
 Deploying
 ---------
 
-For All-In-One deploys, you can run the following commands. These will setup all
-of the containers on your localhost.
+You can adjust variables for your environment in the file:
+"./kolla/ansible/group_vars/all.yml"
+
+For AIO deploys, you can run the following commands. These will setup all of
+the containers on your localhost.
 
     cd ./kolla/ansible
     ansible-playbook -i inventory/all-in-one site.yml
