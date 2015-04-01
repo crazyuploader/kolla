@@ -13,6 +13,13 @@ check_required_vars VERBOSE_LOGGING DEBUG_LOGGING KEYSTONE_AUTH_PROTOCOL \
                     NEUTRON_SHARED_SECRET NOVA_API_SERVICE_HOST
 
 cfg=/etc/neutron/metadata_agent.ini
+neutron_conf=/etc/neutron/neutron.conf
+
+# Logging
+crudini --set $neutron_conf \
+        DEFAULT \
+        log_file \
+        "${NEUTRON_METADATA_AGENT_LOG_FILE}"
 
 # Configure metadata_agent.ini
 crudini --set $cfg \
