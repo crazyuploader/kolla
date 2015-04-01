@@ -1,6 +1,10 @@
 FROM %%KOLLA_NAMESPACE%%/%%KOLLA_PREFIX%%nova-base
 MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
+# nova-compute wants to install pam and it fails, causing the
+# installation of nova-compute to fail.  Just remove it and replace
+# with distro pam and reinstall it later.
+
 RUN yum -y install openstack-nova-compute \
         sysfsutils && yum clean all
 
