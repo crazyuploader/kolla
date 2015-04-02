@@ -13,6 +13,7 @@ DOCKERDIR="$WORKDIR/docker"
 declare -A dependency
 declare -A img_dirs
 declare -A status
+declare -A pid
 
 function info {
     [[ -n $1 ]] && printf "%s\n" "$1"
@@ -47,22 +48,31 @@ function requires_build {
     # - it has instructions to build the image
     # - it hasn't been processed yet
     # - its dependency was rebuilt or its build instruction was modified
-    [[ ${img_dirs[$image]} && -z ${status[$image]} ]] && \
+    [[ ${img_dirs[$image]} && ${status[$image]} == "pending" ]] && \
         ([[ ${status[$dep]} == "rebuilt" ]] || has_changed $image)
+}
+
+function buildable {
+    local image=$1
+    local dep=${dependency[$image]}
+
+    # Mark image as failed if its parent build failed
+    if [[ ${status[$dep]} == "failed" ]]; then
+        status[$image]="failed"
+    fi
+
+    [[ ${status[$dep]} == "rebuilt" || ${status[$dep]} == "up-to-date" || -z ${img_dirs[$dep]} ]]
 }
 
 function build_image {
     local dir=$1
     if [ -x "$dir/build" ]; then
-        printf "\n"
-        info "Building image in $dir"
-        if $dir/build $ARGS; then
-            success "Successfully built image in $dir"
-            status[$image]="rebuilt"
-        else
-            warn "Failed to build image in $dir"
-            status[$image]="fail"
-        fi
+        local img_name=${img_dirs[$image]##*/}
+        local log_file=/tmp/kolla_build_${img_name}.log
+        info "Building $img_name in $dir, logging to $log_file"
+        status[$image]="building"
+        $dir/build $ARGS > $log_file 2>&1 &
+        pid[$image]=$!
     fi
 }
 
@@ -81,6 +91,7 @@ function init_image {
 
     img_dirs[$image]=$img_dir
     dependency[$image]=$base_image
+    status[$image]='pending'
 
     # Restore defaults to minimize risk of side effects
     set_defaults
@@ -88,22 +99,53 @@ function init_image {
 
 function process_image {
     local image=$1
-    if [ -n "${dependency[$image]}" ]; then
-        process_image ${dependency[$image]}
-    fi
+    buildable $image || return
     if requires_build $image; then
         build_image ${img_dirs[$image]}
     fi
-    if [ -z "${status[$image]}" ]; then
+    if [[ -z ${status[$image]} || $status[$image]} == "pending" ]]; then
         status[$image]="up-to-date"
     fi
+}
+
+function process_all_once {
+    for image in "${!img_dirs[@]}"; do
+        process_image $image
+    done
+}
+
+function all_done {
+    for image in "${!status[@]}"; do
+        [[ ${status[$image]} != "up-to-date" && ${status[$image]} != "failed" && ${status[$image]} != "rebuilt" ]] && return 1
+    done
+    return 0
+}
+
+function check_for_finish {
+    for image in "${!pid[@]}"; do
+        if [[ ${status[$image]} == "rebuilt" || ${status[$image]} == "failed" ]]; then
+            continue
+        fi
+        # Only look for finished processes so that wait is non blocking
+        if ! ps -p ${pid[$image]} -o pid= &> /dev/null; then
+            local img_name=${img_dirs[$image]##*/}
+            # Retrieve exit code and update build status accordingly
+            if wait ${pid[$image]}; then
+                success "Successfully built ${img_name}"
+                status[$image]="rebuilt"
+            else
+                warn "Failed to build image ${img_name}"
+                status[$image]="failed"
+            fi
+        fi
+    done
 }
 
 function print_summary {
     printf "\nSummary\n=======\n"
     for image in "${!status[@]}"; do
         case "${status[$image]}" in
-            ("fail")    warn    "Failed to process $image" ;;
+            ("failed")  warn    "Failed to process $image" ;;
             ("rebuilt") success "Rebuilt $image" ;;
             (*)         info    "$image: ${status[$image]}" ;;
         esac
@@ -176,9 +218,10 @@ for dockerfile in $(find $DOCKERDIR -name Dockerfile); do
     init_image $(dirname $dockerfile)
 done
 
-# Process all images
-for image in "${!img_dirs[@]}"; do
-    process_image $image
+until all_done; do
+    process_all_once
+    sleep 5
+    check_for_finish
 done
 
 print_summary
