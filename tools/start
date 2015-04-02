@@ -53,12 +53,6 @@ docker-compose -f ./compose/heat-api-engine.yml up -d
 echo Starting Horizon.
 docker-compose -f ./compose/horizon.yml up -d
 
-IMAGE_URL=http://download.cirros-cloud.net/0.3.3/
-IMAGE=cirros-0.3.3-x86_64-disk.img
-if ! [ -f "$IMAGE" ]; then
-    curl -L -o ./$IMAGE $IMAGE_URL/$IMAGE
-fi
-
 until keystone user-list | grep glance
 do
     echo "Waiting for OpenStack services to become available"
@@ -67,15 +61,9 @@ done
 
 sleep 3
 
-echo Creating glance image.
-glance image-create --name cirros --is-public false --disk-format qcow2 --container-format bare --file ./$IMAGE
-
 echo Example usage:
-echo
-echo nova secgroup-add-rule default tcp 22 22 0.0.0.0/0
-echo nova secgroup-add-rule default icmp -1 -1 0.0.0.0/0
-echo nova network-create vmnet --fixed-range-v4=10.0.0.0/24 --bridge=br100 --multi-host=T
-echo
-echo nova keypair-add mykey > mykey.pem
-echo chmod 600 mykey.pem
-echo nova boot --flavor m1.medium --key_name mykey --image cirros kolla_vm
+echo source your keystone credentials
+echo source openrc
+
+echo Configure your environment once by running:
+echo tools/conf-novanet to configure OpenStack
