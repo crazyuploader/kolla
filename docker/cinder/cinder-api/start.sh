@@ -1,4 +1,9 @@
-#!/bin/bash -e
+#!/bin/bash
+
+set -e
+
+. /opt/kolla/kolla-common.sh
+. /opt/kolla/config-cinder.sh
 
 : ${CINDER_DB_USER:=cinder}
 : ${CINDER_DB_NAME:=cinder}
@@ -12,14 +17,7 @@ if ! [ "$CINDER_DB_PASSWORD" ]; then
 fi
 
 check_required_vars KEYSTONE_ADMIN_TOKEN KEYSTONE_ADMIN_SERVICE_HOST \
-                    CINDER_ADMIN_PASSWORD
-fail_unless_db
-
-mysql -h ${MARIADB_SERVICE_HOST} -u root -p"${DB_ROOT_PASSWORD}" mysql <<EOF
-CREATE DATABASE IF NOT EXISTS ${CINDER_DB_NAME};
-GRANT ALL PRIVILEGES ON glance* TO
-        '${CINDER_DB_USER}'@'%' IDENTIFIED BY '${CINDER_DB_PASSWORD}'
-EOF
+                    CINDER_ADMIN_PASSWORD PUBLIC_IP CINDER_API_SERVICE_HOST
 
 #-----Cinder.conf setup-----
 
@@ -59,12 +57,6 @@ crudini --set /etc/cinder/cinder.conf \
 	rabbit_ha_queues \
 	"False"
 
-# backend
-crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	rpc_backend \
-	"cinder.openstack.common.rpc.impl_kombu"
-
 # control_exchange
 crudini --set /etc/cinder/cinder.conf \
 	DEFAULT \
@@ -76,46 +68,6 @@ crudini --set /etc/cinder/cinder.conf \
 	DEFAULT \
         osapi_volume_listen \
 	"0.0.0.0"
-
-# api_paste_config
-crudini --set /etc/cinder/cinder.conf \
-	DEFUALT \
-	api_paste_config \
-        "/etc/cinder/api-paste.ini"
-
-# auth_strategy
-crudini --set /etc/cinder/cinder.conf \
-	DEFUALT \
-	auth_strategy \
-	"keystone"
-
-# debug
-crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	debug \
-	"False"
-
-# verbose
-crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-        verbose \
-	"True"
-
-# logs
-crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	log_dir \
-	"/var/log/cinder/"
-crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	log_file \
-	"/var/log/cinder/cinder.log"
-
-# use_sysloge
-crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	use_syslog \
-	"False"
 
 # iscsi
 crudini --set /etc/cinder/cinder.conf \
@@ -133,13 +85,26 @@ crudini --set /etc/cinder/cinder.conf \
 	volume_group \
     	"cinder-volumes"
 
+wait_for 30 1 check_for_os_service_running keystone
 
 export SERVICE_TOKEN="${KEYSTONE_ADMIN_TOKEN}"
 export SERVICE_ENDPOINT="${KEYSTONE_AUTH_PROTOCOL}://${KEYSTONE_ADMIN_SERVICE_HOST}:35357/v2.0"
+
+crux user-create --update \
+    -n "${CINDER_KEYSTONE_USER}" \
+    -p "${CINDER_KEYSTONE_PASSWORD}" \
+    -t "${ADMIN_TENANT_NAME}" \
+    -r admin
+
+crux endpoint-create --remove-all \
+    -n cinder -t volume \
+    -P "http://${PUBLIC_IP}:8776/v1/\$(tenant_id)s" \
+    -A "http://${CINDER_API_SERVICE_HOST}:8776/v1/\$(tenant_id)s" \
+    -I "http://${CINDER_API_SERVICE_HOST}:8776/v1/\$(tenant_id)s"
 
 /bin/keystone user-create --name ${CINDER_KEYSTONE_USER} --pass ${CINDER_ADMIN_PASSWORD}
 /bin/keystone role-create --name ${CINDER_KEYSTONE_USER}
 /bin/keystone user-role-add --user ${CINDER_KEYSTONE_USER} --role admin --tenant ${ADMIN_TENANT_NAME}
 
-exec /usr/bin/cinder-all
-
+echo "Starting cinder-api"
+exec /usr/bin/cinder-api

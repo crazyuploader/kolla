@@ -1,0 +1,8 @@
+FROM %%KOLLA_NAMESPACE%%/%%KOLLA_PREFIX%%base
+MAINTAINER Kolla Project (https://launchpad.net/kolla)
+
+RUN yum -y install openstack-cinder && yum clean all
+
+RUN mkdir -p /opt/kolla
+COPY config-cinder.sh /opt/kolla/config-cinder.sh
+
