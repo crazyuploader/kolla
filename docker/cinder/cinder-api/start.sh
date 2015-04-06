@@ -1,4 +1,9 @@
-#!/bin/bash -e
+#!/bin/bash
+
+set -e
+
+. /opt/kolla/kolla-common.sh
+. /opt/kolla/config-cinder.sh
 
 : ${CINDER_DB_USER:=cinder}
 : ${CINDER_DB_NAME:=cinder}
@@ -17,7 +22,7 @@ fail_unless_db
 
 mysql -h ${MARIADB_SERVICE_HOST} -u root -p"${DB_ROOT_PASSWORD}" mysql <<EOF
 CREATE DATABASE IF NOT EXISTS ${CINDER_DB_NAME};
-GRANT ALL PRIVILEGES ON glance* TO
+GRANT ALL PRIVILEGES ON ${CINDER_DB_NAME}FB.* TO
         '${CINDER_DB_USER}'@'%' IDENTIFIED BY '${CINDER_DB_PASSWORD}'
 EOF
 
@@ -59,12 +64,6 @@ crudini --set /etc/cinder/cinder.conf \
 	rabbit_ha_queues \
 	"False"
 
-# backend
-crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	rpc_backend \
-	"cinder.openstack.common.rpc.impl_kombu"
-
 # control_exchange
 crudini --set /etc/cinder/cinder.conf \
 	DEFAULT \
@@ -76,46 +75,6 @@ crudini --set /etc/cinder/cinder.conf \
 	DEFAULT \
         osapi_volume_listen \
 	"0.0.0.0"
-
-# api_paste_config
-crudini --set /etc/cinder/cinder.conf \
-	DEFUALT \
-	api_paste_config \
-        "/etc/cinder/api-paste.ini"
-
-# auth_strategy
-crudini --set /etc/cinder/cinder.conf \
-	DEFUALT \
-	auth_strategy \
-	"keystone"
-
-# debug
-crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	debug \
-	"False"
-
-# verbose
-crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-        verbose \
-	"True"
-
-# logs
-crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	log_dir \
-	"/var/log/cinder/"
-crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	log_file \
-	"/var/log/cinder/cinder.log"
-
-# use_sysloge
-crudini --set /etc/cinder/cinder.conf \
-	DEFAULT \
-	use_syslog \
-	"False"
 
 # iscsi
 crudini --set /etc/cinder/cinder.conf \
@@ -142,4 +101,3 @@ export SERVICE_ENDPOINT="${KEYSTONE_AUTH_PROTOCOL}://${KEYSTONE_ADMIN_SERVICE_HO
 /bin/keystone user-role-add --user ${CINDER_KEYSTONE_USER} --role admin --tenant ${ADMIN_TENANT_NAME}
 
 exec /usr/bin/cinder-all
-
