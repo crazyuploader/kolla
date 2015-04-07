@@ -1,0 +1,19 @@
+neutronagents:
+  image: kollaglue/centos-rdo-neutron-agents:latest
+  name: neutron-agents
+#  pid: host
+  net: "host"
+  privileged: true
+#  restart: always
+  volumes:
+    - /var/run/netns/:/var/run/netns/
+    - /lib/modules:/lib/modules:ro
+#    - /run:/run
+#    - /var/lock/neutron:/var/lock/neutron
+#    - /var/lib/neutron:/var/lib/neutron
+#    - /var/lib/openvswitch:/var/lib/openvswitch
+# From https://www.youtube.com/watch?v=sBy0NVBPc9g
+#  cap_add:
+#    - NET_ADMIN
+  env_file:
+   - openstack.env
