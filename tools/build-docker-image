@@ -97,6 +97,13 @@ sed -i.bak "s/%%KOLLA_PREFIX%%/${PREFIX}/g" $TMPDIR/Dockerfile
 
 if ! docker build ${BUILDFLAGS} -t "$FULLIMAGE" $TMPDIR; then
     echo "ERROR: failed to build $FULLIMAGE"
+    echo "                                                          "
+    echo "                        NOTE:                             "
+    echo "  When building an image, Docker is trying to pull        "
+    echo "  from a base image with the tag 'latest' in ${NAMESPACE}."
+    echo "  Check to see if ${NAMESPACE}/${IMAGE}:latest exists.    "
+    echo "                                                          "
+    echo "      sudo docker pull ${NAMESPACE}/${IMAGE}:latest       "
     exit 1
 fi
 rm -rf $TMPDIR
