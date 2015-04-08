@@ -73,7 +73,8 @@ if [ "$NAMESPACE" = "$RELEASE_NAMESPACE" ] \
     exit 1
 fi
 
-IMAGE="${PREFIX}${IMGDIR##*/}"
+SERVICENAME=${IMGDIR##*/}
+IMAGE="${PREFIX}${SERVICENAME}"
 FULLIMAGE="${NAMESPACE}/${IMAGE}${TAG:+:${TAG}}"
 
 cat <<EOF
@@ -96,7 +97,19 @@ sed -i.bak "s/%%KOLLA_NAMESPACE%%/${NAMESPACE}/g" $TMPDIR/Dockerfile
 sed -i.bak "s/%%KOLLA_PREFIX%%/${PREFIX}/g" $TMPDIR/Dockerfile
 
 if ! docker build ${BUILDFLAGS} -t "$FULLIMAGE" $TMPDIR; then
+    from=$(grep -r "FROM" | grep "${SERVICENAME}")
+    baseimage=$(echo "$from" | awk -F'%%KOLLA_PREFIX%%' '{print $2}')
+    tag=${TAG:-latest}
     echo "ERROR: failed to build $FULLIMAGE"
+    echo "                                                            "
+    echo "                        NOTE:                               "
+    echo "  When building an image, Docker by default is looking for  "
+    echo "  a base image with the tag 'latest' in ${NAMESPACE} unless "
+    echo "  you specified otherwise. Check to see if the image        "
+    echo "  ${NAMESPACE}/${PREFIX}${baseimage}:${tag} exists.                      "
+    echo "                                                            "
+    echo "  sudo docker pull ${NAMESPACE}/${PREFIX}${baseimage}:${tag}"
+    echo "                                                            "
     exit 1
 fi
 rm -rf $TMPDIR
