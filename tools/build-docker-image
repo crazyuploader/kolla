@@ -70,6 +70,7 @@ if [ "$NAMESPACE" = "$RELEASE_NAMESPACE" ] \
     && ! [ "$MODE" = "release" ]; then
 
     echo "ERROR: use --release to build a release image" >&2
+
     exit 1
 fi
 
@@ -96,7 +97,17 @@ sed -i.bak "s/%%KOLLA_NAMESPACE%%/${NAMESPACE}/g" $TMPDIR/Dockerfile
 sed -i.bak "s/%%KOLLA_PREFIX%%/${PREFIX}/g" $TMPDIR/Dockerfile
 
 if ! docker build ${BUILDFLAGS} -t "$FULLIMAGE" $TMPDIR; then
+    local tag=${TAG:-latest}
     echo "ERROR: failed to build $FULLIMAGE"
+    echo "                                                           "
+    echo "                        NOTE:                              "
+    echo "  When building an image, Docker by default is looking for "
+    echo "  a base image with the tag 'latest' in ${NAMESPACE} unless"
+    echo "  you specifed otherwise. Check to see if the image        "
+    echo "  ${NAMESPACE}/${IMAGE}:${tag} exists.                     "
+    echo "                                                           "
+    echo "      sudo docker pull ${NAMESPACE}/${IMAGE}:${tag}        "
+    echo "                                                           "
     exit 1
 fi
 rm -rf $TMPDIR
