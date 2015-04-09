@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9aa53dc9_dac78596",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-04-09T19:34:02Z",
+      "side": 1,
+      "message": "This should be\n\"Partially Implements: blueprint compute-operation-neutron\"\n\nSince this will allow linking in the reviews.",
+      "revId": "734f78cbe4f26ba24c487679c04d790ac8f49cde",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa53dc9_3a50b1d3",
+        "filename": "compose/neutron-server.yml",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-04-09T19:34:02Z",
+      "side": 1,
+      "message": "Why does /var/lock/neutron need to bindmount the lockfile?  Is this just to prevent duplicate containers from running on the same node, or is there a more specific reason?",
+      "revId": "734f78cbe4f26ba24c487679c04d790ac8f49cde",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa53dc9_dadae54a",
+        "filename": "docker/neutron/neutron-base/config-neutron.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-04-09T19:34:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure what this lock_path fie does, but would it prevent neutron from restarting properly if neutron was killed?  Typically lock files conain their PID files.",
+      "revId": "734f78cbe4f26ba24c487679c04d790ac8f49cde",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa53dc9_bab281e3",
+        "filename": "docker/neutron/neutron-base/config-neutron.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-04-09T19:34:02Z",
+      "side": 1,
+      "message": "Don\u0027t we want to use firewalld driver?  Maybe that is not available in Juno.",
+      "revId": "734f78cbe4f26ba24c487679c04d790ac8f49cde",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
