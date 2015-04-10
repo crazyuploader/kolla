@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9aa53dc9_de509034",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-04-10T02:23:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9aa53dc9_dac78596",
+      "revId": "734f78cbe4f26ba24c487679c04d790ac8f49cde",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9aa53dc9_3a50b1d3",
         "filename": "compose/neutron-server.yml",
         "patchSetId": 11
@@ -30,6 +48,24 @@
       "writtenOn": "2015-04-09T19:34:02Z",
       "side": 1,
       "message": "Why does /var/lock/neutron need to bindmount the lockfile?  Is this just to prevent duplicate containers from running on the same node, or is there a more specific reason?",
+      "revId": "734f78cbe4f26ba24c487679c04d790ac8f49cde",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa53dc9_5e012037",
+        "filename": "compose/neutron-server.yml",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-04-10T02:23:06Z",
+      "side": 1,
+      "message": "Good catch. This should not be needed unless we bind mount Neutron\u0027s state_path. I will remove.",
+      "parentUuid": "9aa53dc9_3a50b1d3",
       "revId": "734f78cbe4f26ba24c487679c04d790ac8f49cde",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9aa53dc9_fe7a34f0",
+        "filename": "docker/neutron/neutron-base/config-neutron.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-04-10T02:23:06Z",
+      "side": 1,
+      "message": "It explicitly sets Neutron\u0027s lock file path. By default it\u0027s $state_path/lock. osad explicitly sets the lock_path and there have been several bugs in the past associated to packagers incorrectly setting the default lock_path or having the lock_path in different DIRs. Neutron can be properly restarted with or without the lock. We will want to bindmount the lock_path if we bindmount the state_path.",
+      "parentUuid": "9aa53dc9_dadae54a",
+      "revId": "734f78cbe4f26ba24c487679c04d790ac8f49cde",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9aa53dc9_bab281e3",
         "filename": "docker/neutron/neutron-base/config-neutron.sh",
         "patchSetId": 11
@@ -64,6 +118,24 @@
       "writtenOn": "2015-04-09T19:34:02Z",
       "side": 1,
       "message": "Don\u0027t we want to use firewalld driver?  Maybe that is not available in Juno.",
+      "revId": "734f78cbe4f26ba24c487679c04d790ac8f49cde",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa53dc9_decd3032",
+        "filename": "docker/neutron/neutron-base/config-neutron.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-04-10T02:23:06Z",
+      "side": 1,
+      "message": "That\u0027s what this config setting does. We disable Nova\u0027s firewall driver in the nova-base config script and enable Neutron\u0027s using this setting.",
+      "parentUuid": "9aa53dc9_bab281e3",
       "revId": "734f78cbe4f26ba24c487679c04d790ac8f49cde",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
