@@ -10,20 +10,17 @@ check_required_vars KEYSTONE_ADMIN_TOKEN KEYSTONE_ADMIN_SERVICE_HOST \
                     GLANCE_KEYSTONE_USER GLANCE_KEYSTONE_PASSWORD \
                     ADMIN_TENANT_NAME GLANCE_API_SERVICE_HOST \
                     PUBLIC_IP
-
-wait_for 30 1 check_for_os_service_running keystone
+fail_unless_os_service_running keystone
 
 export SERVICE_TOKEN="${KEYSTONE_ADMIN_TOKEN}"
-export SERVICE_ENDPOINT="http://${KEYSTONE_ADMIN_SERVICE_HOST}:35357/v2.0"
+export SERVICE_ENDPOINT="${KEYSTONE_AUTH_PROTOCOL}://${KEYSTONE_ADMIN_SERVICE_HOST}:${KEYSTONE_ADMIN_SERVICE_PORT}/v2.0"
 
-crux user-create --update \
-    -n "${GLANCE_KEYSTONE_USER}" \
+crux user-create -n "${GLANCE_KEYSTONE_USER}" \
     -p "${GLANCE_KEYSTONE_PASSWORD}" \
     -t "${ADMIN_TENANT_NAME}" \
     -r admin
 
-crux endpoint-create --remove-all \
-    -n glance -t image \
+crux endpoint-create -n glance -t image \
     -I "http://${GLANCE_API_SERVICE_HOST}:9292" \
     -P "http://${PUBLIC_IP}:9292" \
     -A "http://${GLANCE_API_SERVICE_HOST}:9292"
