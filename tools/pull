@@ -46,57 +46,63 @@ if [[ "${PULL_TOOL}" == 'compose' ]]; then
 
     echo Pulling with docker-compose.
     echo Pulling rabbitmq.
-    docker-compose -f ./compose/rabbitmq.yml pull
+    docker-compose -f ./compose/rabbitmq.yml pull --allow-insecure-ssl
 
     echo Pulling mariadb.
-    docker-compose -f ./compose/mariadb.yml pull
+    docker-compose -f ./compose/mariadb.yml pull --allow-insecure-ssl
 
     echo Pulling keystone.
-    docker-compose -f ./compose/keystone.yml pull
+    docker-compose -f ./compose/keystone.yml pull --allow-insecure-ssl
 
     echo Pulling glance.
-    docker-compose -f ./compose/glance-api-registry.yml pull
+    docker-compose -f ./compose/glance-api-registry.yml pull --allow-insecure-ssl
 
     echo Pulling nova controller.
-    docker-compose -f ./compose/nova-api-conductor-scheduler.yml pull
+    docker-compose -f ./compose/nova-api-conductor-scheduler.yml pull --allow-insecure-ssl
 
     echo Pulling nova compute with nova networking.
-    docker-compose -f ./compose/nova-compute-network.yml pull
+    docker-compose -f ./compose/nova-compute-network.yml pull --allow-insecure-ssl
+
+    echo Pulling neutron server.
+    docker-compose -f ./compose/neutron-server.yml pull --allow-insecure-ssl
+
+    echo Pulling neutron agents.
+    docker-compose -f ./compose/neutron-agents.yml pull --allow-insecure-ssl
 
     echo Pulling heat.
-    docker-compose -f ./compose/heat-api-engine.yml pull
+    docker-compose -f ./compose/heat-api-engine.yml pull --allow-insecure-ssl
 
     echo Pulling Horizon.
-    docker-compose -f ./compose/horizon.yml pull
+    docker-compose -f ./compose/horizon.yml pull --allow-insecure-ssl
 fi
 
 if [[ "${PULL_TOOL}" == 'docker' ]]; then
     echo Pulling mariadb.
-    docker pull kollaglue/centos-rdo-mariadb-data
-    docker pull kollaglue/centos-rdo-mariadb-app
+    docker pull 192.168.1.100:5000/centos-rdo-mariadb-data
+    docker pull 192.168.1.100:5000/centos-rdo-mariadb-app
 
     echo Pulling keystone.
-    docker pull kollaglue/centos-rdo-keystone
+    docker pull 192.168.1.100:5000/centos-rdo-keystone
 
     echo Pulling glance.
-    docker pull kollaglue/centos-rdo-glance-api
-    docker pull kollaglue/centos-rdo-glance-registry
+    docker pull 192.168.1.100:5000/centos-rdo-glance-api
+    docker pull 192.168.1.100:5000/centos-rdo-glance-registry
 
     echo Pulling nova controller.
-    docker pull kollaglue/centos-rdo-nova-conductor
-    docker pull kollaglue/centos-rdo-nova-api
-    docker pull kollaglue/centos-rdo-nova-scheduler
+    docker pull 192.168.1.100:5000/centos-rdo-nova-conductor
+    docker pull 192.168.1.100:5000/centos-rdo-nova-api
+    docker pull 192.168.1.100:5000/centos-rdo-nova-scheduler
 
     echo Pulling nova compute with nova networking.
-    docker pull kollaglue/centos-rdo-nova-compute-data
-    docker pull kollaglue/centos-rdo-nova-libvirt
-    docker pull kollaglue/centos-rdo-nova-network
-    docker pull kollaglue/centos-rdo-nova-compute
+    docker pull 192.168.1.100:5000/centos-rdo-nova-compute-data
+    docker pull 192.168.1.100:5000/centos-rdo-nova-libvirt
+    docker pull 192.168.1.100:5000/centos-rdo-nova-network
+    docker pull 192.168.1.100:5000/centos-rdo-nova-compute
 
     echo Pulling heat.
-    docker pull kollaglue/centos-rdo-heat-api
-    docker pull kollaglue/centos-rdo-heat-engine
+    docker pull 192.168.1.100:5000/centos-rdo-heat-api
+    docker pull 192.168.1.100:5000/centos-rdo-heat-engine
 
     echo Pulling horizon.
-    docker pull kollaglue/centos-rdo-horizon
+    docker pull 192.168.1.100:5000/centos-rdo-horizon
 fi

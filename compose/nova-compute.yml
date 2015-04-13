@@ -1,9 +1,9 @@
 computedata:
-   image: kollaglue/centos-rdo-nova-compute-data
+   image: 192.168.1.100:4000/centos-rdo-nova-compute-data
    name: computedata
 
 libvirt:
-   image: kollaglue/centos-rdo-nova-libvirt
+   image: 192.168.1.100:4000/centos-rdo-nova-libvirt
    name: libvirt
    net: host
    pid: host
@@ -21,7 +21,7 @@ libvirt:
     - computedata
 
 novacompute:
-   image: kollaglue/centos-rdo-nova-compute
+   image: 192.168.1.100:4000/centos-rdo-nova-compute
    name: nova-compute
    net: host
    privileged: true

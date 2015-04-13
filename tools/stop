@@ -28,6 +28,12 @@ docker-compose -f ./compose/nova-api-conductor-scheduler.yml stop
 echo Stopping nova compute with nova networking.
 docker-compose -f ./compose/nova-compute-network.yml stop
 
+echo stopping neutron server.
+docker-compose -f ./compose/neutron-server.yml stop
+
+echo stopping neutron agents.
+docker-compose -f ./compose/neutron-agents.yml stop
+
 echo Stopping heat.
 docker-compose -f ./compose/heat-api-engine.yml stop
 

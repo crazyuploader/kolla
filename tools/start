@@ -46,8 +46,14 @@ docker-compose -f ./compose/glance-api-registry.yml up -d
 echo Starting nova.
 docker-compose -f ./compose/nova-api-conductor-scheduler.yml up -d
 
-echo Starting nova compute with nova networking.
-docker-compose -f ./compose/nova-compute-network.yml up -d
+echo Starting nova compute.
+docker-compose -f ./compose/nova-compute.yml up -d
+
+echo Starting neutron server
+docker-compose -f ./compose/neutron-server.yml up -d
+
+echo Starting neutron server
+docker-compose -f ./compose/neutron-agents.yml up -d
 
 echo Starting heat.
 docker-compose -f ./compose/heat-api-engine.yml up -d
