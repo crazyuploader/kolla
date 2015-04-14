@@ -1,0 +1,45 @@
+#!/bin/bash
+#
+# This script can be used to start a minimal set of containers that allows
+# you to boot an instance.  Note that it requires that you have some openstack
+# clients available: keystone, glance, and nova, as well as mysql to ensure
+# services are up.  You will also need these in order to interact with the
+# installation once started.
+
+# Move to top level directory
+REAL_PATH=$(python -c "import os,sys;print os.path.realpath('$0')")
+cd "$(dirname "$REAL_PATH")/.."
+
+# Check what network manager is set in the ENV file.
+NETWORK_MANAGER=$(grep -ri NETWORK_MANAGER compose/openstack.env | cut -f2 -d'=')
+
+echo Stopping rabbitmq.
+docker-compose -f ./compose/rabbitmq.yml rm
+
+echo Stopping mariadb.
+docker-compose -f ./compose/mariadb.yml rm
+
+echo Stopping keystone.
+docker-compose -f ./compose/keystone.yml rm
+
+echo Stopping glance.
+docker-compose -f ./compose/glance-api-registry.yml rm
+
+echo Stopping nova.
+docker-compose -f ./compose/nova-api-conductor-scheduler.yml rm
+
+if [[ "${NETWORK_MANAGER}" == "nova" ]] ; then
+  echo Stopping nova compute with nova networking.
+  docker-compose -f ./compose/nova-compute-network.yml rm
+elif [[ "${NETWORK_MANAGER}" == "neutron" ]] ; then
+  echo Stopping nova compute with neutron networking.
+  docker-compose -f ./compose/nova-compute.yml rm
+  docker-compose -f ./compose/neutron-server.yml up -d
+  docker-compose -f ./compose/neutron-agents.yml rm
+fi
+
+echo Stopping heat.
+docker-compose -f ./compose/heat-api-engine.yml rm
+
+echo Stopping Horizon.
+docker-compose -f ./compose/horizon.yml rm
