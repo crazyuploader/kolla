@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aaa499b_447e3b1a",
+        "filename": "compose/cinder-iscsi.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-04-14T20:34:17Z",
+      "side": 1,
+      "message": "it is not acceptable to share /var/log.  I don\u0027t think you need to share those other directories either.  If you need a persistent volume for /var/lock and /var/lib/iscsi, use the VOLUME command and leave out the bindmounting.  the VOLUME command will create a persistent storage area that will persist even an image upgrade but keep the old files in place.  You definately dont want to share /etc at any point.",
+      "revId": "0f003414fe0d51666d0a28ef2e5748c224adb79c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
