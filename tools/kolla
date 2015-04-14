@@ -40,6 +40,8 @@ function process_all {
     process heat-api-engine
     process magnum-api-conductor
     process horizon
+    process cinder-api-backup-scheduler
+    process cinder-volume
 }
 
 function check_selinux {
@@ -56,6 +58,11 @@ function check_selinux {
 
 function pre_start {
     check_selinux
+
+    # Cinder requires mounting /dev in the cinder-volume, nova-compute,
+    # and libvirt containers.  If /dev/pts/ptmx does not have proper permissions
+    # on the host, then libvirt will fail to boot an instance
+    chmod 666 /dev/pts/ptmx
 
     if [[ -r ./openrc ]]; then
         # Source openrc for commands
