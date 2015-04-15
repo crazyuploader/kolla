@@ -42,6 +42,8 @@ esac
 REAL_PATH=$(python -c "import os,sys;print os.path.realpath('$0')")
 cd "$(dirname "$REAL_PATH")/.."
 
+NETWORK_MANAGER=$(grep -ri NETWORK_MANAGER compose/openstack.env | cut -f2 -d'=')
+
 if [[ "${PULL_TOOL}" == 'compose' ]]; then
 
     echo Pulling with docker-compose.
@@ -60,8 +62,15 @@ if [[ "${PULL_TOOL}" == 'compose' ]]; then
     echo Pulling nova controller.
     docker-compose -f ./compose/nova-api-conductor-scheduler.yml pull
 
-    echo Pulling nova compute with nova networking.
-    docker-compose -f ./compose/nova-compute-network.yml pull
+    if [[ "${NETWORK_MANAGER}" == "nova" ]] ; then
+        echo Pulling nova compute with nova networking.
+        docker-compose -f ./compose/nova-compute-network.yml pull
+    elif [[ "${NETWORK_MANAGER}" == "neutron" ]] ; then
+        echo Pulling nova compute with neutron networking.
+        docker-compose -f ./compose/nova-compute.yml pull
+        docker-compose -f ./compose/neutron-server.yml pull
+        docker-compose -f ./compose/neutron-agents.yml pull
+    fi
 
     echo Pulling heat.
     docker-compose -f ./compose/heat-api-engine.yml pull
@@ -87,11 +96,18 @@ if [[ "${PULL_TOOL}" == 'docker' ]]; then
     docker pull kollaglue/centos-rdo-nova-api
     docker pull kollaglue/centos-rdo-nova-scheduler
 
-    echo Pulling nova compute with nova networking.
+    echo Pulling nova compute.
     docker pull kollaglue/centos-rdo-nova-compute-data
     docker pull kollaglue/centos-rdo-nova-libvirt
-    docker pull kollaglue/centos-rdo-nova-network
     docker pull kollaglue/centos-rdo-nova-compute
+    if [[ "${NETWORK_MANAGER}" == "nova" ]] ; then
+        echo Pulling nova networking.
+        docker pull kollaglue/centos-rdo-nova-network
+    elif [[ "${NETWORK_MANAGER}" == "neutron" ]] ; then
+        echo Pulling neutron networking.
+        docker pull kollaglue/centos-rdo-neutron-server
+        docker pull kollaglue/centos-rdo-neutron-agents
+    fi
 
     echo Pulling heat.
     docker pull kollaglue/centos-rdo-heat-api
