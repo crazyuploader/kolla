@@ -1,10 +1,6 @@
 #!/bin/bash
 #
-# This script can be used to start a minimal set of containers that allows
-# you to boot an instance.  Note that it requires that you have some openstack
-# clients available: keystone, glance, and nova, as well as mysql to ensure
-# services are up.  You will also need these in order to interact with the
-# installation once started.
+# This script can be used to stop running kolla containers.
 
 # Move to top level directory
 REAL_PATH=$(python -c "import os,sys;print os.path.realpath('$0')")
@@ -33,7 +29,7 @@ if [[ "${NETWORK_MANAGER}" == "nova" ]] ; then
 elif [[ "${NETWORK_MANAGER}" == "neutron" ]] ; then
   echo Stopping nova compute with neutron networking.
   docker-compose -f ./compose/nova-compute.yml stop
-  docker-compose -f ./compose/neutron-server.yml up -d
+  docker-compose -f ./compose/neutron-server.yml stop
   docker-compose -f ./compose/neutron-agents.yml stop
 fi
 
