@@ -33,7 +33,7 @@ if [[ "${NETWORK_MANAGER}" == "nova" ]] ; then
 elif [[ "${NETWORK_MANAGER}" == "neutron" ]] ; then
   echo Stopping nova compute with neutron networking.
   docker-compose -f ./compose/nova-compute.yml stop
-  docker-compose -f ./compose/neutron-server.yml up -d
+  docker-compose -f ./compose/neutron-server.yml stop
   docker-compose -f ./compose/neutron-agents.yml stop
 fi
 
