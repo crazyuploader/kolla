@@ -100,6 +100,7 @@ Usage: $0 COMMAND
 
 Commands:
     pull    Pull all of the Docker images
+    remove  Remove stopped kolla containers
     start   Start all kolla containers
     status  List running kolla containers
     stop    Stop all kolla containers
@@ -111,6 +112,12 @@ case "$1" in
 (pull)
             ACTION="Pulling"
             COMPOSE_CMD="pull"
+            process_all
+            ;;
+
+(remove)
+            ACTION="Removing containers of"
+            COMPOSE_CMD="rm"
             process_all
             ;;
 
