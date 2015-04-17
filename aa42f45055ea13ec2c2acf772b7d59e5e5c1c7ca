@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3ab451fb_32dd0d15",
+        "filename": "tools/build-docker-image",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-04-17T05:03:11Z",
+      "side": 1,
+      "message": "unnecessary removal of line.",
+      "revId": "aa42f45055ea13ec2c2acf772b7d59e5e5c1c7ca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aaa499b_be87aed6",
         "filename": "tools/build-docker-image",
         "patchSetId": 3
@@ -13,6 +30,24 @@
       "writtenOn": "2015-04-11T00:21:26Z",
       "side": 1,
       "message": "Maybe I am not understanding the problem correctly, but isn\u0027t it supposed to be the parent image, i.e the one in the FROM line in the Dockerfile?",
+      "revId": "aa42f45055ea13ec2c2acf772b7d59e5e5c1c7ca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ab451fb_52c1b92d",
+        "filename": "tools/build-docker-image",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-04-17T05:03:11Z",
+      "side": 1,
+      "message": "I think to address Martin\u0027s concerns, change this line to grep FROM $TMPDIR/Dockerfile, cut out the FROM, and add :${tag}.  As is, it will tell you that you need to have the image that you are trying to build which is confusing.",
+      "parentUuid": "7aaa499b_be87aed6",
       "revId": "aa42f45055ea13ec2c2acf772b7d59e5e5c1c7ca",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
