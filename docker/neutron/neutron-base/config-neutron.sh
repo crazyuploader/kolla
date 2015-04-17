@@ -208,3 +208,23 @@ export OS_USERNAME="${NEUTRON_KEYSTONE_USER}"
 export OS_PASSWORD="${NEUTRON_KEYSTONE_PASSWORD}"
 export OS_TENANT_NAME="${ADMIN_TENANT_NAME}"
 EOF
+
+# Configure for network topology changes
+. /openrc
+
+crudini --set $core_config DEFAULT \
+    notify_nova_on_port_status_changes True
+crudini --set $core_config DEFAULT \
+    notify_nova_on_port_data_changes True
+crudini --set $core_config DEFAULT \
+    nova_url http://${NOVA_API_SERVICE_HOST}:${NOVA_API_SERVICE_PORT}/v2
+crudini --set $core_config DEFAULT \
+    nova_admin_username ${NOVA_KEYSTONE_USER}
+crudini --set $core_config DEFAULT \
+    nova_admin_username ${NOVA_KEYSTONE_PASSWORD}
+crudini --set $core_config DEFAULT \
+    nova_admin_auth_url \
+    http://${KEYSTONE_ADMIN_SERVICE_HOST}:{KEYSTONE_ADMIN_SERVICE_PORT}/v2.0
+crudini --set $core_config DEFAULT \
+    nova_admin_tenant_id \
+    $(keystone tenant-list | grep admin | awk '{ print $2}')
