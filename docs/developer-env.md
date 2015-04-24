@@ -5,12 +5,12 @@ that supports Heat, then follow the Heat template [README][].
 Otherwise, follow the instructions below to manually create
 your Kolla development environment.
 
-[README]: https://github.com/stackforge/kolla/tree/version-m3/devenv/README.md
+[README]: https://github.com/stackforge/kolla/blob/master/devenv/README.md
 
 ## Installing Dependencies
 
 In order to run Kolla, it is mandatory to run a version of
-`docker-compose` that includes pid: host support.  The `docker-compose`
+`docker-compose` that includes pid: host support. The `docker-compose`
 master repo includes support but the pip packaged version of 1.2.0 does not.
 we expect the pip packaged version of docker-compose 1.3.0 to include
 the necessary features, so these next steps won't be necessary if installed
@@ -21,24 +21,20 @@ from pip or distro packaging.
     sudo pip install -e .
 
 In order to run Kolla, it is mandatory to run a version of `docker`
-that is a 1.6.0 release candidate greater then rc3.  Docker calls increasing
-the rc version number an "RC Bump".  To read the RC Bump thread where images
-can be downloaded:
+that is a 1.6.0 release or greater.
 
-    https://github.com/docker/docker/pull/11635#issuecomment-90293460
-
-If a version of Docker less than 1.6.0-rc3 is running on your system, stop it:
+If a version of Docker less than 1.6.0 is running on your system, stop it:
 
     sudo systemctl stop docker
     sudo killall -9 docker
 
-Next, download and run the Docker 1.6.0-rc5 provided by jessfraz (Docker Inc.
+Next, download and run the Docker 1.6.0 or higher release provided by jessfraz (Docker Inc.
 Employee):
 
-    curl https://test.docker.com/builds/Linux/x86_64/docker-1.6.0-rc5 -o docker
+    curl https://test.docker.com/builds/Linux/x86_64/docker-1.6.0 -o docker
     sudo ./docker -d &
 
-Finally stop libvirt on the host machine.  Only one copy of libvirt may be
+Finally stop libvirt on the host machine. Only one copy of libvirt may be
 running at a time.
 
     service libvirtd stop
@@ -85,8 +81,8 @@ If any of the containers exited you can check the logs by doing
     $ docker-compose logs <container-id>
 
 If you want to start a individual service like `glance-api` by hand, then use
-this template.  This is a good method to test and troubleshoot an individual
-container.  Note some containers require special options.  Reference the
+this template. This is a good method to test and troubleshoot an individual
+container. Note some containers require special options. Reference the
 compose yml specification for more details:
 
     $ sudo ./docker run --name glance-api -d \
