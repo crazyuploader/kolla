@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bab921fb_0c5f55e6",
+        "filename": "docker/cinder/cinder-api/Dockerfile",
+        "patchSetId": 12
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 9488
+      },
+      "writtenOn": "2015-04-24T08:19:54Z",
+      "side": 1,
+      "message": "I think it\u0027s better to use `COPY start.sh check.sh /` instead, to minimum operations in Dockerfile.",
+      "revId": "47ac031656b4c74ed57cc4cbaef7e9ae758b1bac",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bab921fb_ccdddd43",
+        "filename": "docker/cinder/cinder-api/check.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 9488
+      },
+      "writtenOn": "2015-04-24T08:19:54Z",
+      "side": 1,
+      "message": "It\u0027s better to keep the shell same among all scripts, so I think change to `/bin/bash` shell is needed.",
+      "revId": "47ac031656b4c74ed57cc4cbaef7e9ae758b1bac",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bab921fb_ec8b011d",
+        "filename": "docker/cinder/cinder-api/check.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 9488
+      },
+      "writtenOn": "2015-04-24T08:19:54Z",
+      "side": 1,
+      "message": "If the `keystone` command not exist, the output will be redirected to stderr, so I think use `\u0026\u003e/dev/null` is necessary(If you use /bin/sh, it should be `\u003e/dev/null 2\u003e/dev/null`).",
+      "revId": "47ac031656b4c74ed57cc4cbaef7e9ae758b1bac",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bab921fb_ac38693e",
+        "filename": "docker/cinder/cinder-api/start.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 9488
+      },
+      "writtenOn": "2015-04-24T08:19:54Z",
+      "side": 1,
+      "message": "I don\u0027t think break lines in shell scripts are needed.",
+      "revId": "47ac031656b4c74ed57cc4cbaef7e9ae758b1bac",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bab921fb_6c225103",
+        "filename": "docker/cinder/cinder-backup/Dockerfile",
+        "patchSetId": 12
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 9488
+      },
+      "writtenOn": "2015-04-24T08:19:54Z",
+      "side": 1,
+      "message": "It\u0027s better to use COPY instead of ADD.",
+      "revId": "47ac031656b4c74ed57cc4cbaef7e9ae758b1bac",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bab921fb_6c85b1ab",
+        "filename": "docker/cinder/cinder-base/Dockerfile",
+        "patchSetId": 12
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 9488
+      },
+      "writtenOn": "2015-04-24T08:19:54Z",
+      "side": 1,
+      "message": "I\u0027d like to add a `-q` option, to disable output.",
+      "revId": "47ac031656b4c74ed57cc4cbaef7e9ae758b1bac",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bab921fb_2c8fb9cd",
+        "filename": "docker/cinder/cinder-base/config-cinder.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 9488
+      },
+      "writtenOn": "2015-04-24T08:19:54Z",
+      "side": 1,
+      "message": "shell",
+      "revId": "47ac031656b4c74ed57cc4cbaef7e9ae758b1bac",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bab921fb_4c30ad01",
+        "filename": "docker/cinder/cinder-iscsi/start.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 9488
+      },
+      "writtenOn": "2015-04-24T08:19:54Z",
+      "side": 1,
+      "message": "Need to remove the end ;",
+      "revId": "47ac031656b4c74ed57cc4cbaef7e9ae758b1bac",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
