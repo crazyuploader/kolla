@@ -5,7 +5,7 @@ that supports Heat, then follow the Heat template [README][].
 Otherwise, follow the instructions below to manually create
 your Kolla development environment.
 
-[README]: https://github.com/stackforge/kolla/tree/version-m3/devenv/README.md
+[README]: https://github.com/stackforge/kolla/tree/master/devenv/README.md
 
 ## Installing Dependencies
 
@@ -61,7 +61,7 @@ you can edit for a different setup.
 
 Next, run the start script.
 
-    $ ./tools/kolla start
+    $ sudo ./tools/kolla start
 
 The `start` script is responsible for starting the containers
 using `docker-compose -f <osp-service-container> up -d`.
@@ -82,7 +82,7 @@ You can follow a container's status by doing
 If any of the containers exited you can check the logs by doing
 
     $ sudo ./docker logs <container-id>
-    $ docker-compose logs <container-id>
+    $ docker-compose -f <template-file> logs
 
 If you want to start a individual service like `glance-api` by hand, then use
 this template.  This is a good method to test and troubleshoot an individual
