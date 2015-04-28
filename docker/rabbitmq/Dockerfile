@@ -8,11 +8,10 @@ RUN yum -y install rabbitmq-server hostname && yum clean all
 RUN /usr/lib/rabbitmq/bin/rabbitmq-plugins enable rabbitmq_management
 
 # Copy Rabbit conf files
-ADD rabbitmq.config /etc/rabbitmq/
-ADD rabbitmq-env.conf /etc/rabbitmq/
+COPY rabbitmq.config rabbitmq-env.conf /etc/rabbitmq/
 
 # Copy start-up script
-ADD start.sh /start.sh
+COPY start.sh /
 
 # Start Rabbit through the start script
 CMD ["/start.sh"]

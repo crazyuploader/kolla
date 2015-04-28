@@ -5,6 +5,4 @@ MAINTAINER Kolla Project (https://launchpad.net/kolla)
 # See: https://bugzilla.redhat.com/show_bug.cgi?id=1218349
 RUN yum -y install openstack-glance python-oslo-log python-oslo-policy && yum clean all
 
-RUN mkdir -p /opt/kolla
-COPY config-glance.sh /opt/kolla/config-glance.sh
-
+COPY config-glance.sh /opt/kolla/
