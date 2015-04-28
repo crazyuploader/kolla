@@ -9,8 +9,8 @@ RUN yum -y install libvirt-daemon \
         libvirt-daemon-driver-lxc \
         && yum clean all
 
-VOLUME [ "/sys/fs/cgroup" ]
+VOLUME ["/sys/fs/cgroup"]
 
-ADD ./start.sh /start.sh
+COPY ./start.sh /
 
 CMD ["/start.sh"]
