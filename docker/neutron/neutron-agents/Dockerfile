@@ -1,29 +1,26 @@
 FROM %%KOLLA_NAMESPACE%%/%%KOLLA_PREFIX%%neutron-base:%%KOLLA_TAG%%
 MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
-# Install supervisor
-RUN easy_install supervisor
+# Install supervisor supervisor-stdout
+RUN pip install supervisor supervisor-stdout \
+    # Install required packages
+    && yum -y install openstack-neutron openstack-neutron-linuxbridge net-tools \
+    && yum clean all \
+    # Configure supervisord
+    && mkdir -p /var/log/supervisor
 
-# Install supervisor-stdout
-RUN pip install supervisor-stdout
+# Copy scripts
+COPY config-scripts/config-linuxbridge-agent.sh \
+         config-scripts/config-dhcp-agent.sh \
+         config-scripts/config-l3-agent.sh \
+         config-scripts/config-metadata-agent.sh \
+         check-scripts/check-linuxbridge-agent.sh \
+         check-scripts/check-dhcp-agent.sh \
+         check-scripts/check-l3-agent.sh \
+         check-scripts/check-metadata-agent.sh \
+         /opt/kolla/neutron/
 
-# Install required packages
-RUN yum install -y openstack-neutron openstack-neutron-linuxbridge \
-        net-tools \
-        && yum clean all
-
-# Add config scripts
-ADD config-scripts/config-linuxbridge-agent.sh /opt/kolla/neutron/
-ADD config-scripts/config-dhcp-agent.sh /opt/kolla/neutron/
-ADD config-scripts/config-l3-agent.sh /opt/kolla/neutron/
-ADD config-scripts/config-metadata-agent.sh /opt/kolla/neutron/
-ADD config-scripts/config-sudoers.sh /opt/kolla/
-
-# Add check scripts
-ADD check-scripts/check-linuxbridge-agent.sh /opt/kolla/neutron/
-ADD check-scripts/check-dhcp-agent.sh /opt/kolla/neutron/
-ADD check-scripts/check-l3-agent.sh /opt/kolla/neutron/
-ADD check-scripts/check-metadata-agent.sh /opt/kolla/neutron/
+COPY config-scripts/config-sudoers.sh /opt/kolla/
 
 # This is needed to workaround a problem with the agents exiting if the
 # file is not present.  This file really shouldn't need to be present and
@@ -31,9 +28,7 @@ ADD check-scripts/check-metadata-agent.sh /opt/kolla/neutron/
 # we are out of time.
 COPY fwaas_driver.ini /etc/neutron/
 
-# Configure supervisord
-RUN mkdir -p /var/log/supervisor/
-ADD supervisord.conf /etc/
+COPY supervisord.conf /etc/
 
 # Start supervisor
 CMD ["/usr/bin/supervisord"]
