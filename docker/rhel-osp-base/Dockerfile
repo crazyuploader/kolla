@@ -1,7 +1,7 @@
 FROM rhel7
 MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
-RUN yum install -y \
+RUN yum -y install \
 	mariadb-libs \
 	openstack-utils \
 	pyparsing \
