@@ -8,7 +8,6 @@ RUN yum -y install \
     python-openstackclient \
     && yum clean all
 
-ADD ./start.sh /start.sh
-ADD ./check.sh /check.sh
+COPY ./start.sh ./check.sh /
 
 CMD ["/start.sh"]
