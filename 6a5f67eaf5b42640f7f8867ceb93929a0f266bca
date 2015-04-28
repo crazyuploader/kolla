@@ -16,6 +16,23 @@
       "revId": "6a5f67eaf5b42640f7f8867ceb93929a0f266bca",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ad32947_b5b6933b",
+        "filename": "tools/validate-all-functional.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2015-04-28T14:01:38Z",
+      "side": 1,
+      "message": "TEST_INSTANCE\u003dnova list | tail -n +3 | awk \u0027{ print $14 }\u0027\n\nif (ping -c 5 ${TEST_INSTANCE} | grep timeout);\nthen echo \"The instance timed out\";\nelse echo \"Ping successful\";\nfi\n\nssh -i ~/.ssh/id_rsa -q root@$TEST_INSTANCE\nif [echo $? !\u003d0];\nthen echo \"ssh failure\";\nelse echo \"ssh connection successful\";\nfi\n\nMaybe something like that?",
+      "revId": "6a5f67eaf5b42640f7f8867ceb93929a0f266bca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
