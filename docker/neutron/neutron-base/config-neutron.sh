@@ -202,6 +202,9 @@ fi
           firewall_driver \
           "$firewall_driver"
 
+# This config file has invalid syntax in Kilo RDO packages
+mkdir -p /etc/neutron/dnsmasq
+
 cat > /openrc <<EOF
 export OS_AUTH_URL="http://${KEYSTONE_PUBLIC_SERVICE_HOST}:${KEYSTONE_PUBLIC_SERVICE_PORT}/v2.0"
 export OS_USERNAME="${NEUTRON_KEYSTONE_USER}"
