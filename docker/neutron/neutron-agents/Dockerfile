@@ -8,7 +8,7 @@ RUN easy_install supervisor
 RUN pip install supervisor-stdout
 
 # Install required packages
-RUN yum install -y openstack-neutron-linuxbridge \
+RUN yum install -y openstack-neutron openstack-neutron-linuxbridge \
         net-tools \
         && yum clean all
 
@@ -24,6 +24,8 @@ ADD check-scripts/check-linuxbridge-agent.sh /opt/kolla/neutron/
 ADD check-scripts/check-dhcp-agent.sh /opt/kolla/neutron/
 ADD check-scripts/check-l3-agent.sh /opt/kolla/neutron/
 ADD check-scripts/check-metadata-agent.sh /opt/kolla/neutron/
+
+COPY fwaas_driver.ini /etc/neutron/
 
 # Configure supervisord
 RUN mkdir -p /var/log/supervisor/
