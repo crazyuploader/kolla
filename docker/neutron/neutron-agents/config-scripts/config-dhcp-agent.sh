@@ -8,8 +8,16 @@ set -e
 : ${DHCP_DRIVER:=neutron.agent.linux.dhcp.Dnsmasq}
 : ${USE_NAMESPACES:=true}
 : ${DELETE_NAMESPACES:=true}
-: ${DNSMASQ_CONFIG_FILE:=/etc/neutron/dnsmasq-neutron.conf}
+: ${DNSMASQ_CONFIG_FILE:=/etc/neutron/dnsmasq/dnsmasq-neutron.conf}
 : ${ROOT_HELPER:=sudo neutron-rootwrap /etc/neutron/rootwrap.conf}
+
+mkdir -p /etc/neutron/dnsmasq
+
+cat > ${DNSMASQ_CONFIG_FILE} <<EOF
+dhcp-option-force=26,1450
+log-facility=${NEUTRON_LOG_DIR}/neutron-dnsmasq.log
+EOF
+
 
 check_required_vars VERBOSE_LOGGING DEBUG_LOGGING MECHANISM_DRIVERS \
                     DHCP_DRIVER USE_NAMESPACES DELETE_NAMESPACES \
@@ -71,11 +79,6 @@ crudini --set $cfg \
         DEFAULT \
         root_helper \
         "${ROOT_HELPER}"
-
-cat > ${DNSMASQ_CONFIG_FILE} <<EOF
-dhcp-option-force=26,1450
-log-facility=${NEUTRON_LOG_DIR}/neutron-dnsmasq.log
-EOF
 
 # Remove any existing qdhcp namespaces
 ip netns list | grep qdhcp | while read -r line ; do
