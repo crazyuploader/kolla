@@ -72,11 +72,6 @@ crudini --set $cfg \
         root_helper \
         "${ROOT_HELPER}"
 
-cat > ${DNSMASQ_CONFIG_FILE} <<EOF
-dhcp-option-force=26,1450
-log-facility=${NEUTRON_LOG_DIR}/neutron-dnsmasq.log
-EOF
-
 # Remove any existing qdhcp namespaces
 ip netns list | grep qdhcp | while read -r line ; do
   ip netns delete $line
