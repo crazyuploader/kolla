@@ -1,0 +1,14 @@
+magnumapi:
+  image: kollaglue/centos-rdo-k-magnum-api
+  name: magnum-api
+  net: "host"
+  restart: always
+  env_file:
+   - openstack.env
+magnumconductor:
+  image: kollaglue/centos-rdo-k-magnum-conductor
+  name: magnum-conductor
+  net: "host"
+  restart: always
+  env_file:
+   - openstack.env
