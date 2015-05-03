@@ -1,0 +1,7 @@
+---
+- name: Bringing up heat-api-engine service(s)
+  docker_compose:
+    project_name: heat
+    compose_file: "{{ koalla_directory }}/compose/heat-api-engine.yml"
+    command: up
+    no_recreate: true
