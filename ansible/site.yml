@@ -13,3 +13,38 @@
   roles:
     - keystone
   tags: keystone
+
+- hosts: glance-api-registry
+  roles:
+    - glance-api-registry
+  tags: glance-api-registry
+
+- hosts: nova-api-conductor-scheduler
+  roles:
+    - nova-api-conductor-scheduler
+  tags: nova-api-conductor-scheduler
+
+- hosts: nova-compute
+  roles:
+    - nova-compute
+  tags: nova-compute
+
+- hosts: neutron-server
+  roles:
+    - neutron-server
+  tags: neutron-server
+
+- hosts: neutron-agents
+  roles:
+    - neutron-agents
+  tags: neutron-agents
+
+- hosts: heat-api-engine
+  roles:
+    - heat-api-engine
+  tags: heat-api-engine
+
+- hosts: horizon
+  roles:
+    - horizon
+  tags: horizon

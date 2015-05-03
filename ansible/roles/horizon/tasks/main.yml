@@ -1,0 +1,7 @@
+---
+- name: Bringing up horizon service(s)
+  docker_compose:
+    project_name: horizon
+    compose_file: "{{ koalla_directory }}/compose/horizon.yml"
+    command: up
+    no_recreate: true
