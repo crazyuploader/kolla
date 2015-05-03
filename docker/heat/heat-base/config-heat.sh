@@ -8,6 +8,7 @@ set -e
 : ${HEAT_DB_NAME:=heat}
 : ${HEAT_DB_USER:=heat}
 : ${HEAT_KEYSTONE_USER:=heat}
+: ${HEAT_CFN_KEYSTONE_USER:=heat_cfn}
 : ${KEYSTONE_AUTH_PROTOCOL:=http}
 : ${PUBLIC_IP:=$HEAT_API_PORT_8004_TCP_ADDR}
 : ${RABBIT_USER:=guest}
@@ -62,7 +63,7 @@ crudini --set /etc/heat/heat.conf ec2authtoken auth_uri \
 
 # cfn
 crudini --set /etc/heat/heat.conf DEFAULT heat_metadata_server_url \
-    http://${HEAT_CFN_API_SERVICE_HOST}:8000
+    http://${HEAT_API_CFN_URL_HOST}:8000
 crudini --set /etc/heat/heat.conf DEFAULT heat_waitcondition_server_url \
-    http://${HEAT_CFN_API_SERVICE_HOST}:8000/v1/waitcondition
+    http://${HEAT_API_CFN_URL_HOST}:8000/v1/waitcondition
 
