@@ -5,6 +5,18 @@
 
 cfg=/etc/nova/nova.conf
 
+# TODO: multihost this so it contains the ip of this compute-node.
+check_required_vars PUBLIC_IP
+VNC_CONNECT_IP=${PUBLIC_IP}
+
+# Configures novnc to listen on all interfaces and instructs nova-compute to
+# announce VNC_CONNECT_IP to the nova-vncproxy. Clients like Horizon will
+# connect with this address.
+# As such, VNC_CONNECT_IP is unique per compute node.
+crudini --set $cfg DEFAULT vnc_enabled True
+crudini --set $cfg DEFAULT vncserver_listen 0.0.0.0
+crudini --set $cfg DEFAULT vncserver_proxyclient_address ${VNC_CONNECT_IP}
+
 # configure logging
 crudini --set $cfg DEFAULT log_file "${NOVA_COMPUTE_LOG_FILE}"
 
