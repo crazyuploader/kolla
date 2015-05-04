@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3acd31a7_9846d54d",
+        "filename": "tests/setup_env.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3098
+      },
+      "writtenOn": "2015-05-04T21:52:02Z",
+      "side": 1,
+      "message": "Similar to what was suggested in patch set 4, check if \"$OSTYPE\" \u003d\u003d \"linux-gnu\" here.",
+      "revId": "ebecdd4f75067cb7a2aaf8ae7661a6d984fa2da4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3acd31a7_d82b3f93",
         "filename": "tests/setup_env.sh",
         "patchSetId": 6
@@ -13,6 +30,23 @@
       "writtenOn": "2015-05-04T13:42:06Z",
       "side": 1,
       "message": "Do you put the docker binary in /usr/bin so that the docker init script keep working if installed?\n\nI would prefer to put the downloaded file to /usr/local/bin. It usually has a higher precedence than /usr/bin anyway, so it should work as long as the init script doesn\u0027t call docker binary with its full path.",
+      "revId": "ebecdd4f75067cb7a2aaf8ae7661a6d984fa2da4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3acd31a7_18440519",
+        "filename": "tests/setup_env.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3098
+      },
+      "writtenOn": "2015-05-04T21:52:02Z",
+      "side": 1,
+      "message": "Since the image building success is going to be serving as a test, tox configuration can be instructed to install all the correct versions. Really everything except docker can be managed by tox\u0027s configuration (docker-compose is written in python), so I\u0027d say just remove this function and the next.",
       "revId": "ebecdd4f75067cb7a2aaf8ae7661a6d984fa2da4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
