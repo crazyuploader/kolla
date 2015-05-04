@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3acd31a7_7208bf91",
+        "filename": "docker/magnum/magnum-api/start.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-05-04T17:48:14Z",
+      "side": 1,
+      "message": "Can you add KEYSTONE_ADMIN_SERVICE_PORT and MAGNUM_API_SERVICE_PORT to the list of req vars?",
+      "revId": "b2906fd9072204e7747afbc88a86bea104dfe5a5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3acd31a7_f2c60f48",
+        "filename": "docker/magnum/magnum-api/start.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-05-04T17:48:14Z",
+      "side": 1,
+      "message": "Can you use KEYSTONE_ADMIN_SERVICE_PORT instead of manually defining the admin port?",
+      "revId": "b2906fd9072204e7747afbc88a86bea104dfe5a5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3acd31a7_d2c5533c",
+        "filename": "docker/magnum/magnum-api/start.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-05-04T17:48:14Z",
+      "side": 1,
+      "message": "Can you use MAGNUM_API_SERVICE_PORT instead of manually defining the Magnum API port?",
+      "revId": "b2906fd9072204e7747afbc88a86bea104dfe5a5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3acd31a7_d24af3c4",
+        "filename": "docker/magnum/magnum-api/start.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-05-04T17:48:14Z",
+      "side": 1,
+      "message": "I also think PUBLIC_IP should be changed to MAGNUM_API_SERVICE_HOST until we develop a plan to support different IP\u0027s for admin/user endpoints. If this changes, you can also drop the dep in check_required_vars",
+      "revId": "b2906fd9072204e7747afbc88a86bea104dfe5a5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3acd31a7_12418ba9",
+        "filename": "docker/magnum/magnum-api/start.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-05-04T17:48:14Z",
+      "side": 1,
+      "message": "Is their a config file we should explicitly define when launching the api  service?",
+      "revId": "b2906fd9072204e7747afbc88a86bea104dfe5a5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3acd31a7_ad5efc0f",
+        "filename": "docker/magnum/magnum-base/config-magnum.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-05-04T17:48:14Z",
+      "side": 1,
+      "message": "The params below should no longer be required in the individual config/start scripts. Instead the params should be consolidated into the tools/genev. Defining defaults in both places may confuse new contributors.",
+      "revId": "b2906fd9072204e7747afbc88a86bea104dfe5a5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3acd31a7_92611b3c",
+        "filename": "docker/magnum/magnum-base/config-magnum.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-05-04T17:48:14Z",
+      "side": 1,
+      "message": "KEYSTONE_PUBLIC_SERVICE_PORT instead of 5000",
+      "revId": "b2906fd9072204e7747afbc88a86bea104dfe5a5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3acd31a7_32d5a7b8",
+        "filename": "docker/magnum/magnum-base/config-magnum.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-05-04T17:48:14Z",
+      "side": 1,
+      "message": "For consistency with other services, could you define a loca var like: cfg\u003d/etc/magnum/magnum.conf and then ref $cfg in your crudini statements?",
+      "revId": "b2906fd9072204e7747afbc88a86bea104dfe5a5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3acd31a7_72c0bfe0",
+        "filename": "docker/magnum/magnum-base/config-magnum.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-05-04T17:48:14Z",
+      "side": 1,
+      "message": "All other OS services are getting away from defining the auth_protocol, auth_host and auth_port and using identity_uri instead. Can you double check if this is the case with Magnum? If so, then use the --del instead of set for these 3 and --set the identity_uri.",
+      "revId": "b2906fd9072204e7747afbc88a86bea104dfe5a5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3acd31a7_d2ab131c",
+        "filename": "docker/magnum/magnum-base/config-magnum.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-05-04T17:48:14Z",
+      "side": 1,
+      "message": "KEYSTONE_PUBLIC_SERVICE_PORT instead of 5000",
+      "revId": "b2906fd9072204e7747afbc88a86bea104dfe5a5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3acd31a7_d282f393",
+        "filename": "docker/magnum/magnum-base/config-magnum.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-05-04T17:48:14Z",
+      "side": 1,
+      "message": "Duplicate",
+      "revId": "b2906fd9072204e7747afbc88a86bea104dfe5a5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3acd31a7_523ca3e1",
+        "filename": "docker/magnum/magnum-base/config-magnum.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-05-04T17:48:14Z",
+      "side": 1,
+      "message": "I think MAGNUM_API_SERVICE_HOST is more applicable than PUBLIC_IP.",
+      "revId": "b2906fd9072204e7747afbc88a86bea104dfe5a5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3acd31a7_0d15f03e",
+        "filename": "docker/magnum/magnum-conductor/start.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-05-04T17:48:14Z",
+      "side": 1,
+      "message": "Should we specify a config file with the exec?",
+      "revId": "b2906fd9072204e7747afbc88a86bea104dfe5a5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3acd31a7_8dea200e",
+        "filename": "tools/genenv",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-05-04T17:48:14Z",
+      "side": 1,
+      "message": "I would think MAGNUM_API_SERVICE_PORT should be added with a default of 9511",
+      "revId": "b2906fd9072204e7747afbc88a86bea104dfe5a5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
