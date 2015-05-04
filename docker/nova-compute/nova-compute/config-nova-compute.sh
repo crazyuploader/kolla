@@ -5,6 +5,10 @@
 
 cfg=/etc/nova/nova.conf
 
+crudini --set $cfg DEFAULT vncserver_listen 0.0.0.0
+crudini --set $cfg DEFAULT vncserver_proxyclient_address ${PUBLIC_IP}
+crudini --set $cfg DEFAULT vnc_enabled True
+
 # configure logging
 crudini --set $cfg DEFAULT log_file "${NOVA_COMPUTE_LOG_FILE}"
 
