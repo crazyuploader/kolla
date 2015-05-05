@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3acd31a7_19d19dfa",
+        "filename": "compose/nova-api-conductor-scheduler.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-05-05T20:25:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3acd31a7_b391b2f3",
+      "revId": "6567ba44cef4f555466aade463b25b15495aef6a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3acd31a7_d3af8e28",
         "filename": "docker/nova-compute/nova-compute/config-nova-compute.sh",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-05-04T22:42:33Z",
       "side": 1,
       "message": "you should use a check for environmental vars of PUBLIC_IP at the top of the file.  Look at other containers for examples.  Also I think you should consider naming this something besides public_ip.",
+      "revId": "6567ba44cef4f555466aade463b25b15495aef6a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3acd31a7_190cfd3f",
+        "filename": "docker/nova-compute/nova-compute/config-nova-compute.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-05-05T20:25:27Z",
+      "side": 1,
+      "message": "Hm, in fact this should be the address of the compute-node. Nova-novncproxy will connect to this IP so it\u0027s probably best to have it constructed dynamically at start up, to be prepared for multihost. Since we\u0027re not multi right now, Ill work out something.",
+      "parentUuid": "3acd31a7_d3af8e28",
       "revId": "6567ba44cef4f555466aade463b25b15495aef6a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3acd31a7_bc285787",
+        "filename": "docker/nova-controller/nova-novncproxy/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-05-05T20:25:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3acd31a7_336b62f3",
+      "revId": "6567ba44cef4f555466aade463b25b15495aef6a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3acd31a7_d3766ed6",
         "filename": "docker/nova-controller/nova-novncproxy/start-nova-novncproxy.sh",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "3acd31a7_1c4bcb2b",
+        "filename": "docker/nova-controller/nova-novncproxy/start-nova-novncproxy.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-05-05T20:25:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3acd31a7_d3766ed6",
+      "revId": "6567ba44cef4f555466aade463b25b15495aef6a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3acd31a7_f3604a03",
         "filename": "docker/nova-controller/nova-novncproxy/supervisord.conf",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2015-05-04T22:42:33Z",
       "side": 1,
       "message": "can\u0027t this be done without supervisord?",
+      "revId": "6567ba44cef4f555466aade463b25b15495aef6a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3acd31a7_9c335bab",
+        "filename": "docker/nova-controller/nova-novncproxy/supervisord.conf",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-05-05T20:25:27Z",
+      "side": 1,
+      "message": "I was trying to keep all functional stuff inside one container but that\u0027s no good :)\nSupervisord is removed, in favor of an additional container.",
+      "parentUuid": "3acd31a7_f3604a03",
       "revId": "6567ba44cef4f555466aade463b25b15495aef6a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
