@@ -1,5 +1,5 @@
 novaconductor:
-  image: kollaglue/centos-rdo-nova-conductor:juno
+  image: kollaglue/centos-rdo-nova-conductor:kilo
   name: nova-conductor
   net: "host"
   restart: always
@@ -9,7 +9,7 @@ novaconductor:
 # Unfortunately nova api needs to be privileged as it wants to run
 # a firewall command.
 novaapi:
-  image: kollaglue/centos-rdo-nova-api:juno
+  image: kollaglue/centos-rdo-nova-api:kilo
   name: nova-api
   privileged: True
   net: "host"
@@ -18,7 +18,7 @@ novaapi:
    - openstack.env
 
 novascheduler:
-  image: kollaglue/centos-rdo-nova-scheduler:juno
+  image: kollaglue/centos-rdo-nova-scheduler:kilo
   name: nova-scheduler
   net: "host"
   restart: always
