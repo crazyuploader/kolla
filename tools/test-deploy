@@ -1,0 +1,200 @@
+#!/bin/bash
+#
+# This script is meant to be used after starting Kolla containers for testing purposes.
+# This script downloads and registers an image with Glance. Then it configures networking
+# and nova quotas to allow $NOVA_INSTANCE_QUOTA m1.small instances to be created.
+
+# Glance Parameters
+IMAGE_URL=http://download.cirros-cloud.net/0.3.3
+IMAGE=cirros-0.3.3-x86_64-disk.img
+IMAGE_NAME=cirros
+# Nova Networking Parameters
+# Only needed if NETWORK_MANAGER=nova
+NOVA_TENANT_NETWORK_NAME=vmnet
+NOVA_TENANT_NETWORK=10.10.10.0
+NOVA_TENANT_NETWORK_MASK=/24
+# Neutron Networking Parameters
+# Only needed if NETWORK_MANAGER=neutron
+NEUTRON_PUBLIC_NETWORK_NAME=public1
+NEUTRON_PUBLIC_SUBNET_NAME=1-subnet
+NEUTRON_PUBLIC_SUBNET=192.168.100.0
+NEUTRON_PUBLIC_SUBNET_MASK=/24
+NEUTRON_PUBLIC_SUBNET_POOL_START=192.168.100.150
+NEUTRON_PUBLIC_SUBNET_POOL_END=192.168.100.199
+NEUTRON_PUBLIC_SUBNET_GATEWAY=192.168.100.1
+NEUTRON_TENANT_NETWORK_NAME=demo-net
+NEUTRON_TENANT_SUBNET_NAME=demo-subnet
+NEUTRON_TENANT_SUBNET=10.10.10.0
+NEUTRON_TENANT_SUBNET_MASK=/24
+NEUTRON_TENANT_SUBNET_GATEWAY=10.10.10.1
+NEUTRON_TENANT_DNS_SERVER=8.8.8.8
+NEUTRON_TENANT_ROUTER_NAME=demo-router
+# Nova Keypair and Quotas Parameters
+NOVA_KEYPAIR_NAME=mykey
+NOVA_INSTANCE_QUOTA=40
+NOVA_INSTANCE_CORES_QUOTA=40
+NOVA_INSTANCE_RAM_QUOTA=96000
+
+# Move to top level directory
+REAL_PATH=$(python -c "import os,sys;print os.path.realpath('$0')")
+cd "$(dirname "$REAL_PATH")/.."
+
+NETWORK_MANAGER=$(grep -sri NETWORK_MANAGER ./compose/openstack.env | cut -f2 -d'=')
+if [[ -z "$NETWORK_MANAGER" ]]; then
+    echo 'No network manager defined in ./compose/openstack.env, defaulting to "neutron".'
+    NETWORK_MANAGER="neutron"
+fi
+
+NEUTRON_FLAT_NETWORK_NAME=$(grep -sri NEUTRON_FLAT_NETWORK_NAME ./compose/openstack.env | cut -f2 -d'=')
+if [[ -z "$NEUTRON_FLAT_NETWORK_NAME" ]]; then
+    echo 'No Neutron flat network interface defined in ./compose/openstack.env, defaulting to "physnet1".'
+    NEUTRON_FLAT_NETWORK_NAME="physnet1"
+fi
+
+# Test for credentials set
+if [[ "${OS_USERNAME}" == "" ]]; then
+    echo "No Keystone credentials specified.  Sourcing the openrc file"
+    source openrc
+fi
+
+# Check to see if the $IMAGE has already been downloaded
+if ! [ -f "$IMAGE" ]; then
+    echo "Downloading $IMAGE from $IMAGE_URL/$IMAGE"
+    curl -L -o ./$IMAGE $IMAGE_URL/$IMAGE
+else
+    echo "$IMAGE from $IMAGE_URL/$IMAGE has already been downloaded"
+fi
+
+# Test to ensure configure script is run only once
+if ! glance image-list | grep -q $IMAGE_NAME; then
+    echo "$IMAGE_NAME image does not exist in the Glance image store. Adding now."
+    glance image-create --name $IMAGE_NAME --progress --is-public false --disk-format qcow2 --container-format bare --file ./$IMAGE
+else
+    echo "$IMAGE_NAME image already exists in the Glance image store."
+fi
+
+# Configure networking
+if [[ "${NETWORK_MANAGER}" == "nova" ]]; then
+    if ! nova net-list | grep $NOVA_TENANT_NETWORK_NAME > /dev/null; then
+        echo "Configuring the Nova $NOVA_TENANT_NETWORK_NAME network"
+        nova network-create $NOVA_TENANT_NETWORK_NAME \
+        --fixed-range-v4=$NOVA_TENANT_NETWORK$NOVA_TENANT_NETWORK_MASK \
+        --bridge=br100 --multi-host=T
+    else
+        echo "The Nova $NOVA_TENANT_NETWORK_NAME network has already been created"
+    fi
+    if ! nova secgroup-list-rules default | grep tcp > /dev/null; then
+        echo "Configuring the Nova security rules for TCP 22 and 8000"
+        nova secgroup-add-rule default tcp 22 22 0.0.0.0/0
+        nova secgroup-add-rule default tcp 8000 8000 0.0.0.0/0
+    else
+        echo "The Nova security rules for TCP 22 and 8000 have already been created"
+    fi
+    if ! nova secgroup-list-rules default | grep icmp > /dev/null; then
+        echo "Configuring the Nova security rules for ICMP"
+        nova secgroup-add-rule default icmp -1 -1 0.0.0.0/0
+    else
+        echo "The Nova security rules for ICMP have already been created"
+    fi
+else
+    if ! neutron net-list | grep $NEUTRON_PUBLIC_NETWORK_NAME > /dev/null; then
+        echo "Configuring the Neutron $NEUTRON_PUBLIC_NETWORK_NAME network"
+        neutron net-create $NEUTRON_PUBLIC_NETWORK_NAME --router:external \
+        True --provider:physical_network $NEUTRON_FLAT_NETWORK_NAME --provider:network_type flat
+    else
+        echo "The Neutron $NEUTRON_PUBLIC_NETWORK_NAME network has already been created"
+    fi
+    if ! neutron subnet-list | grep $NEUTRON_PUBLIC_SUBNET_NAME > /dev/null; then
+        echo "Configuring the Neutron $NEUTRON_PUBLIC_SUBNET_NAME subnet"
+        neutron subnet-create --name $NEUTRON_PUBLIC_SUBNET_NAME --disable-dhcp --allocation-pool \
+        start=$NEUTRON_PUBLIC_SUBNET_POOL_START,end=$NEUTRON_PUBLIC_SUBNET_POOL_END \
+        $NEUTRON_PUBLIC_NETWORK_NAME $NEUTRON_PUBLIC_SUBNET$NEUTRON_PUBLIC_SUBNET_MASK \
+        --gateway $NEUTRON_PUBLIC_SUBNET_GATEWAY
+    else
+        echo "The Neutron $NEUTRON_PUBLIC_SUBNET_NAME subnet has already been created"
+    fi
+    if ! neutron net-list | grep $NEUTRON_TENANT_NETWORK_NAME > /dev/null; then
+        echo "Configuring the Neutron $NEUTRON_TENANT_NETWORK_NAME network"
+        neutron net-create $NEUTRON_TENANT_NETWORK_NAME --provider:network_type vxlan \
+        --provider:segmentation_id 10
+    else
+        echo "The Neutron $NEUTRON_TENANT_NETWORK_NAME network already exists"
+    fi
+    if ! neutron subnet-list | grep $NEUTRON_TENANT_SUBNET_NAME > /dev/null; then
+        echo "Configuring the Neutron $NEUTRON_TENANT_SUBNET_NAME subnet"
+        neutron subnet-create --name $NEUTRON_TENANT_SUBNET_NAME --gateway \
+        $NEUTRON_TENANT_SUBNET_GATEWAY $NEUTRON_TENANT_NETWORK_NAME \
+        $NEUTRON_TENANT_SUBNET$NEUTRON_TENANT_SUBNET_MASK --dns_nameservers \
+        list=true $NEUTRON_TENANT_DNS_SERVER
+    else
+        echo "The Neutron $NEUTRON_TENANT_SUBNET_NAME subnet has already been created"
+    fi
+    if ! neutron router-list | grep $NEUTRON_TENANT_ROUTER_NAME > /dev/null; then
+        echo "Configuring the Neutron $NEUTRON_TENANT_ROUTER_NAME router"
+        neutron router-create $NEUTRON_TENANT_ROUTER_NAME
+        neutron router-interface-add $NEUTRON_TENANT_ROUTER_NAME $NEUTRON_TENANT_SUBNET_NAME
+        neutron router-gateway-set $NEUTRON_TENANT_ROUTER_NAME $NEUTRON_PUBLIC_NETWORK_NAME
+    else
+        echo "The Neutron $NEUTRON_TENANT_ROUTER_NAME router already exists"
+    fi
+    # Sec Group Config
+    if ! neutron security-group-rule-list | grep icmp > /dev/null; then
+        echo "Configuring the Neutron security rule to allow ICMP from anywhere"
+        neutron security-group-rule-create default --direction ingress --ethertype IPv4 \
+        --protocol icmp --remote-ip-prefix 0.0.0.0/0
+    else
+        echo "Neutron ICMP security rule already exists"
+    fi
+    if ! neutron security-group-rule-list | grep tcp > /dev/null; then
+        echo "Configuring the Neutron security rule to allow SSH and Port 8000 from anywhere"
+        neutron security-group-rule-create default --direction ingress --ethertype IPv4 \
+        --protocol tcp --port-range-min 22 --port-range-max 22 --remote-ip-prefix 0.0.0.0/0
+        # Open heat-cfn so it can run on a different host
+        neutron security-group-rule-create default --direction ingress --ethertype IPv4 \
+        --protocol tcp --port-range-min 8000 --port-range-max 8000 --remote-ip-prefix 0.0.0.0/0
+    else
+        echo "Neutron TCP 22 and 8000 rules already exist"
+    fi
+fi
+
+# Configure nova keypairs
+if [ -r ~/.ssh/id_rsa.pub ] && ! nova keypair-list | grep $NOVA_KEYPAIR_NAME > /dev/null; then
+    echo "Adding $NOVA_KEYPAIR_NAME public key to the Nova keypair list"
+    nova keypair-add --pub-key ~/.ssh/id_rsa.pub $NOVA_KEYPAIR_NAME
+    nova keypair-list | grep $NOVA_KEYPAIR_NAME
+else
+    echo "$NOVA_KEYPAIR_NAME Nova keypair already exists"
+fi
+
+# Increase the quota to allow $NOVA_INSTANCE_QUOTA m1.small instances to be created
+# Get admin tenant ID
+ADMIN_TENANT=$(keystone tenant-list | awk '/admin/ {print $2}')
+
+# Configure Nova quotes for $NOVA_INSTANCE_QUOTA instances
+if [[ $(nova quota-show | grep instances | awk '{print $4;}') != $NOVA_INSTANCE_QUOTA ]]; then
+    echo "Updating default instance quota to support $NOVA_INSTANCE_QUOTA instances"
+    nova quota-update --instances $NOVA_INSTANCE_QUOTA $ADMIN_TENANT
+    nova quota-show --tenant $ADMIN_TENANT
+else
+    echo "Nova instance quota has already been updated to support $NOVA_INSTANCE_QUOTA instances"
+fi
+
+# $NOVA_INSTANCE_QUOTA cores
+if [[ $(nova quota-show | grep cores | awk '{print $4;}') != $NOVA_INSTANCE_CORES_QUOTA ]]; then
+    echo "Updating cpu core quotas to support $NOVA_INSTANCE_CORES_QUOTA cores"
+    nova quota-update --cores $NOVA_INSTANCE_CORES_QUOTA $ADMIN_TENANT
+    nova quota-show --tenant $ADMIN_TENANT
+else
+    echo "Nova instance cores quota has already been updated to support $NOVA_INSTANCE_QUOTA cores"
+fi
+
+# $NOVA_INSTANCE_RAM_QUOTA ram
+if [[ $(nova quota-show | grep ram | awk '{print $4;}') < $NOVA_INSTANCE_RAM_QUOTA ]]; then
+    echo "Updating ram quotas to support $NOVA_INSTANCE_RAM_QUOTA of ram"
+    nova quota-update --ram $NOVA_INSTANCE_RAM_QUOTA $ADMIN_TENANT
+    nova quota-show --tenant $ADMIN_TENANT
+elif [[ $(nova quota-show | grep ram | awk '{print $4;}') > $NOVA_INSTANCE_RAM_QUOTA ]]; then
+    echo "Quota limit $NOVA_INSTANCE_RAM_QUOTA for ram must be greater than existing quota"
+else
+    echo "Nova instance quota has already been updated to support $NOVA_INSTANCE_RAM_QUOTA of ram"
+fi
