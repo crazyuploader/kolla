@@ -9,9 +9,18 @@ set -xeu
 
 DOCKER_MIN_VERSION=1.6.0
 
+if [[ $EUID -ne 0 ]]; then
+    echo "You must execute this script as root." 1>&2
+    exit 1
+fi
+
 function check_platform() {
     if [ "$OSTYPE" != "linux-gnu" ]; then
         echo Platform not supported
+        exit 255
+    fi
+    if [ "$HOSTTYPE" != "x86_64" ]; then
+        echo Machine type not supported
         exit 255
     fi
 }
@@ -30,7 +39,7 @@ function check_docker_version() {
 }
 
 function start_docker() {
-    pkill -9 docker || true
+    pkill -x -9 docker || true
     if check_docker_version; then
         docker -d &>/dev/null &
     else
@@ -41,7 +50,7 @@ function start_docker() {
 }
 
 ## Check platfrom
-check_platfrom
+check_platform
 
 ## Start Docker service
 start_docker
