@@ -76,11 +76,24 @@ floating IP's to your Kolla nodes. You can then access your Kolla nodes
 directly using the floating IP. The network ID is derived from the
 `neutron net-list` command.
 
-The container_external_network_id is used by the nova-network container
-within the Kolla node as the FLAT_INTERFACE. The FLAT_INTERFACE tells Nova what
-device to use (i.e. eth1) to pass network traffic between Nova instances
-across Kolla nodes. This network should be seperate from the external_network_id
-above and is derived from the 'neutron net-list' command.
+The container_external_network_id is used by either the the nova-network
+or neutron-agents container. nova-network uses the NOVA_FLAT_NETWORK_INTERFACE
+parameter while neutron-agents use the NEUTRON_FLAT_NETWORK_INTERFACE parameter.
+Modify either flat interface parameter based on the NETWORK_MANAGER definition
+(defaults to neutron) in tools/genev.
+
+**Note:** Kolla supports a single NETWORK_MANAGER type. Therefore, do not
+mix and match nova/neutron across your Kolla nodes.
+
+The NOVA_FLAT_NETWORK_INTERFACE tells nova-network what device to use (i.e. eth1)
+to pass network traffic between Nova instances across Kolla nodes.
+
+The NEUTRON_FLAT_NETWORK_INTERFACE tells the neutron-agents container what device
+to use (i.e. eth1) to pass network traffic to/from Nova instances and the public
+(i.e. floating-ip) network.
+
+This network should be seperate from the external_network_id above and
+is derived from the 'neutron net-list' command.
 
 The container_external_subnet_id: is the subnet equivalent to
 container_external_network_id

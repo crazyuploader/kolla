@@ -60,16 +60,18 @@ and an openrc file in your current directory. The openstack.env
 file contains all of your initialized environment variables, which
 you can edit for a different setup.
 
-A mandatory step is customizing the FLAT_INTERFACE network interface
-environment variable.  The variable defaults to eth1.  In some cases, the
-second interface in a system may not be eth1, but a unique name.  For
-exmaple with an Intel driver, the interface is enp1s0.  The interface name
-can be determined by executing the ifconfig tool.  The second interface must
-be a real interface, not a virtual interface.  Make certain to store the
-interface name in `compose/openstack.env`:
+OpenStack networking requires a 2nd network interface on Kolla hosts.
+By default, Kolla uses the interface named eth1 for this purpose.
+If the network interface on your host used for OpenStack networking
+is not labeled eth1, then modify NEUTRON_FLAT_NETWORK_INTERFACE if
+the NETWORK_MANAGER parameter is set to neutron (default) or
+NOVA_FLAT_NETWORK_INTERFACE if the NETWORK_MANAGER parameter is set
+to nova.  Interface names can be determined by executing the ifconfig
+tool.  The second interface must be a real interface, not a virtual
+interface.  Make certain to store the interface name in `compose/openstack.env`:
 
     NEUTRON_FLAT_NETWORK_INTERFACE=enp1s0
-    FLAT_INTERFACE=enp1s0
+    NOVA_FLAT_NETWORK_INTERFACE=enp1s0
 
 Next, run the start command:
 

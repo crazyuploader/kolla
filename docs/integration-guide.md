@@ -55,7 +55,7 @@ all containers.  This allows a simple method of ensuring every type of node
     NEUTRON_METADATA_AGENT_LOG_FILE=<none> Defaults to none. Name of Neutron Metadata Agent log file to output to. If no default is set, logging will go to stdout.
     ADMIN_USER_PASSWORD=<steakfordinner> - The admin user password
     ADMIN_TENANT_NAME=<admin> - tenant name
-    FLAT_INTERFACE=<eth1> - nova networking flat interface device name
+    NOVA_FLAT_NETWORK_INTERFACE=<eth1> - nova networking flat interface device name
     GLANCE_API_SERVICE_HOST=<IP> - address where glance API is running>
     GLANCE_DB_NAME=<glance> - DB name of glance service
     GLANCE_DB_PASSWORD=<password> - <Glance DB password>

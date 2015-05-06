@@ -8,14 +8,14 @@ cfg=/etc/nova/nova.conf
 crudini --set $cfg DEFAULT log_file "${NOVA_NETWORK_LOG_FILE}"
 
 # Configure eth1 as a physcial interface for nova flat network
-cat > /etc/sysconfig/network-scripts/ifcfg-$FLAT_INTERFACE <<EOF
-DEVICE="$FLAT_INTERFACE"
+cat > /etc/sysconfig/network-scripts/ifcfg-$NOVA_FLAT_NETWORK_INTERFACE <<EOF
+DEVICE="$NOVA_FLAT_NETWORK_INTERFACE"
 BOOTPROTO="none"
 ONBOOT="yes"
 TYPE="Ethernet"
 EOF
 
-/usr/sbin/ifup $FLAT_INTERFACE
+/usr/sbin/ifup $NOVA_FLAT_NETWORK_INTERFACE
 
 cfg=/etc/nova/nova.conf
 

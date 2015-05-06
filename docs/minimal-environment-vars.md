@@ -113,7 +113,7 @@ In order for each service to function, there is a minimum set of required variab
     ADMIN_TENANT_NAME
     DB_ROOT_PASSWORD
     PUBLIC_INTERFACE
-    FLAT_INTERFACE
+    NOVA_FLAT_NETWORK_INTERFACE
     KEYSTONE_ADMIN_SERVICE_HOST
     KEYSTONE_PUBLIC_SERVICE_HOST
     MARIADB_SERVICE_HOST
@@ -139,7 +139,7 @@ In order for each service to function, there is a minimum set of required variab
     ADMIN_TENANT_NAME
     DB_ROOT_PASSWORD
     PUBLIC_INTERFACE
-    FLAT_INTERFACE
+    NOVA_FLAT_NETWORK_INTERFACE
     KEYSTONE_ADMIN_SERVICE_HOST
     KEYSTONE_PUBLIC_SERVICE_HOST
     MARIADB_SERVICE_HOST
@@ -166,7 +166,7 @@ In order for each service to function, there is a minimum set of required variab
     ADMIN_TENANT_NAME
     DB_ROOT_PASSWORD
     PUBLIC_INTERFACE
-    FLAT_INTERFACE
+    NOVA_FLAT_NETWORK_INTERFACE
     KEYSTONE_ADMIN_SERVICE_HOST
     KEYSTONE_PUBLIC_SERVICE_HOST
     MARIADB_SERVICE_HOST
@@ -196,7 +196,7 @@ In order for each service to function, there is a minimum set of required variab
     ADMIN_TENANT_NAME
     DB_ROOT_PASSWORD
     PUBLIC_INTERFACE
-    FLAT_INTERFACE
+    NOVA_FLAT_NETWORK_INTERFACE
     KEYSTONE_ADMIN_SERVICE_HOST
     KEYSTONE_PUBLIC_SERVICE_HOST
     MARIADB_SERVICE_HOST
@@ -222,7 +222,7 @@ In order for each service to function, there is a minimum set of required variab
     ADMIN_TENANT_NAME
     DB_ROOT_PASSWORD
     PUBLIC_INTERFACE
-    FLAT_INTERFACE
+    NOVA_FLAT_NETWORK_INTERFACE
     KEYSTONE_ADMIN_SERVICE_HOST
     KEYSTONE_PUBLIC_SERVICE_HOST
     MARIADB_SERVICE_HOST
