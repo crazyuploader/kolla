@@ -45,6 +45,7 @@ services:
 * Ceilometer
 * Horizon
 * Zaqar
+* Gnocchi
 
 ```
 $ sudo docker search kollaglue
