@@ -29,11 +29,14 @@ NEUTRON_TENANT_SUBNET_MASK=/24
 NEUTRON_TENANT_SUBNET_GATEWAY=10.10.10.1
 NEUTRON_TENANT_DNS_SERVER=8.8.8.8
 NEUTRON_TENANT_ROUTER_NAME=demo-router
-# Nova Keypair and Quotas Parameters
+# Nova
 NOVA_KEYPAIR_NAME=mykey
 NOVA_INSTANCE_QUOTA=40
 NOVA_INSTANCE_CORES_QUOTA=40
 NOVA_INSTANCE_RAM_QUOTA=96000
+NOVA_INSTANCE_FLAVOR=m1.tiny
+NOVA_INSTANCE_NAME=test1
+NOVA_INSTANCE_USERNAME=cirros
 
 # Move to top level directory
 REAL_PATH=$(python -c "import os,sys;print os.path.realpath('$0')")
@@ -197,4 +200,37 @@ elif [[ $(nova quota-show | grep ram | awk '{print $4;}') > $NOVA_INSTANCE_RAM_Q
     echo "Quota limit $NOVA_INSTANCE_RAM_QUOTA for ram must be greater than existing quota"
 else
     echo "Nova instance quota has already been updated to support $NOVA_INSTANCE_RAM_QUOTA of ram"
+fi
+
+# Boot a Nova instance
+if ! nova list | grep $NOVA_INSTANCE_NAME > /dev/null; then
+    TENANT_NET_ID=$(neutron net-list | grep $NEUTRON_TENANT_NETWORK_NAME | awk '{print $2}')
+    echo "Booting $NOVA_INSTANCE_NAME Nova instance"
+    nova boot --image $IMAGE_NAME --flavor $NOVA_INSTANCE_FLAVOR --key_name $NOVA_KEYPAIR_NAME \
+    --nic net-id=$TENANT_NET_ID $NOVA_INSTANCE_NAME --poll
+else
+    echo "Nova $NOVA_INSTANCE_NAME instance has already been booted:"
+    nova list | grep $NOVA_INSTANCE_NAME
+fi
+
+# Assign a floating-ip to the instance
+INSTANCE_INTERNAL_IP=$(nova show $NOVA_INSTANCE_NAME | grep network | awk '{print $5}' | cut -f1 -d',')
+if ! neutron floatingip-list | grep $INSTANCE_INTERNAL_IP >> /dev/null; then
+    echo "Creating a floating-ip for instance $NOVA_INSTANCE_NAME"
+    INSTANCE_PORT_ID=$(neutron port-list | grep $INSTANCE_INTERNAL_IP | awk '{print $2}')
+    PUBLIC_NET_ID=$(neutron net-list | grep $NEUTRON_PUBLIC_NETWORK_NAME | awk '{print $2}')
+    neutron floatingip-create --port_id $INSTANCE_PORT_ID $PUBLIC_NET_ID
+else
+    echo "A floating-ip for instance $NOVA_INSTANCE_NAME already exists:"
+    neutron floatingip-list | grep $INSTANCE_INTERNAL_IP
+fi
+
+# SSH into Instance
+FLOATING_ID=$(neutron floatingip-list | grep $INSTANCE_INTERNAL_IP | awk '{print $2}')
+FLOATING_IP=$(neutron floatingip-show $FLOATING_ID | awk '/ floating_ip_address / {print $4}')
+if neutron floatingip-list | grep $FLOATING_IP >> /dev/null; then
+    echo "SSHing into instance $FLOATING_IP"
+    ssh $NOVA_INSTANCE_USERNAME@$FLOATING_IP -o StrictHostKeyChecking=no
+else
+    echo "A floating-ip for instance $NOVA_INSTANCE_NAME does not exist. Unable to SSH to the instance"
 fi
