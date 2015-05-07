@@ -1,0 +1,67 @@
+#!/bin/bash
+#
+# A wrapper to docker-compose that runs on all Kolla services.
+
+# Move to top level directory
+REAL_PATH=$(python -c "import os,sys;print os.path.realpath('$0')")
+cd "$(dirname "$REAL_PATH")/.."
+
+NETWORK_MANAGER=$(grep -sri NETWORK_MANAGER ./compose/openstack.env | cut -f2 -d'=')
+if [[ -z "$NETWORK_MANAGER" ]]; then
+    echo 'No network manager defined in ./compose/openstack.env, defaulting to "neutron".'
+    NETWORK_MANAGER="neutron"
+fi
+
+function compose {
+    local service=$1
+    local command="docker-compose -f ./compose/${service}.yml $COMPOSE_CMD"
+    echo "Running $command"
+    # Execute command and make sure it is a valid docker-compose command,
+    # otherwise exit in order to not spam user with docker-compose help
+    if $command 2>&1 | tee /dev/tty | grep -q "No such command"; then
+      exit 1
+    fi
+}
+
+function compose_all {
+    compose rabbitmq
+    compose mariadb
+    compose keystone
+    compose glance-api-registry
+    compose nova-api-conductor-scheduler-consoleauth-novncproxy
+    if [[ "${NETWORK_MANAGER}" == "nova" ]] ; then
+        compose nova-compute-network
+    else
+        # Defaulting to neutron
+        compose nova-compute
+        compose neutron-server
+        compose neutron-agents
+    fi
+    compose heat-api-engine
+    compose horizon
+}
+
+function interrupted {
+    echo 'Interrupted...'
+    exit 1
+}
+
+function print_usage_and_exit {
+  printf "%s: wrapper to docker-compose that runs on all Kolla services.\n\n" "$0"
+  docker-compose $COMPOSE_CMD
+  exit 0
+}
+
+trap 'interrupted' INT
+
+COMPOSE_CMD=$@
+[ -z "$COMPOSE_CMD" ] && print_usage_and_exit
+
+for arg in $COMPOSE_CMD
+do
+    if [[ "$arg" == "-h" ]] || [[ "$arg" == "--help" ]]; then
+        print_usage_and_exit
+    fi
+done
+
+compose_all
