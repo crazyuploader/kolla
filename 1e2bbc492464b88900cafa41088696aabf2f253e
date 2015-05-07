@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aca2d91_d9b35ce8",
+        "filename": "tools/test-deploy",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-05-07T19:28:03Z",
+      "side": 1,
+      "message": "Since this is specific to the chosen image (here: cirros), it should be IMAGE_USERNAME.",
+      "revId": "1e2bbc492464b88900cafa41088696aabf2f253e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aca2d91_19a554b4",
+        "filename": "tools/test-deploy",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-05-07T19:28:03Z",
+      "side": 1,
+      "message": "Please don\u0027t do anything based on sleep :) Use --poll instead.",
+      "revId": "1e2bbc492464b88900cafa41088696aabf2f253e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aca2d91_591cecc0",
+        "filename": "tools/test-deploy",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-05-07T19:28:03Z",
+      "side": 1,
+      "message": "This may be a bit cleaner for this if():\n\nIID\u003d$(nova show $INSTANCE | awk \u0027/ id /{print $4}\u0027)\nPORTID\u003d$(neutron port-list --device-id $IID | grep ip_address | awk \u0027/ / {print $2}\u0027)\nFLOATID\u003d$(neutron floatingip-create $FLOATNET | awk \u0027/ id / {print $4}\u0027)\nneutron floatingip-associate $FLOATID $PORTID\nFLOAT\u003d$(neutron floatingip-show $FLOATID | awk \u0027/ floating_ip_address / { print $4 }\u0027)\n\nNow $FLOAT can be used to connect to.",
+      "revId": "1e2bbc492464b88900cafa41088696aabf2f253e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aca2d91_79c9e877",
+        "filename": "tools/test-deploy",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-05-07T19:28:03Z",
+      "side": 1,
+      "message": "Instead of entering the cirros instance, I\u0027d rather launch some process there (like hostname) just to point out it works. That way I don\u0027t have to ctrl-D my way out of it to continue with $whatever.\n\nAlso interesting:\nnova console-log $instance | tail\nnova get-vnc-console $instance novnc",
+      "revId": "1e2bbc492464b88900cafa41088696aabf2f253e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
