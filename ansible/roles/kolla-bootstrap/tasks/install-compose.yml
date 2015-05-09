@@ -1,0 +1,13 @@
+---
+- name: Install the git and pip
+  yum: name={{ item }} state=installed
+  with_items:
+   - git
+   - python-pip
+  when: ansible_distribution == "Fedora" and ansible_distribution_version=="21"
+
+- name: Check out docker-compose
+  git: repo=http://github.com/docker/compose dest=/opt/compose
+
+- name: Install docker-compose dev version
+  pip: chdir=/opt/compose requirements=./requirements.txt extra_args="-e ."

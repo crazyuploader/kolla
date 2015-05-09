@@ -1,0 +1,15 @@
+---
+- include: install-docker.yml
+
+- include: install-compose.yml
+
+- name: Create kolla base dir
+  file:
+    path: "{{ koalla_directory }}/compose"
+    state: directory
+
+- name: Close selinux
+  selinux: policy=targeted state=permissive
+
+- name: Start docker service
+  service: name=docker state=started

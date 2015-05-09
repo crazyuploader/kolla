@@ -1,0 +1,6 @@
+---
+- name: Install the docker package
+  yum: name={{ item }} state=installed
+  with_items:
+   - docker
+  when: ansible_distribution == "Fedora" and ansible_distribution_version=="21"
