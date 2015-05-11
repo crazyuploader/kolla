@@ -18,6 +18,7 @@ Options:
 --namespace, -n <namespace>
 --tag, -t <tag>
 --push, -p
+--force-rm, -f
 --no-cache, -N
 --release
 --no-use-released-parent
@@ -27,7 +28,7 @@ EOF
 [ -f $TOPDIR/.buildconf ] && . $TOPDIR/.buildconf
 [ -f $IMGDIR/.buildconf ] && . $IMGDIR/.buildconf
 
-ARGS=$(getopt -o hn:t:pN -l help,namespace:,push,release,tag:,no-cache,no-use-released-parent -- "$@") || { usage >&2; exit 2; }
+ARGS=$(getopt -o hn:t:pfN -l help,namespace:,push,release,tag:,force-rm,no-cache,no-use-released-parent -- "$@") || { usage >&2; exit 2; }
 
 eval set -- "$ARGS"
 
@@ -48,6 +49,10 @@ while :; do
                 ;;
 
     (--push|-p) PUSH=1
+                ;;
+
+    (--force-rm|-f)
+                BUILDFLAGS="${BUILDFLAGS} --force-rm=true"
                 ;;
 
     (--no-cache|-N)
