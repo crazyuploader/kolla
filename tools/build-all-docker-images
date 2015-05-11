@@ -10,6 +10,10 @@ rm -rf $WORKDIR
 cp -aL "$TOPDIR" $WORKDIR
 DOCKERDIR="$WORKDIR/docker"
 
+export LOGDIR="/tmp/kolla-build-logs/"
+rm -rf "${LOGDIR}"
+mkdir -p "${LOGDIR}"
+
 declare -A dependency
 declare -A img_dirs
 declare -A status
@@ -57,13 +61,22 @@ function build_image {
         printf "\n"
         info "Building image in $dir"
         if $dir/build $ARGS --no-use-released-parent; then
+            echo "rebuilt" > "${LOGDIR}/$(basename $1).status"
             success "Successfully built image in $dir"
-            status[$image]="rebuilt"
         else
+            echo "fail" > "${LOGDIR}/$(basename $1).status"
             warn "Failed to build image in $dir"
-            status[$image]="fail"
         fi
     fi
+}
+
+function process_status {
+    for image in $(find "${LOGDIR}" -name *status | xargs -n1 basename -s ".status"); do
+        status_file="${LOGDIR}/${image}.status"
+        if [[ -e "${status_file}" ]]; then
+            status[${image}]=$(cat "${status_file}")
+        fi
+    done
 }
 
 function init_image {
@@ -92,16 +105,24 @@ function process_image {
     local image=$1
     if [ -n "${dependency[$image]}" ]; then
         process_image ${dependency[$image]}
+        ((layer++))
+    else
+        layer=0
     fi
-    if requires_build $image; then
-        build_image ${img_dirs[$image]}
-    fi
-    if [ -z "${status[$image]}" ]; then
-        status[$image]="up-to-date"
+
+    # Gather array of existing images found for this tier
+    existing_images=$(eval echo \${tier${layer}[@]})
+    # Check to see if we have already recorded the dependency to this tier
+    if [[ ! "${existing_images}" =~ (^| )"${img_dirs[$image]}"($| ) ]]; then
+        # Append the image directory to the appropriate tier
+        local index=$(eval echo \${\#tier${layer}[@]})
+        eval tier${layer}[${index}]=${img_dirs[$image]}
     fi
 }
 
 function print_summary {
+    process_status
+
     printf "\nSummary\n=======\n"
     for image in "${!status[@]}"; do
         case "${status[$image]}" in
@@ -199,6 +220,30 @@ done
 # Process all images
 for image in "${!img_dirs[@]}"; do
     process_image $image
+done
+
+total_images="${#img_dirs[@]}"
+remaining_images="${#img_dirs[@]}"
+printf "Total images to build: %s\n\n" "${total_images}"
+
+# Export all bash function for use with xargs subshell
+export -f $(compgen -A function)
+# Loop through arrays named tier1, tier2, .. tierN
+index=1
+while [[ $(eval echo \${tier${index}}) ]]; do
+    images_this_tier=( $(eval echo \${tier${index}[@]}) )
+    remaining_images=$((${remaining_images} - ${#images_this_tier[@]}))
+
+    printf "Building %3d Images\n" "${#images_this_tier[@]}"
+    printf "===================\n"
+    for image in ${images_this_tier[@]}; do
+        image=$(basename "${image}")
+        info "${image}"
+    done
+    echo ${images_this_tier[@]} | xargs -n1 -P42 bash -c 'build_image $1 > "${LOGDIR}/$(basename $1).log" 2>&1' bash
+    printf "=====================\n"
+    printf "Images Remaining: %3d\n\n" "${remaining_images}"
+    ((index++))
 done
 
 print_summary
