@@ -1,5 +1,7 @@
 #!/bin/bash
 
+python /opt/kolla/env_parser.py
+
 . /opt/kolla/service_hosts.sh
 
 # Set some generally useful defaults.
