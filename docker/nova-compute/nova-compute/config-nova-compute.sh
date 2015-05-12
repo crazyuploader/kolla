@@ -14,6 +14,7 @@ check_required_vars NOVA_NOVNC_PROXYCLIENT_IP
 crudini --set $cfg DEFAULT vnc_enabled "True"
 crudini --set $cfg DEFAULT vncserver_listen "0.0.0.0"
 crudini --set $cfg DEFAULT vncserver_proxyclient_address "${NOVA_NOVNC_PROXYCLIENT_IP}"
+crudini --set $cfg DEFAULT novncproxy_base_url "http://${NOVA_NOVNC_BASE_ADDRESS}:${NOVA_NOVNC_PROXY_PORT}/vnc_auto.html"
 
 # configure logging
 crudini --set $cfg DEFAULT log_file "${NOVA_COMPUTE_LOG_FILE}"
