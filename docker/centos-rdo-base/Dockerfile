@@ -110,4 +110,4 @@ RUN yum -y install pam+noaudit && yum clean all
 # End dirty like zebra
 
 RUN mkdir -p /opt/kolla
-COPY service_hosts.sh kolla-common.sh /opt/kolla/
+COPY env_parser.py service_hosts.sh kolla-common.sh /opt/kolla/
