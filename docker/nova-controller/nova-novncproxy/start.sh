@@ -17,7 +17,6 @@ echo Configuring VNC...
 crudini --set $cfg DEFAULT vnc_enabled "True"
 crudini --set $cfg DEFAULT novncproxy_host "${NOVA_NOVNC_PROXY_SERVICE_HOST}"
 crudini --set $cfg DEFAULT novncproxy_port "${NOVA_NOVNC_PROXY_PORT}"
-crudini --set $cfg DEFAULT novncproxy_base_url "http://${NOVA_NOVNC_BASE_ADDRESS}:${NOVA_NOVNC_PROXY_PORT}/vnc_auto.html"
 
 echo Starting nova-novncproxy
 exec /usr/bin/nova-novncproxy
