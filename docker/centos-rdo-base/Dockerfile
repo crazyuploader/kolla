@@ -2,23 +2,16 @@ FROM centos
 MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
 # Set up repositories
-RUN yum install -y https://rdoproject.org/repos/openstack-kilo/rdo-release-kilo.rpm
-RUN curl https://repos.fedorapeople.org/repos/openstack/openstack-trunk/epel-7/rc2/delorean-kilo.repo -o /etc/yum.repos.d/delorean-kilo.repo
-RUN curl https://copr.fedoraproject.org/coprs/larsks/crux/repo/epel-7/larsks-crux-epel-7.repo -o /etc/yum.repos.d/larsks-crux-epel-7.repo
-RUN curl https://copr.fedoraproject.org/coprs/sdake/pam.noaudit/repo/epel-7/sdake-pam.noaudit-epel-7.repo -o /etc/yum.repos.d/sdake-pam.noaudit-epel-7.repo
-
-# CentOS 7.1 workaround for conflicting packages with libvirt
-RUN rpm -e --nodeps systemd-container systemd-container-libs
-RUN rpm -e --nodeps yum-plugin-fastestmirror
-RUN yum -d 10 -y install systemd systemd-libs systemd-devel && yum clean all
-
-RUN yum install -y epel-release && yum clean all
-
-# Update packages
-RUN yum update -y && yum clean all
-
-# Install base packages
-RUN yum install -y \
+RUN yum install -y https://rdoproject.org/repos/openstack-kilo/rdo-release-kilo.rpm epel-release \
+    && curl https://copr.fedoraproject.org/coprs/larsks/crux/repo/epel-7/larsks-crux-epel-7.repo -o /etc/yum.repos.d/larsks-crux-epel-7.repo \
+    && curl https://copr.fedoraproject.org/coprs/sdake/pam.noaudit/repo/epel-7/sdake-pam.noaudit-epel-7.repo -o /etc/yum.repos.d/sdake-pam.noaudit-epel-7.repo \
+    && rpm -e --nodeps systemd-container systemd-container-libs \
+    && rpm -e --nodeps yum-plugin-fastestmirror \
+    && yum update -y \
+    && yum install -y \
+        systemd \
+        systemd-libs \
+        systemd-devel \
         crux \
         mariadb \
         mariadb-libs \
@@ -97,7 +90,7 @@ RUN yum install -y \
         python-webtest \
         python-werkzeug \
         python-wsme \
-        && yum clean all
+    && yum clean all
 
 # This is dirty like zebra.  This works around a bug in Ubuntu 14.04 LTS.  The
 # --net=host option does not work on ubuntu 14.04 because of a kernel bug.  One
@@ -105,9 +98,9 @@ RUN yum install -y \
 # See:
 #    https://registry.hub.docker.com/u/sequenceiq/pam/
 #
-RUN rpm -e --nodeps pam
-RUN yum -y install pam+noaudit && yum clean all
+RUN rpm -e --nodeps pam \
+    && yum -y install pam+noaudit \
+    && yum clean all
 # End dirty like zebra
 
-RUN mkdir -p /opt/kolla
 COPY service_hosts.sh kolla-common.sh /opt/kolla/
