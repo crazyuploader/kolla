@@ -8,7 +8,7 @@ WORKDIR=$(mktemp -d /tmp/kolla-workdir.XXXXXXXXXX)
 # Remove $WORKDIR otherwise $TOPDIR is copied *inside* of it
 rm -rf $WORKDIR
 cp -aL "$TOPDIR" $WORKDIR
-DOCKERDIR="$WORKDIR/docker"
+DOCKERDIR="${WORKDIR}/docker"
 
 declare -A dependency
 declare -A img_dirs
@@ -72,8 +72,9 @@ function init_image {
     set_defaults
     [ -f $WORKDIR/.buildconf ] && . $WORKDIR/.buildconf
     [ -f $img_dir/.buildconf ] && . $img_dir/.buildconf
-    [ -n "$FORCE_NAMESPACE" ]  && NAMESPACE=$FORCE_NAMESPACE
-    [ -n "${REGISTRY}" ]  && NAMESPACE="${REGISTRY}/${NAMESPACE}"
+    [ -n "${FORCE_PREFIX}" ] && PREFIX="${FORCE_PREFIX}"
+    [ -n "$FORCE_NAMESPACE" ] && NAMESPACE=$FORCE_NAMESPACE
+    [ -n "${REGISTRY}" ] && NAMESPACE="${REGISTRY}/${NAMESPACE}"
 
     local image="${NAMESPACE:+${NAMESPACE}/}${PREFIX}${img_dir##*/}"
     local base_image=$(cat $img_dir/Dockerfile | gawk 'match($0, /^\s*FROM\s+(\S+)/, matches) {print matches[1]}' )
@@ -133,6 +134,7 @@ A wrapper to build-docker-image that build all images in order.
 
 Options:
 
+--prefix <container_prefix>
 --from <git-revision>
 --to <git-revision>
 
@@ -145,7 +147,7 @@ trap 'interrupted' INT
 
 
 ARGS=$@
-PARSED_ARGS=$(getopt -q -o hr:n: -l help,namespace:,private-registry:,from:,to:,testmode -- "$@")
+PARSED_ARGS=$(getopt -q -o hr:n: -l help,namespace:,private-registry:,prefix:,from:,to:,testmode -- "$@")
 
 eval set -- "$PARSED_ARGS"
 
@@ -154,6 +156,10 @@ while :; do
 
     (--help|-h) usage
                 exit 0
+                ;;
+
+    (--prefix)  shift
+                FORCE_PREFIX="$1"
                 ;;
 
     (--namespace|-n)
@@ -191,8 +197,18 @@ while :; do
     shift
 done
 
+set_defaults
+
+[ -n "${FORCE_PREFIX}" ] && PREFIX="${FORCE_PREFIX}"
+# BASE == centos, fedora, ubuntu, etc.
+BASE=$(echo "${PREFIX}" | cut -d- -f1)
+# TYPE == binary, source, rdo
+TYPE=$(echo "${PREFIX}" | cut -d- -f2)
+
+
+echo "${DOCKERDIR}/${BASE}/${TYPE}/"
 # Do a first pass to find images to build and their dependencies
-for dockerfile in $(find $DOCKERDIR -name Dockerfile); do
+for dockerfile in $(find "${DOCKERDIR}/${BASE}/${TYPE}/" -name Dockerfile); do
     init_image $(dirname $dockerfile)
 done
 
