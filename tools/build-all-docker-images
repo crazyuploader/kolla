@@ -8,7 +8,7 @@ WORKDIR=$(mktemp -d /tmp/kolla-workdir.XXXXXXXXXX)
 # Remove $WORKDIR otherwise $TOPDIR is copied *inside* of it
 rm -rf $WORKDIR
 cp -aL "$TOPDIR" $WORKDIR
-DOCKERDIR="$WORKDIR/docker"
+DOCKERDIR="${WORKDIR}/docker"
 
 declare -A dependency
 declare -A img_dirs
@@ -27,7 +27,9 @@ function warn {
 }
 
 function set_defaults {
-    PREFIX=centos-rdo-
+    BASE="${BASE:-centos}"
+    TYPE="${TYPE:-rdo}"
+    PREFIX="${BASE}-${TYPE}-"
     NAMESPACE=kollaglue
 }
 
@@ -133,6 +135,8 @@ A wrapper to build-docker-image that build all images in order.
 
 Options:
 
+--base <base_distro>
+--type <source|binary>
 --from <git-revision>
 --to <git-revision>
 
@@ -145,7 +149,7 @@ trap 'interrupted' INT
 
 
 ARGS=$@
-PARSED_ARGS=$(getopt -q -o hr:n: -l help,namespace:,private-registry:,from:,to:,testmode -- "$@")
+PARSED_ARGS=$(getopt -q -o hr:n: -l help,namespace:,private-registry:,base:,type:,from:,to:,testmode -- "$@")
 
 eval set -- "$PARSED_ARGS"
 
@@ -154,6 +158,16 @@ while :; do
 
     (--help|-h) usage
                 exit 0
+                ;;
+
+    (--base) shift
+                BASE="$1"
+                ARGS=${ARGS/\-\-base*$BASE/}
+                ;;
+
+    (--type) shift
+                TYPE="$1"
+                ARGS=${ARGS/\-\-type*$TYPE/}
                 ;;
 
     (--namespace|-n)
@@ -191,8 +205,10 @@ while :; do
     shift
 done
 
+set_defaults
+
 # Do a first pass to find images to build and their dependencies
-for dockerfile in $(find $DOCKERDIR -name Dockerfile); do
+for dockerfile in $(find "${DOCKERDIR}/${BASE}/${TYPE}" -name Dockerfile); do
     init_image $(dirname $dockerfile)
 done
 
