@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a016987_3a2f49a3",
+        "filename": "docker/fedora",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-05-14T02:27:54Z",
+      "side": 1,
+      "message": "Not sure it\u0027s a good idea to create a \"fedora\" alias for centos images.\n\nI\u0027d rather move the existing docker/fedora-rdo-base/ dir to docker/fedora/binary/base and add the appropriate symlinks for other images.",
+      "revId": "091cc8a69e448ac18bb0f051e8c55f4ec6c5d3fd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_ba57b9c9",
+        "filename": "tools/build-all-docker-images",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-05-14T02:27:54Z",
+      "side": 1,
+      "message": "We will have a problem with people having a PREFIX in their .buildconf, that will take precedence over the one that is built from the $BASE and $TYPE concatenation. You need to change the documentation at https://github.com/stackforge/kolla/blob/master/docs/image-building.md#configuration to use BASE and TYPE instead of PREFIX and add a note in the commit message that people need to update their .buildconf.\n\nThe \"tools/build-docker-image\" script also needs to be changed to build $PREFIX from $BASE and $TYPE.",
+      "revId": "091cc8a69e448ac18bb0f051e8c55f4ec6c5d3fd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_0fb68d3d",
+        "filename": "tools/build-all-docker-images",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-05-14T02:27:54Z",
+      "side": 1,
+      "message": "Add the 2 new options to the help message.",
+      "revId": "091cc8a69e448ac18bb0f051e8c55f4ec6c5d3fd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_0fe20da0",
+        "filename": "tools/build-all-docker-images",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-05-14T02:27:54Z",
+      "side": 1,
+      "message": "We need to remove the \"--base\" option from ARGS before passing it to \"tools/build-docker-image\" otherwise it complains about \"getopt: invalid option -- b\".\n\nIt\u0027s probably worth putting the arg removal into a function as we add more options to build-all-docker-images.",
+      "revId": "091cc8a69e448ac18bb0f051e8c55f4ec6c5d3fd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_8fa39d4f",
+        "filename": "tools/build-all-docker-images",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-05-14T02:27:54Z",
+      "side": 1,
+      "message": "\u0027-t\u0027 option conflicts with the \u0027--tag\u0027 option of \"tools/build-docker-image\".",
+      "revId": "091cc8a69e448ac18bb0f051e8c55f4ec6c5d3fd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_ec30df09",
+        "filename": "tools/build-all-docker-images",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-05-14T02:27:54Z",
+      "side": 1,
+      "message": "TYPE\u003d\"$1\" works better :)",
+      "revId": "091cc8a69e448ac18bb0f051e8c55f4ec6c5d3fd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
