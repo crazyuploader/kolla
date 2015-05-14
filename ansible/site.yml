@@ -22,4 +22,14 @@
 - hosts: controller
   roles:
     - glance
-  tags: glance
+    - nova
+  vars:
+   group_name: controller
+  tags: controller
+
+- hosts: compute
+  roles:
+    - nova
+  vars:
+   group_name: compute
+  tags: compute
