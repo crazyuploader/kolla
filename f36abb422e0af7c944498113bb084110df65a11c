@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "7a016987_718f0324",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-05-14T20:40:30Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we focus on multiple regions as well? Where $operator can make up X regions and have Kolla just fill them up?\nPhysical considerations? \u0027Here Kolla, take these 3 nodes and put all control stuff on those. Here\u0027s another 5 to use for compute.\u0027",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_041e4e0c",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-05-14T20:40:30Z",
+      "side": 1,
+      "message": "typo: infrastrucutre",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a016987_f180a148",
         "filename": "specs/high-availability.rst",
         "patchSetId": 1
@@ -36,6 +70,40 @@
     },
     {
       "key": {
+        "uuid": "7a016987_24e82ae2",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-05-14T20:40:30Z",
+      "side": 1,
+      "message": "typo: continue",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_711263b6",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-05-14T20:40:30Z",
+      "side": 1,
+      "message": "Perhaps we can just put some clear statements here as well:\nRabbit: mirroring (or..)\nMySQL: multi master (or..)\nKeystone: haproxy+keepalived\nCinder: \nGlance:\nNetworking:\nMemcached: Perhaps add some memcached to create some central storage?\n...",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a016987_b19349a3",
         "filename": "specs/high-availability.rst",
         "patchSetId": 1
@@ -47,6 +115,23 @@
       "writtenOn": "2015-05-14T14:47:34Z",
       "side": 1,
       "message": "whitespace",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_91003fac",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-05-14T20:40:30Z",
+      "side": 1,
+      "message": "I\u0027m not sure I can fully follow your explanation, so here\u0027s mine:\n\nWith VRRP multiple hosts can share a single IP, usualy in active/passive. Both A and B will be setup with haproxy, so the services behind that will continue to operate in the event of the active node going offline.",
       "revId": "f36abb422e0af7c944498113bb084110df65a11c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -98,6 +183,58 @@
       "writtenOn": "2015-05-14T14:47:34Z",
       "side": 1,
       "message": "I\u0027d prefer to use ceph as a storage backend.  But this is open to debate and future changes.\n\nThere is no mention of how to HA-ify the neutron services in the proposed change.\n\nIn the proposed change, I\u0027d suggest  we make a compose file per container (except compute), in addition to the composition we now have setup.",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_f1b0938d",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-05-14T20:40:30Z",
+      "side": 1,
+      "message": "Ceph +1, because of it\u0027s scalability and beeing the recommended backend :) SamYaple already has done some work in that direction as well.\n\nNeutron networking can be done through distributed L3, which will be a nice start. Metadata is proxied from each compute node so the focus will probably be at the neutron-server API; and that (or rather: those) should probably live behind haproxy, like all other API services.\n\nHaving a compose file per container would make it possible to just launch any container at any host, given the right openstack.env file as a seed. I\u0027m thinking Consul once again, to flex the settings part :)\n\nTo keep everything (and everyone) sane, I think we should focus on complete functional pieces first (service-minded). Put keystone behind HAproxy, then continue to Horizon\u0027s httpd and then \u0027a compute node\u0027: introducing distributed L3 and metadataproxies. Etc. (Instead of boldly putting all API services behind HAproxy first, and continuing from there on).",
+      "parentUuid": "7a016987_d17c8522",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_514f6792",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-05-14T20:40:30Z",
+      "side": 1,
+      "message": "Maybe we should put our focus on this first, since it\u0027ll form the base for any future direction. Regardless of the processes that are going to start around this BP.",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_f413e15a",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-05-14T20:40:30Z",
+      "side": 1,
+      "message": "8. HAproxify services, like keystone or horizon",
       "revId": "f36abb422e0af7c944498113bb084110df65a11c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
