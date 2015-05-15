@@ -10,6 +10,7 @@
 #    License for the specific language governing permissions and limitations
 #    under the License.
 
+import logging
 import testtools
 from subprocess import check_output
 
@@ -18,6 +19,9 @@ class ImagesTest(testtools.TestCase):
         super(ImagesTest, self).setUp()
 
     def test_builds(self):
+        logging.basicCofnig()
+        log = logging.getlogger("LOG")
+
         build_output = check_output(["tools/build-all-docker-images",
                                     "--release",
                                     "--pull",
@@ -33,7 +37,12 @@ class ImagesTest(testtools.TestCase):
                            "kollaglue/fedora-rdo-base",
                            "kollaglue/centos-rdo-rhel-osp-base"]
 
+        log.warning('build output is %s' % build_output)
         results = eval(build_output.splitlines()[-1])
+
+        log.warning('results is %s' % results)
+        for image, result in results.iteritems():
+            log.warning('image %s result %s' % (image, result))
 
         for image, result in results.iteritems():
             if image in excluded_images:
