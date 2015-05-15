@@ -138,6 +138,41 @@
     },
     {
       "key": {
+        "uuid": "7a016987_52407aa5",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-05-15T05:55:58Z",
+      "side": 1,
+      "message": "-1 for keepalived from me. Keepalived is not HA silver bullet. It doesn\u0027t help you with certain types of split brain (no quorum, majority voting and that sort of stuff), it don\u0027t care about services (just IP).\n\nTripleO, Fuel and most of ops use Pacemaker for that sort of stuff, so I\u0027d rather go straight for Pacemaker, as it is much more complete and robust than just keepalived.",
+      "parentUuid": "7a016987_91003fac",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_3224de0b",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-05-15T05:55:58Z",
+      "side": 1,
+      "message": "Neutron L3 agents doesn\u0027t really scale, but thats just neutron stuff;) DVR will provide some scallability, but that is matter for another spec.",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a016987_71c5d159",
         "filename": "specs/high-availability.rst",
         "patchSetId": 1
@@ -201,6 +236,41 @@
       "side": 1,
       "message": "Ceph +1, because of it\u0027s scalability and beeing the recommended backend :) SamYaple already has done some work in that direction as well.\n\nNeutron networking can be done through distributed L3, which will be a nice start. Metadata is proxied from each compute node so the focus will probably be at the neutron-server API; and that (or rather: those) should probably live behind haproxy, like all other API services.\n\nHaving a compose file per container would make it possible to just launch any container at any host, given the right openstack.env file as a seed. I\u0027m thinking Consul once again, to flex the settings part :)\n\nTo keep everything (and everyone) sane, I think we should focus on complete functional pieces first (service-minded). Put keystone behind HAproxy, then continue to Horizon\u0027s httpd and then \u0027a compute node\u0027: introducing distributed L3 and metadataproxies. Etc. (Instead of boldly putting all API services behind HAproxy first, and continuing from there on).",
       "parentUuid": "7a016987_d17c8522",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_b2656e46",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-05-15T05:55:58Z",
+      "side": 1,
+      "message": "Well I think we don\u0027t actually have to put everything behind HAProxy. We can use floating IP and just point to it. HAProxy will sort the rest, and every API service can be load balanced. Let\u0027s just make HAProxy container and that should be enough.",
+      "parentUuid": "7a016987_f1b0938d",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_b2cc4e36",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-05-15T05:55:58Z",
+      "side": 1,
+      "message": "It shouldn\u0027t be our call to use UUID or PKI...",
       "revId": "f36abb422e0af7c944498113bb084110df65a11c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
