@@ -33,7 +33,12 @@ class ImagesTest(testtools.TestCase):
                            "kollaglue/fedora-rdo-base",
                            "kollaglue/centos-rdo-rhel-osp-base"]
 
+        print 'build output is %s' % build_output
         results = eval(build_output.splitlines()[-1])
+
+        print 'results is %s' % results
+        for image, result in results.iteritems():
+            print 'image %s result %s' % (image, result)
 
         for image, result in results.iteritems():
             if image in excluded_images:

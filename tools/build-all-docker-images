@@ -201,6 +201,6 @@ for image in "${!img_dirs[@]}"; do
     process_image $image
 done
 
-print_summary
+[ -z "$TESTMODE" ] && print_summary
 [ -n "$TESTMODE" ] && print_parseable_summary
 rm -rf $WORKDIR
