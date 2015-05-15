@@ -11,17 +11,29 @@
 #    under the License.
 
 import testtools
-from subprocess import check_output
+from oslo_concurrency import processutils as putils
+from oslo_log import log as logging
+
+LOG = logging.getLogger(__name__)
 
 class ImagesTest(testtools.TestCase):
     def setUp(self):
         super(ImagesTest, self).setUp()
 
     def test_builds(self):
-        build_output = check_output(["tools/build-all-docker-images",
-                                    "--release",
-                                    "--pull",
-                                    "--testmode"])
+        try:
+            out, err = putils.execute('tools/build-all-docker-images',
+                                      '--release',
+                                      '--pull',
+                                      '--testmode',
+                                      loglevel=logging.logging.INFO,
+                                      log_errors=putils.LOG_ALL_ERRORS)
+            LOG.info(out)
+        except putils.ProcessExecutionError as exc:
+            err = ('docker build failed: stdout: %(out)s\n'
+                   'stderr: %(err)s' % {'out': exc.stdout, 'err': exc.stderr})
+            LOG.error(err)
+            raise
 
         # these are images that are known to not build properly
         excluded_images = ["kollaglue/centos-rdo-swift-proxy-server",
@@ -33,10 +45,13 @@ class ImagesTest(testtools.TestCase):
                            "kollaglue/fedora-rdo-base",
                            "kollaglue/centos-rdo-rhel-osp-base"]
 
-        results = eval(build_output.splitlines()[-1])
+        results = eval(out.splitlines()[-1])
 
         for image, result in results.iteritems():
             if image in excluded_images:
-                self.assertEqual(result, 'fail')
+                self.assertEqual(result, 'fail',
+                                 'expected failed image: %s' % image)
             else:
-                self.assertNotEqual(result, 'fail')
+                self.assertNotEqual(result, 'fail',
+                                    'unexpected failed image: %s' % image)
+                print out
