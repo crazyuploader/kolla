@@ -10,18 +10,40 @@
 #    License for the specific language governing permissions and limitations
 #    under the License.
 
-import testtools
-from subprocess import check_output
+from oslo_concurrency import processutils as putils
+from oslo_log import fixture as log_fixture
+from oslo_log import log as logging
+from oslotest import base
 
-class ImagesTest(testtools.TestCase):
+LOG = logging.getLogger(__name__)
+
+class ImagesTest(base.BaseTestCase):
     def setUp(self):
         super(ImagesTest, self).setUp()
+        self.useFixture(log_fixture.SetLogLevel([__name__],
+                        logging.logging.INFO))
 
     def test_builds(self):
-        build_output = check_output(["tools/build-all-docker-images",
-                                    "--release",
-                                    "--pull",
-                                    "--testmode"])
+        try:
+            LOG.info("Running tests (output currently delayed until all"
+                     " images are built)")
+            # TODO: may need to switch to subprocess to collect stdout and
+            # stderr in same stream
+            out, err = putils.execute('tools/build-all-docker-images',
+                                      '--release',
+                                      '--pull',
+                                      '--testmode',
+                                      loglevel=logging.logging.INFO,
+                                      log_errors=putils.LOG_ALL_ERRORS)
+            LOG.info(out)
+            if err:
+                LOG.warning("Possible problems below:")
+                LOG.warning(err)
+        except putils.ProcessExecutionError as exc:
+            err = ('docker build failed: stdout: %(out)s\n'
+                   'stderr: %(err)s' % {'out': exc.stdout, 'err': exc.stderr})
+            LOG.error(err)
+            raise
 
         # these are images that are known to not build properly
         excluded_images = ["kollaglue/centos-rdo-swift-proxy-server",
@@ -29,14 +51,17 @@ class ImagesTest(testtools.TestCase):
                            "kollaglue/centos-rdo-swift-base",
                            "kollaglue/centos-rdo-swift-account",
                            "kollaglue/centos-rdo-swift-object",
-                           "kollaglue/centos-rdo-barbican",
+                           "kollaglue/centos-rdo-zaqar",
                            "kollaglue/fedora-rdo-base",
                            "kollaglue/centos-rdo-rhel-osp-base"]
 
-        results = eval(build_output.splitlines()[-1])
+        results = eval(out.splitlines()[-1])
 
         for image, result in results.iteritems():
             if image in excluded_images:
-                self.assertEqual(result, 'fail')
+                self.assertEqual(result, 'fail',
+                                 'expected failed image: %s' % image)
             else:
-                self.assertNotEqual(result, 'fail')
+                self.assertNotEqual(result, 'fail',
+                                    'unexpected failed image: %s' % image)
+                print out
