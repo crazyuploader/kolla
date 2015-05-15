@@ -145,7 +145,7 @@ trap 'interrupted' INT
 
 
 ARGS=$@
-PARSED_ARGS=$(getopt -q -o hr:n: -l help,namespace:,private-registry:,from:,to:,testmode -- "$@")
+PARSED_ARGS=$(getopt -q -o hr:n:t: -l help,namespace:,tag:,private-registry:,from:,to:,testmode -- "$@")
 
 eval set -- "$PARSED_ARGS"
 
@@ -159,6 +159,11 @@ while :; do
     (--namespace|-n)
                 shift
                 FORCE_NAMESPACE="$1"
+                ;;
+
+    (--tag|-t)
+                shift
+                TAG_SPECIFIED=1
                 ;;
 
     (--private-registry|-r)
@@ -190,6 +195,12 @@ while :; do
 
     shift
 done
+
+# Ensure a tag is specified otherwise build may fail when changing git branch
+if [[ $TAG_SPECIFIED != 1 ]]; then
+    TAG=$(git rev-parse --short HEAD)
+    ARGS+=" --tag $TAG"
+fi
 
 # Do a first pass to find images to build and their dependencies
 for dockerfile in $(find $DOCKERDIR -name Dockerfile); do
