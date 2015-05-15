@@ -48,26 +48,8 @@ function start_docker() {
     fi
 }
 
-function create_group() {
-    getent group docker
-    result=$?
-    if [ $result -eq 0 ]; then # 0: key already exists, nothing to do
-        return
-    elif [ $result -eq 2 ]; then # 2: key could not be found in database
-        groupadd docker
-        chown root:docker /var/run/docker.sock
-        usermod -a -G docker ${SUDO_USER:-$USER}
-    else
-        echo Unexpected failure: $result
-        exit
-    fi
-}
-
 # Check for root privileges and correct platform
 check_prerequisites
 
 # Start Docker service
 start_docker
-
-# Ensure executing user is placed in the docker group
-create_group
