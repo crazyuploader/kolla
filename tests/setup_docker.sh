@@ -40,34 +40,23 @@ function check_docker_version() {
 function start_docker() {
     pkill -x -9 docker
     if check_docker_version; then
-        docker -d &>/dev/null &
+        daemonize docker -d
     else
         curl -sSL https://get.docker.com/builds/Linux/x86_64/docker-$DOCKER_MIN_VERSION -o /usr/local/bin/docker
         chmod +x /usr/local/bin/docker
-        /usr/local/bin/docker -d &>/dev/null &
+        daemonize /usr/local/bin/docker -d
     fi
 }
 
-function create_group() {
-    getent group docker
-    result=$?
-    if [ $result -eq 0 ]; then # 0: key already exists, nothing to do
-        return
-    elif [ $result -eq 2 ]; then # 2: key could not be found in database
-        groupadd docker
-        chown root:docker /var/run/docker.sock
-        usermod -a -G docker ${SUDO_USER:-$USER}
-    else
-        echo Unexpected failure: $result
-        exit
-    fi
+function install_packages() {
+    yum -y install libffi-devel openssl-devel daemonize
 }
+
+# Install dependency packages required to build
+install_packages
 
 # Check for root privileges and correct platform
 check_prerequisites
 
 # Start Docker service
 start_docker
-
-# Ensure executing user is placed in the docker group
-create_group
