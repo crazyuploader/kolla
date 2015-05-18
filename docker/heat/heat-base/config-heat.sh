@@ -15,7 +15,8 @@ set -e
 : ${RABBIT_PASSWORD:=guest}
 
 check_required_vars HEAT_DB_PASSWORD HEAT_KEYSTONE_PASSWORD \
-                    KEYSTONE_PUBLIC_SERVICE_HOST RABBITMQ_SERVICE_HOST
+                    KEYSTONE_PUBLIC_SERVICE_HOST RABBITMQ_SERVICE_HOST \
+                    HEAT_API_CFN_URL_HOST
 
 fail_unless_db
 dump_vars
