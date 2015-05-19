@@ -34,6 +34,41 @@
       "revId": "572c6d37ceec043487f3c87fd4b4b2f82c1a389a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_5c8045c0",
+        "filename": "ansible/roles/kolla-bootstrap/tasks/install-compose.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-05-19T04:20:10Z",
+      "side": 1,
+      "message": "I understand. We should be installing from tagged 1.2 in the github not master. Additionally we can get rid of the git dependacy by pulling a tarball or pointing directly at the tarball in git\n\nhttp://github.com/docker/compose/tarball/1.2.0",
+      "parentUuid": "7a016987_528725d7",
+      "revId": "572c6d37ceec043487f3c87fd4b4b2f82c1a389a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_5cce052f",
+        "filename": "ansible/roles/kolla-bootstrap/tasks/install-docker.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-05-19T04:20:10Z",
+      "side": 1,
+      "message": "with_items is not needed\n\nFedora packages should be broken off into thier own playbooks (instead of repeatedly calling \"when\"\n\nAdditionally that playbook should have the name of the distro/family as a variable to prevent filling the screen with \"skipped\" messages",
+      "revId": "572c6d37ceec043487f3c87fd4b4b2f82c1a389a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
