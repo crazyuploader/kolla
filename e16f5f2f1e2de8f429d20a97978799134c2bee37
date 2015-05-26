@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a016987_23eefdb4",
+        "filename": "tests/setup_gate.sh",
+        "patchSetId": 46
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-05-26T05:42:07Z",
+      "side": 1,
+      "message": "Depending on if we\u0027re reusing runners between builds, I recommend to only add the line if it isn\u0027t there already to make the script idempotent. Otherwise you may end up with a gigantic /etc/sudoers file after some time.",
+      "revId": "e16f5f2f1e2de8f429d20a97978799134c2bee37",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_61050d13",
+        "filename": "tests/test_images.py",
+        "patchSetId": 46
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-05-26T05:42:07Z",
+      "side": 1,
+      "message": "I think you should drop the \u0027--release\u0027 flag so that it always builds using the latest git commit SHA as tag, preventing it to use images available in kollaglue registry. \n\nThat\u0027s the reason why all centos-rdo-swift-* images depending on centos-rdo-swift-base build fine while I would expect them to fail.",
+      "revId": "e16f5f2f1e2de8f429d20a97978799134c2bee37",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_a1cd4588",
+        "filename": "tests/test_images.py",
+        "patchSetId": 46
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-05-26T05:42:07Z",
+      "side": 1,
+      "message": "the \u0027--pull\u0027 option is gone, is that intentional?\nIt ensures we always build using the latest base image.",
+      "revId": "e16f5f2f1e2de8f429d20a97978799134c2bee37",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
