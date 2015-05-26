@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7a016987_60ee15b6",
+        "filename": "tests/setup_gate.sh",
+        "patchSetId": 46
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3098
+      },
+      "writtenOn": "2015-05-26T15:33:49Z",
+      "side": 1,
+      "message": "Runners aren\u0027t reused, but what if we one day could reuse them? Might as well protect against potential problems with a simple grep -x beforehand",
+      "parentUuid": "7a016987_23eefdb4",
+      "revId": "e16f5f2f1e2de8f429d20a97978799134c2bee37",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a016987_61050d13",
         "filename": "tests/test_images.py",
         "patchSetId": 46
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "no, it does not.  It ensures that the latest image is *PULLED* from the docker registry rather than being built.  This was resulting in magnum not building because docker couldn\u0027t find the tag for \"latest\" for magnum-base in the kollaglue repository.",
       "parentUuid": "7a016987_a1cd4588",
+      "revId": "e16f5f2f1e2de8f429d20a97978799134c2bee37",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_aa4aabaa",
+        "filename": "tests/test_images.py",
+        "patchSetId": 46
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3098
+      },
+      "writtenOn": "2015-05-26T15:33:49Z",
+      "side": 1,
+      "message": "My incorrect understanding of pull was in alignment with Martin. However, if pull does pull the latest image from the registry, could that not be an easy way of implementing caching nearly for free? (Well, bandwidth probably would be crazy high...)",
+      "parentUuid": "7a016987_6aa5d3b3",
       "revId": "e16f5f2f1e2de8f429d20a97978799134c2bee37",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
