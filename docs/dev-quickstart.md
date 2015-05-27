@@ -21,17 +21,19 @@ distro packaging.
     sudo pip install -e .
 
 In order to run Kolla, it is mandatory to run a version of `docker`
-that is a 1.6.0.  Docker 1.5.0 has a defect in `--pid=host` support where
-the libvirt container cannot be stopped.
+that is 1.7.0-dev or later.  Docker 1.5.0 has a defect in `--pid=host`
+support where the libvirt container cannot be stopped.  Docker 1.7.0-dev
+introduces a new feature which permits our neutron containers to run as
+thin containers.
 
-If a version of Docker less than 1.6.0 is running on your system, stop it:
+If a version of Docker less than 1.7.0-dev is running on your system, stop it:
 
     sudo systemctl stop docker
     sudo killall -9 docker
 
-Next, download and run the Docker 1.6.0 binary provided by Docker Inc.:
+Next, download and run the Docker 1.7.0 binary provided by Docker Inc.:
 
-    curl https://get.docker.com/builds/Linux/x86_64/docker-1.6.0 -o docker
+    curl -L https://master.dockerproject.com/linux/amd64/docker-1.7.0-dev -o docker
     sudo ./docker -d &
 
 Next, install the OpenStack python clients if they are not installed:
