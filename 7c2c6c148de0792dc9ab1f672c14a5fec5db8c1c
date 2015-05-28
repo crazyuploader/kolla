@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a016987_813e70d8",
+        "filename": "tools/min-env.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-05-28T02:56:46Z",
+      "side": 1,
+      "message": "This script requires bash 4 for string manipulation (line 19). In order to allow it to work on OSX (where /bin/bash is still bash 3) I recommend using the following shebang:\n\n  #!/usr/bin/env bash",
+      "revId": "7c2c6c148de0792dc9ab1f672c14a5fec5db8c1c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_e1bc046e",
+        "filename": "tools/min-env.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-05-28T02:56:46Z",
+      "side": 1,
+      "message": "The options used for grep are specific to GNU grep.\nBelow is a portable version that works on OSX:\n\n  local vars\u003d$(awk \u0027/^\\s*check_required_vars/,/([^\\\\]\\s*$)/\u0027 $img_dir/start.sh)",
+      "revId": "7c2c6c148de0792dc9ab1f672c14a5fec5db8c1c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
