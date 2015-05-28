@@ -20,23 +20,21 @@ if [ -z "$(ls -A /var/lib/mysql)" -a "${1%_safe}" = 'mysqld' ]; then
     # semicolons (no line breaks or comments are permitted).
     # TODO proper SQL escaping on ALL the things D:
     TEMP_FILE='/tmp/mysql-first-time.sql'
-        cat > "$TEMP_FILE" <<-EOSQL
-		DELETE FROM mysql.user ;
-		CREATE USER 'root'@'%' IDENTIFIED BY '${MARIADB_ROOT_PASSWORD}' ;
-		GRANT ALL ON *.* TO 'root'@'%' WITH GRANT OPTION ;
-		DROP DATABASE IF EXISTS test ;
-	EOSQL
+    echo "DELETE FROM mysql.user ;" >> $TEMP_FILE
+    echo "CREATE USER 'root'@'%' IDENTIFIED BY '${MARIADB_ROOT_PASSWORD}' ;" >> $TEMP_FILE
+    echo "GRANT ALL ON *.* TO 'root'@'%' WITH GRANT OPTION ;" >> $TEMP_FILE
+    echo "DROP DATABASE IF EXISTS test ;" >> $TEMP_FILE
 
     if [ "$MARIADB_DATABASE" ]; then
         echo "CREATE DATABASE IF NOT EXISTS $MARIADB_DATABASE ;" >> "$TEMP_FILE"
     fi
 
     if [ "$MARIADB_USER" -a "$MARIADB_PASSWORD" ]; then
-       echo "CREATE USER '$MARIADB_USER'@'%' IDENTIFIED BY '$MARIADB_PASSWORD' ;" >> "$TEMP_FILE"
+        echo "CREATE USER '$MARIADB_USER'@'%' IDENTIFIED BY '$MARIADB_PASSWORD' ;" >> "$TEMP_FILE"
 
-            if [ "$MARIADB_DATABASE" ]; then
-                    echo "GRANT ALL ON $MARIADB_DATABASE.* TO '$MARIADB_USER'@'%' ;" >> "$TEMP_FILE"
-            fi
+        if [ "$MARIADB_DATABASE" ]; then
+            echo "GRANT ALL ON $MARIADB_DATABASE.* TO '$MARIADB_USER'@'%' ;" >> "$TEMP_FILE"
+        fi
     fi
 
     echo 'FLUSH PRIVILEGES ;' >> "$TEMP_FILE"
