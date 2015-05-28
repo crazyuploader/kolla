@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# This script is used to setup Kolla Docker environment,
+# This script is used to setup Kolla develop environment,
 # after running this script, you can run Kolla functional test.
 # NOTE: This script was only tested on redhat/debian/suse platform families.
 #
@@ -8,20 +8,35 @@
 set -xu
 
 DOCKER_MIN_VERSION=1.6.0
+COMPOSE_MIN_VERSION=1.3.0
 
 function check_prerequisites() {
+    local flag=0
+
     if [[ $EUID -ne 0 ]]; then
-        echo "You must execute this script as root." 1>&2
-        exit 1
+        echo You must execute this script as root.
+        flag=1
     fi
+
     if [ "$OSTYPE" != "linux-gnu" ]; then
-        echo Platform not supported
-        exit 255
+        echo Platform not supported.
+        flag=1
     fi
+
     if [ "$HOSTTYPE" != "x86_64" ]; then
-        echo Machine type not supported
-        exit 255
+        echo Machine type not supported.
+        flag=1
     fi
+
+    if ! type pip &>/dev/null; then
+        echo You should install pip before running this script.
+        echo Use one of the below commands to install:
+        echo yum install python-pip
+        echo apt-get install python-pip
+        flag=1
+    fi
+
+    [ $flag -ne 0 ] && exit 1
 }
 
 function check_docker_version() {
@@ -30,6 +45,19 @@ function check_docker_version() {
     if type docker &>/dev/null; then
         docker_version=$(docker --version 2>/dev/null | awk -F"[ ,]" '{print $3}')
         result=$(awk 'BEGIN{print '$docker_version' >= '$DOCKER_MIN_VERSION'}')
+        if [ $result = 1 ]; then
+            return 0
+        fi
+    fi
+    return 1
+}
+
+function check_compose_version() {
+    local compose_version
+    local result
+    if which docker-compose &>/dev/null; then
+        compose_version=$(docker-compose --version 2>/dev/null | awk '{print $NF}')
+        result=$(awk 'BEGIN{print '$compose_version' >= '$COMPOSE_MIN_VERSION'}')
         if [ $result = 1 ]; then
             return 0
         fi
@@ -63,6 +91,18 @@ function create_group() {
     fi
 }
 
+function install_compose() {
+    pip install docker-compose
+    if ! check_compose_version; then
+        pip install -e git://github.com/docker/compose#egg=docker-compose
+    fi
+}
+
+function install_openstack_clients() {
+    pip install python-keystoneclient python-glanceclient python-cinderclient \
+                python-neutronclient python-novaclient python-heatclient
+}
+
 # Check for root privileges and correct platform
 check_prerequisites
 
@@ -71,3 +111,9 @@ start_docker
 
 # Ensure executing user is placed in the docker group
 create_group
+
+# Ensure docker-compose is the supported version
+install_compose
+
+# Install OpenStack service clients
+install_openstack_clients
