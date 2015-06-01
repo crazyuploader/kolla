@@ -3,6 +3,7 @@ MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
 RUN mkdir -p /opt/data
 VOLUME [ "/opt/data" ]
+VOLUME [ "/etc/lvm" ]
 
 # Command needed to start the data container.
 # Note: data containers do not need to be persistent.
