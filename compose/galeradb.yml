@@ -1,0 +1,15 @@
+galeradbdata:
+  image: kollaglue/centos-rdo-mariadb-data
+  name: mariadbdata
+  command: cat /dev/random > /dev/null      
+  restart: on-failure
+
+galeraapp:
+  image: kollaglue/centos-rdo-galera
+  name: galeraapp
+  restart: always
+  env_file:
+    - openstack.env
+  volumes_from:
+    - mariadbdata
+  net: "host"
