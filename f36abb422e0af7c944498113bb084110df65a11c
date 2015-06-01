@@ -121,6 +121,57 @@
     },
     {
       "key": {
+        "uuid": "7a016987_ac9d6ebd",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 13671
+      },
+      "writtenOn": "2015-06-01T13:54:41Z",
+      "side": 1,
+      "message": "Would it be beneficial to the project to support different DB backends like NDB?",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_2c23be57",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 13671
+      },
+      "writtenOn": "2015-06-01T13:54:41Z",
+      "side": 1,
+      "message": "Would it be one set of proxies for all containers or several, e.g. mysql-haproxy, nova-api-haproxy? The micro-service model (haproxy per service) is easier to dockerise and to configure, also it is better to track via keepalived and distribute the \"pipe\" onto several hosts.",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_ecefe6e6",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 13671
+      },
+      "writtenOn": "2015-06-01T13:54:41Z",
+      "side": 1,
+      "message": "if we run haproxies per services we can track services (not haproxy itself) via keepalived script and distribute network load.",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a016987_91003fac",
         "filename": "specs/high-availability.rst",
         "patchSetId": 1
@@ -168,6 +219,24 @@
       "side": 1,
       "message": "After discussion on summit - we can do both really - and we should. Please update spec to show this alternative.",
       "parentUuid": "7a016987_52407aa5",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_ecc24633",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 13671
+      },
+      "writtenOn": "2015-06-01T13:54:41Z",
+      "side": 1,
+      "message": "active/passive solutions do not scale. Also pacemaker is overkill for the task. TripleO, Fuel ... use pacemaker because they lack orchestration and reliable db backend",
+      "parentUuid": "7a016987_4eba350c",
       "revId": "f36abb422e0af7c944498113bb084110df65a11c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -278,6 +347,23 @@
     },
     {
       "key": {
+        "uuid": "7a016987_6c9d3609",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 13671
+      },
+      "writtenOn": "2015-06-01T13:54:41Z",
+      "side": 1,
+      "message": "why not to make it configurable? I believe many would use in-house NAS.",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a016987_b2cc4e36",
         "filename": "specs/high-availability.rst",
         "patchSetId": 1
@@ -289,6 +375,58 @@
       "writtenOn": "2015-05-15T05:55:58Z",
       "side": 1,
       "message": "It shouldn\u0027t be our call to use UUID or PKI...",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_0c5c8249",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 13671
+      },
+      "writtenOn": "2015-06-01T13:54:41Z",
+      "side": 1,
+      "message": "I think it can be important if we consider token backends",
+      "parentUuid": "7a016987_b2cc4e36",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_67078f18",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 13671
+      },
+      "writtenOn": "2015-06-01T13:54:41Z",
+      "side": 1,
+      "message": "As suggested before - haproxy/keepalived pre service to have distributed network load and better control over services, e.g. tracking service from keepalived and not haproxy instance.",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_0738dbd1",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 13671
+      },
+      "writtenOn": "2015-06-01T13:54:41Z",
+      "side": 1,
+      "message": "wonder how we can go without the mirrored queues",
       "revId": "f36abb422e0af7c944498113bb084110df65a11c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
