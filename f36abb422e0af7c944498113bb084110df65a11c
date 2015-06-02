@@ -297,6 +297,24 @@
     },
     {
       "key": {
+        "uuid": "5afe65bd_61317bec",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 13671
+      },
+      "writtenOn": "2015-06-02T09:25:13Z",
+      "side": 1,
+      "message": "You are right about possible problems with split-brain of keepalived. Separate network for healthchecks? With keepalived we have vIP on management/internal interface and if some network card / cable is faulty the clients won\u0027t reach it even if it assigns itself this vIP. \n\nPacemaker manages not only HAProxy and vIP but also the individual MySQL+Galera nodes. Also reading http://docs.fuel-infra.org/openstack/fuel/fuel-6.0/reference-architecture.html#multi-node-with-ha-deployment  -\"Only one MySQL/Galera master is active in the VIP; this single direction synchronous replication usually provides better performance than other implementations\" - does it mean it still is active/passive?",
+      "parentUuid": "5afe65bd_f0d53bb9",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a016987_3224de0b",
         "filename": "specs/high-availability.rst",
         "patchSetId": 1
