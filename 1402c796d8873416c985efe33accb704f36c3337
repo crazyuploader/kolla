@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5afe65bd_a6877260",
+        "filename": "docker/centos/binary/cinder-app/cinder-scheduler/start.sh",
+        "patchSetId": 23
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-02T17:35:05Z",
+      "side": 1,
+      "message": "Please wrap all database operations in if []. Other containers use $INIT_DB for this. (please look at patchset 20\u0027s comments/code)\n\nIf I\u0027m right the SQL stuff and even this cinder-manage would not break anything, but I\u0027d rather play safe and not even touch any database unless it\u0027s actually needed.",
+      "revId": "1402c796d8873416c985efe33accb704f36c3337",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5afe65bd_a6a652bf",
+        "filename": "docker/centos/binary/cinder-app/cinder-volume/Dockerfile",
+        "patchSetId": 23
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-02T17:35:05Z",
+      "side": 1,
+      "message": "you still need to install scsi-target-utils?",
+      "revId": "1402c796d8873416c985efe33accb704f36c3337",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5afe65bd_e669ea8c",
+        "filename": "docker/centos/binary/cinder-app/cinder-volume/Dockerfile",
+        "patchSetId": 23
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-02T17:35:05Z",
+      "side": 1,
+      "message": "Please use COPY here (which takes care of mkdir as well). Should these files both go to the same targetdir (which I doubt) you can suffice with just one call to COPY.",
+      "revId": "1402c796d8873416c985efe33accb704f36c3337",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5afe65bd_a6cc1236",
+        "filename": "docker/centos/binary/cinder-app/cinder-volume/volume-group-create.sh",
+        "patchSetId": 23
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-02T17:35:05Z",
+      "side": 1,
+      "message": "Please wite this as ! -f $backing_file \u0026\u0026, instead of the current form :) After running truncate, you\u0027d always have to run vgcreate right? If so, could you write the below bits using a different if[] so it skips straight to the goodies instead of trying something pointless first?",
+      "revId": "1402c796d8873416c985efe33accb704f36c3337",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
