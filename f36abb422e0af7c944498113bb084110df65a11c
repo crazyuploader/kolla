@@ -261,6 +261,24 @@
     },
     {
       "key": {
+        "uuid": "5afe65bd_f0d53bb9",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-06-02T07:52:36Z",
+      "side": 1,
+      "message": "How they lack orchiestration? And how we can do any better? Our db backend of choice is Galera, so exactly the same as both TripleO and Fuel...\nConsider scenerio like that:\n\nWe have external gateway on one network node, default routes points to this. IP is managed by VRRP, so keepalived or pacemaker (which actually uses keepalived for the task).\n\nYou have 3 controllers -c1, c2, c3. We have separate network for healthchecks, which is good practice. Network adapter dies on C1 on this network, what happends?\nFor keepalived - C1 loses connection to other nodes, it keeps floating ip on itself. For C2 - loses connection to C1, it binds floating ip to itself. We have 2 controllers with same IP, our gateway is broken.\n\nPacemaker will fence C1 because of quorum vote, hence it will not break anything, and only then it will migrate IP.\n\nAlso, how exactly Pacemaker is active/passive and keepalived is not? Application underneath can be A/A, but essentially what both systems does, is just migration if IP.",
+      "parentUuid": "5afe65bd_b4822ec7",
+      "revId": "f36abb422e0af7c944498113bb084110df65a11c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a016987_3224de0b",
         "filename": "specs/high-availability.rst",
         "patchSetId": 1
