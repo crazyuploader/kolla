@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5afe65bd_0d31e3a2",
+        "filename": "docker/centos/binary/mariadb-app/mysql-entrypoint.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-06-02T02:57:46Z",
+      "side": 1,
+      "message": "That\u0027s because the heredoc syntax \"\u003c\u003c-\" removes leading tabs but leaves spaces unchanged.\n\nYou could remove all indentation to make bashate happy:\n\n        cat \u003e \"$TEMP_FILE\" \u003c\u003cEOSQL\nDELETE FROM mysql.user ;\nCREATE USER \u0027root\u0027@\u0027%\u0027 IDENTIFIED BY \u0027${MARIADB_ROOT_PASSWORD}\u0027 ;\nGRANT ALL ON *.* TO \u0027root\u0027@\u0027%\u0027 WITH GRANT OPTION ;\nDROP DATABASE IF EXISTS test ;\nEOSQL",
+      "parentUuid": "7a016987_23d64b4f",
+      "revId": "2d5c5c16f833d9d3cff76a91261429ba00085d99",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a016987_184df5c3",
         "filename": "docker/centos/binary/mariadb-app/mysql-entrypoint.sh",
         "patchSetId": 1
