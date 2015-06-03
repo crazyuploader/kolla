@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5afe65bd_6272744b",
+        "filename": "docker/centos/binary/designate/designate-backend-bind9-data/Dockerfile",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-06-03T04:36:51Z",
+      "side": 1,
+      "message": "Parent image cannot be found, I think you meant:\n\n  FROM %%KOLLA_NAMESPACE%%/%%KOLLA_PREFIX%%base:%%KOLLA_TAG%%\n\nFYI, here is the build logs: http://logs.openstack.org/99/182799/10/check/check-kolla-functional-f21/aea9238/console.html#_2015-06-02_17_23_01_794",
+      "revId": "f38111a24bcb6fdaac116c27227659610e63c3c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5afe65bd_390952de",
+        "filename": "docker/centos/binary/designate/designate-backend-bind9/start.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-06-03T04:36:51Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you check for $DESIGNATE_SLAVENS and $DESIGNATE_MASTERNS?",
+      "revId": "f38111a24bcb6fdaac116c27227659610e63c3c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5afe65bd_1910d600",
+        "filename": "docker/centos/binary/designate/designate-backend-bind9/start.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-06-03T04:36:51Z",
+      "side": 1,
+      "message": "I believe you do not check for $DESIGNATE_BIND9_RNDC_KEY in this container.",
+      "revId": "f38111a24bcb6fdaac116c27227659610e63c3c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5afe65bd_59bbeee5",
+        "filename": "docker/centos/binary/designate/designate-base/config-designate.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-06-03T04:36:51Z",
+      "side": 1,
+      "message": "$DESIGNATE_KEYSTONE_USER and other variables used in this file should be added to required vars.",
+      "range": {
+        "startLine": 17,
+        "startChar": 22,
+        "endLine": 17,
+        "endChar": 45
+      },
+      "revId": "f38111a24bcb6fdaac116c27227659610e63c3c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5afe65bd_223b5c9e",
+        "filename": "docker/centos/binary/designate/designate-poolmanager/start.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-06-03T04:36:51Z",
+      "side": 1,
+      "message": "bashate complains that \u0027then\u0027 keyword is not on the same line as \u0027if\u0027.\n\nWe\u0027re now trying to make bashate gate voting, would you mind going over all the scripts of your patch and fix errors reported by bashate? I\u0027ve seen several \"violations\" similar to this one.",
+      "revId": "f38111a24bcb6fdaac116c27227659610e63c3c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5afe65bd_6702860d",
+        "filename": "docker/centos/binary/designate/designate-poolmanager/start.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-06-03T04:36:51Z",
+      "side": 1,
+      "message": "$POOLID is now unbound.",
+      "revId": "f38111a24bcb6fdaac116c27227659610e63c3c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5afe65bd_020aa021",
+        "filename": "docker/centos/binary/designate/designate-poolmanager/start.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-06-03T04:36:51Z",
+      "side": 1,
+      "message": "Same for $TARGETS",
+      "revId": "f38111a24bcb6fdaac116c27227659610e63c3c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5afe65bd_821e9061",
+        "filename": "docker/centos/binary/designate/designate-poolmanager/start.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-06-03T04:36:51Z",
+      "side": 1,
+      "message": "And $NSS :)",
+      "revId": "f38111a24bcb6fdaac116c27227659610e63c3c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
