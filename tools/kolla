@@ -21,6 +21,10 @@ function process {
     local service=$1
     echo "$ACTION $service"
     docker-compose -f ./compose/${service}.yml $COMPOSE_CMD
+    if [ $? -ne 0 ]; then
+        echo "Start server ${service} fail"
+        exit 1
+    fi
 }
 
 function process_all {
@@ -54,8 +58,17 @@ function check_selinux {
   fi
 }
 
+function check_compose {
+  docker-compose --version
+  if [ $? -ne 0 ]; then
+      echo 'docker-compose is unavailable'
+      exit 1
+  fi
+}
+
 function pre_start {
     check_selinux
+    check_compose
 
     if [[ -r ./openrc ]]; then
         # Source openrc for commands
