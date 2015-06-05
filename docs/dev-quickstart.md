@@ -5,7 +5,12 @@ that supports Heat, then follow the Heat template [README][].
 Otherwise, follow the instructions below to manually create
 your Kolla development environment.
 
+A [Vagrant][] environment can be very useful for testing out Kolla. If you
+choose this method, ensure you allocate at least 8192 MB of memory, and approx
+10GB of hard disk space for the box.
+
 [README]: https://github.com/stackforge/kolla/blob/master/devenv/README.md
+[Vagrant]: https://www.vagrantup.com/
 
 ## Installing Dependencies
 
@@ -18,6 +23,7 @@ distro packaging.
 
     git clone http://github.com/docker/compose
     cd compose
+    sudo pip install -r requirements.txt
     sudo pip install -e .
 
 In order to run Kolla, it is mandatory to run a version of `docker`
@@ -29,15 +35,17 @@ If a version of Docker less than 1.6.0 is running on your system, stop it:
     sudo systemctl stop docker
     sudo killall -9 docker
 
-Next, download and run the Docker 1.6.0 binary provided by Docker Inc.:
+It is recommended that you use the 1.6.0 packages that are provided by your
+[distro][], however, if these are unavailable, you can try the Docker 1.6.0
+binary provided by Docker Inc.:
 
     curl https://get.docker.com/builds/Linux/x86_64/docker-1.6.0 -o docker
     sudo ./docker -d &
 
 Next, install the OpenStack python clients if they are not installed:
 
-   sudo yum install python-keystoneclient python-glanceclient \
-       python-novaclient python-heatclient python-neutronclient
+    sudo yum install python-keystoneclient python-glanceclient \
+      python-novaclient python-heatclient python-neutronclient
 
 Finally stop libvirt on the host machine.  Only one copy of libvirt may be
 running at a time.
@@ -45,8 +53,10 @@ running at a time.
     service libvirtd stop
 
 The basic starting environment will be created using `docker-compose`.
-This environment will start up the openstack services listed in the
+This environment will start up the OpenStack services listed in the
 compose directory.
+
+[distro]: https://docs.docker.com/installation/
 
 ## Starting Kolla
 
@@ -63,7 +73,7 @@ you can edit for a different setup.
 A mandatory step is customizing the FLAT_INTERFACE network interface
 environment variable.  The variable defaults to eth1.  In some cases, the
 second interface in a system may not be eth1, but a unique name.  For
-exmaple with an Intel driver, the interface is enp1s0.  The interface name
+example with an Intel driver, the interface is enp1s0.  The interface name
 can be determined by executing the ifconfig tool.  The second interface must
 be a real interface, not a virtual interface.  Make certain to store the
 interface name in `compose/openstack.env`:
@@ -86,7 +96,7 @@ This will display information about all Kolla containers.
 All Docker commands should be run from the directory of the Docker binary,
 by default this is `/`.
 
-The `start` command to kolla is responsible for starting the containers
+The `start` command to Kolla is responsible for starting the containers
 using `docker-compose -f <service-container> up -d`.
 
 If you want to start a container set by hand use this template:
