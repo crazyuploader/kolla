@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "3afb71cf_13b79387",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-08T03:51:48Z",
+      "side": 1,
+      "message": "Only the passwords that are needed would be copied. I would prefer to only generate the sections needed as well (if a service doesnt need the [database] section, dont generate it. if it doesn\u0027t need the rabbitmq info, dont include it, etc).\n\nBut they would still exist in the environment with the current proposal. This is no different than the current implementation. I am not defending it, mind you, but the benefits outweigh the negatives in my opinion.\n\nI am open to new ideas and reviewing old ideas on the matter as well (like passing in an actual file).",
+      "parentUuid": "3afb71cf_810450c0",
+      "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3afb71cf_4161b838",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 2
@@ -205,6 +223,24 @@
       "writtenOn": "2015-06-08T02:43:03Z",
       "side": 1,
       "message": "multi-region is an unsolved problem by this specification.  Baby steps.  We will use globals.conf and an inventory.yml file for the initial implementation.  Further optimizations into one configuration file for the sanity of Operators is better left to a new specification.  Perhaps I should remove this section ;-)",
+      "parentUuid": "3afb71cf_21ba3cc1",
+      "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_d642093e",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-08T03:51:48Z",
+      "side": 1,
+      "message": "The inventory file is not optional when running playbooks. This is an ansible requirement. But it also doesn\u0027t prevent running the playbooks on a single host. \n\nAll of this is more Ansible specific than Kolla. What this needs is documentation on the Kolla side, not change.\n\nFor multiregion I imagine this would only require an update and some new playbooks. I haven\u0027t tested out what that would look like yet though.",
       "parentUuid": "3afb71cf_21ba3cc1",
       "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
