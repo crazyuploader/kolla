@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3afb71cf_fa914a9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-08T18:04:59Z",
+      "side": 1,
+      "message": "Please change the syntax here to keep Gerrit happy:\nBlueprint: keepalived-container",
+      "revId": "d27456909d2f8072fd4036b811e4da05eb0a3cd8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_1ac1c680",
+        "filename": "docker/centos/binary/keepalived/Dockerfile",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-08T18:04:59Z",
+      "side": 1,
+      "message": "please use COPY instead",
+      "revId": "d27456909d2f8072fd4036b811e4da05eb0a3cd8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_3a97e249",
+        "filename": "docker/centos/binary/keepalived/keepalived.conf",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-08T18:04:59Z",
+      "side": 1,
+      "message": "If this is a per-cluster thing, it allows us to create just 1 cluster. Should we choose to create separate clusters (which sounds viable) we\u0027re in trouble. Please make it configurable in tools/genenv.",
+      "revId": "d27456909d2f8072fd4036b811e4da05eb0a3cd8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_d79b0771",
+        "filename": "docker/centos/binary/keepalived/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-08T18:04:59Z",
+      "side": 1,
+      "message": "Ofcourse it is a call, but one that can result in the same result for different containers when running on the same host (which might be a valid case for whatever reason) :)\nI think what would help is a little description on how this thing would work, could you add that?\nI think you used this `hostname` call to link priorities to different hypervisor-level nodes, right?",
+      "revId": "d27456909d2f8072fd4036b811e4da05eb0a3cd8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_17519f62",
+        "filename": "docker/centos/binary/keepalived/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-08T18:04:59Z",
+      "side": 1,
+      "message": "$KEEPALIVED_PRIORITY will be filled with the very last result from the above for loop. While that seems intentionally, I\u0027d rather see the loop break when it hits the desired state/result.",
+      "revId": "d27456909d2f8072fd4036b811e4da05eb0a3cd8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_455be454",
+        "filename": "docker/centos/binary/keepalived/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-08T18:04:59Z",
+      "side": 1,
+      "message": "what I meant was a description in -here- :)",
+      "revId": "d27456909d2f8072fd4036b811e4da05eb0a3cd8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_5a0dfe35",
+        "filename": "docs/integration-guide.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-08T18:04:59Z",
+      "side": 1,
+      "message": "You should rebase first, since the DESIGNATE stuff is in master already.\n\nPlus, please make rename from hostX to dockerhostX to make clear that\u0027s the level we\u0027re talking about.",
+      "revId": "d27456909d2f8072fd4036b811e4da05eb0a3cd8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_1a3e66b8",
+        "filename": "tools/genenv",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-08T18:04:59Z",
+      "side": 1,
+      "message": "same here, rebase",
+      "revId": "d27456909d2f8072fd4036b811e4da05eb0a3cd8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_fa638ada",
+        "filename": "tools/genenv",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-08T18:04:59Z",
+      "side": 1,
+      "message": "see my other note re this subject :)",
+      "revId": "d27456909d2f8072fd4036b811e4da05eb0a3cd8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
