@@ -4,6 +4,16 @@ set -e
 
 . /opt/kolla/kolla-common.sh
 
+get_or_create_domain() {
+    DOMAIN_NAME=$1
+
+    DOMAIN_ID=$(designate domain-list | awk '/$DOMAIN_NAME/ { print $2; }')
+    if [ $DOMAIN_ID == "" ]; then
+        DOMAIN_ID=$(designate domain-create --name $1 | awk '/id/ { print $4; }')
+    fi
+    echo $DOMAIN_ID
+}
+
 check_required_vars DESIGNATE_DB_PASSWORD DESIGNATE_KEYSTONE_PASSWORD \
                     KEYSTONE_PUBLIC_SERVICE_HOST RABBITMQ_SERVICE_HOST \
                     DESIGNATE_BIND9_RNDC_KEY DESIGNATE_BACKEND \
