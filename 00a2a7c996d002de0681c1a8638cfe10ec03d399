@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3afb71cf_c126c8cd",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-06-08T02:43:03Z",
+      "side": 1,
+      "message": "I agree it would be ideal if somehow we could make TripleO less opinionated.  Unfortunately with the current crudini model, I don\u0027t see a feasible path to solve that problem.  This is one of the reasons we are not using straight crudini in the ansible-multi proposal but proposing a new methodology for configuring the containers.\n\nMaybe TripleO can adopt to that model in the future, but I don\u0027t want to *force* it on the TripleO community just as they begin to embrace container content produced by Kolla.\n\nBaby steps ;-)",
+      "parentUuid": "3afb71cf_21623cae",
+      "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3afb71cf_21091cde",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-06-08T02:25:35Z",
       "side": 1,
       "message": "So, this seems like its making things kind of Ansible specific? Would the same mechanism work well for Puppet or Chef deployment using Kolla containers? A lot of config mangement systems are great at managing config files and this seems to work counter to they way they are used to working. It would be a shame to rework all of the containers, just to want to do it again the next config mangement system comes around.\n\nShould configdir\u0027s be used instead of this? The config mangement systems can manage the configdirs then, and the code is very simple in the containers.\n\nAlso, how does this work with containers with multiple config files? (Neutron in particular has many). We use keystone per domain config files as well. There are N of those.",
+      "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_a1086c2e",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-06-08T02:43:03Z",
+      "side": 1,
+      "message": "This specification chooses a specific configuration management tool to do the job.  We do that because we think Ansible is simple and Puppet/Chef have a higher learning curve.  As a result, to facilitate the development of our community, we will stick with Ansible and tie our boat to their cruise ship :)\n\nparse_env_files is plural - it parses multiple files.  The intent is to parse the configuration while maintaining the declarative immutable properties of containers.  Bind-mounting /etc would be completely counter to that approach and result in a non-immutable container.  I dislike that approach.",
+      "parentUuid": "3afb71cf_21091cde",
       "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3afb71cf_d3145b45",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-06-08T02:43:03Z",
+      "side": 1,
+      "message": "Good question - I\u0027ll leave to Sam to address this security implication.  Note we expect all bare metal systems to be secure in nature and serve a single purpose.  Perhaps this is a bit declarative in architecture choice, but I don\u0027t know many folks wanting to collocate an OpenStack controller or compute nodes with other services on the same host.",
+      "parentUuid": "3afb71cf_810450c0",
+      "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3afb71cf_4161b838",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2015-06-08T02:25:35Z",
       "side": 1,
       "message": "Config is serialized to environment variables from files, then deserialized back to files in the container? Wny not skip this, and just pass the config files into the container from the host in a volume? Seems less kludgy to me. If the reason is to have containers not change once they start, you could pass the config files through a unique dir per container /var/lib/kola/onfdir/\u003cid\u003e/ or something. Then pass it through from the host.",
+      "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_332a8f7f",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-06-08T02:43:03Z",
+      "side": 1,
+      "message": "The idea is exactly as you proposed, serialization via the environment followed by serialization.  I had not considered copying the config file to a directory, then copying that into the container once, then deleting it on the host so it can\u0027t be recopied on restart.  Interesting idea - I\u0027ll kick it over.\n\nI am really negative towards bind mounts though :)",
+      "parentUuid": "3afb71cf_4161b838",
       "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "3afb71cf_f323d7a5",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-06-08T02:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3afb71cf_c1b00846",
+      "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3afb71cf_21ba3cc1",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2015-06-08T02:25:35Z",
       "side": 1,
       "message": "So long as this mode would be optional. one of the benifits being able to run in ansible directly would be to update a few nodes for testing and upgrade, Or rebuilding a single node when it dies.\n\nIn the multiple region case, it may be necessary to have multiple global\u0027s/inventories that have some overlapping parts (keystone, horizon, heat?). May or may not be relevant here, but something to keep in mind.",
+      "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_534e2b70",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-06-08T02:43:03Z",
+      "side": 1,
+      "message": "multi-region is an unsolved problem by this specification.  Baby steps.  We will use globals.conf and an inventory.yml file for the initial implementation.  Further optimizations into one configuration file for the sanity of Operators is better left to a new specification.  Perhaps I should remove this section ;-)",
+      "parentUuid": "3afb71cf_21ba3cc1",
       "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
