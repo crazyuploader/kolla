@@ -104,6 +104,24 @@
     },
     {
       "key": {
+        "uuid": "3afb71cf_b399d070",
+        "filename": "docker/centos/binary/keepalived/keepalived.conf",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-06-08T14:20:32Z",
+      "side": 1,
+      "message": "This is done by priority. When we specify multiple master nodes, one with highest priority will be master, any other will lose master state.",
+      "parentUuid": "3afb71cf_593c2893",
+      "revId": "36e257799ad8ff6e4007d3a60865618dbdb90ac3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3afb71cf_199eb056",
         "filename": "docker/centos/binary/keepalived/keepalived.conf",
         "patchSetId": 2
@@ -115,6 +133,24 @@
       "writtenOn": "2015-06-05T20:06:01Z",
       "side": 1,
       "message": "My keepalived knowledge is a bit rusty, but shouldn\u0027t this be something specific per container? Thus, a configurable item?",
+      "revId": "36e257799ad8ff6e4007d3a60865618dbdb90ac3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_d3bd6cd8",
+        "filename": "docker/centos/binary/keepalived/keepalived.conf",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-06-08T14:20:32Z",
+      "side": 1,
+      "message": "No, this is per cluster, and currently we won\u0027t have more than one cluster. Per-container config is priority, one line below, and this has to be configurable per-host",
+      "parentUuid": "3afb71cf_199eb056",
       "revId": "36e257799ad8ff6e4007d3a60865618dbdb90ac3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -149,6 +185,24 @@
       "writtenOn": "2015-06-05T20:06:01Z",
       "side": 1,
       "message": "exactly",
+      "parentUuid": "5afe65bd_3f97ce49",
+      "revId": "36e257799ad8ff6e4007d3a60865618dbdb90ac3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_f9d3a65d",
+        "filename": "docker/centos/binary/keepalived/start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-06-08T14:20:32Z",
+      "side": 1,
+      "message": "MY_HOSTNAME is not a default:) its a call:) and Keepalived_priority is local var",
       "parentUuid": "5afe65bd_3f97ce49",
       "revId": "36e257799ad8ff6e4007d3a60865618dbdb90ac3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
@@ -218,6 +272,24 @@
       "writtenOn": "2015-06-05T20:06:01Z",
       "side": 1,
       "message": "Could you place a description here to make clear what these parameters do?",
+      "revId": "36e257799ad8ff6e4007d3a60865618dbdb90ac3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_54a03f9f",
+        "filename": "docker/centos/binary/keepalived/start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-06-08T14:20:32Z",
+      "side": 1,
+      "message": "-n \u003dno fork, it doesn\u0027t work without it\n-d \u003ddump config to logs, for better debugging\n-l \u003d log to stdout\n\nand hardcoded pid so we won\u0027t get conflicts out there.",
+      "parentUuid": "3afb71cf_d91db810",
       "revId": "36e257799ad8ff6e4007d3a60865618dbdb90ac3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
