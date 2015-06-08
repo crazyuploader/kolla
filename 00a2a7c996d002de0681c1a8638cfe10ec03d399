@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "3afb71cf_21623cae",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2015-06-08T02:25:35Z",
+      "side": 1,
+      "message": "I\u0027m pretty much in full agreement until we get to here...\n\nI have the same problem with TripleO that I do with Kola at the moment, and this blueprint is trying to address. The needs of production systems often can be strange compared to the opinionated setup that these systems currently support. Making TripleO less opinionated is a good thing. Since I think there is very little of Kola in TripleO currently, now\u0027s an ideal time to fix it.\n\nHeat supports ansible as well as other config management tools as part of the SoftwareConfig system and it would be beneficial to TripleO to have the kolla/ansible side of things flexible enough to be used by TripeO in localhost mode. (See https://github.com/openstack/heat-templates/blob/master/hot/software-config/example-templates/example-ansible-template.yaml)",
+      "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_21091cde",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2015-06-08T02:25:35Z",
+      "side": 1,
+      "message": "So, this seems like its making things kind of Ansible specific? Would the same mechanism work well for Puppet or Chef deployment using Kolla containers? A lot of config mangement systems are great at managing config files and this seems to work counter to they way they are used to working. It would be a shame to rework all of the containers, just to want to do it again the next config mangement system comes around.\n\nShould configdir\u0027s be used instead of this? The config mangement systems can manage the configdirs then, and the code is very simple in the containers.\n\nAlso, how does this work with containers with multiple config files? (Neutron in particular has many). We use keystone per domain config files as well. There are N of those.",
+      "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_810450c0",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2015-06-08T02:25:35Z",
+      "side": 1,
+      "message": "Are the passwords for all services copied to all nodes, then applied only to the containers that need them, or are they sent only to the nodes that need them?\n\nDocker environment variables for config have always been a little iffy IMHO. Passwords go in those config\u0027s, and they can show up in /proc/\u003cpid\u003e/environ and are inherited by child processes where they may not be intended. Having them in config files makes it a little harder for them them to leak out.",
+      "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_4161b838",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2015-06-08T02:25:35Z",
+      "side": 1,
+      "message": "Config is serialized to environment variables from files, then deserialized back to files in the container? Wny not skip this, and just pass the config files into the container from the host in a volume? Seems less kludgy to me. If the reason is to have containers not change once they start, you could pass the config files through a unique dir per container /var/lib/kola/onfdir/\u003cid\u003e/ or something. Then pass it through from the host.",
+      "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3afb71cf_c1b00846",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 2
@@ -13,6 +81,23 @@
       "writtenOn": "2015-06-08T01:36:46Z",
       "side": 1,
       "message": "blank space should be removed.",
+      "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_21ba3cc1",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2015-06-08T02:25:35Z",
+      "side": 1,
+      "message": "So long as this mode would be optional. one of the benifits being able to run in ansible directly would be to update a few nodes for testing and upgrade, Or rebuilding a single node when it dies.\n\nIn the multiple region case, it may be necessary to have multiple global\u0027s/inventories that have some overlapping parts (keystone, horizon, heat?). May or may not be relevant here, but something to keep in mind.",
       "revId": "00a2a7c996d002de0681c1a8638cfe10ec03d399",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
