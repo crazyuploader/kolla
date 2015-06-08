@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3afb71cf_53fa9276",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2015-06-08T15:48:45Z",
+      "side": 1,
+      "message": "+1. While I dislike breaking api and this probably constitutes one, the project is new enough that there probably aren\u0027t any production users of it yet. So probably better now then later.",
+      "parentUuid": "3afb71cf_4fc9cc77",
+      "revId": "2f3df5b5c6e52ce50b4cd9f4cdbdb2061e12606b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3afb71cf_be83dfcb",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 4
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "I\u0027m concerned about keeping 2 flows here. That means 2 times more bugs and 2 times more code to support. Also that will raise cost of implementing new features. Isn\u0027t there any way to keep just one logic flexible enough to support both cases? How about having ansible integrated part of container and let ansible do full configuration instead of crudini? Or even better - we could support pushing full config files to container, for example by exposing hosts /etc/ file, for example /etc/keystone. We\u0027d have all configs in host /etc/ - admins will love that.",
       "parentUuid": "3afb71cf_6cedc8ee",
+      "revId": "2f3df5b5c6e52ce50b4cd9f4cdbdb2061e12606b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_93a00a45",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2015-06-08T15:48:45Z",
+      "side": 1,
+      "message": "+1 for managing configs outside of the container somehow. Either by wrapping the container in another with the config files overridden, or a per container bind mount or something.\n\nAlso, as someone that has used several configuration management systems over the years (cfengine 2, cfengine 3, puppet, chef, and ansible), it will allow each group to maintain things their own way, and in the future, when the next great config management system comes out, you don\u0027t have to rewrite everything for that one either. Sure, pick ansible so there is a reference implementation, but make it easy for the others to be able to add their own support if it doesn\u0027t hurt much.",
+      "parentUuid": "3afb71cf_2f733017",
       "revId": "2f3df5b5c6e52ce50b4cd9f4cdbdb2061e12606b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
