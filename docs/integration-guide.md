@@ -132,6 +132,9 @@ all containers.  This allows a simple method of ensuring every type of node
     DESIGNATE_DNS_PORT=<53> - The port of the Designate-backed DNS slaves that are used by the world
     DESIGNATE_INITDB=<true|false> - Configures if the database should be created and initialised
     DESIGNATE_ALLOW_RECURSION=<true|false> - Configure a recursive nameserver
+    DESIGNATE_SINK_SERVER_NAME=<example.org> - Name of server used to generate NS records
+    DESIGANTE_SINK_NOVA_DOMAIN_NAME=<nova.example.org> - Name of domain used to create records from Nova notifications
+    DESIGNATE_SINK_NEUTRON_DOMAIN_NAME=<neutron.example.org> - Name of domain used to create records from Neutron notifications
 
 
 [Minimum environment variable setup guide.](https://github.com/stackforge/kolla/blob/master/docs/minimal-environment-vars.md)
