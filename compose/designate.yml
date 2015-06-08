@@ -52,3 +52,11 @@ designatemdns:
   restart: always
   env_file:
    - openstack.env
+
+designatesink:
+  image: kollaglue/centos-rdo-designate-sink:latest
+  name: designate-sink
+  net: "host"
+  restart: always
+  env_file:
+   - openstack.env
