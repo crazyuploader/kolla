@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "3afb71cf_1712a609",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-06-09T08:24:44Z",
+      "side": 1,
+      "message": "I tend to agree with the general consensus of having a single deployment method for Kolla, be it single or multi-nodes, otherwise it will be a burden to maintain in the longer term.\n\nHowever, I believe both can coexist until the ansible workflow reaches feature parity with the docker-compose + crudini model, supposing we announce deprecation of the later one enough in advance.",
+      "parentUuid": "3afb71cf_c6a237ae",
+      "revId": "2f3df5b5c6e52ce50b4cd9f4cdbdb2061e12606b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3afb71cf_be83dfcb",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 4
@@ -280,6 +298,24 @@
       "side": 1,
       "message": "As much as it is not particularly \"dockery\" to mount the config into the container in this way I think this is a great option for people who want to manage the or OpenStack configuration files via whatever tools they currently use.  Having an option as Sam suggests, a sort of \"legacy mode\" that would disable the push of configs from the orchestration management node is a great way to guard against a \"dual master\" problem as far as who controls the real configuration data.\n\nA reasonable flow would probably be to do full Kolla orchestration at first to get all the nodes set up the way the user wants as far as what services live where, etc, and can even start from the central config, and from there migrate to a legacy mode where they take over control / distribution of the configuration data, but Kolla can continue to be used for non-configuration related orchestration like container restart, etc.",
       "parentUuid": "3afb71cf_ff5fea3e",
+      "revId": "2f3df5b5c6e52ce50b4cd9f4cdbdb2061e12606b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_3a24695e",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-06-09T08:24:44Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we can\u0027t have best of both worlds, that is manage config files outside of the containers while preserving immutable property of containers?\n\nSomething a bit similar to the data container approach... People manage their configuration files via their preferred tool, but instead of deploying images directly from the kollaglue registry, we add an intermediate step that takes a local config file and bake it in the image to be deployed (precisely merge/augment it with the default one present on the image). I expect this step to be very fast.\n\nThen, modifying a config option is more or less equivalent to running a new version of the container, something we\u0027re supposed to be particularly good at. Reverting a config change is equivalent to running the previous version of the container.",
+      "parentUuid": "3afb71cf_53edd523",
       "revId": "2f3df5b5c6e52ce50b4cd9f4cdbdb2061e12606b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
