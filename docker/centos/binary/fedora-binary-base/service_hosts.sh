@@ -1,1 +1,1 @@
-../base/service_hosts.sh
+../../../base/service_hosts.sh
