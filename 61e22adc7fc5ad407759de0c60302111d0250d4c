@@ -16,6 +16,24 @@
       "revId": "61e22adc7fc5ad407759de0c60302111d0250d4c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_d714f1a0",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-06-09T17:04:06Z",
+      "side": 1,
+      "message": "Unfortunately, I am intimately familiar with the deadlock issues ;-)\n\nIf the deadlock issues still exist, we can implement Galera in an active/passive mode. \n\nIt appears that Nova has recently fixed the issue:\nhttp://specs.openstack.org/openstack/nova-specs/specs/kilo/approved/lock-free-quota-management.html\n\nIt also appears that Neutron is making progress on the issue:\nhttps://bugs.launchpad.net/neutron/+bug/1364358 https://bugs.launchpad.net/neutron/+bug/1331564\n\nTesting should be performed as part of the Galera implementation to verify if the recent fixes address the deadlock issues. If so, multiple writers can exist within the cluster. If not, then we need to continue the work around until the issue is completely resolved.\n\nI will update the wording in the section of the spec.",
+      "parentUuid": "3afb71cf_1fd526b8",
+      "revId": "61e22adc7fc5ad407759de0c60302111d0250d4c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
