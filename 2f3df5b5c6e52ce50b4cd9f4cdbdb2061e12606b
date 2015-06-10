@@ -358,6 +358,24 @@
     },
     {
       "key": {
+        "uuid": "3afb71cf_8db63ef7",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2015-06-10T14:36:58Z",
+      "side": 1,
+      "message": "@Sam I think this sounds good, at least as it was described in IRC.  I\u0027m not 100% clear on the way you\u0027ve described it here, as it sounds like you have ansible moving the CONFIG_STRATEGY variable through various states based on what part of the deploy it\u0027s in.\n\nThe way you described it originally, I envisioned it as the operator chooses the config strategy before hand, and sets it (either in the ansible vars or somewhere else).  If its bind, it simply sets up the bind mount, copies the configs into the container, and starts the container.  If it\u0027s env, it does whats described here in the spec.\n\nEither way, it feels the best of both worlds, I find myself wondering would it satisfy both camps enough to not need the env option at all (just crudini + this)",
+      "parentUuid": "3afb71cf_b25715c9",
+      "revId": "2f3df5b5c6e52ce50b4cd9f4cdbdb2061e12606b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3afb71cf_04750497",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 4
