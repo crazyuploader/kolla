@@ -340,6 +340,24 @@
     },
     {
       "key": {
+        "uuid": "3afb71cf_b25715c9",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-10T14:09:01Z",
+      "side": 1,
+      "message": "An additional idea has surfaced that only slightly tweaks this.\n\nIntroduce CONFIG_STRATEGY with bind, env, or crudini options.\n\ncrudini would stay the same\nenv would work as described in the spec\nbind would allow the config to be copied in from the host\n\nThe details of this can be discussed. The plan I have would look like this (ignoring crudini, since that wont change):\n\nAnsible lays down the original template\nAnsible lays down the augment file\nAnsible merges the two files into the final file\nenv: ansible converts the final file into env variables and sets CONFIG_STRATEGY\u003denv\nbind: ansible sets CONFIG_STRATEGY\u003dbind\nansible starts the container\n\nThe container can be restarted to pull in changes from the bind method, but a rerun of the playbooks would recreate the file to its original state. This is the prefered method from every admin I have talked to. They want to make temporary changes per container that can get completley reverted when the playbooks rerun.\n\n\nThoughts?",
+      "parentUuid": "3afb71cf_03c01329",
+      "revId": "2f3df5b5c6e52ce50b4cd9f4cdbdb2061e12606b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3afb71cf_04750497",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 4
