@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3afb71cf_8b5751c9",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-10T11:38:14Z",
+      "side": 1,
+      "message": "A backend such as Swift or Ceph does not neccesarily need to be a _requirement_ but a very strong recommendation. Nova will walk through the available glance servers to ask for an image (this is a configuration item).\n\nIf we start requiring something, I would argue it should be ceph since ceph can use a filesystem without requiring access to a block device.\n\nThis should be noted in the spec or a decision should be made about what we \"support\"",
+      "revId": "1328235def26a4d58632742b56865a5d783358d0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_cbd66927",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-10T11:38:14Z",
+      "side": 1,
+      "message": "in the case of ceph and other types such as nfs, cinder-volume has a few caveats. Since any cinder-volume service would be able to address any volume due to the shared backend, all hostnames for cinder-volume services must remain the same. This has a few race condition with creating and immediately deleting volumes, but they are very rare. I can produce them in a lab, but have never seen one in the wild.\n\nI heard this was being working on in Kilo/Liberty.\n\nUnsure if this information should be included.",
+      "revId": "1328235def26a4d58632742b56865a5d783358d0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_8b98716b",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-10T11:38:14Z",
+      "side": 1,
+      "message": "DHCP is naturally HA, you can run as many as you want.\n\nThe L3 HA is... trickier. The only question I have on this is whether we will support a well known external script for \"legacy\" routers to be HA? Or require L3HA or DVR to be truly highly available?",
+      "revId": "1328235def26a4d58632742b56865a5d783358d0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_0b9fe15f",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-10T11:38:14Z",
+      "side": 1,
+      "message": "I strongly disagree with the swift requirements in this spec.",
+      "revId": "1328235def26a4d58632742b56865a5d783358d0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
