@@ -412,6 +412,24 @@
     },
     {
       "key": {
+        "uuid": "3afb71cf_596b3e85",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-06-11T10:33:26Z",
+      "side": 1,
+      "message": "Another idea:\n\nCurrently we\u0027re considering 3 options, but what I see there is really 2 conditionals:\n\n1. at the runtime: mount /etc or don\u0027t mount /etc\n    This defines if we have host /etc mounted, so bindmount.\n2. 3 options to create /etc/whatever.conf:\n    2.1 noop\n        This will break if we don\u0027t mount, but if we mount, then this means user will supply his (or hers) own config in hosts /etc/\n    2.2 crudini\n        Will put crudini-generated config to /etc/ if we mount at start, it will create file visible on host as well, or override whatever file there was before.\n    2.3 ansible\n        Like crudini, it will create its own file, visible on host or not.\n\nSo from implementational point:\n     1. We create our own deployment script which will run dockerfile with --volume-from flag or not depending on env var \"mount or don\u0027t mount\"\n     2. start.sh script will check conf_creation_strategy from env variable\n         2.1 crudini:\n             we create conf in /etc/ using crudini, same as before\n         2.2 ansible:\n             we create conf in /etc/ using ansible\n\nThis solution gives us most options (even shared conf between containers initially made by crudini, which is nice), and it seems pretty clean in implementation part.",
+      "parentUuid": "3afb71cf_d7615cd4",
+      "revId": "2f3df5b5c6e52ce50b4cd9f4cdbdb2061e12606b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3afb71cf_04750497",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 4
