@@ -448,6 +448,24 @@
     },
     {
       "key": {
+        "uuid": "3afb71cf_1608da90",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2015-06-11T19:24:13Z",
+      "side": 1,
+      "message": "I think I extracted the gist of the conversation here:\n\n\u003e Basically the config management will be very flexible. The default behaviour will be as described in the spec to maintain\n\n\u003e immutability.\n\n\u003e There will also be an optional mode which will be a bind mount\n\n\u003e That bind mounted config can be semi managed by ansible, or ansible can not manage it at all\n\n\u003e semi-managed would be ansible lays down the config, user can modify it and restart the container,\n\n\u003e when ansible runs again the config gets stomped\n\n\u003e i prefer the bind method, and the user managed config is a toggle option so it could be switched on and off between playbook runs\n\n\u003e with no ill effects\n\nSo if you could use ansible to manage starting and stopping of the containers, but allow the existing config\u0027s to be used with this method unmanaged mode, (sounds like it would work), then the upgrade path should be smooth. I like the idea. If you have to start all the containers, then stop them, and apply the old config and restart (semi-managed mode), that could break things badly.",
+      "parentUuid": "3afb71cf_907bb129",
+      "revId": "2f3df5b5c6e52ce50b4cd9f4cdbdb2061e12606b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3afb71cf_04750497",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 4
