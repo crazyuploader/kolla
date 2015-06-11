@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3afb71cf_e450ef0c",
+        "filename": "docker/centos/binary/designate/designate-base/config-designate.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-11T17:39:04Z",
+      "side": 1,
+      "message": "I still don\u0027t like it, but thats definately not your fault :) The use case will probably be \u0027lets create a new domain\u0027, so then start with create would seem logic.\n\nHow about this (excuse the non-indentation):\n\n{\nlocal NAME\u003d$1\nlocal ID\u003d$(designate domain-create --name $NAME | awk \u0027/id/ { print $4; }\u0027)\nif [ -z \"$ID\" ]; then\n# Domain creation failed for some reason, perhaps it already exists.\nlocal ID\u003d$(designate domain-list | awk \"/$NAME/ { print \\$2; }\")\nif [ -z \"$ID\" ]; then\nexit 1\nfi\nfi\necho $ID\n}",
+      "revId": "48eb0212a4445c58666f8602ca130b72a6f212d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_04bb0b77",
+        "filename": "docker/centos/binary/designate/designate-sink/start.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-11T17:39:04Z",
+      "side": 1,
+      "message": "if both neutron and nova aren\u0027t enabled in sink, it makes no sense to continue. In fact, having either one specified is mandatory for sink to even start.\n\nPerhaps this\u0027ll do:\n\nif [ ! \"$DESIGNATE_SINK_NOVA_ENABLED\" \u003d\u003d true -a ! \"$DESIGNATE_SINK_NEUTRON_ENABLED\" \u003d\u003d true ]; then\necho Please specify either NOVA or NEUTRON blablabla\nexit 2\nfi",
+      "revId": "48eb0212a4445c58666f8602ca130b72a6f212d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_04366bb4",
+        "filename": "docker/centos/binary/designate/designate-sink/start.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-11T17:39:04Z",
+      "side": 1,
+      "message": "format comes twices here",
+      "revId": "48eb0212a4445c58666f8602ca130b72a6f212d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_44bd8301",
+        "filename": "docker/centos/binary/designate/designate-sink/start.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-11T17:39:04Z",
+      "side": 1,
+      "message": "you\u0027re setting the format twice here",
+      "revId": "48eb0212a4445c58666f8602ca130b72a6f212d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_c4c853ab",
+        "filename": "docker/centos/binary/designate/designate-sink/start.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-11T17:39:04Z",
+      "side": 1,
+      "message": "what happens if $operator specifies some weird name designate fails to accept?",
+      "revId": "48eb0212a4445c58666f8602ca130b72a6f212d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_c433b361",
+        "filename": "docker/centos/binary/designate/designate-sink/start.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-11T17:39:04Z",
+      "side": 1,
+      "message": "you could create it somewhat like this:\n\nif [ \"$DESIGNATE_SINK_NOVA_ENABLED\" \u003d\u003d \"true\" ]; then\nID\u003d$(blabla)\nconfigure_nova_handler\nHANDLERS\u003d\"nova_fixed\"\nfi\n\nif [ NEUTRON_ENABLED]; then\nID\u003d$(blabla)\nconfigure_neutron_handler\n[ ! -z \"$HANDLERS\" ] \u0026\u0026 HANDLERS+\u003d\",\"\nHANDLERS+\u003d\"float\"\nfi\n\ncrudini --set $CONF service:sink enabled_notification_handlers $HANDLERS",
+      "revId": "48eb0212a4445c58666f8602ca130b72a6f212d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afb71cf_840b7b2b",
+        "filename": "docs/integration-guide.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-11T17:39:04Z",
+      "side": 1,
+      "message": "if you enable either NOVA or NEUTRON, but don\u0027t specify a domainname, whats the point in having a _ENABLED var? I think you can suffice with checking if a domainname has been set to judge about enabled/disbled.",
+      "revId": "48eb0212a4445c58666f8602ca130b72a6f212d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
