@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1af86dd1_0172cfe5",
+        "filename": "docker/centos/binary/keepalived/start.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2015-06-12T12:55:32Z",
+      "side": 1,
+      "message": "Not sure what the policy is on pre-checks in these start scripts; whether we should do them here or somewhere else.\n\nIf the former, one important thing to check in my experience is that the ip_vs kernel module is loaded, otherwise keepalived will fail to start:\n\ngrep -q ip_vs /proc/modules    \nif [[ $? -ne 0 ]]; then     \n  echo ERROR: host kernel missing ip_vs module.    \n  exit 1\nfi",
+      "revId": "6bb472e561b53158e7ce1989ca77c7ab8b261dc6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
