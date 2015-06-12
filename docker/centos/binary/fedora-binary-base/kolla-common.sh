@@ -1,1 +1,1 @@
-../base/kolla-common.sh
+../../../base/kolla-common.sh
