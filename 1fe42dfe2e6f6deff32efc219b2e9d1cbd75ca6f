@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_c90e62e5",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-13T05:15:43Z",
+      "side": 1,
+      "message": "There should be a note in here about memcache (since it is a requirement for some active/active services). memcache provides no authentication and no acls. If you can access the port it is listening on, you can dump the contents including all active tokens.\n\nThis is a very big security impact that often goes overlooked even in some large companies deployments. The recommend course of action would be to block access to the control plane entirely from everything outside of the control plane network itself. A bare minimum hard requirement should be iptables rules to block the memcache port for all hosts except those that explicitly need access to it, and even then you must be careful.\n\nI crafted a one-liner to run from an instance that could extract valid Admin tokens from the memcache servers. That instance was in its own tenant/tunnel network and the user was an unprivileged user inside of that instances. I can provide said oneliner for reference, but I won\u0027t post it publicly for obvious reasons.\n\n-------------------------------\n\nGlance has a security impact for \"show_image_direct_url \u003d True\" which is a requirement for some CoW measures to work with certain backends, most notably Ceph. This may or may not need to be mentioned here.",
+      "revId": "1fe42dfe2e6f6deff32efc219b2e9d1cbd75ca6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_49901296",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-13T05:15:43Z",
+      "side": 1,
+      "message": "Of note PKI adds very little, if any, benefit at this scale. While offline token validation is nice, the keystone servers get very little load in most use cases. Even at the scale of ~200 computes, keystone+uuid hasn\u0027t been the bottleneck in my experience (thats normally mysql or rabbitmq).\n\nA true memcache backed for keystone (where it doesn\u0027t store the token in the DB either) is probably the _most_ beneficial way to go.",
+      "revId": "1fe42dfe2e6f6deff32efc219b2e9d1cbd75ca6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_d7711ee2",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-13T05:15:43Z",
+      "side": 1,
+      "message": "While I do agree we need support for removing services, I feel it is important that service removal be an explicit action taken by the administrator.\n\nI don\u0027t believe this issue has been discussed in any detail.",
+      "revId": "1fe42dfe2e6f6deff32efc219b2e9d1cbd75ca6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_d73fded4",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-13T05:15:43Z",
+      "side": 1,
+      "message": "The gating system _does_ allow multi-node according Kevin Carter. I am unfamiliar with the gating system so I cannot personally comment on this, but I will get more info about this from Kevin, I may have misunderstood.",
+      "revId": "1fe42dfe2e6f6deff32efc219b2e9d1cbd75ca6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
