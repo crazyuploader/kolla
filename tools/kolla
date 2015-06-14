@@ -17,6 +17,16 @@ if [[ -z "$NETWORK_MANAGER" ]]; then
     NETWORK_MANAGER="neutron"
 fi
 
+function check_binarydependencies {
+    local binaries="openssl"
+    for bin in $binaries; do
+        if [[ ! $(type -t $bin) ]]; then
+            echo Not found: $bin
+            exit 1
+        fi
+    done
+}
+
 function process {
     local service=$1
     echo "$ACTION $service"
@@ -60,6 +70,7 @@ function check_selinux {
 
 function pre_start {
     check_selinux
+    check_binarydependencies
 
     if [[ -r ./openrc ]]; then
         # Source openrc for commands
