@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_aa4ba858",
+        "filename": "docker/centos/binary/galera/Dockerfile",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-06-15T13:11:33Z",
+      "side": 1,
+      "message": "What if update happends? Do we have to track exact version here? Any way to make it more generic and possible autoupdating?",
+      "revId": "cdd5c098ef7e50f5c11b77e002fddbdb2ea818c5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_8a790496",
         "filename": "docker/centos/binary/galera/config-galera.sh",
         "patchSetId": 5
@@ -81,6 +98,24 @@
       "writtenOn": "2015-06-15T12:34:02Z",
       "side": 1,
       "message": "need check requiredvars for INIT_DB and IS_MASTER_NODE?  should prepend IS_MASTER_NODE with DB_CLUSTER I think.",
+      "revId": "cdd5c098ef7e50f5c11b77e002fddbdb2ea818c5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_2cc25534",
+        "filename": "docker/centos/binary/galera/start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-06-15T13:11:33Z",
+      "side": 1,
+      "message": "Also I wouldn\u0027t default on `hostname` here, but fail if not specified explicitly. Better to enforce some more effort from deployer than to break their cluster in non-trivial way to debug.",
+      "parentUuid": "fa32b979_cab62c3d",
       "revId": "cdd5c098ef7e50f5c11b77e002fddbdb2ea818c5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
