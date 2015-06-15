@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_bbbc596d",
+        "filename": "docker/centos/binary/galera/config-galera.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 16270
+      },
+      "writtenOn": "2015-06-15T14:59:05Z",
+      "side": 1,
+      "message": "Rolling back - ROW it\u0027s not variable - it\u0027s a default value here",
+      "parentUuid": "fa32b979_cf4abb83",
+      "revId": "cdd5c098ef7e50f5c11b77e002fddbdb2ea818c5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_cab62c3d",
         "filename": "docker/centos/binary/galera/start.sh",
         "patchSetId": 5
@@ -206,6 +224,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "fa32b979_2cc25534",
+      "revId": "cdd5c098ef7e50f5c11b77e002fddbdb2ea818c5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_5b3d0d2a",
+        "filename": "docker/centos/binary/galera/start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 16270
+      },
+      "writtenOn": "2015-06-15T14:59:05Z",
+      "side": 1,
+      "message": "*INIT_SQL. INIT_SQL is here directly from config-galera. There is no reason to check this var, because empty value is only possible when config-galera file is not present. IS_MASTER_NODE is totally optional. Without this You\u0027ve got empty string on slaves and You don\u0027t reinitialize whole cluster again(which cause split brain). Second part - done (also for init_sql)",
+      "parentUuid": "fa32b979_cab62c3d",
       "revId": "cdd5c098ef7e50f5c11b77e002fddbdb2ea818c5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
