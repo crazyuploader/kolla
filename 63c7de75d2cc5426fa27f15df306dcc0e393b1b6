@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_535c114b",
+        "filename": "docker/ol/source/keystone/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-15T15:31:44Z",
+      "side": 1,
+      "message": "git clones take a long time and can fail when github goes down as it does alot.\n\nYou should be at LEAST doing a shallow clone, I suggest inside grabbing a tarball from http://tarballs.openstack.org/ They have tarballs and wheels of master and all tags.\n\nRemember, tarballs OR wheels are available.\nhttp://tarballs.openstack.org/keystone/keystone-2015.1.0.tar.gz\nhttp://tarballs.openstack.org/keystone/keystone-2015.1.0-py2-none-any.whl\n\nAdditionally, I would like to update the requirements.txt with the latest for upstream global-requirements. It is a safe update and will head off issues before they arise. This helped alot with Yaodu. This point us up for discussion of course.\n\nhttps://github.com/SamYaple/yaodu/blob/master/ansible/roles/docker_build/templates/ubuntu/keystone/Dockerfile.j2#L7\n\n\nFinal point. I would like the tarball to be a variable that can be set by buildconf so users can specify and provide their own tarball. The default should be from openstack.org though of course",
+      "revId": "63c7de75d2cc5426fa27f15df306dcc0e393b1b6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
