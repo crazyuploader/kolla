@@ -11,7 +11,16 @@ RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
 
 # Install base packages
 RUN yum install -y \
-    git
+    MySQL-python \
+    gcc \
+    git \
+    libffi-devel \
+    mariadb \
+    mariadb-libs \
+    openssl \
+    openssl-devel \
+    python-devel \
+    python-memcached
 
 # Install base packages provided via pypi
 RUN pip install \
