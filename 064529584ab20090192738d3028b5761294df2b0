@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_790699cf",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 9927
+      },
+      "writtenOn": "2015-06-16T18:27:41Z",
+      "side": 1,
+      "message": "5. Post initial deployment, add or remove control nodes by Operator command.\n\n6. Post initial deployment, add or remove compute nodes by Operator command.",
+      "revId": "064529584ab20090192738d3028b5761294df2b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_4e8746d7",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 9927
+      },
+      "writtenOn": "2015-06-16T18:27:41Z",
+      "side": 1,
+      "message": "Rather than assigning ansible roles directly to physical nodes, I think its useful to insert a layer of abstraction in between, which I call pools.  Each node is assign to a pool such as control, compute, etc.  Then ansible roles can be applied to nodes chosen from the pool.\n\nFor example, if a certain ansible roles requires three instances, then three nodes from the pool are chosen.  If another roles only requires two instances, then two nodes are chosen.  Rack awareness should also be taken account in placement, but that can be taken up later.  Some ansible roles will need to be applied to all nodes in a pool (e.g. nova-compute role in the compute pool).  Each role should specify a minimum, but the Operator should be able to raise the number of instances deployed as load requires.",
+      "revId": "064529584ab20090192738d3028b5761294df2b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
