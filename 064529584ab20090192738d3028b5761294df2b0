@@ -19,6 +19,109 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_fa47f41a",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-16T20:13:02Z",
+      "side": 1,
+      "message": "if we want to add on this, I\u0027d rather go with something like:\n\n5. Add, remove or expand additional existing components or add new features (eg. new upstream projects)",
+      "parentUuid": "fa32b979_790699cf",
+      "revId": "064529584ab20090192738d3028b5761294df2b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_1a9ad863",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-16T20:13:02Z",
+      "side": 1,
+      "message": "Could you put some kind of marker here, since what follows is an excellent summary of the three models we offer/support.",
+      "revId": "064529584ab20090192738d3028b5761294df2b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_5a2ce001",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-16T20:13:02Z",
+      "side": 1,
+      "message": "Moving this one to top would make it even more clear it\u0027s what we\u0027re mostly after (order of preference).",
+      "revId": "064529584ab20090192738d3028b5761294df2b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_1a8418d2",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-16T20:13:02Z",
+      "side": 1,
+      "message": "[..] The below examples are using the Keystone container.",
+      "revId": "064529584ab20090192738d3028b5761294df2b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_ba4accaa",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-16T20:13:02Z",
+      "side": 1,
+      "message": "I take it these three are mandatory?",
+      "revId": "064529584ab20090192738d3028b5761294df2b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_f5e38503",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-16T20:13:02Z",
+      "side": 1,
+      "message": "This is the first ocurence of the bindmount concept. I think it deserves to be mentioned in the \u0027proposed change\u0027 part of the spec, since it\u0027s a fundamental part of the change we have in mind.",
+      "revId": "064529584ab20090192738d3028b5761294df2b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_e13bcbcf",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 7
@@ -36,6 +139,23 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_d597618e",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-16T20:13:02Z",
+      "side": 1,
+      "message": "so, while this looks like it ends up as keystone.conf - it actually doesn\u0027t, right? It\u0027s just used to add/replace certain keys, all other keys in $cfg are not touched. Perhaps that can be added as a note to the description.",
+      "revId": "064529584ab20090192738d3028b5761294df2b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_4e8746d7",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 7
@@ -47,6 +167,24 @@
       "writtenOn": "2015-06-16T18:27:41Z",
       "side": 1,
       "message": "Rather than assigning ansible roles directly to physical nodes, I think its useful to insert a layer of abstraction in between, which I call pools.  Each node is assign to a pool such as control, compute, etc.  Then ansible roles can be applied to nodes chosen from the pool.\n\nFor example, if a certain ansible roles requires three instances, then three nodes from the pool are chosen.  If another roles only requires two instances, then two nodes are chosen.  Rack awareness should also be taken account in placement, but that can be taken up later.  Some ansible roles will need to be applied to all nodes in a pool (e.g. nova-compute role in the compute pool).  Each role should specify a minimum, but the Operator should be able to raise the number of instances deployed as load requires.",
+      "revId": "064529584ab20090192738d3028b5761294df2b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_7509b5dc",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-16T20:13:02Z",
+      "side": 1,
+      "message": "While rack placement and such are in place in a spec like this (especially considering h-a stuff, ceph and the likes) I think it\u0027s a bit to much detail to actually include.",
+      "parentUuid": "fa32b979_4e8746d7",
       "revId": "064529584ab20090192738d3028b5761294df2b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
