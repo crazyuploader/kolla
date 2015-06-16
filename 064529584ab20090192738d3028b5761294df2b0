@@ -195,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_66334615",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2015-06-16T23:17:40Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the latter two be optional? The container should know what it is. You can wrap the generic start script with a per container one that just sets these vars if they don\u0027t exist, then call the generic one. then the user ever have to worry about them if they are using the containers directly and don\u0027t want to change the default.",
+      "parentUuid": "fa32b979_72a228ff",
+      "revId": "064529584ab20090192738d3028b5761294df2b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_f5e38503",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 7
@@ -294,6 +312,24 @@
       "side": 1,
       "message": "it does end up in /etc/keystone/keystone.conf in the container with the {{ }} replaced.",
       "parentUuid": "fa32b979_d597618e",
+      "revId": "064529584ab20090192738d3028b5761294df2b0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_410cec3a",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2015-06-16T23:17:40Z",
+      "side": 1,
+      "message": "Double checking cause I don\u0027t see it referenced anywhere anymore...\n/opt/kolla/configs/keystone is copied recursively into /etc/keystone on the COPY variants? I need to make sure my /etc/keystone/domains/* gets populated by this mechanism.",
+      "parentUuid": "fa32b979_1255dcf8",
       "revId": "064529584ab20090192738d3028b5761294df2b0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
