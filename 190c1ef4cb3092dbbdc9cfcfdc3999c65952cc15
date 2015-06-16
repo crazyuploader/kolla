@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "fa32b979_d1e000fd",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-16T04:41:43Z",
+      "side": 1,
+      "message": "This won\u0027t work as this will have to be tailored to each container. Permissions need to be updated on the files.\n\nFor instance, keystone would copy /opt/kolla/keystone/keystone.conf to /etc/keystone/keystone.conf. It would need to change the perms on that file to match the keystone user in the container. While it is possible this could be scripted out, I would prefer a config script to be more implicit to avoid any possible security or permission problems.\n\nAdditionally for files that need to go different places you will run into more issue. If the ml2_conf.ini file needs to be copied in, the host would need to have the proper folder structure to do so. This is less than ideal.\n\nFor a file like ceph.conf, that would need to go to /etc/ceph/ceph.conf, and it wouldn\u0027t be possible in this method. (While we could change the default location for the ceph file, we could not for other files such as libvirt secrects).\n\nA single config.sh script with proper checks for existance of files, possible file validation, and potential logging of if files have changed would be very useful.\n\nAlso, `cp -a *` in a script, esspecially a script that will be used in so many different containers _and_ copying files from the outside host), is almost always a bad idea in my opinion.",
+      "revId": "190c1ef4cb3092dbbdc9cfcfdc3999c65952cc15",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_2b245ead",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 5
@@ -36,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_112f48f7",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-16T04:41:43Z",
+      "side": 1,
+      "message": "If status somehow wraps an ansible command, sure. But what would status show? kolla-ansible doesn\u0027t actually interact with openstack at all. It is a simple bash wrapper for slightly more complex ansible commands.\n\nkolla-ansible should _not_ be doing things on its own. It is a wrapper for convenience only. Any additional things like \"status\" should be tasks/playbooks on thier own that are called/wrapped by kolla-ansible.\n\nI am not opposed to a status/info ansible tasks that can be consumed by kolla-ansible, just setting expectations about this tool.",
+      "parentUuid": "fa32b979_2b3f7ed7",
+      "revId": "190c1ef4cb3092dbbdc9cfcfdc3999c65952cc15",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_e636abe6",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 5
@@ -47,6 +82,24 @@
       "writtenOn": "2015-06-16T01:13:53Z",
       "side": 1,
       "message": "If kolla-ansible will be the primary way to interact with a kolla deployment we need to have it output in different formats (json, pretty, standard) for integration/automation with different tools and may wish to look into different input methods.",
+      "revId": "190c1ef4cb3092dbbdc9cfcfdc3999c65952cc15",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_f104247f",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-16T04:41:43Z",
+      "side": 1,
+      "message": "kolla-ansible will simply be a bash wrapper around some ansible commands. It only provides light abstraction. Any command can be run without kolla-ansible and any scripting/automation should be encouraged to run ansible commands directly.\n\nI do no feel we should be building the tool out past being a simple wrapper, we are not in the business of writing applications.",
+      "parentUuid": "fa32b979_e636abe6",
       "revId": "190c1ef4cb3092dbbdc9cfcfdc3999c65952cc15",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
