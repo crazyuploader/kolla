@@ -1,0 +1,60 @@
+---
+# REMOVE THIS COMMENT BEFORE MERGE
+# 
+# This bootstrap file can be made generic enough that all containers can use it
+# https://github.com/SamYaple/yaodu/blob/master/ansible/roles/bootstrap.yml
+#
+# The disadvantage is a some variable changes that would not affect the gloabal.yml
+# file but would be potentially confusing to new developers. The variable changes
+# would be isolated to this bootstrap file.
+#
+# The advantages are not having to write the bootstrap code n number of times,
+# where n is the number of containers we support.
+#
+# --- Reviewers please provide some feedback on this
+#   -- Write generic bootstrap code once?
+#   -- Write very similar code for each container?
+
+
+- name: Creating keystone database
+  mysql_db:
+    login_host: "{{ kolla_api_vip }}"
+    login_user: "root"
+    login_password: "{{ database_root_password }}"
+    name: "{{ database_keystone_name }}"
+  register: database
+  run_once: True
+
+- name: Creating keystone database user and setting permissions
+  mysql_user:
+    login_host: "{{ kolla_api_vip }}"
+    login_user: "root"
+    login_password: "{{ database_root_password }}"
+    name: "{{ database_keystone_name }}"
+    password: "{{ database_keystone_password }}"
+    host: "%"
+    priv: "{{ database_keystone_name }}.*:ALL"
+    append_privs: "yes"
+  run_once: True
+
+- name: Initializing keystone database
+  docker:
+    detach: False
+    env:
+      - "BOOTSTRAP="
+    image: "{{ docker_keystone_image }}"
+    name: "bootstrap_keystone"
+    net: "host"
+    state: "running"
+    volumes:
+      - "{{ host_conf_dir }}/keystone/:/opt/kolla/configs/keystone/:ro"
+  when: database|changed
+  run_once: True
+
+- name: Cleaning up keystone boostrap container
+  docker:
+    name: "bootstrap_keystone"
+    image: "{{ docker_keystone_image }}"
+    state: "absent"
+  when: database|changed
+  run_once: True

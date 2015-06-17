@@ -1,0 +1,10 @@
+- name: Starting Keystone
+  docker:
+    env:
+      - "CONFIG_STRATEGY={{ CONFIG_STRATEGY }}"
+    image: "{{ docker_keystone_image }}"
+    name: "keystone"
+    net: "host"
+    state: "running"
+    volumes:
+      - "{{ host_conf_dir }}/keystone/:/opt/kolla/configs/keystone/:ro"
