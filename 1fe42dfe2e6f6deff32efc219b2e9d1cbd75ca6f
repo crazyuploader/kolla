@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_3e245e5e",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-06-17T07:05:53Z",
+      "side": 1,
+      "message": "You are correct and thanks for pointing out that the spec is missing information for providing HA to memcached. As discussed in the other inline feedback, using memcached comes with a security trade-off. I will highlight the security implications of using memcached, but I believe addressing how to best secure memcached or any other OpenStack service should be covered in a separate spec.",
+      "parentUuid": "fa32b979_1f5f430f",
+      "revId": "1fe42dfe2e6f6deff32efc219b2e9d1cbd75ca6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_49901296",
         "filename": "specs/high-availability.rst",
         "patchSetId": 5
@@ -66,6 +84,24 @@
       "writtenOn": "2015-06-13T05:15:43Z",
       "side": 1,
       "message": "Of note PKI adds very little, if any, benefit at this scale. While offline token validation is nice, the keystone servers get very little load in most use cases. Even at the scale of ~200 computes, keystone+uuid hasn\u0027t been the bottleneck in my experience (thats normally mysql or rabbitmq).\n\nA true memcache backed for keystone (where it doesn\u0027t store the token in the DB either) is probably the _most_ beneficial way to go.",
+      "revId": "1fe42dfe2e6f6deff32efc219b2e9d1cbd75ca6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_3e80def6",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-06-17T07:05:53Z",
+      "side": 1,
+      "message": "I will remove scaling from this section.",
+      "parentUuid": "fa32b979_49901296",
       "revId": "1fe42dfe2e6f6deff32efc219b2e9d1cbd75ca6f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -89,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_1ef87a7a",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-06-17T07:05:53Z",
+      "side": 1,
+      "message": "I will remove the remove language.",
+      "parentUuid": "fa32b979_d7711ee2",
+      "revId": "1fe42dfe2e6f6deff32efc219b2e9d1cbd75ca6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_d73fded4",
         "filename": "specs/high-availability.rst",
         "patchSetId": 5
@@ -100,6 +154,24 @@
       "writtenOn": "2015-06-13T05:15:43Z",
       "side": 1,
       "message": "The gating system _does_ allow multi-node according Kevin Carter. I am unfamiliar with the gating system so I cannot personally comment on this, but I will get more info about this from Kevin, I may have misunderstood.",
+      "revId": "1fe42dfe2e6f6deff32efc219b2e9d1cbd75ca6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_9e0b2a8e",
+        "filename": "specs/high-availability.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-06-17T07:05:53Z",
+      "side": 1,
+      "message": "I will update accordingly.",
+      "parentUuid": "fa32b979_d73fded4",
       "revId": "1fe42dfe2e6f6deff32efc219b2e9d1cbd75ca6f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
