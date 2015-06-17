@@ -1,7 +1,26 @@
 ---
-- name: Bringing up keystone service(s)
-  docker_compose:
-    project_name: keystone
-    compose_file: "{{ koalla_directory }}/compose/keystone.yml"
-    command: up
-    no_recreate: true
+- include: config.yml
+
+- include: bootstrap.yml
+  var:
+    service_name: "keystone"
+    container_detach: False
+    container_environment:
+      - "BOOTSTRAP="
+      - "CONFIG_STRATEGY=CONFIG_EXTERNAL_COPY_ONCE"
+    container_image: "{{ docker_keystone_image_full }}"
+    container_name: "bootstrap_keystone"
+    container_volumes:
+      - "{{ host_conf_dir }}/{{ service_name }}/:/opt/kolla/configs/{{ service_name }}/:ro"
+
+- include: start.yml
+  var:
+    service_name: "keystone"
+    container_environment:
+      - "CONFIG_STRATEGY={{ config_strategy }}"
+    container_image: "{{ docker_keystone_image_full }}"
+    container_name: "keystone"
+    container_volumes:
+      - "{{ host_conf_dir }}/{{ service_name }}/:/opt/kolla/configs/{{ service_name }}/:ro"
+
+- include: register.yml
