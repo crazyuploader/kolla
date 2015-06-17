@@ -1,0 +1,18 @@
+---
+- name: Ensuring {{ host_conf_dir }}/keystone exists
+  file:
+    path: "{{ host_conf_dir }}/keystone"
+    state: directory
+
+# The src here is on the deploy host, the dest is the dest node
+- name: Copying minimal keystone.conf
+  template:
+    src: keystone.conf.j2
+    dest: "{{ host_conf_dir }}/keystone/keystone.conf_minimal"
+
+- name: Copying augment keystone.conf
+  template:
+    src: /opt/kolla/configs/keystone/keystone.conf_augment
+    dest: "{{ host_conf_dir }}/keystone/keystone.conf_augment"
+
+# - name: Merging the two conf files, saving to final dest

@@ -1,0 +1,13 @@
+[DEFAULT]
+verbose = {{ keystone_debug }}
+debug = {{ keystone_debug }}
+
+bind_host = {{ ansible_eth0['ipv4']['address'] }}
+
+admin_token = {{ keystone_admin_token }}
+
+public_endpoint = http://{{ keystone_public_ip }}:{{ keystone_public_port }}
+admin_endpoint = http://{{ keystone_admin_ip }}:{{ keystone_admin_port }}
+
+[database]
+connection = mysql://{{ keystone_database_user }}:{{ keystone_database_password }}@{{ database_ip }}/{{ keystone_database_name }}

@@ -1,0 +1,46 @@
+---
+- name: Creating database
+  mysql_db:
+    login_host: "{{ database_ip }}"
+    login_user: "{{ database_user }}"
+    login_password: "{{ database_password }}"
+    name: "{{ database_service_name }}"
+  register: database
+  run_once: True
+
+- name: Creating database user and setting permissions
+  mysql_user:
+    login_host: "{{ database_ip }}"
+    login_user: "{{ database_user }}"
+    login_password: "{{ database_password }}"
+    name: "{{ database_service_name }}"
+    password: "{{ database_service_password }}"
+    host: "%"
+    priv: "{{ database_service_name }}.*:ALL"
+    append_privs: "yes"
+  run_once: True
+
+# "detach: False" ensures we will be able to wait until the database bootstrap
+# is finished. We can also check the exit code and catch errors if the database
+# initilization does not successfully finish
+- name: Initializing database
+  docker:
+    detach: False
+    env:
+      - "BOOTSTRAP="
+    image: "{{ docker_service_image }}"
+    name: "bootstrap_{{ service }}"
+    net: "host"
+    state: "running"
+    volumes:
+      - "{{ host_conf_dir }}/{{ service }}/:/opt/kolla/configs/{{ service }}/:ro"
+  when: database|changed
+  run_once: True
+
+- name: Cleaning up boostrap container
+  docker:
+    name: "bootstrap_{{ service }}"
+    image: "{{ docker_service_image }}"
+    state: "absent"
+  when: database|changed
+  run_once: True

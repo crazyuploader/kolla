@@ -1,0 +1,14 @@
+---
+service: "keystone"
+
+keystone_database_name: "keystone"
+keystone_database_user: "keystone"
+
+service_database_name: "{{ keystone_database_name }}"
+service_database_user: "{{ keystone_database_user }}"
+service_database_password: "{{ keystone_database_password }}"
+
+docker_keystone_tag: "{{ openstack_release }}"
+docker_keystone_image: "{{ docker_namespace }}/{{ container_prefix }}-keystone"
+
+docker_image: "{{ docker_keystone_image }}:{{ docker_keystone_tag }}"
