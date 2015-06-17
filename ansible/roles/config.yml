@@ -1,0 +1,52 @@
+---
+- name: Ensuring templates config directory exists
+  file:
+    path: "{{ node_templates_directory }}/{{ project_name }}"
+    state: "directory"
+
+- name: Ensuring config directory exists
+  file:
+    path: "{{ node_config_directory }}/{{ project_name }}"
+    state: "directory"
+
+# The src here is on the deploy host, the dest is the dest node
+- name: Copying minimal service config
+  template:
+    src: "{{ service_name }}.conf.j2"
+    dest: "{{ node_templates_directory }}/{{ project_name }}/{{ service_name }}.conf_minimal"
+
+- name: Copying global config
+  template:
+    src: "/etc/kolla/config/global.conf"
+    dest: "{{ node_templates_directory }}/{{ project_name }}/{{ service_name }}.conf_global"
+
+- name: Copying database config
+  template:
+    src: "/etc/kolla/config/database.conf"
+    dest: "{{ node_templates_directory }}/{{ project_name }}/{{ service_name }}.conf_database"
+
+- name: Copying messaging config
+  template:
+    src: "/etc/kolla/config/messaging.conf"
+    dest: "{{ node_templates_directory }}/{{ project_name }}/{{ service_name }}.conf_messaging"
+
+- name: Copying project-wide config
+  template:
+    src: "/etc/kolla/config/{{ project_name }}/{{ service_name }}.conf"
+    dest: "{{ node_templates_directory }}/{{ project_name }}/{{ service_name }}.conf_project"
+
+- name: Copying augment service config
+  template:
+    src: "/etc/kolla/config/{{ project_name }}/{{ service_name }}.conf"
+    dest: "{{ node_templates_directory }}/{{ project_name }}/{{ service_name }}.conf_augment"
+
+- name: Merging the conf files, saving to final dest
+  merge_configs:
+    sources:
+      - "{{ node_templates_directory }}/{{ project_name }}/{{ service_name }}.conf_minimal"
+      - "{{ node_templates_directory }}/{{ project_name }}/{{ service_name }}.conf_global"
+      - "{{ node_templates_directory }}/{{ project_name }}/{{ service_name }}.conf_database"
+      - "{{ node_templates_directory }}/{{ project_name }}/{{ service_name }}.conf_messaging"
+      - "{{ node_templates_directory }}/{{ project_name }}/{{ service_name }}.conf_project"
+      - "{{ node_templates_directory }}/{{ project_name }}/{{ service_name }}.conf_augment"
+    dest: "{{ node_config_directory }}/keystone/keystone.conf"
