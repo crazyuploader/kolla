@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_e3d65df0",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-17T07:12:32Z",
+      "side": 1,
+      "message": "The packagers config file is completely replaced.",
+      "parentUuid": "fa32b979_03234157",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_c8749837",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 8
@@ -47,6 +65,24 @@
       "writtenOn": "2015-06-17T06:14:18Z",
       "side": 1,
       "message": "It appears the default HOST_CONFIG_DIR will be different from what exists:\n\nhttps://github.com/stackforge/kolla/blob/master/docker/centos/binary/nova-compute/nova-compute/start.sh#L5\n\nIf this is the case, either the default HOST_CONFIG_DIR of the spec should be consistent with the current HOST_CONFIG_DIR or the spec should reference updating the current HOST_CONFIG_DIR to align with the default Ansible HOST_CONFIG_DIR.",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_fe7ef617",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-17T07:12:32Z",
+      "side": 1,
+      "message": "HOST_CONFIG_DIR exists on the host. This does not affect the container.\n\nThe /opt/kolla/configs directory _in_ the container is new, but there is no reason to adjust the config scripts. Config scripts are different than config files. We will be using config files in this case.\n\nIn the case of the various start.sh files, those will be refactored. The current behaviour will remain completely intact.",
+      "parentUuid": "fa32b979_c8749837",
       "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_5e012269",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-17T07:12:32Z",
+      "side": 1,
+      "message": "Pull would ensure the \"latest\" container exists. latest being determined by a tag while would be configurable, defaulting to tag \"latest\".\n\nThis behaviour will cover all use cases, including a flag to _not_ pull the latest container. The code will be abstracted so changes to the behaviour can happen with a few LoC changes down the line if needed.\n\nI feel confident there is no missing use case here.",
+      "parentUuid": "fa32b979_08d4c0e9",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_c8e338a3",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 8
@@ -81,6 +135,24 @@
       "writtenOn": "2015-06-17T06:14:18Z",
       "side": 1,
       "message": "What do you mean by default configuration? How is the default config generated? Why is merging the 2 better than simply using a template or how the current tool (Crudini) manages config files?",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_de4452b8",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-17T07:12:32Z",
+      "side": 1,
+      "message": "The default config is a barebones, no extras, stripped down config. It has the options for the bare minimum needed to get the environemnt up and running.\n\nThe augment file is for everything else. This is not a file controlled by ansible/kolla. It is a user controlled file in the configini format (native openstack config format).\n\nThe advantage over this method is now all openstack options are available to the deployer, where as with the crudini method all configurable options required being templated out and the container needs to be updated. This is not flexible and unmaintainable long-term in my opinion.",
+      "parentUuid": "fa32b979_c8e338a3",
       "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_7ec98625",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-17T07:12:32Z",
+      "side": 1,
+      "message": "I will attempt a reword. Hopefully it clarifies it more",
+      "parentUuid": "fa32b979_e8539c37",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_4355c9f7",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 8
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_dee0d298",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-17T07:12:32Z",
+      "side": 1,
+      "message": "Ill just change implication to goal.",
+      "parentUuid": "fa32b979_4355c9f7",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_437aa978",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 8
@@ -132,6 +240,24 @@
       "writtenOn": "2015-06-17T06:14:18Z",
       "side": 1,
       "message": "Although splitting the config file into two (minimal/augmented) may result in a better deployment experience, it may cause a reduced operational experience. Operators will need to manage and troubleshoot twice the number of configuration files. Additionally, this approach provides a different user experience than what most operators are accustomed to.",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_de01b207",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-17T07:12:32Z",
+      "side": 1,
+      "message": "The \"minimal\" config is something the operator will never touch. It is a file that we maintain upstream. Any overrides to that file, or addtions to the environment will be in the augment file.\n\nWhen it is all generated, the operators will be presented with a full config file that they can modify per node just like in a \"traditional\" openstack environment.\n\nAs an operator myself I can say the end result is an experince operators will understand. Additionally the operators I work with the do not use containers often have reviewed this and agree they would prefer this method.\n\nTo reiterate, the augment file is the only file the operators would need to adjust to add options.",
+      "parentUuid": "fa32b979_437aa978",
       "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -201,6 +327,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_c0546c00",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-17T07:12:32Z",
+      "side": 1,
+      "message": "kolla-ansible is just a wrapper, it bypasses nothing.\n\nI do not uderstand what this is getting at. Please explain further.",
+      "parentUuid": "fa32b979_635b2df7",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_e32f3d86",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 8
@@ -241,6 +385,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_606c80d0",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-17T07:12:32Z",
+      "side": 1,
+      "message": "Neutron needs to be seperated to function properly. The plugin-agents are the only neutron component on the compute nodes. Not possibly with a fat container.\n\nAdditionally fat containers conflict with everything else in kolla. While not a \"bad\" thing on its own, it isn\u0027t consistent and it isn\u0027t flexible which is bad.",
+      "parentUuid": "fa32b979_43fce971",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_032901e6",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 8
@@ -252,6 +414,24 @@
       "writtenOn": "2015-06-17T06:14:18Z",
       "side": 1,
       "message": "Would it make more sense to separate kolla from the deploy strategy command(s)? So we could have something like:\n\n# kolla compose|ansible|puppet|chef start|stop|upgrade",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_e06090d1",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-17T07:12:32Z",
+      "side": 1,
+      "message": "This script is a wrapper, so sure? but that would just mean we could develop kolla-compose and kolla-ansible. Then build a wrapper named kolla.\n\nLater in the project we will probably rewrite the kolla script into something cleaner like python. This is just a simple wrapper to abstract the ansible commands",
+      "parentUuid": "fa32b979_032901e6",
       "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
