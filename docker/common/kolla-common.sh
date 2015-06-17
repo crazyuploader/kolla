@@ -168,3 +168,26 @@ dump_vars() {
     set +o posix
 }
 
+set_configs() {
+    case $CONFIG_STRATEGY in
+        CONFIG_INSIDE)
+            # exec is intentional to preserve existing behaviour
+            exec /config-inside.sh
+            ;;
+        CONFIG_OUTSIDE_COPY_ALWAYS)
+            source /config-outside.sh
+            ;;
+        CONFIG_OUTSIDE_COPY_ONCE)
+            if [[ -f /configured ]]; then
+                echo "INFO - This container has already been configured; Refusing to copy new configs"
+                return
+            fi
+            source /config-outside.sh
+            touch /configured
+            ;;
+
+        *)
+            echo '$CONFIG_STRATEGY is not set properly'
+            exit 1
+            ;;
+esac
