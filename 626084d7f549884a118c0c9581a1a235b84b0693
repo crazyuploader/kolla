@@ -283,6 +283,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_0496cb3e",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 7144
+      },
+      "writtenOn": "2015-06-17T17:04:44Z",
+      "side": 1,
+      "message": "i don\u0027t see a repo split as a reflection on the manifesto. Kolla wants to own it\u0027s deployment tooling, I get that. I think that offering what Kolla provides in more consumable pieces would be the attraction to splitting it out. So consumers that don\u0027t want to use ansible, can more easily consume just the container content. I agree it\u0027s not something that *has* to happen now. It\u0027ll just be harder to make it happen in the future I\u0027d think.\n\nAnother thing to consider is that I don\u0027t see TripleO as a \"downstream\" really. I don\u0027t prefer the \"downstream\" terminology because it has an implied meaning. Yes, TripleO intends to use and depend on Kolla. But it does not intend to do it in a way that requires changing or deviating from Kolla.\n\nPeople working on TripleO are working on Kolla, and vice versa. It\u0027s the same community/groups of people even though we aren\u0027t technically under the same OpenStack project (...maybe we could be under a more general deployment project).\n\nStructuring the kolla components in such a way that makes it easier for them to be consumed without changes, would be good for all users I think.\n\nIf there were a separate project/repo for kolla-ansible (or whatever it would be called), you have the consumers of the container content (or \"downstreams\" if you wish) all benefiting each other. In that you\u0027d have to focus better on getting the interfaces right, and making sure the pieces indeed actually are consumable on their own.\n\nJust to frame my comments a bit more...I don\u0027t want to come off as opposed to kolla-ansible, especially as there are folks stepping up to make it happen. That is great for the project.\n\nI do think there is a lot of room to collaborate on deployment tooling in general. A lot of the hard things to get right around multinode, such as HA, upgrades, and network service isolation/endpoints, TripleO is in the process of solving or has already solved. I\u0027d like to see TripleO and kolla work more closely, no matter the tooling. I\u0027m sure there are interfaces and tools in TripleO that we can improve on and those could then be used in kolla-ansible/etc (os-net-config/os-cloud-config perhaps).",
+      "parentUuid": "fa32b979_ae7020a5",
+      "revId": "626084d7f549884a118c0c9581a1a235b84b0693",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_3853fa3a",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 9
