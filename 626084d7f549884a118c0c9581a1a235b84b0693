@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_a2d6ecee",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-06-17T19:23:18Z",
+      "side": 1,
+      "message": "James,\n\nPerhaps legacy is a bad word to describe it.  The google definition is:\"\ndenoting software or hardware that has been superseded but is difficult to replace because of its wide use.\n\"\n\nThis is not the intent of the meaning of how I used the word.  I wanted to define a clear distinction that new container content does not require crudini but it my be implemented at the request of the upstream.  I don\u0027t know what that word is :)  Deprecated is the wrong word, because deprecation implies removal, which we are not doing.\n\nHope that clears it up.",
+      "parentUuid": "fa32b979_ebf4da5b",
+      "revId": "626084d7f549884a118c0c9581a1a235b84b0693",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_78942242",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 9
@@ -135,6 +153,24 @@
       "writtenOn": "2015-06-17T15:46:30Z",
       "side": 1,
       "message": "sure, to reiterate...I\u0027m not asking that docker-compose or the CONFIG_INSIDE model be automatically added to every new container that kolla takes on. Merely that:\n\n- the interface to add it if someone desires to, remains\n- the existing support is maintained and not removed",
+      "revId": "626084d7f549884a118c0c9581a1a235b84b0693",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_62322461",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-06-17T19:23:18Z",
+      "side": 1,
+      "message": "agree on both points - that is the spirit of the specification.  That is why I didn\u0027t use the word deprecate - see above comment for clarification.",
+      "parentUuid": "fa32b979_78942242",
       "revId": "626084d7f549884a118c0c9581a1a235b84b0693",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -188,6 +224,24 @@
       "side": 1,
       "message": "Yeah, this spec could be broken up into two. Docker container config passing, and an ansible deployment spec that depends on the former. They are convolved at the moment. Though, I think its probably ok.\n\nI still think --env-file is a bad idea since it passes files via env vars and the bind mount is a much cleaner way of passing config files (multiple) through to the container. Files belong in a file system, not the environment. It is not specific to ansible at all.",
       "parentUuid": "fa32b979_8bad0e86",
+      "revId": "626084d7f549884a118c0c9581a1a235b84b0693",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_851bb272",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-06-17T19:23:18Z",
+      "side": 1,
+      "message": "Kevin,\n\nWe *don\u0027t* use specs generally in Kolla for many reasons.  When we do use them, it involves a major and significant change to the architecture, and should be proposed as one work item.  Therefore I am -2 on splitting this spec into two.  The mission of our project is outlined here:\nhttps://wiki.openstack.org/wiki/Kolla\n\nThis spec delivers on that mission (the deploy scope increase we undertook in the definition of our mission statement several weeks ago) and should land in one repository as one specification.\n\nWe already agreed on irc that the bindmount approach was better then the environment variable approach which is why this spec is free of that method.",
+      "parentUuid": "fa32b979_0ec6ec67",
       "revId": "626084d7f549884a118c0c9581a1a235b84b0693",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -409,6 +463,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_70faee44",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-06-17T19:23:18Z",
+      "side": 1,
+      "message": "I am -2 on decomposing the repository into two repositories.\n\nReasons:\nI want the blueprints related to this change completed in l2 (July 31).  A separate repo has setup overhead.\n\nKeeping the implementation synchronized between repos would be a very difficult task resulting in bad user experience with Kolla.\n\nOur community struggles to maintain one launchpad tracker.  Our project is not taking responsibility to maintain a second.\n\nI could go on and on, but rather then that, I prefer to analyze the reasoning behind the request:\n\nThe overall consensus I am reading from those that want a separate  repository is that it facilitates the packaging of the container content for TripleO downstreams.  Instead of having two deployment tools installed in a system via a downstream of TripeO, a separate repository would allow TripleO downstreams to package only the container content bits.  If downstreams want to do this in their packaging, they can use the rm -rf ansible directory and end with the same result.  I am aware of the pain distributions go through, but in my 9 years at RHT we solved this problem multiple times by simply removing the parts of the implementation binaries we didn\u0027t want to support as a downstream.",
+      "parentUuid": "fa32b979_5ab26e95",
+      "revId": "626084d7f549884a118c0c9581a1a235b84b0693",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_3853fa3a",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 9
@@ -492,6 +564,24 @@
       "side": 1,
       "message": "I think they still keep that single repo workflow for most cases with the split. They:\n * git clone http://github.com/openstack/kolla-ansible.git\n * cd kolla-ansible\n * bin/kolla-ansible deploy\n\nThis would use the docker hub prebuilt containers.\n\nThe kolla git repo would have the source to those containers so that you could build your own.",
       "parentUuid": "fa32b979_859172f3",
+      "revId": "626084d7f549884a118c0c9581a1a235b84b0693",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_b08b96c2",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-06-17T19:23:18Z",
+      "side": 1,
+      "message": "I am -2 on splitting the repository.",
+      "parentUuid": "fa32b979_026c78ce",
       "revId": "626084d7f549884a118c0c9581a1a235b84b0693",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
