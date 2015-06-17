@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "fa32b979_c85338e1",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-06-17T06:14:18Z",
+      "side": 1,
+      "message": "Is the CONFIG_STRATEGY_ prefix necessary for all 3? I think CONFIG_STRATEGY to choose between insde/outside/always is reasonable, but the other 2 params are simply the TARGET_DIR and BINARY_NAME of the container process.",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_03234157",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 8
@@ -13,6 +30,108 @@
       "writtenOn": "2015-06-17T06:02:49Z",
       "side": 1,
       "message": "It\u0027s not clear what happens to the config files once they are copied to the container.\n\nAre they copied over existing files or merged to include packager\u0027s defaults?",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_c8749837",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-06-17T06:14:18Z",
+      "side": 1,
+      "message": "It appears the default HOST_CONFIG_DIR will be different from what exists:\n\nhttps://github.com/stackforge/kolla/blob/master/docker/centos/binary/nova-compute/nova-compute/start.sh#L5\n\nIf this is the case, either the default HOST_CONFIG_DIR of the spec should be consistent with the current HOST_CONFIG_DIR or the spec should reference updating the current HOST_CONFIG_DIR to align with the default Ansible HOST_CONFIG_DIR.",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_08d4c0e9",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-06-17T06:14:18Z",
+      "side": 1,
+      "message": "Do you mean the latest container image? Latest being the tag? If so, does a pull always have to be the latest or can you specify any tag with latest being the default?",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_c8e338a3",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-06-17T06:14:18Z",
+      "side": 1,
+      "message": "What do you mean by default configuration? How is the default config generated? Why is merging the 2 better than simply using a template or how the current tool (Crudini) manages config files?",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_e8539c37",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-06-17T06:14:18Z",
+      "side": 1,
+      "message": "I find 230-233 really difficult to understand. Do you mind rewording and clarifying the point you are trying to make here?",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_4355c9f7",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-06-17T06:14:18Z",
+      "side": 1,
+      "message": "I think 1 hr is subjective. I think either requirements should be specified to achieve the 1 hr deploy or the wording should be more general and the details included in the implementation.",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_437aa978",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-06-17T06:14:18Z",
+      "side": 1,
+      "message": "Although splitting the config file into two (minimal/augmented) may result in a better deployment experience, it may cause a reduced operational experience. Operators will need to manage and troubleshoot twice the number of configuration files. Additionally, this approach provides a different user experience than what most operators are accustomed to.",
       "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -65,6 +184,23 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_635b2df7",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-06-17T06:14:18Z",
+      "side": 1,
+      "message": "Seems like the spec bypasses implementation details in areas (line 189) or addresses an implementation detail such as this section. Is it fair to take one approach or the other? If so, I suggest removing these details or expanding on areas such as line 189.",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_e32f3d86",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 8
@@ -82,6 +218,40 @@
         "endLine": 265,
         "endChar": 50
       },
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_43fce971",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-06-17T06:14:18Z",
+      "side": 1,
+      "message": "I don\u0027t think running a lightweight init system in the container is a bad thing. A lightweight init system can address the pid 1 zombie reaping issue with Docker. Is the potential for this conversion outside the scope of what this spec is trying to accomplish?",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_032901e6",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-06-17T06:14:18Z",
+      "side": 1,
+      "message": "Would it make more sense to separate kolla from the deploy strategy command(s)? So we could have something like:\n\n# kolla compose|ansible|puppet|chef start|stop|upgrade",
       "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
