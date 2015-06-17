@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_d63e5227",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-17T20:17:32Z",
+      "side": 1,
+      "message": "Could you put just a little more context in the commitmsg? Like why we need Galera, what it is in the first place for those not in on the subject :)",
+      "revId": "7feccac99b6e1512c5aa270d2bce17639a7a7d23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_d68892c7",
+        "filename": "docker/centos/binary/galera/Dockerfile",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-17T20:17:32Z",
+      "side": 1,
+      "message": "regarding readability: could you apply some extra indentation to this echo bit, or (preferably) echo each single line as single cmd (that\u0027ll take care of the \\n\u0027s as well)?",
+      "revId": "7feccac99b6e1512c5aa270d2bce17639a7a7d23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_d1d09cf8",
+        "filename": "docker/centos/binary/galera/Dockerfile",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-17T20:17:32Z",
+      "side": 1,
+      "message": "here you add a repo from where we can get mariadb-10.0, which sounds ok, but then percona is added to the mix as well. Why is that necessary for us when running Galera? Details, please. I can perfectly understand we need the repos just to install package X ;) But why do we want package X, that I\u0027d like to read in a comment here (in the Dockerfile).",
+      "revId": "7feccac99b6e1512c5aa270d2bce17639a7a7d23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_56cec22e",
+        "filename": "docker/centos/binary/galera/Dockerfile",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-17T20:17:32Z",
+      "side": 1,
+      "message": "since we ship this container with mysql-first-time.sql, it has a certain amount of importance - could you put it in /opt/kolla/ as well? /tmp/ isn\u0027t right for files we ship. (and then use a single COPY to get the job done)\n\nOn second thought, I don\u0027t see this file in the changeset so perhaps this line should be removed.",
+      "revId": "7feccac99b6e1512c5aa270d2bce17639a7a7d23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_512d6c93",
+        "filename": "docker/centos/binary/galera/config-galera.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-17T20:17:32Z",
+      "side": 1,
+      "message": "just a question here: is the gcom:// part something that should be configurable as well?\nPlus, why are you hassling with double quotes all of a sudden here while the other values just use single quotes :)",
+      "revId": "7feccac99b6e1512c5aa270d2bce17639a7a7d23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_f60fd636",
+        "filename": "docker/centos/binary/galera/config-galera.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-17T20:17:32Z",
+      "side": 1,
+      "message": "please keep the DB_CLUSTER_INIT_SQL as close to what it should do as possible: put the (single) quotes in there so sed can focus on the var, and not how it should be presented in sql.",
+      "revId": "7feccac99b6e1512c5aa270d2bce17639a7a7d23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_71e51036",
+        "filename": "docker/centos/binary/galera/start.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-17T20:17:32Z",
+      "side": 1,
+      "message": "DB_CLUSTER_NODES is not used here\nDB_CLUSTER_INIT_DB should probably be prefixed different since it specifically targets galera, eg. GALERA_CLUSTER_INIT_DB",
+      "revId": "7feccac99b6e1512c5aa270d2bce17639a7a7d23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_513ecc8c",
+        "filename": "docker/centos/binary/galera/start.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-17T20:17:32Z",
+      "side": 1,
+      "message": "shouldn\u0027t we need to check_required_vars $DB_CLUSTER_INIT_SQL here?",
+      "revId": "7feccac99b6e1512c5aa270d2bce17639a7a7d23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_115b64f7",
+        "filename": "docs/integration-guide.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-17T20:17:32Z",
+      "side": 1,
+      "message": "[..] Configures if Galera [..]",
+      "revId": "7feccac99b6e1512c5aa270d2bce17639a7a7d23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_91fe94ac",
+        "filename": "tools/genenv",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-06-17T20:17:32Z",
+      "side": 1,
+      "message": "shouldn\u0027t this atleast have `hostname` inside?",
+      "revId": "7feccac99b6e1512c5aa270d2bce17639a7a7d23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
