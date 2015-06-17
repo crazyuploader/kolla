@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_91246ac5",
+        "filename": "ansible/roles/keystone/tasks/bootstrap.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2015-06-17T14:07:05Z",
+      "side": 1,
+      "message": "I would be leaning towards the common bootstrap option, though can you explain the disadvantage further? Which variable changes are you referring to?\n\nAlso if we go the common route it would seem there are other tasks that could be made common also, e.g. pull, start, and config",
+      "revId": "7b8d61145343a73ff0c39f4cc39f7cb7ceba6799",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_f73846a2",
+        "filename": "ansible/roles/keystone/tasks/service_configuration.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2015-06-17T14:07:05Z",
+      "side": 1,
+      "message": "suggest a different name for this file, to prevent confusing it with config.yml.  Perhaps service_registration or something like that?",
+      "revId": "7b8d61145343a73ff0c39f4cc39f7cb7ceba6799",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_94e69813",
+        "filename": "ansible/roles/keystone/tasks/service_configuration.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2015-06-17T14:07:05Z",
+      "side": 1,
+      "message": "Which changes is the current upstream one missing? (other than v3 noted below)",
+      "revId": "7b8d61145343a73ff0c39f4cc39f7cb7ceba6799",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_f4b7e4d5",
+        "filename": "ansible/roles/keystone/tasks/service_configuration.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2015-06-17T14:07:05Z",
+      "side": 1,
+      "message": "It depends how crippling it would be releasing the next milestone without v3 support. Imo, overall it would be better to focus on the overall configuration story than putting too much time up front into upstream ansible modules.",
+      "revId": "7b8d61145343a73ff0c39f4cc39f7cb7ceba6799",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
