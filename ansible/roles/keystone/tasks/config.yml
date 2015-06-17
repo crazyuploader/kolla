@@ -1,0 +1,29 @@
+---
+- name: Ensuring keystone templates config directory exists
+  file:
+    path: "{{ node_templates_directory }}/keystone"
+    state: "directory"
+
+- name: Ensuring keystone config directory exists
+  file:
+    path: "{{ node_config_directory }}/keystone"
+    state: "directory"
+
+# The src here is on the deploy host, the dest is the dest node
+- name: Copying minimal keystone.conf
+  template:
+    src: "keystone.conf.j2"
+    dest: "{{ node_templates_directory }}/keystone/keystone.conf_minimal"
+
+- name: Copying augment keystone.conf
+  template:
+    src: "/etc/kolla/config/keystone/keystone.conf"
+    dest: "{{ node_templates_directory }}/keystone/keystone.conf_augment"
+
+# TODO: SamYaple - Do the thing below
+- name: Merging the two conf files, saving to final dest
+  merge_configs:
+    sources:
+      - "{{ node_templates_directory }}/keystone/keystone.conf_minimal"
+      - "{{ node_templates_directory }}/keystone/keystone.conf_augment"
+    dest: "{{ node_config_directory }}/keystone/keystone.conf"
