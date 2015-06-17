@@ -7,8 +7,8 @@ RUN yum -y install openstack-keystone \
         && yum clean all
 
 # Add start-up and check scripts
-ADD ./start.sh /start.sh
-ADD ./check.sh /check.sh
+COPY start.sh check.sh /
+COPY config-internal.sh config-external.sh /opt/kolla/
 
 # Run the Keystone start script
 CMD ["/start.sh"]
