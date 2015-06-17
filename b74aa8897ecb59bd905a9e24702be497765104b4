@@ -381,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_1ceaa3ac",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-06-17T18:13:24Z",
+      "side": 1,
+      "message": "Sam,\n\nSteve is correct in his assessment of my feedback.\n\nSteve,\n\nOn the contrary, I feel like this area provides detail, but line 189 does not provide detail and instead says it\u0027s an implementation detail. I\u0027m fine with either including or excluding the details. It just causes confusion when we bypass the details in one area and address details in another area.",
+      "parentUuid": "fa32b979_7540ab34",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_e32f3d86",
         "filename": "specs/ansible-multi.rst",
         "patchSetId": 8
@@ -451,6 +469,24 @@
       "side": 1,
       "message": "The init system to solve zombie reaping is one thing, the multiple processes per container is another.  The main reasoning for thinifyign things is to get to a working state for Neutron for multi-node.  I guess this isn\u0027t mandatory for cinder for example.",
       "parentUuid": "fa32b979_43fce971",
+      "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_7ce3afa4",
+        "filename": "specs/ansible-multi.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-06-17T18:13:24Z",
+      "side": 1,
+      "message": "L3/DHCP/MD agents can run on compute nodes. This is an implementation detail. Some operators may want some or all of these agents on compute nodes, others may not. I\u0027m not against separating the agents into different containers.\n\nMy issue is with the terminology fat/thin and the notion that running more than 1 process in a container is not a best practice. I don\u0027t think multiple processes should be considered fat.\n\nAgain, I think this issue is outside the scope of the spec so don;t take my feedback as holding up the spec. However, this issue should be addressed within the community. I think an argument can be made that each Kolla container should have a lightweight init system. The container would not be thin or fat just because it runs a few processes within the container. If it\u0027s not thin or fat, maybe it\u0027s fit ;-)",
+      "parentUuid": "fa32b979_606c80d0",
       "revId": "b74aa8897ecb59bd905a9e24702be497765104b4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
