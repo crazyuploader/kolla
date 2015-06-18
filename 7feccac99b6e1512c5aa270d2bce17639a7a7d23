@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_915a03f1",
+        "filename": "docker/centos/binary/galera/Dockerfile",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-18T07:18:45Z",
+      "side": 1,
+      "message": "I dont like this preprepared database.\n\nCan you run mysql_install_db in the container at runtime to bootstrap the database if needed? That is cleaner and more future proof.",
+      "parentUuid": "fa32b979_9c6f882a",
+      "revId": "7feccac99b6e1512c5aa270d2bce17639a7a7d23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_512d6c93",
         "filename": "docker/centos/binary/galera/config-galera.sh",
         "patchSetId": 9
@@ -177,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_d10babd4",
+        "filename": "docker/centos/binary/galera/config-galera.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-18T07:18:45Z",
+      "side": 1,
+      "message": "Useful and required, but it doesn\u0027t need to be quoted in the configfile\n\nIf you are worried about bad input, you should sanitize DB_CLUSTER_NODES first",
+      "parentUuid": "fa32b979_bc884cc6",
+      "revId": "7feccac99b6e1512c5aa270d2bce17639a7a7d23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_f60fd636",
         "filename": "docker/centos/binary/galera/config-galera.sh",
         "patchSetId": 9
@@ -188,6 +224,24 @@
       "writtenOn": "2015-06-17T20:17:32Z",
       "side": 1,
       "message": "please keep the DB_CLUSTER_INIT_SQL as close to what it should do as possible: put the (single) quotes in there so sed can focus on the var, and not how it should be presented in sql.",
+      "revId": "7feccac99b6e1512c5aa270d2bce17639a7a7d23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_31d21729",
+        "filename": "docker/centos/binary/galera/config-galera.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-18T07:18:45Z",
+      "side": 1,
+      "message": "That is not what this sed command is doing harmw. He needs to use bash to expand DB_ROOT_PASSWORD, he is not sed\u0027ing single quotes in the end file\n\nThis sed is valid as is.",
+      "parentUuid": "fa32b979_f60fd636",
       "revId": "7feccac99b6e1512c5aa270d2bce17639a7a7d23",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
