@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_d4ef191c",
+        "filename": "ansible/roles/keystone/tasks/bootstrap.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-18T07:43:29Z",
+      "side": 1,
+      "message": "start and config can be made common as well, though that is a bit more abstraction as well.\n\nI will rework this and make that all common so you can see how it looks. Wont take long",
+      "parentUuid": "fa32b979_91246ac5",
+      "revId": "7b8d61145343a73ff0c39f4cc39f7cb7ceba6799",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_f73846a2",
         "filename": "ansible/roles/keystone/tasks/service_configuration.yml",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2015-06-17T14:07:05Z",
       "side": 1,
       "message": "suggest a different name for this file, to prevent confusing it with config.yml.  Perhaps service_registration or something like that?",
+      "revId": "7b8d61145343a73ff0c39f4cc39f7cb7ceba6799",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_d40b99d4",
+        "filename": "ansible/roles/keystone/tasks/service_configuration.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-18T07:43:29Z",
+      "side": 1,
+      "message": "Yea the flow prevents it from being called \"bootstrap\" unfortunately. I didn\u0027t like configuration myself.\n\nI can call it \"register.yml\" to fit the other names.",
+      "parentUuid": "fa32b979_f73846a2",
       "revId": "7b8d61145343a73ff0c39f4cc39f7cb7ceba6799",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "fa32b979_54dc6972",
+        "filename": "ansible/roles/keystone/tasks/service_configuration.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-18T07:43:29Z",
+      "side": 1,
+      "message": "It does not deal with or create endpoints",
+      "parentUuid": "fa32b979_94e69813",
+      "revId": "7b8d61145343a73ff0c39f4cc39f7cb7ceba6799",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa32b979_f4b7e4d5",
         "filename": "ansible/roles/keystone/tasks/service_configuration.yml",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2015-06-17T14:07:05Z",
       "side": 1,
       "message": "It depends how crippling it would be releasing the next milestone without v3 support. Imo, overall it would be better to focus on the overall configuration story than putting too much time up front into upstream ansible modules.",
+      "revId": "7b8d61145343a73ff0c39f4cc39f7cb7ceba6799",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_54c30989",
+        "filename": "ansible/roles/keystone/tasks/service_configuration.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-18T07:43:29Z",
+      "side": 1,
+      "message": "I agree we can initially pull in the Rackspace one. I would prefer v3 support though. With v3 support can actually deploy a v3-only openstack cluster right now. That would actually help the community with adoption as well.",
+      "parentUuid": "fa32b979_f4b7e4d5",
       "revId": "7b8d61145343a73ff0c39f4cc39f7cb7ceba6799",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
