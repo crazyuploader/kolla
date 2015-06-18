@@ -1,0 +1,14 @@
+#!/bin/bash
+
+BRANCH=$KEYSTONE_BRANCH
+if [ -z $KEYSTONE_BRANCH ] ; then
+    BRANCH=master
+fi
+echo $BRANCH
+echo $KEYSTONE_PATH
+git clone -b $BRANCH $KEYSTONE_PATH
+
+pushd .
+tar -cvzf keystone.tgz keystone
+popd
+
