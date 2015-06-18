@@ -1,14 +1,13 @@
-FROM %%KOLLA_NAMESPACE%%/%%KOLLA_PREFIX%%base:%%KOLLA_TAG%%
+FROM %%KOLLA_NAMESPACE%%/%%KOLLA_PREFIX%%base
 MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
-#Install required packages
-RUN yum -y install openstack-keystone \
-        python-keystoneclient \
-        && yum clean all
-
+COPY ./keystone.tgz /keystone.tgz
+RUN yum install python-pip && yum clean all
+RUN yum install tar
+RUN tar xvzf keystone.tgz
+RUN cd /keystone && pip install -e .
 # Add start-up and check scripts
-ADD ./start.sh /start.sh
-ADD ./check.sh /check.sh
-
+COPY ./start.sh /start.sh
+COPY ./check.sh /check.sh
 # Run the Keystone start script
 CMD ["/start.sh"]
