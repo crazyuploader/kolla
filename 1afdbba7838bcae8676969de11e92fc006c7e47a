@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_af6b05b6",
+        "filename": "docker/centos/binary/galera/Dockerfile",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2015-06-18T16:24:34Z",
+      "side": 1,
+      "message": "Hate to be a pain but this still looks a bit messy. Could we just keep the MariaDB.repo in it\u0027s own file and COPY it in?",
+      "revId": "1afdbba7838bcae8676969de11e92fc006c7e47a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_ef56edcc",
+        "filename": "docker/centos/binary/galera/Dockerfile",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2015-06-18T16:24:34Z",
+      "side": 1,
+      "message": "Few things here:\n\n* Each of these should be on their own line, e.g. https://github.com/stackforge/kolla/blob/master/docker/centos/binary/base/Dockerfile#L25\n\n* Should some of these go into the base image?\n\n* Are some redundant? I can\u0027t find any usages of rsync/socat/tar. If they\u0027re dependencies of galera itself can you comment as such?",
+      "revId": "1afdbba7838bcae8676969de11e92fc006c7e47a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_6fc73d64",
+        "filename": "docker/centos/binary/galera/config-galera.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2015-06-18T16:24:34Z",
+      "side": 1,
+      "message": "I\u0027m getting some bashate errors on this file (tox -e bashate)",
+      "revId": "1afdbba7838bcae8676969de11e92fc006c7e47a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
