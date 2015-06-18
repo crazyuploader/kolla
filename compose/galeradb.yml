@@ -1,0 +1,15 @@
+galeradbdata:
+  image: kollaglue/centos-rdo-mariadb-data:latest
+  name: galeradbdata
+  restart: on-failure
+
+galeraapp:
+  image: kollaglue/centos-rdo-galera:latest
+  name: galeraapp
+  restart: always
+  net: "host"
+  privileged: true
+  env_file:
+    - openstack.env
+  volumes_from:
+    - galeradbdata
