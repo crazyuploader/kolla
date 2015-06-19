@@ -1,4 +1,4 @@
-FROM centos
+FROM centos:7.1.1503
 MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
 # Set up repositories
@@ -12,11 +12,13 @@ RUN curl https://copr.fedoraproject.org/coprs/sdake/crux/repo/epel-7/sdake-crux-
 RUN curl https://copr.fedoraproject.org/coprs/sdake/pam.noaudit/repo/epel-7/sdake-pam.noaudit-epel-7.repo -o /etc/yum.repos.d/sdake-pam.noaudit-epel-7.repo
 
 # CentOS 7.1 workaround for conflicting packages with libvirt
-RUN rpm -e --nodeps systemd-container systemd-container-libs
-RUN rpm -e --nodeps yum-plugin-fastestmirror
-RUN yum -d 10 -y install systemd systemd-libs systemd-devel && yum clean all
+#RUN rpm -e --nodeps systemd-container systemd-container-libs
+#RUN rpm -e --nodeps yum-plugin-fastestmirror
+#RUN yum -d 10 -y install systemd systemd-libs systemd-devel && yum clean all
 
 RUN yum install -y epel-release && yum clean all
+
+RUN sed -i 's/https/http/' /etc/yum.repos.d/epel.repo
 
 # Update packages
 RUN yum update -y && yum clean all
