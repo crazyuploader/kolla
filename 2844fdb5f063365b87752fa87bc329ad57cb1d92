@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_e0658144",
+        "filename": "docker/centos/binary/galera/start.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-19T07:32:38Z",
+      "side": 1,
+      "message": "This method wont work.\n\nIf you start three containers, then restart this container it will restart with --wsrep-new-cluster which is very bad\n\nYou need to disable DB_CLUSTER_INIT_DB after initial use.\n\nI dont think we need to factor in single node in this container. If they want single node, they can use the mariadb container without galera.",
+      "revId": "2844fdb5f063365b87752fa87bc329ad57cb1d92",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
