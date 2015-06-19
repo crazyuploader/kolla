@@ -2,6 +2,10 @@
 
 set -e
 
+echo "date and tiem"
+/usr/bin/date
+/bin/time
+
 sudo yum install -y libffi-devel openssl-devel docker
 sudo /usr/sbin/usermod -a -G dockerroot ${SUDO_USER:-$USER}
 sudo systemctl start docker
