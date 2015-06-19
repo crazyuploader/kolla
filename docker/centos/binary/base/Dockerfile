@@ -1,6 +1,10 @@
 FROM centos
 MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
+# Set yum debugging
+ENV URLGRABBER_DEBUG=INFO,-
+#RUN sed -i s/debuglevel=.*/debuglevel=10/ /etc/yum.conf
+
 # Set up repositories
 # This repository provides all dependencies used by RDO OpenStack
 RUN yum install -y https://rdoproject.org/repos/openstack-kilo/rdo-release-kilo.rpm
