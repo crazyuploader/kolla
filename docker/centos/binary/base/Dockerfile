@@ -16,8 +16,15 @@ RUN rpm -e --nodeps systemd-container systemd-container-libs
 RUN rpm -e --nodeps yum-plugin-fastestmirror
 RUN yum -d 10 -y install systemd systemd-libs systemd-devel && yum clean all
 
-RUN yum install -y epel-release && yum clean all
 
+RUN yum install -y epel-release && yum clean all
+# Try to fix yum choking on epel repo
+RUN sed -i 's/^mirrorlist=https/mirrorlist=http/' /etc/yum.repos.d/epel.repo
+
+# Set yum debugging
+ENV URLGRABBER_DEBUG=1,-
+
+RUN rm -rf /var/cache/yum/*/*/timedhosts
 # Update packages
 RUN yum update -y && yum clean all
 
