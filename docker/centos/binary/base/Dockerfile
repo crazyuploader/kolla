@@ -1,4 +1,4 @@
-FROM centos
+FROM centos:7.1.1503
 MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
 # Set up repositories
