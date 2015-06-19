@@ -1,4 +1,4 @@
-FROM centos
+FROM centos:7.1.1503
 MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
 # Set up repositories
@@ -17,6 +17,8 @@ RUN rpm -e --nodeps yum-plugin-fastestmirror
 RUN yum -d 10 -y install systemd systemd-libs systemd-devel && yum clean all
 
 RUN yum install -y epel-release && yum clean all
+
+RUN sed -i 's/https/http/' /etc/yum.repos.d/epel.repo
 
 # Update packages
 RUN yum update -y && yum clean all
