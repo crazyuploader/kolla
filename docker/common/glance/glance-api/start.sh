@@ -6,10 +6,13 @@ set -e
 . /opt/kolla/config-glance.sh
 : ${GLANCE_API_SERVICE_HOST:=$PUBLIC_IP}
 
-check_required_vars KEYSTONE_ADMIN_TOKEN KEYSTONE_ADMIN_SERVICE_HOST \
-                    GLANCE_KEYSTONE_USER GLANCE_KEYSTONE_PASSWORD \
-                    ADMIN_TENANT_NAME GLANCE_API_SERVICE_HOST \
-                    PUBLIC_IP
+check_required_vars ADMIN_TENANT_NAME \
+                    GLANCE_API_SERVICE_HOST \
+                    GLANCE_KEYSTONE_PASSWORD \
+                    GLANCE_KEYSTONE_USER \
+                    KEYSTONE_ADMIN_SERVICE_HOST \
+                    PUBLIC_IP \
+                    KEYSTONE_ADMIN_TOKEN
 
 fail_unless_os_service_running keystone
 
