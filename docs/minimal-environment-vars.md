@@ -220,6 +220,8 @@ In order for each service to function, there is a minimum set of required variab
 
     GLANCE_DB_PASSWORD
     GLANCE_KEYSTONE_PASSWORD
+    KEYSTONE_PUBLIC_SERVICE_HOST
+    ADMIN_TENANT_NAME
 
 # Glance-registry
 

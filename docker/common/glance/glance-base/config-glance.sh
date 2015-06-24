@@ -12,6 +12,7 @@ set -e
 : ${PUBLIC_IP:=$GLANCE_API_PORT_9292_TCP_ADDR}
 
 check_required_vars GLANCE_DB_PASSWORD GLANCE_KEYSTONE_PASSWORD
+                    KEYSTONE_PUBLIC_SERVICE_HOST ADMIN_TENANT_NAME
 dump_vars
 
 cat > /openrc <<EOF
