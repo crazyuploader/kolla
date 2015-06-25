@@ -1,0 +1,10 @@
+---
+- include: ../../bootstrap.yml
+  vars:
+    container_environment:
+      BOOTSTRAP:
+      CONFIG_STRATEGY: "{{ config_strategy }}"
+    container_image: "{{ docker_database_image_full }}"
+    container_name: "mariadb"
+    container_volumes:
+      - "{{ node_config_directory }}/mariadb/:/opt/kolla/configs/mariadb/:ro"

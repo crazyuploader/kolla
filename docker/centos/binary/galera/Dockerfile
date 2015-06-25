@@ -21,7 +21,7 @@ RUN echo "[mariadb]" > /etc/yum.repos.d/MariaDB.repo && \
       tar \
       expect
 
-COPY config-galera.sh /opt/kolla/config-galera.sh
-COPY start.sh /start.sh
+COPY config-internal.sh config-external.sh config-galera.sh /opt/kolla/config/
+COPY start.sh /
 
 CMD ["/start.sh"]
