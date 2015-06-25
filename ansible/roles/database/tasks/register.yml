@@ -1,0 +1,12 @@
+---
+- name: Creating haproxy mysql user
+  mysql_user:
+    login_host: "{{ database_address }}"
+    login_user: "{{ database_user }}"
+    login_password: "{{ database_password }}"
+    name: "haproxy"
+    host: "%"
+    priv: "*.*:USAGE"
+  run_once: True
+  retries: 10
+  delay: 10
