@@ -6,3 +6,6 @@ RUN yum -y install python-oslo-policy && yum clean all
 
 RUN mkdir -p /opt/kolla
 COPY config-heat.sh /opt/kolla/config-heat.sh
+
+# TODO(inc0): when oslo_service lands in delorean, change this to yum
+RUN pip install oslo.service
