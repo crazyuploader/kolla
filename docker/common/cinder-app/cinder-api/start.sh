@@ -61,7 +61,7 @@ crudini --set $cfg \
 crudini --set $cfg \
         DEFAULT \
         enable_v1_api \
-        "true"
+        "false"
 
 crudini --set $cfg \
         DEFAULT \
