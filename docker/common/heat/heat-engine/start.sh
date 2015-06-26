@@ -18,6 +18,10 @@ EOF
 
     # If the database needs to be created, assume keystone-setup is allowed to
     # run as well.
+    export OS_USERNAME=$HEAT_KEYSTONE_USER
+    export OS_PASSWORD=$HEAT_KEYSTONE_USER
+    export OS_AUTH_URL=$KEYSTONE_AUTH_PROTOCOL://$KEYSTONE_PUBLIC_SERVICE_HOST:$KEYSTONE_PUBLIC_SERVICE_PORT/v2.0
+
     heat-keystone-setup-domain \
         --stack-user-domain-name heat_user_domain \
         --stack-domain-admin heat_domain_admin \
