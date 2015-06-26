@@ -41,7 +41,7 @@ function configure_cluster {
 }
 
 function configure_rabbit {
-    if [ "$RABBITMQ_CLUSTER_NODES" ] && [ "$RABBITMQ_CLUSTER_COOKIE" ]; then
+    if [ -n "$RABBITMQ_CLUSTER_NODES" ] && [ -n "$RABBITMQ_CLUSTER_COOKIE" ]; then
         configure_cluster
     elif [ "$RABBITMQ_SERVICE_HOST" ]; then
         # work around:
