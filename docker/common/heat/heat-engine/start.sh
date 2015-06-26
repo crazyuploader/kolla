@@ -2,6 +2,7 @@
 
 . /opt/kolla/kolla-common.sh
 . /opt/kolla/config-heat.sh
+. /openrc
 
 check_required_vars HEAT_DB_NAME HEAT_DB_USER HEAT_DB_PASSWORD \
                     INIT_HEAT_DB HEAT_DOMAIN_PASS
@@ -18,6 +19,7 @@ EOF
 
     # If the database needs to be created, assume keystone-setup is allowed to
     # run as well.
+    . /openrc
     heat-keystone-setup-domain \
         --stack-user-domain-name heat_user_domain \
         --stack-domain-admin heat_domain_admin \
