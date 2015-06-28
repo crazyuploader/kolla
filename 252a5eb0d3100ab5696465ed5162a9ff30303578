@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_2bd3fed6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-28T07:25:08Z",
+      "side": 1,
+      "message": "This should be \"ubuntu-binary-\"\n\nThe prefix is available from the commandline at time of build now and should be used for reference here. This works for the build-all script as well\n\n./build --prefix ubuntu-binary-",
+      "revId": "252a5eb0d3100ab5696465ed5162a9ff30303578",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_2ba1be46",
+        "filename": "docker/ubuntu/binary/base/Dockerfile",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-28T07:25:08Z",
+      "side": 1,
+      "message": "this can be removed since you are cleaning at the end of this RUN block",
+      "revId": "252a5eb0d3100ab5696465ed5162a9ff30303578",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_6b97c6eb",
+        "filename": "docker/ubuntu/binary/base/Dockerfile",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-28T07:25:08Z",
+      "side": 1,
+      "message": "Please add dist-upgrade after the update\n\n\"\u0026\u0026 apt-get -y dist-upgrade \\\"\n\nI have added a comment to the previous patchset explaining why this is needed. To reiterate here:\n\ndist-upgrade does not upgrade the distro past what is in the apt sources lists. Some packages block when not using dist-upgrade. dist-upgrade needs to be used here.",
+      "revId": "252a5eb0d3100ab5696465ed5162a9ff30303578",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
