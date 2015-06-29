@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "ba3cc151_52d3c738",
+        "filename": "tools/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-29T14:56:05Z",
+      "side": 1,
+      "message": "sure i can alphabetize them",
+      "parentUuid": "ba3cc151_9274fafd",
+      "revId": "474480ab14a8ef8a79434a9d16dc5ce6f364af5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3cc151_b296de92",
         "filename": "tools/build.py",
         "patchSetId": 1
@@ -119,6 +137,24 @@
       "writtenOn": "2015-06-29T11:35:08Z",
       "side": 1,
       "message": "Agree with Michal",
+      "parentUuid": "ba3cc151_1288eae6",
+      "revId": "474480ab14a8ef8a79434a9d16dc5ce6f364af5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_325de3e9",
+        "filename": "tools/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-29T14:56:05Z",
+      "side": 1,
+      "message": "You are correct, it is left over code from build. It shall be removed!",
       "parentUuid": "ba3cc151_1288eae6",
       "revId": "474480ab14a8ef8a79434a9d16dc5ce6f364af5f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
@@ -215,6 +251,24 @@
     },
     {
       "key": {
+        "uuid": "ba3cc151_d27cb722",
+        "filename": "tools/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-29T14:56:05Z",
+      "side": 1,
+      "message": "I dont disagree with you, but as I said, I don\u0027t touch this class unless I have a reason to do so. Screwing around here can lead to permanent thread blocking.",
+      "parentUuid": "ba3cc151_72e5b6a6",
+      "revId": "474480ab14a8ef8a79434a9d16dc5ce6f364af5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3cc151_9252badc",
         "filename": "tools/build.py",
         "patchSetId": 1
@@ -267,6 +321,24 @@
     },
     {
       "key": {
+        "uuid": "ba3cc151_b25253dc",
+        "filename": "tools/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-29T14:56:05Z",
+      "side": 1,
+      "message": "Yes and no on \"more than one level deep\". A neutron image has a neutron-base dep, and that has a dep on base. So thats only one dep for the layer, but 2 deps. Because of this I have to loop through the list an unknown number of times. Due to the many tiers a simple dict wouldnt work.\n\nIn fact, the object \u0027image\u0027 is a dict with a parent image. parent: [childREN] would work, but that has other implementation complications.\n\nIn the end this section sorts all the images into appropriate tiers with no chance of duplicates. The bash build script uses recursion and processes lots of duplicates.\n\nThe index error catch is only for the initial tier where only a single tier exists. I could rewrite this with a counter, but I dislike counters.",
+      "parentUuid": "ba3cc151_b53fa824",
+      "revId": "474480ab14a8ef8a79434a9d16dc5ce6f364af5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3cc151_55cc1c35",
         "filename": "tools/build.py",
         "patchSetId": 1
@@ -278,6 +350,24 @@
       "writtenOn": "2015-06-29T11:34:04Z",
       "side": 1,
       "message": "It looks like the whole keeping track of processed_images along with outer while loop could be dropped by just popping the processed_image from images_to_process as you go",
+      "revId": "474480ab14a8ef8a79434a9d16dc5ce6f364af5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_0f3bdcec",
+        "filename": "tools/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-29T14:56:05Z",
+      "side": 1,
+      "message": "you cannot modify the list your are working on in the for loop. I mean you can, but you get unexpected results and you miss images.",
+      "parentUuid": "ba3cc151_55cc1c35",
       "revId": "474480ab14a8ef8a79434a9d16dc5ce6f364af5f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
