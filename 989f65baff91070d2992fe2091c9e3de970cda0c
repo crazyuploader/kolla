@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "ba3cc151_eb7461fe",
+        "filename": "ansible/roles/keystone/tasks/bootstrap.yml",
+        "patchSetId": 15
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-29T18:39:27Z",
+      "side": 1,
+      "message": "Not a bad idea. We don\u0027t do that with CONFIG_INTERAL, But lets ask around.\n\nI personally like the idea.",
+      "parentUuid": "ba3cc151_5f88abe7",
+      "revId": "989f65baff91070d2992fe2091c9e3de970cda0c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3cc151_62b076f5",
         "filename": "docker/common/keystone/config-external.sh",
         "patchSetId": 15
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "ba3cc151_4b354d44",
+        "filename": "docker/common/keystone/config-external.sh",
+        "patchSetId": 15
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-29T18:39:27Z",
+      "side": 1,
+      "message": "Privilege dropping.\n\nThis isn\u0027t in blueprint form yet, but it will be in L3. I don\u0027t agree with running as root. This simply makes sure the permissions are correct. It doesn\u0027t break root and is one less thing needed to do we we do privilege dropping.\n\nroot in the container is root on the host.",
+      "parentUuid": "ba3cc151_62b076f5",
+      "revId": "989f65baff91070d2992fe2091c9e3de970cda0c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3cc151_22526e68",
         "filename": "docker/common/keystone/start.sh",
         "patchSetId": 15
@@ -64,6 +100,24 @@
       "writtenOn": "2015-06-29T17:34:27Z",
       "side": 1,
       "message": "for readers\u0027 sake, why not just use -n here :)",
+      "revId": "989f65baff91070d2992fe2091c9e3de970cda0c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_abbbb9c3",
+        "filename": "docker/common/keystone/start.sh",
+        "patchSetId": 15
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-29T18:39:27Z",
+      "side": 1,
+      "message": "The explanation for this is somewhat complicated, so I will break it down here.\n\nUsing \u0027-n\u0027 will only test if the variable is set and not null, so not empty. This isn\u0027t ok since we want to bootstrap if the variable is set, we dont care if it is null.\n\nIf we set it to something like \"true\" just to get it to pass the -n test, then that gives the (wrong) impression that it can be set to false and it will not bootstrap.\n\nIf we _match_ the variable to \"true\" then it breaks when caps are different and ive had unicode trip me up on that before as well. This adds complexity to the whole thing that just isn\u0027t needed.\n\nWhat this does is expands the BOOTSTRAP variable out and counts the elements. If it is unset, this is 0 and the if statement sees that as false and moves on. If it is set in any form, including empty/blank/null, then this will expand to at least 1 resulting in if being true.\n\n\nWhile \u0027-n\u0027 might be easier for the code reader, it won\u0027t result in desired behavior. Predictable behavior is easier for the user. This script says if BOOTSTRAP is set in any way shape or form, do the if block.",
+      "parentUuid": "ba3cc151_22526e68",
       "revId": "989f65baff91070d2992fe2091c9e3de970cda0c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
