@@ -149,6 +149,10 @@ sed -i.bak "s|%%KOLLA_NAMESPACE%%|${NAMESPACE}|g" $TMPDIR/Dockerfile
 sed -i.bak "s|%%KOLLA_PREFIX%%|${PREFIX}|g" $TMPDIR/Dockerfile
 sed -i.bak "s|%%KOLLA_TAG%%|${PARENT_TAG}|g" $TMPDIR/Dockerfile
 
+if [ ${SOURCE_INSTALL_METHOD} ]; then
+  . ${TOPDIR}/tools/gen-source-tar.sh
+fi
+
 TRY=0
 while [ $((MAX_TRIES - 1)) -gt $TRY ]; do
     if docker build ${BUILDFLAGS} -t "$FULLIMAGE" $TMPDIR; then
