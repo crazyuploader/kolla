@@ -1,0 +1,12 @@
+#!/bin/bash
+
+BRANCH=$GLANCE_BRANCH
+if [ -z $GLANCE_BRANCH ] ; then
+    BRANCH=master
+fi
+git clone -b $BRANCH $GLANCE_PATH
+
+pushd .
+tar -cvzf glance.tgz glance
+popd
+
