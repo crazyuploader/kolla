@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ba3cc151_91c5918f",
+        "filename": "ansible/roles/bootstrap.yml",
+        "patchSetId": 18
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-30T17:16:29Z",
+      "side": 1,
+      "message": "No. It is the same container, but it triggers the BOOTSTRAP section of the code.\n\nIn the case of Openstack services it just creates a \u0027bootstrap_keystone\u0027 container using the same keystone image. It cleans this up so it doesnt sit around",
+      "parentUuid": "ba3cc151_e488e024",
+      "revId": "d45923a0e6582f68869b1c0b084ad6513b92a0f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3cc151_047dc4e6",
         "filename": "ansible/roles/keystone/defaults/main.yml",
         "patchSetId": 18
@@ -30,6 +48,24 @@
       "writtenOn": "2015-06-30T16:49:39Z",
       "side": 1,
       "message": "if a user had keystone_database_address\u003d192.168.1.100 in hteir override file, will it override the setting above?",
+      "revId": "d45923a0e6582f68869b1c0b084ad6513b92a0f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_7151edd7",
+        "filename": "ansible/roles/keystone/defaults/main.yml",
+        "patchSetId": 18
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-30T17:16:29Z",
+      "side": 1,
+      "message": "settings \u0027keystone_database_address: 192.168.1.100\u0027 in the globals.yml will override the value here, yes",
+      "parentUuid": "ba3cc151_047dc4e6",
       "revId": "d45923a0e6582f68869b1c0b084ad6513b92a0f3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ba3cc151_d1dd5943",
+        "filename": "ansible/roles/keystone/tasks/bootstrap.yml",
+        "patchSetId": 18
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-30T17:16:29Z",
+      "side": 1,
+      "message": "This calls the global bootstrap code with the variables below, yes.",
+      "parentUuid": "ba3cc151_24fd683a",
+      "revId": "d45923a0e6582f68869b1c0b084ad6513b92a0f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3cc151_8408f42e",
         "filename": "ansible/roles/keystone/tasks/config.yml",
         "patchSetId": 18
@@ -64,6 +118,24 @@
       "writtenOn": "2015-06-30T16:49:39Z",
       "side": 1,
       "message": "are these the overrides (like database.conf?).  This implies we will end up with a bunch of override files to get things working out of the box.  I had always thought of overrides s something *nnot necessary\" but usable as people transition from deployment noob to deployment expert.",
+      "revId": "d45923a0e6582f68869b1c0b084ad6513b92a0f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_71724d4b",
+        "filename": "ansible/roles/keystone/tasks/config.yml",
+        "patchSetId": 18
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-30T17:16:29Z",
+      "side": 1,
+      "message": "These override files are not required to be modified, they are required to exist, but they can be blank. This is all fairly simple and can be adjusted as time goes",
+      "parentUuid": "ba3cc151_8408f42e",
       "revId": "d45923a0e6582f68869b1c0b084ad6513b92a0f3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ba3cc151_d10c7996",
+        "filename": "ansible/roles/start.yml",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-30T17:16:29Z",
+      "side": 1,
+      "message": "you are not missing anything, privileged would be needed to be configurable.",
+      "parentUuid": "ba3cc151_5ffab5be",
+      "revId": "d45923a0e6582f68869b1c0b084ad6513b92a0f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3cc151_ffd62926",
         "filename": "docker/centos/binary/keystone/Dockerfile",
         "patchSetId": 18
@@ -98,6 +188,24 @@
       "writtenOn": "2015-06-30T16:49:39Z",
       "side": 1,
       "message": "I thought the way this would land is each change for config internal and config-external would land first for *all* the services, followed by ansible code.  but I guess this model works ok too.",
+      "revId": "d45923a0e6582f68869b1c0b084ad6513b92a0f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_11bd0168",
+        "filename": "docker/centos/binary/keystone/Dockerfile",
+        "patchSetId": 18
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-30T17:16:29Z",
+      "side": 1,
+      "message": "Blanket changes would require changes to the kolla-common.sh from this commit.\n\nAfter this commit we can go blank change them, but it isn\u0027t required.\n\nIf we could go back in time I probably would have done this stuff separate, but here we are.",
+      "parentUuid": "ba3cc151_ffd62926",
       "revId": "d45923a0e6582f68869b1c0b084ad6513b92a0f3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -132,6 +240,24 @@
       "writtenOn": "2015-06-30T16:49:39Z",
       "side": 1,
       "message": "note this etc directory should have a TLD of config to match other openstack projects,s e.g.:\nkolla/config/etc/kolla/globals.yml",
+      "revId": "d45923a0e6582f68869b1c0b084ad6513b92a0f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_943b3fd1",
+        "filename": "etc/kolla/globals.yml",
+        "patchSetId": 18
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-06-30T17:16:29Z",
+      "side": 1,
+      "message": "all of the other openstack services have etc it the root of the project, check neutron nova keystone glance\n\nI dont care where we put them, but keep that in mind",
+      "parentUuid": "ba3cc151_3fd7b1ee",
       "revId": "d45923a0e6582f68869b1c0b084ad6513b92a0f3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
