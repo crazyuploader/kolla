@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba3cc151_ef8c1f81",
+        "filename": "docker/centos/source/glance/glance-base/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 14027
+      },
+      "writtenOn": "2015-07-01T05:26:06Z",
+      "side": 1,
+      "message": "Same thing I mentioned on your patch about Keystone. :) I think we should install gcc (or the whole \"Development Tools\" package group) in some base image.",
+      "revId": "3bdd45eefc54bf33f4d51250d4b6f76aa2d2f4bc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_efb5ff30",
+        "filename": "docker/centos/source/glance/glance-base/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 14027
+      },
+      "writtenOn": "2015-07-01T05:26:06Z",
+      "side": 1,
+      "message": "Is the first command really needed here? I see that Glance has oslo.i18n in requirements.txt. And setuptools are provided by python-pip package, AFAIK.\n\nIf you\u0027re installing setuptools with pip because of some bug in CentOS packages, I think we\u0027ll need this in base image. ;)",
+      "revId": "3bdd45eefc54bf33f4d51250d4b6f76aa2d2f4bc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
