@@ -43,6 +43,7 @@ function find_vars {
 
         if [ ! -z "$vars" ]; then
             empty=false
+            vars=$(echo "${vars[@]}" | tr ' ' '\n' | sort -u | tr '\n' ' ')
             for v in $vars; do
                 write_env_var $v
             done
