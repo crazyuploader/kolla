@@ -1,26 +1,21 @@
 #!/bin/bash
+set -o errexit
 
-set -e
+CMD="/usr/bin/glance-registry"
+ARGS=""
 
-. /opt/kolla/kolla-common.sh
-. /opt/kolla/config-glance.sh
+source /opt/kolla/kolla-common.sh
 
+set_configs
 
-check_required_vars DB_ROOT_PASSWORD GLANCE_DB_NAME \
-                    GLANCE_DB_PASSWORD GLANCE_DB_USER \
-                    MARIADB_SERVICE_HOST
-# lets wait for the DB to be available
-wait_for 25 1 check_for_db
-
-if [ "${INIT_GLANCE_DB}" == "true" ]; then
-    mysql -h ${MARIADB_SERVICE_HOST} -u root -p${DB_ROOT_PASSWORD} mysql <<EOF
-CREATE DATABASE IF NOT EXISTS ${GLANCE_DB_NAME} DEFAULT CHARACTER SET utf8;
-GRANT ALL PRIVILEGES ON ${GLANCE_DB_NAME}.* TO
-       '${GLANCE_DB_USER}'@'%' IDENTIFIED BY '${GLANCE_DB_PASSWORD}'
-
-EOF
-
-    /usr/bin/glance-manage db_sync
+# This container needs bootstrapping, where the database init or other one-time
+# actions will be performed. DEPLOYMENT_MODEL will set KOLLA_BOOTSTRAP if it
+# wants to do a bootstrap, exitting afterwords. After that the container will
+# be destroyed and restarted without KOLLA_BOOTSTRAP being set, so the actual
+# service will start.
+if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
+    su -c "glance-manage db_sync" glance
+    exit 0
 fi
 
-exec /usr/bin/glance-registry
+exec $CMD $ARGS
