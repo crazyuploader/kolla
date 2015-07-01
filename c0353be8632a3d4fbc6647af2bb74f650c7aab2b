@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ba3cc151_e3dc33e6",
+        "filename": "docker/centos/source/keystone/.buildconf",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2015-07-01T08:54:01Z",
+      "side": 1,
+      "message": "I\u0027m considering moving this into it\u0027s own script, which would be more flexible but still require buildconfs to be present to supply variables to this script. Feedback on this would be appreciated.",
+      "revId": "c0353be8632a3d4fbc6647af2bb74f650c7aab2b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3cc151_3e4a57ad",
         "filename": "docker/centos/source/keystone/Dockerfile",
         "patchSetId": 4
@@ -31,6 +48,24 @@
       "side": 1,
       "message": "Agreed, this needs to be in a common openstack-base type layer",
       "parentUuid": "ba3cc151_3e4a57ad",
+      "revId": "c0353be8632a3d4fbc6647af2bb74f650c7aab2b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_a3786bf3",
+        "filename": "docker/centos/source/keystone/Dockerfile",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2015-07-01T08:54:01Z",
+      "side": 1,
+      "message": "If create a dedicated source image base (i.e. not symlink the binary one) there will be quite a lot of duplication between it and the binary one.\n\nOne solution is to have an extra base layer, i.e. centos-openstack-base -\u003e centos-binary|source-base -\u003e centos-binary|source-keystone.\n\nSam, is this what you mean?",
+      "parentUuid": "ba3cc151_e6ff6ca8",
       "revId": "c0353be8632a3d4fbc6647af2bb74f650c7aab2b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
