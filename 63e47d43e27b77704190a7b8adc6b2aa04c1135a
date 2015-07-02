@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba3cc151_921bf6c9",
+        "filename": "docker/common/glance/glance-api/config-external.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-02T08:14:01Z",
+      "side": 1,
+      "message": "no. this is not ok and will not work here or in any case where all the files dont go to one directory. We don\u0027t want to be copying arbitrary files into containers either.\n\nPlease use an explict copy for the time being.",
+      "revId": "63e47d43e27b77704190a7b8adc6b2aa04c1135a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_32622a3f",
+        "filename": "docker/common/glance/glance-api/config-external.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-02T08:14:01Z",
+      "side": 1,
+      "message": "This step is esspecially bad since it triggers and error. Our script will crash when it encouters and error.",
+      "revId": "63e47d43e27b77704190a7b8adc6b2aa04c1135a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_72e3d2a4",
+        "filename": "docker/common/glance/glance-registry/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-02T08:14:01Z",
+      "side": 1,
+      "message": "I dont like this description. It isn\u0027t accurate since the container is not gauranteed to be started after word. We shouldn\u0027t be describing deployment tools procedures in comments.\n\nThis same function will be used when upgrading, but it wont start a new container in that case.\n\nThe comment block here is way longer than the (readable) section of code and it is all fluff not describing the actual code.\n\nplease also add back \u0027# This catches all cases of the BOOTSTRAP variable being set, including empty\u0027 or a variant that makes the point that if KOLLA_BOOTSTRAP is set, this code executes otherwise the same question you had about this code, others will too.\n\nComments should be used to explain the code at hand if it is not immeditably evident what it does",
+      "revId": "63e47d43e27b77704190a7b8adc6b2aa04c1135a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
