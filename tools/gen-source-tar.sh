@@ -14,7 +14,7 @@ function fetch_source_from_git {
         git clone ${CLONE_FROM} ${TMPDIR}/${COMPONENT}
         git --git-dir ${TMPDIR}/${COMPONENT}/.git checkout ${GIT_REF}
     fi
-    tar -cf ${TMPDIR}/${COMPONENT}.tar -C ${TMPDIR}/${COMPONENT} .
+    tar -cf ${TMPDIR}/${COMPONENT}.tar -C ${TMPDIR} ${COMPONENT}
 }
 
 function fetch_source_from_uri {
