@@ -49,7 +49,7 @@ function configure_rabbit {
         echo "${RABBITMQ_SERVICE_HOST} `/usr/bin/hostname -s`" > /etc/hosts
     else
         echo "You need RABBITMQ_SERVICE_HOST or RABBITMQ_CLUSTER_NODES & " \
-            " RABBITMQ_CLUSTER_COOKIES variables"
+            " RABBITMQ_CLUSTER_COOKIE variables"
         exit 1
     fi
 
