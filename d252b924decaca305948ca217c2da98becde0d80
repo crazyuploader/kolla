@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba3cc151_811e4ab9",
+        "filename": "docker/common/glance/glance-api/config-external.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-02T06:55:05Z",
+      "side": 1,
+      "message": "This won\u0027t work since some will have many conf files. Most services will have conf and policy.json, at least for the api ones.\n\nWe need a way to figure this out.\n\nI won\u0027t -1 here for this, but we may need to rework these files we we figure out what we want to do.",
+      "revId": "d252b924decaca305948ca217c2da98becde0d80",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_21ebbe79",
+        "filename": "docker/common/glance/glance-api/config-external.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-02T06:55:05Z",
+      "side": 1,
+      "message": "This will not be configurable, I understand making it a variable for scripting reasons, but a note that it should not be change can be added.",
+      "revId": "d252b924decaca305948ca217c2da98becde0d80",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_c1d3f202",
+        "filename": "docker/common/glance/glance-api/start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-02T06:55:05Z",
+      "side": 1,
+      "message": "please use the comments from the keystone start.sh script rather than being all at the top here",
+      "revId": "d252b924decaca305948ca217c2da98becde0d80",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_81c2ca32",
+        "filename": "docker/common/glance/glance-api/start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-02T06:55:05Z",
+      "side": 1,
+      "message": "Do not use the KOLLA_BOOTSTRAP section in this start file, it is not needed",
+      "revId": "d252b924decaca305948ca217c2da98becde0d80",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_e1a2b698",
+        "filename": "docker/common/glance/glance-api/start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-02T06:55:05Z",
+      "side": 1,
+      "message": "whitespace",
+      "revId": "d252b924decaca305948ca217c2da98becde0d80",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_21a2de4b",
+        "filename": "docker/common/glance/glance-registry/config-external.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-02T06:55:05Z",
+      "side": 1,
+      "message": "please review glance-api for comments",
+      "revId": "d252b924decaca305948ca217c2da98becde0d80",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_c17e9218",
+        "filename": "docker/common/glance/glance-registry/start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-02T06:55:05Z",
+      "side": 1,
+      "message": "please copy the comments from the keystone start.sh inline for the rest of these options versus all at the top here\n\nAdditionally, if new comments are added please reference CONFIG_EXTERNAL rather than Ansible. All container code should be deploy tool independant",
+      "revId": "d252b924decaca305948ca217c2da98becde0d80",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_61c1c653",
+        "filename": "docker/common/glance/glance-registry/start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-02T06:55:05Z",
+      "side": 1,
+      "message": "Please execute this as the glance user. It potentially touches some files and one day we will have proper privilege dropping and this will be required.\n\nsu -c \"glance-manage db_sync\" glance",
+      "revId": "d252b924decaca305948ca217c2da98becde0d80",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_e1cdd685",
+        "filename": "docker/common/glance/glance-registry/start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-02T06:55:05Z",
+      "side": 1,
+      "message": "I would prefer an explict `exit 0` so the exit code is not in question",
+      "revId": "d252b924decaca305948ca217c2da98becde0d80",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_81016ab1",
+        "filename": "docker/common/glance/glance-registry/start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-02T06:55:05Z",
+      "side": 1,
+      "message": "whitespace",
+      "revId": "d252b924decaca305948ca217c2da98becde0d80",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
