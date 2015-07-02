@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ba3cc151_b1314a5c",
+        "filename": "tools/gen-source-tar.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2015-07-02T13:46:00Z",
+      "side": 1,
+      "message": "I had a look and it seems single-branch is implicit when using --depth\u003d1.  Though I did find we\u0027re cloning to master so I need to change this to stable/kilo. Thanks",
+      "parentUuid": "ba3cc151_0b4329b3",
+      "revId": "36e0c00c32d120b4e8a5b94977b8c892a09680a5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3cc151_abc23de7",
         "filename": "tools/gen-source-tar.sh",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-02T13:17:48Z",
       "side": 1,
       "message": "Where are the defaults for these being set? All projects should have defaults that pull a tarball from tarballs.openstack.org for that specific project.\n\n.buildconf\u0027s should _not_ be required, nor included in the repo while still allowing source installs to work",
+      "revId": "36e0c00c32d120b4e8a5b94977b8c892a09680a5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_718502cd",
+        "filename": "tools/gen-source-tar.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2015-07-02T13:46:00Z",
+      "side": 1,
+      "message": "These must be set from .buildconf -  see https://review.openstack.org/#/c/193166/\n\nThey\u0027re required to be set for a source build of a component. Personally I dont feel its an issue to include a buildconf in the repo with sensible defaults, though I see the arguments against also. Lets pick up that one in the other review.",
+      "parentUuid": "ba3cc151_abc23de7",
       "revId": "36e0c00c32d120b4e8a5b94977b8c892a09680a5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
