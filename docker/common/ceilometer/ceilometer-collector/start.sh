@@ -1,9 +1,12 @@
 #!/bin/bash
 
-set -e
+CMD="/usr/bin/ceilometer-collector"
+ARGS=""
 
-. /opt/kolla/kolla-common.sh
-. /opt/kolla/config-ceilometer.sh
+# Loading common functions.
+source /opt/kolla/kolla-common.sh
 
+# Config-internal script exec out of this function, it does not return here.
+set_configs
 
-exec /usr/bin/ceilometer-collector
+exec $CMD $ARGS
