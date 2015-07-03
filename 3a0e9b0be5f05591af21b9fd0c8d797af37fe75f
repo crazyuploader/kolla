@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ba3cc151_206131d3",
+        "filename": "ansible/roles/keystone/tasks/config.yml",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-07-03T13:27:19Z",
+      "side": 1,
+      "message": "how do you feel about changing this filename to make clear this file targets httpd, eventhough wsgi gives a hint - something like keystone-httpd.conf could work as well.",
+      "revId": "3a0e9b0be5f05591af21b9fd0c8d797af37fe75f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3cc151_107b3729",
         "filename": "ansible/roles/keystone/templates/wsgi-keystone.conf.j2",
         "patchSetId": 2
@@ -31,6 +48,24 @@
       "side": 1,
       "message": "I disagree with configurable. Things inside the container shouldn\u0027t change based on the distro for endusers.\n\nWhat about /var/log/keystone/{keystone,.log,_access.log} for both?",
       "parentUuid": "ba3cc151_107b3729",
+      "revId": "3a0e9b0be5f05591af21b9fd0c8d797af37fe75f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_a00d41e9",
+        "filename": "ansible/roles/keystone/templates/wsgi-keystone.conf.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-07-03T13:27:19Z",
+      "side": 1,
+      "message": "perhaps we can fix this with distro-specific vars/defaults? /var/log/keystone is rather ugly, but it\u0027ll do. Wsgi is running as keystone user, so that should be fine.",
+      "parentUuid": "ba3cc151_cb1e7a5e",
       "revId": "3a0e9b0be5f05591af21b9fd0c8d797af37fe75f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
