@@ -1,0 +1,27 @@
+time: 2015-06-09 07:31:38.068592Z
+tags: worker-0
+test: test_keystone.KeystoneTest.test_tenants
+time: 2015-06-09 07:33:45.401942Z
+failure: test_keystone.KeystoneTest.test_tenants [ multipart
+Content-Type: text/x-traceback;charset=""utf8""
+traceback
+508
+Traceback (most recent call last):
+  File "/home/skulkarni/Code/kolla/tests/test_keystone.py", line 20, in setUp
+    self.kc = OpenStackClients().get_client('KeystoneClient')
+  File "/home/skulkarni/Code/kolla/tests/clients.py", line 34, in get_client
+    connected_client = sclient.create()
+  File "/home/skulkarni/Code/kolla/tests/clients.py", line 58, in create
+    self.client = ksclient.Client(**self.creds)
+  File "/home/skulkarni/Code/kolla/.tox/functional/lib/python2.7/site-packages/keystoneclient/v2_0/client.py", line 152, in __init__
+    self.authenticate()
+  File "/home/skulkarni/Code/kolla/.tox/functional/lib/python2.7/site-packages/keystoneclient/utils.py", line 336, in inner
+    return func(*args, **kwargs)
+  File "/home/skulkarni/Code/kolla/.tox/functional/lib/python2.7/site-packages/keystoneclient/httpclient.py", line 507, in authenticate
+    resp = self.get_raw_token_from_identity_service(**kwargs)
+  File "/home/skulkarni/Code/kolla/.tox/functional/lib/python2.7/site-packages/keystoneclient/v2_0/client.py", line 196, in get_raw_token_from_identity_service
+    _("Authorization Failed: %s") % e)
+keystoneclient.openstack.common.apiclient.exceptions.AuthorizationFailure: Authorization Failed: Unable to establish connection to http://10.0.0.4:5000/v2.0/tokens
+0
+]
+tags: -worker-0
