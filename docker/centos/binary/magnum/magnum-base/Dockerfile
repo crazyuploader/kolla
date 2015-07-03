@@ -7,3 +7,4 @@ RUN curl https://copr.fedoraproject.org/coprs/sdake/openstack-magnum/repo/epel-7
 
 RUN mkdir -p /opt/kolla
 COPY config-magnum.sh /opt/kolla/config-magnum.sh
+COPY config-internal.sh config-external.sh /opt/kolla/
