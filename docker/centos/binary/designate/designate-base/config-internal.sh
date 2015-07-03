@@ -1,0 +1,1 @@
+../../../../common/designate/designate-base/config-internal.sh

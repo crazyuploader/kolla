@@ -15,3 +15,4 @@ RUN yum install -y \
     && mv /tmp/policy.json /etc/designate/
 
 COPY config-designate.sh /opt/kolla/config-designate.sh
+COPY config-internal.sh config-external.sh /opt/kolla/
