@@ -15,18 +15,7 @@ In order for each service to function, there is a minimum set of required variab
 
 # Ceilometer-api
 
-    ADMIN_TENANT_NAME
-    CEILOMETER_ADMIN_PASSWORD
-    CEILOMETER_API_SERVICE_HOST
-    CEILOMETER_DB_NAME
-    CEILOMETER_DB_PASSWORD
-    CEILOMETER_DB_USER
-    CEILOMETER_KEYSTONE_USER
-    KEYSTONE_ADMIN_SERVICE_HOST
-    KEYSTONE_ADMIN_SERVICE_PORT
-    KEYSTONE_ADMIN_TOKEN
-    KEYSTONE_AUTH_PROTOCOL
-    PUBLIC_IP
+    None
 
 # Ceilometer-base
 
