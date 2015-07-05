@@ -9,10 +9,6 @@ RUN yum -y install mariadb \
     hostname \
     && yum clean all
 
-# Add mysql configuration scripts
-ADD config-mysql.sh /opt/kolla/config-mysql.sh
-ADD mysql-entrypoint.sh /opt/kolla/mysql-entrypoint.sh
+ADD start.sh /start.sh
 
-# start mysql
-ENTRYPOINT ["/opt/kolla/mysql-entrypoint.sh"]
-CMD ["mysqld_safe"]
+CMD ["/start.sh"]
