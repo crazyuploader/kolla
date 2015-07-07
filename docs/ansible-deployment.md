@@ -53,6 +53,16 @@ Docker Hub, or only in the case where the image isn't present locally. If you
 are building your own images locally without pushing them to the Docker
 Registry, or a local registry, you will want to set this value to "missing".
 
+You must also have the following dependencies installed on the deployment host:
+
+* MySQL-python
+* docker-py (>1.2.0)
+
+On Red Hat based systems these may be installed as follows:
+
+    sudo yum install MySQL-python
+    sudo pip install docker-py
+
 For All-In-One deploys, the following commands can be run. These will setup all
 of the containers on the localhost. These commands will be wrapped in the
 kolla-script in the future.
