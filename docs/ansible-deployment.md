@@ -46,7 +46,10 @@ running the services.
 The network_interface is what will be given to neutron to use. It should not
 have an ip on the interface.
 
+You must also have the python mysqldb module installed on the deployment host.
+On Red Hat based systems this can be installed as follows:
 
+    sudo yum install MySQL-python
 
 For All-In-One deploys, the following commands can be run. These will setup all
 of the containers on the localhost. These commands will be wrapped in the
