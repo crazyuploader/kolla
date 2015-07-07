@@ -1,15 +1,13 @@
 ---
 - hosts: database
   roles:
-    - database
-  tags: database
+    - { role: database, tags: database }
 
 - hosts: message-broker
   roles:
-    - message-broker
-  tags: message-broker
+    - { role: message-broker, tags: message-broker }
 
 - hosts: keystone
   roles:
-    - keystone
-  tags: keystone
+    - { role: keystone, tags: keystone }
+
