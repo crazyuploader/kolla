@@ -46,7 +46,15 @@ running the services.
 The network_interface is what will be given to neutron to use. It should not
 have an ip on the interface.
 
+You must also have the following dependencies installed on the deployment host:
 
+* MySQL-python
+* docker-py (>1.2.0)
+
+On Red Hat based systems these may be installed as follows:
+
+    sudo yum install MySQL-python
+    sudo pip install docker-py
 
 For All-In-One deploys, the following commands can be run. These will setup all
 of the containers on the localhost. These commands will be wrapped in the
