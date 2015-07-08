@@ -5,6 +5,9 @@
 
 - include: start.yml
 
+# We use register as a test to see whether the database is active and ready to
+# communicate. This run on all hosts that have a database and attempts to talk
+# to the local database rather than the vip,
 - include: register.yml
 
 # This will restart the container we initially used to bootstrap the cluster to
