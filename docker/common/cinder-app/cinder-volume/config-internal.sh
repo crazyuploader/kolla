@@ -80,5 +80,8 @@ sed -i 's/use_lvmetad = 1/use_lvmetad = 0/' /etc/lvm/lvm.conf
 # **Temporary fix**
 chmod 666 /dev/pts/ptmx
 
+echo "Starging iSCSI tgtd"
+/opt/kolla/tgtd.sh
+
 echo "Starting cinder-volume"
 exec /usr/bin/cinder-volume --config-file /etc/cinder/cinder.conf
