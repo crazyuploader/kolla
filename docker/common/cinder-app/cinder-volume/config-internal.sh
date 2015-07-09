@@ -86,5 +86,8 @@ echo "include /etc/cinder/volumes/*" >> /etc/tgt/tgtd.conf
 # **Temporary fix**
 chmod 666 /dev/pts/ptmx
 
+echo "Starging iSCSI tgtd"
+/opt/kolla/tgtd.sh
+
 echo "Starting cinder-volume"
 exec /usr/bin/cinder-volume --config-file /etc/cinder/cinder.conf
