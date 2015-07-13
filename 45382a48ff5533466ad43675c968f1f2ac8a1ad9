@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "9a41bdd9_cfa85bde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-07-13T17:11:20Z",
+      "side": 1,
+      "message": "should be a space between : and # - no, you aren\u0027t getting a -1 for this :)",
+      "revId": "45382a48ff5533466ad43675c968f1f2ac8a1ad9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_6fdeef6e",
+        "filename": "tools/build-docker-image",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-07-13T17:11:20Z",
+      "side": 1,
+      "message": "even though tools isn\u0027t a great place either, it makes more sense for a supporting script to live in $TOPDIR/tools as opposed to $TOPDIR.",
+      "revId": "45382a48ff5533466ad43675c968f1f2ac8a1ad9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_8f9fb34f",
+        "filename": "tools/check-user-docker-execute",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-07-13T17:11:20Z",
+      "side": 1,
+      "message": "hm, so here we have 1 script to check for 1 specific thing... Could you make something that can check if arbitrary requirements are met in the buildenv, and have that be executed instead? Something like the check for openssl, but slightly different/improved?",
+      "revId": "45382a48ff5533466ad43675c968f1f2ac8a1ad9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a41bdd9_2b89c926",
         "filename": "tools/check-user-docker-execute",
         "patchSetId": 4
@@ -19,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "9a41bdd9_0f0963dd",
+        "filename": "tools/check-user-docker-execute",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-07-13T17:11:20Z",
+      "side": 1,
+      "message": "agree:\n\nif ! something; then\necho something went wrong\nexit\nfi",
+      "parentUuid": "9a41bdd9_2b89c926",
+      "revId": "45382a48ff5533466ad43675c968f1f2ac8a1ad9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a41bdd9_169d0559",
         "filename": "tools/check-user-docker-execute",
         "patchSetId": 4
@@ -30,6 +99,24 @@
       "writtenOn": "2015-07-13T14:56:17Z",
       "side": 1,
       "message": "I\u0027ve seen the socket group permissions be \"docker\", \"dockerroot\", \"kube\", and maybe there are even more permutations. I think trying to help the user by checking the current shell\u0027s group membership (via groups) and reporting the group owner of the docker socket (stat -c %G /var/run/docker.socket) would be good. And then, if you\u0027re doing that already might as well check the group memberships automatically (groups $USER | grep -qw $DOCKER_GRP).",
+      "revId": "45382a48ff5533466ad43675c968f1f2ac8a1ad9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_6f734f81",
+        "filename": "tools/check-user-docker-execute",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-07-13T17:11:20Z",
+      "side": 1,
+      "message": "or perhaps we should just tell the user to consult some form of documentation specific to their distro :)",
+      "parentUuid": "9a41bdd9_169d0559",
       "revId": "45382a48ff5533466ad43675c968f1f2ac8a1ad9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
