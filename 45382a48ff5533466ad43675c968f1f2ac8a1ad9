@@ -16,6 +16,23 @@
       "revId": "45382a48ff5533466ad43675c968f1f2ac8a1ad9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_169d0559",
+        "filename": "tools/check-user-docker-execute",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3098
+      },
+      "writtenOn": "2015-07-13T14:56:17Z",
+      "side": 1,
+      "message": "I\u0027ve seen the socket group permissions be \"docker\", \"dockerroot\", \"kube\", and maybe there are even more permutations. I think trying to help the user by checking the current shell\u0027s group membership (via groups) and reporting the group owner of the docker socket (stat -c %G /var/run/docker.socket) would be good. And then, if you\u0027re doing that already might as well check the group memberships automatically (groups $USER | grep -qw $DOCKER_GRP).",
+      "revId": "45382a48ff5533466ad43675c968f1f2ac8a1ad9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
