@@ -1,3 +1,11 @@
 #!/bin/bash
 
+#check if user has privileges to run docker commands
+if docker ps &>/dev/null ; then
+    echo "User $USER can execute docker commands" 1>&2
+else
+    echo "User $USER cannot execute docker commands. Check if $USER is part of docker group" 1>&2
+    exit 1
+fi
+
 docker rmi $@ $(docker images -a -q)
