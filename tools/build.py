@@ -17,15 +17,17 @@
 # TODO(SamYaple): Build only missing images
 # TODO(SamYaple): Execute the source install script that will pull
 #                 down and create tarball
-# TODO(SamYaple): Improve logging instead of printing to stdout
+# TODO(jpeeler): Add clean up handler for SIGINT
 
 from __future__ import print_function
 import argparse
 import datetime
 import json
+import logging
 import os
 import Queue
 import shutil
+import signal
 import sys
 import tempfile
 from threading import Thread
@@ -34,13 +36,20 @@ import traceback
 
 import docker
 
+logging.basicConfig()
+LOG = logging.getLogger(__name__)
+LOG.setLevel(logging.INFO)
+
+signal.signal(signal.SIGINT, signal.SIG_DFL)
+
 
 class WorkerThread(Thread):
 
-    def __init__(self, queue, nocache, keep):
+    def __init__(self, queue, nocache, keep, threads):
         self.queue = queue
         self.nocache = nocache
         self.forcerm = not keep
+        self.threads = threads
         self.dc = docker.Client(**docker.utils.kwargs_from_env())
         Thread.__init__(self)
 
@@ -58,7 +67,7 @@ class WorkerThread(Thread):
                 self.queue.task_done()
 
     def builder(self, image):
-        print('Processing:', image['name'])
+        LOG.info('Processing: {}'.format(image['name']))
         image['status'] = "building"
 
         if (image['parent'] is not None and
@@ -84,8 +93,16 @@ class WorkerThread(Thread):
                 image['status'] = "error"
                 raise Exception(stream['errorDetail']['message'])
 
+            if self.threads == 1:
+                LOG.info('{}:{}'.format(image['name'],
+                                        stream['stream'].rstrip()))
+
         image['status'] = "built"
-        print(image['logs'], 'Processed:', image['name'])
+
+        if self.threads == 1:
+            LOG.info('Processed: {}'.format(image['name']))
+        else:
+            LOG.info('{}Processed: {}'.format(image['logs'], image['name']))
 
 
 def argParser():
@@ -118,6 +135,9 @@ def argParser():
                         help='The number of threads to use while building',
                         type=int,
                         default=8)
+    parser.add_argument('-d', '--debug',
+                        help='Turn on debugging log level',
+                        action='store_true')
     return vars(parser.parse_args())
 
 
@@ -140,6 +160,7 @@ class KollaWorker(object):
         self.temp_dir = tempfile.mkdtemp(prefix='kolla-' + ts)
         self.working_dir = os.path.join(self.temp_dir, 'docker')
         shutil.copytree(self.images_dir, self.working_dir)
+        LOG.debug('Created working dir: {}'.format(self.working_dir))
 
     def findDockerfiles(self):
         """Recursive search for Dockerfiles in the working directory"""
@@ -149,6 +170,9 @@ class KollaWorker(object):
         for root, dirs, names in os.walk(path):
             if 'Dockerfile' in names:
                 self.docker_build_paths.append(root)
+                LOG.debug('Found {}'.format(root.split(self.working_dir)[1]))
+
+        LOG.debug('Found {} Dockerfiles'.format(len(self.docker_build_paths)))
 
     def cleanup(self):
         """Remove temp files"""
@@ -167,21 +191,24 @@ class KollaWorker(object):
                 if image['parent'] is None:
                     self.tiers[-1].append(image)
                     processed_images.append(image)
+                    LOG.debug('Sorted parentless image: {}'.format(
+                        image['name']))
                 if len(self.tiers) > 1:
                     for parent in self.tiers[-2]:
                         if image['parent'] == parent['fullname']:
                             image['parent'] = parent
                             self.tiers[-1].append(image)
                             processed_images.append(image)
-
+                            LOG.debug('Sorted image {} with parent {}'.format(
+                                image['name'], parent['fullname']))
+            LOG.debug('===')
             # TODO(SamYaple): Improve error handling in this section
             if not processed_images:
-                print('Could not find parent image from some images. Aborting',
-                      file=sys.stderr)
+                LOG.warning('Could not find parent image from some images.'
+                            ' Aborting')
                 for image in images_to_process:
-                    print(image['name'], image['parent'], file=sys.stderr)
+                    LOG.warning('{} {}'.format(image['name'], image['parent']))
                 sys.exit()
-
             # You cannot modify a list while using the list in a for loop as it
             # will produce unexpected results by messing up the index so we
             # build a seperate list and remove them here instead
@@ -190,18 +217,26 @@ class KollaWorker(object):
 
     def summary(self):
         """Walk the list of images and check for errors"""
-        print("Successfully built images")
-        print("=========================")
+        LOG.info("Successfully built images")
+        LOG.info("=========================")
         for image in self.images:
             if image['status'] == "built":
-                print(image['name'])
+                LOG.info(image['name'])
 
-        print("\nImages that failed to build")
-        print("===========================")
+        LOG.info("Images that failed to build")
+        LOG.info("===========================")
         for image in self.images:
             if image['status'] != "built":
-                print(image['name'], "\r\t\t\t Failed with status:",
-                      image['status'])
+                LOG.info('{}\r\t\t\t Failed with status: {}'.format(
+                         image['name'], image['status']))
+
+    def parseable_summary(self):
+        """Temporary function to support expected output"""
+        print('{', end="")
+        for image in self.images:
+            print("'{}':'{}',".format(image['fullname'].split(':')[0],
+                                      image['status']), end="")
+        print('}', end="")
 
     def buildImageList(self):
         self.images = list()
@@ -238,10 +273,11 @@ class KollaWorker(object):
         self.sortImages()
 
         pools = list()
-        for tier in self.tiers:
+        for count, tier in enumerate(self.tiers):
             pool = Queue.Queue()
             for image in tier:
                 pool.put(image)
+                LOG.debug('Tier {}: add image {}'.format(count, image['name']))
 
             pools.append(pool)
 
@@ -250,6 +286,8 @@ class KollaWorker(object):
 
 def main():
     args = argParser()
+    if args['debug']:
+        LOG.setLevel(logging.DEBUG)
 
     kolla = KollaWorker(args)
     kolla.setupWorkingDir()
@@ -258,12 +296,17 @@ def main():
     # Returns a list of Queues for us to loop through
     for pool in kolla.buildQueues():
         for x in xrange(args['threads']):
-            WorkerThread(pool, args['no_cache'], args['keep']).start()
+            WorkerThread(pool, args['no_cache'], args['keep'],
+                         args['threads']).start()
         # block until queue is empty
         pool.join()
 
     kolla.summary()
     kolla.cleanup()
+
+    # eventually this will be removed
+    if args['debug']:
+        kolla.parseable_summary()
 
 if __name__ == '__main__':
     main()
