@@ -51,14 +51,14 @@ class ImagesTest(base.BaseTestCase):
         failures = 0
         for image, result in results.iteritems():
             if image in excluded_images:
-                if result is 'fail':
+                if result in ('fail', 'parent_error', 'error'):
                     continue
                 failures = failures + 1
                 LOG.warning(">>> Expected image '%s' to fail, please update"
                             " the excluded_images in source file above if the"
                             " image build has been fixed." % image)
             else:
-                if result is not 'fail':
+                if result is not in ('fail', 'parent_error', 'error'):
                     continue
                 failures = failures + 1
                 LOG.critical(">>> Expected image '%s' to succeed!" % image)
