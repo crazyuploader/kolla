@@ -478,6 +478,10 @@ In order for each service to function, there is a minimum set of required variab
     RABBITMQ_PASS
     RABBITMQ_USER
 
+# Swift-account-server
+
+    None
+
 # Swift-account
 
     KEYSTONE_ADMIN_SERVICE_HOST
@@ -488,11 +492,39 @@ In order for each service to function, there is a minimum set of required variab
 
     None
 
+# Swift-container-server
+
+    None
+
 # Swift-container
 
     KEYSTONE_ADMIN_SERVICE_HOST
     KEYSTONE_ADMIN_TOKEN
     SWIFT_ADMIN_PASSWORD
+
+# Swift-object-auditor
+
+    None
+
+# Swift-object-base
+
+    None
+
+# Swift-object-expirer
+
+    None
+
+# Swift-object-replicator
+
+    None
+
+# Swift-object-server
+
+    None
+
+# Swift-object-updater
+
+    None
 
 # Swift-object
 
