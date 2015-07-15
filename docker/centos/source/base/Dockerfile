@@ -11,23 +11,31 @@ RUN curl https://copr.fedoraproject.org/coprs/sdake/crux/repo/epel-7/sdake-crux-
 
 # Dependencies required for building/installing source components
 RUN yum install -y \
-    crux \
     crudini \
+    crux \
     gcc \
     git \
     libffi-devel \
+    libxml2-devel \
+    libxslt-devel \
     mariadb \
+    mariadb-devel \
     MySQL-python \
     openssl \
     openssl-devel \
+    postgresql \
+    postgresql-devel \
     python-devel \
+    python-lxml \
     python-pip \
     tar \
     libxml2-devel \
     libxslt-devel \
   && yum clean all
 
-RUN pip install --upgrade pip
+RUN pip install --upgrade \
+    pip \
+    tox
 
 RUN mkdir -p /opt/kolla
 COPY service_hosts.sh kolla-common.sh /opt/kolla/
