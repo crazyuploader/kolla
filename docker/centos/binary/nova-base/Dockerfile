@@ -5,7 +5,9 @@ RUN yum -y install openstack-nova-common \
      python-keystoneclient \
      python-cinderclient \
      python-nova \
-     bridge-utils && yum clean all
+     bridge-utils \
+     && yum clean all \
+     && pip install futurist
 
 ADD config-nova.sh /opt/kolla/config-nova.sh
 
