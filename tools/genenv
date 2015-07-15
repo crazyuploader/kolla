@@ -262,6 +262,95 @@ CEILOMETER_DB_PASSWORD=password
 CEILOMETER_DB_USER=ceilometer
 CEILOMETER_KEYSTONE_USER=ceilometer
 
+# Swift
+SWIFT_API_SERVICE_HOST=$HOST_IP
+SWIFT_OBJECT_RING_CONF=$(cat << EOF
+{
+  "ring_config": {
+    "name": "/etc/swift/object.builder",
+    "part_power": 10,
+    "replicas": 3,
+    "min_part_hours": 1
+  },
+  "hosts": [
+    {
+      "ip": "$HOST_IP:6000",
+      "device": "sdb1",
+      "weight": "1"
+    },
+    {
+      "ip": "$HOST_IP:6000",
+      "device": "sdb2",
+      "weight": "1"
+    },
+    {
+      "ip": "$HOST_IP:6000",
+      "device": "sdb3",
+      "weight": "1"
+    }
+  ]
+}
+EOF
+)
+
+SWIFT_CONTAINER_RING_CONF=$(cat << EOF
+{
+  "ring_config": {
+    "name": "/etc/swift/container.builder",
+    "part_power": 10,
+    "replicas": 3,
+    "min_part_hours": 1
+  },
+  "hosts": [
+    {
+      "ip": "$HOST_IP:6001",
+      "device": "sdb1",
+      "weight": "1"
+    },
+    {
+      "ip": "$HOST_IP:6001",
+      "device": "sdb2",
+      "weight": "1"
+    },
+    {
+      "ip": "$HOST_IP:6001",
+      "device": "sdb3",
+      "weight": "1"
+    }
+  ]
+}
+EOF
+)
+
+SWIFT_ACCOUNT_RING_CONF=$(cat << EOF
+{
+  "ring_config": {
+    "name": "/etc/swift/account.builder",
+    "part_power": 10,
+    "replicas": 3,
+    "min_part_hours": 1
+  },
+  "hosts": [
+    {
+      "ip": "$HOST_IP:6002",
+      "device": "sdb1",
+      "weight": "1"
+    },
+    {
+      "ip": "$HOST_IP:6002",
+      "device": "sdb2",
+      "weight": "1"
+    },
+    {
+      "ip": "$HOST_IP:6002",
+      "device": "sdb3",
+      "weight": "1"
+    }
+  ]
+}
+EOF
+)
+
 # this should use the keystone admin port
 # https://bugs.launchpad.net/kolla/+bug/1469209
 cat > ./openrc <<EOF
@@ -438,6 +527,11 @@ CEILOMETER_DB_NAME=$CEILOMETER_DB_NAME
 CEILOMETER_DB_PASSWORD=$CEILOMETER_DB_PASSWORD
 CEILOMETER_DB_USER=$CEILOMETER_DB_USER
 CEILOMETER_KEYSTONE_USER=$CEILOMETER_KEYSTONE_USER
+SWIFT_OBJECT_RING_CONF=$SWIFT_OBJECT_RING_CONF
+SWIFT_API_SERVICE_HOST=$SWIFT_API_SERVICE_HOST
+SWIFT_OBJECT_RING_CONF=$(echo $SWIFT_OBJECT_RING_CONF | sed 's/\n//g')
+SWIFT_CONTAINER_RING_CONF=$(echo $SWIFT_CONTAINER_RING_CONF | sed 's/\n//g')
+SWIFT_ACCOUNT_RING_CONF=$(echo $SWIFT_ACCOUNT_RING_CONF | sed 's/\n//g')
 
 EOF
 echo Please customize your FLAT_INTERFACE to a different network then your
