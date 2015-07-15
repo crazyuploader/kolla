@@ -1,13 +1,12 @@
 #!/bin/bash
-set -o errexit
+
+set -e
 
 CMD="/usr/bin/swift-proxy-server"
-ARGS=""
+ARGS="/etc/swift/proxy-server.conf --verbose"
 
-# Loading common functions.
-source /opt/kolla/kolla-common.sh
+. /opt/kolla/kolla-common.sh
 
-# Config-internal script exec out of this function, it does not return here.
 set_configs
 
 exec $CMD $ARGS
