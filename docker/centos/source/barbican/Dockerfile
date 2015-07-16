@@ -1,0 +1,23 @@
+FROM %%KOLLA_NAMESPACE%%/%%KOLLA_PREFIX%%base:%%KOLLA_TAG%%
+MAINTAINER Kolla Project (https://launchpad.net/kolla)
+
+COPY ./start.sh /start.sh
+
+# use the Barbican Juno version
+# setting this as environment variable also keeps pbr version checking happy
+# TODO: when the Barbican rpm from cloudkeep.io is usable,
+# switch to using that instead
+ENV PBR_VERSION 2014.2
+
+# Get and extract the Barbican tar ball
+RUN tar -xzf barbican-$PBR_VERSION.tar.gz \
+    && pip install -r barbican-$PBR_VERSION/requirements.txt \
+    && cd barbican-$PBR_VERSION && python setup.py install \
+    && mkdir -p /etc/barbican \
+    && mkdir -p /var/log/barbican \
+    && cp -r /barbican-$PBR_VERSION/etc/barbican/* /etc/barbican \
+    && pip install uwsgi \
+    && rm -rf /barbican-$PBR_VERSION \
+    && rm -rf /barbican-$PBR_VERSION.tar.gz
+
+CMD ["/start.sh"]
