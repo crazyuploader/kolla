@@ -27,7 +27,9 @@ RUN yum install -y \
     libxslt-devel \
   && yum clean all
 
-RUN pip install --upgrade pip
+RUN pip install --upgrade \
+    cachetools \
+    pip
 
 RUN mkdir -p /opt/kolla
 COPY service_hosts.sh kolla-common.sh /opt/kolla/
