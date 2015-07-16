@@ -14,6 +14,7 @@ RUN yum install -y \
     tar \
     libxml2-devel \
     libxslt-devel \
+    sqlite-devel \
   && yum clean all
 
 RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
