@@ -1,0 +1,20 @@
+FROM %%KOLLA_NAMESPACE%%/%%KOLLA_PREFIX%%base:%%KOLLA_TAG%%
+MAINTAINER Kolla Project (https://launchpad.net/kolla)
+
+COPY ./zaqar-*.tar /
+RUN ln -s /zaqar-* /zaqar
+
+RUN cd /zaqar \
+    && useradd --user-group zaqar \
+    && pip install -r requirements.txt \
+    && pip install /zaqar \
+    && mkdir /etc/zaqar /var/log/zaqar \
+    && cp -r /zaqar/etc/* /etc/zaqar/
+
+
+COPY ./start.sh /start.sh
+COPY ./check.sh /check.sh
+
+COPY config-internal.sh config-external.sh /opt/kolla/
+
+CMD ["/start.sh"]
