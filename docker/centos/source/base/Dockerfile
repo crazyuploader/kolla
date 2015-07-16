@@ -15,11 +15,14 @@ RUN yum install -y \
     crudini \
     gcc \
     git \
+    httpd \
+    httpd-mod-wsgi \
     libffi-devel \
     mariadb \
     MySQL-python \
     openssl \
     openssl-devel \
+    patch \
     python-devel \
     python-pip \
     tar \
