@@ -13,10 +13,12 @@ RUN curl https://copr.fedoraproject.org/coprs/sdake/crux/repo/epel-7/sdake-crux-
 RUN yum install -y \
     crux \
     crudini \
+    Cython \
     gcc \
     git \
     libffi-devel \
     mariadb \
+    mysql-devel \
     MySQL-python \
     openssl \
     openssl-devel \
@@ -25,9 +27,10 @@ RUN yum install -y \
     tar \
     libxml2-devel \
     libxslt-devel \
-  && yum clean all
+  && yum clean all \
 
 RUN pip install --upgrade pip
+  && pip install uwsgi
 
 RUN mkdir -p /opt/kolla
 COPY service_hosts.sh kolla-common.sh /opt/kolla/
