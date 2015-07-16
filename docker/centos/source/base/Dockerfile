@@ -13,6 +13,7 @@ RUN curl https://copr.fedoraproject.org/coprs/sdake/crux/repo/epel-7/sdake-crux-
 RUN yum install -y \
     crux \
     crudini \
+    Cython \
     gcc \
     git \
     libffi-devel \
@@ -25,6 +26,7 @@ RUN yum install -y \
     tar \
     libxml2-devel \
     libxslt-devel \
+    sqlite-devel \
   && yum clean all
 
 RUN pip install --upgrade pip
