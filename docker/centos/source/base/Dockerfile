@@ -20,6 +20,7 @@ RUN yum install -y \
     MySQL-python \
     openssl \
     openssl-devel \
+    patch \
     python-devel \
     python-pip \
     tar \
