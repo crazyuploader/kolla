@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a41bdd9_b88ca9da",
+        "filename": "tools/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-16T06:51:29Z",
+      "side": 1,
+      "message": "future print_function can be removed since you are not printing directly to stderr anymore",
+      "revId": "ef26e28e7e00fa5a445d1f1a087a9bb2aecc3f60",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_ac7a2e22",
+        "filename": "tools/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-16T06:51:29Z",
+      "side": 1,
+      "message": "instead of passing args[\u0027thread\u0027] in, you can do this evaluation before building the WorkerThread. something like:\n\n    single_threaded \u003d True if image[\u0027threads\u0027] \u003d\u003d 1 else False\n\nThen you will only have to \u0027if self.single_threaded:\u0027\n\nI only mention this since you could be doing this eval potentially thousands of times in a single image.",
+      "revId": "ef26e28e7e00fa5a445d1f1a087a9bb2aecc3f60",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_6ce18629",
+        "filename": "tools/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-16T06:51:29Z",
+      "side": 1,
+      "message": "you will want to move this logging logic into the above if statement.\n\nAlso stream[\u0027stream\u0027] and stream[\u0027\u0027errorDetail\u0027] is not guaranteed to exist. But \u0027stream\u0027 and \u0027errorDetail\u0027 may not be mutually exclusive (so the current if/elif should be two if statements now that we have proper logging).\n\nThis logging breaks because it tries to grab stream[\u0027stream\u0027] which doesn\u0027t exist and that breaks the rest of the build",
+      "revId": "ef26e28e7e00fa5a445d1f1a087a9bb2aecc3f60",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_4cc36238",
+        "filename": "tools/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-16T06:51:29Z",
+      "side": 1,
+      "message": "same comment as above",
+      "revId": "ef26e28e7e00fa5a445d1f1a087a9bb2aecc3f60",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_8cd16a25",
+        "filename": "tools/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-16T06:51:29Z",
+      "side": 1,
+      "message": "I added a question on the tox review, but wouldn\u0027t it be cleaner to have a \"tox_build\" function that just returns success or failure?\n\nI dont like this whole parsing output deal personally, especially when its all python",
+      "revId": "ef26e28e7e00fa5a445d1f1a087a9bb2aecc3f60",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
