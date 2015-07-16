@@ -10,10 +10,12 @@ RUN yum install -y \
     MySQL-python \
     openssl \
     openssl-devel \
+    openldap-devel \
     python-devel \
     tar \
     libxml2-devel \
     libxslt-devel \
+    sqlite-devel \
   && yum clean all
 
 RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
