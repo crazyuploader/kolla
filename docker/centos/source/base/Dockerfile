@@ -11,6 +11,7 @@ RUN curl https://copr.fedoraproject.org/coprs/sdake/crux/repo/epel-7/sdake-crux-
 
 # Dependencies required for building/installing source components
 RUN yum install -y \
+    bind \
     crux \
     crudini \
     gcc \
