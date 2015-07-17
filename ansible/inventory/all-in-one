@@ -6,12 +6,18 @@ localhost       ansible_connection=local
 [network]
 localhost       ansible_connection=local
 
+[support:vars]
+mgmt_iface=eth0
+
 [compute]
 localhost       ansible_connection=local
 
-
 # You can explicitly specify which hosts run each project by updating the
 # groups in the sections below. Common services are grouped together.
+
+[haproxy:children]
+support
+
 [database:children]
 support
 
@@ -21,8 +27,16 @@ support
 [keystone:children]
 support
 
+[keystone:vars]
+keystone_vip_address={{ kolla_internal_address }}
+keystone_vip_port=5000
+
 [glance:children]
 support
+
+[glance:vars]
+glance_vip_address={{ kolla_internal_address }}
+glance_vip_port=9292
 
 [nova:children]
 support

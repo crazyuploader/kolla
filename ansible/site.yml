@@ -2,7 +2,9 @@
 - hosts: database
   roles:
     - database
-  tags: database
+  tags:
+    - database
+    - vip
 
 - hosts: message-broker
   roles:
@@ -32,3 +34,8 @@
   roles:
     - neutron
   tags: neutron
+
+- hosts: haproxy
+  roles:
+    - haproxy
+  tags: haproxy
