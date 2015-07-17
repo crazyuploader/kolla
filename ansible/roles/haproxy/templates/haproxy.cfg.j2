@@ -1,0 +1,20 @@
+global
+    daemon
+
+defaults
+    mode http
+    timeout connect 5000ms
+    timeout client 50000ms
+    timeout server 50000ms
+
+{% for group, hosts in groups.iteritems() %}
+{% if hosts|length > 0 and '{}_vip_address'.format(group) in hostvars[hosts[0]].keys() %}
+
+listen {{ group }}
+    bind {{ hostvars[hosts[0]]['{}_vip_address'.format(group)] }}:{{ hostvars[hosts[0]]['{}_vip_port'.format(group)] }}
+{% for host in hosts %}
+    server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_{}'.format(mgmt_iface)]['ipv4']['address'] }}:{{ hostvars[host]['{}_vip_port'.format(group)] }} check inter 2000 rise 2 fall 5
+{% endfor %}
+
+{% endif %}
+{% endfor %}
