@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3a50d1a3_f60460c7",
+        "filename": "tools/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-19T08:01:21Z",
+      "side": 1,
+      "message": "You can call it as a function in 2.7 (2.6 even?) but the print function has no additional params like end, stdout, etc and htats probably whats breaking.\n\nBut yea, i dont think we need it with the logging module in place",
+      "parentUuid": "9a41bdd9_0278ac8e",
+      "revId": "ef26e28e7e00fa5a445d1f1a087a9bb2aecc3f60",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a41bdd9_ac7a2e22",
         "filename": "tools/build.py",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "The difference between the two over 100,000 executions appeared to be about 3 ms on my system:\n\ntimeit.timeit(\"if True \u003d\u003d 1: pass\", number\u003d100000)\n\ntimeit.timeit(\"if True: pass\", number\u003d100000)\n\nSo I\u0027m probably not going to worry about this.",
       "parentUuid": "9a41bdd9_ac7a2e22",
+      "revId": "ef26e28e7e00fa5a445d1f1a087a9bb2aecc3f60",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_d62a842c",
+        "filename": "tools/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-19T08:01:21Z",
+      "side": 1,
+      "message": "good enough for me. 100,000 is probably the most this will ever run throughout a single build.",
+      "parentUuid": "9a41bdd9_458f9ecc",
       "revId": "ef26e28e7e00fa5a445d1f1a087a9bb2aecc3f60",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -153,6 +189,24 @@
       "side": 1,
       "message": "I still like the idea of returning all the statuses, but I\u0027ll do it the more pythonic way. I was trying to get this all done, which I may not finish until next month now :/",
       "parentUuid": "9a41bdd9_8cd16a25",
+      "revId": "ef26e28e7e00fa5a445d1f1a087a9bb2aecc3f60",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_f6d22034",
+        "filename": "tools/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-19T08:01:21Z",
+      "side": 1,
+      "message": "We can return self.images which contain all the statuses and do a proper walk on the other end. Thats cool with me",
+      "parentUuid": "9a41bdd9_42731416",
       "revId": "ef26e28e7e00fa5a445d1f1a087a9bb2aecc3f60",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
