@@ -338,8 +338,6 @@ In order for each service to function, there is a minimum set of required variab
     KEYSTONE_AUTH_PROTOCOL
     MAGNUM_API_SERVICE_HOST
     MAGNUM_API_SERVICE_PORT
-    MAGNUM_KEYSTONE_PASSWORD
-    MAGNUM_KEYSTONE_USER
 
 # Magnum-base
 
@@ -392,7 +390,6 @@ In order for each service to function, there is a minimum set of required variab
     NOVA_METADATA_API_SERVICE_PORT
     USE_NAMESPACES
     VERBOSE_LOGGING
-    cfg
 
 # Neutron-base
 
@@ -542,5 +539,3 @@ In order for each service to function, there is a minimum set of required variab
     KEYSTONE_ADMIN_SERVICE_HOST
     KEYSTONE_ADMIN_TOKEN
     PUBLIC_IP
-    ZAQAR_KEYSTONE_PASSWORD
-    ZAQAR_SERVER_SERVICE_HOST
