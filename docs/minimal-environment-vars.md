@@ -306,29 +306,16 @@ In order for each service to function, there is a minimum set of required variab
     KEYSTONE_AUTH_PROTOCOL
     MAGNUM_API_SERVICE_HOST
     MAGNUM_API_SERVICE_PORT
-    MAGNUM_KEYSTONE_PASSWORD
-    MAGNUM_KEYSTONE_USER
 
 # Magnum-base
 
     ADMIN_TENANT_NAME
     DEBUG_LOGGING
-    KEYSTONE_AUTH_PROTOCOL
-    KEYSTONE_PUBLIC_SERVICE_HOST
-    KEYSTONE_PUBLIC_SERVICE_PORT
-    MAGNUM_DB_NAME
-    MAGNUM_DB_PASSWORD
-    MAGNUM_DB_USER
-    MAGNUM_KEYSTONE_PASSWORD
-    MAGNUM_KEYSTONE_USER
-    RABBITMQ_SERVICE_HOST
-    VERBOSE_LOGGING
 
 # Magnum-conductor
 
     MAGNUM_DB_NAME
     MAGNUM_DB_PASSWORD
-    MAGNUM_DB_USER
 
 # Mariadb
 
@@ -368,8 +355,6 @@ In order for each service to function, there is a minimum set of required variab
 # Neutron-linuxbridge-agent
 
     NEUTRON_FLAT_NETWORK_INTERFACE
-    NEUTRON_FLAT_NETWORK_NAME
-    PUBLIC_IP
 
 # Neutron-openvswitch-agent
 
@@ -505,5 +490,3 @@ In order for each service to function, there is a minimum set of required variab
     KEYSTONE_ADMIN_SERVICE_HOST
     KEYSTONE_ADMIN_TOKEN
     PUBLIC_IP
-    ZAQAR_KEYSTONE_PASSWORD
-    ZAQAR_SERVER_SERVICE_HOST
