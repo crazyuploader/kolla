@@ -7,8 +7,11 @@ set -e
 
 fail_unless_db
 
-check_required_vars MARIADB_SERVICE_HOST DB_ROOT_PASSWORD \
-                    CINDER_DB_NAME CINDER_DB_USER CINDER_DB_PASSWORD \
+check_required_vars MARIADB_SERVICE_HOST \
+                    DB_ROOT_PASSWORD \
+                    CINDER_DB_NAME \
+                    CINDER_DB_USER \
+                    CINDER_DB_PASSWORD \
                     INIT_CINDER_DB
 
 cfg=/etc/cinder/cinder.conf

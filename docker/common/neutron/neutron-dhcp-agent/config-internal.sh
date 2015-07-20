@@ -13,9 +13,14 @@ set -e
 
 mkdir -p $(dirname $DNSMASQ_CONFIG_FILE)
 
-check_required_vars VERBOSE_LOGGING DEBUG_LOGGING MECHANISM_DRIVERS \
-                    DHCP_DRIVER USE_NAMESPACES DELETE_NAMESPACES \
-                    NEUTRON_LOG_DIR DNSMASQ_CONFIG_FILE \
+check_required_vars VERBOSE_LOGGING \
+                    DEBUG_LOGGING \
+                    MECHANISM_DRIVERS \
+                    DHCP_DRIVER \
+                    USE_NAMESPACES \
+                    DELETE_NAMESPACES \
+                    NEUTRON_LOG_DIR \
+                    DNSMASQ_CONFIG_FILE
 
 cfg=/etc/neutron/dhcp_agent.ini
 neutron_conf=/etc/neutron/neutron.conf
