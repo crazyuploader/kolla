@@ -3,7 +3,9 @@ set -e
 
 . /opt/kolla/kolla-common.sh
 
-check_required_vars DESIGNATE_MASTERNS DESIGNATE_SLAVENS DESIGNATE_BIND9_RNDC_KEY \
+check_required_vars DESIGNATE_MASTERNS \
+                    DESIGNATE_SLAVENS \
+                    DESIGNATE_BIND9_RNDC_KEY \
                     DESIGNATE_ALLOW_RECURSION
 
 NAMEDCFG=/etc/named.conf

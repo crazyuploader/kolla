@@ -6,9 +6,12 @@ set -e
 . /opt/kolla/config-cinder.sh
 . /opt/kolla/volume-group-create.sh
 
-check_required_vars CINDER_VOLUME_API_LISTEN ISCSI_HELPER ISCSI_IP_ADDRESS \
-                    CINDER_VOLUME_GROUP CINDER_LVM_LO_VOLUME_SIZE \
-                    CINDER_VOLUME_BACKEND_NAME CINDER_VOLUME_DRIVER \
+check_required_vars CINDER_VOLUME_API_LISTEN \
+                    ISCSI_HELPER ISCSI_IP_ADDRESS \
+                    CINDER_VOLUME_GROUP \
+                    CINDER_LVM_LO_VOLUME_SIZE \
+                    CINDER_VOLUME_BACKEND_NAME \
+                    CINDER_VOLUME_DRIVER \
                     CINDER_ENABLED_BACKEND
 
 cfg=/etc/cinder/cinder.conf
