@@ -4,7 +4,9 @@ set -e
 
 . /opt/kolla/config-nova.sh
 
-check_required_vars NOVA_DB_NAME NOVA_DB_USER NOVA_DB_PASSWORD \
+check_required_vars NOVA_DB_NAME \
+                    NOVA_DB_USER \
+                    NOVA_DB_PASSWORD \
                     INIT_NOVA_DB
 fail_unless_db
 

@@ -8,7 +8,8 @@ set -e
 : ${NEUTRON_FLAT_NETWORK_NAME:=physnet1}
 : ${NEUTRON_FLAT_NETWORK_INTERFACE:=eth1}
 
-check_required_vars PUBLIC_IP NEUTRON_FLAT_NETWORK_NAME \
+check_required_vars PUBLIC_IP \
+                    NEUTRON_FLAT_NETWORK_NAME \
                     NEUTRON_FLAT_NETWORK_INTERFACE
 
 cfg=/etc/neutron/plugins/ml2/ml2_conf.ini
