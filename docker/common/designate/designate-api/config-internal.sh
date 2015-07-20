@@ -6,10 +6,14 @@ set -e
 
 CONF=/etc/designate/designate.conf
 
-check_required_vars KEYSTONE_ADMIN_TOKEN KEYSTONE_ADMIN_SERVICE_HOST \
-                    DESIGNATE_KEYSTONE_USER DESIGNATE_KEYSTONE_PASSWORD \
-                    KEYSTONE_AUTH_PROTOCOL ADMIN_TENANT_NAME \
-                    DESIGNATE_API_SERVICE_HOST DESIGNATE_API_SERVICE_PORT \
+check_required_vars KEYSTONE_ADMIN_TOKEN \
+                    KEYSTONE_ADMIN_SERVICE_HOST \
+                    DESIGNATE_KEYSTONE_USER \
+                    DESIGNATE_KEYSTONE_PASSWORD \
+                    KEYSTONE_AUTH_PROTOCOL \
+                    ADMIN_TENANT_NAME \
+                    DESIGNATE_API_SERVICE_HOST \
+                    DESIGNATE_API_SERVICE_PORT \
                     KEYSTONE_ADMIN_SERVICE_PORT
 
 export SERVICE_TOKEN="${KEYSTONE_ADMIN_TOKEN}"

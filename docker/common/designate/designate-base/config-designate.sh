@@ -4,14 +4,23 @@ set -e
 
 . /opt/kolla/kolla-common.sh
 
-check_required_vars DESIGNATE_DB_PASSWORD DESIGNATE_KEYSTONE_PASSWORD \
-                    KEYSTONE_PUBLIC_SERVICE_HOST RABBITMQ_SERVICE_HOST \
-                    DESIGNATE_BIND9_RNDC_KEY DESIGNATE_BACKEND \
-                    KEYSTONE_PUBLIC_SERVICE_PORT DESIGNATE_KEYSTONE_USER \
-                    RABBIT_USERID RABBIT_PASSWORD DESIGNATE_DB_USER \
-                    DESIGNATE_DB_NAME KEYSTONE_AUTH_PROTOCOL \
-                    KEYSTONE_ADMIN_SERVICE_HOST KEYSTONE_ADMIN_SERVICE_PORT \
-                    DEBUG_LOGGING DESIGNATE_POOLMAN_POOLID
+check_required_vars DESIGNATE_DB_PASSWORD \
+                    DESIGNATE_KEYSTONE_PASSWORD \
+                    KEYSTONE_PUBLIC_SERVICE_HOST \
+                    RABBITMQ_SERVICE_HOST \
+                    DESIGNATE_BIND9_RNDC_KEY \
+                    DESIGNATE_BACKEND \
+                    KEYSTONE_PUBLIC_SERVICE_PORT \
+                    DESIGNATE_KEYSTONE_USER \
+                    RABBIT_USERID \
+                    RABBIT_PASSWORD \
+                    DESIGNATE_DB_USER \
+                    DESIGNATE_DB_NAME \
+                    KEYSTONE_AUTH_PROTOCOL \
+                    KEYSTONE_ADMIN_SERVICE_HOST \
+                    KEYSTONE_ADMIN_SERVICE_PORT \
+                    DEBUG_LOGGING \
+                    DESIGNATE_POOLMAN_POOLID
 
 fail_unless_db
 dump_vars
