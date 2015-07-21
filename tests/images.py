@@ -22,16 +22,16 @@ LOG = logging.getLogger(__name__)
 
 
 class ImagesTest(base.BaseTestCase):
-
     def setUp(self):
         super(ImagesTest, self).setUp()
         self.useFixture(log_fixture.SetLogLevel([__name__],
                                                 logging.logging.INFO))
 
-    def test_builds(self):
+    def build(self, prefix):
         proc = Popen(['tools/build-all-docker-images',
                       '--testmode',
-                      '--retry 3'],
+                      '--retry 3',
+                      '--prefix {}'.format(prefix)],
                      stdout=PIPE, stderr=STDOUT, bufsize=1)
         with proc.stdout:
             for line in iter(proc.stdout.readline, b''):
