@@ -14,4 +14,7 @@ RUN yum install -y \
     && rpm -e openstack-designate-api \
     && mv /tmp/policy.json /etc/designate/
 
+# Workaround for tooz dependency
+RUN pip install tooz
+
 COPY config-designate.sh /opt/kolla/config-designate.sh
