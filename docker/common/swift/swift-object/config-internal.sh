@@ -1,11 +1,5 @@
 #!/bin/bash
 
-: ${SWIFT_DB_USER:=swift}
-: ${SWIFT_DB_NAME:=swift}
-: ${KEYSTONE_AUTH_PROTOCOL:=http}
-: ${SWIFT_KEYSTONE_USER:=swift}
-: ${ADMIN_TENANT_NAME:=admin}
-
 check_required_vars KEYSTONE_ADMIN_TOKEN \
                     KEYSTONE_ADMIN_SERVICE_HOST \
                     SWIFT_ADMIN_PASSWORD
