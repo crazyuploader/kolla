@@ -7,6 +7,9 @@ RUN yum install -y \
     bind \
     && yum clean all
 
+# Workaround for tooz dependency
+RUN pip install tooz
+
 COPY start.sh /start.sh
 COPY config-internal.sh config-external.sh /opt/kolla/
 
