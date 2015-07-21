@@ -5,10 +5,6 @@ set -e
 . /opt/kolla/config-neutron.sh
 . /opt/kolla/config-sudoers.sh
 
-: ${KEYSTONE_REGION:=RegionOne}
-: ${ENDPOINT_TYPE:=adminURL}
-: ${NEUTRON_SHARED_SECRET:=sharedsecret}
-
 check_required_vars VERBOSE_LOGGING \
                     DEBUG_LOGGING \
                     KEYSTONE_AUTH_PROTOCOL \
