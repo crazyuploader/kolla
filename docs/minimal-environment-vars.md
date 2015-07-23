@@ -467,11 +467,18 @@ In order for each service to function, there is a minimum set of required variab
 
 # Ovs-db-server
 
-    None
+    OVS
+    OVS_DB_FILE
+    OVS_LOG_FILE
+    OVS_UNIXSOCK_DIR
+    UNIXSOCK
 
 # Ovs-vswitchd
 
-    None
+    OVS
+    OVS_LOG_FILE
+    OVS_UNIXSOCK_DIR
+    UNIXSOC
 
 # Rabbitmq
 
