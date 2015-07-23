@@ -1,19 +1,25 @@
 FROM centos
 MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
+# Set up repositories
+RUN yum install -y epel-release && yum clean all
+
 # Dependencies required for building/installing source components
 RUN yum install -y \
     gcc \
     git \
     libffi-devel \
+    libxml2-devel \
+    libxslt-devel \
     mariadb \
+    mysql-devel \
     MySQL-python \
     openssl \
     openssl-devel \
+    postgresql-devel \
     python-devel \
+    python-oslo-policy \
     tar \
-    libxml2-devel \
-    libxslt-devel \
   && yum clean all
 
 RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
