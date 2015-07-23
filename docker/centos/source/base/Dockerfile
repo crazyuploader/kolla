@@ -1,8 +1,13 @@
 FROM centos
 MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
+# This repository provides crux which permits idempotent operation of RDO
+RUN curl https://copr.fedoraproject.org/coprs/sdake/crux/repo/epel-7/sdake-crux-epel-7.repo -o \
+    /etc/yum.repos.d/sdake-crux-epel-7.repo
+
 # Dependencies required for building/installing source components
 RUN yum install -y \
+    crux \
     epel-release \
     gcc \
     git \
@@ -27,7 +32,6 @@ RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
 RUN pip install --upgrade \
     cachetools \
     crudini \
-    crux \
     pip \
     tox
 
