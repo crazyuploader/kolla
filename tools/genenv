@@ -250,6 +250,12 @@ CEILOMETER_DB_PASSWORD=password
 CEILOMETER_DB_USER=ceilometer
 CEILOMETER_KEYSTONE_USER=ceilometer
 
+#OpenVSwitch
+OVS_LOG_FILE="/var/log/openvswitch/ovsdb-server.log"
+OVS_DB_FILE="/etc/openvswitch/conf.db"
+OVS_UNIXSOCK_DIR="/var/run/openvswitch"
+OVS_UNIXSOCK="${OVS_UNIXSOCK_DIR}/db.sock"
+
 # this should use the keystone admin port
 # https://bugs.launchpad.net/kolla/+bug/1469209
 cat > ./openrc <<EOF
@@ -426,6 +432,10 @@ CEILOMETER_DB_NAME=$CEILOMETER_DB_NAME
 CEILOMETER_DB_PASSWORD=$CEILOMETER_DB_PASSWORD
 CEILOMETER_DB_USER=$CEILOMETER_DB_USER
 CEILOMETER_KEYSTONE_USER=$CEILOMETER_KEYSTONE_USER
+OVS_LOG_FILE=$OVS_LOG_FILE
+OVS_DB_FILE=$OVS_DB_FILE
+OVS_UNIXSOCK_DIR=$OVS_UNIXSOCK_DIR
+OVS_UNIXSOCK=$OVS_UNIXSOCK
 
 EOF
 echo Please customize your FLAT_INTERFACE to a different network then your
