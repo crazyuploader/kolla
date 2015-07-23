@@ -30,6 +30,7 @@
     container_image: "{{ docker_neutron_openvswitch_agent_image_full }}"
     container_name: "neutron_openvswitch_agent"
     container_privileged: "True"
+    container_tty: "True"
     container_volumes:
       - "/run:/run"
       - "{{ node_config_directory }}/neutron-openvswitch-agent/:/opt/kolla/neutron-openvswitch-agent/:ro"
@@ -43,6 +44,7 @@
     container_image: "{{ docker_neutron_agents_image_full }}"
     container_name: "neutron_agents"
     container_privileged: "True"
+    container_tty: "True"
     container_volumes:
       - "{{ node_config_directory }}/neutron-agents/:/opt/kolla/neutron-agents/:ro"
   when: inventory_hostname in groups['neutron-agents']
