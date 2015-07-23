@@ -7,4 +7,6 @@ RUN yum -y install openstack-neutron \
                    openvswitch \
                    && yum clean all
 
+COPY debug.filters dhcp.filters ebtables.filters ipset-firewall.filters iptables-firewall.filters /etc/neutron/rootwrap.d/
+
 COPY config-neutron.sh config-sudoers.sh /opt/kolla/
