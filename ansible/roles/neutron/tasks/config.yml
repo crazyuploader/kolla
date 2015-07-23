@@ -69,6 +69,6 @@
     config_template_dest:
       - "{{ node_templates_directory }}/{{ service_name }}/ml2_conf.ini_minimal"
       - "{{ node_templates_directory }}/{{ service_name }}/ml2_conf.ini_augment"
-    config_dest: "{{ node_config_directory }}/ml2_conf.ini"
+    config_dest: "{{ node_config_directory }}/{{ service_name }}/ml2_conf.ini"
   when: inventory_hostname in groups['neutron-agents'] or
         inventory_hostname in groups['compute']
