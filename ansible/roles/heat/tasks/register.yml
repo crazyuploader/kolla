@@ -1,0 +1,21 @@
+---
+- name: Creating the Heat service and endpoint
+  kolla_keystone_service:
+    service_name: "heat"
+    service_type: "orchestration"
+    description: "Openstack Image"
+    endpoint_region: "{{ openstack_region_name }}"
+    admin_url: "http://{{ kolla_internal_address }}:{{ heat_api_port }}/v1/%(tenant_id)s"
+    internal_url: "http://{{ kolla_internal_address }}:{{ heat_api_port }}/v1/%(tenant_id)s"
+    public_url: "http://{{ kolla_external_address }}:{{ heat_api_port }}/v1/%(tenant_id)s"
+    auth: "{{ openstack_auth_v2 }}"
+    region_name: "{{ openstack_region_name }}"
+
+- name: Creating the Heat project, user, and role
+  kolla_keystone_user:
+    project: "service"
+    user: "heat"
+    password: "{{ heat_keystone_password }}"
+    role: "admin"
+    auth: "{{ openstack_auth_v2 }}"
+    region_name: "{{ openstack_region_name }}"
