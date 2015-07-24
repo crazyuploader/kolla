@@ -1,0 +1,50 @@
+---
+project_name: "heat"
+
+####################
+# Database
+####################
+heat_database_name: "heat"
+heat_database_user: "heat"
+heat_database_address: "{{ kolla_internal_address }}"
+
+# Do not override "service_*" variables
+service_database_name: "{{ heat_database_name }}"
+service_database_user: "{{ heat_database_user }}"
+service_database_password: "{{ heat_database_password }}"
+
+
+####################
+# Docker
+####################
+docker_heat_registry: "{{ docker_registry ~ '/' if docker_registry else '' }}"
+docker_heat_namespace: "{{ docker_namespace }}"
+kolla_heat_base_distro: "{{ kolla_base_distro }}"
+kolla_heat_install_type: "{{ kolla_install_type }}"
+kolla_heat_engine_container_name: "heat-engine"
+kolla_heat_api_container_name: "heat-api"
+kolla_heat_api_cfn_container_name: "heat-api-cfn"
+
+docker_heat_engine_image: "{{ docker_heat_registry }}{{ docker_heat_namespace }}/{{ kolla_heat_base_distro }}-{{ kolla_heat_install_type }}-{{ kolla_heat_engine_container_name }}"
+docker_heat_engine_tag: "{{ openstack_release }}"
+docker_heat_engine_image_full: "{{ docker_heat_engine_image }}:{{ docker_heat_engine_tag }}"
+
+docker_heat_api_image: "{{ docker_heat_registry }}{{ docker_heat_namespace }}/{{ kolla_heat_base_distro }}-{{ kolla_heat_install_type }}-{{ kolla_heat_api_container_name }}"
+docker_heat_api_tag: "{{ openstack_release }}"
+docker_heat_api_image_full: "{{ docker_heat_api_image }}:{{ docker_heat_api_tag }}"
+
+docker_heat_api_cfn_image: "{{ docker_heat_registry }}{{ docker_heat_namespace }}/{{ kolla_heat_base_distro }}-{{ kolla_heat_install_type }}-{{ kolla_heat_api_cfn_container_name }}"
+docker_heat_api_cfn_tag: "{{ openstack_release }}"
+docker_heat_api_cfn_image_full: "{{ docker_heat_api_cfn_image }}:{{ docker_heat_api_cfn_tag }}"
+
+
+####################
+# Openstack
+####################
+heat_public_address: "{{ kolla_external_address }}"
+heat_internal_address: "{{ kolla_internal_address }}"
+
+heat_logging_verbose: "{{ openstack_logging_verbose }}"
+heat_logging_debug: "{{ openstack_logging_debug }}"
+
+heat_keystone_user: "heat"
