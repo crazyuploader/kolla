@@ -38,3 +38,7 @@
   roles:
     - neutron
   tags: neutron
+
+- hosts: [heat-api, heat-api-cfn, heat-engine]
+  roles:
+    - { role: heat, tags: heat, when: enable_heat | bool }

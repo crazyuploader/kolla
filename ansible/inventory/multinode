@@ -12,7 +12,6 @@ support03       ansible_ssh_user=sam
 [compute]
 compute01
 
-
 # You can explicitly specify which hosts run each project by updating the
 # groups in the sections below. Common services are grouped together.
 [haproxy:children]
@@ -33,6 +32,11 @@ support
 [nova:children]
 support
 
+[neutron:children]
+network
+
+[heat:children]
+support
 
 # Additional control implemented here. These groups allow you to control which
 # services run on which hosts at a per-service level.
@@ -56,3 +60,20 @@ nova
 
 [nova-scheduler:children]
 nova
+
+# Neutron
+[neutron-server:children]
+neutron
+
+[neutron-agents:children]
+neutron
+
+# Heat
+[heat-api:children]
+heat
+
+[heat-api-cfn:children]
+heat
+
+[heat-engine:children]
+heat
