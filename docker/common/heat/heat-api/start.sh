@@ -10,4 +10,17 @@ source /opt/kolla/kolla-common.sh
 # Config-internal script exec out of this function, it does not return here.
 set_configs
 
+# Bootstrap and exit if KOLLA_BOOTSTRAP variable is set. This catches all cases
+# of the KOLLA_BOOTSTRAP variable being set, including empty.
+if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
+    # TODO(SamYaple) make this run externally when ansible modules support it
+    heat-keystone-setup-domain \
+        --stack-user-domain-name heat_user_domain \
+        --stack-domain-admin heat_domain_admin \
+        --stack-domain-admin-password "${HEAT_DOMAIN_ADMIN_PASSWORD}"
+
+    su -s /bin/sh -c "heat-manage db_sync" heat
+    exit 0
+fi
+
 exec $CMD $ARGS
