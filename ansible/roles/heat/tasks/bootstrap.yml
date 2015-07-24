@@ -1,0 +1,15 @@
+---
+- include: ../../bootstrap.yml
+  vars:
+    container_detach: False
+    container_environment:
+      KOLLA_BOOTSTRAP:
+      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      HEAT_DOMAIN_ADMIN_PASSWORD: "{{ heat_domain_admin_password }}"
+      OS_SERVICE_TOKEN: "{{ keystone_admin_token }}"
+      OS_SERVICE_ENDPOINT: "http://{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}:{{ keystone_admin_port }}/v2.0"
+    container_image: "{{ docker_heat_api_image_full }}"
+    container_name: "bootstrap_heat_api"
+    container_restart_policy: "no"
+    container_volumes:
+      - "{{ node_config_directory }}/heat-api/:/opt/kolla/heat-api/:ro"
