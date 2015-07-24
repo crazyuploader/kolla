@@ -26,3 +26,7 @@
 - hosts: [neutron-server, neutron-agents, compute]
   roles:
     - { role: neutron, tags: neutron, when: enable_neutron | bool }
+
+- hosts: [heat-api, heat-api-cfn, heat-engine]
+  roles:
+    - { role: heat, tags: heat, when: enable_heat | bool }
