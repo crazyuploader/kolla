@@ -192,3 +192,10 @@ set_configs() {
             ;;
     esac
 }
+
+# Check Linux distribution that container runs
+check_distribution() {
+    local distribution=$1
+    awk -F= "BEGIN { status = 1; } /^NAME=(\")?$distribution(\")?/ { status = 0; } END { exit status; }" /etc/os-release
+    return $!
+}
