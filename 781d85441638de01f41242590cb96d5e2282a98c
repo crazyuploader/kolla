@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "3a50d1a3_b13f7f24",
+        "filename": "docker/common/openvswitch/ovs-db-server/config-internal.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-07-25T20:15:51Z",
+      "side": 1,
+      "message": "I realy see no added value in having a variable set with some folder and a variable set with it\u0027s value set to that folder+the sock file.\n\nCant you do something like\nOVS_UNIXSOCKET\u003d/bla/bla.sock\nmkdir -p $(dirname $OVS_UNIXSOCKET)",
+      "revId": "781d85441638de01f41242590cb96d5e2282a98c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a50d1a3_03f8947b",
         "filename": "docker/common/openvswitch/ovs-vswitchd/config-internal.sh",
         "patchSetId": 3
@@ -30,6 +47,41 @@
       "writtenOn": "2015-07-24T12:04:24Z",
       "side": 1,
       "message": "remove the log from being required",
+      "revId": "781d85441638de01f41242590cb96d5e2282a98c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_f1e667e7",
+        "filename": "docker/common/openvswitch/ovs-vswitchd/config-internal.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-07-25T20:15:51Z",
+      "side": 1,
+      "message": "yep, since if it would be required it would have to be set to something other than empty (\"\"). Not what we want, so LOG_FILE stuff is supposed to not be in check)required_vars. Though on the other hand, there is a -vfile:info used in startup. Will that fail if --log-file is set to nothing?",
+      "parentUuid": "3a50d1a3_03f8947b",
+      "revId": "781d85441638de01f41242590cb96d5e2282a98c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_51071b81",
+        "filename": "docs/integration-guide.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-07-25T20:15:51Z",
+      "side": 1,
+      "message": "could you please list these in alphabetical order :)",
       "revId": "781d85441638de01f41242590cb96d5e2282a98c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
