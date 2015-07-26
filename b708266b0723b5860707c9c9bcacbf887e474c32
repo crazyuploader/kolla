@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "3a50d1a3_c5dda571",
+        "filename": "docker/common/base/kolla-common.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-26T08:24:14Z",
+      "side": 1,
+      "message": "I would agree that egrep/grep would be more readible. Not as many people have a passion of awk the way we do.\n\nI won\u0027t -1 for this though",
+      "revId": "b708266b0723b5860707c9c9bcacbf887e474c32",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a50d1a3_d177ab39",
         "filename": "docker/common/mariadb-app/config-mysql.sh",
         "patchSetId": 1
@@ -30,6 +47,24 @@
       "writtenOn": "2015-07-25T20:02:38Z",
       "side": 1,
       "message": "ah, ok. So in this case I\u0027d rather see a more meaningfull name is used with a logical yes or no answer. Something like:\n\n is_distribution($distro)\n\nI find check_bla just vague, in general.",
+      "revId": "b708266b0723b5860707c9c9bcacbf887e474c32",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_65ecd129",
+        "filename": "docker/common/mariadb-app/config-mysql.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-26T08:24:14Z",
+      "side": 1,
+      "message": "I would agree this check should be named is_distribution rather than check_distribution.",
+      "parentUuid": "3a50d1a3_d177ab39",
       "revId": "b708266b0723b5860707c9c9bcacbf887e474c32",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "3a50d1a3_c5960594",
+        "filename": "docker/common/mariadb-app/config-mysql.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-26T08:24:14Z",
+      "side": 1,
+      "message": "This is to wipe the file, not ensure it exists.\n\nThat being said I believe the more traditional approach is\n\n    `: \u003e $server_cnf`\n\nI won\u0027t -1 for this though",
+      "parentUuid": "3a50d1a3_91712347",
+      "revId": "b708266b0723b5860707c9c9bcacbf887e474c32",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a50d1a3_5192bb4c",
         "filename": "docker/ubuntu/binary/mariadb/mariadb-app/Dockerfile",
         "patchSetId": 1
@@ -64,6 +117,23 @@
       "writtenOn": "2015-07-25T20:02:38Z",
       "side": 1,
       "message": "is that ENV from base not needed here? (perhaps because its already in the base pull?)",
+      "revId": "b708266b0723b5860707c9c9bcacbf887e474c32",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_25f6c9f9",
+        "filename": "docker/ubuntu/binary/mariadb/mariadb-app/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-26T08:24:14Z",
+      "side": 1,
+      "message": "we should not be installing from mariadb mirrors. The mariadb package is in Ubuntu upstream. The only time we need to install from mariadb mirrors is if we want wsrep/galera support and that is done in the galera container currently.",
       "revId": "b708266b0723b5860707c9c9bcacbf887e474c32",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
