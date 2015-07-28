@@ -23,27 +23,27 @@ kolla_neutron_base_distro: "{{ kolla_base_distro }}"
 kolla_neutron_install_type: "{{ kolla_install_type }}"
 
 kolla_neutron_server_container_name: "neutron-server"
-docker_neutron_server_image: "{{ docker_neutron_registry }}{{ docker_neutron_namespace }}/{{ kolla_neutron_base_distro }}-{{ kolla_neutron_install_type }}-{{ kolla_neutron_server_container_name }}"
+docker_neutron_server_image: "{{ docker_neutron_registry }}/{{ docker_neutron_namespace }}/{{ kolla_neutron_base_distro }}-{{ kolla_neutron_install_type }}-{{ kolla_neutron_server_container_name }}"
 docker_neutron_server_tag: "{{ openstack_release }}"
 docker_neutron_server_image_full: "{{ docker_neutron_server_image }}:{{ docker_neutron_server_tag }}"
 
 kolla_neutron_agents_container_name: "neutron-agents"
-docker_neutron_agents_image: "{{ docker_neutron_registry }}{{ docker_neutron_namespace }}/{{ kolla_neutron_base_distro }}-{{ kolla_neutron_install_type }}-{{ kolla_neutron_agents_container_name }}"
+docker_neutron_agents_image: "{{ docker_neutron_registry }}/{{ docker_neutron_namespace }}/{{ kolla_neutron_base_distro }}-{{ kolla_neutron_install_type }}-{{ kolla_neutron_agents_container_name }}"
 docker_neutron_agents_tag: "{{ openstack_release }}"
 docker_neutron_agents_image_full: "{{ docker_neutron_agents_image }}:{{ docker_neutron_agents_tag }}"
 
 kolla_neutron_openvswitch_agent_container_name: "neutron-openvswitch-agent"
-docker_neutron_openvswitch_agent_image: "{{ docker_neutron_registry }}{{ docker_neutron_namespace }}/{{ kolla_neutron_base_distro }}-{{ kolla_neutron_install_type }}-{{ kolla_neutron_openvswitch_agent_container_name }}"
+docker_neutron_openvswitch_agent_image: "{{ docker_neutron_registry }}/{{ docker_neutron_namespace }}/{{ kolla_neutron_base_distro }}-{{ kolla_neutron_install_type }}-{{ kolla_neutron_openvswitch_agent_container_name }}"
 docker_neutron_openvswitch_agent_tag: "{{ openstack_release }}"
 docker_neutron_openvswitch_agent_image_full: "{{ docker_neutron_openvswitch_agent_image }}:{{ docker_neutron_openvswitch_agent_tag }}"
 
 kolla_openvswitch_db_container_name: "ovs-db-server"
-docker_openvswitch_db_image: "{{ docker_neutron_registry }}{{ docker_neutron_namespace }}/{{ kolla_neutron_base_distro }}-{{ kolla_neutron_install_type }}-{{ kolla_openvswitch_db_container_name }}"
+docker_openvswitch_db_image: "{{ docker_neutron_registry }}/{{ docker_neutron_namespace }}/{{ kolla_neutron_base_distro }}-{{ kolla_neutron_install_type }}-{{ kolla_openvswitch_db_container_name }}"
 docker_openvswitch_db_tag: "{{ openstack_release }}"
 docker_openvswitch_db_image_full: "{{ docker_openvswitch_db_image }}:{{ docker_openvswitch_db_tag }}"
 
 kolla_openvswitch_vswitchd_container_name: "ovs-vswitchd"
-docker_openvswitch_vswitchd_image: "{{ docker_neutron_registry }}{{ docker_neutron_namespace }}/{{ kolla_neutron_base_distro }}-{{ kolla_neutron_install_type }}-{{ kolla_openvswitch_vswitchd_container_name }}"
+docker_openvswitch_vswitchd_image: "{{ docker_neutron_registry }}/{{ docker_neutron_namespace }}/{{ kolla_neutron_base_distro }}-{{ kolla_neutron_install_type }}-{{ kolla_openvswitch_vswitchd_container_name }}"
 docker_openvswitch_vswitchd_tag: "{{ openstack_release }}"
 docker_openvswitch_vswitchd_image_full: "{{ docker_openvswitch_vswitchd_image }}:{{ docker_openvswitch_vswitchd_tag }}"
 

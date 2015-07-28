@@ -23,7 +23,7 @@ kolla_keystone_base_distro: "{{ kolla_base_distro }}"
 kolla_keystone_install_type: "{{ kolla_install_type }}"
 kolla_keystone_container_name: "keystone"
 
-docker_keystone_image: "{{ docker_keystone_registry }}{{ docker_keystone_namespace }}/{{ kolla_keystone_base_distro }}-{{ kolla_keystone_install_type }}-{{ kolla_keystone_container_name }}"
+docker_keystone_image: "{{ docker_keystone_registry }}/{{ docker_keystone_namespace }}/{{ kolla_keystone_base_distro }}-{{ kolla_keystone_install_type }}-{{ kolla_keystone_container_name }}"
 docker_keystone_tag: "{{ openstack_release }}"
 docker_keystone_image_full: "{{ docker_keystone_image }}:{{ docker_keystone_tag }}"
 
