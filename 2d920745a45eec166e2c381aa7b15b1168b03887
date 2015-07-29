@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a50d1a3_1ebc9eda",
+        "filename": "ansible/inventory/multinode",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-29T16:12:31Z",
+      "side": 1,
+      "message": "Short answer: No, haproxy does not need to run on all \u0027support\u0027 nodes.\n\nLong answer: This inventory file is the mechanism that allows you to manage what services run on what hosts.\n\nBy default we have a \u0027support\u0027 group (soon to be renamed \u0027control\u0027) that runes the controller-type services. We will run all controller-type services on all \u0027support\u0027 nodes by default, however this file is entirely in the users control. If you want to have haproxy run on 2 nodes or 20 nodes you can do that without any need for patches upstream.",
+      "parentUuid": "3a50d1a3_36fc3371",
+      "revId": "2d920745a45eec166e2c381aa7b15b1168b03887",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a50d1a3_5610dfff",
         "filename": "ansible/roles/haproxy/templates/haproxy.cfg.j2",
         "patchSetId": 9
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-29T10:50:04Z",
       "side": 1,
       "message": "I have not  seen a rabbitmq cluster behind haproxy. Openstack services can take a comma seperated list of rabbitmq hosts",
+      "revId": "2d920745a45eec166e2c381aa7b15b1168b03887",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_bef56a83",
+        "filename": "ansible/roles/haproxy/templates/haproxy.cfg.j2",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-29T16:12:31Z",
+      "side": 1,
+      "message": "Hello,\n\nYes I am aware that you can specify rabbit_hosts in the OpenStack config files. There are some caveats with doing that that I would like to discuss with Kolla in a weekly meeting (or perhaps at the mic-cycle if there is time). In the end I believe we will probably use the rabbit_hosts line rather than HAProxy.\n\nBut for the record, running rabbitmq like this does have its advantages. Those positives may not out-wiegh the negatives though.",
+      "parentUuid": "3a50d1a3_5610dfff",
       "revId": "2d920745a45eec166e2c381aa7b15b1168b03887",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
