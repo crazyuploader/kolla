@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a50d1a3_c7fe31ae",
+        "filename": "docker/common/keepalived/config-external.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-30T16:20:15Z",
+      "side": 1,
+      "message": "this will be fine from a functional standpoint. We have to rewrite all the config-external.sh scripts anyway. They are inconsistent and unmanageable.\n\nAnd ugly",
+      "parentUuid": "3a50d1a3_0bc7bb98",
+      "revId": "4659dd3789ae878067650486bac4801d836c5300",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a50d1a3_7da82178",
         "filename": "docker/common/keepalived/config-internal.sh",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-30T10:14:14Z",
       "side": 1,
       "message": "Shouldn\u0027t you let start.sh run keepalived?",
+      "revId": "4659dd3789ae878067650486bac4801d836c5300",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_873a6997",
+        "filename": "docker/common/keepalived/config-internal.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-07-30T16:20:15Z",
+      "side": 1,
+      "message": "We dont have any overlap in any of the start.sh like this. We exec on config-internal.sh and never return to start.sh\n\nThis is the same across all the projects as was agreed to in the original spec for the different config types\n\nIf you feel this is an issue it should be a bug and not addressed in only this patch because it is project-wide",
+      "parentUuid": "3a50d1a3_7da82178",
       "revId": "4659dd3789ae878067650486bac4801d836c5300",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
