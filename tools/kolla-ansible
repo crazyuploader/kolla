@@ -1,0 +1,46 @@
+#!/bin/bash
+#
+# This script can be used to interact with kolla.
+
+# Move to top level directory
+REAL_PATH=$(python -c "import os,sys;print os.path.realpath('$0')")
+cd "$(dirname "$REAL_PATH")/.."
+
+function process_cmd {
+    echo "$ACTION : $CMD"
+    $CMD
+    if [[ $? -ne 0 ]]; then
+        echo "Command failed $CMD"
+        exit 1
+    fi
+}
+
+function usage {
+    cat <<EOF
+Usage: $0 COMMAND
+
+Commands:
+    deploy  Deploy and start all kolla containers
+EOF
+}
+
+case "$1" in
+
+(deploy)
+            INVENTORY="ansible/inventory/all-in-one"
+            if [[ -n $2 ]]; then
+                INVENTORY="ansible/inventory/$2"
+            fi
+            PLAYBOOK="ansible/site.yml"
+            if [[ -n $3 ]]; then
+                PLAYBOOK="ansible/$3"
+            fi
+            ACTION="Deploying Playbook"
+            CMD="ansible-playbook -i $INVENTORY -e @/etc/kolla/defaults.yml -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml $PLAYBOOK"
+            process_cmd
+            ;;
+
+(*)         usage
+            exit 0
+            ;;
+esac
