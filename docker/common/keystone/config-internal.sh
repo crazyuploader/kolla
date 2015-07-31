@@ -100,7 +100,7 @@ chmod -R o-rwx /etc/keystone/ssl
 # Initialize the Keystone DB
 echo "Initializing Keystone DB"
 if [ "${INIT_KEYSTONE_DB}" == "true" ] ; then
-    su -s /bin/bash -c "keystone-manage db_sync" keystone
+    sudo -u keystone /bin/sh -c "keystone-manage db_sync"
 fi
 
 # Start Keystone
