@@ -23,7 +23,7 @@ GRANT ALL PRIVILEGES ON ${CINDER_DB_NAME}.* TO
 '${CINDER_DB_USER}'@'%' IDENTIFIED BY '${CINDER_DB_PASSWORD}'
 EOF
 
-    su -s /bin/sh -c "cinder-manage db sync" cinder
+    sudo -u cinder /bin/sh -c "cinder-manage db sync"
 fi
 
 crudini --set $cfg \

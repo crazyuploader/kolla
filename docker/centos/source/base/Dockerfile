@@ -21,6 +21,7 @@ RUN yum install -y \
     python-devel \
     python-oslo-policy \
     sqlite-devel \
+    sudo \
     tar \
   && yum clean all
 

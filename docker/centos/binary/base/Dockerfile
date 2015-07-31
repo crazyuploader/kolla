@@ -103,6 +103,7 @@ RUN yum install -y \
         python-webtest \
         python-werkzeug \
         python-wsme \
+        sudo \
         && yum clean all \
         && pip install oslo.service \
         && pip install oslo.reports \

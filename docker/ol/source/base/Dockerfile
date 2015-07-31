@@ -11,6 +11,7 @@ RUN yum install -y \
     openssl \
     openssl-devel \
     python-devel \
+    sudo \
     tar \
   && yum clean all
 
