@@ -34,6 +34,40 @@
       "revId": "392888cbae0a4fecbfc09955bfc173ffd2d4f1f0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_7e08cd28",
+        "filename": "ansible/roles/neutron/tasks/start.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-07-31T17:25:46Z",
+      "side": 1,
+      "message": "You may want to be a bit more specific with this param such as NEUTRON_EXTERNAL_INTERFACE. I suggest this because Neutron can use a separate interface for an overlay network:\n\nhttp://docs.openstack.org/kilo/install-guide/install/yum/content/ch_basic_environment.html#basics-neutron-networking-network-node",
+      "revId": "392888cbae0a4fecbfc09955bfc173ffd2d4f1f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_de06c184",
+        "filename": "etc/kolla/globals.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 6836
+      },
+      "writtenOn": "2015-07-31T17:25:46Z",
+      "side": 1,
+      "message": "You may want to consider modifying this param name. I think it could be confusing using network_type for identifying the name of the neutron agent. Maybe something like neutron_network_agent_name or network_agent_name.\n\nI say this because network types could mean gre, vxlan, provider, etc...",
+      "revId": "392888cbae0a4fecbfc09955bfc173ffd2d4f1f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
