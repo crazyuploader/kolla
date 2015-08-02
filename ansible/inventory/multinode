@@ -9,6 +9,8 @@ support03       ansible_ssh_user=sam
 # The above can also be specified as follows:
 #support[01:03]     ansible_ssh_user=sam
 
+# The network nodes are where your l3-agent and loadbalancers will run
+# This can be the same as a a host in the support group
 [network]
 network01
 
@@ -44,6 +46,8 @@ network
 [cinder:children]
 support
 
+[heat:children]
+support
 
 # Additional control implemented here. These groups allow you to control which
 # services run on which hosts at a per-service level.
@@ -94,3 +98,13 @@ cinder
 
 [cinder-volume:children]
 storage
+
+# Heat
+[heat-api:children]
+heat
+
+[heat-api-cfn:children]
+heat
+
+[heat-engine:children]
+heat
