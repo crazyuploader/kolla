@@ -7,6 +7,7 @@ RUN yum -y install \
     python-barbicanclient \
     python-zaqarclient \
     openstack-heat-engine \
+    python-oslo-reports \
     && yum clean all
 
 COPY ./start.sh /start.sh

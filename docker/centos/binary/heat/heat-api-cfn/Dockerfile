@@ -4,6 +4,7 @@ MAINTAINER Kolla Project (https://launchpad.net/kolla)
 RUN yum -y install \
     openstack-heat-api-cfn \
     python-openstackclient \
+    python-oslo-reports \
     && yum clean all
 
 COPY ./start.sh /start.sh

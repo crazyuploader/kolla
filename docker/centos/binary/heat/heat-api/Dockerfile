@@ -5,6 +5,7 @@ MAINTAINER Kolla Project (https://launchpad.net/kolla)
 # TODO: remove python-openstackclient once crux feature is added in start.sh
 RUN yum -y install \
     openstack-heat-api \
+    python-oslo-reports \
     python-openstackclient \
     && yum clean all
 
