@@ -64,6 +64,7 @@ RUN yum update -y \
 RUN yum install -y \
         git \
         iproute \
+        mariadb-devel \
         mariadb-libs \
         openssl \
         openstack-utils \
@@ -108,6 +109,7 @@ RUN yum install -y \
         python-netifaces \
         python-networkx \
         python-oauthlib \
+        python-openstackclient \
         python-oslo-config \
         python-oslo-messaging \
         python-oslo-rootwrap \
@@ -158,6 +160,10 @@ RUN rpm -e --nodeps pam \
     && yum clean all
 # End dirty like zebra
 
+# Due to having old versions of MySQL-python an issue arises with Heat. This
+# patch is temporary until Heat reverts the migration patch.
+RUN pip --no-cache-dir install MySQL-python
+
     # Endif for install_type binary
     {% elif install_type == 'source' %}
 
@@ -173,7 +179,6 @@ RUN yum update -y \
         libxslt-devel \
         mariadb-devel \
         mysql-devel \
-        MySQL-python \
         openldap-devel \
         openssl \
         openssl-devel \
@@ -210,7 +215,6 @@ RUN apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com 199369E5404BD
         build-essential \
         python-dev \
         libssl-dev \
-        python-mysqldb \
         libmariadbclient-dev \
         libxslt1-dev \
         libffi-dev \
@@ -228,7 +232,11 @@ RUN apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com 199369E5404BD
 
 RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
     && python get-pip.py \
-    && rm get-pip.py
+    && rm get-pip.py \
+    && pip --no-cache-dir install \
+        python-openstackclient \
+        MySQL-python \
+        numpy
 
 # Endif for install_type source
 {% endif %}
