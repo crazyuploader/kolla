@@ -102,6 +102,7 @@ RUN yum install -y \
         python-netifaces \
         python-networkx \
         python-oauthlib \
+        python-openstackclient \
         python-oslo-config \
         python-oslo-messaging \
         python-oslo-rootwrap \
@@ -223,7 +224,10 @@ RUN apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com 199369E5404BD
 
 RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
     && python get-pip.py \
-    && rm get-pip.py
+    && rm get-pip.py \
+    && pip install \
+        python-openstackclient \
+        numpy
 
 # Endif for install_type source
 {% endif %}
