@@ -2,6 +2,10 @@
 
 In order for each service to function, there is a minimum set of required variables that need to be plugged into the environment.  Below is the list of variables that is needed for each service to run in a minimal setting.
 
+# Ansible
+
+    None
+
 # Barbican
 
     BARBICAN_ADMIN_PASSWORD
