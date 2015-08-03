@@ -1,0 +1,14 @@
+---
+- include: ../../start.yml
+  vars:
+    container_command: "/bin/sleep infinity"
+    container_image: "{{ docker_log_image_full }}"
+    container_name: "log_data"
+    container_volumes:
+      - "/var/log/apache2"
+      - "/var/log/glance"
+      - "/var/log/httpd"
+      - "/var/log/keystone"
+      - "/var/log/neutron"
+      - "/var/log/nova"
+      - "/var/log/openvswitch"

@@ -28,7 +28,7 @@
     state: "reloaded"
     username: "{{ docker_registry_username }}"
     volumes: "{{ container_volumes }}"
-    volumes_from: "{{ container_volumes_from | default([]) }}"
+    volumes_from: "{{ container_volumes_from | default([]) + ['log_data'] }}"
   run_once: "{{ run_once | default('False') }}"
   when: not container_pid|default(False)
 
@@ -52,6 +52,6 @@
     state: "reloaded"
     username: "{{ docker_registry_username }}"
     volumes: "{{ container_volumes }}"
-    volumes_from: "{{ container_volumes_from | default([]) }}"
+    volumes_from: "{{ container_volumes_from | default([]) + ['log_data'] }}"
   run_once: "{{ run_once | default('False') }}"
   when: container_pid|default(False)

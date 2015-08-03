@@ -1,0 +1,12 @@
+---
+####################
+# Docker
+####################
+docker_log_registry: "{{ docker_registry ~ '/' if docker_registry else '' }}"
+docker_log_namespace: "{{ docker_namespace }}"
+kolla_log_base_distro: "{{ kolla_base_distro }}"
+kolla_log_install_type: "{{ kolla_install_type }}"
+
+docker_log_image: "{{ docker_log_registry }}{{ docker_log_namespace }}/{{ kolla_log_base_distro }}-{{ kolla_log_install_type }}-base"
+docker_log_tag: "{{ openstack_release }}"
+docker_log_image_full: "{{ docker_log_image }}:{{ docker_log_tag }}"
