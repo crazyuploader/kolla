@@ -1,0 +1,72 @@
+---
+- include: ../../config.yml
+  vars:
+    service_name: "cinder-api"
+    config_source:
+      - "roles/cinder/templates/cinder.conf.j2"
+      - "/etc/kolla/config/global.conf"
+      - "/etc/kolla/config/database.conf"
+      - "/etc/kolla/config/messaging.conf"
+      - "/etc/kolla/config/cinder.conf"
+      - "/etc/kolla/config/cinder/cinder-api.conf"
+    config_template_dest:
+      - "{{ node_templates_directory }}/cinder-api/cinder.conf_minimal"
+      - "{{ node_templates_directory }}/cinder-api/cinder.conf_global"
+      - "{{ node_templates_directory }}/cinder-api/cinder.conf_database"
+      - "{{ node_templates_directory }}/cinder-api/cinder.conf_messaging"
+      - "{{ node_templates_directory }}/cinder-api/cinder.conf_augment"
+    config_dest: "{{ node_config_directory }}/cinder-api/cinder.conf"
+
+- include: ../../config.yml
+  vars:
+    service_name: "cinder-backup"
+    config_source:
+      - "roles/cinder/templates/cinder.conf.j2"
+      - "/etc/kolla/config/global.conf"
+      - "/etc/kolla/config/database.conf"
+      - "/etc/kolla/config/messaging.conf"
+      - "/etc/kolla/config/cinder-backup.conf"
+      - "/etc/kolla/config/cinder/cinder.conf"
+    config_template_dest:
+      - "{{ node_templates_directory }}/cinder-backup/cinder.conf_minimal"
+      - "{{ node_templates_directory }}/cinder-backup/cinder.conf_global"
+      - "{{ node_templates_directory }}/cinder-backup/cinder.conf_database"
+      - "{{ node_templates_directory }}/cinder-backup/cinder.conf_messaging"
+      - "{{ node_templates_directory }}/cinder-backup/cinder.conf_augment"
+    config_dest: "{{ node_config_directory }}/cinder-backup/cinder.conf"
+
+- include: ../../config.yml
+  vars:
+    service_name: "cinder-scheduler"
+    config_source:
+      - "roles/cinder/templates/cinder.conf.j2"
+      - "/etc/kolla/config/global.conf"
+      - "/etc/kolla/config/database.conf"
+      - "/etc/kolla/config/messaging.conf"
+      - "/etc/kolla/config/cinder-scheduler.conf"
+      - "/etc/kolla/config/cinder/cinder.conf"
+    config_template_dest:
+      - "{{ node_templates_directory }}/cinder-scheduler/cinder.conf_minimal"
+      - "{{ node_templates_directory }}/cinder-scheduler/cinder.conf_global"
+      - "{{ node_templates_directory }}/cinder-scheduler/cinder.conf_database"
+      - "{{ node_templates_directory }}/cinder-scheduler/cinder.conf_messaging"
+      - "{{ node_templates_directory }}/cinder-scheduler/cinder.conf_augment"
+    config_dest: "{{ node_config_directory }}/cinder-scheduler/cinder.conf"
+
+- include: ../../config.yml
+  vars:
+    service_name: "cinder-volume"
+    config_source:
+      - "roles/cinder/templates/cinder.conf.j2"
+      - "/etc/kolla/config/global.conf"
+      - "/etc/kolla/config/database.conf"
+      - "/etc/kolla/config/messaging.conf"
+      - "/etc/kolla/config/cinder-volume.conf"
+      - "/etc/kolla/config/cinder/cinder.conf"
+    config_template_dest:
+      - "{{ node_templates_directory }}/cinder-volume/cinder.conf_minimal"
+      - "{{ node_templates_directory }}/cinder-volume/cinder.conf_global"
+      - "{{ node_templates_directory }}/cinder-volume/cinder.conf_database"
+      - "{{ node_templates_directory }}/cinder-volume/cinder.conf_messaging"
+      - "{{ node_templates_directory }}/cinder-volume/cinder.conf_augment"
+    config_dest: "{{ node_config_directory }}/cinder-volume/cinder.conf"
