@@ -1,0 +1,20 @@
+---
+- include: ../../start.yml
+  vars:
+    container_command: "/bin/sleep infinity"
+    container_image: "{{ docker_cinder_api_image_full }}"
+    container_name: "cinder_data"
+    container_volumes:
+      - "/var/lib/cinder/"
+
+- include: ../../bootstrap.yml
+  vars:
+    container_detach: False
+    container_environment:
+      KOLLA_BOOTSTRAP:
+      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+    container_image: "{{ docker_cinder_api_image_full }}"
+    container_name: "bootstrap_cinder_api"
+    container_restart_policy: "no"
+    container_volumes:
+      - "{{ node_config_directory }}/cinder-api/:/opt/kolla/cinder-api/:ro"
