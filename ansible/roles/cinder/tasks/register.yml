@@ -1,0 +1,23 @@
+---
+- name: Creating the Cinder service and endpoint
+  kolla_keystone_service:
+    service_name: "cinder"
+    service_type: "Block Storage"
+    description: "Openstack Block Storage"
+    endpoint_region: "{{ openstack_region_name }}"
+    admin_url: "http://{{ kolla_internal_address }}:{{ cinder_api_port }}"
+    internal_url: "http://{{ kolla_internal_address }}:{{ cinder_api_port }}"
+    public_url: "http://{{ kolla_external_address }}:{{ cinder_api_port }}"
+    auth: "{{ openstack_auth_v2 }}"
+    region_name: "{{ openstack_region_name }}"
+  run_once: True
+
+- name: Creating the Cinder project, user, and role
+  kolla_keystone_user:
+    project: "service"
+    user: "cinder"
+    password: "{{ cinder_keystone_password }}"
+    role: "admin"
+    auth: "{{ openstack_auth_v2 }}"
+    region_name: "{{ openstack_region_name }}"
+  run_once: True
