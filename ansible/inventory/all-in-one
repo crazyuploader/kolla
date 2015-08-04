@@ -33,6 +33,9 @@ support
 [neutron:children]
 network
 
+[cinder:children]
+support
+
 
 # Additional control implemented here. These groups allow you to control which
 # services run on which hosts at a per-service level.
@@ -70,3 +73,16 @@ neutron
 
 [neutron-agents:children]
 neutron
+
+#Cinder
+[cinder-api:children]
+cinder
+
+[cinder-backup:children]
+cinder
+
+[cinder-scheduler:children]
+cinder
+
+[cinder-volume:children]
+cinder
