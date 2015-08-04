@@ -1,0 +1,57 @@
+---
+project_name: "cinder"
+
+####################
+# Database
+####################
+cinder_database_name: "cinder"
+cinder_database_user: "cinder"
+cinder_database_address: "{{ kolla_internal_address }}"
+
+# Do not override "service_*" variables
+service_database_name: "{{ cinder_database_name }}"
+service_database_user: "{{ cinder_database_user }}"
+service_database_password: "{{ cinder_database_password }}"
+
+
+####################
+# Docker
+####################
+docker_cinder_registry: "{{ docker_registry ~ '/' if docker_registry else '' }}"
+docker_cinder_namespace: "{{ docker_namespace }}"
+kolla_cinder_base_distro: "{{ kolla_base_distro }}"
+kolla_cinder_install_type: "{{ kolla_install_type }}"
+kolla_cinder_volume_container_name: "cinder-volume"
+kolla_cinder_scheduler_container_name: "cinder-scheduler"
+kolla_cinder_backup_container_name: "cinder-backup"
+kolla_cinder_api_container_name: "cinder-api"
+
+docker_cinder_volume_image: "{{ docker_cinder_registry }}{{ docker_cinder_namespace }}/{{ kolla_cinder_base_distro }}-{{ kolla_cinder_install_type }}-{{ kolla_cinder_volume_container_name }}"
+docker_cinder_volume_tag: "{{ openstack_release }}"
+docker_cinder_volume_image_full: "{{ docker_cinder_volume_image }}:{{ docker_cinder_volume_tag }}"
+
+
+docker_cinder_scheduler_image: "{{ docker_cinder_registry }}{{ docker_cinder_namespace }}/{{ kolla_cinder_base_distro }}-{{ kolla_cinder_install_type }}-{{ kolla_cinder_scheduler_container_name }}"
+docker_cinder_scheduler_tag: "{{ openstack_release }}"
+docker_cinder_scheduler_image_full: "{{ docker_cinder_scheduler_image }}:{{ docker_cinder_scheduler_tag }}"
+
+docker_cinder_backup_image: "{{ docker_cinder_registry }}{{ docker_cinder_namespace }}/{{ kolla_cinder_base_distro }}-{{ kolla_cinder_install_type }}-{{ kolla_cinder_backup_container_name }}"
+docker_cinder_backup_tag: "{{ openstack_release }}"
+docker_cinder_backup_image_full: "{{ docker_cinder_backup_image }}:{{ docker_cinder_backup_tag }}"
+
+docker_cinder_api_image: "{{ docker_cinder_registry }}{{ docker_cinder_namespace }}/{{ kolla_cinder_base_distro }}-{{ kolla_cinder_install_type }}-{{ kolla_cinder_api_container_name }}"
+docker_cinder_api_tag: "{{ openstack_release }}"
+docker_cinder_api_image_full: "{{ docker_cinder_api_image }}:{{ docker_cinder_api_tag }}"
+
+
+####################
+# Openstack
+####################
+cinder_public_address: "{{ kolla_external_address }}"
+cinder_admin_address: "{{ kolla_internal_address }}"
+cinder_internal_address: "{{ kolla_internal_address }}"
+
+cinder_logging_verbose: "{{ openstack_logging_verbose }}"
+cinder_logging_debug: "{{ openstack_logging_debug }}"
+
+cinder_keystone_user: "cinder"
