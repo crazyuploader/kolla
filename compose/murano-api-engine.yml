@@ -1,0 +1,16 @@
+# NOTE(pbourke): no binary images for murano are available
+muranoapi:
+  image: kollaglue/centos-source-murano-api:liberty2
+  name: murano-api
+  restart: always
+  net: "host"
+  env_file:
+   - openstack.env
+
+muranoengine:
+  image: kollaglue/centos-source-murano-engine:liberty2
+  name: murano-engine
+  restart: always
+  net: "host"
+  env_file:
+   - openstack.env

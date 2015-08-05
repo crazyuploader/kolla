@@ -1,0 +1,1 @@
+../../../../common/murano/murano-api/config-internal.sh
