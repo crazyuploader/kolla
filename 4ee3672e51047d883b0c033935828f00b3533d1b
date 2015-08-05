@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a4dcd0f_f7fe2537",
+        "filename": "ansible/roles/bootstrap.yml",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2015-08-05T13:16:36Z",
+      "side": 1,
+      "message": "If the command fails for whatever reason, this fails to parse:\n\ne.g.\n\nCommand output:\n\n[\u0027localhost | FAILED! \u003d\u003e {\"changed\": false, \"failed\": true, \"msg\": \"unable to connect, check login credentials (login_user, and login_password,\\n\u0027, \" which can be defined in ~/.my.cnf), check that mysql socket exists and mysql server is running (ERROR: 2003 Can\u0027t connect to MySQL server on\\n\", \u0027 \\\u0027172.28.128.10\\\u0027 (111))\"}\\n\u0027]\n\nDeploy node output:\n\nfatal: [support01] \u003d\u003e Failed to template {{ (database.stdout.split(\u0027localhost | SUCCESS \u003d\u003e \u0027)[1]|from_json).changed }}: an unexpected type er\nror occurred. Error was expected string or buffer\n\nCould we split the output in the same way as below to fetch the json?\n\nchanged_when: \"{{ (database.stdout.split([4]|from_json).changed }}\"",
+      "revId": "4ee3672e51047d883b0c033935828f00b3533d1b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
