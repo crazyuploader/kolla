@@ -1,0 +1,1 @@
+/home/vagrant/kolla/docker/common/murano/murano-base/config-murano.sh
