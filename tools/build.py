@@ -97,7 +97,7 @@ def argParser():
     parser.add_argument('--tag',
                         help='Set the Docker tag',
                         type=str,
-                        default='latest')
+                        default='liberty2')
     parser.add_argument('-b', '--base',
                         help='The base distro to use when building',
                         type=str,
