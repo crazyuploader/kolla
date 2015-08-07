@@ -33,6 +33,7 @@ import time
 import traceback
 
 import docker
+from jinja2 import Environment, FileSystemLoader
 
 
 class WorkerThread(Thread):
@@ -122,6 +123,10 @@ def argParser():
                         help='The number of threads to use while building',
                         type=int,
                         default=8)
+    parser.add_argument('--template',
+                        help='Create dockerfiles from templates',
+                        action='store_true',
+                        default=False)
     return vars(parser.parse_args())
 
 
@@ -130,7 +135,7 @@ class KollaWorker(object):
     def __init__(self, args):
         self.kolla_dir = os.path.join(sys.path[0], '..')
         self.images_dir = os.path.join(self.kolla_dir, 'docker')
-
+        self.templates_dir = os.path.join(self.images_dir, 'docker_templates')
         self.namespace = args['namespace']
         self.base = args['base']
         self.type_ = args['type']
@@ -144,6 +149,21 @@ class KollaWorker(object):
         self.temp_dir = tempfile.mkdtemp(prefix='kolla-' + ts)
         self.working_dir = os.path.join(self.temp_dir, 'docker')
         shutil.copytree(self.images_dir, self.working_dir)
+
+    def createDockerfiles(self):
+        for path in self.docker_build_paths:
+            name = os.path.basename(path)
+            current_template_dir = self.templates_dir + "/" + name
+            template_name = "Dockerfile.j2"
+            template_loader = FileSystemLoader(current_template_dir)
+            env = Environment(loader=template_loader)
+            if os.path.isfile(current_template_dir + "/" + template_name):
+                template = env.get_template(template_name)
+                values = {'base_distro': self.base,
+                          'install_type': self.type_}
+                content = template.render(values)
+                with open(os.path.join(path, 'Dockerfile'), 'w') as f:
+                    f.write(content)
 
     def findDockerfiles(self):
         """Recursive search for Dockerfiles in the working directory"""
@@ -276,6 +296,10 @@ def main():
     kolla = KollaWorker(args)
     kolla.setupWorkingDir()
     kolla.findDockerfiles()
+
+    if args['template']:
+        kolla.createDockerfiles()
+
     pools = kolla.buildQueues()
 
     # Returns a list of Queues for us to loop through
