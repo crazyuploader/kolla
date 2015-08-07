@@ -21,8 +21,13 @@ docker_glance_registry: "{{ docker_registry ~ '/' if docker_registry else '' }}"
 docker_glance_namespace: "{{ docker_namespace }}"
 kolla_glance_base_distro: "{{ kolla_base_distro }}"
 kolla_glance_install_type: "{{ kolla_install_type }}"
+kolla_glance_data_container_name: "glance-data"
 kolla_glance_registry_container_name: "glance-registry"
 kolla_glance_api_container_name: "glance-api"
+
+docker_glance_data_image: "{{ docker_glance_registry }}{{ docker_glance_namespace }}/{{ kolla_glance_base_distro }}-{{ kolla_glance_install_type }}-{{ kolla_glance_data_container_name }}"
+docker_glance_data_tag: "{{ openstack_release }}"
+docker_glance_data_image_full: "{{ docker_glance_data_image }}:{{ docker_glance_data_tag }}"
 
 docker_glance_registry_image: "{{ docker_glance_registry }}{{ docker_glance_namespace }}/{{ kolla_glance_base_distro }}-{{ kolla_glance_install_type }}-{{ kolla_glance_registry_container_name }}"
 docker_glance_registry_tag: "{{ openstack_release }}"
