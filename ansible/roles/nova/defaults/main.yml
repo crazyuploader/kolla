@@ -22,6 +22,11 @@ docker_nova_namespace: "{{ docker_namespace }}"
 kolla_nova_base_distro: "{{ kolla_base_distro }}"
 kolla_nova_install_type: "{{ kolla_install_type }}"
 
+kolla_nova_data_container_name: "nova-compute-data"
+docker_nova_data_image: "{{ docker_nova_registry }}{{ docker_nova_namespace }}/{{ kolla_nova_base_distro }}-{{ kolla_nova_install_type }}-{{ kolla_nova_data_container_name }}"
+docker_nova_data_tag: "{{ openstack_release }}"
+docker_nova_data_image_full: "{{ docker_nova_data_image }}:{{ docker_nova_data_tag }}"
+
 kolla_nova_libvirt_container_name: "nova-libvirt"
 docker_nova_libvirt_image: "{{ docker_nova_registry }}{{ docker_nova_namespace }}/{{ kolla_nova_base_distro }}-{{ kolla_nova_install_type }}-{{ kolla_nova_libvirt_container_name }}"
 docker_nova_libvirt_tag: "{{ openstack_release }}"
