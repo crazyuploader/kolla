@@ -1,3 +1,21 @@
+# Overview
+
+Kolla supports deploying Openstack using [Ansible][].
+
+In the liberty 3 milestone of Kolla, compose was removed because it
+required the use of the CONFIG_INTERNAL which was removed.  It was removed
+because it was only kept in the liberty 2 milestone because the existing
+implementation of TripleO support for Kolla was based upon CONFIG_INTERNAL.
+
+Based upon conversations on the openstack-dev mailing list, the TripleO
+project declared they would prefer to use CONFIG_EXTERNAL.
+
+Compose is a helpful project but is single node, and the core reviewers want
+Kolla to work multi-node.  As a result, the Kolla community implemented Ansible
+support in liberty 2 which removed the need for docker-compose.
+
+[Ansible]: https://docs.ansible.com
+
 # Developer Environment
 
 If you are developing Kolla on an existing OpenStack cloud
@@ -13,15 +31,6 @@ NB: Kolla will not run on Fedora 22 or later.  Fedora 22 compresses kernel
 modules with the .xz compressed format.  The guestfs system cannot read
 these images because a dependent package supermin in CentOS needs to be
 updated to add .xz compressed format support.
-
-In order to run Kolla, it is mandatory to run a version of `docker-compose`
-that includes pid: host support. Support was added in version 1.3.0 and is
-specified in the requirements.txt. To install this and other potential future
-dependencies:
-
-    git clone http://github.com/stackforge/kolla
-    cd kolla
-    sudo pip install -r requirements.txt
 
 In order to run Kolla, it is mandatory to run a version of `docker` that is
 1.6.0 or later.  Docker 1.5.0 has a defect in `--pid=host` support where the
@@ -46,71 +55,106 @@ running at a time.
 
     service libvirtd stop
 
-The basic starting environment will be created using `docker-compose`.
-This environment will start up the OpenStack services listed in the
-compose directory.
+The basic starting environment will be created using `ansible`.
 
-## Starting Kolla
+## Ansible Overview
 
-To start, setup your environment variables.
+To run the Ansible playbooks, an inventory file which tracks all of the
+available nodes in the environment must be specified. With this inventory file
+Ansible will log into each node via ssh (configurable) and run tasks. Ansible
+does not require password-less logins via ssh, however it is highly recommended
+to setup ssh-keys.
 
-    $ cd kolla
-    $ ./tools/genenv
+Two sample inventory files are provided, *all-in-one*, and *multinode*. The
+"all-in-one" inventory defaults to use the Ansible "local" connection type,
+which removes the need to setup ssh keys in order to get started quickly.
 
-The `genenv` script will create a compose/openstack.env file
-and an openrc file in your current directory. The openstack.env
-file contains all of your initialized environment variables, which
-you can edit for a different setup.
+More information on the Ansible inventory file can be found [here][].
 
-A mandatory step is customizing the FLAT_INTERFACE network interface
-environment variable.  The variable defaults to eth1.  In some cases, the
-second interface in a system may not be eth1, but a unique name.  For
-example with an Intel driver, the interface is enp1s0.  The interface name
-can be determined by executing the ifconfig tool.  The second interface must
-be a real interface, not a virtual interface.  Make certain to store the
-interface name in `compose/openstack.env`:
+[here]: https://docs.ansible.com/intro_inventory.html
 
-    NEUTRON_FLAT_NETWORK_INTERFACE=enp1s0
-    FLAT_INTERFACE=enp1s0
+## Ansible Deployment
 
-Next, run the start command:
+Add the etc/kolla directory to /etc/kolla on the deployment host. Inside of
+this directory are two files and a minimum number of parameters which are
+listed below.
 
-    $ sudo ./tools/kolla-compose start
+All variables for the environment can be specified in the files:
+"/etc/kolla/globals.yml" and "/etc/kolla/passwords.yml"
 
-Finally, run the status command:
+The kolla_*_address variables can both be the same. Please specify an unused IP
+address in your network to act as a VIP for kolla_internal_address. The VIP will
+be used with keepalived and added to your "api_interface" as specified in the
+globals.yml
 
-    $ sudo ./tools/kolla-compose status
+    kolla_external_address: "openstack.example.com"
+    kolla_internal_address: "10.10.10.254"
 
-This will display information about all Kolla containers.
+The "network_interface" variable is the interface that we bind all our services
+to. For example, when starting up Mariadb it will bind to the IP on the
+interface list in the "network_interface" variable.
 
-## Debugging Kolla
+    network_interface: "eth0"
 
-All Docker commands should be run from the directory of the Docker binary,
-by default this is `/`.
+The "neutron_external_interface" variable is the interface that will be used for
+your external bridge in Neutron. Without this bridge your instance traffic will
+be unable to access the rest of the Internet. In the case of a single interface
+on a machine, you may use a veth pair where one end of the veth pair is listed
+here and the other end is in a bridge on your system.
 
-The `start` command to Kolla is responsible for starting the containers
-using `docker-compose -f <service-container> up -d`.
+    neutron_external_interface: "eth1"
 
-If you want to start a container set by hand use this template:
+The docker_pull_policy specifies whether Docker should always pull images from
+the repository it is configured for, or only in the case where the image isn't
+present locally. If you are building your own images locally without pushing
+them to the Docker Registry, or a local registry, you must set this value to
+"missing" or when you run the playbooks docker will attempt to fetch the latest
+image upstream.
 
-    $ docker-compose -f glance-api-registry.yml up -d
+    docker_pull_policy: "always"
 
+You must also have the following dependencies installed on each of the target nodes:
 
-You can determine a container's status by executing:
+* MySQL-python
+* docker-py (>1.2.0)
+* shade
 
-    $ sudo ./docker ps -a
+On RPM based distros these may be installed as follows:
 
-If any of the containers exited you can check the logs by executing:
+    sudo yum install -y \
+        gcc \
+        libffi-devel \
+        libxml2-devel \
+        libxslt-devel \
+        MySQL-python \
+        openssl \
+        openssl-devel \
+        python-devel
+    sudo pip install docker-py shade
 
-    $ sudo ./docker logs <container-id>
-    $ docker-compose logs <container-id>
+This setup will be automated as part of a future release.
 
-If you want to start a individual service like `glance-api` manually, use
-this template.  This is a good method to test and troubleshoot an individual
-container.  Note some containers require special options.  Reference the
-compose yml specification for more details:
+For All-In-One deploys, the following commands can be run. These will setup all
+of the containers on the localhost. These commands will be wrapped in the
+kolla-script in the future.
 
-    $ sudo ./docker run --name glance-api -d \
-             --net=host \
-             --env-file=compose/openstack.env \
-             kollaglue/fedora-rdo-glance-api:latest
+    cd ./kolla/ansible
+    ansible-playbook -i inventory/all-in-one -e @/etc/kolla/defaults.yml -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml site.yml
+
+To run the playbooks for only a particular service, Ansible tags can be used.
+Multiple tags may be specified, and order is still determined by the playbooks.
+
+    cd ./kolla/ansible
+    ansible-playbook -i inventory/all-in-one -e @/etc/kolla/defaults.yml -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml site.yml --tags rabbitmq
+    ansible-playbook -i inventory/all-in-one -e @/etc/kolla/defaults.yml -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml site.yml --tags rabbitmq,mariadb
+
+Finally, you can view ./kolla/tools/openrc-example for an example of an openrc
+you can use with your environment. If you wish you may also run the following
+command to initiate your environment with an glance image and neutron networks.
+
+    cd ./kolla/tools
+    ./init-runonce
+
+Ansible playbook documentation can be found [here][].
+
+[here]: http://docs.ansible.com/playbooks.html
