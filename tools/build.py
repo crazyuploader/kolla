@@ -148,7 +148,14 @@ class KollaWorker(object):
     def findDockerfiles(self):
         """Recursive search for Dockerfiles in the working directory"""
         self.docker_build_paths = list()
-        path = os.path.join(self.working_dir, self.base, self.type_)
+
+        if (os.path.islink(sys.argv[0])):
+            # build single image
+            path = os.path.abspath(os.path.dirname(sys.argv[0]))
+            path = os.path.join(self.working_dir, path.split("docker/").pop())
+        else:
+            # build all the images
+            path = os.path.join(self.working_dir, self.base, self.type_)
 
         for root, dirs, names in os.walk(path):
             if 'Dockerfile' in names:
