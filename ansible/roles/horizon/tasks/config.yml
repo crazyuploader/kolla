@@ -1,0 +1,14 @@
+---
+- include: ../../config.yml
+  vars:
+    service_name: "horizon"
+    config_source:
+      - "roles/horizon/templates/local_settings.j2"
+    config_template_dest:
+      - "{{ node_templates_directory }}/horizon/local_settings_minimal"
+    config_dest: "{{ node_templates_directory }}/horizon/local_settings"
+
+- name: Copying over config(s)
+  template:
+    src: "wsgi-horizon.conf.j2"
+    dest: "{{ node_config_directory }}/horizon/wsgi-horizon.conf"

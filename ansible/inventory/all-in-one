@@ -41,6 +41,8 @@ control
 [memcached:children]
 control
 
+[horizon:children]
+control
 
 # Additional control implemented here. These groups allow you to control which
 # services run on which hosts at a per-service level.
@@ -48,6 +50,10 @@ control
 # Word of caution: Some services are required to run on the same host to
 # function appropriately. For example, neutron-metadata-agent must run on the
 # same host as the l3-agent and (depending on configuration) the dhcp-agent.
+
+# Horizon
+[horizon:children]
+horizon
 
 # Glance
 [glance-api:children]
