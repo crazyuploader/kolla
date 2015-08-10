@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "1a4dcd0f_e7e6b2e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2015-08-10T14:29:45Z",
+      "side": 1,
+      "message": "Please format your commit msg according to best practice: https://wiki.openstack.org/wiki/GitCommitMessages",
+      "revId": "e0ec44989639a9571e83496ca0f9c53aca91f0d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_82679cb6",
+        "filename": "docker/docker_templates/base/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2015-08-10T14:29:45Z",
+      "side": 1,
+      "message": "I\u0027ve tested this and it does work (generate the base Dockerfile), but I\u0027m finding it really hard to read.\n\nI\u0027ve just scanned the template docs at http://jinja.pocoo.org/docs/dev/templates/#block-assignments and it seems there may be some features we can use to make this easier to both read, write and extend.\n\nFor example, it seems in jinja allows template inheritance: \"The most powerful part of Jinja is template inheritance. Template inheritance allows you to build a base “skeleton” template that contains all the common elements of your site and defines blocks that child templates can override.\"\n\nSo perhaps we could structure this to be quite high level, e.g. just defining main sections, something like:\n\n  \"\"\"\n  # Base image definition\n  {% block from %}FROM centos{% endblock %}\n  \n  {% block dependencies %}\n  yum install -y ...\n  {% endblock %}\n  \n  etc.\n  \"\"\"\n\nIn the above we can specify default blocks for centos, with distro specific templates which can override.\n\nThis would also allow for something like {% block pre-amble %} for custom additions people want to maintain themselves such as http_proxy vars etc.\n\nThis is just an example from 5 mins of reading the above link, there may be other features available that can make things more elegant.",
+      "revId": "e0ec44989639a9571e83496ca0f9c53aca91f0d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a4dcd0f_1c04517c",
         "filename": "docker/docker_templates/base/Dockerfile.j2",
         "patchSetId": 3
@@ -166,6 +200,23 @@
       "writtenOn": "2015-08-10T14:10:58Z",
       "side": 1,
       "message": "your conditionals looks correct, but it is really hard to read for people inexperienced with our templates to understand.  It took me 30 minutes of reading it several times just to make sure it was correct as is.  Id like to see:\n\nIf centos then\n  if binary then\n  if source then\nif fedora then\n  if binary then\n  if source then\nif rhel then\n  if binary then\n  if source then\n\neven if it results in duplication",
+      "revId": "e0ec44989639a9571e83496ca0f9c53aca91f0d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_fc6f25fa",
+        "filename": "tools/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2015-08-10T14:29:45Z",
+      "side": 1,
+      "message": "os.path.join",
       "revId": "e0ec44989639a9571e83496ca0f9c53aca91f0d2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
