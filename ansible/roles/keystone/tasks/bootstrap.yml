@@ -27,6 +27,14 @@
   failed_when: database_user.stdout.split()[2] != 'SUCCESS'
   run_once: True
 
+- name: Cleaning up Keystone from previous run
+  docker:
+    name: keystone
+    image: "{{ keystone_image_full }}"
+    state: absent
+  run_once: True
+  when: database.stdout.find('localhost | SUCCESS => ') != -1 and (database.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed
+
 - name: Starting Keystone bootstrap container
   docker:
     detach: False
