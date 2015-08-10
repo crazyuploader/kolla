@@ -1,0 +1,17 @@
+---
+- include: ../../config.yml
+  vars:
+    service_name: "horizon"
+    config_source:
+      - "roles/horizon/templates/horizon.conf.j2"
+      - "/etc/kolla/config/global.conf"
+      - "/etc/kolla/config/database.conf"
+      - "/etc/kolla/config/messaging.conf"
+      - "/etc/openstack-dashboard/local_settings"
+    config_template_dest:
+      - "{{ node_templates_directory }}/horizon/horizon.conf_minimal"
+      - "{{ node_templates_directory }}/horizon/horizon.conf_global"
+      - "{{ node_templates_directory }}/horizon/horizon.conf_database"
+      - "{{ node_templates_directory }}/horizon/horizon.conf_messaging"
+      - "{{ node_templates_directory }}/horizon/horizon.conf_augment"
+    config_dest: "{{ node_templates_directory }}/openstack-dashboard/local_settings"

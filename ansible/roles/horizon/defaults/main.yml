@@ -1,0 +1,9 @@
+---
+project_name: "horizon"
+
+####################
+# Docker
+####################
+horizon_registry_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-horizon-registry"
+horizon_registry_tag: "{{ openstack_release }}"
+horizon_registry_image_full: "{{ horizon_registry_image }}:{{ horizon_registry_tag }}"
