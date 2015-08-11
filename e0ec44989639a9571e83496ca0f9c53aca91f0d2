@@ -36,6 +36,40 @@
     },
     {
       "key": {
+        "uuid": "1a4dcd0f_42f2dd9b",
+        "filename": "docker/docker_templates/base/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-11T00:16:42Z",
+      "side": 1,
+      "message": "we shouldn\u0027t have a special case for oraclelinux like this\n\nIt should be templated just the same as the other distros, only one FROM section, not an if block",
+      "revId": "e0ec44989639a9571e83496ca0f9c53aca91f0d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_6244b9b6",
+        "filename": "docker/docker_templates/base/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-11T00:16:42Z",
+      "side": 1,
+      "message": "we run this at the bottom of the docker file",
+      "revId": "e0ec44989639a9571e83496ca0f9c53aca91f0d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a4dcd0f_1c04517c",
         "filename": "docker/docker_templates/base/Dockerfile.j2",
         "patchSetId": 3
@@ -217,6 +251,23 @@
       "writtenOn": "2015-08-10T14:29:45Z",
       "side": 1,
       "message": "os.path.join",
+      "revId": "e0ec44989639a9571e83496ca0f9c53aca91f0d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_025e15e9",
+        "filename": "tools/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-11T00:16:42Z",
+      "side": 1,
+      "message": "when running with --template this should be looking for Dockerfile.j2 files and building root paths based on where it finds those files I would think. That would rework the createDockerfiles function a bit.\n\nI had envisioned the templating to be inline with the regex we do, but if you are saying this code works I am perfectly fine with it.",
       "revId": "e0ec44989639a9571e83496ca0f9c53aca91f0d2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
