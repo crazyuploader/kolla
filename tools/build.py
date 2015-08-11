@@ -58,6 +58,9 @@ class WorkerThread(Thread):
                 self.queue.task_done()
 
     def builder(self, image):
+        if image['status'] == 'reuse':
+            print('Reusing existing:', image['name'])
+            return
         print('Processing:', image['name'])
         image['status'] = "building"
 
@@ -122,6 +125,10 @@ def argParser():
                         help='The number of threads to use while building',
                         type=int,
                         default=8)
+    parser.add_argument('-R', '--reuse',
+                        help='Do not build images if present in docker images',
+                        action='store_true',
+                        default=False)
     return vars(parser.parse_args())
 
 
@@ -135,6 +142,8 @@ class KollaWorker(object):
         self.base = args['base']
         self.type_ = args['type']
         self.tag = args['tag']
+        self.reuse = args['reuse']
+        self.dc = docker.Client(**docker.utils.kwargs_from_env())
         self.prefix = self.base + '-' + self.type_ + '-'
 
     def setupWorkingDir(self):
@@ -161,12 +170,10 @@ class KollaWorker(object):
     def sortImages(self):
         """Build images dependency tiers"""
         images_to_process = list(self.images)
-
         self.tiers = list()
         while images_to_process:
             self.tiers.append(list())
             processed_images = list()
-
             for image in images_to_process:
                 if image['parent'] is None:
                     self.tiers[-1].append(image)
@@ -203,7 +210,7 @@ class KollaWorker(object):
         print("\nImages that failed to build")
         print("===========================")
         for image in self.images:
-            if image['status'] != "built":
+            if image['status'] not in ("built", "reuse"):
                 print(image['name'], "\r\t\t\t Failed with status:",
                       image['status'])
 
@@ -211,6 +218,11 @@ class KollaWorker(object):
         self.images = list()
 
         # Walk all of the Dockerfiles and replace the %%KOLLA%% variables
+        if self.reuse:
+            images_present = list()
+            for image in self.dc.images():
+                images_present.extend(image['RepoTags'])
+
         for path in self.docker_build_paths:
             with open(os.path.join(path, 'Dockerfile')) as f:
                 content = f.read().replace('%%KOLLA_NAMESPACE%%',
@@ -221,10 +233,13 @@ class KollaWorker(object):
                 f.write(content)
 
             image = dict()
-            image['status'] = "unprocessed"
             image['name'] = os.path.basename(path)
             image['fullname'] = self.namespace + '/' + self.prefix + \
                 image['name'] + ':' + self.tag
+            if self.reuse and image['fullname'] in images_present:
+                image['status'] = "reuse"
+            else:
+                image['status'] = "unprocessed"
             image['path'] = path
             image['parent'] = content.split(' ')[1].split('\n')[0]
             if self.namespace not in image['parent']:
