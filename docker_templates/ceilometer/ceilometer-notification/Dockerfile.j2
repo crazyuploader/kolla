@@ -1,0 +1,34 @@
+FROM {{ namespace }}/{{ base_distro }}-{{ install_type }}-ceilometer-base:{{ tag }}
+MAINTAINER Kolla Project (https://launchpad.net/kolla)
+
+{% if install_type == 'binary' %}
+
+    {% if base_distro in ['fedora', 'centos'] %}
+
+RUN yum install -y openstack-ceilometer-notification \
+  && yum clean all
+
+    {% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN ["/bin/false"]
+
+    {% endif %}
+{% elif install_type == 'source' %}
+
+ADD ./ceilometer.tar /
+RUN ln -s /ceilometer-* /ceilometer
+
+RUN cd /ceilometer \
+    && useradd --user-group ceilometer \
+    && pip install -r requirements.txt \
+    && pip install /ceilometer \
+    && mkdir /etc/ceilometer /var/log/ceilometer \
+    && cp -r /ceilometer/etc/* /etc/ceilometer/ \
+    && rm -rf /root/.cache
+
+{% endif %}
+
+COPY ./start.sh /start.sh
+COPY config-external.sh /opt/kolla/
+
+CMD ["/start.sh"]
