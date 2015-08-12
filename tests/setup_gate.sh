@@ -14,4 +14,7 @@ sudo grep -x "$group_str" /etc/sudoers > /dev/null || sudo bash -c "echo \"$grou
 sudo sh -c 'echo "net.ipv6.conf.all.disable_ipv6 = 1" >> /etc/sysctl.conf'
 sudo /usr/sbin/sysctl -p
 
+echo "CPUINFO"
+cat /proc/cpuinfo
+
 echo "Completed $0."
