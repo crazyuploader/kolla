@@ -10,7 +10,7 @@ RUN cd /neutron \
     && pip install /neutron \
     && mkdir /etc/neutron /usr/share/neutron /var/log/neutron \
     && cp -r etc/* /etc/neutron/ \
-    && cp -r etc/neutron/* /etc/neutron/ \
+    && cp -r etc/neutron/* /etc/ \
     && cp etc/api-paste.ini /usr/share/neutron \
     && mv /etc/neutron/neutron/ /etc/neutron/plugins/ \
     && chown -R neutron: /etc/neutron /var/log/neutron \
