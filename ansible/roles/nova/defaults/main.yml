@@ -57,8 +57,11 @@ docker_nova_compute_image: "{{ docker_nova_registry }}{{ docker_nova_namespace }
 docker_nova_compute_tag: "{{ openstack_release }}"
 docker_nova_compute_image_full: "{{ docker_nova_compute_image }}:{{ docker_nova_compute_tag }}"
 
+kolla_nova_data_container_name: "data"
+docker_nova_data_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_nova_data_container_name }}"
+docker_nova_data_tag: "{{ openstack_release }}"
+docker_nova_data_image_full: "{{ docker_nova_data_image }}:{{ docker_nova_data_tag }}"
 
-####################
 # Openstack
 ####################
 nova_public_address: "{{ kolla_external_address }}"

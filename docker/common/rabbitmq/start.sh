@@ -16,6 +16,7 @@ source /opt/kolla/config-rabbit.sh
 
 # This catches all cases of the BOOTSTRAP variable being set, including empty
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
+    chown rabbitmq:rabbitmq /var/lib/rabbitmq
     set_rabbitmq_cookie
     exit 0
 fi
