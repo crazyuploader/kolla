@@ -9,10 +9,15 @@ docker_message_broker_namespace: "{{ docker_namespace }}"
 kolla_message_broker_base_distro: "{{ kolla_base_distro }}"
 kolla_message_broker_install_type: "{{ kolla_install_type }}"
 kolla_message_broker_container_name: "rabbitmq"
+kolla_message_broker_data_container_name: "data"
 
 docker_message_broker_image: "{{ docker_message_broker_registry }}{{ docker_message_broker_namespace }}/{{ kolla_message_broker_base_distro }}-{{ kolla_message_broker_install_type }}-{{ kolla_message_broker_container_name }}"
 docker_message_broker_tag: "{{ openstack_release }}"
 docker_message_broker_image_full: "{{ docker_message_broker_image }}:{{ docker_message_broker_tag }}"
+
+docker_message_broker_data_image: "{{ docker_message_broker_registry }}{{ docker_message_broker_namespace }}/{{ kolla_message_broker_base_distro }}-{{ kolla_message_broker_install_type }}-{{ kolla_message_broker_data_container_name }}"
+docker_message_broker_data_image_tag: "{{ openstack_release }}"
+docker_message_broker_data_image_full: "{{ docker_message_broker_data_image }}:{{ docker_message_broker_data_image_tag }}"
 
 
 ####################
