@@ -9,7 +9,7 @@ RUN cd /glance \
     && pip install -r requirements.txt \
     && pip install /glance \
     && mkdir /etc/glance /var/log/glance \
-    && cp -r /glance/etc/*  /etc/glance/ \
+    && cp -r /glance/etc/*  /etc/ \
     && chown -R glance: /etc/glance /var/log/glance \
     && rm -rf /root/.cache
 
