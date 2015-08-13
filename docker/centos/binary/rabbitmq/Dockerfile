@@ -7,6 +7,8 @@ RUN yum -y install \
    yum clean all && \
    /usr/lib/rabbitmq/bin/rabbitmq-plugins enable rabbitmq_management
 
+RUN rm -rf /var/lib/rabbitmq
+
 COPY config-rabbit.sh config-external.sh /opt/kolla/
 COPY start.sh /
 
