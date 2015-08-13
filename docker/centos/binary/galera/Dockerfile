@@ -21,6 +21,8 @@ RUN echo "[mariadb]" > /etc/yum.repos.d/MariaDB.repo && \
       tar \
       expect
 
+RUN mv /var/lib/mysql /var/lib/mysql.orig
+
 COPY config-galera.sh /opt/kolla/config/
 COPY config-external.sh /opt/kolla/
 COPY start.sh /
