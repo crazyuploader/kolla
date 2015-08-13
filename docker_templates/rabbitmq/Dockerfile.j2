@@ -17,6 +17,7 @@ RUN apt-get install -y --no-install-recommends \
 
 {% endif %}
 
+RUN rm -rf /var/lib/rabbitmq/*
 RUN /usr/lib/rabbitmq/bin/rabbitmq-plugins enable rabbitmq_management
 
 COPY start.sh /
