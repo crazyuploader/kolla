@@ -19,6 +19,6 @@ RUN cd /nova \
     && tox -egenconfig \
     && mkdir /etc/nova /var/log/nova \
     && cp /nova/etc/nova/nova.conf.sample /etc/nova/nova.conf \
-    && cp -r /nova/etc/nova/* /etc/nova/ \
+    && cp -r /nova/etc/nova/* /etc/ \
     && chown -R nova: /etc/nova /var/log/nova \
     && rm -rf /root/.cache
