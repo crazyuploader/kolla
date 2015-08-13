@@ -9,7 +9,7 @@ RUN cd /swift \
     && pip install -r requirements.txt \
     && pip install /swift \
     && mkdir /etc/swift /var/log/swift \
-    && cp -r /swift/etc/* /etc/swift/ \
+    && cp -r /swift/etc/* /etc/ \
     && rm -rf /root/.cache
 
 COPY config-swift.sh build-swift-ring.py /opt/kolla/
