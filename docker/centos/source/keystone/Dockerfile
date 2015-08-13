@@ -15,7 +15,7 @@ RUN cd /keystone \
     && pip install /keystone \
     && mkdir /etc/keystone /var/log/keystone /var/www/cgi-bin/keystone \
     && cp /keystone/etc/keystone.conf.sample /etc/keystone/keystone.conf \
-    && cp -r /keystone/etc/* /etc/keystone/ \
+    && cp -r /keystone/etc/* /etc/ \
     && cp -a httpd/wsgi-keystone.conf /etc/httpd/conf.d \
     && sed -i 's,/var/log/apache2,/var/log/httpd,' /etc/httpd/conf.d/wsgi-keystone.conf \
     && sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
