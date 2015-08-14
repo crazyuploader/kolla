@@ -1,7 +1,7 @@
 #!/bin/bash
 SOURCE="/opt/kolla/memcached/memcached"
 TARGET="/etc/sysconfig/memcached"
-OWNER="swift"
+OWNER="memcached"
 
 if [[ -f "$SOURCE" ]]; then
     cp $SOURCE $TARGET
