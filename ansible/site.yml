@@ -11,6 +11,10 @@
   roles:
     - { role: rabbitmq, tags: rabbitmq, when: enable_rabbitmq | bool }
 
+- hosts: memcached
+  roles:
+    - { role: memcached, tags: memcached, when: enable_memcached | bool }
+
 - hosts: keystone
   roles:
     - { role: keystone, tags: keystone, when: enable_keystone | bool }
