@@ -69,7 +69,7 @@ class WorkerThread(Thread):
                 self.queue.task_done()
 
     def process_source(self, source, dest_dir):
-        if source['type'] == 'url':
+        if 'type' in source and source['type'] == 'url':
             r = requests.get(source['source'])
 
             if r.status_code == 200:
