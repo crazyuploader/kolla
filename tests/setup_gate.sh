@@ -2,8 +2,8 @@
 
 set -e
 
-sudo yum install -y libffi-devel openssl-devel
-sudo yum install -y http://yum.dockerproject.org/repo/main/fedora/21/Packages/docker-engine-1.7.1-1.fc21.x86_64.rpm
+sudo yum install -y libffi-devel openssl-devel || true
+curl -sSL https://get.docker.io | bash
 sudo systemctl start docker
 sleep 1
 
