@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a4dcd0f_265a53f3",
+        "filename": "docker_templates/kolla-ansible/kolla_keystone_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-15T03:47:16Z",
+      "side": 1,
+      "message": "eh i supose i can move them into common symlink and then we can immediately move them back to this.",
+      "parentUuid": "1a4dcd0f_e6a9cbde",
+      "revId": "fdd5331ea686278aefce3ccea04b65c1f23ffc2f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a4dcd0f_86b8072c",
         "filename": "docker_templates/kolla-ansible/kolla_keystone_user.py",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2015-08-15T03:32:55Z",
       "side": 1,
       "message": "these modules are python code, they should be running through flake8.",
+      "revId": "fdd5331ea686278aefce3ccea04b65c1f23ffc2f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_c64a8f27",
+        "filename": "tox.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-15T03:47:16Z",
+      "side": 1,
+      "message": "flake doesn\u0027t like ansible stuff. We agreed long ago to exclude the ansible modules. I am not running these modules through the flake gate because it would require me to change all the boilerplate ansible code.\n\nThis include ansible \"magic\" with * imports.",
+      "parentUuid": "1a4dcd0f_e6622bd9",
       "revId": "fdd5331ea686278aefce3ccea04b65c1f23ffc2f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
