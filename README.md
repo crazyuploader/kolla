@@ -24,8 +24,8 @@ Getting Started
 Plese get started by reading the [Developer Quickstart][] followed by the
 [Ansible Deployment Guide][].
 
-[Developer Quickstart]: [https://github.com/stackforge/kolla/blob/master/docs/dev-quickstart.md]
-[Ansible Deployment guide]: [https://github.com/stackforge/kolla/blob/master/docs/ansible-deployment.md]]
+[Developer Quickstart]: [https://github.com/openstack/kolla/blob/master/docs/dev-quickstart.md]
+[Ansible Deployment guide]: [https://github.com/openstack/kolla/blob/master/docs/ansible-deployment.md]]
 
 Docker Images
 -------------
@@ -34,7 +34,7 @@ The [Docker images][] are built by the Kolla project maintainers.  A detailed
 process for contributing to the images can be found in the
 [image building guide][]. Images reside in the Docker Hub [Kollaglue repo][].
 
-[image building guide]: https://github.com/stackforge/kolla/blob/master/docs/image-building.md
+[image building guide]: https://github.com/openstack/kolla/blob/master/docs/image-building.md
 [Docker images]: https://docs.docker.com/userguide/dockerimages/
 [Kollaglue repo]: https://registry.hub.docker.com/repos/kollaglue/
 
@@ -97,7 +97,7 @@ and should follow the standard [Gerrit workflow][].
 [Gerrit workflow]: https://wiki.openstack.org/wiki/Gerrit_Workflow
 [Launchpad]: https://launchpad.net/kolla
 [meetings]: https://wiki.openstack.org/wiki/Meetings/Kolla
-[code]: https://github.com/stackforge/kolla
+[code]: https://github.com/openstack/kolla
 
 Contributors
 ============
