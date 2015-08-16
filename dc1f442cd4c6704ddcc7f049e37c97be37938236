@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a4dcd0f_71f6c95e",
+        "filename": "docker/common/galera/start.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-16T03:44:54Z",
+      "side": 1,
+      "message": "We shouldn\u0027t be doing this here.\n\nThe right course of action in my opinion is to purge the /var/lib/mysql folder during the galera install since hte code already exists in config-galera.sh to do all of this.",
+      "revId": "dc1f442cd4c6704ddcc7f049e37c97be37938236",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_3197e1ec",
+        "filename": "docker/common/rabbitmq/start.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-16T03:44:54Z",
+      "side": 1,
+      "message": "also the wrong place to put this code.\n\nthere is a config-rabbitmq.sh script where this should belong. I would prefer the same approach as galera, purge the /var/lib/rabbitmq folder from the container after install though",
+      "revId": "dc1f442cd4c6704ddcc7f049e37c97be37938236",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
