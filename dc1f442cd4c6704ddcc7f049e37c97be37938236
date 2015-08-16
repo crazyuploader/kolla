@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a4dcd0f_671a8bc8",
+        "filename": "docker/common/galera/start.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-16T07:54:02Z",
+      "side": 1,
+      "message": "the package during yum install does a bunch of setup which may be beyond just config-galera.  I will test with just the chown with the /var/lib/mysql removed and see if that gets it rolling.",
+      "parentUuid": "1a4dcd0f_71f6c95e",
+      "revId": "dc1f442cd4c6704ddcc7f049e37c97be37938236",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a4dcd0f_3197e1ec",
         "filename": "docker/common/rabbitmq/start.sh",
         "patchSetId": 12
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-16T03:44:54Z",
       "side": 1,
       "message": "also the wrong place to put this code.\n\nthere is a config-rabbitmq.sh script where this should belong. I would prefer the same approach as galera, purge the /var/lib/rabbitmq folder from the container after install though",
+      "revId": "dc1f442cd4c6704ddcc7f049e37c97be37938236",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_07c62716",
+        "filename": "docker/common/rabbitmq/start.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-16T07:54:02Z",
+      "side": 1,
+      "message": "I\u0027ll test a purge of /var/lib/rabbitmq, but that seems like a micro-optimization.  The reason this chown is here is because data containers always come in as root:root owned if they didn\u0027t already have permissions in the data container.",
+      "parentUuid": "1a4dcd0f_3197e1ec",
       "revId": "dc1f442cd4c6704ddcc7f049e37c97be37938236",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
