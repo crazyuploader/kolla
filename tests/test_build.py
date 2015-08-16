@@ -64,13 +64,6 @@ class BuildTestCentosBinary(BuildTest):
     def setUp(self):
         super(BuildTestCentosBinary, self).setUp()
         self.build_args.extend(["--base", "centos",
-                                "--type", "binary"])
-
-
-class BuildTestTemplateCentosBinary(BuildTest):
-    def setUp(self):
-        super(BuildTestCentosBinary, self).setUp()
-        self.build_args.extend(["--base", "centos",
                                 "--type", "binary",
                                 "--template"])
 
@@ -79,12 +72,65 @@ class BuildTestCentosSource(BuildTest):
     def setUp(self):
         super(BuildTestCentosSource, self).setUp()
         self.build_args.extend(["--base", "centos",
+                                "--type", "source",
+                                "--template"])
+
+
+class BuildTestCentosBinaryDocker(BuildTest):
+    def setUp(self):
+        super(BuildTestCentosBinaryDocker, self).setUp()
+        self.build_args.extend(["--base", "centos",
+                                "--type", "binary"])
+
+
+class BuildTestCentosSourceDocker(BuildTest):
+    def setUp(self):
+        super(BuildTestCentosSourceDocker, self).setUp()
+        self.build_args.extend(["--base", "centos",
                                 "--type", "source"])
 
 
-class BuildTestTemplateCentosSource(BuildTest):
+class BuildTestUbuntuBinaryDocker(BuildTest):
     def setUp(self):
-        super(BuildTestCentosSource, self).setUp()
+        super(BuildTestCentosBinaryDocker, self).setUp()
+        self.build_args.extend(["--base", "ubuntu",
+                                "--type", "binary"])
+
+
+class BuildTestUbuntuSourceDocker(BuildTest):
+    def setUp(self):
+        super(BuildTestCentosSourceDocker, self).setUp()
+        self.build_args.extend(["--base", "ubntu",
+                                "--type", "source"])
+
+
+class BuildTestCentosBinaryTemplate(BuildTest):
+    def setUp(self):
+        super(BuildTestCentosBinaryTemplate, self).setUp()
         self.build_args.extend(["--base", "centos",
+                                "--type", "binary",
+                                "--template"])
+
+
+class BuildTestCentosSourceTemplate(BuildTest):
+    def setUp(self):
+        super(BuildTestCentosSourceTemplate, self).setUp()
+        self.build_args.extend(["--base", "centos",
+                                "--type", "source",
+                                "--template"])
+
+
+class BuildTestUbuntuBinaryTemplate(BuildTest):
+    def setUp(self):
+        super(BuildTestCentosBinaryTemplate, self).setUp()
+        self.build_args.extend(["--base", "ubuntu",
+                                "--type", "binary",
+                                "--template"])
+
+
+class BuildTestUbuntuSourceTemplate(BuildTest):
+    def setUp(self):
+        super(BuildTestCentosSourceTemplate, self).setUp()
+        self.build_args.extend(["--base", "ubuntu",
                                 "--type", "source",
                                 "--template"])
