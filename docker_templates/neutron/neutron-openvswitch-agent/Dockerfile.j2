@@ -15,9 +15,11 @@ RUN yum install -y openstack-neutron-openvswitch \
 
 # Install required packages
 RUN yum install -y \
-        #TODO: will be addressed later
+        # TODO(sdake): Yum doesn't always reread the repo list after installing
+        #              new repos resulting in openvswitch not being found
         https://rdoproject.org/repos/openstack-kilo/rdo-release-kilo.rpm \
-        openvswitch \
+    && yum clean all \
+    && yum -y install openvswitch \
     && yum clean all
 
 {% endif %}
