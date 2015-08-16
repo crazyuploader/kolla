@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1a4dcd0f_1130a506",
+        "filename": "tests/setup_gate.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-16T03:55:00Z",
+      "side": 1,
+      "message": "I strongly disagree with this.\n\nI would be ok with a if [[ -e /bin/yum ]]; then ....\n\nBut I would prefer a distro detect script first. and variable set. DISTRO_FAMILY\u003dredhat DISTRO_FAMILY\u003ddebian or similiar",
+      "parentUuid": "1a4dcd0f_df29e9f3",
+      "revId": "b972bed8d34e98fe4709ab95d62e9e69abaa1156",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a4dcd0f_9f0a8178",
         "filename": "tests/setup_gate.sh",
         "patchSetId": 1
@@ -66,6 +84,41 @@
       "side": 1,
       "message": "because we ar going to be running this same script with ubuntu as well.  Further I\u0027d like us running on the latest docker upstream so using a specific rpm command is not ideal.",
       "parentUuid": "1a4dcd0f_9f0a8178",
+      "revId": "b972bed8d34e98fe4709ab95d62e9e69abaa1156",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_b158d158",
+        "filename": "tests/setup_gate.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-16T03:55:00Z",
+      "side": 1,
+      "message": "curl to install docker.io works fine. If you examine that script it still does a yum install (or apt depending on the distro). This is the way we want to install this cross distro for sure",
+      "parentUuid": "1a4dcd0f_9f0a8178",
+      "revId": "b972bed8d34e98fe4709ab95d62e9e69abaa1156",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_d139ddf3",
+        "filename": "tests/setup_gate.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-16T03:55:00Z",
+      "side": 1,
+      "message": "ubuntu doesnt have systemctl in 14.04\n\nIt will start docker automatically on package install nevertheless. So this can be conditionallized to just run on fedora",
       "revId": "b972bed8d34e98fe4709ab95d62e9e69abaa1156",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
