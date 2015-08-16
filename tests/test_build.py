@@ -64,7 +64,8 @@ class BuildTestCentosBinary(BuildTest):
     def setUp(self):
         super(BuildTestCentosBinary, self).setUp()
         self.build_args.extend(["--base", "centos",
-                                "--type", "binary"])
+                                "--type", "binary",
+                                "-T", "1000"])
 
 
 class BuildTestTemplateCentosBinary(BuildTest):
@@ -72,14 +73,16 @@ class BuildTestTemplateCentosBinary(BuildTest):
         super(BuildTestCentosBinary, self).setUp()
         self.build_args.extend(["--base", "centos",
                                 "--type", "binary",
-                                "--template"])
+                                "--template",
+                                "-T", "1000"])
 
 
 class BuildTestCentosSource(BuildTest):
     def setUp(self):
         super(BuildTestCentosSource, self).setUp()
         self.build_args.extend(["--base", "centos",
-                                "--type", "source"])
+                                "--type", "source",
+                                "-T", "1000"])
 
 
 class BuildTestTemplateCentosSource(BuildTest):
@@ -87,4 +90,5 @@ class BuildTestTemplateCentosSource(BuildTest):
         super(BuildTestCentosSource, self).setUp()
         self.build_args.extend(["--base", "centos",
                                 "--type", "source",
-                                "--template"])
+                                "--template",
+                                "-T", "1000"])
