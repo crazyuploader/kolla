@@ -73,7 +73,8 @@ interface name in `compose/openstack.env`:
     NEUTRON_FLAT_NETWORK_INTERFACE=enp1s0
     FLAT_INTERFACE=enp1s0
 
-Next, run the start command:
+Before run the start command, you may need to change the images' tag in compose/*.yml
+according the existing tags in hub.docker.com. Then, run the start command:
 
     $ sudo ./tools/kolla-compose start
 
