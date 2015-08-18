@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1b9901_0af2d9d2",
+        "filename": "tests/test_build.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-08-18T08:28:12Z",
+      "side": 1,
+      "message": "This might be overengineering, but I think we should use mixins for modes. For example\n\nclass SourceBuild(object):\n    self.additional_build_args \u003d [\"--type\", \"source\"]\n\nclass BuildTestUbuntuSourceDocker(BuildTest, SourceBuild, UbuntuBuild):\n    ....\n\nIf we add logic of additional_build_args (or whatever) to BuildTest we can just declare class and that\u0027s it. DRY",
+      "revId": "79d9951634285faeebb08d232502a1c47a5ef1dc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
