@@ -1,6 +1,6 @@
 #!/bin/bash
-SOURCE="/opt/kolla/libvirt/libvirt.conf"
-TARGET="/etc/libvirt/libvirt.conf"
+SOURCE="/opt/kolla/libvirtd/libvirtd.conf"
+TARGET="/etc/libvirtd/libvirtd.conf"
 OWNER="libvirt"
 
 if [[ -f "$SOURCE" ]]; then
