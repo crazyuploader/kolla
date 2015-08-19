@@ -2,7 +2,7 @@
 set -o errexit
 
 CMD="/usr/bin/neutron-openvswitch-agent"
-ARGS="--config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugins/ml2/ml2_conf.ini"
+ARGS=${KOLLA_COMMAND_ARGS:-"--config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugins/ml2/ml2_conf.ini"}
 
 # Loading common functions.
 source /opt/kolla/kolla-common.sh
