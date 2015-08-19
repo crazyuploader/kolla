@@ -11,9 +11,9 @@ RUN yum -y install \
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
 
-RUN apt-get install -y --no-install-recommends \
-        hostname \
-        rabbitmq-server \
+# TODO(SamYaple): --force-yes is because cloud-archive package isn't signed
+#                 will remove once this problem is fixed
+RUN apt-get install -y --no-install-recommends --force-yes rabbitmq-server \
     && apt-get clean \
     && rm -rf /var/lib/rabbitmq/*
 
