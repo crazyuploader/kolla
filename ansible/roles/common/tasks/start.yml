@@ -1,4 +1,27 @@
 ---
+
+- name: Starting rsyslog container
+  docker:
+    docker_api_version: "{{ docker_api_version }}"
+    net: host
+    pull: "{{ docker_pull_policy }}"
+    restart_policy: "{{ docker_restart_policy }}"
+    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    state: reloaded
+    registry: "{{ docker_registry }}"
+    username: "{{ docker_registry_username }}"
+    password: "{{ docker_registry_password }}"
+    insecure_registry: "{{ docker_insecure_registry }}"
+    name: rsyslog
+    image: "{{ rsyslog_image_full }}"
+    privileged: True
+    volumes:
+      - "{{ node_config_directory }}/rsyslog/:/opt/kolla/rsyslog/:ro"
+      - "/tmp/var/log:/var/log"
+      - "/tmp/kolla/dev:/dev"
+    env:
+        KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+
 - name: Starting Ansible container
   docker:
     docker_api_version: "{{ docker_api_version }}"
@@ -16,4 +39,6 @@
     env:
       ANSIBLE_NOCOLOR: "1"
       ANSIBLE_LIBRARY: "/usr/share/ansible"
+    volumes:
+      - /tmp/kolla/dev/log:/dev/log
     command: "/bin/sleep infinity"

@@ -1,0 +1,10 @@
+# provides support for local system logging
+$ModLoad imuxsock
+
+$ModLoad imklog
+$KLogPermitNonKernelFacility on
+$ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat
+$RepeatedMsgReduction on
+
+$template DynFile,"/var/log/rsyslog/%HOSTNAME%/syslog.log"
+*.* ?DynFile
