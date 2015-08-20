@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1b9901_bc6126ab",
+        "filename": "ansible/roles/memcached/tasks/start.yml",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-08-20T18:27:17Z",
+      "side": 1,
+      "message": "perhaps best to change this to /etc/kolla, given there is a patchset close to landing that changes to this path",
+      "revId": "db6b6acf33ee28071d518b178acaffb2cbc1fe48",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_fc755e31",
+        "filename": "docker/common/memcached/start.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-08-20T18:27:17Z",
+      "side": 1,
+      "message": "so there are 2 places where startup args are defined, in this file and in memcached.conf. Could you please change that to just 1 file and keep the above ARGS empty? Presumably adding the ARGS to /etc/memcached.conf?",
+      "revId": "db6b6acf33ee28071d518b178acaffb2cbc1fe48",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
