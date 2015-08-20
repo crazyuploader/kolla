@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1b9901_2e8acd1b",
+        "filename": "ansible/roles/memcached/tasks/config.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-20T13:21:26Z",
+      "side": 1,
+      "message": "we dont need this note, we dont have it anywhere else",
+      "revId": "4aa60d93eb8736e2c9f8668662730d5e5404c3a0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_8ec3d956",
+        "filename": "ansible/roles/memcached/tasks/config.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-20T13:21:26Z",
+      "side": 1,
+      "message": "no need to use with items, you are copying one config. move the src and dest from below to above",
+      "revId": "4aa60d93eb8736e2c9f8668662730d5e5404c3a0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_8ea8b978",
+        "filename": "docker/common/memcached/config-external.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-20T13:21:26Z",
+      "side": 1,
+      "message": "lets change this destination to something less distro specific, like /etc/memcached.conf since this isn\u0027t a true config file anyway",
+      "revId": "4aa60d93eb8736e2c9f8668662730d5e5404c3a0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_ee32955d",
+        "filename": "docker/common/memcached/start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-20T13:21:26Z",
+      "side": 1,
+      "message": "We can keep CMD at the top.\n\nMaybe \n\nCMD\u003d\"/usr/bin/memcached\"\nARGS\u003d\"-u memcached\"\n\nand then \n\nexec $CMD $ARGS $OPTIONS\n\nor merge options and ARGS after the source",
+      "revId": "4aa60d93eb8736e2c9f8668662730d5e5404c3a0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
