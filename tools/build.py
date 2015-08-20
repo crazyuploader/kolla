@@ -18,6 +18,8 @@
 # TODO(SamYaple): Execute the source install script that will pull
 #                 down and create tarball
 # TODO(jpeeler): Add clean up handler for SIGINT
+# TODO(jpeeler): Add automatic dependency building when specific images are
+#                specified (--images option)
 
 import argparse
 import ConfigParser
@@ -173,6 +175,13 @@ def argParser():
     parser.add_argument('-d', '--debug',
                         help='Turn on debugging log level',
                         action='store_true')
+    parser.add_argument('-l', '--list',
+                        help='List available images for building',
+                        action='store_true',
+                        default=None)
+    parser.add_argument('images',
+                        help='Image names to build',
+                        nargs='+')
     return vars(parser.parse_args())
 
 
@@ -312,11 +321,17 @@ class KollaWorker(object):
                 self.image_statuses_bad[image['name']] = image['status']
         return (self.image_statuses_bad, self.image_statuses_good)
 
-    def buildImageList(self):
+    def buildImageList(self, build_image_list):
         self.images = list()
 
-        # Walk all of the Dockerfiles and replace the %%KOLLA%% variables
-        for path in self.docker_build_paths:
+        if build_image_list:
+            paths_to_walk = [path for path in self.docker_build_paths
+                             if os.path.basename(path) in build_image_list]
+        else:
+            paths_to_walk = self.docker_build_paths
+
+        # Walk Dockerfiles and replace the %%KOLLA%% variables
+        for path in paths_to_walk:
             with open(os.path.join(path, 'Dockerfile')) as f:
                 content = f.read().replace('%%KOLLA_NAMESPACE%%',
                                            self.namespace)
@@ -350,13 +365,13 @@ class KollaWorker(object):
 
             self.images.append(image)
 
-    def buildQueues(self):
+    def buildQueues(self, build_image_list):
         """Organizes Queue list
 
         Return a list of Queues that have been organized into a hierarchy
         based on dependencies
         """
-        self.buildImageList()
+        self.buildImageList(build_image_list)
         self.sortImages()
 
         pools = list()
@@ -405,7 +420,15 @@ def main():
     # to work like we want. A different size or hash will still force a rebuild
     kolla.set_time()
 
-    pools = kolla.buildQueues()
+    pools = kolla.buildQueues(args['images'])
+
+    if args['list']:
+        # would be nice to have dependency info printed visually
+        print('Available images to build:')
+        for image in kolla.images:
+            print image['name']
+        kolla.cleanup()
+        sys.exit(0)
 
     # Returns a list of Queues for us to loop through
     for pool in pools:
