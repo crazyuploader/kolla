@@ -126,7 +126,7 @@ class WorkerThread(Thread):
             LOG.info('{}Processed: {}'.format(image['logs'], image['name']))
 
 
-def argParser():
+def arg_parser():
     parser = argparse.ArgumentParser(description='Kolla build script')
     parser.add_argument('-n', '--namespace',
                         help='Set the Docker namespace name',
@@ -195,7 +195,7 @@ class KollaWorker(object):
         self.image_statuses_bad = {}
         self.image_statuses_good = {}
 
-    def setupWorkingDir(self):
+    def setup_workdir(self):
         """Creates a working directory for use while building"""
         ts = time.time()
         ts = datetime.datetime.fromtimestamp(ts).strftime('%Y-%m-%d_%H-%M-%S_')
@@ -215,7 +215,7 @@ class KollaWorker(object):
                 os.utime(os.path.join(root, dir_), (0, 0))
         LOG.debug('Set atime and mtime to 0 for all content in working dir')
 
-    def createDockerfiles(self):
+    def create_docker_files(self):
         for path in self.docker_build_paths:
             template_name = "Dockerfile.j2"
             env = jinja2.Environment(loader=jinja2.FileSystemLoader(path))
@@ -229,7 +229,7 @@ class KollaWorker(object):
             with open(os.path.join(path, 'Dockerfile'), 'w') as f:
                 f.write(content)
 
-    def findDockerfiles(self):
+    def find_docker_files(self):
         """Recursive search for Dockerfiles in the working directory"""
         self.docker_build_paths = list()
 
@@ -251,42 +251,28 @@ class KollaWorker(object):
         """Remove temp files"""
         shutil.rmtree(self.temp_dir)
 
-    def sortImages(self):
+    def sort_images(self):
         """Build images dependency tiers"""
         images_to_process = list(self.images)
 
         self.tiers = list()
+
+        def parent_present(img):
+            if len(self.tiers) == 1 and img['parent'] is None:
+                return True
+            if len(self.tiers) > 1:
+                names = [parent['fullname'] for parent in self.tiers[-2]]
+                if img['parent'] in names:
+                    return True
+            return False
+
         while images_to_process:
             self.tiers.append(list())
-            processed_images = list()
-
-            for image in images_to_process:
-                if image['parent'] is None:
-                    self.tiers[-1].append(image)
-                    processed_images.append(image)
-                    LOG.debug('Sorted parentless image: {}'.format(
-                        image['name']))
-                if len(self.tiers) > 1:
-                    for parent in self.tiers[-2]:
-                        if image['parent'] == parent['fullname']:
-                            image['parent'] = parent
-                            self.tiers[-1].append(image)
-                            processed_images.append(image)
-                            LOG.debug('Sorted image {} with parent {}'.format(
-                                image['name'], parent['fullname']))
-            LOG.debug('===')
-            # TODO(SamYaple): Improve error handling in this section
-            if not processed_images:
-                LOG.warning('Could not find parent image from some images.'
-                            ' Aborting')
-                for image in images_to_process:
-                    LOG.warning('{} {}'.format(image['name'], image['parent']))
-                sys.exit()
-            # You cannot modify a list while using the list in a for loop as it
-            # will produce unexpected results by messing up the index so we
-            # build a seperate list and remove them here instead
-            for image in processed_images:
-                images_to_process.remove(image)
+            this_tier = filter(parent_present, images_to_process)
+            self.tiers[-1].extend(this_tier)
+            map(lambda img: images_to_process.remove(img), this_tier)
+            if not this_tier:
+                break  # we didn't process anything
 
     def summary(self):
         """Walk the dictionary of images statuses and print results"""
@@ -312,7 +298,7 @@ class KollaWorker(object):
                 self.image_statuses_bad[image['name']] = image['status']
         return (self.image_statuses_bad, self.image_statuses_good)
 
-    def buildImageList(self):
+    def build_image_list(self):
         self.images = list()
 
         # Walk all of the Dockerfiles and replace the %%KOLLA%% variables
@@ -350,14 +336,14 @@ class KollaWorker(object):
 
             self.images.append(image)
 
-    def buildQueues(self):
+    def build_queues(self):
         """Organizes Queue list
 
         Return a list of Queues that have been organized into a hierarchy
         based on dependencies
         """
-        self.buildImageList()
-        self.sortImages()
+        self.build_image_list()
+        self.sort_images()
 
         pools = list()
         for count, tier in enumerate(self.tiers):
@@ -390,22 +376,22 @@ def push_image(image):
 
 
 def main():
-    args = argParser()
+    args = arg_parser()
     if args['debug']:
         LOG.setLevel(logging.DEBUG)
 
     kolla = KollaWorker(args)
-    kolla.setupWorkingDir()
-    kolla.findDockerfiles()
+    kolla.setup_workdir()
+    kolla.find_docker_files()
 
     if args['template']:
-        kolla.createDockerfiles()
+        kolla.create_docker_files()
 
     # We set the atime and mtime to 0 epoch to preserve allow the Docker cache
     # to work like we want. A different size or hash will still force a rebuild
     kolla.set_time()
 
-    pools = kolla.buildQueues()
+    pools = kolla.build_queues()
 
     # Returns a list of Queues for us to loop through
     for pool in pools:
