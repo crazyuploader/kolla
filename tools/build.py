@@ -26,6 +26,7 @@ import json
 import logging
 import os
 import Queue
+import re
 import requests
 import shutil
 import signal
@@ -128,6 +129,12 @@ class WorkerThread(Thread):
 
 def arg_parser():
     parser = argparse.ArgumentParser(description='Kolla build script')
+    parser.add_argument('regex',
+                        help=('Build only images matching '
+                              'regex and its dependencies'),
+                        nargs='?',
+                        default='',
+                        )
     parser.add_argument('-n', '--namespace',
                         help='Set the Docker namespace name',
                         type=str,
@@ -191,6 +198,7 @@ class KollaWorker(object):
         self.prefix = self.base + '-' + self.type_ + '-'
         self.config = ConfigParser.SafeConfigParser()
         self.config.read(os.path.join(sys.path[0], '..', 'build.ini'))
+        self.regex = args['regex']
 
         self.image_statuses_bad = {}
         self.image_statuses_good = {}
@@ -253,7 +261,25 @@ class KollaWorker(object):
 
     def sort_images(self):
         """Build images dependency tiers"""
-        images_to_process = self.images.values()
+        if self.regex:
+            images_to_process = [
+                img for img in self.images.values() if re.search(
+                    self.regex, img['fullname']
+                )
+            ]
+            added = True
+            while added:
+                added = []
+                parents = [p['parent'] for p in images_to_process]
+                for image in self.images.values():
+                    if all([
+                        (image['fullname'] in parents),
+                        (image not in images_to_process),
+                    ]):
+                        images_to_process.append(image)
+                        added.append(image)
+        else:
+            images_to_process = self.images.values()
 
         self.tiers = list()
 
