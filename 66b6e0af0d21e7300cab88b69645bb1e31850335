@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fa1b9901_a72fd03d",
+        "filename": "docker_templates/ceph/ceph-base/Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-20T17:53:57Z",
+      "side": 1,
+      "message": "we only need radosgw if we intend to somehow serve this stuff up via http.  If we did that, we would need an extra container for the httpd server.  My suggestion is to start off without it.",
+      "parentUuid": "fa1b9901_2c764770",
+      "revId": "66b6e0af0d21e7300cab88b69645bb1e31850335",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa1b9901_6c0e7fe6",
         "filename": "docker_templates/ceph/ceph-base/Dockerfile",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "fa1b9901_0750fcd2",
+        "filename": "docker_templates/ceph/ceph-base/Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-20T17:53:57Z",
+      "side": 1,
+      "message": "agree we don\u0027t need from source for ceph.",
+      "parentUuid": "fa1b9901_6c0e7fe6",
+      "revId": "66b6e0af0d21e7300cab88b69645bb1e31850335",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa1b9901_8c119306",
         "filename": "docker_templates/ceph/ceph-base/build",
         "patchSetId": 2
@@ -47,6 +83,210 @@
       "writtenOn": "2015-08-20T17:26:57Z",
       "side": 1,
       "message": "youd remove this file since its docker_tempates",
+      "revId": "66b6e0af0d21e7300cab88b69645bb1e31850335",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_4794b441",
+        "filename": "docker_templates/ceph/ceph-base/config-external.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-20T17:53:57Z",
+      "side": 1,
+      "message": "this source seems wrong.  also we generally don\u0027t have config-external files in base iiuc.",
+      "revId": "66b6e0af0d21e7300cab88b69645bb1e31850335",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_07bf9caa",
+        "filename": "docker_templates/ceph/ceph-base/start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-20T17:53:57Z",
+      "side": 1,
+      "message": "typiclly base files have no start.sh since they have no CMd operation.",
+      "revId": "66b6e0af0d21e7300cab88b69645bb1e31850335",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_87b2cce3",
+        "filename": "docker_templates/ceph/ceph-metadata-server/Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-20T17:53:57Z",
+      "side": 1,
+      "message": "should be called Dockerfile.j2",
+      "revId": "66b6e0af0d21e7300cab88b69645bb1e31850335",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_87e96cb9",
+        "filename": "docker_templates/ceph/ceph-metadata-server/build",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-20T17:53:57Z",
+      "side": 1,
+      "message": "we no longer link the old build script in the new dockerfile_templates directory",
+      "revId": "66b6e0af0d21e7300cab88b69645bb1e31850335",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_67345849",
+        "filename": "docker_templates/ceph/ceph-metadata-server/start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-20T17:53:57Z",
+      "side": 1,
+      "message": "i\u0027d be good with merging a placeholder here for now until you sort out the ansible bits as well.",
+      "revId": "66b6e0af0d21e7300cab88b69645bb1e31850335",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_a792704a",
+        "filename": "docker_templates/ceph/ceph-osd/Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-20T17:53:57Z",
+      "side": 1,
+      "message": "should be called Dockerfile.j2",
+      "revId": "66b6e0af0d21e7300cab88b69645bb1e31850335",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_670bf87d",
+        "filename": "docker_templates/ceph/ceph-osd/build",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-20T17:53:57Z",
+      "side": 1,
+      "message": "we no longer link build scripts in docker_templates",
+      "revId": "66b6e0af0d21e7300cab88b69645bb1e31850335",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_2771800f",
+        "filename": "docker_templates/ceph/ceph-osd/start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-20T17:53:57Z",
+      "side": 1,
+      "message": "i\u0027dbe good with merging this placeholder until the ansible bits are done.",
+      "revId": "66b6e0af0d21e7300cab88b69645bb1e31850335",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_e775c831",
+        "filename": "docker_templates/ceph/monitor/Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-20T17:53:57Z",
+      "side": 1,
+      "message": "should be called Dockerfile.j2",
+      "revId": "66b6e0af0d21e7300cab88b69645bb1e31850335",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_07447cb4",
+        "filename": "docker_templates/ceph/monitor/build",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-20T17:53:57Z",
+      "side": 1,
+      "message": "we no longer link build scripts in docker_templates.",
+      "revId": "66b6e0af0d21e7300cab88b69645bb1e31850335",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_47cd9483",
+        "filename": "docker_templates/ceph/monitor/config-external.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-20T17:53:57Z",
+      "side": 1,
+      "message": "should be ceph-monitor",
+      "revId": "66b6e0af0d21e7300cab88b69645bb1e31850335",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_875c0c7e",
+        "filename": "docker_templates/ceph/monitor/start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-20T17:53:57Z",
+      "side": 1,
+      "message": "i\u0027d be good with merging this placeholder until the ansible bits are done.",
       "revId": "66b6e0af0d21e7300cab88b69645bb1e31850335",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
