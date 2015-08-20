@@ -38,6 +38,9 @@ network
 [cinder:children]
 support
 
+[logging:children]
+support
+
 
 # Additional control implemented here. These groups allow you to control which
 # services run on which hosts at a per-service level.
@@ -88,3 +91,7 @@ cinder
 
 [cinder-volume:children]
 storage
+
+#Logging
+[rsyslog:children]
+logging

@@ -3,6 +3,10 @@
   roles:
     - { role: haproxy, tags: haproxy, keepalived, when: enable_haproxy | bool }
 
+- hosts: logging
+  roles:
+    - { role: logging, tags: logging, when: enable_logging | bool }
+
 - hosts: mariadb
   roles:
     - { role: mariadb, tags: mariadb, when: enable_mariadb | bool }
@@ -26,6 +30,10 @@
 - hosts: [neutron-server, neutron-agents, compute]
   roles:
     - { role: neutron, tags: neutron, when: enable_neutron | bool }
+
+- hosts: [cinder-api, cinder-backup, cinder-scheduler, cinder-volume]
+  roles:
+    - { role: cinder, tags: cinder, when: enable_cinder | bool }
 
 - hosts: [cinder-api, cinder-backup, cinder-scheduler, cinder-volume]
   roles:
