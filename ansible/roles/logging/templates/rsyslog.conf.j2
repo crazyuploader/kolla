@@ -1,0 +1,17 @@
+$ModLoad imudp
+$UDPServerRun {{ rsyslog_port }}
+
+# Log everything else to syslog.log
+$template DynFile,"/var/log/rsyslog/%HOSTNAME%/syslog.log"
+*.* ?DynFile
+
+{% if enable_nova %}
+# Create logging templates for nova
+$template NovaFile,"/var/log/rsyslog/%HOSTNAME%/nova.log"
+$template NovaAll,"/var/log/rsyslog/nova.log"
+
+# Log various openstack components to their own individual file
+local0.* ?NovaFile
+local0.* ?NovaAll
+& ~
+{% endif %}

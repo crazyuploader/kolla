@@ -3,6 +3,10 @@
   roles:
     - { role: haproxy, tags: haproxy, keepalived, when: enable_haproxy | bool }
 
+- hosts: logging
+  roles:
+    - { role: logging, tags: logging, when: enable_logging | bool }
+
 - hosts: mariadb
   roles:
     - { role: mariadb, tags: mariadb, when: enable_mariadb | bool }
