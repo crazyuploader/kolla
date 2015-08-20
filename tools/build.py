@@ -179,6 +179,10 @@ def arg_parser():
                               'regex and its dependencies'),
                         type=str,
                         default='')
+    parser.add_argument('-s', '--single',
+                        help=('Build single image'),
+                        type=str,
+                        default='')
     return vars(parser.parse_args())
 
 
@@ -198,6 +202,7 @@ class KollaWorker(object):
         self.config = ConfigParser.SafeConfigParser()
         self.config.read(os.path.join(sys.path[0], '..', 'build.ini'))
         self.regex = args['regex']
+        self.single = args['single']
 
         self.image_statuses_bad = {}
         self.image_statuses_good = {}
@@ -358,6 +363,11 @@ class KollaWorker(object):
                 except ConfigParser.NoSectionError:
                     LOG.debug('No config found for {}'.format(image['name']))
                     pass
+
+            if self.single and image['name'] == self.single:
+                image['parent'] = None  # don't build deps in single
+                self.images = [image]
+                return
 
             self.images.append(image)
 
