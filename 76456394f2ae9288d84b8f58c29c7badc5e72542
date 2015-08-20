@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1b9901_4e9ce10e",
+        "filename": "ansible/roles/swift/tasks/config.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-20T13:27:42Z",
+      "side": 1,
+      "message": "This is not consistent with the rest of the project.\n\nAdditionally, I would prefer the group name to be explicit for readability.",
+      "revId": "76456394f2ae9288d84b8f58c29c7badc5e72542",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_2e65ed1c",
+        "filename": "ansible/roles/swift/templates/proxy-server.conf.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-20T13:27:42Z",
+      "side": 1,
+      "message": "port should be configurable for memcache\n\nAdditionally, this is not a list of memcached servers, rather it is talking to a local memcache server, this is not how memcache is used.",
+      "revId": "76456394f2ae9288d84b8f58c29c7badc5e72542",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_2e33ad15",
+        "filename": "ansible/roles/swift/templates/swift.conf.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-20T13:27:42Z",
+      "side": 1,
+      "message": "there are both suffix and prefix and we should have both specified here (and passwords.yml)",
+      "revId": "76456394f2ae9288d84b8f58c29c7badc5e72542",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_29016705",
+        "filename": "ansible/site.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-20T13:27:42Z",
+      "side": 1,
+      "message": "The question comes in, should we be putting this right after keystone? What if they wish to back glance by swift.\n\nNot a big deal just a thought",
+      "revId": "76456394f2ae9288d84b8f58c29c7badc5e72542",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_a9157740",
+        "filename": "etc/kolla/passwords.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-20T13:27:42Z",
+      "side": 1,
+      "message": "you are not specifying the suffix (or prefix) here",
+      "revId": "76456394f2ae9288d84b8f58c29c7badc5e72542",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
