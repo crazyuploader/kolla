@@ -12,6 +12,33 @@ RUN yum install -y which \
 # TODO(SamYaple): Check in on this and remove once unneccesary
 RUN pip install oslo.messaging==2.2.0
 
+# Install optional third party plugins
+RUN yum install -y \
+        openstack-neutron-bigswitch.noarch \
+        openstack-neutron-brocade.noarch \
+        openstack-neutron-cisco.noarch \
+        openstack-neutron-common.noarch \
+        openstack-neutron-embrane.noarch \
+        openstack-neutron-fwaas.noarch \
+        openstack-neutron-ibm.noarch \
+        openstack-neutron-lbaas.noarch \
+        openstack-neutron-linuxbridge.noarch \
+        openstack-neutron-mellanox.noarch \
+        openstack-neutron-metering-agent.noarch \
+        openstack-neutron-midonet.noarch \
+        openstack-neutron-ml2.noarch \
+        openstack-neutron-nec.noarch \
+        openstack-neutron-nuage.noarch \
+        openstack-neutron-ofagent.noarch \
+        openstack-neutron-oneconvergence-nvsd.noarch \
+        openstack-neutron-opencontrail.noarch \
+        openstack-neutron-openvswitch.noarch \
+        openstack-neutron-ovsvapp.noarch \
+        openstack-neutron-plumgrid.noarch \
+        openstack-neutron-sriov-nic-agent.noarch \
+        openstack-neutron-vpnaas.noarch \
+    && yum clean all
+
     {% endif %}
 
 {% elif install_type == 'source' %}
@@ -20,7 +47,19 @@ RUN pip install oslo.messaging==2.2.0
 RUN yum install -y which \
     && yum clean all
 
+# Install optional third party plugins
+curl http://tarballs.openstack.org/networking-bigswitch/networking-bigswitch-master.tar.gz \
+        -o networking-bigswitch-master.tar.gz \
+    && pip install /bsnstacklib-*/ \
+    && rm -rf /networking-bigswitch-master.tar.gz /bsnstacklib-*/
+
+# TODO(pbourke): install rest from source
+
 {% endif %}
+
+# TODO(pbourke): the following are not in delorean, install from source for both
+#openstack-neutron-vmware.noarch
+#openstack-neutron-metaplugin.noarch
 
 COPY start.sh /
 COPY config-external.sh /opt/kolla/
