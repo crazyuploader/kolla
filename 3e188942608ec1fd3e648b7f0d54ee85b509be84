@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1b9901_1aed7225",
+        "filename": "docker_templates/neutron/neutron-server/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-21T19:56:12Z",
+      "side": 1,
+      "message": "can you verify that these do not pull in lots of extra deps?",
+      "revId": "3e188942608ec1fd3e648b7f0d54ee85b509be84",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_da7ffa64",
+        "filename": "docker_templates/neutron/neutron-server/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-21T19:56:12Z",
+      "side": 1,
+      "message": "The issue with curl inside the container like this is it will not pull in changes from upstream if the remote source changes. Perhaps we can take the same approach as the source builds for adding this in? I am open to ideas.",
+      "revId": "3e188942608ec1fd3e648b7f0d54ee85b509be84",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
