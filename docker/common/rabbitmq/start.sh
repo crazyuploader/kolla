@@ -20,4 +20,7 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     exit 0
 fi
 
+# change permissions for mounted volume
+chown -R rabbitmq: /var/lib/rabbitmq
+
 $CMD $ARGS
