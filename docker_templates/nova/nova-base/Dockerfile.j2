@@ -25,16 +25,7 @@ RUN yum -y install \
         bridge-utils \
     && yum clean all
 
-    {% elif base_distro in ['ubuntu', 'debian'] %}
-
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
-    && /bin/false
-
     {% endif %}
-
-RUN pip install \
-    python-cinderclient \
-    python-keystoneclient
 
 ADD ./nova.tar /
 RUN ln -s /nova-* /nova
@@ -42,11 +33,10 @@ RUN ln -s /nova-* /nova
 RUN cd /nova \
     && useradd --user-group nova \
     && pip install -r requirements.txt \
-    && pip install /nova \
-    && tox -egenconfig \
-    && mkdir /etc/nova /var/log/nova \
+    && pip install --install-option="--install-scripts=/usr/bin" /nova \
+    && mkdir /etc/nova /var/log/nova /home/nova \
     && cp -r /nova/etc/nova/* /etc/nova/ \
-    && chown -R nova: /etc/nova /var/log/nova \
+    && chown -R nova: /etc/nova /var/log/nova /home/nova \
     && rm -rf /root/.cache
 
 {% endif %}
