@@ -70,7 +70,10 @@
     privileged: True
     name: cinder_volume
     image: "{{ cinder_volume_image_full }}"
-    volumes: "{{ node_config_directory }}/cinder-volume/:/opt/kolla/cinder-volume/:ro"
+    volumes:
+      - "{{ node_config_directory }}/cinder-volume/:/opt/kolla/cinder-volume/:ro"
+      - "/run:/run"
+
     env:
       KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
   when: inventory_hostname in groups['cinder-volume']
