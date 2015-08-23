@@ -8,16 +8,16 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 {% elif install_type == 'source' %}
 
-ADD ./murano.tar /
+ADD murano.tar /
 RUN ln -s /murano-* /murano
 
-RUN cd /murano \
+RUN cd /murana \
+    && useradd --user-group murana \
     && pip install -r requirements.txt \
-    && pip install /murano \
-    && mkdir /etc/murano \
-    && cd /murano \
-    && tox -e genconfig \
-    && cp -r etc/murano/* /etc/murano/ \
+    && pip install /murana \
+    && mkdir /etc/murana /var/log/murana \
+    && cp -r /murana/etc/murana/* /etc/murana/ \
+    && chown -R murana: /etc/murana /var/log/murana \
     && rm -rf /root/.cache
 
 {% endif %}
