@@ -73,7 +73,7 @@
     volumes:
       - "{{ node_config_directory }}/cinder-volume/:/opt/kolla/cinder-volume/:ro"
       - "/run:/run"
-
+      - "/dev:/dev"
     env:
       KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
   when: inventory_hostname in groups['cinder-volume']
