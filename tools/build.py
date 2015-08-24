@@ -24,6 +24,7 @@ import os
 import Queue
 import re
 import requests
+from requests.exceptions import ConnectionError
 import shutil
 import signal
 import sys
@@ -57,13 +58,19 @@ class WorkerThread(Thread):
         while True:
             try:
                 data = self.queue.get(block=False)
-
                 for _ in range(self.retries):
                     self.builder(data)
                     if data['status'] in ['built', 'parent_error']:
                         break
                 self.queue.task_done()
             except Queue.Empty:
+                break
+            except ConnectionError as e:
+                LOG.error(e)
+                LOG.error('Make sure Docker is running and that you have '
+                          'the correct privileges to run Docker (root)')
+                data['status'] = "connection_error"
+                self.queue.task_done()
                 break
 
     def process_source(self, source, dest_dir):
@@ -86,7 +93,10 @@ class WorkerThread(Thread):
         image['status'] = "building"
 
         if image['parent'] is not None and \
-           image['parent']['status'] in ['error', 'parent_error']:
+           image['parent']['status'] in ['error', 'parent_error',
+                                         'connection_error']:
+            LOG.error('Parent image error\'d with message "%s"',
+                       image['parent']['status'])
             image['status'] = "parent_error"
             return
 
@@ -446,7 +456,6 @@ def main():
     kolla.set_time()
 
     pools = kolla.buildQueues()
-
     # Returns a list of Queues for us to loop through
     for pool in pools:
         for x in xrange(args['threads']):
