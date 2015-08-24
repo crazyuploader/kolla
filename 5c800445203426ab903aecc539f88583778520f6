@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "fa1b9901_93baa46d",
+        "filename": "tools/build.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-24T07:46:57Z",
+      "side": 1,
+      "message": "Id argue that it would be far more readable with a for loop (fewer lines) like this:\n\n    for image in self.images:\n        if re.search(patterns, image[\u0027fullname\u0027]):\n            images_to_process.append(image)\n\n\nEither way we dont do that formating anywhere else in the script. The code listed above is the structure we use _everywhere_ else. Please use it for consistency.",
+      "parentUuid": "fa1b9901_731fd05b",
+      "revId": "5c800445203426ab903aecc539f88583778520f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa1b9901_5262e317",
         "filename": "tools/build.py",
         "patchSetId": 6
@@ -195,6 +213,24 @@
     },
     {
       "key": {
+        "uuid": "fa1b9901_d32fbcf4",
+        "filename": "tools/build.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-24T07:46:57Z",
+      "side": 1,
+      "message": "I find the closing line of \u0027]):\u0027 to be unreadable since it is the same indentation of the if above. Horrible.\n\nI won\u0027t argue the point about \\ which I find perfectly readable. But this newline for ]): is different than the rest of the code. If you want to keep all() compromise and move it up the to previous line. Otherwise use \\",
+      "parentUuid": "fa1b9901_13e45439",
+      "revId": "5c800445203426ab903aecc539f88583778520f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa1b9901_b28fbfcb",
         "filename": "tools/build.py",
         "patchSetId": 6
@@ -242,6 +278,24 @@
       "side": 1,
       "message": "That was the point. Look at Paul\u0027s previous review. If we explicitly want to build neutron, we don\u0027t want to see gnocci not processed log afterwards. And I agree with him in this regard.",
       "parentUuid": "fa1b9901_3f436f6e",
+      "revId": "5c800445203426ab903aecc539f88583778520f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_d3933c4e",
+        "filename": "tools/build.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-24T07:46:57Z",
+      "side": 1,
+      "message": "I do want to see gnocchi in the summary as \u0027unmatched\u0027 or some similar status. I do not was to not have it show up at all.\n\nIf we need a new section in the summary, I am fine with that, but I want to see it.",
+      "parentUuid": "fa1b9901_336878ba",
       "revId": "5c800445203426ab903aecc539f88583778520f6",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
