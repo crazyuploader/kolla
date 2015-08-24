@@ -189,9 +189,18 @@ def argParser():
 class KollaWorker(object):
 
     def __init__(self, args):
-        self.kolla_dir = os.path.join(sys.path[0], '..')
-        self.images_dir = os.path.join(self.kolla_dir, 'docker')
-        self.templates_dir = os.path.join(self.kolla_dir, 'docker_templates')
+        # Checking /usr/l is a dirty hack to check installation. Works with all
+        # supported distros. Matches /usr/local/lib and /usr/lib
+        if __file__[:6] == '/usr/l':
+            # Running from a normal installation - build from /usr/share/kolla
+            self.images_dir = '/usr/share/kolla/docker'
+            self.templates_dir = '/usr/share/kolla/docker_templates'
+        else:
+            # Assuming git cloned. Running with existing behaviour
+            self.kolla_dir = os.path.join(sys.path[0], '../..')
+            self.images_dir = os.path.join(self.kolla_dir, 'docker')
+            self.templates_dir = os.path.join(self.kolla_dir, 'docker_templates')
+
         self.namespace = args['namespace']
         self.template = args['template']
         self.base = args['base']
