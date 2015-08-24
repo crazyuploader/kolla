@@ -183,9 +183,15 @@ def argParser():
 class KollaWorker(object):
 
     def __init__(self, args):
-        self.kolla_dir = os.path.join(sys.path[0], '..')
-        self.images_dir = os.path.join(self.kolla_dir, 'docker')
-        self.templates_dir = os.path.join(self.kolla_dir, 'docker_templates')
+        if __file__[:8] == '/usr/lib':
+            # Running from a normal installation - build from /usr/share/kolla
+            self.images_dir = '/usr/share/kolla/docker'
+            self.templates_dir = '/usr/share/kolla/docker_templates'
+        else:
+            # Running as a developer - build from developer's tree
+            self.images_dir = __file__[:-9] + '/../../docker'
+            self.templates_dir = __file__[:-9] + '/../../docker_templates'
+
         self.namespace = args['namespace']
         self.template = args['template']
         self.base = args['base']
