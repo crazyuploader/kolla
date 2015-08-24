@@ -45,4 +45,5 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     exit 0
 fi
 
+rm -rf /var/run/httpd/*
 exec $CMD $ARGS
