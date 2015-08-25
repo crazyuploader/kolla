@@ -26,11 +26,13 @@ import requests
 import shutil
 import signal
 import sys
+import tarfile
 import tempfile
 from threading import Thread
 import time
 
 import docker
+import git
 import jinja2
 
 logging.basicConfig()
@@ -70,19 +72,40 @@ class WorkerThread(Thread):
                 break
 
     def process_source(self, source, dest_dir):
+        dest_tar = os.path.join(dest_dir, source['dest'])
+
         if source.get('type') == 'url':
+            LOG.debug("Getting tarball from " + source['source'])
             r = requests.get(source['source'])
 
             if r.status_code == 200:
-                with open(os.path.join(dest_dir, source['dest']), 'wb') as f:
+                with open(dest_tar, 'wb') as f:
                     f.write(r.content)
             else:
                 LOG.error(
                     'Failed to download tarball: status_code {}'.format(
                         r.status_code))
 
-            # Set time on destination tarball to epoch 0
-            os.utime(os.path.join(dest_dir, source['dest']), (0, 0))
+        elif source.get('type') == 'git':
+            clone_dir = os.path.splitext(dest_tar)[0] + \
+                '-' + source['reference']
+            LOG.debug("Cloning from " + source['source'])
+            git.Git().clone(source['source'], clone_dir)
+
+            LOG.debug("Git checkout by reference " + source['reference'])
+            git.Git(clone_dir).checkout(source['reference'])
+
+            with tarfile.open(dest_tar, 'w') as tar:
+                tar.add(clone_dir, arcname=os.path.basename(clone_dir))
+            shutil.rmtree(clone_dir)
+
+        else:
+            LOG.error("Wrong source type: " + source.get('type'))
+            return
+ 
+        # Set time on destination tarball to epoch 0
+        os.utime(os.path.join(dest_dir, source['dest']), (0, 0))
+
 
     def builder(self, image):
         LOG.info('Processing: {}'.format(image['name']))
@@ -93,7 +116,7 @@ class WorkerThread(Thread):
             image['status'] = "parent_error"
             return
 
-        if 'source' in image:
+        if 'source' in image and 'source' in image['source']:
             self.process_source(image['source'], image['path'])
 
         # Pull the latest image for the base distro only
@@ -193,11 +216,13 @@ class KollaWorker(object):
 
     def __init__(self, args):
         def find_base_dir():
-            if os.path.basename(sys.path[0]) == 'tests':
-                return os.path.join(sys.path[0], '..')
-            if os.path.basename(sys.path[0]) == 'cmd':
-                return os.path.join(sys.path[0], '..', '..')
-            if os.path.basename(sys.path[0]) == 'bin':
+            script_path = os.path.abspath(
+               os.path.dirname(os.path.realpath(sys.argv[0])))
+            if os.path.basename(script_path) == 'tests':
+                return os.path.join(script_path, '..')
+            if os.path.basename(script_path) == 'cmd':
+                return os.path.join(script_path, '..', '..')
+            if os.path.basename(script_path) == 'bin':
                 return '/usr/share/kolla'
             raise KollaDirNotFoundException(
                 'I do not know where your Kolla directory is'
@@ -214,7 +239,7 @@ class KollaWorker(object):
         self.tag = args['tag']
         self.prefix = self.base + '-' + self.type_ + '-'
         self.config = ConfigParser.SafeConfigParser()
-        self.config.read(os.path.join(sys.path[0], self.base_dir, 'build.ini'))
+        self.config.read(os.path.join(self.base_dir, 'build.ini'))
         self.include_header = args['include_header']
         self.regex = args['regex']
 
@@ -398,6 +423,10 @@ class KollaWorker(object):
                                                                 'location')
                     image['source']['dest'] = self.config.get(image['name'],
                                                               'dest_filename')
+                    if image['source']['type'] == 'git':
+                        image['source']['reference'] = \
+                            self.config.get(image['name'], 'reference')
+
                 except ConfigParser.NoSectionError:
                     LOG.debug('No config found for {}'.format(image['name']))
                     pass
