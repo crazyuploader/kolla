@@ -7,13 +7,13 @@ set_configs() {
             exit 1
             ;;
         CONFIG_EXTERNAL_COPY_ALWAYS)
-            source /opt/kolla/config-external.sh
+            python /opt/kolla/config.py
             ;;
         CONFIG_EXTERNAL_COPY_ONCE)
             if [[ -f /configured ]]; then
                 echo 'INFO - This container has already been configured; Refusing to copy new configs'
             else
-                source /opt/kolla/config-external.sh
+                python /opt/kolla/config.py
                 touch /configured
             fi
             ;;
