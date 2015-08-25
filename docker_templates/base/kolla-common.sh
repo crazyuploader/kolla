@@ -1,1 +1,1 @@
-../../docker/common/base/kolla-common.sh
+/home/rhallisey/kolla-master/docker/common/base/kolla-common.sh
