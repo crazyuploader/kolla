@@ -1,0 +1,195 @@
+#!/usr/bin/env python
+
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import json
+import logging
+import os
+from pwd import getpwnam
+import shutil
+import sys
+
+
+#TODO(rhallisey): add docstring.
+logging.basicConfig()
+LOG = logging.getLogger(__name__)
+LOG.setLevel(logging.INFO)
+
+
+#TODO(rhallisey): Glance uses python-warlock to validate json schemas
+# we could also use it here. https://github.com/bcwaldon/warlock.
+def json_key_validation(config_files):
+    valid_keys = ['source', 'dest', 'owner', 'perm']
+    cmd_not_found = True
+
+    # Check for valid keys or 'CMD'
+    for data in config_files:
+        key_not_found = ''
+        if 'CMD' in data:
+            cmd_not_found = False
+        for valid_key in valid_keys:
+            if valid_key not in data and 'CMD' not in data:
+                key_not_found += valid_key + ' '
+
+        if key_not_found is not '':
+            LOG.error('JSON data "%s" is missing keys "%s"'
+                      % (data, key_not_found))
+            sys.exit(1)
+
+        # Invalid key in json file
+        for key in data.keys():
+            if key not in valid_keys and key not in 'CMD':
+                LOG.error('Unexpected JSON key "%s". This value is currently '
+                          'not supported.' % key)
+                sys.exit(1)
+
+    # 'CMD' is not present in the json file
+    if cmd_not_found:
+        LOG.error('CMD was never specified in your json file. CMD is the '
+                  'command your container will run upon start.')
+        sys.exit(1)
+
+# The command option will be built up and written to '/command_options'.
+# which will be added to the end of $CMD in start.sh as $ARGS.
+def write_command_options(args):
+    with open('/command_options', 'w+') as f:
+        f.write(args)
+
+
+def copy_configurations():
+    service = os.environ.get("SERVICE")
+    template_dir = '/opt/kolla'
+    json_path = os.path.join(template_dir, service, 'config.json')
+
+    LOG.info('Loading config json file "%s".' % json_path)
+
+    # If JSON file is empty don't move any configs.
+    # It's required there always be at least 'CMD' in the json file
+    with open(json_path) as conf:
+        try:
+            config = json.load(conf)
+        except ValueError:
+            LOG.error('Empty config json file present. There are no config '
+                      'files being moved.')
+            sys.exit(1)
+
+    json_key_validation(config)
+
+    for data in config:
+        # Save the CMD specified in the json file so start.sh can consume it.
+        if 'CMD' in data:
+            write_command_options(data.get('CMD'))
+            cmd = data.get('CMD')
+            LOG.info('The CMD being run is "%s"' % data.get('CMD'))
+        else:
+            # Make sure all the proper config dirs are in place.
+            LOG.info('Checking if parent directories for "%s" exist.'
+                     % os.path.dirname(data.get('dest')))
+
+            path = os.path.split(data.get('dest'))
+            if os.path.exists(path[0]):
+                LOG.info('Config destination "%s" has the proper directories '
+                         'in place.' % os.path.dirname(data.get('dest')))
+            else:
+                os.makedirs(os.path.dirname(data.get('dest')))
+                LOG.info('Creating directory "%s" because it was not found.'
+                         % os.path.dirname(data.get('dest')))
+
+            # Copy over the config file.
+            LOG.info('Checking if there is a config file mounted in "%s".'
+                     % (data.get('source')))
+            if os.path.exists(data.get('source')):
+                shutil.copy(data.get('source'), data.get('dest'))
+                LOG.info('Config file found. Copying config file "%s" to "%s".'
+                         % (data.get('source'), data.get('dest')))
+
+                # Check that all specified config files are present in
+                # the start CMD.
+                if cmd is None:
+                    LOG.warning('CMD is not the first parameter set in your '
+                                'json file! Set CMD first for proper logging')
+                elif data.get('dest') in cmd:
+                    LOG.info('Using config file: "%s" to start the %s service'
+                              % (data.get('source'), data.get('owner')))
+                else:
+                    LOG.warning('The config file "%s" is present, but you are '
+                                'not using it when starting %s. Don\'t mount '
+                                'in "%s" if you arn\'t going to use it.'
+                                % (data.get('source'), data.get('owner'),
+                                   data.get('source')))
+            else:
+                LOG.warning('Skipping config "%s" because it was not '
+                            'mounted at the expected location: "%s".'
+                            % (data.get('dest', data.get('source'))))
+
+            # Check for user and group id in the environment.
+            try:
+                uid = getpwnam(data.get('owner')).pw_uid
+            except KeyError:
+                LOG.error('The user "%s" doesn\'t exist.'
+                          % data.get('owner'))
+                sys.exit(1)
+            try:
+                gid = getpwnam(data.get('owner')).pw_gid
+            except KeyError:
+                LOG.error('The group "%s" doesn\'t exist.'
+                          % data.get('owner'))
+                sys.exit(1)
+
+            # Give config file proper perms.
+            try:
+                os.chown(data.get('dest'), uid, gid)
+            except OSError as e:
+                LOG.error("Couldn't chown file %s because of"
+                          "os error %s." % (data.get('dest'), e))
+                sys.exit(1)
+            try:
+                os.chmod(data.get('dest'), int(data.get('perm')))
+            except OSError as e:
+                LOG.error("Couldn't chown file %s because of"
+                          "os error %s." % (data.get('dest'), e))
+                sys.exit(1)
+
+
+def execute_config_strategy():
+    try:
+        config_strategy = os.environ.get("KOLLA_CONFIG_STRATEGY")
+    except KeyError:
+        LOG.error("CONFIG_STRATEGY is not set properly.")
+        sys.exit(1)
+
+    if config_strategy == "COPY_ALWAYS":
+        copy_configurations()
+    elif config_strategy == "COPY_ONCE":
+        if os.path.exists('/configured'):
+            LOG.info("This container has already been configured; "
+                     "Refusing to copy new configs.")
+            sys.exit(0)
+        else:
+            copy_configurations()
+            f = open('/configured', 'w+')
+            f.close()
+
+    else:
+        LOG.error("CONFIG_STRATEGY is not set properly: %s."
+                  % config_strategy)
+        sys.exit(1)
+
+
+def main():
+    execute_config_strategy()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
