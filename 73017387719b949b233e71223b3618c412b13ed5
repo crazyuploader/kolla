@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da20952f_02651044",
+        "filename": "docker/common/base/kolla-common.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2015-08-26T16:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa1b9901_4ec39a89",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa1b9901_2e98a6bf",
         "filename": "docker_templates/neutron/neutron-openvswitch-agent/Dockerfile.j2",
         "patchSetId": 2
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "da20952f_a234644a",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2015-08-26T16:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa1b9901_8e7e9268",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa1b9901_b39661ee",
         "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.json",
         "patchSetId": 2
@@ -64,6 +100,24 @@
       "writtenOn": "2015-08-26T00:05:15Z",
       "side": 1,
       "message": "note I don\u0027t like the idea of including this file by default in the dockerfile - we will just have to maintain it in two places.  The long term goal is to get rid of config-external and possibly kolla-common.sh as well and use this new script \"confg.py\" to parse KOLLA_CONFIG_STRATEGY and do the right thing.   I don\u0027t know if tis possible to be laid down by ansible, or it should be passed via environment variable, Perhaps Sam has some suggestions here.",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_b4cf0b55",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2015-08-26T16:41:32Z",
+      "side": 1,
+      "message": "In the short term will keep it here since it will be dependant on external creation.",
+      "parentUuid": "fa1b9901_b39661ee",
       "revId": "73017387719b949b233e71223b3618c412b13ed5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -98,6 +152,24 @@
       "writtenOn": "2015-08-26T00:06:30Z",
       "side": 1,
       "message": "note this file (config.py) must go in docker/common not in neutron-openvswitch-agent.  Lets maintain it as a common file.",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_a2fd4470",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2015-08-26T16:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa1b9901_ee694e8d",
       "revId": "73017387719b949b233e71223b3618c412b13ed5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -469,6 +541,24 @@
     },
     {
       "key": {
+        "uuid": "fa1b9901_1406f7cd",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2015-08-26T16:41:32Z",
+      "side": 1,
+      "message": "I don\u0027t understand how you want to see this formatted.\nIf this is what you meant, it\u0027s not very readable.\n{\n   \u0027dest\u0027: [ \u0027/etc/neutron/neutron.conf\u0027, \u0027/etc/neutron/plugins/ml2/ml2_conf.ini\u0027, ... ]\n   \u0027owner\u0027: [...]\n}",
+      "parentUuid": "fa1b9901_6e6bfeb9",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa1b9901_2e6ae6b3",
         "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
         "patchSetId": 2
@@ -497,6 +587,24 @@
       "writtenOn": "2015-08-26T00:05:15Z",
       "side": 1,
       "message": "start.sh is what we want to execute CMD here not the python script.",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_62a3ac9f",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2015-08-26T16:41:32Z",
+      "side": 1,
+      "message": "I have an implementation for this not sure if it\u0027s ideal.",
+      "parentUuid": "fa1b9901_6e79be81",
       "revId": "73017387719b949b233e71223b3618c412b13ed5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
