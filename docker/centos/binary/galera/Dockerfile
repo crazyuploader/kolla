@@ -20,9 +20,11 @@ RUN echo "[mariadb]" > /etc/yum.repos.d/MariaDB.repo && \
       pv \
       tar \
       expect \
+      sudo \
     && rm -rf /var/lib/mysql/*
 
 COPY config-galera.sh /opt/kolla/config/
+COPY config-sudoers.sh /opt/kolla/
 COPY config-external.sh /opt/kolla/
 COPY start.sh /
 
