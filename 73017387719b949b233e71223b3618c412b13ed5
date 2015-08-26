@@ -1,0 +1,344 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1b9901_4ec39a89",
+        "filename": "docker/common/base/kolla-common.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "get rid of this file and make set_configs.py parse KOLLA_CONFIG_STRATEGY and behave in the same way as this shell script does.  Then we are rid of two files not one :)",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_2e98a6bf",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "call it set_configs.py - get rid of config.json.",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_8e7e9268",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "call it set_configs.py",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_b39661ee",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "note I don\u0027t like the idea of including this file by default in the dockerfile - we will just have to maintain it in two places.  The long term goal is to get rid of config-external and possibly kolla-common.sh as well and use this new script \"confg.py\" to parse KOLLA_CONFIG_STRATEGY and do the right thing.   I don\u0027t know if tis possible to be laid down by ansible, or it should be passed via environment variable, Perhaps Sam has some suggestions here.",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_3356d15c",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "i could be wrong but I think json allows you to create a list rather then a map.  If so this should be a list - allowing the removal of \"base_config\":  and justending with [], [], or smoething.  I don\u0027t know json format specifically :)",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_f3a7f94d",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "alphabetical imports pls for pep",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_936f9dfb",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "if it comes in externally /opt/kolla/config.json won\u0027t be a bindmount.  I really don\u0027t want two bindmounts per container.  Environment would be ok.",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_d350b534",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "this file needs to parse via os.environ(\u0027KOLLA_CONFIG_STRATEGY\u0027) the strategy and do the right thing - essentially replacing kolla-common.sh so it can be removed from the system.",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_730f6939",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "I htink json has a list format, in which case for file in config may be unnecessary.  Please try to rework without using a dictionary but a list format instead.",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_9346bd79",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "these directories need to be created securely - letes make sure of that pls.",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_3327b1cb",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "I\u0027m not sure what other exceptions could exist here, but catching them and printing out their details would be highly helpful for debugging.",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_132aad90",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "I think json has a list format, in which case [file] is unnessary.",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_13014d06",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "prepend with \"NOTICE: -\" and lowercase COPYING - also if json is a list vs a dictionary you can get rid of config[file] and just use file[\u0027dest\u0027].",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_ee1aae6e",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "i am pretty sure this will not modify the parent environment which is what your after here.",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_ce2c8a9b",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "pleae print exception details and lowercase SKIPPING\".  Start off with \"ERROR: \"",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_6e545efd",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "we really shouldn\u0027t be using internals to shutils - please find an externally exported function name to do the job.",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_2e43c643",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "same comment.",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_6e6bfeb9",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "would really list to see this json as a list to remove [file]",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_2e6ae6b3",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "would really list to see this json as a list to remove [file]",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_6e79be81",
+        "filename": "docker_templates/neutron/neutron-openvswitch-agent/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-26T00:05:15Z",
+      "side": 1,
+      "message": "start.sh is what we want to execute CMD here not the python script.",
+      "revId": "73017387719b949b233e71223b3618c412b13ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
