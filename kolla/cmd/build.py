@@ -32,7 +32,7 @@ from threading import Thread
 import time
 
 import docker
-import git
+import gitapi
 import jinja2
 from requests.exceptions import ConnectionError
 
@@ -103,9 +103,9 @@ class WorkerThread(Thread):
                 '-' + source['reference']
             try:
                 LOG.debug("Cloning from " + source['source'])
-                git.Git().clone(source['source'], clone_dir)
+                gitapi.Git().clone(source['source'], clone_dir)
                 LOG.debug("Git checkout by reference " + source['reference'])
-                git.Git(clone_dir).checkout(source['reference'])
+                gitapit.Git(clone_dir).checkout(source['reference'])
             except Exception as e:
                 LOG.error("Failed to get source from git")
                 LOG.error("Error: " + str(e))
