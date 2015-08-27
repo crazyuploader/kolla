@@ -18,6 +18,11 @@
     - config_source
     - config_template_dest
 
+- name: Copying JSON configuration file
+  copy:
+    src: "{{ json_config_source }}"
+    dest: "{{ json_config_dest }}"
+
 - name: Merging the config files and saving to the final destination
   merge_configs:
     sources: "{{ config_template_dest }}"
