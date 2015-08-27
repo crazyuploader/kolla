@@ -3,13 +3,12 @@
 set -o errexit
 
 CMD="/usr/bin/mysqld_safe"
-ARGS=""
+# TODO(rhallisey): If ansible copies config.json to /opt/kolla this
+# won't be needed anymore. Currently it copies to /opt/kolla/<service>/config.json
+SERVICE="mariadb"
 
-# loading common functions
-source /opt/kolla/kolla-common.sh
-
-# Execute config strategy
-set_configs
+config_output=`python /opt/kolla/set_configs.py --service ${SERVICE}`
+ARGS=`cat /command_options`
 
 # loading functions
 source /opt/kolla/config/config-galera.sh
@@ -20,6 +19,10 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]] && [[ ! -e /var/lib/mysql/cluster.exists ]]; t
     touch /var/lib/mysql/cluster.exists
     populate_db
     bootstrap_db
+else
+    # Logging from set_configs.py
+    echo $config_outputA
 fi
 
+echo "Running command: ${CMD} ${ARGS}"
 exec $CMD $ARGS
