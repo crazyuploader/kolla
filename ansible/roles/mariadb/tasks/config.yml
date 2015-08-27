@@ -7,3 +7,11 @@
     config_template_dest:
       - "{{ node_templates_directory }}/mariadb/galera.cnf_minimal"
     config_dest: "{{ node_config_directory }}/mariadb/galera.cnf"
+
+- name: Copying over JSON config
+  template:
+    src: "{{ item.src }}"
+    dest: "{{ item.dest }}"
+  with_items:
+     - { src: "roles/mariadb/templates/galera.json",
+         dest: "{{ node_config_directory }}/mariadb/config.json" }
