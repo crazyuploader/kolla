@@ -3,15 +3,15 @@
 set -o errexit
 
 CMD="/usr/bin/mysqld_safe"
-ARGS=""
+export SERVICE=mariadb
 
-# loading common functions
+# Loading common functions
 source /opt/kolla/kolla-common.sh
 
-# Execute config strategy
-set_configs
+python /opt/kolla/set_configs.py
+ARGS=$(cat /command_options)
 
-# loading functions
+# Loading functions
 source /opt/kolla/config/config-galera.sh
 
 # This catches all cases of the BOOTSTRAP variable being set, including empty
@@ -22,4 +22,5 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]] && [[ ! -e /var/lib/mysql/cluster.exists ]]; t
     bootstrap_db
 fi
 
+echo "Running command: ${CMD} ${ARGS}"
 exec $CMD $ARGS
