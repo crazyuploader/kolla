@@ -54,7 +54,6 @@ class WorkerThread(Thread):
         self.nocache = args['no_cache']
         self.forcerm = not args['keep']
         self.retries = args['retries']
-        self.threads = args['threads']
         self.dc = docker.Client(**docker.utils.kwargs_from_env())
         super(WorkerThread, self).__init__()
 
@@ -65,9 +64,9 @@ class WorkerThread(Thread):
         # an 'error' status
         for child in image['children']:
             self.queue.put(child)
-            LOG.debug('Added image {} to queue'.format(child['name']))
+            LOG.debug('{}:Added image to queue'.format(child['name']))
         self.queue.task_done()
-        LOG.debug('Processed: {}'.format(image['name']))
+        LOG.debug('{}:PProcessed'.format(image['name']))
 
     def run(self):
         """Executes tasks until the queue is empty"""
@@ -134,20 +133,20 @@ class WorkerThread(Thread):
         os.utime(os.path.join(dest_dir, source['dest']), (0, 0))
 
     def builder(self, image):
-        LOG.debug('Processing: {}'.format(image['name']))
+        LOG.debug('{}:Processing'.format(image['name']))
         if image['status'] == 'unmatched':
             return
 
         if (image['parent'] is not None and
                 image['parent']['status'] in ['error', 'parent_error',
                                               'connection_error']):
-            LOG.error('Parent image error\'d with message "{}"'.format(
-                      image['parent']['status']))
+            LOG.error('{}:Parent image error\'d with message "{}"'.format(
+                      image['name'], image['parent']['status']))
             image['status'] = "parent_error"
             return
 
         image['status'] = "building"
-        LOG.info('Building {}'.format(image['name']))
+        LOG.info('{}:Building'.format(image['name']))
 
         if 'source' in image and 'source' in image['source']:
             self.process_source(image)
@@ -168,21 +167,18 @@ class WorkerThread(Thread):
 
             if 'stream' in stream:
                 image['logs'] = image['logs'] + stream['stream']
-                if self.threads == 1:
-                    LOG.info('{}:{}'.format(image['name'],
-                                            stream['stream'].rstrip()))
+                LOG.info('{}:{}'.format(image['name'],
+                                        stream['stream'].rstrip()))
 
             if 'errorDetail' in stream:
                 image['status'] = "error"
-                LOG.error(stream['errorDetail']['message'])
+                LOG.error('{}:Error\'d with message {}'.format(
+                          stream['errorDetail']['message']))
                 return
 
         image['status'] = "built"
 
-        if self.threads == 1:
-            LOG.info('Built: {}'.format(image['name']))
-        else:
-            LOG.info('{}Built: {}'.format(image['logs'], image['name']))
+        LOG.info('{}:Built'.format(image['name']))
 
 
 def arg_parser():
@@ -354,7 +350,7 @@ class KollaWorker(object):
                            image['parent']['status'] != 'matched'):
                         image = image['parent']
                         image['status'] = 'matched'
-                        LOG.debug('Matched image {}'.format(image['name']))
+                        LOG.debug('{}:Matched regex'.format(image['name']))
                 else:
                     image['status'] = 'unmatched'
         else:
@@ -440,7 +436,7 @@ class KollaWorker(object):
                             self.config.get(image['name'], 'reference')
 
                 except ConfigParser.NoSectionError:
-                    LOG.debug('No config found for {}'.format(image['name']))
+                    LOG.debug('{}:No config found'.format(image['name']))
                     pass
 
             self.images.append(image)
@@ -473,7 +469,7 @@ class KollaWorker(object):
         for image in self.images:
             if image['parent'] is None:
                 queue.put(image)
-                LOG.debug('Added image {} to queue'.format(image['name']))
+                LOG.debug('{}:Added image to queue'.format(image['name']))
 
         return queue
 
