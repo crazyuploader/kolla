@@ -228,7 +228,7 @@ def arg_parser():
                              ' (Note: setting to one will allow real time'
                              ' logging.)',
                         type=int,
-                        default=8)
+                        default=50)
     parser.add_argument('-r', '--retries',
                         help='The number of times to retry while building',
                         type=int,
