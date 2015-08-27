@@ -24,3 +24,12 @@ set_configs() {
             ;;
     esac
 }
+
+## To avoid container connection failures you may need to unset
+## any build environment variables like http proxies here
+unset HTTPS_PROXY
+unset HTTP_PROXY
+unset NO_PROXY
+unset https_proxy
+unset http_proxy
+unset no_proxy
