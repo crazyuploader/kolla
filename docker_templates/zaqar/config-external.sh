@@ -1,1 +1,0 @@
-../../docker/common/zaqar/config-external.sh
