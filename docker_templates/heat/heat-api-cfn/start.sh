@@ -1,1 +1,0 @@
-../../../docker/common/heat/heat-api-cfn/start.sh
