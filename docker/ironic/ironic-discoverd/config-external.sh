@@ -2,7 +2,7 @@
 
 SOURCE="/opt/kolla/ironic-discoverd/discoverd.conf"
 TARGET="/etc/ironic-discoverd/discoverd.conf"
-OWNER="ironic"
+OWNER="root"
 
 if [[ -f "$SOURCE" ]]; then
     cp $SOURCE $TARGET

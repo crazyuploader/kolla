@@ -42,3 +42,7 @@
 - hosts: horizon
   roles:
     - { role: horizon, tags: horizon, when: enable_horizon | bool }
+
+- hosts: [ironic-api, ironic-conductor, ironic-discoverd]
+  roles:
+    - {role: ironic, tags: ironic, when: enable_ironic | bool }
