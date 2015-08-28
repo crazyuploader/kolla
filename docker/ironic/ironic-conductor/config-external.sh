@@ -1,6 +1,6 @@
 #!/bin/bash
 
-SOURCE="/opt/kolla/ironic-api/ironic.conf"
+SOURCE="/opt/kolla/ironic-conductor/ironic.conf"
 TARGET="/etc/ironic/ironic.conf"
 OWNER="ironic"
 
