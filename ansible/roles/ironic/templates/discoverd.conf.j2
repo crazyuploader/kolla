@@ -1,0 +1,12 @@
+[DEFAULT]
+database = inspector.sqlite3
+
+[discoverd]
+os_auth_url = http://{{ kolla_internal_address }}:{{ keystone_public_port }}/v2.0
+os_username = {{ openstack_auth_v2.username }}
+os_password = {{ openstack_auth_v2.password }}
+os_tenant_name = {{ openstack_auth_v2.project_name }}
+identity_uri = {{ openstack_auth_v2.auth_url }}
+
+# Note: this will be in the firewall section once upgraded to inspector
+dnsmasq_interface = {{ api_interface }}  # unsure of the correct interface here
