@@ -1,0 +1,17 @@
+{
+    "command": "/usr/sbin/apache2 -DFOREGROUND",
+    "config_files": [
+        {
+            "source": "/opt/kolla/config_files/keystone.conf",
+            "dest": "/etc/keystone/keystone.conf",
+            "owner": "keystone",
+            "perm": "0600"
+        },
+        {
+            "source": "/opt/kolla/config_files/wsgi-keystone.conf",
+            "dest": "/etc/apache2/conf-enabled/wsgi-keystone.conf",
+            "owner": "keystone",
+            "perm": "0644"
+        }
+    ]
+}

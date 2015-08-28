@@ -16,6 +16,21 @@
       - "{{ node_templates_directory }}/keystone/keystone.conf_augment"
     config_dest: "{{ node_config_directory }}/keystone/keystone.conf"
 
+
+- name: Copying over Keystone JSON configuration file
+  template:
+    src: "roles/keystone/templates/keystone-centos-ol-fedora.json"
+    dest: "{{ node_config_directory }}/keystone/keystone-httpd.json"
+  when: kolla_base_distro == "centos" or kolla_base_distro == "oraclelinux" or kolla_base_distro == "fedora"
+
+
+- name: Copying over Keystone JSON configuration file
+  template:
+    src: "roles/keystone/templates/keystone-ubuntu-debian.json"
+    dest: "{{ node_config_directory }}/keystone/keystone-apache.json"
+  when: kolla_base_distro == "ubuntu" or kolla_base_distro == "debian"
+
+
 - name: Copying over config(s)
   template:
     src: "wsgi-keystone.conf.j2"
