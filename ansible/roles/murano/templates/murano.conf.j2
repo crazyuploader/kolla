@@ -1,0 +1,32 @@
+[DEFAULT]
+verbose = {{ openstack_logging_verbose }}
+debug = {{ openstack_logging_debug }}
+
+rabbit_host = {{ kolla_internal_address }}
+rabbit_userid = {{ rabbitmq_user }}
+rabbit_password = {{ rabbitmq_password }}
+rabbit_virtual_host = /
+notification_driver = messagingv2
+
+[database]
+connection = mysql://{{ murano_database_user }}:{{ murano_database_password }}@{{ murano_database_address }}/{{ murano_database_name }}
+
+[keystone]
+auth_url = http://{{ kolla_internal_address }}:{{ keystone_public_port }}/v2.0
+
+[keystone_authtoken]
+auth_uri = http://{{ kolla_internal_address }}:{{ keystone_public_port }}/v2.0
+auth_host = {{ kolla_internal_address }}
+auth_port = {{ keystone_admin_port }}
+admin_tenant_name = {{ murano_admin_tenant_name }}
+admin_user = {{ murano_keystone_user }}
+admin_password = {{ murano_keystone_password }}
+
+[murano]
+url = http://{{ kolla_internal_address }}:{{ murano_api_port }}
+
+[rabbitmq]
+host = {{ kolla_internal_address }}
+login = {{ rabbitmq_user }}
+password = {{ rabbitmq_password }}
+virtual_host = /
