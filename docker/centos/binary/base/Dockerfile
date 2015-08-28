@@ -8,6 +8,15 @@ RUN yum install -y https://rdoproject.org/repos/openstack-kilo/rdo-release-kilo.
 RUN curl http://trunk.rdoproject.org/centos7/current/delorean.repo -o /etc/yum.repos.d/delorean-current.repo
 # This repository turns off auth in PAM so we can operate on Ubuntu 14.04
 RUN curl https://copr.fedoraproject.org/coprs/sdake/pam.noaudit/repo/epel-7/sdake-pam.noaudit-epel-7.repo -o /etc/yum.repos.d/sdake-pam.noaudit-epel-7.repo
+# This repository contains all things related to mariadb and galera
+RUN echo "[mariadb]" > /etc/yum.repos.d/MariaDB.repo && \
+   echo "name = MariaDB" >> /etc/yum.repos.d/MariaDB.repo && \
+   echo "baseurl = http://yum.mariadb.org/10.0/centos7-amd64" >> /etc/yum.repos.d/MariaDB.repo && \
+   echo "gpgkey=https://yum.mariadb.org/RPM-GPG-KEY-MariaDB" >> /etc/yum.repos.d/MariaDB.repo && \
+   echo "gpgcheck=1" >> /etc/yum.repos.d/MariaDB.repo && \
+   yum install -y \
+      http://www.percona.com/redir/downloads/percona-release/redhat/0.1-3/percona-release-0.1-3.noarch.rpm && \
+   sed -i 's|$releasever|centos/latest|g' /etc/yum.repos.d/percona-release.repo
 
 # CentOS 7.1 workaround for conflicting packages with libvirt
 RUN rpm -e --nodeps systemd-container systemd-container-libs
@@ -21,7 +30,6 @@ RUN yum update -y && yum clean all
 
 # Install base packages
 RUN yum install -y \
-        mariadb \
         mariadb-libs \
         openssl \
         openstack-utils \
