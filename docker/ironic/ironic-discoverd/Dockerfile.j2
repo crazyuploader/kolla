@@ -9,6 +9,12 @@ RUN yum -y install \
     && yum clean all
 
     {% endif %}
+
+{% elif install_type == 'source' %}
+
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+
 {% endif %}
 
 COPY start.sh /
