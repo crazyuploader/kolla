@@ -1,1 +1,0 @@
-../../../docker/common/nova/nova-consoleauth/start.sh
