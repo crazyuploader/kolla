@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da20952f_45b5e0eb",
+        "filename": "docker_templates/base/Dockerfile.j2",
+        "patchSetId": 10
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-08-28T14:19:58Z",
+      "side": 1,
+      "message": "I suggest you leave kolla-common.sh on the base image but make set_configs() a no-op function, this way you don\u0027t break existing images.",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_857a18f0",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-08-28T14:19:58Z",
+      "side": 1,
+      "message": "prefer .format() over %",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_60e1f2fd",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-08-28T14:19:58Z",
+      "side": 1,
+      "message": "I\u0027m not a python expert but control flow with exception is usually an antipattern in the languages I know. You should check if directory exist and only create it if it doesn\u0027t.",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_60025271",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-08-28T14:19:58Z",
+      "side": 1,
+      "message": "Same comment here: have a test if source exist and remove exception.",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_65f7c4f5",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-08-28T14:19:58Z",
+      "side": 1,
+      "message": "This function doesn\u0027t reflect the latest changes in kolla-common.sh.\n\nhttps://github.com/stackforge/kolla/commit/9f5edb4afc3061fc44fd1a9b66207f29d879ab97\n\nNo more CONFIG_{INTERNAL,EXTERNAL} prefix.",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
