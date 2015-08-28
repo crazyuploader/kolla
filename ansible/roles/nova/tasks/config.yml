@@ -17,6 +17,8 @@
       - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
       - "{{ node_templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
     config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
+    json_config_source: "roles/{{ project_name }}/templates/{{ project_name }}.json"
+    json_config_dest: "{{ node_config_directory }}/{{ service_name }}/config.json"
   when: inventory_hostname in groups['nova-api']
 
 - include: ../../config.yml
@@ -37,6 +39,8 @@
       - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
       - "{{ node_templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
     config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
+    json_config_source: "roles/{{ project_name }}/templates/{{ project_name }}.json"
+    json_config_dest: "{{ node_config_directory }}/{{ service_name }}/config.json"
   when: inventory_hostname in groups['nova-conductor']
 
 - include: ../../config.yml
@@ -57,6 +61,8 @@
       - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
       - "{{ node_templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
     config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
+    json_config_source: "roles/{{ project_name }}/templates/{{ project_name }}.json"
+    json_config_dest: "{{ node_config_directory }}/{{ service_name }}/config.json"
   when: inventory_hostname in groups['nova-consoleauth']
 
 - include: ../../config.yml
@@ -77,6 +83,8 @@
       - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
       - "{{ node_templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
     config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
+    json_config_source: "roles/{{ project_name }}/templates/{{ project_name }}.json"
+    json_config_dest: "{{ node_config_directory }}/{{ service_name }}/config.json"
   when: inventory_hostname in groups['nova-scheduler']
 
 - include: ../../config.yml
@@ -97,6 +105,8 @@
       - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
       - "{{ node_templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
     config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
+    json_config_source: "roles/{{ project_name }}/templates/{{ project_name }}.json"
+    json_config_dest: "{{ node_config_directory }}/{{ service_name }}/config.json"
   when: inventory_hostname in groups['compute']
 
 - include: ../../config.yml
@@ -117,4 +127,6 @@
       - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
       - "{{ node_templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
     config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
+    json_config_source: "roles/{{ project_name }}/templates/{{ project_name }}.json"
+    json_config_dest: "{{ node_config_directory }}/{{ service_name }}/config.json"
   when: inventory_hostname in groups['nova-novncproxy']
