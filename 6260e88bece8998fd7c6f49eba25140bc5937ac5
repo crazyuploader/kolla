@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "da20952f_2a6f54c6",
+        "filename": "docker_templates/base/Dockerfile.j2",
+        "patchSetId": 10
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-08-28T15:26:50Z",
+      "side": 1,
+      "message": "Sorry, I mean \"keep kolla-common.sh on the base image and leave set_configs() untouched until you\u0027ve converted all images\"",
+      "parentUuid": "da20952f_45b5e0eb",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_4dd502b7",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-08-28T15:26:50Z",
+      "side": 1,
+      "message": "What is the purpose of the /command_options file? is that to facilitate debugging in the container?",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da20952f_857a18f0",
         "filename": "docker_templates/base/set_configs.py",
         "patchSetId": 10
@@ -30,6 +65,23 @@
       "writtenOn": "2015-08-28T14:19:58Z",
       "side": 1,
       "message": "prefer .format() over %",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_4d3f42d6",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-08-28T15:26:50Z",
+      "side": 1,
+      "message": "You can\u0027t make any expectation in what keys will be in the JSON file, \u0027dest\u0027 might be missing",
       "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -71,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "da20952f_8a6220ac",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-08-28T15:26:50Z",
+      "side": 1,
+      "message": "Python experts will correct me ;)",
+      "parentUuid": "da20952f_60e1f2fd",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da20952f_60025271",
         "filename": "docker_templates/base/set_configs.py",
         "patchSetId": 10
@@ -82,6 +152,46 @@
       "writtenOn": "2015-08-28T14:19:58Z",
       "side": 1,
       "message": "Same comment here: have a test if source exist and remove exception.",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_0da06a8f",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-08-28T15:26:50Z",
+      "side": 1,
+      "message": "What happens if the JSON doesn\u0027t contain the keys you expect?\n\nI suggest you merge these 2 tries and give a default value. Something like:\n\n    try:\n        owner \u003d getpwnam(data.get(\u0027owner\u0027, \u0027root\u0027))\n    except KeyError:\n        LOG.error(\u0027\u0027The user \"%s\" doesn\\\u0027t exist\u0027\n                  % data.get(\u0027owner\u0027))\n        sys.exit(1)\n    uid \u003d getpwnam(owner).pw_uid\n    gid \u003d getpwnam(owner).pw_gid\n\nAlternatively, you may chose to specify the user and group in the JSON file.",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_ad785ef3",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-08-28T15:26:50Z",
+      "side": 1,
+      "message": "Same comment, there is no error checking or default if \u0027perm\u0027 key is not present in the JSON.",
+      "range": {
+        "startLine": 114,
+        "startChar": 43,
+        "endLine": 114,
+        "endChar": 59
+      },
       "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
