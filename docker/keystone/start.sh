@@ -4,6 +4,7 @@ set -o errexit
 
 # Loading common functions
 source /opt/kolla/kolla-common.sh
+export SERVICE=keystone
 
 if [[ "${KOLLA_BASE_DISTRO}" == "ubuntu" || \
         "${KOLLA_BASE_DISTRO}" == "debian" ]]; then
@@ -19,6 +20,8 @@ fi
 
 # Execute config strategy
 set_configs
+
+python /opt/kolla/set_configs.py
 
 # Bootstrap and exit if KOLLA_BOOTSTRAP variable is set. This catches all cases
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
@@ -45,4 +48,7 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     exit 0
 fi
 
+ARGS=$(cat /command_options)
+
+echo "Running command: ${CMD} ${ARGS}"
 exec $CMD $ARGS
