@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "da20952f_a9712d46",
+        "filename": "docker_templates/base/Dockerfile.j2",
+        "patchSetId": 10
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-28T17:08:54Z",
+      "side": 1,
+      "message": "agree we need kolla-common.sh to be left alone for the time being and sourced in the start.sh file even if the json config method is used.",
+      "parentUuid": "da20952f_2a6f54c6",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da20952f_4dd502b7",
         "filename": "docker_templates/base/set_configs.py",
         "patchSetId": 10
@@ -48,6 +66,24 @@
       "writtenOn": "2015-08-28T15:26:50Z",
       "side": 1,
       "message": "What is the purpose of the /command_options file? is that to facilitate debugging in the container?",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_49b891c8",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-28T17:08:54Z",
+      "side": 1,
+      "message": "the command options get written to a file and are read into the ARGS variable in the start.sh script.\n\nA comment here above this function explaining that would help Ryan.",
+      "parentUuid": "da20952f_4dd502b7",
       "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -82,6 +118,24 @@
       "writtenOn": "2015-08-28T15:26:50Z",
       "side": 1,
       "message": "You can\u0027t make any expectation in what keys will be in the JSON file, \u0027dest\u0027 might be missing",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_89a8e921",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-28T17:08:54Z",
+      "side": 1,
+      "message": "I think what we need is something that verifies each key is set in the JSON that this script expects right after reading in the JSON.  Abvoe for data in config add a new section\n\nfor data in config:\n    key_not_found \u003d \u0027\u0027\n    if \u0027dest\u0027 not in data:\n        key_not_found \u003d \u0027dest \u0027\n    if \u0027key2\u0027 not in data:\n        key_not_found \u003d key_not_found + \u0027key2 \u0027\n    etc\n    if key_not_found !\u003d \u0027\u0027:\n        log \u0027JSON data \u0027%s\u0027 missing keys \u0027%s\u0027\u0027 % (data, key_not_found)\n or xyz not in data and xyz2 not in data:\n        LOG.error(\u0027The json for",
+      "parentUuid": "da20952f_4d3f42d6",
       "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -175,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "da20952f_4933b114",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-28T17:08:54Z",
+      "side": 1,
+      "message": "I think we should validate the keys at the top of the function.",
+      "parentUuid": "da20952f_0da06a8f",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da20952f_ad785ef3",
         "filename": "docker_templates/base/set_configs.py",
         "patchSetId": 10
@@ -192,6 +264,24 @@
         "endLine": 114,
         "endChar": 59
       },
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_892d49aa",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-28T17:08:54Z",
+      "side": 1,
+      "message": "I think we should validate the keys at the top of the function.",
+      "parentUuid": "da20952f_ad785ef3",
       "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
