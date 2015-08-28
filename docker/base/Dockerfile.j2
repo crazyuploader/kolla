@@ -65,6 +65,7 @@ RUN yum install -y \
         git \
         iproute \
         mariadb-libs \
+        MySQL-python \
         openssl \
         openstack-utils \
         pyparsing \
@@ -158,10 +159,6 @@ RUN rpm -e --nodeps pam \
     && yum -y install pam+noaudit \
     && yum clean all
 # End dirty like zebra
-
-# Due to having old versions of MySQL-python an issue arises with Heat. This
-# patch is temporary until Heat reverts the migration patch.
-RUN pip --no-cache-dir install MySQL-python
 
     # Endif for install_type binary
     {% elif install_type == 'source' %}
