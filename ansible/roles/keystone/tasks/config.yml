@@ -15,6 +15,8 @@
       - "{{ node_templates_directory }}/keystone/keystone.conf_messaging"
       - "{{ node_templates_directory }}/keystone/keystone.conf_augment"
     config_dest: "{{ node_config_directory }}/keystone/keystone.conf"
+    json_config_source: "roles/keystone/templates/galera.json"
+    json_config_dest: "{{ node_config_directory }}/keystone/config.json"
 
 - name: Copying over config(s)
   template:
