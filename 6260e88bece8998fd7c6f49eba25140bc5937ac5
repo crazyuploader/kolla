@@ -90,6 +90,23 @@
     },
     {
       "key": {
+        "uuid": "da20952f_1e108958",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-28T19:54:23Z",
+      "side": 1,
+      "message": "youll likely want to put /opt/kolla/ into a variable because that will be changing very soon and i see it referend in more than one location",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da20952f_857a18f0",
         "filename": "docker_templates/base/set_configs.py",
         "patchSetId": 10
@@ -101,6 +118,41 @@
       "writtenOn": "2015-08-28T14:19:58Z",
       "side": 1,
       "message": "prefer .format() over %",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_be539d38",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-28T19:54:23Z",
+      "side": 1,
+      "message": "agreed",
+      "parentUuid": "da20952f_857a18f0",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_520cb53a",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-28T19:54:23Z",
+      "side": 1,
+      "message": "please use os.path.join()",
       "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -136,6 +188,24 @@
       "side": 1,
       "message": "I think what we need is something that verifies each key is set in the JSON that this script expects right after reading in the JSON.  Abvoe for data in config add a new section\n\nfor data in config:\n    key_not_found \u003d \u0027\u0027\n    if \u0027dest\u0027 not in data:\n        key_not_found \u003d \u0027dest \u0027\n    if \u0027key2\u0027 not in data:\n        key_not_found \u003d key_not_found + \u0027key2 \u0027\n    etc\n    if key_not_found !\u003d \u0027\u0027:\n        log \u0027JSON data \u0027%s\u0027 missing keys \u0027%s\u0027\u0027 % (data, key_not_found)\n or xyz not in data and xyz2 not in data:\n        LOG.error(\u0027The json for",
       "parentUuid": "da20952f_4d3f42d6",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_72ebf913",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-28T19:54:23Z",
+      "side": 1,
+      "message": "a sanity check for \u0027required\u0027 keys would be nice.\n\na list defined at the top that we check through maybe?\n\n[\u0027dest\u0027,\u0027src\u0027,\u0027mode\u0027,\u0027owner\u0027,\u0027cmd\u0027,\u0027args\u0027]\n\nLoop through those and check if key is present rather than a hard coded if for each",
+      "parentUuid": "da20952f_89a8e921",
       "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -189,6 +259,41 @@
       "side": 1,
       "message": "Python experts will correct me ;)",
       "parentUuid": "da20952f_60e1f2fd",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_72d2195e",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-28T19:54:23Z",
+      "side": 1,
+      "message": "I am no expert, but I agree with you :)\n\nAlthough some modules dont have a way to check this (im thinking of configparser). It depends on catching exceptions.",
+      "parentUuid": "da20952f_8a6220ac",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_b26af17f",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-28T19:54:23Z",
+      "side": 1,
+      "message": "This won\u0027t be good. We can\u0027t hard code this option.\n\nI think we should stick with the cmd/args model and the args can contain this --config-file information.\n\nThe reason it needs to be seperate cmd/args is because some bootstrap processes use different args so it would need to be overrideable",
       "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -299,6 +404,23 @@
       "writtenOn": "2015-08-28T14:19:58Z",
       "side": 1,
       "message": "This function doesn\u0027t reflect the latest changes in kolla-common.sh.\n\nhttps://github.com/stackforge/kolla/commit/9f5edb4afc3061fc44fd1a9b66207f29d879ab97\n\nNo more CONFIG_{INTERNAL,EXTERNAL} prefix.",
+      "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_fe5d9547",
+        "filename": "docker_templates/base/set_configs.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-28T19:54:23Z",
+      "side": 1,
+      "message": "these names have been updated please review current common.sh script and duplicate here",
       "revId": "6260e88bece8998fd7c6f49eba25140bc5937ac5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
