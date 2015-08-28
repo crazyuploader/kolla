@@ -17,6 +17,8 @@
       - "{{ node_templates_directory }}/glance-registry/glance.conf_augment"
       - "{{ node_templates_directory }}/glance-registry/glance-registry.conf_augment"
     config_dest: "{{ node_config_directory }}/glance-registry/glance-registry.conf"
+    json_config_source: "roles/glance/templates/glance-registry.json"
+    json_config_dest: "{{ node_config_directory }}/glance-registry/config.json"
 
 - include: ../../config.yml
   vars:
@@ -36,3 +38,5 @@
       - "{{ node_templates_directory }}/glance-api/glance.conf_augment"
       - "{{ node_templates_directory }}/glance-api/glance-api.conf_augment"
     config_dest: "{{ node_config_directory }}/glance-api/glance-api.conf"
+    json_config_source: "roles/glance/templates/glance-api.json"
+    json_config_dest: "{{ node_config_directory }}/glance-api/config.json"
