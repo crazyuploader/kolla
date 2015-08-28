@@ -1,1 +1,0 @@
-../../../docker/common/openvswitch/ovs-vswitchd/config-external.sh
