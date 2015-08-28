@@ -1,1 +1,0 @@
-../../../docker/common/ceilometer/ceilometer-central/start.sh
