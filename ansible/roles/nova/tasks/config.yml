@@ -19,6 +19,13 @@
     config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
   when: inventory_hostname in groups['nova-api']
 
+
+- name: Copying Nova API JSON configuration file
+  copy:
+    src: "roles/{{ project_name }}/templates/{{ service_name }}.json"
+    dest: "{{ node_json_directory }}/{{ service_name }}/{{ service_name }}.json"
+
+
 - include: ../../config.yml
   vars:
     service_name: "nova-conductor"
@@ -38,6 +45,13 @@
       - "{{ node_templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
     config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
   when: inventory_hostname in groups['nova-conductor']
+
+
+- name: Copying Nova Conductor JSON configuration file
+  copy:
+    src: "roles/{{ project_name }}/templates/{{ service_name }}.json"
+    dest: "{{ node_json_directory }}/{{ service_name }}/{{ service_name }}.json"
+
 
 - include: ../../config.yml
   vars:
@@ -59,6 +73,13 @@
     config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
   when: inventory_hostname in groups['nova-consoleauth']
 
+
+- name: Copying Nova Consoleauth JSON configuration file
+  copy:
+    src: "roles/{{ project_name }}/templates/{{ service_name }}.json"
+    dest: "{{ node_json_directory }}/{{ service_name }}/{{ service_name }}.json"
+
+
 - include: ../../config.yml
   vars:
     service_name: "nova-scheduler"
@@ -78,6 +99,13 @@
       - "{{ node_templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
     config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
   when: inventory_hostname in groups['nova-scheduler']
+
+
+- name: Copying Nova Scheduler JSON configuration file
+  copy:
+    src: "roles/{{ project_name }}/templates/{{ service_name }}.json"
+    dest: "{{ node_json_directory }}/{{ service_name }}/{{ service_name }}.json"
+
 
 - include: ../../config.yml
   vars:
@@ -99,6 +127,13 @@
     config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
   when: inventory_hostname in groups['compute']
 
+
+- name: Copying Nova Compute JSON configuration file
+  copy:
+    src: "roles/{{ project_name }}/templates/{{ service_name }}.json"
+    dest: "{{ node_json_directory }}/{{ service_name }}/{{ service_name }}.json"
+
+
 - include: ../../config.yml
   vars:
     service_name: "nova-novncproxy"
@@ -118,3 +153,9 @@
       - "{{ node_templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
     config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
   when: inventory_hostname in groups['nova-novncproxy']
+
+
+- name: Copying Nova Novncproxy JSON configuration file
+  copy:
+    src: "roles/{{ project_name }}/templates/{{ service_name }}.json"
+    dest: "{{ node_json_directory }}/{{ service_name }}/{{ service_name }}.json"
