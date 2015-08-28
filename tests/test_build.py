@@ -38,8 +38,12 @@ class BuildTest(base.BaseTestCase):
             bad_results, good_results, unmatched_results = build.main()
 
         # these are images that are known to not build properly
-        excluded_images = ["gnocchi-api",
-                           "gnocchi-statsd"]
+        excluded_images = ["gnocchi-base",
+                           "gnocchi-api",
+                           "gnocchi-statsd",
+                           "murano-base",
+                           "murano-engine",
+                           "murano-api"]
 
         failures = 0
         for image, result in bad_results.iteritems():
