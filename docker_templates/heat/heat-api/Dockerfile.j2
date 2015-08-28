@@ -5,14 +5,9 @@ MAINTAINER Kolla Project (https://launchpad.net/kolla)
     {% if base_distro in ['fedora', 'centos', 'oraclelinux'] %}
 
 RUN yum -y install \
-    openstack-heat-api \
-    python-openstackclient \
+        openstack-heat-api \
+        python-openstackclient \
     && yum clean all
-
-    {% elif base_distro in ['ubuntu', 'debian'] %}
-
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
-    && /bin/false
 
     {% endif %}
 {% endif %}

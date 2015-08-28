@@ -5,31 +5,26 @@ MAINTAINER Kolla Project (https://launchpad.net/kolla)
     {% if base_distro in ['fedora', 'centos', 'oraclelinux'] %}
 
 RUN yum -y install openstack-cinder \
-    python-automaton \
-    lvm2 \
-  && yum clean all \
-  && sed -i "s|udev_rules = 1|udev_rules = 0|g" /etc/lvm/lvm.conf \
-  && sed -i "s|udev_sync = 1|udev_sync = 0|g" /etc/lvm/lvm.conf
+        python-automaton \
+        lvm2 \
+    && yum clean all \
+    && sed -i "s|udev_rules = 1|udev_rules = 0|g" /etc/lvm/lvm.conf \
+    && sed -i "s|udev_sync = 1|udev_sync = 0|g" /etc/lvm/lvm.conf
 
 # NOTE(sdake): The sed operations make LVM tools work inside a container - see
 # https://groups.google.com/forum/#!topic/docker-user/n4Xtvsb4RAw
-
-     {% elif base_distro in ['ubuntu', 'debian'] %}
-
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
-  && /bin/false
 
     {% endif %}
 {% elif install_type == 'source' %}
     {% if base_distro in ['fedora', 'centos', 'oraclelinux'] %}
 
 RUN yum -y install lvm2 \
-   && yum clean all
+    && yum clean all
 
      {% elif base_distro in ['ubuntu', 'debian'] %}
 
 RUN apt-get install -y --no-install-recommends lvm2 \
-   && apt-get clean
+    && apt-get clean
 
     {% endif %}
 

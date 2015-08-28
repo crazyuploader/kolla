@@ -14,11 +14,6 @@ RUN yum -y install \
 # The chown is required because of this packaging bug:
 # https://bugzilla.redhat.com/show_bug.cgi?id=1219006
 
-    {% elif base_distro in ['ubuntu', 'debian'] %}
-
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
-    && /bin/false
-
     {% endif %}
 {% elif install_type == 'source' %}
     {% if base_distro in ['centos', 'fedora', 'oraclelinux'] %}
@@ -33,7 +28,7 @@ RUN yum install -y \
 RUN apt-get install -y --no-install-recommends \
         apache2 \
         libapache2-mod-wsgi \
-    && echo > /etc/apache2/ports.conf \
+    && : > /etc/apache2/ports.conf \
     && apt-get clean
 
     {% endif %}

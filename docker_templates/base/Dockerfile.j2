@@ -20,21 +20,21 @@ RUN curl http://trunk.rdoproject.org/centos7/current/delorean.repo -o /etc/yum.r
 # This repository turns off auth in PAM so we can operate on Ubuntu 14.04
 RUN curl https://copr.fedoraproject.org/coprs/sdake/pam.noaudit/repo/epel-7/sdake-pam.noaudit-epel-7.repo -o /etc/yum.repos.d/sdake-pam.noaudit-epel-7.repo
 
-{% if base_distro == 'centos' %}
+            {% if base_distro == 'centos' %}
 # CentOS 7.1 workaround for conflicting packages with libvirt
 RUN rpm -e --nodeps systemd-container systemd-container-libs \
     && rpm -e --nodeps yum-plugin-fastestmirror \
     && yum -d 10 -y install systemd systemd-libs systemd-devel \
     && yum clean all
-{% endif %}
+            {% endif %}
 
-{% if base_distro == 'oraclelinux' %}
+            {% if base_distro == 'oraclelinux' %}
 RUN yum install -y \
         yum-utils \
         https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm \
     && yum clean all
 RUN yum-config-manager --enable ol7_optional_latest ol7_addons
-{% endif %}
+            {% endif %}
 
         # Endif for base_distro centos/oraclelinux
         {% elif base_distro == 'fedora' %}
@@ -182,10 +182,21 @@ RUN yum update -y \
     && yum clean all
 
     # Endif for install_type source
-   {% endif %}
+    {% else %}
 
+# Catch all for bad install_type
+RUN echo '{{ install_type }} is not a valid install type. Please use "source" or "binary"' \
+    && /bin/false
+
+    {% endif %}
 # Endif for base_distro centos,fedora,oraclelinux
 {% elif base_distro in ['ubuntu', 'debian'] %}
+    {% if install_type == 'binary' %}
+
+RUN echo '{{ install_type }} is not available for {{ base_distro }}' \
+    && /bin/false
+
+    {% elif install_type == 'source' %}
 
 # This will prevent questions from being asked during the install
 ENV DEBIAN_FRONTEND noninteractive
@@ -217,7 +228,21 @@ RUN apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com 199369E5404BD
     && rm -rf /usr/lib/python2.7/site-packages \
     && ln -s dist-packages /usr/lib/python2.7/site-packages
 
+    # Endif for install_type source
+    {% else %}
+
+# Catch all for bad install_type
+RUN echo '{{ install_type }} is not a valid install type. Please use "source" or "binary"' \
+    && /bin/false
+
+    {% endif %}
 # Endif for base_distro ubuntu,debian
+{% else %}
+
+# Catch all for bad base_distro
+RUN echo '{{ base_distro }} is not available for install' \
+    && /bin/false
+
 {% endif %}
 
 {% if install_type == 'source' %}
