@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da20952f_a0b369e8",
+        "filename": "ansible/roles/mariadb/tasks/config.yml",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-29T10:24:15Z",
+      "side": 1,
+      "message": "there is no need to hardcode these, it can be done dynamically\n\nI wont hold up the patch for it, ill just fix it after this merges",
+      "revId": "903773f4dd84af040fc63f06d20f4e8d1de14ce2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_00da5517",
+        "filename": "docker/galera/start.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-29T10:24:15Z",
+      "side": 1,
+      "message": "I was under the impression the CMD and ARGS would be removed from here and moved into this json file to allow the deploy tool to properly change all of those. This would eliminate the need for all the for CMD and ARG specifying we do",
+      "revId": "903773f4dd84af040fc63f06d20f4e8d1de14ce2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_e0e401e2",
+        "filename": "docker/galera/start.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-08-29T10:24:15Z",
+      "side": 1,
+      "message": "to reiterate comments from patchset 5\n\nI dont like this export mess. We would be able to easily figure out the location of the config without resorting to this by mounting to a default location.\n\nI suppose its fine to do this initially? But it will change quickly so I wouldn\u0027t do all services like this.",
+      "revId": "903773f4dd84af040fc63f06d20f4e8d1de14ce2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
