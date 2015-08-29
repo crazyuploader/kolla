@@ -63,20 +63,6 @@ class BuildTest(base.BaseTestCase):
         self.assertEqual(failures, 0, "%d failure(s) occurred" % failures)
 
 
-class BuildTestCentosBinaryDocker(BuildTest):
-    def setUp(self):
-        super(BuildTestCentosBinaryDocker, self).setUp()
-        self.build_args.extend(["--base", "centos",
-                                "--type", "binary"])
-
-
-class BuildTestCentosSourceDocker(BuildTest):
-    def setUp(self):
-        super(BuildTestCentosSourceDocker, self).setUp()
-        self.build_args.extend(["--base", "centos",
-                                "--type", "source"])
-
-
 class BuildTestCentosBinaryTemplate(BuildTest):
     def setUp(self):
         super(BuildTestCentosBinaryTemplate, self).setUp()
