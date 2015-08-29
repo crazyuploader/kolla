@@ -1,0 +1,6 @@
+---
+- name: Looking up partitions for use with Ceph OSD
+  ceph_osd_list:
+      partition_name: 'KOLLA_CEPH_OSD_BOOTSTRAP'
+  register: osds_bootstrap
+  when: inventory_hostname in groups['ceph-osd']
