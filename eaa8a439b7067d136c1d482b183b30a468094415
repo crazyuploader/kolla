@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da20952f_3d02293e",
+        "filename": "ansible/roles/heat/tasks/register.yml",
+        "patchSetId": 30
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-29T02:12:03Z",
+      "side": 1,
+      "message": "need to ceate the heat_api_cfn endpoint.  See part 8.\nhttp://docs.openstack.org/icehouse/install-guide/install/yum/content/heat-install.html",
+      "revId": "eaa8a439b7067d136c1d482b183b30a468094415",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_1d8c05d9",
+        "filename": "ansible/roles/heat/templates/heat.conf.j2",
+        "patchSetId": 30
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-29T02:12:03Z",
+      "side": 1,
+      "message": "should be external address",
+      "revId": "eaa8a439b7067d136c1d482b183b30a468094415",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_5d9d9d08",
+        "filename": "ansible/roles/heat/templates/heat.conf.j2",
+        "patchSetId": 30
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-29T02:12:03Z",
+      "side": 1,
+      "message": "should be external address",
+      "revId": "eaa8a439b7067d136c1d482b183b30a468094415",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_bdc399ec",
+        "filename": "ansible/roles/heat/templates/heat.conf.j2",
+        "patchSetId": 30
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-29T02:12:03Z",
+      "side": 1,
+      "message": "should be external address - reason being all these urls are passed into the VM and they may not have access to the internal network, but they will always have access to the external address.",
+      "revId": "eaa8a439b7067d136c1d482b183b30a468094415",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_dda8cd22",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 30
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-29T02:12:03Z",
+      "side": 1,
+      "message": "I think it would be preferable to add this only to the heat container that does bootstrapping.  The only two containers that need openstackclient are this one and kolla-anible.",
+      "revId": "eaa8a439b7067d136c1d482b183b30a468094415",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_9d65751f",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 30
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-08-29T02:12:03Z",
+      "side": 1,
+      "message": "same comment re openstackclient.",
+      "revId": "eaa8a439b7067d136c1d482b183b30a468094415",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
