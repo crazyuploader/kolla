@@ -1,4 +1,8 @@
 ---
+- hosts: [ceph-mon, ceph-osd]
+  roles:
+    - { role: ceph, tags: ceph, when: enable_ceph | bool }
+
 - hosts: haproxy
   roles:
     - { role: haproxy, tags: haproxy, keepalived, when: enable_haproxy | bool }
