@@ -1,0 +1,5 @@
+---
+- name: Looking up partitions for use with Ceph OSD
+  ceph_osd_list:
+  register: osds
+  when: inventory_hostname in groups['ceph-osd']
