@@ -1,8 +1,6 @@
 #!/bin/bash
 set -o errexit
-
-CMD="/usr/bin/ceph-osd"
-ARGS="-f -d -i ${OSD_ID} --osd-journal ${OSD_DIR}/journal -k ${OSD_DIR}/keyring"
+set -o xtrace
 
 # Loading common functions.
 source /opt/kolla/kolla-common.sh
@@ -18,10 +16,12 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
 
     # Preparing the OSD for use with Ceph
     ceph-disk prepare "${OSD_DEV}"
+    DISK_PARTITION="/dev/$(lsblk -oname ${OSD_DEV} | awk -F- '/NAME/ {getline;getline;print $2;exit}')"
+
     OSD_ID="$(ceph osd create)"
     OSD_DIR="/var/lib/ceph/osd/ceph-${OSD_ID}"
     mkdir -p "${OSD_DIR}"
-    mount "${OSD_DEV}1" "${OSD_DIR}"
+    mount "${DISK_PARTITION}" "${OSD_DIR}"
     ceph-osd -i "${OSD_ID}" --mkfs --mkkey
     ceph auth add "osd.${OSD_ID}" osd 'allow *' mon 'allow proflie osd' -i "${OSD_DIR}/keyring"
 
@@ -31,5 +31,8 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     ceph osd crush add "${OSD_ID}" "${OSD_INITIAL_WEIGHT}" host="$(hostname)"
     exit 0
 fi
+
+CMD="/usr/bin/ceph-osd"
+ARGS="-f -d -i ${OSD_ID} --osd-journal ${OSD_DIR}/journal -k ${OSD_DIR}/keyring"
 
 exec $CMD $ARGS
