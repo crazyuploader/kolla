@@ -9,10 +9,16 @@ RUN yum -y install \
         httpd \
         mod_wsgi \
     && yum clean all \
-    && chown -R apache: /usr/share/openstack-dashboard/static
+    && chown -R apache: /usr/share/openstack-dashboard/static \
+    && useradd --user-group horizon \
+    && sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
+    && ln -s /usr/share/openstack-dashboard/openstack_dashboard /usr/lib/python2.7/site-packages/openstack_dashboard \
+    && ln -s /usr/share/openstack-dashboard/static /usr/lib/python2.7/site-packages/static \
+    && chown -R horizon: /etc/openstack-dashboard \
+    && pip install -U django-pyscss
 
-# The chown is required because of this packaging bug:
-# https://bugzilla.redhat.com/show_bug.cgi?id=1219006
+# djano-pyscss causes manage.py compress to fail as sipped with current
+# RDO.  Upgrading to latest version appears to get mange.py to work properly
 
     {% elif base_distro in ['ubuntu', 'debian'] %}
 
@@ -26,7 +32,11 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 RUN yum install -y \
         httpd \
         mod_wsgi \
-    && yum clean all
+    && yum clean all \
+    && sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
+    && useradd --user-group horizon \
+    && ln -s /usr/share/openstack-dashboard/openstack_dashboard /usr/lib/python2.7/site-packages/openstack_dashboard \
+    && ln -s /etc/openstack-dashboard/local_settings /usr/lib/python2.7/site-packages/openstack_dashboard/local/local_settings.py
 
     {% elif base_distro in ['ubuntu', 'debian'] %}
 
