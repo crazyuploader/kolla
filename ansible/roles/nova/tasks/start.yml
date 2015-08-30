@@ -18,6 +18,7 @@
     volumes:
       - "{{ node_config_directory }}/nova-libvirt/:/opt/kolla/nova-libvirt/:ro"
       - "/run:/run"
+      - "/sys:/sys"
       - "/var/lib/nova/instances"
     env:
       KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
@@ -140,6 +141,7 @@
       - "{{ node_config_directory }}/nova-compute/:/opt/kolla/nova-compute/:ro"
       - "/lib/modules:/lib/modules:ro"
       - "/run:/run"
+      - "/sys:/sys"
     volumes_from:
       - nova_libvirt
     env:
