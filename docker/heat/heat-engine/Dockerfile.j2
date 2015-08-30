@@ -4,13 +4,17 @@ MAINTAINER Kolla Project (https://launchpad.net/kolla)
 {% if install_type == 'binary' %}
     {% if base_distro in ['fedora', 'centos', 'oraclelinux'] %}
 
+COPY /0001-Revert-Make-sure-all-updated_at-fields-store-fractio.patch /
+
 RUN yum -y install \
     # until http://pkgs.fedoraproject.org/cgit/openstack-heat.git/tree/openstack-heat.spec#n248 \
     # is updated, the clients must remain here: \
     python-barbicanclient \
     python-zaqarclient \
     openstack-heat-engine \
-    && yum clean all
+    patch \
+    && yum clean all \
+    && cd /usr/lib/python2.7/site-packages/heat ; cat /0001-Revert-Make-sure-all-updated_at-fields-store-fractio.patch | patch -p2
 
     {% elif base_distro in ['ubuntu', 'debian'] %}
 
