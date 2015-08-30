@@ -10,7 +10,9 @@ RUN yum -y install \
     python-barbicanclient \
     python-zaqarclient \
     openstack-heat-engine \
-    && yum clean all
+    patch \
+    && yum clean all \
+    && cd /usr/lib/python2.7/site-packages/heat ; cat /0001-Revert-Make-sure-all-updated_at-fields-store-fractio.patch | patch -p2
 
     {% elif base_distro in ['ubuntu', 'debian'] %}
 
