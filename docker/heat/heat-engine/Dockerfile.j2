@@ -4,13 +4,19 @@ MAINTAINER Kolla Project (https://launchpad.net/kolla)
 {% if install_type == 'binary' %}
     {% if base_distro in ['fedora', 'centos', 'oraclelinux'] %}
 
+
 RUN yum -y install \
     # until http://pkgs.fedoraproject.org/cgit/openstack-heat.git/tree/openstack-heat.spec#n248 \
     # is updated, the clients must remain here: \
     python-barbicanclient \
     python-zaqarclient \
     openstack-heat-engine \
-    && yum clean all
+    && yum clean all \
+    # TODO(sdake) Apply the effects of Change ID:
+    # If2b41f1c07803090ea7dd8591985a3f305404c2a
+    # which removes migration 065_update_at_fsp.py* from heat master.  This
+    # patch is in the gerrit queue and it simply removes the migration.
+    && rm -f /usr/lib/python2.7/site-packages/heat/db/sqlalchemy/migrate_repo/versions/065_update_at_fsp.py*
 
     {% elif base_distro in ['ubuntu', 'debian'] %}
 
