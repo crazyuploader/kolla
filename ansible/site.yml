@@ -18,6 +18,7 @@
 - hosts: [swift-proxy-server, swift-account-server, swift-object-server, swift-container-server ]
   roles:
     - { role: swift, tags: swift, when: enable_swift | bool }
+    - { role: rsyncd, tags: swift, when: enable_swift | bool }
 
 - hosts: [glance-api, glance-registry]
   roles:
