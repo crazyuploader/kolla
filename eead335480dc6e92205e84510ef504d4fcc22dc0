@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da20952f_f2508a0c",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-09-03T09:29:29Z",
+      "side": 1,
+      "message": "+1 on that, forlooping list with ifs is unreadable. This way you can just acces by keys, and if anything raises a key error, then you have misconfiguration. This can be done in few lines and one try-except block.\n@Sam on this premise I\u0027d rather have static keys instead of paths-like. So rather than:\n\u0027/path/to/dest/filename_one\u0027 : { \u0027source\u0027: \u0027/blah\u0027, \u0027owner\u0027: \u0027blah\u0027, \u0027perm\u0027: 0644},\nI\u0027d have:\n\u0027files_to_copy\u0027: {\n    \u0027source\u0027: \u0027blah\u0027,\n    \u0027destination\u0027: \u0027bluh\u0027,\n    ...\n}\nThen:\nfor file in files to copy:\n    try:\n        copy_the_damned_file(file)\n    except KeyError:\n        print(\u0027yo, get your files straight man\u0027)",
+      "parentUuid": "da20952f_8ce7b3e3",
+      "revId": "eead335480dc6e92205e84510ef504d4fcc22dc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da20952f_ac38773e",
         "filename": "docker/base/set_configs.py",
         "patchSetId": 18
@@ -30,6 +48,23 @@
       "writtenOn": "2015-09-03T08:47:44Z",
       "side": 1,
       "message": "This entire function is entirely too long at 150 lines and 8 indentions, but that can be refactored later.",
+      "revId": "eead335480dc6e92205e84510ef504d4fcc22dc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_d7a1b8aa",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-09-03T09:29:29Z",
+      "side": 1,
+      "message": ".get method will not raise KeyError, it will return None if it\u0027s not there. Either replace it with os.environ[\u0027KOLLA_CONFIG_STRATEGY\"] or if not config_strategy..",
       "revId": "eead335480dc6e92205e84510ef504d4fcc22dc0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
