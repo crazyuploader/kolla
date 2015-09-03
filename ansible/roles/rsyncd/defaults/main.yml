@@ -1,0 +1,9 @@
+---
+project_name: "rsyncd"
+
+####################
+# Docker
+####################
+rsyncd_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-rsyncd"
+rsyncd_tag: "{{ openstack_release }}"
+rsyncd_image_full: "{{ rsyncd_image }}:{{ rsyncd_tag }}"
