@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da20952f_8ce7b3e3",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-03T08:47:44Z",
+      "side": 1,
+      "message": "I don\u0027t quite follow the logic in looking for the command line in each dict. And the CMD should be _required_, while the files should not be required at all. Some services dont have files to copy, all services need CMD\n\n    {\n        \u0027command\u0027: \u0027/usr/bin/myprog --config-file config1.conf --other-option true\u0027,\n        \u0027/path/to/dest/filename_one\u0027 : { \u0027source\u0027: \u0027/blah\u0027, \u0027owner\u0027: \u0027blah\u0027, \u0027perm\u0027: 0644},\n        \u0027/path/to/dest/filename_two\u0027 : { \u0027source\u0027: \u0027/blah\u0027, \u0027owner\u0027: \u0027blah\u0027, \u0027perm\u0027: 0644}\n    }\n\n\nHopefully my formatting is preserved, but that json dict would make way more sense in my opinion rather than looking for CMD in each file dict",
+      "revId": "eead335480dc6e92205e84510ef504d4fcc22dc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_ac38773e",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-03T08:47:44Z",
+      "side": 1,
+      "message": "This entire function is entirely too long at 150 lines and 8 indentions, but that can be refactored later.",
+      "revId": "eead335480dc6e92205e84510ef504d4fcc22dc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_0c1ba31c",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-03T08:47:44Z",
+      "side": 1,
+      "message": "KOLLA_CONFIG_STRATEGY",
+      "revId": "eead335480dc6e92205e84510ef504d4fcc22dc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_2c16a7f1",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-03T08:47:44Z",
+      "side": 1,
+      "message": "KOLLA_CONFIG_STRATEGY",
+      "revId": "eead335480dc6e92205e84510ef504d4fcc22dc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
