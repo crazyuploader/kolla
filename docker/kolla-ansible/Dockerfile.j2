@@ -18,10 +18,12 @@ RUN pip install -U pip wheel
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
 
-RUN apt-get install -y --no-install-recommends git \
+RUN apt-get install -y --no-install-recommends git python-pip \
     && apt-get clean
 
 {% endif %}
+
+RUN pip install --upgrade pip
 
 RUN pip --no-cache-dir install shade
 
