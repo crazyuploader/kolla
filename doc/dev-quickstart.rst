@@ -10,11 +10,11 @@ disrupting the host operating system.
 
 If developing or evaluating Kolla on an OpenStack cloud environment that
 supports Heat, follow the
-`Heat evaluation and developer environment guide <https://github.com/stackforge/kolla/blob/master/docs/devenv-heat.rst>`__.
+`Heat evaluation and developer environment guide <https://github.com/stackforge/kolla/blob/master/doc/devenv-heat.rst>`__.
 
 If developing or evaluating Kolla on a system that provides VirtualBox,
 Vagrant may be used and is documented in the
-`Vagrant evaluation and developer environment guide <https://github.com/stackforge/kolla/blob/master/docs/devenv-vagrant.rst>`__.
+`Vagrant evaluation and developer environment guide <https://github.com/stackforge/kolla/blob/master/doc/devenv-vagrant.rst>`__.
 
 If evaluating or deploying OpenStack on bare-metal with Kolla, follow the
 instructions in this document to get started.
@@ -157,7 +157,7 @@ Starting Kolla
 --------------
 
 Configure Ansible by reading the
-`Kolla Ansible configuration Guide <https://github.com/stackforge/kolla/blob/master/docs/ansible-deployment.rst>`__ documentation.
+`Kolla Ansible configuration Guide <https://github.com/stackforge/kolla/blob/master/doc/ansible-deployment.rst>`__ documentation.
 
 Finally, run the deploy operation:
 
