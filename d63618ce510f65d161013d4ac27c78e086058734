@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "da20952f_1db36e4e",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-06T06:56:55Z",
+      "side": 1,
+      "message": "why is this named config_files when it contains the entire config?",
+      "revId": "d63618ce510f65d161013d4ac27c78e086058734",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da20952f_bad5ad43",
         "filename": "docker/base/set_configs.py",
         "patchSetId": 19
@@ -19,6 +36,58 @@
     },
     {
       "key": {
+        "uuid": "da20952f_1d8a8e64",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-06T06:56:55Z",
+      "side": 1,
+      "message": "valid keys for the initial dict would be\n\n\u0027command\u0027\n\u0027config_files\u0027\n\nValid keys for the config_files list of dicts would be the keys listed here.\n\nIm ok with an explict command check and then leaving the valid keys list as is",
+      "parentUuid": "da20952f_bad5ad43",
+      "revId": "d63618ce510f65d161013d4ac27c78e086058734",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_fdbc7a07",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-06T06:56:55Z",
+      "side": 1,
+      "message": "exporting/reading service like this is bad and should be changed.\n\nWe should be mounting the config file in a known location and reading it from there. _if_ service is still needed it should go in the json file, but it wouldn\u0027t be needed.",
+      "revId": "d63618ce510f65d161013d4ac27c78e086058734",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_5ddb267c",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-06T06:56:55Z",
+      "side": 1,
+      "message": "were not using permissions here like we should be, but its fine for most initial services.\n\nItll get fixed in the refactor",
+      "revId": "d63618ce510f65d161013d4ac27c78e086058734",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da20952f_1a4e193b",
         "filename": "docker/base/set_configs.py",
         "patchSetId": 19
@@ -30,6 +99,23 @@
       "writtenOn": "2015-09-05T17:54:13Z",
       "side": 1,
       "message": "something is wrong with this syntax.  It may parse python but I think \u0027t exist.\u0027 is being parsed as a complete string.",
+      "revId": "d63618ce510f65d161013d4ac27c78e086058734",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_ddd5f642",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-06T06:56:55Z",
+      "side": 1,
+      "message": "KOLLA_CONFIG_STRATEGY\n\nbut again, refactor is cool we can solve then. This is just an error message",
       "revId": "d63618ce510f65d161013d4ac27c78e086058734",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
