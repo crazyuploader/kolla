@@ -41,5 +41,14 @@ project_name = service
 username = heat
 password = {{ heat_keystone_password }}
 
+[trustee]
+auth_url = http://{{ kolla_internal_address }}:{{ keystone_admin_port }}
+auth_plugin = password
+username = heat
+password = {{ heat_keystone_password }}
+
 [ec2authtoken]
+auth_uri = http://{{ kolla_internal_address }}:{{ keystone_public_port }}
+
+[clients_keystone]
 auth_uri = http://{{ kolla_internal_address }}:{{ keystone_public_port }}
