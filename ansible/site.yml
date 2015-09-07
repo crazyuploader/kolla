@@ -1,44 +1,58 @@
 ---
+- hosts: all
+  gather_facts: True
+
 - hosts: haproxy
+  gather_facts: False
   roles:
     - { role: haproxy, tags: haproxy, keepalived, when: enable_haproxy | bool }
 
 - hosts: mariadb
+  gather_facts: False
   roles:
     - { role: mariadb, tags: mariadb, when: enable_mariadb | bool }
 
 - hosts: rabbitmq
+  gather_facts: False
   roles:
     - { role: rabbitmq, tags: rabbitmq, when: enable_rabbitmq | bool }
 
 - hosts: keystone
+  gather_facts: False
   roles:
     - { role: keystone, tags: keystone, when: enable_keystone | bool }
 
 - hosts: [swift-proxy-server, swift-account-server, swift-object-server, swift-container-server ]
+  gather_facts: False
   roles:
     - { role: swift, tags: swift, when: enable_swift | bool }
 
 - hosts: [glance-api, glance-registry]
+  gather_facts: False
   roles:
     - { role: glance, tags: glance, when: enable_glance | bool }
 
 - hosts: [nova-api, nova-conductor, nova-consoleauth, nova-novncproxy, nova-scheduler, compute]
+  gather_facts: False
   roles:
     - { role: nova, tags: nova, when: enable_nova | bool }
 
 - hosts: [neutron-server, neutron-agents, compute]
+  gather_facts: False
   roles:
     - { role: neutron, tags: neutron, when: enable_neutron | bool }
 
 - hosts: [cinder-api, cinder-backup, cinder-scheduler, cinder-volume]
+  gather_facts: False
   roles:
     - { role: cinder, tags: cinder, when: enable_cinder | bool }
 
 - hosts: [heat-api, heat-api-cfn, heat-engine]
+  gather_facts: False
   roles:
     - { role: heat, tags: heat, when: enable_heat | bool }
 
 - hosts: horizon
+  gather_facts: False
   roles:
     - { role: horizon, tags: horizon, when: enable_horizon | bool }
