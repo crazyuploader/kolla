@@ -1,42 +1,43 @@
 ---
 project_name: "ironic"
 
-####################
-# Database
-####################
-ironic_database_name: "ironic"
-ironic_database_user: "ironic"
-ironic_database_address: "{{ kolla_internal_address }}"
+ironic:
+    ####################
+    # Database
+    ####################
+    database_name: "ironic"
+    database_user: "ironic"
+    database_address: "{{ kolla.internal_address }}"
 
 
-####################
-# Docker
-####################
-ironic_api_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-ironic-api"
-ironic_api_tag: "{{ openstack_release }}"
-ironic_api_image_full: "{{ ironic_api_image }}:{{ ironic_api_tag }}"
+    ####################
+    # Docker
+    ####################
+    api_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker.namespace }}/{{ kolla.base_distro }}-{{ kolla.install_type }}-ironic-api"
+    api_tag: "{{ openstack.release }}"
+    api_image_full: "{{ ironic.api_image }}:{{ ironic.api_tag }}"
 
-ironic_conductor_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-ironic-conductor"
-ironic_conductor_tag: "{{ openstack_release }}"
-ironic_conductor_image_full: "{{ ironic_conductor_image }}:{{ ironic_conductor_tag }}"
+    conductor_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker.namespace }}/{{ kolla.base_distro }}-{{ kolla.install_type }}-ironic-conductor"
+    conductor_tag: "{{ openstack.release }}"
+    conductor_image_full: "{{ ironic.conductor_image }}:{{ ironic.conductor_tag }}"
 
-ironic_discoverd_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-ironic-discoverd"
-ironic_discoverd_tag: "{{ openstack_release }}"
-ironic_discoverd_image_full: "{{ ironic_discoverd_image }}:{{ ironic_discoverd_tag }}"
+    discoverd_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker.namespace }}/{{ kolla.base_distro }}-{{ kolla.install_type }}-ironic-discoverd"
+    discoverd_tag: "{{ openstack.release }}"
+    discoverd_image_full: "{{ ironic.discoverd_image }}:{{ ironic.discoverd_tag }}"
 
-ironic_pxe_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-ironic-pxe"
-ironic_pxe_tag: "{{ openstack_release }}"
-ironic_pxe_image_full: "{{ ironic_pxe_image }}:{{ ironic_pxe_tag }}"
+    pxe_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker.namespace }}/{{ kolla.base_distro }}-{{ kolla.install_type }}-ironic-pxe"
+    pxe_tag: "{{ openstack.release }}"
+    pxe_image_full: "{{ ironic.pxe_image }}:{{ ironic.pxe_tag }}"
 
 
-####################
-# Openstack
-####################
-ironic_public_address: "{{ kolla_external_address }}"
-ironic_admin_address: "{{ kolla_internal_address }}"
-ironic_internal_address: "{{ kolla_internal_address }}"
+    ####################
+    # Openstack
+    ####################
+    public_address: "{{ kolla.external_address }}"
+    admin_address: "{{ kolla.internal_address }}"
+    internal_address: "{{ kolla.internal_address }}"
 
-ironic_logging_verbose: "{{ openstack_logging_verbose }}"
-ironic_logging_debug: "{{ openstack_logging_debug }}"
+    logging_verbose: "{{ openstack.logging_verbose }}"
+    logging_debug: "{{ openstack.logging_debug }}"
 
-openstack_ironic_auth: "{'auth_url':'{{ openstack_auth_v2.auth_url }}','username':'{{ openstack_auth_v2.username }}','password':'{{ openstack_auth_v2.password }}','project_name':'{{ openstack_auth_v2.project_name }}'}"
+    openstack_auth: "{'auth_url':'{{ openstack.auth_v2.auth_url }}','username':'{{ openstack.auth_v2.username }}','password':'{{ openstack.auth_v2.password }}','project_name':'{{ openstack.auth_v2.project_name }}'}"

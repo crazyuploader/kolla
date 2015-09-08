@@ -1,20 +1,21 @@
 ---
 project_name: "rabbitmq"
 
-####################
-# Docker
-####################
-rabbitmq_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-rabbitmq"
-rabbitmq_tag: "{{ openstack_release }}"
-rabbitmq_image_full: "{{ rabbitmq_image }}:{{ rabbitmq_tag }}"
+rabbitmq:
+    ####################
+    # Docker
+    ####################
+    image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker.namespace }}/{{ kolla.base_distro }}-{{ kolla.install_type }}-rabbitmq"
+    tag: "{{ openstack.release }}"
+    image_full: "{{ rabbitmq.image }}:{{ rabbitmq.tag }}"
 
-rabbitmq_data_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-data"
-rabbitmq_data_tag: "{{ openstack_release }}"
-rabbitmq_data_image_full: "{{ rabbitmq_data_image }}:{{ rabbitmq_data_tag }}"
+    data_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker.namespace }}/{{ kolla.base_distro }}-{{ kolla.install_type }}-data"
+    data_tag: "{{ openstack.release }}"
+    data_image_full: "{{ rabbitmq.data_image }}:{{ rabbitmq.data_tag }}"
 
 
-####################
-# Message-Broker
-####################
-rabbitmq_user: "openstack"
-rabbitmq_cluster_name: "openstack"
+    ####################
+    # Message-Broker
+    ####################
+    user: "openstack"
+    cluster_name: "openstack"

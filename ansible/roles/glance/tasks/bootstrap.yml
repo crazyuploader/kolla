@@ -2,11 +2,11 @@
 - name: Creating Glance database
   command: docker exec -t kolla_ansible /usr/bin/ansible localhost
     -m mysql_db
-    -a "login_host='{{ database_address }}'
-        login_user='{{ database_user }}'
-        login_port='{{ mariadb_port }}'
-        login_password='{{ database_password }}'
-        name='{{ glance_database_name }}'"
+    -a "login_host='{{ database.address }}'
+        login_user='{{ database.user }}'
+        login_port='{{ mariadb.port }}'
+        login_password='{{ database.password }}'
+        name='{{ glance.database_name }}'"
   register: database
   changed_when: "{{ database.stdout.find('localhost | SUCCESS => ') != -1 and (database.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed }}"
   failed_when: database.stdout.split()[2] != 'SUCCESS'
@@ -15,13 +15,13 @@
 - name: Creating Glance database user and setting permissions
   command: docker exec -t kolla_ansible /usr/bin/ansible localhost
     -m mysql_user
-    -a "login_host='{{ database_address }}'
-        login_user='{{ database_user }}'
-        login_password='{{ database_password }}'
-        name='{{ glance_database_name }}'
-        password='{{ glance_database_password }}'
+    -a "login_host='{{ database.address }}'
+        login_user='{{ database.user }}'
+        login_password='{{ database.password }}'
+        name='{{ glance.database_name }}'
+        password='{{ glance.database_password }}'
         host='%'
-        priv='{{ glance_database_name }}.*:ALL'
+        priv='{{ glance.database_name }}.*:ALL'
         append_privs='yes'"
   register: database_user_create
   changed_when: "{{ database.stdout.find('localhost | SUCCESS => ') != -1 and (database_user_create.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed }}"
@@ -30,40 +30,40 @@
 
 - name: Starting Glance data container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: glance_data
-    image: "{{ glance_data_image_full }}"
+    image: "{{ glance.data_image_full }}"
     volumes: "/var/lib/glance/"
 
 - name: Starting Glance bootstrap container
   docker:
     detach: False
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
+    pull: "{{ docker.pull_policy }}"
     restart_policy: "no"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: bootstrap_glance
-    image: "{{ glance_api_image_full }}"
-    volumes: "{{ node_config_directory }}/glance-api/:/opt/kolla/config_files/:ro"
+    image: "{{ glance.api_image_full }}"
+    volumes: "{{ node.config_directory }}/glance-api/:/opt/kolla/config_files/:ro"
     volumes_from:
      - glance_data
     env:
       KOLLA_BOOTSTRAP:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   run_once: True
   when: database.stdout.find('localhost | SUCCESS => ') != -1 and (database.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed
 
@@ -78,6 +78,6 @@
 - name: Cleaning up Glance bootstrap container
   docker:
     name: bootstrap_glance
-    image: "{{ glance_api_image_full }}"
+    image: "{{ glance.api_image_full }}"
     state: absent
   when: database.stdout.find('localhost | SUCCESS => ') != -1 and (database.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed

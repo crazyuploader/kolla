@@ -38,41 +38,41 @@
 
 - name: Starting MariaDB data container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: mariadb_data
-    image: "{{ mariadb_data_image_full }}"
+    image: "{{ mariadb.data_image_full }}"
     volumes: "/var/lib/mysql/"
 
 - name: Starting MariaDB bootstrap container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
+    pull: "{{ docker.pull_policy }}"
     restart_policy: "no"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: mariadb
-    image: "{{ mariadb_image_full }}"
-    volumes: "{{ node_config_directory }}/mariadb/:/opt/kolla/config_files/:ro"
+    image: "{{ mariadb.image_full }}"
+    volumes: "{{ node.config_directory }}/mariadb/:/opt/kolla/config_files/:ro"
     volumes_from:
       - "mariadb_data"
     env:
       KOLLA_BOOTSTRAP:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
-      DB_ROOT_PASSWORD: "{{ database_password }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
+      DB_ROOT_PASSWORD: "{{ database.password }}"
   when: delegate_host == 'None' and inventory_hostname == groups['mariadb'][0]
 
 - name: Sleeping for 15 seconds while the cluster starts

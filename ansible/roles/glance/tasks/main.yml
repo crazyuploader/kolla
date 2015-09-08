@@ -1,6 +1,6 @@
 ---
 - include: ceph.yml
-  when: enable_ceph | bool
+  when: ceph.enable | bool
 
 - include: register.yml
   when: inventory_hostname in groups['glance-api'] or

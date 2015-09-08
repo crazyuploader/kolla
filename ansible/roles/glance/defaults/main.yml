@@ -1,40 +1,41 @@
 ---
 project_name: "glance"
 
-####################
-# Database
-####################
-glance_database_name: "glance"
-glance_database_user: "glance"
-glance_database_address: "{{ kolla_internal_address }}"
+glance:
+    ####################
+    # Database
+    ####################
+    database_name: "glance"
+    database_user: "glance"
+    database_address: "{{ kolla.internal_address }}"
 
 
-####################
-# Docker
-####################
-glance_registry_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-glance-registry"
-glance_registry_tag: "{{ openstack_release }}"
-glance_registry_image_full: "{{ glance_registry_image }}:{{ glance_registry_tag }}"
+    ####################
+    # Docker
+    ####################
+    registry_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker.namespace }}/{{ kolla.base_distro }}-{{ kolla.install_type }}-glance-registry"
+    registry_tag: "{{ openstack.release }}"
+    registry_image_full: "{{ glance.registry_image }}:{{ glance.registry_tag }}"
 
-glance_api_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-glance-api"
-glance_api_tag: "{{ openstack_release }}"
-glance_api_image_full: "{{ glance_api_image }}:{{ glance_api_tag }}"
+    api_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker.namespace }}/{{ kolla.base_distro }}-{{ kolla.install_type }}-glance-api"
+    api_tag: "{{ openstack.release }}"
+    api_image_full: "{{ glance.api_image }}:{{ glance.api_tag }}"
 
-glance_data_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-data"
-glance_data_image_tag: "{{ openstack_release }}"
-glance_data_image_full: "{{ glance_data_image }}:{{ glance_data_image_tag }}"
+    data_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker.namespace }}/{{ kolla.base_distro }}-{{ kolla.install_type }}-data"
+    data_image_tag: "{{ openstack.release }}"
+    data_image_full: "{{ glance.data_image }}:{{ glance.data_image_tag }}"
 
 
-####################
-# Openstack
-####################
-glance_public_address: "{{ kolla_external_address }}"
-glance_admin_address: "{{ kolla_internal_address }}"
-glance_internal_address: "{{ kolla_internal_address }}"
+    ####################
+    # Openstack
+    ####################
+    public_address: "{{ kolla.external_address }}"
+    admin_address: "{{ kolla.internal_address }}"
+    internal_address: "{{ kolla.internal_address }}"
 
-glance_logging_verbose: "{{ openstack_logging_verbose }}"
-glance_logging_debug: "{{ openstack_logging_debug }}"
+    logging_verbose: "{{ openstack.logging_verbose }}"
+    logging_debug: "{{ openstack.logging_debug }}"
 
-glance_keystone_user: "glance"
+    keystone_user: "glance"
 
-openstack_glance_auth: "{'auth_url':'{{ openstack_auth_v2.auth_url }}','username':'{{ openstack_auth_v2.username }}','password':'{{ openstack_auth_v2.password }}','project_name':'{{ openstack_auth_v2.project_name }}'}"
+    openstack_auth: "{'auth_url':'{{ openstack.auth_v2.auth_url }}','username':'{{ openstack.auth_v2.username }}','password':'{{ openstack.auth_v2.password }}','project_name':'{{ openstack.auth_v2.project_name }}'}"

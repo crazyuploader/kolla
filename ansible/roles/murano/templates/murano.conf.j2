@@ -1,39 +1,39 @@
 [DEFAULT]
-verbose = {{ openstack_logging_verbose }}
-debug = {{ openstack_logging_debug }}
+verbose = {{ openstack.logging_verbose }}
+debug = {{ openstack.logging_debug }}
 
-rabbit_host = {{ kolla_internal_address }}
-rabbit_userid = {{ rabbitmq_user }}
-rabbit_password = {{ rabbitmq_password }}
+rabbit_host = {{ kolla.internal_address }}
+rabbit_userid = {{ rabbitmq.user }}
+rabbit_password = {{ rabbitmq.password }}
 notification_driver = noop
 
 use_syslog = True
 syslog_log_facility = LOG_LOCAL0
 
 {% if service_name == 'murano-api' %}
-bind_host = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
-bind_port = {{ murano_api_port }}
+bind_host = {{ hostvars[inventory_hostname]['ansible_' + network.api_interface]['ipv4']['address'] }}
+bind_port = {{ murano.api_port }}
 {% endif %}
 
 [database]
-connection = mysql://{{ murano_database_user }}:{{ murano_database_password }}@{{ murano_database_address }}/{{ murano_database_name }}
+connection = mysql://{{ murano.database_user }}:{{ murano.database_password }}@{{ murano.database_address }}/{{ murano.database_name }}
 
 [keystone_authtoken]
-auth_uri = http://{{ kolla_internal_address }}:{{ keystone_public_port }}
-auth_url = http://{{ kolla_internal_address }}:{{ keystone_admin_port }}
+auth_uri = http://{{ kolla.internal_address }}:{{ keystone.public_port }}
+auth_url = http://{{ kolla.internal_address }}:{{ keystone.admin_port }}
 auth_plugin = password
 project_domain_id = default
 user_domain_id = default
 project_name = service
-username = {{ murano_keystone_user }}
-password = {{ murano_keystone_password }}
+username = {{ murano.keystone_user }}
+password = {{ murano.keystone_password }}
 
 [murano]
-url = http://{{ kolla_internal_address }}:{{ murano_api_port }}
+url = http://{{ kolla.internal_address }}:{{ murano.api_port }}
 
 {% if service_name == 'murano-engine' %}
 [rabbitmq]
-host = {{ kolla_internal_address }}
-login = {{ rabbitmq_user }}
-password = {{ rabbitmq_password }}
+host = {{ kolla.internal_address }}
+login = {{ rabbitmq.user }}
+password = {{ rabbitmq.password }}
 {% endif %}

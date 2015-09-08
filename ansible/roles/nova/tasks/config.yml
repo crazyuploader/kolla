@@ -10,19 +10,19 @@
       - "/etc/kolla/config/{{ project_name }}.conf"
       - "/etc/kolla/config/{{ project_name }}/{{ service_name }}.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/nova.conf"
   when: inventory_hostname in groups['nova-api']
 
 - name: Copying Nova API JSON configuration file
   template:
     src: "roles/nova/templates/nova-api.json.j2"
-    dest: "{{ node_config_directory }}/nova-api/config.json"
+    dest: "{{ node.config_directory }}/nova-api/config.json"
   when: inventory_hostname in groups['nova-api']
 
 - include: ../../config.yml
@@ -36,19 +36,19 @@
       - "/etc/kolla/config/{{ project_name }}.conf"
       - "/etc/kolla/config/{{ project_name }}/{{ service_name }}.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/nova.conf"
   when: inventory_hostname in groups['nova-conductor']
 
 - name: Copying Nova Conductor JSON configuration file
   template:
     src: "roles/nova/templates/nova-conductor.json.j2"
-    dest: "{{ node_config_directory }}/nova-conductor/config.json"
+    dest: "{{ node.config_directory }}/nova-conductor/config.json"
   when: inventory_hostname in groups['nova-conductor']
 
 - include: ../../config.yml
@@ -62,19 +62,19 @@
       - "/etc/kolla/config/{{ project_name }}.conf"
       - "/etc/kolla/config/{{ project_name }}/{{ service_name }}.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/nova.conf"
   when: inventory_hostname in groups['nova-consoleauth']
 
 - name: Copying Nova Consoleauth JSON configuration file
   template:
     src: "roles/nova/templates/nova-consoleauth.json.j2"
-    dest: "{{ node_config_directory }}/nova-consoleauth/config.json"
+    dest: "{{ node.config_directory }}/nova-consoleauth/config.json"
   when: inventory_hostname in groups['nova-consoleauth']
 
 - include: ../../config.yml
@@ -88,19 +88,19 @@
       - "/etc/kolla/config/{{ project_name }}.conf"
       - "/etc/kolla/config/{{ project_name }}/{{ service_name }}.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/nova.conf"
   when: inventory_hostname in groups['nova-scheduler']
 
 - name: Copying Nova Scheduler JSON configuration file
   template:
     src: "roles/nova/templates/nova-scheduler.json.j2"
-    dest: "{{ node_config_directory }}/nova-scheduler/config.json"
+    dest: "{{ node.config_directory }}/nova-scheduler/config.json"
   when: inventory_hostname in groups['nova-scheduler']
 
 - include: ../../config.yml
@@ -114,19 +114,19 @@
       - "/etc/kolla/config/{{ project_name }}.conf"
       - "/etc/kolla/config/{{ project_name }}/{{ service_name }}.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/nova.conf"
   when: inventory_hostname in groups['compute']
 
 - name: Copying Nova Compute JSON configuration file
   template:
     src: "roles/nova/templates/nova-compute.json.j2"
-    dest: "{{ node_config_directory }}/nova-compute/config.json"
+    dest: "{{ node.config_directory }}/nova-compute/config.json"
   when: inventory_hostname in groups['compute']
 
 - include: ../../config.yml
@@ -140,35 +140,35 @@
       - "/etc/kolla/config/{{ project_name }}.conf"
       - "/etc/kolla/config/{{ project_name }}/{{ service_name }}.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/nova.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/nova.conf"
   when: inventory_hostname in groups['nova-novncproxy']
 
 - name: Copying Nova Novncproxy JSON configuration file
   template:
     src: "roles/nova/templates/nova-novncproxy.json.j2"
-    dest: "{{ node_config_directory }}/nova-novncproxy/config.json"
+    dest: "{{ node.config_directory }}/nova-novncproxy/config.json"
   when: inventory_hostname in groups['nova-novncproxy']
 
 - name: Ensuring config directory exists
   file:
-    path: "{{ node_config_directory }}/nova-libvirt"
+    path: "{{ node.config_directory }}/nova-libvirt"
     state: "directory"
   when: inventory_hostname in groups['compute']
 
 - name: Copying over config(s)
   template:
     src: "libvirtd.conf.j2"
-    dest: "{{ node_config_directory }}/nova-libvirt/libvirtd.conf"
+    dest: "{{ node.config_directory }}/nova-libvirt/libvirtd.conf"
   when: inventory_hostname in groups['compute']
 
 - name: Copying Nova Libvirt JSON configuration file
   template:
     src: "roles/nova/templates/nova-libvirt.json.j2"
-    dest: "{{ node_config_directory }}/nova-libvirt/config.json"
+    dest: "{{ node.config_directory }}/nova-libvirt/config.json"
   when: inventory_hostname in groups['compute']

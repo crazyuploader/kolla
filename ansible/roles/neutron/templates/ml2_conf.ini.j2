@@ -1,6 +1,6 @@
 # ml2_conf.ini
 [ml2]
-{% if enable_ironic | bool %}
+{% if ironic.enable | bool %}
 type_drivers = flat
 tenant_network_types = flat
 mechanism_drivers = openvswitch
@@ -17,7 +17,7 @@ mechanism_drivers = linuxbridge,l2population
 {% endif %}
 
 [ml2_type_vlan]
-{% if enable_ironic | bool %}
+{% if ironic.enable | bool %}
 network_vlan_ranges = physnet1
 {% else %}
 network_vlan_ranges =
@@ -44,12 +44,12 @@ l2_population = true
 arp_responder = true
 
 [ovs]
-bridge_mappings = physnet1:{{ neutron_bridge_name }}
+bridge_mappings = physnet1:{{ neutron.bridge_name }}
 {% elif neutron_plugin_agent == "linuxbridge" %}
 [linux_bridge]
-physical_interface_mappings = physnet1:{{ neutron_external_interface }}
+physical_interface_mappings = physnet1:{{ neutron.external_interface }}
 
 [vxlan]
 l2_population = true
 {% endif %}
-local_ip = {{ hostvars[inventory_hostname]['ansible_' + tunnel_interface]['ipv4']['address'] }}
+local_ip = {{ hostvars[inventory_hostname]['ansible_' + network.tunnel_interface]['ipv4']['address'] }}

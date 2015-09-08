@@ -1,7 +1,7 @@
 ---
 - name: Ensuring config directory exists
   file:
-    path: "{{ node_config_directory }}/{{ item }}"
+    path: "{{ node.config_directory }}/{{ item }}"
     state: "directory"
   with_items:
     - "nova-compute"
@@ -11,7 +11,7 @@
 - name: Copying over config(s)
   template:
     src: roles/ceph/templates/ceph.conf.j2
-    dest: "{{ node_config_directory }}/{{ item }}/ceph.conf"
+    dest: "{{ node.config_directory }}/{{ item }}/ceph.conf"
   with_items:
     - "nova-compute"
     - "nova-libvirt"
@@ -44,20 +44,20 @@
 - name: Pushing cephx keyring for nova
   copy:
     content: "{{ cephx_key.stdout }}\n\r"
-    dest: "{{ node_config_directory }}/nova-compute/ceph.client.nova.keyring"
+    dest: "{{ node.config_directory }}/nova-compute/ceph.client.nova.keyring"
     mode: "0600"
   when: inventory_hostname in groups['compute']
 
 - name: Pushing secrets xml for libvirt
   template:
     src: roles/nova/templates/secret.xml.j2
-    dest: "{{ node_config_directory }}/nova-libvirt/secrets/{{ rbd_secret_uuid }}.xml"
+    dest: "{{ node.config_directory }}/nova-libvirt/secrets/{{ ceph.rbd_secret_uuid }}.xml"
     mode: "0600"
   when: inventory_hostname in groups['compute']
 
 - name: Pushing secrets key for libvirt
   copy:
     content: "{{ cephx_raw_key.stdout }}"
-    dest: "{{ node_config_directory }}/nova-libvirt/secrets/{{ rbd_secret_uuid }}.base64"
+    dest: "{{ node.config_directory }}/nova-libvirt/secrets/{{ ceph.rbd_secret_uuid }}.base64"
     mode: "0600"
   when: inventory_hostname in groups['compute']

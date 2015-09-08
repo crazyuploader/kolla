@@ -9,41 +9,41 @@
 
 - name: Starting RabbitMQ data container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: rabbitmq_data
-    image: "{{ rabbitmq_data_image_full }}"
+    image: "{{ rabbitmq.data_image_full }}"
     volumes: "/var/lib/rabbitmq/"
 
 - name: Starting RabbitMQ bootstrap container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
+    pull: "{{ docker.pull_policy }}"
     restart_policy: "no"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: rabbitmq_bootstrap
-    image: "{{ rabbitmq_image_full }}"
-    volumes: "{{ node_config_directory }}/rabbitmq/:/opt/kolla/config_files/:ro"
+    image: "{{ rabbitmq.image_full }}"
+    volumes: "{{ node.config_directory }}/rabbitmq/:/opt/kolla/config_files/:ro"
     volumes_from:
       - "rabbitmq_data"
     env:
       KOLLA_BOOTSTRAP:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
-      RABBITMQ_CLUSTER_COOKIE: "{{ rabbitmq_cluster_cookie }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
+      RABBITMQ_CLUSTER_COOKIE: "{{ rabbitmq.cluster_cookie }}"
   when: exists.rc != 0
 
 # https://github.com/ansible/ansible-modules-core/pull/1031
@@ -55,6 +55,6 @@
 
 - name: Cleaning up bootstrap container
   docker:
-    image: "{{ rabbitmq_image_full }}"
+    image: "{{ rabbitmq.image_full }}"
     name: "rabbitmq_bootstrap"
     state: "absent"

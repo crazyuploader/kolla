@@ -9,14 +9,14 @@ use_syslog=yes
 api_paste_config = /etc/nova/api-paste.ini
 state_path = /var/lib/nova
 
-osapi_compute_listen = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
-osapi_compute_listen_port = {{ nova_api_port }}
+osapi_compute_listen = {{ hostvars[inventory_hostname]['ansible_' + network.api_interface]['ipv4']['address'] }}
+osapi_compute_listen_port = {{ nova.api_port }}
 
-metadata_listen = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
-metadata_listen_port = {{ nova_metadata_port }}
+metadata_listen = {{ hostvars[inventory_hostname]['ansible_' + network.api_interface]['ipv4']['address'] }}
+metadata_listen_port = {{ nova.metadata_port }}
 
-ec2_listen = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
-ec2_listen_port = {{ nova_api_ec2_port }}
+ec2_listen = {{ hostvars[inventory_hostname]['ansible_' + network.api_interface]['ipv4']['address'] }}
+ec2_listen_port = {{ nova.api_ec2_port }}
 
 notification_driver = noop
 
@@ -33,19 +33,19 @@ linuxnet_interface_driver = nova.network.linux_net.BridgeInterfaceDriver
 allow_resize_to_same_host = true
 
 # Though my_ip is not used directly, lots of other variables use $my_ip
-my_ip = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
+my_ip = {{ hostvars[inventory_hostname]['ansible_' + network.api_interface]['ipv4']['address'] }}
 
-vncserver_listen = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
-vncserver_proxyclient_address = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
+vncserver_listen = {{ hostvars[inventory_hostname]['ansible_' + network.api_interface]['ipv4']['address'] }}
+vncserver_proxyclient_address = {{ hostvars[inventory_hostname]['ansible_' + network.api_interface]['ipv4']['address'] }}
 
-novncproxy_host = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
-novncproxy_port = {{ nova_novncproxy_port }}
+novncproxy_host = {{ hostvars[inventory_hostname]['ansible_' + network.api_interface]['ipv4']['address'] }}
+novncproxy_port = {{ nova.novncproxy_port }}
 
 {% if inventory_hostname in groups['compute'] %}
-novncproxy_base_url = http://{{ kolla_internal_address }}:{{ nova_novncproxy_port }}/vnc_auto.html
+novncproxy_base_url = http://{{ kolla.internal_address }}:{{ nova.novncproxy_port }}/vnc_auto.html
 {% endif %}
 
-{% if enable_ironic | bool %}
+{% if ironic.enable | bool %}
 compute_driver = nova.virt.ironic.IronicDriver
 scheduler_host_manager = nova.scheduler.ironic_host_manager.IronicHostManager
 ram_allocation_ratio = 1.0
@@ -56,66 +56,66 @@ scheduler_use_baremetal_filters = True
 compute_driver = libvirt.LibvirtDriver
 {% endif %}
 
-{% if enable_ironic == 'yes' %}
+{% if ironic.enable == 'yes' %}
 [ironic]
 #(TODO) remember to update this once discoverd is replaced by inspector
-admin_username = {{ ironic_keystone_user }}
-admin_password = {{ ironic_keystone_password }}
-admin_url = {{ openstack_auth.auth_url }}
-admin_tenant_name = {{ openstack_auth.project_name }}
-api_endpoint = http://{{ kolla_internal_address }}:{{ ironic_api_port }}/v1
+admin_username = {{ ironic.keystone_user }}
+admin_password = {{ ironic.keystone_password }}
+admin_url = {{ openstack.auth.auth_url }}
+admin_tenant_name = {{ openstack.auth.project_name }}
+api_endpoint = http://{{ kolla.internal_address }}:{{ ironic.api_port }}/v1
 {% endif %}
 
 [oslo_messaging_rabbit]
-rabbit_host = {{ kolla_internal_address }}
-rabbit_userid = {{ rabbitmq_user }}
-rabbit_password = {{ rabbitmq_password }}
+rabbit_host = {{ kolla.internal_address }}
+rabbit_userid = {{ rabbitmq.user }}
+rabbit_password = {{ rabbitmq.password }}
 rabbit_ha_queues = true
 
 [oslo_concurrency]
 lock_path = /var/lib/nova/tmp
 
 [glance]
-host = {{ kolla_internal_address }}
-port = {{ glance_api_port }}
+host = {{ kolla.internal_address }}
+port = {{ glance.api_port }}
 
 [cinder]
 catalog_info = volume:cinder:internalURL
 
 [neutron]
-url = http://{{ kolla_internal_address }}:{{ neutron_server_port }}
+url = http://{{ kolla.internal_address }}:{{ neutron.server_port }}
 auth_strategy = keystone
 metadata_proxy_shared_secret = {{ metadata_secret }}
 service_metadata_proxy = true
 
-auth_url = http://{{ kolla_internal_address }}:{{ keystone_admin_port }}
+auth_url = http://{{ kolla.internal_address }}:{{ keystone.admin_port }}
 auth_plugin = password
 project_domain_name = default
 user_domain_id = default
 project_name = service
 username = nova
-password = {{ neutron_keystone_password }}
+password = {{ neutron.keystone_password }}
 
 [database]
-connection = mysql://{{ nova_database_user }}:{{ nova_database_password }}@{{ nova_database_address }}/{{ nova_database_name }}
+connection = mysql://{{ nova.database_user }}:{{ nova.database_password }}@{{ nova.database_address }}/{{ nova.database_name }}
 
 [keystone_authtoken]
-auth_uri = http://{{ kolla_internal_address }}:{{ keystone_public_port }}
-auth_url = http://{{ kolla_internal_address }}:{{ keystone_admin_port }}
+auth_uri = http://{{ kolla.internal_address }}:{{ keystone.public_port }}
+auth_url = http://{{ kolla.internal_address }}:{{ keystone.admin_port }}
 auth_plugin = password
 project_domain_id = default
 user_domain_id = default
 project_name = service
 username = nova
-password = {{ nova_keystone_password }}
+password = {{ nova.keystone_password }}
 
-{% if enable_ceph | bool %}
+{% if ceph.enable | bool %}
 [libvirt]
 images_type = rbd
 images_rbd_pool = vms
 images_rbd_ceph_conf = /etc/ceph/ceph.conf
 rbd_user = nova
-rbd_secret_uuid = {{ rbd_secret_uuid }}
+rbd_secret_uuid = {{ ceph.rbd_secret_uuid }}
 disk_cachemodes="network=writeback"
 live_migration_flag="VIR_MIGRATE_UNDEFINE_SOURCE,VIR_MIGRATE_PEER2PEER,VIR_MIGRATE_LIVE,VIR_MIGRATE_PERSIST_DEST,VIR_MIGRATE_TUNNELLED"
 hw_disk_discard = unmap

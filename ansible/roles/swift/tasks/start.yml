@@ -1,358 +1,358 @@
 ---
 - name: Starting Swift-rsyncd container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: swift_rsyncd
-    image: "{{ swift_rsyncd_image_full }}"
+    image: "{{ swift.rsyncd_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/swift-rsyncd/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/swift-rsyncd/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     volumes_from:
       - swift_data
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
 
 - name: Starting Swift Proxy Server container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: swift_proxy_server
-    image: "{{ swift_proxy_server_image_full }}"
+    image: "{{ swift.proxy_server_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/swift/:/opt/kolla/swift/:ro"
-      - "{{ node_config_directory }}/swift-proxy-server/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/swift/:/opt/kolla/swift/:ro"
+      - "{{ node.config_directory }}/swift-proxy-server/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     volumes_from:
       - swift_data
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['swift-proxy-server']
 
 - name: Starting Swift Account Server container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: swift_account_server
-    image: "{{ swift_account_server_image_full }}"
+    image: "{{ swift.account_server_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/swift/:/opt/kolla/swift/:ro"
-      - "{{ node_config_directory }}/swift-account-server/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/swift/:/opt/kolla/swift/:ro"
+      - "{{ node.config_directory }}/swift-account-server/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     volumes_from:
       - swift_data
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['swift-account-server']
 
 - name: Starting Swift Account Auditor container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: swift_account_auditor
-    image: "{{ swift_account_auditor_image_full }}"
+    image: "{{ swift.account_auditor_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/swift/:/opt/kolla/swift/:ro"
-      - "{{ node_config_directory }}/swift-account-auditor/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/swift/:/opt/kolla/swift/:ro"
+      - "{{ node.config_directory }}/swift-account-auditor/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     volumes_from:
       - swift_data
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['swift-account-server']
 
 - name: Starting Swift Account Replicator container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: swift_account_replicator
-    image: "{{ swift_account_replicator_image_full }}"
+    image: "{{ swift.account_replicator_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/swift/:/opt/kolla/swift/:ro"
-      - "{{ node_config_directory }}/swift-account-replicator/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/swift/:/opt/kolla/swift/:ro"
+      - "{{ node.config_directory }}/swift-account-replicator/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     volumes_from:
       - swift_data
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['swift-account-server']
 
 - name: Starting Swift Account Reaper container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: swift_account_reaper
-    image: "{{ swift_account_reaper_image_full }}"
+    image: "{{ swift.account_reaper_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/swift/:/opt/kolla/swift/:ro"
-      - "{{ node_config_directory }}/swift-account-reaper/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/swift/:/opt/kolla/swift/:ro"
+      - "{{ node.config_directory }}/swift-account-reaper/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     volumes_from:
       - swift_data
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['swift-account-server']
 
 - name: Starting Swift Container Server container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: swift_container_server
-    image: "{{ swift_container_server_image_full }}"
+    image: "{{ swift.container_server_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/swift/:/opt/kolla/swift/:ro"
-      - "{{ node_config_directory }}/swift-container-server/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/swift/:/opt/kolla/swift/:ro"
+      - "{{ node.config_directory }}/swift-container-server/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     volumes_from:
       - swift_data
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['swift-container-server']
 
 - name: Starting Swift Container Auditor container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: swift_container_auditor
-    image: "{{ swift_container_auditor_image_full }}"
+    image: "{{ swift.container_auditor_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/swift/:/opt/kolla/swift/:ro"
-      - "{{ node_config_directory }}/swift-container-auditor/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/swift/:/opt/kolla/swift/:ro"
+      - "{{ node.config_directory }}/swift-container-auditor/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     volumes_from:
       - swift_data
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['swift-container-server']
 
 - name: Starting Swift Container Replicator container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: swift_container_replicator
-    image: "{{ swift_container_replicator_image_full }}"
+    image: "{{ swift.container_replicator_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/swift/:/opt/kolla/swift/:ro"
-      - "{{ node_config_directory }}/swift-container-replicator/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/swift/:/opt/kolla/swift/:ro"
+      - "{{ node.config_directory }}/swift-container-replicator/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     volumes_from:
       - swift_data
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['swift-container-server']
 
 - name: Starting Swift Container Updater container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: swift_container_updater
-    image: "{{ swift_container_updater_image_full }}"
+    image: "{{ swift.container_updater_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/swift/:/opt/kolla/swift/:ro"
-      - "{{ node_config_directory }}/swift-container-updater/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/swift/:/opt/kolla/swift/:ro"
+      - "{{ node.config_directory }}/swift-container-updater/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     volumes_from:
       - swift_data
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['swift-container-server']
 
 - name: Starting Swift Object Server container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: swift_object_server
-    image: "{{ swift_object_server_image_full }}"
+    image: "{{ swift.object_server_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/swift/:/opt/kolla/swift/:ro"
-      - "{{ node_config_directory }}/swift-object-server/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/swift/:/opt/kolla/swift/:ro"
+      - "{{ node.config_directory }}/swift-object-server/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     volumes_from:
       - swift_data
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['swift-object-server']
 
 - name: Starting Swift Object Auditor container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: swift_object_auditor
-    image: "{{ swift_object_auditor_image_full }}"
+    image: "{{ swift.object_auditor_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/swift/:/opt/kolla/swift/:ro"
-      - "{{ node_config_directory }}/swift-object-auditor/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/swift/:/opt/kolla/swift/:ro"
+      - "{{ node.config_directory }}/swift-object-auditor/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     volumes_from:
       - swift_data
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['swift-object-server']
 
 - name: Starting Swift Object Replicator container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: swift_object_replicator
-    image: "{{ swift_object_replicator_image_full }}"
+    image: "{{ swift.object_replicator_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/swift/:/opt/kolla/swift/:ro"
-      - "{{ node_config_directory }}/swift-object-replicator/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/swift/:/opt/kolla/swift/:ro"
+      - "{{ node.config_directory }}/swift-object-replicator/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     volumes_from:
       - swift_data
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['swift-object-server']
 
 - name: Starting Swift Object Updater container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: swift_object_updater
-    image: "{{ swift_object_updater_image_full }}"
+    image: "{{ swift.object_updater_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/swift/:/opt/kolla/swift/:ro"
-      - "{{ node_config_directory }}/swift-object-updater/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/swift/:/opt/kolla/swift/:ro"
+      - "{{ node.config_directory }}/swift-object-updater/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     volumes_from:
       - swift_data
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['swift-object-server']
 
 - name: Starting Swift Object Expirer container
   docker:
-    docker_api_version: "{{ docker_api_version }}"
+    docker_api_version: "{{ docker.api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
-    password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
+    password: "{{ docker.registry_password }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: swift_object_expirer
-    image: "{{ swift_object_expirer_image_full }}"
+    image: "{{ swift.object_expirer_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/swift/:/opt/kolla/swift/:ro"
-      - "{{ node_config_directory }}/swift-object-expirer/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/swift/:/opt/kolla/swift/:ro"
+      - "{{ node.config_directory }}/swift-object-expirer/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     volumes_from:
       - swift_data
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['swift-object-server']

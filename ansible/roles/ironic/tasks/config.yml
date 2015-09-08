@@ -10,19 +10,19 @@
       - "/etc/kolla/config/{{ project_name }}.conf"
       - "/etc/kolla/config/{{ project_name }}/{{ service_name }}.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/ironic.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/ironic.conf"
   when: inventory_hostname in groups['ironic-api']
 
 - name: Copying Ironic API JSON configuration file
   template:
     src: "roles/ironic/templates/ironic-api.json.j2"
-    dest: "{{ node_config_directory }}/ironic-api/config.json"
+    dest: "{{ node.config_directory }}/ironic-api/config.json"
 
 - include: ../../config.yml
   vars:
@@ -35,19 +35,19 @@
       - "/etc/kolla/config/{{ project_name }}.conf"
       - "/etc/kolla/config/{{ project_name }}/{{ service_name }}.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/ironic.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_augment"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ service_name }}.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/ironic.conf"
   when: inventory_hostname in groups['ironic-conductor']
 
 - name: Copying Ironic conductor JSON configuration file
   template:
     src: "roles/ironic/templates/ironic-conductor.json.j2"
-    dest: "{{ node_config_directory }}/ironic-conductor/config.json"
+    dest: "{{ node.config_directory }}/ironic-conductor/config.json"
 
 - include: ../../config.yml
   vars:
@@ -59,20 +59,20 @@
       - "/etc/kolla/config/messaging.conf"
       - "/etc/kolla/config/{{ project_name }}/discoverd.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/discoverd.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
-      - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
-      - "{{ node_templates_directory }}/{{ service_name }}/discoverd.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/discoverd.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/discoverd.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
+      - "{{ node.templates_directory }}/{{ service_name }}/{{ project_name }}.conf_messaging"
+      - "{{ node.templates_directory }}/{{ service_name }}/discoverd.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/discoverd.conf"
   when: inventory_hostname in groups['ironic-discoverd']
 
 - name: Copying Ironic discoverd JSON configuration file
   template:
     src: "roles/ironic/templates/ironic-discoverd.json.j2"
-    dest: "{{ node_config_directory }}/ironic-discoverd/config.json"
+    dest: "{{ node.config_directory }}/ironic-discoverd/config.json"
 
 - name: Copying Ironic PXE JSON configuration file
   template:
     src: "roles/ironic/templates/ironic-pxe.json.j2"
-    dest: "{{ node_config_directory }}/ironic-pxe/config.json"
+    dest: "{{ node.config_directory }}/ironic-pxe/config.json"

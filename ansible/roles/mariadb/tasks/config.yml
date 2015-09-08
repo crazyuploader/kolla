@@ -5,10 +5,10 @@
     config_source:
       - "roles/mariadb/templates/galera.cnf.j2"
     config_template_dest:
-      - "{{ node_templates_directory }}/mariadb/galera.cnf_minimal"
-    config_dest: "{{ node_config_directory }}/mariadb/galera.cnf"
+      - "{{ node.templates_directory }}/mariadb/galera.cnf_minimal"
+    config_dest: "{{ node.config_directory }}/mariadb/galera.cnf"
 
 - name: Copying Mariadb JSON configuration file
   template:
     src: "roles/mariadb/templates/mariadb.json.j2"
-    dest: "{{ node_config_directory }}/mariadb/config.json"
+    dest: "{{ node.config_directory }}/mariadb/config.json"

@@ -1,30 +1,30 @@
 [DEFAULT]
-debug = {{ ironic_logging_debug }}
-verbose = {{ ironic_logging_verbose }}
+debug = {{ ironic.logging_debug }}
+verbose = {{ ironic.logging_verbose }}
 
-admin_token = {{ keystone_admin_token }}
+admin_token = {{ keystone.admin_token }}
 
 [database]
-connection = mysql://{{ ironic_database_user }}:{{ ironic_database_password }}@{{ ironic_database_address }}/{{ ironic_database_name }}
+connection = mysql://{{ ironic.database_user }}:{{ ironic.database_password }}@{{ ironic.database_address }}/{{ ironic.database_name }}
 
 [keystone_authtoken]
-auth_uri = http://{{ kolla_internal_address }}:{{ keystone_public_port }}
-auth_url = http://{{ kolla_internal_address }}:{{ keystone_admin_port }}
+auth_uri = http://{{ kolla.internal_address }}:{{ keystone.public_port }}
+auth_url = http://{{ kolla.internal_address }}:{{ keystone.admin_port }}
 auth_plugin = password
 project_domain_id = default
 user_domain_id = default
 project_name = service
-username = {{ ironic_keystone_user }}
-password = {{ ironic_keystone_password }}
+username = {{ ironic.keystone_user }}
+password = {{ ironic.keystone_password }}
 
 [glance]
-glance_host = {{ kolla_internal_address }}
+glance_host = {{ kolla.internal_address }}
 
 [neutron]
-url = http://{{ kolla_internal_address }}:{{ neutron_server_port }}
+url = http://{{ kolla.internal_address }}:{{ neutron.server_port }}
 
 [oslo_messaging_rabbit]
-rabbit_host = {{ kolla_internal_address }}
-rabbit_userid = {{ rabbitmq_user }}
-rabbit_password = {{ rabbitmq_password }}
+rabbit_host = {{ kolla.internal_address }}
+rabbit_userid = {{ rabbitmq.user }}
+rabbit_password = {{ rabbitmq.password }}
 rabbit_ha_queues = true

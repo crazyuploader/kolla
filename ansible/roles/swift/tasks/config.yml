@@ -9,10 +9,10 @@
       - "/etc/kolla/config/global.conf"
       - "/etc/kolla/config/swift/swift.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/swift.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/swift.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/swift.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/swift.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/swift.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/swift.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/swift.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/swift.conf"
 
 - include: ../../config.yml
   vars:
@@ -22,16 +22,16 @@
       - "/etc/kolla/config/global.conf"
       - "/etc/kolla/config/swift/proxy-server.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/proxy-server.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/proxy-server.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/proxy-server.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/proxy-server.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/proxy-server.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/proxy-server.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/proxy-server.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/proxy-server.conf"
   when: inventory_hostname in groups['swift-proxy-server']
 
 - name: Copying over swift-proxy-server JSON configuration file
   template:
     src: "swift-proxy-server.json.j2"
-    dest: "{{ node_config_directory }}/swift-proxy-server/config.json"
+    dest: "{{ node.config_directory }}/swift-proxy-server/config.json"
   when: inventory_hostname in groups['swift-proxy-server']
 
 - include: ../../config.yml
@@ -42,16 +42,16 @@
       - "/etc/kolla/config/global.conf"
       - "/etc/kolla/config/swift/account-server.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/account-server.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/account-server.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/account-server.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/account-server.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/account-server.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/account-server.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/account-server.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/account-server.conf"
   when: inventory_hostname in groups['swift-account-server']
 
 - name: Copying over swift-account-server JSON configuration file
   template:
     src: "swift-account-server.json.j2"
-    dest: "{{ node_config_directory }}/swift-account-server/config.json"
+    dest: "{{ node.config_directory }}/swift-account-server/config.json"
   when: inventory_hostname in groups['swift-account-server']
 
 - include: ../../config.yml
@@ -62,16 +62,16 @@
       - "/etc/kolla/config/global.conf"
       - "/etc/kolla/config/swift/account-auditor.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/account-auditor.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/account-auditor.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/account-auditor.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/account-auditor.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/account-auditor.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/account-auditor.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/account-auditor.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/account-auditor.conf"
   when: inventory_hostname in groups['swift-account-server']
 
 - name: Copying over swift-account-auditor JSON configuration file
   template:
     src: "swift-account-auditor.json.j2"
-    dest: "{{ node_config_directory }}/swift-account-auditor/config.json"
+    dest: "{{ node.config_directory }}/swift-account-auditor/config.json"
   when: inventory_hostname in groups['swift-account-server']
 
 - include: ../../config.yml
@@ -82,16 +82,16 @@
       - "/etc/kolla/config/global.conf"
       - "/etc/kolla/config/swift/account-replicator.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/account-replicator.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/account-replicator.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/account-replicator.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/account-replicator.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/account-replicator.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/account-replicator.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/account-replicator.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/account-replicator.conf"
   when: inventory_hostname in groups['swift-account-server']
 
 - name: Copying over swift-account-replicator JSON configuration file
   template:
     src: "swift-account-replicator.json.j2"
-    dest: "{{ node_config_directory }}/swift-account-replicator/config.json"
+    dest: "{{ node.config_directory }}/swift-account-replicator/config.json"
   when: inventory_hostname in groups['swift-account-server']
 
 - include: ../../config.yml
@@ -102,16 +102,16 @@
       - "/etc/kolla/config/global.conf"
       - "/etc/kolla/config/swift/account-reaper.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/account-reaper.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/account-reaper.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/account-reaper.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/account-reaper.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/account-reaper.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/account-reaper.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/account-reaper.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/account-reaper.conf"
   when: inventory_hostname in groups['swift-account-server']
 
 - name: Copying over swift-account-reaper JSON configuration file
   template:
     src: "swift-account-reaper.j2"
-    dest: "{{ node_config_directory }}/swift-account-reaper/config.json"
+    dest: "{{ node.config_directory }}/swift-account-reaper/config.json"
   when: inventory_hostname in groups['swift-account-server']
 
 - include: ../../config.yml
@@ -122,16 +122,16 @@
       - "/etc/kolla/config/global.conf"
       - "/etc/kolla/config/swift/container-server.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/container-server.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/container-server.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/container-server.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/container-server.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/container-server.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/container-server.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/container-server.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/container-server.conf"
   when: inventory_hostname in groups['swift-container-server']
 
 - name: Copying over swift-container-server JSON configuration file
   template:
     src: "swift-container-server.json.j2"
-    dest: "{{ node_config_directory }}/swift-container-server/config.json"
+    dest: "{{ node.config_directory }}/swift-container-server/config.json"
   when: inventory_hostname in groups['swift-container-server']
 
 - include: ../../config.yml
@@ -142,16 +142,16 @@
       - "/etc/kolla/config/global.conf"
       - "/etc/kolla/config/swift/container-auditor.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/container-auditor.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/container-auditor.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/container-auditor.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/container-auditor.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/container-auditor.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/container-auditor.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/container-auditor.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/container-auditor.conf"
   when: inventory_hostname in groups['swift-container-server']
 
 - name: Copying over swift-container-auditor JSON configuration file
   template:
     src: "swift-container-auditor.json.j2"
-    dest: "{{ node_config_directory }}/swift-container-auditor/config.json"
+    dest: "{{ node.config_directory }}/swift-container-auditor/config.json"
   when: inventory_hostname in groups['swift-container-server']
 
 - include: ../../config.yml
@@ -162,16 +162,16 @@
       - "/etc/kolla/config/global.conf"
       - "/etc/kolla/config/swift/container-replicator.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/container-replicator.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/container-replicator.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/container-replicator.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/container-replicator.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/container-replicator.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/container-replicator.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/container-replicator.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/container-replicator.conf"
   when: inventory_hostname in groups['swift-container-server']
 
 - name: Copying over swift-container-replicator JSON configuration file
   template:
     src: "swift-container-replicator.json.j2"
-    dest: "{{ node_config_directory }}/swift-container-replicator/config.json"
+    dest: "{{ node.config_directory }}/swift-container-replicator/config.json"
   when: inventory_hostname in groups['swift-container-server']
 
 - include: ../../config.yml
@@ -182,16 +182,16 @@
       - "/etc/kolla/config/global.conf"
       - "/etc/kolla/config/swift/container-updater.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/container-updater.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/container-updater.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/container-updater.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/container-updater.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/container-updater.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/container-updater.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/container-updater.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/container-updater.conf"
   when: inventory_hostname in groups['swift-container-server']
 
 - name: Copying over swift-container-updater JSON configuration file
   template:
     src: "swift-container-updater.json.j2"
-    dest: "{{ node_config_directory }}/swift-container-updater/config.json"
+    dest: "{{ node.config_directory }}/swift-container-updater/config.json"
   when: inventory_hostname in groups['swift-container-server']
 
 - include: ../../config.yml
@@ -202,16 +202,16 @@
       - "/etc/kolla/config/global.conf"
       - "/etc/kolla/config/swift/object-server.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/object-server.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/object-server.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/object-server.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/object-server.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/object-server.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/object-server.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/object-server.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/object-server.conf"
   when: inventory_hostname in groups['swift-object-server']
 
 - name: Copying over swift-object-server JSON configuration file
   template:
     src: "swift-object-server.json.j2"
-    dest: "{{ node_config_directory }}/swift-object-server/config.json"
+    dest: "{{ node.config_directory }}/swift-object-server/config.json"
   when: inventory_hostname in groups['swift-object-server']
 
 - include: ../../config.yml
@@ -222,16 +222,16 @@
       - "/etc/kolla/config/global.conf"
       - "/etc/kolla/config/swift/object-auditor.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/object-auditor.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/object-auditor.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/object-auditor.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/object-auditor.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/object-auditor.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/object-auditor.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/object-auditor.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/object-auditor.conf"
   when: inventory_hostname in groups['swift-object-server']
 
 - name: Copying over swift-object-auditor JSON configuration file
   template:
     src: "swift-object-auditor.json.j2"
-    dest: "{{ node_config_directory }}/swift-object-auditor/config.json"
+    dest: "{{ node.config_directory }}/swift-object-auditor/config.json"
   when: inventory_hostname in groups['swift-object-server']
 
 - include: ../../config.yml
@@ -242,16 +242,16 @@
       - "/etc/kolla/config/global.conf"
       - "/etc/kolla/config/swift/object-replicator.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/object-replicator.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/object-replicator.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/object-replicator.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/object-replicator.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/object-replicator.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/object-replicator.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/object-replicator.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/object-replicator.conf"
   when: inventory_hostname in groups['swift-object-server']
 
 - name: Copying over swift-object-replicator JSON configuration file
   template:
     src: "swift-object-replicator.json.j2"
-    dest: "{{ node_config_directory }}/swift-object-replicator/config.json"
+    dest: "{{ node.config_directory }}/swift-object-replicator/config.json"
   when: inventory_hostname in groups['swift-object-server']
 
 - include: ../../config.yml
@@ -262,16 +262,16 @@
       - "/etc/kolla/config/global.conf"
       - "/etc/kolla/config/swift/object-updater.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/object-updater.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/object-updater.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/object-updater.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/object-updater.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/object-updater.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/object-updater.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/object-updater.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/object-updater.conf"
   when: inventory_hostname in groups['swift-object-server']
 
 - name: Copying over swift-object-updater JSON configuration file
   template:
     src: "swift-object-updater.json.j2"
-    dest: "{{ node_config_directory }}/swift-object-updater/config.json"
+    dest: "{{ node.config_directory }}/swift-object-updater/config.json"
   when: inventory_hostname in groups['swift-object-server']
 
 - include: ../../config.yml
@@ -282,16 +282,16 @@
       - "/etc/kolla/config/global.conf"
       - "/etc/kolla/config/swift/object-expirer.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/{{ service_name }}/object-expirer.conf_minimal"
-      - "{{ node_templates_directory }}/{{ service_name }}/object-expirer.conf_global"
-      - "{{ node_templates_directory }}/{{ service_name }}/object-expirer.conf_augment"
-    config_dest: "{{ node_config_directory }}/{{ service_name }}/object-expirer.conf"
+      - "{{ node.templates_directory }}/{{ service_name }}/object-expirer.conf_minimal"
+      - "{{ node.templates_directory }}/{{ service_name }}/object-expirer.conf_global"
+      - "{{ node.templates_directory }}/{{ service_name }}/object-expirer.conf_augment"
+    config_dest: "{{ node.config_directory }}/{{ service_name }}/object-expirer.conf"
   when: inventory_hostname in groups['swift-object-server']
 
 - name: Copying over swift-object-expirer JSON configuration file
   template:
     src: "swift-object-expirer.json.j2"
-    dest: "{{ node_config_directory }}/swift-object-expirer/config.json"
+    dest: "{{ node.config_directory }}/swift-object-expirer/config.json"
   when: inventory_hostname in groups['swift-object-server']
 
 - name: Copying over Swift ring files
@@ -301,19 +301,19 @@
     backup: yes
   with_items:
     - { src: "/etc/kolla/config/swift/object.ring.gz",
-        dest: "{{ node_config_directory }}/swift/object.ring.gz" }
+        dest: "{{ node.config_directory }}/swift/object.ring.gz" }
     - { src: "/etc/kolla/config/swift/container.ring.gz",
-        dest: "{{ node_config_directory }}/swift/container.ring.gz" }
+        dest: "{{ node.config_directory }}/swift/container.ring.gz" }
     - { src: "/etc/kolla/config/swift/account.ring.gz",
-        dest: "{{ node_config_directory }}/swift/account.ring.gz" }
+        dest: "{{ node.config_directory }}/swift/account.ring.gz" }
 
 - name: Ensuring swift-rsyncd config directory exists
   file:
-    path: "{{ node_config_directory }}/swift-rsyncd/"
+    path: "{{ node.config_directory }}/swift-rsyncd/"
     state: "directory"
     recurse: "yes"
 
 - name: Copying over swift-rsyncd config(s)
   template:
     src: "rsyncd.conf.j2"
-    dest: "{{ node_config_directory }}/swift-rsyncd/rsyncd.conf"
+    dest: "{{ node.config_directory }}/swift-rsyncd/rsyncd.conf"

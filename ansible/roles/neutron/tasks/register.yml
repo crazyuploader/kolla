@@ -5,13 +5,13 @@
     -a "service_name=neutron
         service_type=network
         description='Openstack Networking'
-        endpoint_region={{ openstack_region_name }}
-        admin_url='http://{{ kolla_internal_address }}:{{ neutron_server_port }}'
-        internal_url='http://{{ kolla_internal_address }}:{{ neutron_server_port }}'
-        public_url='http://{{ kolla_external_address }}:{{ neutron_server_port }}'
-        region_name={{ openstack_region_name }}
-        auth={{ '{{ openstack_neutron_auth }}' }}"
-    -e "{'openstack_neutron_auth':{{ openstack_neutron_auth }}}"
+        endpoint_region={{ openstack.region_name }}
+        admin_url='http://{{ kolla.internal_address }}:{{ neutron.server_port }}'
+        internal_url='http://{{ kolla.internal_address }}:{{ neutron.server_port }}'
+        public_url='http://{{ kolla.external_address }}:{{ neutron.server_port }}'
+        region_name={{ openstack.region_name }}
+        auth={{ '{{ neutron.openstack_auth }}' }}"
+    -e "{'neutron.openstack_auth':{{ neutron.openstack_auth }}}"
   register: neutron_endpoint
   changed_when: "{{ neutron_endpoint.stdout.find('localhost | SUCCESS => ') != -1 and (neutron_endpoint.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed }}"
   until: neutron_endpoint.stdout.split()[2] == 'SUCCESS'
@@ -24,11 +24,11 @@
     -m kolla_keystone_user
     -a "project=service
         user=neutron
-        password={{ neutron_keystone_password }}
+        password={{ neutron.keystone_password }}
         role=admin
-        region_name={{ openstack_region_name }}
-        auth={{ '{{ openstack_neutron_auth }}' }}"
-    -e "{'openstack_neutron_auth':{{ openstack_neutron_auth }}}"
+        region_name={{ openstack.region_name }}
+        auth={{ '{{ neutron.openstack_auth }}' }}"
+    -e "{'neutron.openstack_auth':{{ neutron.openstack_auth }}}"
   register: neutron_user
   changed_when: "{{ neutron_user.stdout.find('localhost | SUCCESS => ') != -1 and (neutron_user.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed }}"
   until: neutron_user.stdout.split()[2] == 'SUCCESS'

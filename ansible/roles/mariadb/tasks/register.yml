@@ -2,10 +2,10 @@
 - name: Creating haproxy mysql user
   command: docker exec -t kolla_ansible /usr/bin/ansible localhost
     -m mysql_user
-    -a "login_host='{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}'
-        login_port='{{ mariadb_port }}'
-        login_user='{{ database_user }}'
-        login_password='{{ database_password }}'
+    -a "login_host='{{ hostvars[inventory_hostname]['ansible_' + network.api_interface]['ipv4']['address'] }}'
+        login_port='{{ mariadb.port }}'
+        login_user='{{ database.user }}'
+        login_password='{{ database.password }}'
         name='haproxy'
         password=''
         host='%'"
