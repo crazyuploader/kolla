@@ -1,6 +1,6 @@
 [DEFAULT]
 bind_ip = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
-bind_port = {{ swift_proxy_server_port }}
+bind_port = {{ network.swift_proxy_server_port }}
 
 log_name = {{ service_name }}
 log_facility = LOG_LOCAL0
@@ -16,7 +16,7 @@ account_autocreate = true
 
 [filter:cache]
 use = egg:swift#memcache
-memcache_servers = {% for host in groups['swift-proxy-server'] %}{{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ memcached_port }}{% if not loop.last %},{% endif %}{% endfor %}
+memcache_servers = {% for host in groups['swift-proxy-server'] %}{{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.memcached_port }}{% if not loop.last %},{% endif %}{% endfor %}
 
 [filter:catch_errors]
 use = egg:swift#catch_errors
@@ -29,8 +29,8 @@ use = egg:swift#proxy_logging
 
 [filter:authtoken]
 paste.filter_factory = keystonemiddleware.auth_token:filter_factory
-auth_uri = http://{{ kolla_internal_address }}:{{ keystone_public_port }}
-auth_url = http://{{ kolla_internal_address }}:{{ keystone_admin_port }}
+auth_uri = http://{{ kolla.internal_address }}:{{ network.keystone_public_port }}
+auth_url = http://{{ kolla.internal_address }}:{{ network.keystone_admin_port }}
 auth_plugin = password
 project_domain_id = default
 user_domain_id = default

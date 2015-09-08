@@ -10,13 +10,13 @@ api_paste_config = /etc/nova/api-paste.ini
 state_path = /var/lib/nova
 
 osapi_compute_listen = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
-osapi_compute_listen_port = {{ nova_api_port }}
+osapi_compute_listen_port = {{ network.nova_api_port }}
 
 metadata_listen = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
-metadata_listen_port = {{ nova_metadata_port }}
+metadata_listen_port = {{ network.nova_metadata_port }}
 
 ec2_listen = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
-ec2_listen_port = {{ nova_api_ec2_port }}
+ec2_listen_port = {{ network.nova_api_ec2_port }}
 
 notification_driver = noop
 
@@ -39,13 +39,13 @@ vncserver_listen = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['
 vncserver_proxyclient_address = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
 
 novncproxy_host = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
-novncproxy_port = {{ nova_novncproxy_port }}
+novncproxy_port = {{ network.nova_novncproxy_port }}
 
 {% if inventory_hostname in groups['compute'] %}
-novncproxy_base_url = http://{{ kolla_internal_address }}:{{ nova_novncproxy_port }}/vnc_auto.html
+novncproxy_base_url = http://{{ kolla.internal_address }}:{{ network.nova_novncproxy_port }}/vnc_auto.html
 {% endif %}
 
-{% if enable_ironic | bool %}
+{% if openstack.enable_ironic | bool %}
 compute_driver = nova.virt.ironic.IronicDriver
 scheduler_host_manager = nova.scheduler.ironic_host_manager.IronicHostManager
 ram_allocation_ratio = 1.0
@@ -56,19 +56,19 @@ scheduler_use_baremetal_filters = True
 compute_driver = libvirt.LibvirtDriver
 {% endif %}
 
-{% if enable_ironic == 'yes' %}
+{% if openstack.enable_ironic == 'yes' %}
 [ironic]
 #(TODO) remember to update this once discoverd is replaced by inspector
-admin_username = {{ ironic_keystone_user }}
+admin_username = {{ ironic.keystone_user }}
 admin_password = {{ ironic_keystone_password }}
-admin_url = {{ openstack_auth.auth_url }}
-admin_tenant_name = {{ openstack_auth.project_name }}
-api_endpoint = http://{{ kolla_internal_address }}:{{ ironic_api_port }}/v1
+admin_url = {{ openstack.auth.auth_url }}
+admin_tenant_name = {{ openstack.auth.project_name }}
+api_endpoint = http://{{ kolla.internal_address }}:{{ network.ironic_api_port }}/v1
 {% endif %}
 
 [oslo_messaging_rabbit]
-rabbit_host = {{ kolla_internal_address }}
-rabbit_userid = {{ rabbitmq_user }}
+rabbit_host = {{ kolla.internal_address }}
+rabbit_userid = {{ rabbitmq.user }}
 rabbit_password = {{ rabbitmq_password }}
 rabbit_ha_queues = true
 
@@ -76,19 +76,19 @@ rabbit_ha_queues = true
 lock_path = /var/lib/nova/tmp
 
 [glance]
-host = {{ kolla_internal_address }}
-port = {{ glance_api_port }}
+host = {{ kolla.internal_address }}
+port = {{ network.glance_api_port }}
 
 [cinder]
 catalog_info = volume:cinder:internalURL
 
 [neutron]
-url = http://{{ kolla_internal_address }}:{{ neutron_server_port }}
+url = http://{{ kolla.internal_address }}:{{ network.neutron_server_port }}
 auth_strategy = keystone
 metadata_proxy_shared_secret = {{ metadata_secret }}
 service_metadata_proxy = true
 
-auth_url = http://{{ kolla_internal_address }}:{{ keystone_admin_port }}
+auth_url = http://{{ kolla.internal_address }}:{{ network.keystone_admin_port }}
 auth_plugin = password
 project_domain_name = default
 user_domain_id = default
@@ -100,8 +100,8 @@ password = {{ neutron_keystone_password }}
 connection = mysql://{{ nova_database_user }}:{{ nova_database_password }}@{{ nova_database_address }}/{{ nova_database_name }}
 
 [keystone_authtoken]
-auth_uri = http://{{ kolla_internal_address }}:{{ keystone_public_port }}
-auth_url = http://{{ kolla_internal_address }}:{{ keystone_admin_port }}
+auth_uri = http://{{ kolla.internal_address }}:{{ network.keystone_public_port }}
+auth_url = http://{{ kolla.internal_address }}:{{ network.keystone_admin_port }}
 auth_plugin = password
 project_domain_id = default
 user_domain_id = default
@@ -109,7 +109,7 @@ project_name = service
 username = nova
 password = {{ nova_keystone_password }}
 
-{% if enable_ceph | bool %}
+{% if openstack.enable_ceph | bool %}
 [libvirt]
 images_type = rbd
 images_rbd_pool = vms

@@ -9,19 +9,19 @@
       - "/etc/kolla/config/messaging.conf"
       - "/etc/kolla/config/keystone.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/keystone/keystone.conf_minimal"
-      - "{{ node_templates_directory }}/keystone/keystone.conf_global"
-      - "{{ node_templates_directory }}/keystone/keystone.conf_database"
-      - "{{ node_templates_directory }}/keystone/keystone.conf_messaging"
-      - "{{ node_templates_directory }}/keystone/keystone.conf_augment"
-    config_dest: "{{ node_config_directory }}/keystone/keystone.conf"
+      - "{{ node.templates_directory }}/keystone/keystone.conf_minimal"
+      - "{{ node.templates_directory }}/keystone/keystone.conf_global"
+      - "{{ node.templates_directory }}/keystone/keystone.conf_database"
+      - "{{ node.templates_directory }}/keystone/keystone.conf_messaging"
+      - "{{ node.templates_directory }}/keystone/keystone.conf_augment"
+    config_dest: "{{ node.config_directory }}/keystone/keystone.conf"
 
 - name: Copying over Keystone JSON configuration file
   template:
     src: "roles/keystone/templates/keystone.json.j2"
-    dest: "{{ node_config_directory }}/keystone/config.json"
+    dest: "{{ node.config_directory }}/keystone/config.json"
 
 - name: Copying over config(s)
   template:
     src: "wsgi-keystone.conf.j2"
-    dest: "{{ node_config_directory }}/keystone/wsgi-keystone.conf"
+    dest: "{{ node.config_directory }}/keystone/wsgi-keystone.conf"

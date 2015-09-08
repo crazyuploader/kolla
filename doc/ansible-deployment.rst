@@ -48,7 +48,7 @@ added to your "api\_interface" as specified in the globals.yml
 
 ::
 
-    kolla_external_address: "openstack.example.com"
+    kolla.external_address: "openstack.example.com"
     kolla_internal_address: "10.10.10.254"
 
 The "network\_interface" variable is the interface that we bind all our

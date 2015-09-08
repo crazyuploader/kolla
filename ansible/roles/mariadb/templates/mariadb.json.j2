@@ -1,4 +1,4 @@
-{% set mysql_dir = 'mysql/conf.d' if kolla_base_distro in ['ubuntu', 'debian'] else 'my.cnf.d' %}
+{% set mysql_dir = 'mysql/conf.d' if kolla.base_distro in ['ubuntu', 'debian'] else 'my.cnf.d' %}
 {
     "command": "/usr/bin/mysqld_safe",
     "config_files": [

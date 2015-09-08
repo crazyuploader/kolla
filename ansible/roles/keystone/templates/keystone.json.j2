@@ -1,5 +1,5 @@
-{% set keystone_cmd = 'apache2' if kolla_base_distro in ['ubuntu', 'debian'] else 'httpd' %}
-{% set keystone_dir = 'apache2/conf-enabled' if kolla_base_distro in ['ubuntu', 'debian'] else 'httpd/conf.d' %}
+{% set keystone_cmd = 'apache2' if kolla.base_distro in ['ubuntu', 'debian'] else 'httpd' %}
+{% set keystone_dir = 'apache2/conf-enabled' if kolla.base_distro in ['ubuntu', 'debian'] else 'httpd/conf.d' %}
 {
     "command": "/usr/sbin/{{ keystone_cmd }}",
     "config_files": [

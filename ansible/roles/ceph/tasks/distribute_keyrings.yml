@@ -14,7 +14,7 @@
 - name: Pushing Ceph keyring for OSDs
   bslurp:
     src: "{{ item.content }}"
-    dest: "{{ node_config_directory }}/ceph-osd/{{ item.filename }}"
+    dest: "{{ node.config_directory }}/ceph-osd/{{ item.filename }}"
     mode: 0600
     sha1: "{{ item.sha1 }}"
   with_items:
@@ -24,7 +24,7 @@
 - name: Pushing Ceph keyrings for Mons
   bslurp:
     src: "{{ item.content }}"
-    dest: "{{ node_config_directory }}/ceph-mon/{{ item.filename }}"
+    dest: "{{ node.config_directory }}/ceph-mon/{{ item.filename }}"
     mode: 0600
     sha1: "{{ item.sha1 }}"
   with_items:

@@ -1,14 +1,14 @@
 ---
 - name: Ensuring config directory exists
   file:
-    path: "{{ node_config_directory }}/glance-api"
+    path: "{{ node.config_directory }}/glance-api"
     state: "directory"
   when: inventory_hostname in groups['glance-api']
 
 - name: Copying over config(s)
   template:
     src: roles/ceph/templates/ceph.conf.j2
-    dest: "{{ node_config_directory }}/glance-api/ceph.conf"
+    dest: "{{ node.config_directory }}/glance-api/ceph.conf"
   when: inventory_hostname in groups['glance-api']
 
 # TODO(SamYaple): Improve failed_when and changed_when tests
@@ -30,6 +30,6 @@
 - name: Pushing cephx keyring
   copy:
     content: "{{ cephx_key.stdout }}\n\r"
-    dest: "{{ node_config_directory }}/glance-api/ceph.client.glance.keyring"
+    dest: "{{ node.config_directory }}/glance-api/ceph.client.glance.keyring"
     mode: "0600"
   when: inventory_hostname in groups['glance-api']

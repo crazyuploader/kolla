@@ -9,17 +9,17 @@
       - "/etc/kolla/config/heat.conf"
       - "/etc/kolla/config/heat/heat-engine.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/heat-engine/heat.conf_minimal"
-      - "{{ node_templates_directory }}/heat-engine/heat.conf_global"
-      - "{{ node_templates_directory }}/heat-engine/heat.conf_database"
-      - "{{ node_templates_directory }}/heat-engine/heat.conf_augment"
-      - "{{ node_templates_directory }}/heat-engine/heat-engine.conf_augment"
-    config_dest: "{{ node_config_directory }}/heat-engine/heat.conf"
+      - "{{ node.templates_directory }}/heat-engine/heat.conf_minimal"
+      - "{{ node.templates_directory }}/heat-engine/heat.conf_global"
+      - "{{ node.templates_directory }}/heat-engine/heat.conf_database"
+      - "{{ node.templates_directory }}/heat-engine/heat.conf_augment"
+      - "{{ node.templates_directory }}/heat-engine/heat-engine.conf_augment"
+    config_dest: "{{ node.config_directory }}/heat-engine/heat.conf"
 
 - name: Copying Heat Engine JSON configuration file
   template:
     src: "roles/heat/templates/heat-engine.json.j2"
-    dest: "{{ node_config_directory }}/heat-engine/config.json"
+    dest: "{{ node.config_directory }}/heat-engine/config.json"
 
 - include: ../../config.yml
   vars:
@@ -32,18 +32,18 @@
       - "/etc/kolla/config/heat.conf"
       - "/etc/kolla/config/heat/heat-api.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/heat-api/heat.conf_minimal"
-      - "{{ node_templates_directory }}/heat-api/heat.conf_global"
-      - "{{ node_templates_directory }}/heat-api/heat.conf_database"
-      - "{{ node_templates_directory }}/heat-api/heat.conf_messaging"
-      - "{{ node_templates_directory }}/heat-api/heat.conf_augment"
-      - "{{ node_templates_directory }}/heat-api/heat-api.conf_augment"
-    config_dest: "{{ node_config_directory }}/heat-api/heat.conf"
+      - "{{ node.templates_directory }}/heat-api/heat.conf_minimal"
+      - "{{ node.templates_directory }}/heat-api/heat.conf_global"
+      - "{{ node.templates_directory }}/heat-api/heat.conf_database"
+      - "{{ node.templates_directory }}/heat-api/heat.conf_messaging"
+      - "{{ node.templates_directory }}/heat-api/heat.conf_augment"
+      - "{{ node.templates_directory }}/heat-api/heat-api.conf_augment"
+    config_dest: "{{ node.config_directory }}/heat-api/heat.conf"
 
 - name: Copying Heat API JSON configuration file
   template:
     src: "roles/heat/templates/heat-api.json.j2"
-    dest: "{{ node_config_directory }}/heat-api/config.json"
+    dest: "{{ node.config_directory }}/heat-api/config.json"
 
 - include: ../../config.yml
   vars:
@@ -56,15 +56,15 @@
       - "/etc/kolla/config/heat.conf"
       - "/etc/kolla/config/heat/heat-api-cfn.conf"
     config_template_dest:
-      - "{{ node_templates_directory }}/heat-api-cfn/heat.conf_minimal"
-      - "{{ node_templates_directory }}/heat-api-cfn/heat.conf_global"
-      - "{{ node_templates_directory }}/heat-api-cfn/heat.conf_database"
-      - "{{ node_templates_directory }}/heat-api-cfn/heat.conf_messaging"
-      - "{{ node_templates_directory }}/heat-api-cfn/heat.conf_augment"
-      - "{{ node_templates_directory }}/heat-api-cfn/heat-api-cfn.conf_augment"
-    config_dest: "{{ node_config_directory }}/heat-api-cfn/heat.conf"
+      - "{{ node.templates_directory }}/heat-api-cfn/heat.conf_minimal"
+      - "{{ node.templates_directory }}/heat-api-cfn/heat.conf_global"
+      - "{{ node.templates_directory }}/heat-api-cfn/heat.conf_database"
+      - "{{ node.templates_directory }}/heat-api-cfn/heat.conf_messaging"
+      - "{{ node.templates_directory }}/heat-api-cfn/heat.conf_augment"
+      - "{{ node.templates_directory }}/heat-api-cfn/heat-api-cfn.conf_augment"
+    config_dest: "{{ node.config_directory }}/heat-api-cfn/heat.conf"
 
 - name: Copying Heat-api-cfn JSON configuration file
   template:
     src: "roles/heat/templates/heat-api-cfn.json.j2"
-    dest: "{{ node_config_directory }}/heat-api-cfn/config.json"
+    dest: "{{ node.config_directory }}/heat-api-cfn/config.json"

@@ -2,8 +2,8 @@
 - name: Creating Nova database
   command: docker exec -t kolla_ansible /usr/bin/ansible localhost
     -m mysql_db
-    -a "login_host='{{ database_address }}'
-        login_user='{{ database_user }}'
+    -a "login_host='{{ database.address }}'
+        login_user='{{ database.user }}'
         login_password='{{ database_password }}'
         name='{{ nova_database_name }}'"
   register: database
@@ -14,8 +14,8 @@
 - name: Creating Nova database user and setting permissions
   command: docker exec -t kolla_ansible /usr/bin/ansible localhost
     -m mysql_user
-    -a "login_host='{{ database_address }}'
-        login_user='{{ database_user }}'
+    -a "login_host='{{ database.address }}'
+        login_user='{{ database.user }}'
         login_password='{{ database_password }}'
         name='{{ nova_database_name }}'
         password='{{ nova_database_password }}'
@@ -31,14 +31,14 @@
   docker:
     docker_api_version: "{{ docker_api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
     password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: nova_data
     image: "{{ nova_data_image_full }}"
     volumes:
@@ -50,19 +50,19 @@
     detach: False
     docker_api_version: "{{ docker_api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
+    pull: "{{ docker.pull_policy }}"
     restart_policy: "no"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
     password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: bootstrap_nova
     image: "{{ nova_api_image_full }}"
-    volumes: "{{ node_config_directory }}/nova-api/:/opt/kolla/config_files/:ro"
+    volumes: "{{ node.config_directory }}/nova-api/:/opt/kolla/config_files/:ro"
     env:
       KOLLA_BOOTSTRAP:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   run_once: True
   when: database.stdout.find('localhost | SUCCESS => ') != -1 and (database.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed
 

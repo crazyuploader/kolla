@@ -1,57 +1,57 @@
 ---
 - hosts: [ceph-mon, ceph-osd]
   roles:
-    - { role: ceph, tags: ceph, when: enable_ceph | bool }
+    - { role: ceph, tags: ceph, when: openstack.enable_ceph | bool }
 
 - hosts: [haproxy, mariadb, rabbitmq, cinder-api, glance-api, keystone, nova-api, neutron-server, swift-proxy-server]
   roles:
-    - { role: haproxy, tags: haproxy, when: enable_haproxy | bool }
+    - { role: haproxy, tags: haproxy, when: openstack.openstack.enable_haproxy | bool }
 
 - hosts: mariadb
   roles:
-    - { role: mariadb, tags: mariadb, when: enable_mariadb | bool }
+    - { role: mariadb, tags: mariadb, when: openstack.openstack.enable_mariadb | bool }
 
 - hosts: rabbitmq
   serial: 1
   roles:
-    - { role: rabbitmq, tags: rabbitmq, when: enable_rabbitmq | bool }
+    - { role: rabbitmq, tags: rabbitmq, when: openstack.openstack.enable_rabbitmq | bool }
 
 - hosts: keystone
   roles:
-    - { role: keystone, tags: keystone, when: enable_keystone | bool }
+    - { role: keystone, tags: keystone, when: openstack.openstack.enable_keystone | bool }
 
 - hosts: [swift-proxy-server, swift-account-server, swift-object-server, swift-container-server ]
   roles:
-    - { role: swift, tags: swift, when: enable_swift | bool }
+    - { role: swift, tags: swift, when: openstack.enable_swift | bool }
 
 - hosts: [glance-api, glance-registry, ceph-mon]
   roles:
-    - { role: glance, tags: glance, when: enable_glance | bool }
+    - { role: glance, tags: glance, when: openstack.openstack.enable_glance | bool }
 
 - hosts: [nova-api, nova-conductor, nova-consoleauth, nova-novncproxy, nova-scheduler, compute, ceph-mon]
   roles:
-    - { role: nova, tags: nova, when: enable_nova | bool }
+    - { role: nova, tags: nova, when: openstack.openstack.enable_nova | bool }
 
 - hosts: [neutron-server, neutron-agents, compute]
   roles:
-    - { role: neutron, tags: neutron, when: enable_neutron | bool }
+    - { role: neutron, tags: neutron, when: openstack.openstack.enable_neutron | bool }
 
 - hosts: [cinder-api, cinder-backup, cinder-scheduler, cinder-volume, ceph-mon]
   roles:
-    - { role: cinder, tags: cinder, when: enable_cinder | bool }
+    - { role: cinder, tags: cinder, when: openstack.enable_cinder | bool }
 
 - hosts: [heat-api, heat-api-cfn, heat-engine]
   roles:
-    - { role: heat, tags: heat, when: enable_heat | bool }
+    - { role: heat, tags: heat, when: openstack.enable_heat | bool }
 
 - hosts: horizon
   roles:
-    - { role: horizon, tags: horizon, when: enable_horizon | bool }
+    - { role: horizon, tags: horizon, when: openstack.enable_horizon | bool }
 
 - hosts: [murano-api, murano-engine]
   roles:
-    - { role: murano, tags: murano, when: enable_murano | bool }
+    - { role: murano, tags: murano, when: openstack.enable_murano | bool }
 
 - hosts: [ironic-api, ironic-conductor, ironic-discoverd, ironic-pxe]
   roles:
-    - {role: ironic, tags: ironic, when: enable_ironic | bool }
+    - {role: ironic, tags: ironic, when: openstack.enable_ironic | bool }

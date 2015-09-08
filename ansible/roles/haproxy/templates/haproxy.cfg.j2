@@ -14,138 +14,138 @@ defaults
   timeout server 1m
   timeout check 10s
 
-listen stats {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}:{{ haproxy_stats_port }}
+listen stats {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.haproxy_stats_port }}
    mode http
    stats enable
    stats uri /
    stats refresh 15s
    stats realm Haproxy\ Stats
-   stats auth {{ haproxy_user }}:{{ haproxy_password }}
+   stats auth {{ haproxy.user }}:{{ haproxy_password }}
 
-{% if enable_mariadb | bool %}
+{% if openstack.openstack.enable_mariadb | bool %}
 listen mariadb
   mode tcp
   option tcpka
   option mysql-check user haproxy
-  bind {{ kolla_internal_address }}:{{ mariadb_port }}
+  bind {{ kolla.internal_address }}:{{ network.mariadb_port }}
 {% for host in groups['mariadb'] %}
-  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ mariadb_port }} check inter 2000 rise 2 fall 5 {% if not loop.first %}backup{% endif %}
+  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.mariadb_port }} check inter 2000 rise 2 fall 5 {% if not loop.first %}backup{% endif %}
 
 {% endfor %}
 {% endif %}
 
-{% if enable_rabbitmq | bool %}
+{% if openstack.openstack.enable_rabbitmq | bool %}
 listen rabbitmq
   mode tcp
   option tcpka
-  bind {{ kolla_internal_address }}:{{ rabbitmq_port }}
+  bind {{ kolla.internal_address }}:{{ network.rabbitmq_port }}
 {% for host in groups['rabbitmq'] %}
-  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ rabbitmq_port }} check inter 2000 rise 2 fall 5
+  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.rabbitmq_port }} check inter 2000 rise 2 fall 5
 {% endfor %}
 
 listen rabbitmq_management
-  bind {{ kolla_internal_address }}:{{ rabbitmq_management_port }}
+  bind {{ kolla.internal_address }}:{{ network.rabbitmq_management_port }}
 {% for host in groups['rabbitmq'] %}
-  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ rabbitmq_management_port }} check inter 2000 rise 2 fall 5
+  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.rabbitmq_management_port }} check inter 2000 rise 2 fall 5
 {% endfor %}
 {% endif %}
 
-{% if enable_keystone | bool %}
+{% if openstack.openstack.enable_keystone | bool %}
 listen keystone_public
-  bind {{ kolla_internal_address }}:{{ keystone_public_port }}
+  bind {{ kolla.internal_address }}:{{ network.keystone_public_port }}
 {% for host in groups['keystone'] %}
-  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ keystone_public_port }} check inter 2000 rise 2 fall 5
+  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.keystone_public_port }} check inter 2000 rise 2 fall 5
 {% endfor %}
 
 listen keystone_admin
-  bind {{ kolla_internal_address }}:{{ keystone_admin_port }}
+  bind {{ kolla.internal_address }}:{{ network.keystone_admin_port }}
 {% for host in groups['keystone'] %}
-  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ keystone_admin_port }} check inter 2000 rise 2 fall 5
+  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.keystone_admin_port }} check inter 2000 rise 2 fall 5
 {% endfor %}
 {% endif %}
 
-{% if enable_glance | bool %}
+{% if openstack.openstack.enable_glance | bool %}
 listen glance_registry
-  bind {{ kolla_internal_address }}:{{ glance_registry_port }}
+  bind {{ kolla.internal_address }}:{{ network.glance_registry_port }}
 {% for host in groups['glance'] %}
-  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ glance_registry_port }} check inter 2000 rise 2 fall 5
+  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.glance_registry_port }} check inter 2000 rise 2 fall 5
 {% endfor %}
 
 listen glance_api
-  bind {{ kolla_internal_address }}:{{ glance_api_port }}
+  bind {{ kolla.internal_address }}:{{ network.glance_api_port }}
 {% for host in groups['glance'] %}
-  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ glance_api_port }} check inter 2000 rise 2 fall 5
+  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.glance_api_port }} check inter 2000 rise 2 fall 5
 {% endfor %}
 {% endif %}
 
-{% if enable_nova | bool %}
+{% if openstack.openstack.enable_nova | bool %}
 listen nova_api
-  bind {{ kolla_internal_address }}:{{ nova_api_port }}
+  bind {{ kolla.internal_address }}:{{ network.nova_api_port }}
 {% for host in groups['nova-api'] %}
-  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ nova_api_port }} check inter 2000 rise 2 fall 5
+  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.nova_api_port }} check inter 2000 rise 2 fall 5
 {% endfor %}
 
 listen nova_api_ec2
-  bind {{ kolla_internal_address }}:{{ nova_api_ec2_port }}
+  bind {{ kolla.internal_address }}:{{ network.nova_api_ec2_port }}
 {% for host in groups['nova-api'] %}
-  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ nova_api_ec2_port }} check inter 2000 rise 2 fall 5
+  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.nova_api_ec2_port }} check inter 2000 rise 2 fall 5
 {% endfor %}
 
 listen nova_metadata
-  bind {{ kolla_internal_address }}:{{ nova_metadata_port }}
+  bind {{ kolla.internal_address }}:{{ network.nova_metadata_port }}
 {% for host in groups['nova-api'] %}
-  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ nova_metadata_port }} check inter 2000 rise 2 fall 5
+  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.nova_metadata_port }} check inter 2000 rise 2 fall 5
 {% endfor %}
 
 listen nova_novncproxy
-  bind {{ kolla_internal_address }}:{{ nova_novncproxy_port }}
+  bind {{ kolla.internal_address }}:{{ network.nova_novncproxy_port }}
 {% for host in groups['nova-novncproxy'] %}
-  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ nova_novncproxy_port }} check inter 2000 rise 2 fall 5
+  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.nova_novncproxy_port }} check inter 2000 rise 2 fall 5
 {% endfor %}
 {% endif %}
 
-{% if enable_neutron | bool %}
+{% if openstack.openstack.enable_neutron | bool %}
 listen neutron_server
-  bind {{ kolla_internal_address }}:{{ neutron_server_port }}
+  bind {{ kolla.internal_address }}:{{ network.neutron_server_port }}
 {% for host in groups['neutron-server'] %}
-  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ neutron_server_port }} check inter 2000 rise 2 fall 5
+  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.neutron_server_port }} check inter 2000 rise 2 fall 5
 {% endfor %}
 {% endif %}
 
-{% if enable_horizon | bool %}
+{% if openstack.enable_horizon | bool %}
 listen horizon
-  bind {{ kolla_internal_address }}:80
+  bind {{ kolla.internal_address }}:80
 {% for host in groups['horizon'] %}
   server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:80 check inter 2000 rise 2 fall 5
 {% endfor %}
 {% endif %}
 
-{% if enable_cinder | bool %}
+{% if openstack.enable_cinder | bool %}
 listen cinder_api
-  bind {{ kolla_internal_address }}:{{ cinder_api_port }}
+  bind {{ kolla.internal_address }}:{{ network.cinder_api_port }}
 {% for host in groups['cinder-api'] %}
-  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ cinder_api_port }} check inter 2000 rise 2 fall 5
+  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.cinder_api_port }} check inter 2000 rise 2 fall 5
 {% endfor %}
 {% endif %}
 
-{% if enable_heat | bool %}
+{% if openstack.enable_heat | bool %}
 listen heat_api
-  bind {{ kolla_internal_address }}:{{ heat_api_port }}
+  bind {{ kolla.internal_address }}:{{ network.heat_api_port }}
 {% for host in groups['heat-api'] %}
-  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ heat_api_port }} check inter 2000 rise 2 fall 5
+  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.heat_api_port }} check inter 2000 rise 2 fall 5
 {% endfor %}
 
 listen heat_api_cfn
-  bind {{ kolla_internal_address }}:{{ heat_api_cfn_port }}
+  bind {{ kolla.internal_address }}:{{ network.heat_api_cfn_port }}
 {% for host in groups['heat-api-cfn'] %}
-  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ heat_api_cfn_port }} check inter 2000 rise 2 fall 5
+  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.heat_api_cfn_port }} check inter 2000 rise 2 fall 5
 {% endfor %}
 {% endif %}
 
-{% if enable_ironic | bool %}
+{% if openstack.enable_ironic | bool %}
 listen ironic_api
-  bind {{ kolla_internal_address}}:{{ ironic_api_port }}
+  bind {{ kolla.internal_address}}:{{ network.ironic_api_port }}
 {% for host in groups['ironic-api'] %}
-  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ ironic_api_port }} check inter 2000 rise 2 fall 5
+  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ network.ironic_api_port }} check inter 2000 rise 2 fall 5
 {% endfor %}
 {% endif %}

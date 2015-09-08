@@ -3,16 +3,16 @@ verbose = true
 debug = true
 
 bind_host = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
-bind_port = {{ glance_api_port }}
+bind_port = {{ network.glance_api_port }}
 
 notification_driver = noop
 
-registry_host = {{ kolla_internal_address }}
+registry_host = {{ kolla.internal_address }}
 
 use_syslog = True
 syslog_log_facility = LOG_LOCAL0
 
-{% if enable_ceph | bool %}
+{% if openstack.enable_ceph | bool %}
 show_image_direct_url= True
 {% endif %}
 
@@ -20,8 +20,8 @@ show_image_direct_url= True
 connection = mysql://{{ glance_database_user }}:{{ glance_database_password }}@{{ glance_database_address }}/{{ glance_database_name }}
 
 [keystone_authtoken]
-auth_uri = http://{{ kolla_internal_address }}:{{ keystone_public_port }}
-auth_url = http://{{ kolla_internal_address }}:{{ keystone_admin_port }}
+auth_uri = http://{{ kolla.internal_address }}:{{ network.keystone_public_port }}
+auth_url = http://{{ kolla.internal_address }}:{{ network.keystone_admin_port }}
 auth_plugin = password
 project_domain_id = default
 user_domain_id = default
@@ -33,7 +33,7 @@ password = {{ glance_keystone_password }}
 flavor = keystone
 
 [glance_store]
-{% if enable_ceph | bool %}
+{% if openstack.enable_ceph | bool %}
 default_store = rbd
 stores = rbd
 rbd_store_user = glance

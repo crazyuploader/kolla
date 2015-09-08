@@ -7,7 +7,7 @@ use_syslog = True
 syslog_log_facility = LOG_LOCAL0
 
 bind_host = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
-bind_port = {{ neutron_server_port }}
+bind_port = {{ network.neutron_server_port }}
 
 #lock_path = /var/lock/neutron
 api_paste_config = /usr/share/neutron/api-paste.ini
@@ -25,11 +25,11 @@ core_plugin = ml2
 service_plugins = router
 
 [nova]
-auth_url = http://{{ kolla_internal_address }}:{{ keystone_admin_port }}
+auth_url = http://{{ kolla.internal_address }}:{{ network.keystone_admin_port }}
 auth_plugin = password
 project_domain_id = default
 user_domain_id = default
-region_name = {{ openstack_region_name }}
+region_name = {{ openstack.region_name }}
 project_name = service
 username = nova
 password = {{ nova_keystone_password }}
@@ -38,8 +38,8 @@ password = {{ nova_keystone_password }}
 lock_path = /var/lib/neutron/tmp
 
 [oslo_messaging_rabbit]
-rabbit_host = {{ kolla_internal_address }}
-rabbit_userid = {{ rabbitmq_user }}
+rabbit_host = {{ kolla.internal_address }}
+rabbit_userid = {{ rabbitmq.user }}
 rabbit_password = {{ rabbitmq_password }}
 rabbit_ha_queues = true
 
@@ -50,8 +50,8 @@ root_helper = sudo neutron-rootwrap /etc/neutron/rootwrap.conf
 connection = mysql://{{ neutron_database_user }}:{{ neutron_database_password }}@{{ neutron_database_address }}/{{ neutron_database_name }}
 
 [keystone_authtoken]
-auth_uri = http://{{ kolla_internal_address }}:{{ keystone_public_port }}
-auth_url = http://{{ kolla_internal_address }}:{{ keystone_admin_port }}
+auth_uri = http://{{ kolla.internal_address }}:{{ network.keystone_public_port }}
+auth_url = http://{{ kolla.internal_address }}:{{ network.keystone_admin_port }}
 auth_plugin = password
 project_domain_id = default
 user_domain_id = default

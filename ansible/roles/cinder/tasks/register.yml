@@ -5,11 +5,11 @@
     -a "service_name=cinder
         service_type=volume
         description='Openstack Block Storage'
-        endpoint_region={{ openstack_region_name }}
-        admin_url='http://{{ kolla_internal_address }}:{{ cinder_api_port }}/v2/%(tenant_id)s'
-        internal_url='http://{{ kolla_internal_address }}:{{ cinder_api_port }}/v2/%(tenant_id)s'
-        public_url='http://{{ kolla_external_address }}:{{ cinder_api_port }}/v2/%(tenant_id)s'
-        region_name={{ openstack_region_name }}
+        endpoint_region={{ openstack.region_name }}
+        admin_url='http://{{ kolla.internal_address }}:{{ network.cinder_api_port }}/v2/%(tenant_id)s'
+        internal_url='http://{{ kolla.internal_address }}:{{ network.cinder_api_port }}/v2/%(tenant_id)s'
+        public_url='http://{{ kolla.external_address }}:{{ network.cinder_api_port }}/v2/%(tenant_id)s'
+        region_name={{ openstack.region_name }}
         auth={{ '{{ openstack_cinder_auth }}' }}"
     -e  "{'openstack_cinder_auth':{{ openstack_cinder_auth }}}"
   register: cinder_endpoint
@@ -25,11 +25,11 @@
     -a "service_name=cinderv2
         service_type=volumev2
         description='Openstack Block Storage'
-        endpoint_region={{ openstack_region_name }}
-        admin_url='http://{{ kolla_internal_address }}:{{ cinder_api_port }}/v2/%(tenant_id)s'
-        internal_url='http://{{ kolla_internal_address }}:{{ cinder_api_port }}/v2/%(tenant_id)s'
-        public_url='http://{{ kolla_external_address }}:{{ cinder_api_port }}/v2/%(tenant_id)s'
-        region_name={{ openstack_region_name }}
+        endpoint_region={{ openstack.region_name }}
+        admin_url='http://{{ kolla.internal_address }}:{{ network.cinder_api_port }}/v2/%(tenant_id)s'
+        internal_url='http://{{ kolla.internal_address }}:{{ network.cinder_api_port }}/v2/%(tenant_id)s'
+        public_url='http://{{ kolla.external_address }}:{{ network.cinder_api_port }}/v2/%(tenant_id)s'
+        region_name={{ openstack.region_name }}
         auth={{ '{{ openstack_cinder_auth }}' }}"
     -e  "{'openstack_cinder_auth':{{ openstack_cinder_auth }}}"
   register: cinder_endpoint
@@ -46,7 +46,7 @@
         user=cinder
         password={{ cinder_keystone_password }}
         role=admin
-        region_name={{ openstack_region_name }}
+        region_name={{ openstack.region_name }}
         auth={{ '{{ openstack_cinder_auth }}' }}"
     -e "{'openstack_cinder_auth':{{ openstack_cinder_auth }}}"
   register: cinder_user
