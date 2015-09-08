@@ -7,7 +7,7 @@ vrrp_script check_alive {
 
 vrrp_instance Floating {
     state MASTER
-    interface {{ api_interface }}
+    interface {{ network.api_interface }}
     virtual_router_id 51
     priority {{ groups['haproxy'].index(inventory_hostname) + 1 }}
     advert_int 1

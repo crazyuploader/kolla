@@ -1,6 +1,6 @@
 # ml2_conf.ini
 [ml2]
-{% if enable_ironic | bool %}
+{% if openstack.enable_ironic | bool %}
 type_drivers = flat
 tenant_network_types = flat
 mechanism_drivers = openvswitch
@@ -17,7 +17,7 @@ mechanism_drivers = linuxbridge,l2population
 {% endif %}
 
 [ml2_type_vlan]
-{% if enable_ironic | bool %}
+{% if openstack.enable_ironic | bool %}
 network_vlan_ranges = physnet1
 {% else %}
 network_vlan_ranges =

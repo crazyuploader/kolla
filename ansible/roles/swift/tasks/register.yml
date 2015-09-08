@@ -5,11 +5,11 @@
     -a "service_name=swift
         service_type=object-store
         description='Openstack Object Storage'
-        endpoint_region={{ openstack_region_name }}
-        admin_url='http://{{ kolla_internal_address }}:{{ swift_proxy_server_port }}'
-        internal_url='http://{{ kolla_internal_address }}:{{ swift_proxy_server_port }}/v1/AUTH_%(tenant_id)s'
-        public_url='http://{{ kolla_external_address }}:{{ swift_proxy_server_port }}/v1/AUTH_%(tenant_id)s'
-        region_name={{ openstack_region_name }}
+        endpoint_region={{ openstack.region_name }}
+        admin_url='http://{{ kolla_internal_address }}:{{ network.swift_proxy_server_port }}'
+        internal_url='http://{{ kolla_internal_address }}:{{ network.swift_proxy_server_port }}/v1/AUTH_%(tenant_id)s'
+        public_url='http://{{ kolla.external_address }}:{{ network.swift_proxy_server_port }}/v1/AUTH_%(tenant_id)s'
+        region_name={{ openstack.region_name }}
         auth={{ '{{ openstack_swift_auth }}' }}"
     -e "{'openstack_swift_auth':{{ openstack_swift_auth }}}"
   register: swift_endpoint
@@ -26,7 +26,7 @@
         user={{ swift_keystone_user }}
         password={{ swift_keystone_password }}
         role={{ swift_admin_tenant_name }}
-        region_name={{ openstack_region_name }}
+        region_name={{ openstack.region_name }}
         auth={{ '{{ openstack_swift_auth }}' }}"
     -e "{'openstack_swift_auth':{{ openstack_swift_auth }}}"
   register: swift_user

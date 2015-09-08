@@ -3,21 +3,21 @@
   docker:
     docker_api_version: "{{ docker_api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
     password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: openvswitch_db
     image: "{{ openvswitch_db_image_full }}"
     volumes:
       - "/run:/run"
-      - "{{ node_config_directory }}/openvswitch-db-server/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/openvswitch-db-server/:/opt/kolla/config_files/:ro"
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: (inventory_hostname in groups['compute'] or inventory_hostname in groups['neutron-agents'])
         and neutron_plugin_agent == "openvswitch"
 
@@ -25,23 +25,23 @@
   docker:
     docker_api_version: "{{ docker_api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
     password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     privileged: True
     name: openvswitch_vswitchd
     image: "{{ openvswitch_vswitchd_image_full }}"
     volumes:
       - "/run:/run"
       - "/lib/modules:/lib/modules:ro"
-      - "{{ node_config_directory }}/openvswitch-vswitchd/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/openvswitch-vswitchd/:/opt/kolla/config_files/:ro"
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: (inventory_hostname in groups['compute'] or inventory_hostname in groups['neutron-agents'])
         and neutron_plugin_agent == "openvswitch"
 
@@ -56,45 +56,45 @@
   docker:
     docker_api_version: "{{ docker_api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
     password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: neutron_server
     image: "{{ neutron_server_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/neutron-server/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/neutron-server/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['neutron-server']
 
 - name: Starting Neutron-openvswitch-agent container
   docker:
     docker_api_version: "{{ docker_api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
     password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     privileged: True
     name: neutron_openvswitch_agent
     image: "{{ neutron_openvswitch_agent_image_full }}"
     volumes:
       - "/run:/run"
       - "/lib/modules:/lib/modules:ro"
-      - "{{ node_config_directory }}/neutron-openvswitch-agent/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/neutron-openvswitch-agent/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: (inventory_hostname in groups['compute'] or inventory_hostname in groups['neutron-agents'])
         and neutron_plugin_agent == "openvswitch"
 
@@ -102,24 +102,24 @@
   docker:
     docker_api_version: "{{ docker_api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
     password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     privileged: True
     name: neutron_linuxbridge_agent
     image: "{{ neutron_linuxbridge_agent_image_full }}"
     volumes:
       - "/run:/run"
       - "/lib/modules:/lib/modules:ro"
-      - "{{ node_config_directory }}/neutron-linuxbridge-agent/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/neutron-linuxbridge-agent/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
       NEUTRON_BRIDGE: "br-ex"
       NEUTRON_INTERFACE: "{{ neutron_external_interface }}"
   when: (inventory_hostname in groups['compute'] or inventory_hostname in groups['neutron-agents'])
@@ -129,21 +129,21 @@
   docker:
     docker_api_version: "{{ docker_api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
     password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     privileged: True
     name: neutron_agents
     image: "{{ neutron_agents_image_full }}"
     volumes:
       - "/run:/run"
-      - "{{ node_config_directory }}/neutron-agents/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/neutron-agents/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['neutron-agents']

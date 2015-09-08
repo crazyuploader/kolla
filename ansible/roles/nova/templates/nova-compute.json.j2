@@ -6,7 +6,7 @@
             "dest": "/etc/nova/nova.conf",
             "owner": "nova",
             "perm": "0600"
-        }{% if enable_ceph | bool %},
+        }{% if openstack.enable_ceph | bool %},
         {
             "source": "/opt/kolla/config_files/ceph.client.nova.keyring",
             "dest": "/etc/ceph/ceph.client.nova.keyring",

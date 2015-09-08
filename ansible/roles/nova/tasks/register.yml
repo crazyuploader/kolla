@@ -5,11 +5,11 @@
     -a "service_name=nova
         service_type=compute
         description='Openstack Compute'
-        endpoint_region={{ openstack_region_name }}
-        admin_url='http://{{ kolla_internal_address }}:{{ nova_api_port }}/v2/%(tenant_id)s'
-        internal_url='http://{{ kolla_internal_address }}:{{ nova_api_port }}/v2/%(tenant_id)s'
-        public_url='http://{{ kolla_external_address }}:{{ nova_api_port }}/v2/%(tenant_id)s'
-        region_name={{ openstack_region_name }}
+        endpoint_region={{ openstack.region_name }}
+        admin_url='http://{{ kolla_internal_address }}:{{ network.nova_api_port }}/v2/%(tenant_id)s'
+        internal_url='http://{{ kolla_internal_address }}:{{ network.nova_api_port }}/v2/%(tenant_id)s'
+        public_url='http://{{ kolla.external_address }}:{{ network.nova_api_port }}/v2/%(tenant_id)s'
+        region_name={{ openstack.region_name }}
         auth={{ '{{ openstack_nova_auth }}' }}"
     -e "{'openstack_nova_auth':{{ openstack_nova_auth }}}"
   register: nova_endpoint
@@ -27,7 +27,7 @@
         user=nova
         password={{ nova_keystone_password }}
         role=admin
-        region_name={{ openstack_region_name }}
+        region_name={{ openstack.region_name }}
         auth={{ '{{ openstack_nova_auth }}' }}"
     -e "{'openstack_nova_auth':{{ openstack_nova_auth }}}"
   register: nova_user

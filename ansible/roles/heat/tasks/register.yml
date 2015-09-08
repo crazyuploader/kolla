@@ -5,11 +5,11 @@
     -a "service_name=heat
         service_type=orchestration
         description='Openstack Orchestration'
-        endpoint_region={{ openstack_region_name }}
-        admin_url='http://{{ kolla_internal_address }}:{{ heat_api_port }}/v1/%(tenant_id)s'
-        internal_url='http://{{ kolla_internal_address }}:{{ heat_api_port }}/v1/%(tenant_id)s'
-        public_url='http://{{ kolla_external_address }}:{{ heat_api_port }}/v1/%(tenant_id)s'
-        region_name={{ openstack_region_name }}
+        endpoint_region={{ openstack.region_name }}
+        admin_url='http://{{ kolla_internal_address }}:{{ network.heat_api_port }}/v1/%(tenant_id)s'
+        internal_url='http://{{ kolla_internal_address }}:{{ network.heat_api_port }}/v1/%(tenant_id)s'
+        public_url='http://{{ kolla.external_address }}:{{ network.heat_api_port }}/v1/%(tenant_id)s'
+        region_name={{ openstack.region_name }}
         auth={{ '{{ openstack_heat_auth }}' }}"
     -e "{'openstack_heat_auth':{{ openstack_heat_auth }}}"
   register: heat_endpoint
@@ -25,11 +25,11 @@
     -a "service_name=heat-cfn
         service_type=orchestration
         description='Openstack Orchestration'
-        endpoint_region={{ openstack_region_name }}
-        admin_url='http://{{ kolla_internal_address }}:{{ heat_api_port }}/v1'
-        internal_url='http://{{ kolla_internal_address }}:{{ heat_api_cfn_port }}/v1'
-        public_url='http://{{ kolla_external_address }}:{{ heat_api_cfn_port }}/v1'
-        region_name={{ openstack_region_name }}
+        endpoint_region={{ openstack.region_name }}
+        admin_url='http://{{ kolla_internal_address }}:{{ network.heat_api_port }}/v1'
+        internal_url='http://{{ kolla_internal_address }}:{{ network.heat_api_cfn_port }}/v1'
+        public_url='http://{{ kolla.external_address }}:{{ network.heat_api_cfn_port }}/v1'
+        region_name={{ openstack.region_name }}
         auth={{ '{{ openstack_heat_auth }}' }}"
     -e "{'openstack_heat_auth':{{ openstack_heat_auth }}}"
   register: heat_endpoint
@@ -46,7 +46,7 @@
         user=heat
         password={{ heat_keystone_password }}
         role=admin
-        region_name={{ openstack_region_name }}
+        region_name={{ openstack.region_name }}
         auth={{ '{{ openstack_heat_auth }}' }}"
     -e "{'openstack_heat_auth':{{ openstack_heat_auth }}}"
   register: heat_user

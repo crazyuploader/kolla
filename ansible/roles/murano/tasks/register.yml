@@ -5,11 +5,11 @@
     -a "service_name=murano
         service_type=application_catalog
         description='Openstack Application Catalogue'
-        endpoint_region={{ openstack_region_name }}
-        admin_url='http://{{ kolla_internal_address }}:{{ murano_api_port }}'
-        internal_url='http://{{ kolla_internal_address }}:{{ murano_api_port }}'
-        public_url='http://{{ kolla_external_address }}:{{ murano_api_port }}'
-        region_name={{ openstack_region_name }}
+        endpoint_region={{ openstack.region_name }}
+        admin_url='http://{{ kolla_internal_address }}:{{ network.murano_api_port }}'
+        internal_url='http://{{ kolla_internal_address }}:{{ network.murano_api_port }}'
+        public_url='http://{{ kolla.external_address }}:{{ network.murano_api_port }}'
+        region_name={{ openstack.region_name }}
         auth={{ '{{ openstack_murano_auth }}' }}"
     -e "{'openstack_murano_auth':{{ openstack_murano_auth }}}"
   register: murano_endpoint
@@ -26,7 +26,7 @@
         user=murano
         password={{ murano_keystone_password }}
         role=admin
-        region_name={{ openstack_region_name }}
+        region_name={{ openstack.region_name }}
         auth={{ '{{ openstack_murano_auth }}' }}"
     -e "{'openstack_murano_auth':{{ openstack_murano_auth }}}"
   register: murano_user

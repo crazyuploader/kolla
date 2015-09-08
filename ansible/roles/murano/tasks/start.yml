@@ -3,41 +3,41 @@
   docker:
     docker_api_version: "{{ docker_api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
     password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: murano_engine
     image: "{{ murano_engine_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/murano-engine/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/murano-engine/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     volumes_from:
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['murano-engine']
 
 - name: Starting Murano-api container
   docker:
     docker_api_version: "{{ docker_api_version }}"
     net: host
-    pull: "{{ docker_pull_policy }}"
-    restart_policy: "{{ docker_restart_policy }}"
-    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    pull: "{{ docker.pull_policy }}"
+    restart_policy: "{{ docker.restart_policy }}"
+    restart_policy_retry: "{{ docker.restart_policy_retry }}"
     state: reloaded
-    registry: "{{ docker_registry }}"
-    username: "{{ docker_registry_username }}"
+    registry: "{{ docker.registry }}"
+    username: "{{ docker.registry_username }}"
     password: "{{ docker_registry_password }}"
-    insecure_registry: "{{ docker_insecure_registry }}"
+    insecure_registry: "{{ docker.insecure_registry }}"
     name: murano_api
     image: "{{ murano_api_image_full }}"
     volumes:
-      - "{{ node_config_directory }}/murano-api/:/opt/kolla/config_files/:ro"
+      - "{{ node.config_directory }}/murano-api/:/opt/kolla/config_files/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
     env:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      KOLLA_CONFIG_STRATEGY: "{{ kolla.config_strategy }}"
   when: inventory_hostname in groups['murano-api']

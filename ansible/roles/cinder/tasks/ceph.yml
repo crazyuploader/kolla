@@ -1,7 +1,7 @@
 ---
 - name: Ensuring config directory exists
   file:
-    path: "{{ node_config_directory }}/{{ item }}"
+    path: "{{ node.config_directory }}/{{ item }}"
     state: "directory"
   with_items:
     - "cinder-volume"
@@ -11,7 +11,7 @@
 - name: Copying over config(s)
   template:
     src: roles/ceph/templates/ceph.conf.j2
-    dest: "{{ node_config_directory }}/{{ item }}/ceph.conf"
+    dest: "{{ node.config_directory }}/{{ item }}/ceph.conf"
   with_items:
     - "cinder-volume"
     - "cinder-backup"
@@ -52,7 +52,7 @@
 - name: Pushing cephx keyring
   copy:
     content: "{{ item.content }}\n\r"
-    dest: "{{ node_config_directory }}/{{ item.service_name }}/ceph.client.{{ item.key_name }}.keyring"
+    dest: "{{ node.config_directory }}/{{ item.service_name }}/ceph.client.{{ item.key_name }}.keyring"
     mode: "0600"
   with_items:
     - { service_name: "cinder-volume", key_name: "cinder", content: "{{ cephx_key_cinder.stdout }}" }
