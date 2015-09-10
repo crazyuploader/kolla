@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da20952f_6c71080c",
+        "filename": "ansible/roles/ironic/tasks/start.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-09-10T05:07:58Z",
+      "side": 1,
+      "message": "add extra CR or remove the CR from line 21",
+      "revId": "79a2a4619219e39cc7f7a7e74801d3fde1d7963b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_2cc9d025",
+        "filename": "ansible/roles/neutron/tasks/ironic-check.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-09-10T05:07:58Z",
+      "side": 1,
+      "message": "is this a hard requirement or a temporary thing?  Ideally we would want this to work with linuxbridge as well.",
+      "revId": "79a2a4619219e39cc7f7a7e74801d3fde1d7963b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_8c01fc3b",
+        "filename": "ansible/roles/neutron/templates/ml2_conf.ini.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-09-10T05:07:58Z",
+      "side": 1,
+      "message": "I guess one model for ironic deployment using what you have done here is to deploy an undercloud with only ironic, neutron, nova, etc the bare essentials, and then once that is deployed, deploy on top of that bare metal hardware the actual openstack cloud.  Seems clunky.  I was never a big fan of the undercloud/overcloud thing - seems unnecessary - but not the reason for  the -1.",
+      "revId": "79a2a4619219e39cc7f7a7e74801d3fde1d7963b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_6cf6e85e",
+        "filename": "ansible/roles/nova/defaults/main.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-09-10T05:07:58Z",
+      "side": 1,
+      "message": "if it must match why not just use {{ ironic_keystone_user }} inside nova and put in all_vars.yml?",
+      "revId": "79a2a4619219e39cc7f7a7e74801d3fde1d7963b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_cc9db40b",
+        "filename": "ansible/roles/nova/templates/nova.conf.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-09-10T05:07:58Z",
+      "side": 1,
+      "message": "v2 auth is going away.  can you port this to v3 auth?",
+      "revId": "79a2a4619219e39cc7f7a7e74801d3fde1d7963b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_ec0d1890",
+        "filename": "ansible/site.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-09-10T05:07:58Z",
+      "side": 1,
+      "message": "spurious whitespace addition.",
+      "revId": "79a2a4619219e39cc7f7a7e74801d3fde1d7963b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_ac83a0a8",
+        "filename": "docker/ironic/ironic-api/start.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-09-10T05:07:58Z",
+      "side": 1,
+      "message": "besides creating the schema don\u0027t we need to migrate the schema to the latest version?",
+      "revId": "79a2a4619219e39cc7f7a7e74801d3fde1d7963b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
