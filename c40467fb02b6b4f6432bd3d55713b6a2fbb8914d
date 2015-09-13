@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba15a1d1_b3226fb8",
+        "filename": "ansible/roles/ironic/tasks/config.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-09-13T20:36:47Z",
+      "side": 1,
+      "message": "discoverd here should be a variable, in this case {{ project_name }}",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_532f53a1",
+        "filename": "ansible/roles/ironic/tasks/config.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-09-13T20:36:47Z",
+      "side": 1,
+      "message": "another one (should be {{ service_name }})",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_d311235f",
+        "filename": "ansible/roles/neutron/tasks/main.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-09-13T20:36:47Z",
+      "side": 1,
+      "message": "perhaps a comment can be added here to keep a curious dever from checking whats inside ironic-check.yml :)",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_930c0b44",
+        "filename": "ansible/roles/neutron/templates/ml2_conf.ini.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-09-13T20:36:47Z",
+      "side": 1,
+      "message": "why is this set to flat when $operator enables ironic? (Read: I want to use vxlan for my tenants)",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_2e04b813",
+        "filename": "ansible/roles/nova/templates/nova.conf.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-09-13T20:36:47Z",
+      "side": 1,
+      "message": "this involves a per-cluster setting, so upon building a new Kolla-based openstack cluster I specify I want ironic support and Nova then decides it will not support libvirt hypervisors. That doesn\u0027t feel right. Shouldn\u0027t this conditional read out the groupvars to check if the current node is in the ironic group?\n\nOr am I completely off-track here :)",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_ce089c2b",
+        "filename": "docker/ironic/ironic-api/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-09-13T20:36:47Z",
+      "side": 1,
+      "message": "please combine the grep+awk here: awk \u0027/delorean/ { print $2 }\u0027 or something like that",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_ae10c84f",
+        "filename": "docker/ironic/ironic-api/start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-09-13T20:36:47Z",
+      "side": 1,
+      "message": "and yet another tool with a slightly different binary name to manage the database of this-\u003eproject",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_4e1d6c65",
+        "filename": "docker/ironic/ironic-conductor/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-09-13T20:36:47Z",
+      "side": 1,
+      "message": "only awk please :)",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_ae3768e2",
+        "filename": "docker/ironic/ironic-discoverd/config-external.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-09-13T20:36:47Z",
+      "side": 1,
+      "message": "hm, you sure this path (ironic-discoverd instead of just ironic) is ok?",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_ee2480b0",
+        "filename": "docker/ironic/ironic-discoverd/config-external.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 10428
+      },
+      "writtenOn": "2015-09-13T20:36:47Z",
+      "side": 1,
+      "message": "why is this changed to root?",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
