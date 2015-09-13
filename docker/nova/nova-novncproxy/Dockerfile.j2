@@ -13,7 +13,7 @@ RUN yum -y install \
 {% elif install_type == 'source' %}
 
 ADD nova-novncproxy-archive /nova-novncproxy-source
-RUN ln -s nova-novncproxy-source/* /usr/share/novnc
+RUN ln -s /nova-novncproxy-source/* /usr/share/novnc
 
 {% endif %}
 
