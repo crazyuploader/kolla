@@ -1,7 +1,7 @@
 FROM {{ namespace }}/{{ base_distro }}-{{ install_name }}-neutron-base:{{ tag }}
 MAINTAINER Kolla Project (https://launchpad.net.kolla)
 
-{% if install_type == 'binary' %}
+{% if install_type in ['binary', 'rhos', 'rdo'] %}
     {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
 
 # Install required packages
@@ -16,8 +16,6 @@ RUN yum install -y \
 
 # Install required packages
 RUN yum install -y \
-        #TODO: will be addressed later
-        https://rdoproject.org/repos/openstack-kilo/rdo-release-kilo.rpm \
         openvswitch \
     && yum clean all
 
