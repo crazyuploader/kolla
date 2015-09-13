@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba15a1d1_02baebe1",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-13T03:55:38Z",
+      "side": 1,
+      "message": "you seem to be setting this and not using it. Additionally though, this shouldn\u0027t be configurable in Ansible. This is something that should be hardcoded in the set_configs.py since that is what must change to read this file",
+      "revId": "b0327c089133d8c2dcc4839d408ebcec9eb79ef0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_42f1c3cc",
+        "filename": "ansible/roles/mariadb/tasks/bootstrap.yml",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-13T03:55:38Z",
+      "side": 1,
+      "message": "again, this definetely should not be a volume",
+      "revId": "b0327c089133d8c2dcc4839d408ebcec9eb79ef0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_a2e45f0d",
+        "filename": "ansible/roles/mariadb/tasks/config.yml",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-13T03:55:38Z",
+      "side": 1,
+      "message": "this should be a more generic name, since it holds more than files \u0027config.json\u0027 seems appropriate.",
+      "revId": "b0327c089133d8c2dcc4839d408ebcec9eb79ef0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_82e7db11",
+        "filename": "ansible/roles/mariadb/tasks/start.yml",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-13T03:55:38Z",
+      "side": 1,
+      "message": "this definitely shouldn\u0027t be a new volume",
+      "revId": "b0327c089133d8c2dcc4839d408ebcec9eb79ef0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_c2dcf348",
+        "filename": "ansible/roles/mariadb/templates/mariadb.json",
+        "patchSetId": 13
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-13T03:55:38Z",
+      "side": 1,
+      "message": "the /opt/kolla/ path should be a variable and not hardcoded",
+      "revId": "b0327c089133d8c2dcc4839d408ebcec9eb79ef0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_22d84f53",
+        "filename": "ansible/roles/mariadb/templates/mariadb.json",
+        "patchSetId": 13
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-13T03:55:38Z",
+      "side": 1,
+      "message": "This will not work for ubuntu",
+      "revId": "b0327c089133d8c2dcc4839d408ebcec9eb79ef0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_c2b39309",
+        "filename": "docker/mariadb/start.sh",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-13T03:55:38Z",
+      "side": 1,
+      "message": "We aren\u0027t setting ARGS anywhere, so this is wierd",
+      "revId": "b0327c089133d8c2dcc4839d408ebcec9eb79ef0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
