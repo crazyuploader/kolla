@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ba15a1d1_52dddb40",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-15T04:14:44Z",
+      "side": 1,
+      "message": "/etc/kolla/mariadb/config.json should be used. Saving all json configs to a single folder you mount into all containers is not good.",
+      "parentUuid": "ba15a1d1_dc6ca49e",
+      "revId": "b0327c089133d8c2dcc4839d408ebcec9eb79ef0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba15a1d1_42f1c3cc",
         "filename": "ansible/roles/mariadb/tasks/bootstrap.yml",
         "patchSetId": 13
@@ -89,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "ba15a1d1_92ba93e0",
+        "filename": "ansible/roles/mariadb/tasks/config.yml",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-15T04:14:44Z",
+      "side": 1,
+      "message": "no, mariadb.json\n\nIt should be saved into \"{{ node_config_directory }}/mariadb/config.json\"",
+      "parentUuid": "ba15a1d1_1cc53c8d",
+      "revId": "b0327c089133d8c2dcc4839d408ebcec9eb79ef0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba15a1d1_82e7db11",
         "filename": "ansible/roles/mariadb/tasks/start.yml",
         "patchSetId": 13
@@ -118,6 +154,24 @@
       "side": 1,
       "message": "Why shouldn\u0027t this be a new volume?  Json configs should have their own directory.",
       "parentUuid": "ba15a1d1_82e7db11",
+      "revId": "b0327c089133d8c2dcc4839d408ebcec9eb79ef0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_1221a34d",
+        "filename": "ansible/roles/mariadb/tasks/start.yml",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-15T04:14:44Z",
+      "side": 1,
+      "message": "json configs should not all me aggregated and then mounted into every container like you are doing, no.",
+      "parentUuid": "ba15a1d1_9cd06c55",
       "revId": "b0327c089133d8c2dcc4839d408ebcec9eb79ef0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -176,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "ba15a1d1_f200afac",
+        "filename": "ansible/roles/mariadb/templates/mariadb.json",
+        "patchSetId": 13
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-15T04:14:44Z",
+      "side": 1,
+      "message": "no need for an entirely new json, this can be updated",
+      "parentUuid": "ba15a1d1_e010fd50",
+      "revId": "b0327c089133d8c2dcc4839d408ebcec9eb79ef0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba15a1d1_c2b39309",
         "filename": "docker/mariadb/start.sh",
         "patchSetId": 13
@@ -205,6 +277,24 @@
       "side": 1,
       "message": "The bootstrap will use ARGS",
       "parentUuid": "ba15a1d1_c2b39309",
+      "revId": "b0327c089133d8c2dcc4839d408ebcec9eb79ef0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_d2032bb7",
+        "filename": "docker/mariadb/start.sh",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-15T04:14:44Z",
+      "side": 1,
+      "message": "The bootstrap process should be updated though. Either the json should have the correct bootstrap json config, or the CMD should be updated. We shouldn\u0027t be using ARGS like this",
+      "parentUuid": "ba15a1d1_c50ceb44",
       "revId": "b0327c089133d8c2dcc4839d408ebcec9eb79ef0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
