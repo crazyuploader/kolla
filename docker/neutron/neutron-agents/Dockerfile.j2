@@ -3,7 +3,11 @@ MAINTAINER Kolla Project (https://launchpad.net.kolla)
 
 {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
 
-RUN yum install -y supervisor \
+RUN yum install -y \
+        #TODO: will be addressed later
+        https://rdoproject.org/repos/openstack-kilo/rdo-release-kilo.rpm \
+        openvswitch \
+        supervisor \
     && yum clean all
 
 COPY supervisord.conf /etc/
