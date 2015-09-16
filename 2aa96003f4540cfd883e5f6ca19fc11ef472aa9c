@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba15a1d1_5da939de",
+        "filename": "ansible/roles/mariadb/tasks/config.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-16T03:13:02Z",
+      "side": 1,
+      "message": "For anyone questioning why the name is \u0027mariadb.json\u0027 in the templates rather than \u0027config.json\u0027 I will point you to the nova service which will have _multiple_ json files all living in the template folder (and conflicting at that point).\n\nHowever since this is a template the name should be \u0027mariadb.json.j2\u0027",
+      "revId": "2aa96003f4540cfd883e5f6ca19fc11ef472aa9c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_3d580532",
+        "filename": "ansible/roles/mariadb/templates/mariadb.json",
+        "patchSetId": 14
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-16T03:13:02Z",
+      "side": 1,
+      "message": "This is still a bit wrong, you shouldn\u0027t been copying the file twice/writing the file to two locations. You should have \"/etc/my.cnf.d/\" as a variable depending on which distro it is. Look at the first line in the keystone template for an example.\n\nhttps://github.com/openstack/kolla/blob/master/ansible/roles/keystone/templates/wsgi-keystone.conf.j2#L1",
+      "revId": "2aa96003f4540cfd883e5f6ca19fc11ef472aa9c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_3d6fa5c6",
+        "filename": "docker/mariadb/start.sh",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-16T03:13:02Z",
+      "side": 1,
+      "message": "im not liking this to much, but I see why you did it. Since this section will be changing  in the future im fine with this for now.\n\nThis section is only written like this due to having to have dealt with config-internal at one point.",
+      "revId": "2aa96003f4540cfd883e5f6ca19fc11ef472aa9c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
