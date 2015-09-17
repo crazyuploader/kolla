@@ -248,7 +248,9 @@ def merge_args_and_config(settings_from_config_file):
                         type=str)
     parser.add_argument('-t', '--type',
                         help='The method of the Openstack install',
-                        type=str)
+                        type=str,
+                        dest='install_type',
+                        default='binary')
     parser.add_argument('--no-cache',
                         help='Do not use the Docker cache when building',
                         action='store_true')
@@ -295,13 +297,26 @@ class KollaWorker(object):
         self.base_tag = config['base_tag']
         self.type_ = config['type']
         self.tag = config['tag']
-        self.prefix = self.base + '-' + self.type_ + '-'
+        self.install_name = config['install_type']
+
+        if '-' in config['install_type']:
+            self.install_type, self.install_metatype = \
+                self.install_name.split('-', 2)
+        else:
+            self.install_type = self.install_name
+            self.install_metatype = ''
+            if self.install_name == 'binary':
+                self.install_metatype = 'rdo'
+            elif self.install_name == 'source':
+                self.install_metatype = 'mixed'
+
+        self.tag = config['tag']
+        self.prefix = self.base + '-' + self.install_name + '-'
+        self.config = ConfigParser.SafeConfigParser()
+        self.config.read(os.path.join(self.base_dir, 'build.ini'))
         self.include_header = config['include_header']
         self.include_footer = config['include_footer']
         self.regex = config['regex']
-        self.source_location = ConfigParser.SafeConfigParser()
-        self.source_location.read(find_config_file('kolla-build.conf'))
-
         self.image_statuses_bad = dict()
         self.image_statuses_good = dict()
         self.image_statuses_unmatched = dict()
@@ -330,7 +345,9 @@ class KollaWorker(object):
             template = env.get_template(template_name)
             values = {'base_distro': self.base,
                       'base_distro_tag': self.base_tag,
-                      'install_type': self.type_,
+                      'install_metatype': self.install_metatype,
+                      'install_name': self.install_name,
+                      'install_type': self.install_type,
                       'namespace': self.namespace,
                       'tag': self.tag}
             if self.include_header:
@@ -449,7 +466,7 @@ class KollaWorker(object):
                 image['parent'] = None
             image['children'] = list()
 
-            if self.type_ == 'source':
+            if self.install_type == 'source':
                 image['source'] = dict()
                 try:
                     image['source']['type'] = \
