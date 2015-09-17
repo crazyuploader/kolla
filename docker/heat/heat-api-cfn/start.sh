@@ -7,7 +7,8 @@ ARGS=""
 # Loading common functions.
 source /opt/kolla/kolla-common.sh
 
-# Execute config strategy
-set_configs
+# Generate run command
+python /opt/kolla/set_configs.py
+CMD=$(cat /command_options)
 
-exec $CMD $ARGS
+exec $CMD
