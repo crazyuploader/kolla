@@ -22,7 +22,11 @@ RUN echo '{{ install_type}} not yet available for {{ base_distro }}' \
 {% elif install_type == 'source' %}
     {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
 
-RUN yum -y install openvswitch
+    # openvswitch is only in the RDO repos
+RUN yum install -y https://rdoproject.org/repos/openstack-kilo/rdo-release-kilo.rpm \
+    && yum clean all
+
+RUN yum -y install openvswitch && yum clean all
 
     {% elif base_distro in ['ubuntu', 'debian'] %}
 
