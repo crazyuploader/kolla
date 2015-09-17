@@ -71,8 +71,10 @@ You can change it to ``source`` using the following command:
 
     tools/build.py -t source
 
-The locations of Opentack source code are written in ``build.ini``.
-Now the source type support ``url`` and ``git``. The ``build.ini`` looks like:
+The locations of Opentack source code are written in
+``etc/kolla/source-location.conf``.
+Now the source type support ``url`` and ``git``. The ``source-location.conf``
+looks like:
 
 ::
 
