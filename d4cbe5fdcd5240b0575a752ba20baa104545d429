@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba15a1d1_9dc6ae98",
+        "filename": "ansible/roles/common/tasks/start.yml",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-09-17T12:00:19Z",
+      "side": 1,
+      "message": "reference:\nlog_data_image: \"{{ docker_registry ~ \u0027/\u0027 if docker_registry else \u0027\u0027 }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-data\n\nthis is a data container - it doesn\u0027t need privileged unless it is going to actually launch some specific privileged software, which the implementation doesn\u0027t currently do.",
+      "revId": "d4cbe5fdcd5240b0575a752ba20baa104545d429",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_fd5a4af1",
+        "filename": "ansible/roles/common/tasks/start.yml",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-09-17T12:00:19Z",
+      "side": 1,
+      "message": "why bindmount when the data container has no binary files running besides sleep?",
+      "revId": "d4cbe5fdcd5240b0575a752ba20baa104545d429",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_3d33e2ac",
+        "filename": "ansible/roles/common/tasks/start.yml",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-09-17T12:00:19Z",
+      "side": 1,
+      "message": "note above comments are invalid if you intend to create some special data container binary that has syslog in it or something.  please advise on your plan and I can alter vote accordingly.",
+      "revId": "d4cbe5fdcd5240b0575a752ba20baa104545d429",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
