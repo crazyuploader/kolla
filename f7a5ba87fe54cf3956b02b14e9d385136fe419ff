@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba15a1d1_f6932e59",
+        "filename": "docker/ceilometer/ceilometer-alarm/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-17T20:43:35Z",
+      "side": 1,
+      "message": "If you look at my build.py comments, if we use prefix here, we can control the name better so we dont have to touch all the files again in the future.\n\nFROM {{ namespace }}/{{ image_prefix }}ceilometer-base:{{ tag }}\n\nNote, the lack of \u0027-\u0027 is intentional.",
+      "revId": "f7a5ba87fe54cf3956b02b14e9d385136fe419ff",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_b6eb76db",
+        "filename": "kolla/cmd/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-17T20:43:35Z",
+      "side": 1,
+      "message": "if we set metatype to \u0027source\u0027 when instal_type is \u0027source\u0027 then we can use the metatype in the image names.\n\nso we get \u0027ubuntu-source-base\u0027 and \u0027centos-rdo-base\u0027 or \u0027rhel-rhos-base\u0027\n\n{{ install_base }}-{{ install_metatype }}-base",
+      "revId": "f7a5ba87fe54cf3956b02b14e9d385136fe419ff",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_965432ca",
+        "filename": "kolla/cmd/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-17T20:43:35Z",
+      "side": 1,
+      "message": "This makes non-rpm based binary distros impossible, but since we have none of those we can cross that bridge later",
+      "revId": "f7a5ba87fe54cf3956b02b14e9d385136fe419ff",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_168102fb",
+        "filename": "kolla/cmd/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-17T20:43:35Z",
+      "side": 1,
+      "message": "based on the comments above, and below this would be updated to self.install_metatype",
+      "revId": "f7a5ba87fe54cf3956b02b14e9d385136fe419ff",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_76c07e50",
+        "filename": "kolla/cmd/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-17T20:43:35Z",
+      "side": 1,
+      "message": "instead of install_name i think it may be best if we pass in \u0027image_prefix\u0027: self.prefix\n\nThat way we don\u0027t have to touch all of the docker files when adjusting this again. The build.py could control the prefix",
+      "revId": "f7a5ba87fe54cf3956b02b14e9d385136fe419ff",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
