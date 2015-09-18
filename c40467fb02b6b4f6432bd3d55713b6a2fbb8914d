@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ba15a1d1_32fbd248",
+        "filename": "ansible/roles/ironic/tasks/config.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3098
+      },
+      "writtenOn": "2015-09-18T15:59:06Z",
+      "side": 1,
+      "message": "It\u0027s intentionally in a separate config file as it\u0027s a separate project. I considered creating a new directory entirely, but since this clearly works with Ironic that didn\u0027t seem to make sense. So what do you suggest the variable name be? project_name is not correct",
+      "parentUuid": "ba15a1d1_b3226fb8",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba15a1d1_532f53a1",
         "filename": "ansible/roles/ironic/tasks/config.yml",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2015-09-13T20:36:47Z",
       "side": 1,
       "message": "another one (should be {{ service_name }})",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_f2979ae9",
+        "filename": "ansible/roles/ironic/tasks/config.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3098
+      },
+      "writtenOn": "2015-09-18T15:59:06Z",
+      "side": 1,
+      "message": "Same",
+      "parentUuid": "ba15a1d1_532f53a1",
       "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ba15a1d1_e2e0502b",
+        "filename": "ansible/roles/neutron/tasks/main.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 3098
+      },
+      "writtenOn": "2015-09-18T15:59:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba15a1d1_d311235f",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba15a1d1_930c0b44",
         "filename": "ansible/roles/neutron/templates/ml2_conf.ini.j2",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2015-09-13T20:36:47Z",
       "side": 1,
       "message": "why is this set to flat when $operator enables ironic? (Read: I want to use vxlan for my tenants)",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_32051213",
+        "filename": "ansible/roles/neutron/templates/ml2_conf.ini.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3098
+      },
+      "writtenOn": "2015-09-18T15:59:06Z",
+      "side": 1,
+      "message": "Because as far as I know it\u0027s the only supported mode of operation for Ironic.\n\nhttp://lists.openstack.org/pipermail/openstack-dev/2015-September/074387.html",
+      "parentUuid": "ba15a1d1_930c0b44",
       "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ba15a1d1_ed601fa7",
+        "filename": "ansible/roles/nova/templates/nova.conf.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3098
+      },
+      "writtenOn": "2015-09-18T15:59:06Z",
+      "side": 1,
+      "message": "What you\u0027re proposing sounds like you\u0027d like Ironic to be usable alongside normal non-baremetal deployment. This patch doesn\u0027t include that functionality. I considered starting new Nova services for Ironic, but given the additional networking requirements it makes me wonder how far that would really get you. As it stands now, turning on enable_ironic provides an undercloud like service.",
+      "parentUuid": "ba15a1d1_2e04b813",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba15a1d1_ce089c2b",
         "filename": "docker/ironic/ironic-api/Dockerfile.j2",
         "patchSetId": 5
@@ -98,6 +188,24 @@
       "writtenOn": "2015-09-13T20:36:47Z",
       "side": 1,
       "message": "please combine the grep+awk here: awk \u0027/delorean/ { print $2 }\u0027 or something like that",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_ad422766",
+        "filename": "docker/ironic/ironic-api/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3098
+      },
+      "writtenOn": "2015-09-18T15:59:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba15a1d1_ce089c2b",
       "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "ba15a1d1_182caf97",
+        "filename": "docker/ironic/ironic-conductor/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3098
+      },
+      "writtenOn": "2015-09-18T15:59:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba15a1d1_4e1d6c65",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba15a1d1_ae3768e2",
         "filename": "docker/ironic/ironic-discoverd/config-external.sh",
         "patchSetId": 5
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "ba15a1d1_783dabc2",
+        "filename": "docker/ironic/ironic-discoverd/config-external.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 3098
+      },
+      "writtenOn": "2015-09-18T15:59:06Z",
+      "side": 1,
+      "message": "yep",
+      "parentUuid": "ba15a1d1_ae3768e2",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba15a1d1_ee2480b0",
         "filename": "docker/ironic/ironic-discoverd/config-external.sh",
         "patchSetId": 5
@@ -166,6 +310,24 @@
       "writtenOn": "2015-09-13T20:36:47Z",
       "side": 1,
       "message": "why is this changed to root?",
+      "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_98751fcc",
+        "filename": "docker/ironic/ironic-discoverd/config-external.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3098
+      },
+      "writtenOn": "2015-09-18T15:59:06Z",
+      "side": 1,
+      "message": "The permissions in the discoverd package for the configuration file is root:root. It\u0027s the same way for the upcoming ironic-inspector and the spec file mentions the config containing passwords, so I think it was done on purpose.",
+      "parentUuid": "ba15a1d1_ee2480b0",
       "revId": "c40467fb02b6b4f6432bd3d55713b6a2fbb8914d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
