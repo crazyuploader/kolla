@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba15a1d1_e2427367",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-18T13:06:39Z",
+      "side": 1,
+      "message": "this was updated to /run_command in a merged patch since your set_configs.py patch evolved past just setting the options to setting the full command.",
+      "revId": "bba9a3101f7947d6ef2f656ff28600da1dd0cb0a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_7d17e444",
+        "filename": "docker/keystone/start.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-18T13:06:39Z",
+      "side": 1,
+      "message": "this should not be done like this, I understand what you are doing but this isn\u0027t the right way to handle this.\n\nWe have a few options:\n\n1. generate a bootstrap config.json with the appropriate cmd args\n2. chop up the CMD in the bootstrap section to remove the option\n3. set the mode to run in the apache config file and remove the option all together\n\nI vote for number one, its what I will be doing for mariadb and eventually here too.",
+      "revId": "bba9a3101f7947d6ef2f656ff28600da1dd0cb0a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
