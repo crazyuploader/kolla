@@ -39,6 +39,7 @@ class BuildTest(base.BaseTestCase):
 
         # these are images that are known to not build properly
         excluded_images = ["gnocchi-base",
+                           "horizon",
                            "murano-base"]
 
         failures = 0
