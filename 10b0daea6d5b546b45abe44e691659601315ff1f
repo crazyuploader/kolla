@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba15a1d1_0a13dd0e",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-20T01:02:01Z",
+      "side": 1,
+      "message": "this should be in the OpenStack options section",
+      "revId": "10b0daea6d5b546b45abe44e691659601315ff1f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_4a09d5dc",
+        "filename": "ansible/roles/ironic/defaults/main.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-20T01:02:01Z",
+      "side": 1,
+      "message": "these comments should be removed from here then",
+      "revId": "10b0daea6d5b546b45abe44e691659601315ff1f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_2a04a1c4",
+        "filename": "ansible/roles/ironic/templates/discoverd.conf.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-20T01:02:01Z",
+      "side": 1,
+      "message": "Does this explicitly require v2.0? We are removing that endpoint at somepoint in the future, probably not until M-cycle now.\n\nCan these settings be converted to the password authtype plugin like the other settings?",
+      "revId": "10b0daea6d5b546b45abe44e691659601315ff1f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_8a684d89",
+        "filename": "ansible/roles/ironic/templates/ironic.conf.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-20T01:02:01Z",
+      "side": 1,
+      "message": "please use the new style of auth (view the other configs)",
+      "revId": "10b0daea6d5b546b45abe44e691659601315ff1f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_6a6b7986",
+        "filename": "ansible/roles/neutron/tasks/ironic-check.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-20T01:02:01Z",
+      "side": 1,
+      "message": "This is fine for now, can you add a TODO (with my name if you want) to run checks like this at the start of the playbooks in a generic way? There are other config checks we should be running too.",
+      "revId": "10b0daea6d5b546b45abe44e691659601315ff1f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_0a5c3dec",
+        "filename": "ansible/roles/neutron/templates/ml2_conf.ini.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-20T01:02:01Z",
+      "side": 1,
+      "message": "{% if enable_ironic | bool %}",
+      "revId": "10b0daea6d5b546b45abe44e691659601315ff1f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_aa719179",
+        "filename": "ansible/roles/neutron/templates/ml2_conf.ini.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-20T01:02:01Z",
+      "side": 1,
+      "message": "{% if enable_ironic | bool %}",
+      "revId": "10b0daea6d5b546b45abe44e691659601315ff1f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_ca6e4596",
+        "filename": "ansible/roles/neutron/templates/ml2_conf.ini.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-20T01:02:01Z",
+      "side": 1,
+      "message": "this can\u0027t be right. You are setting the network type to flat in the above section. This section is for vlan things only. Can you clarify this point for me?",
+      "revId": "10b0daea6d5b546b45abe44e691659601315ff1f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_8a512ddb",
+        "filename": "ansible/roles/nova/templates/nova.conf.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-20T01:02:01Z",
+      "side": 1,
+      "message": "{% if enable_ironic | bool %}",
+      "revId": "10b0daea6d5b546b45abe44e691659601315ff1f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_4a6235af",
+        "filename": "ansible/roles/nova/templates/nova.conf.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-20T01:02:01Z",
+      "side": 1,
+      "message": "does not need to be explicitly set, defaults to this value",
+      "revId": "10b0daea6d5b546b45abe44e691659601315ff1f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_2a5d81ec",
+        "filename": "ansible/roles/nova/templates/nova.conf.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-20T01:02:01Z",
+      "side": 1,
+      "message": "does not need to be explicitly set, defaults to this value",
+      "revId": "10b0daea6d5b546b45abe44e691659601315ff1f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_6a54d9c9",
+        "filename": "ansible/roles/nova/templates/nova.conf.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-20T01:02:01Z",
+      "side": 1,
+      "message": "this section should be the new auth type, look at the [neutron] section in this same file",
+      "revId": "10b0daea6d5b546b45abe44e691659601315ff1f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_caf5e5cb",
+        "filename": "docker/ironic/ironic-conductor/config-external.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-20T01:02:01Z",
+      "side": 1,
+      "message": "you might as well convert this to use the set_configs.py and json file for configs now. Everything will be switched over before Mitaka",
+      "revId": "10b0daea6d5b546b45abe44e691659601315ff1f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
