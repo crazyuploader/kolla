@@ -14,7 +14,7 @@ RUN yum -y install \
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
 
-RUN apt-get install -y --no-install-recommends \
+RUN apt-get install -y --force-yes --no-install-recommends \
         libvirt-bin \
         dmidecode \
         pm-utils \
