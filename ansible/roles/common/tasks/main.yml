@@ -1,2 +1,5 @@
 ---
 - include: start.yml
+
+- include: "{{ project_yaml | default(lookup('pipe', 'pwd') ~ '/noop.yml') }}"
+  when: enable_ceph | bool
