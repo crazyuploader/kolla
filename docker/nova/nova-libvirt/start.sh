@@ -1,7 +1,7 @@
 #!/bin/bash
 set -o errexit
 
-CMD="/usr/sbin/libvirtd"
+CMD="/usr/sbin/libvirtd -l"
 ARGS=""
 
 # Loading common functions.
