@@ -124,6 +124,12 @@
     src: "roles/nova/templates/nova-compute.json.j2"
     dest: "{{ node_config_directory }}/nova-compute/config.json"
 
+- name: Copying over config(s)
+  template:
+    src: "libvirtd.conf.j2"
+    dest: "{{ node_config_directory }}/nova-libvirt/libvirtd.conf"
+  when: inventory_hostname in groups['compute']
+
 - include: ../../config.yml
   vars:
     service_name: "nova-novncproxy"
