@@ -1,0 +1,11 @@
+---
+- name: Ensuring rsyslog.d directory exists
+  file:
+    path: "{{ node_config_directory }}/rsyslog/rsyslog.d"
+    state: "directory"
+    recurse: yes
+
+- name: Copying rsyslog config
+  template:
+    src: "roles/common/templates/rsyslog.d.conf.j2"
+    dest: "{{ node_config_directory }}/rsyslog/rsyslog.d/{{ service_name }}.conf"

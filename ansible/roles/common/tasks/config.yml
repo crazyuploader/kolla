@@ -9,3 +9,15 @@
   template:
     src: "rsyslog.conf.j2"
     dest: "{{ node_config_directory }}/rsyslog/rsyslog.conf"
+
+- include: ../../logging.yml
+  vars:
+    service_name: "glance-api"
+    service_base: "glance"
+  when: enable_glance | bool
+
+- include: ../../logging.yml
+  vars:
+    service_name: "glance-registry"
+    service_base: "glance"
+  when: enable_glance | bool

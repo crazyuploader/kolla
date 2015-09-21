@@ -6,8 +6,7 @@ $KLogPermitNonKernelFacility on
 $ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat
 $RepeatedMsgReduction on
 
-$template KollaAnsibleFile,"/var/log/kolla_ansible.log"
-:syslogtag,contains,"ansible" ?KollaAnsibleFile
+$IncludeConfig /etc/rsyslog.d/
 
 $template DynFile,"/var/log/syslog.log"
 *.* ?DynFile
