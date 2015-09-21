@@ -50,8 +50,9 @@ Vagrant.configure(2) do |config|
   # Next to the hostonly NAT-network there is a host-only network with all
   # nodes attached. Plus, each node receives a 3rd adapter connected to the
   # outside public network.
-  config.vm.network "private_network", ip: pick_address
-  config.vm.network "public_network", dev: BRIDGE_INTERFACE, mode: 'bridge', type: 'bridge'
+  # TODO (mandre): The network contifuration was moved to VM definition block
+  # until vagrant-libvirt accepts private DHCP networks.
+  # See upstream issue https://github.com/pradels/vagrant-libvirt/issues/427
 
   my_privatekey = File.read(File.join(File.dirname(__FILE__), "vagrantkey"))
   my_publickey = File.read(File.join(File.dirname(__FILE__), "vagrantkey.pub"))
@@ -75,6 +76,8 @@ Vagrant.configure(2) do |config|
   # The operator controls the deployment
   config.vm.define "operator" do |admin|
     admin.vm.hostname = "operator.local"
+    admin.vm.network "private_network", ip: pick_address
+    admin.vm.network "public_network", dev: BRIDGE_INTERFACE, mode: 'bridge', type: 'bridge'
     admin.vm.provision :shell, path: "bootstrap.sh", args: "operator #{MULTINODE ? 'multinode' : 'aio'}"
     admin.vm.synced_folder "..", "/home/vagrant/kolla", create:"True", type: 'nfs'
     admin.vm.synced_folder "storage/operator/", "/data/host", create:"True", type: 'nfs'
@@ -97,6 +100,8 @@ Vagrant.configure(2) do |config|
     (1..NUMBER_OF_COMPUTE_NODES).each do |i|
       config.vm.define "compute0#{i}" do |compute|
         compute.vm.hostname = "compute0#{i}.local"
+        compute.vm.network "private_network", ip: pick_address
+        compute.vm.network "public_network", dev: BRIDGE_INTERFACE, mode: 'bridge', type: 'bridge'
         compute.vm.provision :shell, path: "bootstrap.sh"
         compute.vm.synced_folder "storage/compute/", "/data/host", create:"True", type: 'nfs'
         compute.vm.synced_folder "storage/shared/", "/data/shared", create:"True", type: 'nfs'
@@ -112,6 +117,8 @@ Vagrant.configure(2) do |config|
     (1..NUMBER_OF_STORAGE_NODES).each do |i|
       config.vm.define "storage0#{i}" do |storage|
         storage.vm.hostname = "storage0#{i}.local"
+        storage.vm.network "private_network", ip: pick_address
+        storage.vm.network "public_network", dev: BRIDGE_INTERFACE, mode: 'bridge', type: 'bridge'
         storage.vm.provision :shell, path: "bootstrap.sh"
         storage.vm.synced_folder "storage/storage/", "/data/host", create:"True"
         storage.vm.synced_folder "storage/shared/", "/data/shared", create:"True"
@@ -127,6 +134,8 @@ Vagrant.configure(2) do |config|
     (1..NUMBER_OF_NETWORK_NODES).each do |i|
       config.vm.define "network0#{i}" do |network|
         network.vm.hostname = "network0#{i}.local"
+        network.vm.network "private_network", ip: pick_address
+        network.vm.network "public_network", dev: BRIDGE_INTERFACE, mode: 'bridge', type: 'bridge'
         network.vm.provision :shell, path: "bootstrap.sh"
         network.vm.synced_folder "storage/network/", "/data/host", create:"True"
         network.vm.synced_folder "storage/shared/", "/data/shared", create:"True"
@@ -142,6 +151,8 @@ Vagrant.configure(2) do |config|
     (1..NUMBER_OF_CONTROL_NODES).each do |i|
       config.vm.define "control0#{i}" do |control|
         control.vm.hostname = "control0#{i}.local"
+        control.vm.network "private_network", ip: pick_address
+        control.vm.network "public_network", dev: BRIDGE_INTERFACE, mode: 'bridge', type: 'bridge'
         control.vm.provision :shell, path: "bootstrap.sh"
         control.vm.synced_folder "storage/control/", "/data/host", create:"True", type: 'nfs'
         control.vm.synced_folder "storage/shared/", "/data/shared", create:"True", type: 'nfs'
