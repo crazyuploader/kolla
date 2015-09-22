@@ -105,6 +105,9 @@ function configure_operator {
     cp -r ~vagrant/kolla/etc/kolla/ /etc/kolla
     chown -R vagrant: /etc/kolla
 
+    # copy pub key for nova key pair
+    cp ~/.ssh/authorized_keys ~/.ssh/id_rsa.pub
+
     configure_kolla
 
     # Make sure Ansible uses scp.
