@@ -1,0 +1,113 @@
+- name: Starting Ceilometer-api container
+  docker:
+    docker_api_version: "{{ docker_api_version }}"
+    net: host
+    pull: "{{ docker_pull_policy }}"
+    restart_policy: "{{ docker_restart_policy }}"
+    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    state: reloaded
+    registry: "{{ docker_registry }}"
+    username: "{{ docker_registry_username }}"
+    password: "{{ docker_registry_password }}"
+    insecure_registry: "{{ docker_insecure_registry }}"
+    name: ceilometer_api
+    image: "{{ ceilometer_api_image_full }}"
+    volumes: "{{ node_config_directory }}/ceilometer-api/:/opt/kolla/ceilometer-api/:ro"
+    env:
+      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+  when: inventory_hostname in groups['ceilometer-api']
+
+- name: Starting Ceilometer-alarm container
+  docker:
+    docker_alarm_version: "{{ docker_alarm_version }}"
+    net: host
+    pull: "{{ docker_pull_policy }}"
+    restart_policy: "{{ docker_restart_policy }}"
+    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    state: reloaded
+    registry: "{{ docker_registry }}"
+    username: "{{ docker_registry_username }}"
+    password: "{{ docker_registry_password }}"
+    insecure_registry: "{{ docker_insecure_registry }}"
+    name: ceilometer_alarm
+    image: "{{ ceilometer_alarm_image_full }}"
+    volumes: "{{ node_config_directory }}/ceilometer-alarm/:/opt/kolla/ceilometer-alarm/:ro"
+    env:
+      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+  when: inventory_hostname in groups['ceilometer-alarm']
+
+- name: Starting Ceilometer-central container
+  docker:
+    docker_central_version: "{{ docker_central_version }}"
+    net: host
+    pull: "{{ docker_pull_policy }}"
+    restart_policy: "{{ docker_restart_policy }}"
+    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    state: reloaded
+    registry: "{{ docker_registry }}"
+    username: "{{ docker_registry_username }}"
+    password: "{{ docker_registry_password }}"
+    insecure_registry: "{{ docker_insecure_registry }}"
+    name: ceilometer_central
+    image: "{{ ceilometer_central_image_full }}"
+    volumes: "{{ node_config_directory }}/ceilometer-central/:/opt/kolla/ceilometer-central/:ro"
+    env:
+      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+  when: inventory_hostname in groups['ceilometer-central']\
+
+- name: Starting Ceilometer-collector container
+  docker:
+    docker_collector_version: "{{ docker_collector_version }}"
+    net: host
+    pull: "{{ docker_pull_policy }}"
+    restart_policy: "{{ docker_restart_policy }}"
+    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    state: reloaded
+    registry: "{{ docker_registry }}"
+    username: "{{ docker_registry_username }}"
+    password: "{{ docker_registry_password }}"
+    insecure_registry: "{{ docker_insecure_registry }}"
+    name: ceilometer_collector
+    image: "{{ ceilometer_collector_image_full }}"
+    volumes: "{{ node_config_directory }}/ceilometer-collector/:/opt/kolla/ceilometer-collector/:ro"
+    env:
+      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+  when: inventory_hostname in groups['ceilometer-collector']
+
+- name: Starting Ceilometer-compute container
+  docker:
+    docker_compute_version: "{{ docker_compute_version }}"
+    net: host
+    pull: "{{ docker_pull_policy }}"
+    restart_policy: "{{ docker_restart_policy }}"
+    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    state: reloaded
+    registry: "{{ docker_registry }}"
+    username: "{{ docker_registry_username }}"
+    password: "{{ docker_registry_password }}"
+    insecure_registry: "{{ docker_insecure_registry }}"
+    name: ceilometer_compute
+    image: "{{ ceilometer_compute_image_full }}"
+    volumes: "{{ node_config_directory }}/ceilometer-compute/:/opt/kolla/ceilometer-compute/:ro"
+    env:
+      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+  when: inventory_hostname in groups['ceilometer-compute']
+
+- name: Starting Ceilometer-notification container
+  docker:
+    docker_notification_version: "{{ docker_notification_version }}"
+    net: host
+    pull: "{{ docker_pull_policy }}"
+    restart_policy: "{{ docker_restart_policy }}"
+    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    state: reloaded
+    registry: "{{ docker_registry }}"
+    username: "{{ docker_registry_username }}"
+    password: "{{ docker_registry_password }}"
+    insecure_registry: "{{ docker_insecure_registry }}"
+    name: ceilometer_notification
+    image: "{{ ceilometer_notification_image_full }}"
+    volumes: "{{ node_config_directory }}/ceilometer-notification/:/opt/kolla/ceilometer-notification/:ro"
+    env:
+      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+  when: inventory_hostname in groups['ceilometer-notification']

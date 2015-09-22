@@ -1,0 +1,52 @@
+[DEFAULT]
+lock_path = /var/lib/ceilometer/tmp
+verbose= true
+debug = true
+
+[alarm]
+partition_rpc_topic=alarm_partition_coordination
+evaluation_interval=60
+record_history=True
+
+
+[api]
+port={{ ceilometer_api_port }}
+
+[collector]
+udp_port={{ ceilometer_collector_port }}
+
+
+[database]
+connection=mongodb://{{ ceilometer_database_address }}:27017/{{ ceilometer_database_name }}
+
+
+
+[keystone_authtoken]
+
+auth_uri = http://{{ kolla_internal_address }}:{{ keystone_public_port }}
+auth_url = http://{{ kolla_internal_address }}:{{ keystone_admin_port }}
+auth_plugin = password
+project_domain_id = default
+user_domain_id = default
+project_name = service
+username = {{ ceilometer_keystone_user }}
+password = {{ ceilometer_keystone_password }}
+
+[notification]
+ack_on_event_error=True
+store_events=False
+
+[service_credentials]
+
+os_username={{ ceilometer_keystone_user }}
+os_password={{ ceilometer_keystone_password }}
+os_tenant_name=service
+os_auth_url=http://{{ kolla_internal_address }}:{{ keystone_public_port }}
+os_region_name={{ openstack_region_name }}
+
+
+[oslo_messaging_rabbit]
+rabbit_userid = {{ rabbitmq_user }}
+rabbit_password = {{ rabbitmq_password }}
+rabbit_host = {{ kolla_internal_address }}
+rabbit_ha_queues = true
