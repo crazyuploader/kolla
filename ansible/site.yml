@@ -47,3 +47,7 @@
 - hosts: [murano-api, murano-engine]
   roles:
     - { role: murano, tags: murano, when: enable_murano | bool }
+
+- hosts: [ceilometer-api, ceilometer-alarm, ceilometer-central, ceilometer-collector, ceilometer-compute, ceilometer-notification]
+  roles:
+    - { role: murano, tags: ceilometer, when: enable_ceilometer | bool }

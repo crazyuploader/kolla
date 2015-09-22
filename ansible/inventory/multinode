@@ -62,6 +62,9 @@ control
 [murano:children]
 control
 
+[ceilometer:children]
+control
+
 
 # Additional control implemented here. These groups allow you to control which
 # services run on which hosts at a per-service level.
@@ -142,3 +145,22 @@ murano
 
 [murano-engine:children]
 murano
+
+#Ceilometer
+[ceilometer-api:children]
+ceilometer
+
+[ceilometer-alarm:children]
+ceilometer
+
+[ceilometer-central:children]
+ceilometer
+
+[ceilometer-collector:children]
+ceilometer
+
+[ceilometer-compute:children]
+ceilometer
+
+[ceilometer-notification:children]
+ceilometer
