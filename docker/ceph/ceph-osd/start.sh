@@ -18,7 +18,7 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
 
     # Preparing the OSD for use with Ceph
     ceph-disk prepare "${OSD_DEV}"
-    OSD_ID="$(ceph osd create)"
+    OSD_ID=$(ceph osd create)
     OSD_DIR="/var/lib/ceph/osd/ceph-${OSD_ID}"
     mkdir -p "${OSD_DIR}"
     mount "${OSD_DEV}1" "${OSD_DIR}"
