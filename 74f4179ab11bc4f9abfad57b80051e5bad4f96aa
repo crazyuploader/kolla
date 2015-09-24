@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a1a9d01_861db411",
+        "filename": "ansible/roles/cinder/tasks/main.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2015-09-24T15:53:52Z",
+      "side": 1,
+      "message": "When statements already exist within these yml files.  Why add another when check outside?",
+      "revId": "74f4179ab11bc4f9abfad57b80051e5bad4f96aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1a9d01_461d5cbc",
+        "filename": "ansible/roles/cinder/templates/cinder-volume.json.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2015-09-24T15:53:52Z",
+      "side": 1,
+      "message": "Not sure here, but does cinder-volume command need to include the two additional config files when ceph is enabled?",
+      "revId": "74f4179ab11bc4f9abfad57b80051e5bad4f96aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1a9d01_46e23ca1",
+        "filename": "ansible/roles/cinder/templates/cinder.conf.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2015-09-24T15:53:52Z",
+      "side": 1,
+      "message": "Should this be a variable set by ansible?",
+      "revId": "74f4179ab11bc4f9abfad57b80051e5bad4f96aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1a9d01_2c9fe760",
+        "filename": "ansible/roles/common/tasks/cinder.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2015-09-24T15:53:52Z",
+      "side": 1,
+      "message": "This seems a bit too specific to be a common task.  What\u0027s the purpose here?  What can\u0027t this be in \u0027ansible/roles/cinder/tasks/cinder.yml\u0027? or even config.yml?",
+      "revId": "74f4179ab11bc4f9abfad57b80051e5bad4f96aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1a9d01_2cdb671d",
+        "filename": "ansible/roles/common/tasks/glance.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2015-09-24T15:53:52Z",
+      "side": 1,
+      "message": "Same question cinder.yml.  Wouldn\u0027t it make sense for this be glance specific and not in common?",
+      "revId": "74f4179ab11bc4f9abfad57b80051e5bad4f96aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1a9d01_ec624f16",
+        "filename": "ansible/roles/glance/templates/glance-api.json.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2015-09-24T15:53:52Z",
+      "side": 1,
+      "message": "Does the command need to change to specify ceph config files?",
+      "revId": "74f4179ab11bc4f9abfad57b80051e5bad4f96aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1a9d01_203ccb92",
+        "filename": "docker/glance/glance-api/config-external.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2015-09-24T15:53:52Z",
+      "side": 1,
+      "message": "So technically this will never be called.  It\u0027s fine if you want you update it, but you don\u0027t have to.  Same comment for all the config-external updates.",
+      "revId": "74f4179ab11bc4f9abfad57b80051e5bad4f96aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
