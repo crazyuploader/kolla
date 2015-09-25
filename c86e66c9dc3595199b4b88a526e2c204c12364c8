@@ -16,6 +16,24 @@
       "revId": "c86e66c9dc3595199b4b88a526e2c204c12364c8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1a9d01_b6580a58",
+        "filename": "ansible/roles/ceph/tasks/generate_cluster.yml",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-25T07:38:52Z",
+      "side": 1,
+      "message": "Unfortunately if you look closely youll notice that the task above doesnt register a variable so there is no failure to split on.\n\nSince this task runs once _per_ _deployment_ and never again, I am going to leave it as is because there is no place in the playbook to put a when statement like you describe.\n\nIf it should become an issue we can revisit since there are other ways I can do it, but they are far messier than a single sleep task.",
+      "parentUuid": "9a1a9d01_c695d540",
+      "revId": "c86e66c9dc3595199b4b88a526e2c204c12364c8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
