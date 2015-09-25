@@ -16,6 +16,24 @@
       "revId": "bb2acbc1597fd93ddca0620289091252211c6699",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1a9d01_68eccbc7",
+        "filename": "vagrant/Vagrantfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-09-25T10:27:01Z",
+      "side": 1,
+      "message": "this is actually a pretty bad way to do it (not to mention the three pipes when this can all be done with one awk command). I would typically drop to using the python libs for this but I am unfamiliar with what is preinstalled in this case. So we may be stuck with this.\n\nOnce the way to discover the default interface has been agreed on, the line should look like this:\n\n    ip addr show ${INTERFACE} | awk -F\u0027[ /]+\u0027 \u0027/inet / {print $3}\u0027",
+      "parentUuid": "9a1a9d01_287a5325",
+      "revId": "bb2acbc1597fd93ddca0620289091252211c6699",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
