@@ -90,6 +90,12 @@ $template SwiftObjectFile,"/var/log/swift/swift-object-server.log"
 $template SwiftProxyFile,"/var/log/swift/swift-proxy-server.log"
 :syslogtag,contains,"swift-proxy-server" ?SwiftProxyFile
 
+$template MuranoEngineFile,"/var/log/murano/murano-engine.log"
+:syslogtag,contains,"murano-engine" ?MuranoEngineFile
+
+$template MuranoApiFile,"/var/log/murano/murano-api.log"
+:syslogtag,contains,"murano-api" ?MuranoApiFile
+
 $template DynFile,"/var/log/syslog.log"
 *.* ?DynFile
 & ~
