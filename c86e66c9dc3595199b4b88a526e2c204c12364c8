@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a1a9d01_c695d540",
+        "filename": "ansible/roles/ceph/tasks/generate_cluster.yml",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2015-09-25T02:27:10Z",
+      "side": 1,
+      "message": "I think it would be better to have a \u0027until\u0027 statement for the above task to wait for the keys to be generated.   That would replace the sleep.\nSomething like: until: ceph_keys.stdout.split()[2] \u003d\u003d \u0027SUCCESS\u0027\n-1 Because I think it\u0027s possible to do this here.",
+      "revId": "c86e66c9dc3595199b4b88a526e2c204c12364c8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
