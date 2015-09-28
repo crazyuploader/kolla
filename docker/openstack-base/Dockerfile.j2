@@ -57,4 +57,4 @@ RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
 #               NB: Please remove patch from the list of packages for both
 #                   RPM and APT.
 COPY 0001-Fix-unintended-assignment-of-syslog.patch /
-RUN patch -p1 -d /usr/lib/python2.7/site-packages < /0001-Fix-unintended-assignment-of-syslog.patch
+RUN patch -p1 -d /usr/lib/python2.7/site-packages/oslo_log < /0001-Fix-unintended-assignment-of-syslog.patch
