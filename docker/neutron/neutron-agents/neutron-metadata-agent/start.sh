@@ -5,7 +5,6 @@ CMD="/usr/bin/neutron-metadata-agent"
 ARGS="--config-file /etc/neutron/neutron.conf --config-file /etc/neutron/metadata_agent.ini"
 
 # Loading common functions.
-source /opt/kolla/kolla-common.sh
 source /opt/kolla/config-sudoers.sh
 
 # Override set_configs() here because it doesn't work for fat containers like
