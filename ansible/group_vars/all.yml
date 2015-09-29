@@ -35,6 +35,10 @@ kolla_external_address: "{{ kolla_internal_address }}"
 database_address: "{{ kolla_internal_address }}"
 database_user: "root"
 
+####################
+# Consul options
+####################
+enable_consul: "no"
 
 ####################
 # Docker options
@@ -76,6 +80,11 @@ rabbitmq_cluster_port: "25672"
 rabbitmq_epmd_port: "4369"
 
 haproxy_stats_port: "1984"
+
+consul_client_port_serf_lan: "9301"
+consul_client_port_rpc: "9400"
+consul_client_port_http: "9500"
+consul_client_port_dns: "9610"
 
 keystone_public_port: "5000"
 keystone_admin_port: "35357"

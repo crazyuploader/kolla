@@ -1,0 +1,11 @@
+#! /bin/bash
+
+/usr/bin/check_port.pl -p {{ mariadb_port }} -h {{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}
+
+if [ $? -eq 0 ]; then
+    curl -X PUT -d '{{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}' http://{{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}:8500/v1/kv/openstack/database/control01
+    exit 0
+else
+    curl -X DELETE  http://{{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}:8500/v1/kv/openstack/database/{{ inventory_hostname }}
+    exit 2
+fi

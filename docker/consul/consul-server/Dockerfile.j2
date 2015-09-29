@@ -1,0 +1,12 @@
+FROM {{ namespace }}/{{ image_prefix }}consul-base:{{ tag }}
+MAINTAINER Kolla Project (https://launchpad.net/kolla)
+
+ADD https://dl.bintray.com/mitchellh/consul/${CONSUL_VERSION}_web_ui.zip /tmp/webui.zip
+RUN cd /tmp && unzip webui.zip && mv dist /ui && rm webui.zip
+
+COPY start.sh /
+COPY config-external.sh /opt/kolla/
+
+CMD ["/start.sh"]
+
+{{ include_footer }}
