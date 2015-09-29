@@ -1,0 +1,17 @@
+{
+    "command": "confd -interval 1 -backend consul -node {% for host in groups['consul-server'] %} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:8500 {% if not loop.last %},{% endif %} {% endfor %}",
+    "config_files": [
+        {
+            "source": "/opt/kolla/config_files/confd/conf.d/haproxy.toml",
+            "dest": "/etc/confd/conf.d/haproxy.toml",
+            "owner": "root",
+            "perm": "0644"
+        },
+	{
+	    "source": "/opt/kolla/config_files/confd/templates/haproxy.cfg.tmpl",
+            "dest": "/etc/confd/templates/haproxy.cfg.tmpl",
+            "owner": "root",
+            "perm": "0644"
+	}
+    ]
+}

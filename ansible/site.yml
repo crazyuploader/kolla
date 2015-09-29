@@ -16,6 +16,14 @@
   roles:
     - { role: rabbitmq, tags: rabbitmq, when: enable_rabbitmq | bool }
 
+- hosts: consul-server
+  roles:
+    - { role: consul-server, tags: consul, when: enable_consul | bool }
+
+- hosts: consul-client
+  roles:
+    - { role: consul-client, tags: consul, when: enable_consul | bool }
+
 - hosts: keystone
   roles:
     - { role: keystone, tags: keystone, when: enable_keystone | bool }

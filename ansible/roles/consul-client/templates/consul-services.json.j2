@@ -1,0 +1,13 @@
+{
+    "service": {
+        "name": "database",
+        "port": 3306,
+        "tags": ["database"],
+        "check": {
+	    "id": "database-service",
+	    "name": "database Status",
+            "script": " /opt/kolla/consul-bin/service_register.sh ",
+            "interval": "2s"
+        }
+    }
+}

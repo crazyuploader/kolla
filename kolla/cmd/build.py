@@ -38,7 +38,7 @@ from requests.exceptions import ConnectionError
 
 logging.basicConfig()
 LOG = logging.getLogger(__name__)
-LOG.setLevel(logging.INFO)
+LOG.setLevel(logging.DEBUG)
 
 signal.signal(signal.SIGINT, signal.SIG_DFL)
 

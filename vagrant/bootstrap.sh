@@ -51,7 +51,7 @@ EOF
 
         # Despite it shipping with /etc/sysconfig/docker, Docker is not configured to
         # load it from it's service file.
-        sed -i -r "s,(ExecStart)=(.+),\1=/usr/bin/docker -d --insecure-registry ${REGISTRY} --registry-mirror=http://${REGISTRY}," /usr/lib/systemd/system/docker.service
+        sed -i -r "s,(ExecStart)=(.+),\1=/usr/bin/docker -d --insecure-registry ${REGISTRY} --insecure-registry 9.12.248.205:5000 --registry-mirror=http://${REGISTRY}," /usr/lib/systemd/system/docker.service
 
         systemctl daemon-reload
         systemctl enable docker
@@ -92,6 +92,7 @@ function configure_kolla {
 
 # Configure the operator node and install some additional packages.
 function configure_operator {
+    yum install -y emacs
     yum install -y git mariadb && yum clean all
     pip install --upgrade ansible python-openstackclient
 
@@ -144,6 +145,8 @@ EOF
             registry:0.9.1
     fi
 }
+
+yum install -y emacs tcpdump net-tools
 
 prep_work
 install_docker

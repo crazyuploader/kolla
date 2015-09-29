@@ -1,0 +1,33 @@
+- name: Ensuring consul client config directory exist
+  file:
+    path: "{{ node_config_directory }}/consul-client/"
+    state: "directory"
+    recurse: "yes"
+
+- name: Copying over consul client config(s)
+  template:
+    src: "consul.json.j2"
+    dest: "{{ node_config_directory }}/consul-client/consul.json"
+
+- name: Ensuring consul client service directory exist
+  file:
+    path: "{{ node_config_directory }}/consul-client/services"
+    state: "directory"
+    recurse: "yes"
+
+- name: Copying over consul client services definition file
+  template:
+    src: "consul-services.json.j2"
+    dest: "{{ node_config_directory }}/consul-client/services/consul-services.json"
+
+- name: Ensuring consul client service directory exist
+  file:
+    path: "{{ node_config_directory }}/consul-bin/"
+    state: "directory"
+    recurse: "yes"
+
+- name: Copying over consul client service registration file
+  template:
+    src: "service_register.sh.j2"
+    dest: "{{ node_config_directory }}/consul-bin/service_register.sh"
+    mode: 0755
