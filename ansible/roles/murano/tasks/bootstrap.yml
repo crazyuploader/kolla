@@ -46,6 +46,11 @@
     env:
       KOLLA_BOOTSTRAP:
       KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      OS_AUTH_URL: "{{ openstack_auth_v2.auth_url }}"
+      OS_USERNAME: "{{ openstack_auth_v2.username }}"
+      OS_PASSWORD: "{{ openstack_auth_v2.password }}"
+      OS_TENANT_NAME: "{{ openstack_auth_v2.project_name }}"
+      OS_VOLUME_API_VERSION: "2"
   run_once: True
   when: database.stdout.find('localhost | SUCCESS => ') != -1 and (database.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed
 

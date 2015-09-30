@@ -11,4 +11,9 @@ RUN ln -s murano-base-source/* murano \
     && cp -r /murano/etc/murano/* /etc/murano/ \
     && chown -R murano: /etc/murano /var/log/murano /home/murano
 
+RUN cd murano \
+    && pushd ./meta/io.murano \
+    && zip -r ../../io.murano.zip * \
+    && popd
+
 {% endif %}

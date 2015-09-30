@@ -8,6 +8,8 @@ source /opt/kolla/kolla-common.sh
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     su -s /bin/sh -c "murano-db-manage --config-file /etc/murano/murano.conf upgrade" murano
+    cd murano
+    murano package-import --is-public io.murano.zip
     exit 0
 fi
 
