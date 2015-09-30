@@ -1,0 +1,13 @@
+{
+    "service": {
+        "name": "database",
+        "port": {{ mariadb_port }},
+        "tags": ["database"],
+        "check": {
+            "id": "database-service",
+            "name": "database Status",
+            "script": " /opt/kolla/consul-bin/service_register.sh ",
+            "interval": "2s"
+        }
+    }
+}

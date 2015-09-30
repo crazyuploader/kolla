@@ -1,0 +1,8 @@
+---
+- include: config.yml
+  # TODO: use this condition when combine consul-server and -client
+  #       in the same role
+  when: inventory_hostname in groups['consul-server']
+
+- include: start.yml
+  when: inventory_hostname in groups['consul-server']
