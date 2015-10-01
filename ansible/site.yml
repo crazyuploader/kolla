@@ -3,6 +3,14 @@
   roles:
     - { role: ceph, tags: ceph, when: enable_ceph | bool }
 
+- hosts: consul-server
+  roles:
+    - { role: consul-server, tags: consul, when: enable_consul | bool }
+
+- hosts: consul-client
+  roles:
+    - { role: consul-client, tags: consul, when: enable_consul | bool }
+
 - hosts: [haproxy, mariadb, rabbitmq, cinder-api, glance-api, keystone, nova-api, neutron-server, swift-proxy-server]
   roles:
     - { role: haproxy, tags: haproxy, when: enable_haproxy | bool }
