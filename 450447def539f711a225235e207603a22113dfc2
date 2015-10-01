@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a1a9d01_d19cc45f",
+        "filename": "docker/base/start.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-10-01T13:56:43Z",
+      "side": 1,
+      "message": "Have you tried setting a default CMD and ARGS above kolla_extend_start sourcing?\n\nSomething like that:\n\n  CMD\u003d$(cat /run_command)\n  ARGS\u003d\u0027\u0027\n  source kolla_extend_start\n\n  echo running command: \u0027${CMD} ${ARGS}\u0027\"\n  exec ${CMD} ${ARGS}\n\nThis way, scripts like docker/ceph/ceph-osd/extend_start.sh can be even simpler.\n\nI\u0027ve only been through the first few files so I\u0027m not sure it would work globally.",
+      "revId": "450447def539f711a225235e207603a22113dfc2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
