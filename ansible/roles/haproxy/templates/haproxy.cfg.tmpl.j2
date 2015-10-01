@@ -1,0 +1,54 @@
+global
+  daemon
+  maxconn 4000
+  stats socket /run/haproxy.sock
+
+defaults
+  mode http
+  option redispatch
+  retries 3
+  timeout http-request 10s
+  timeout queue 1m
+  timeout connect 10s
+  timeout client 1m
+  timeout server 1m
+  timeout check 10s
+
+listen stats :{{ haproxy_stats_port }}
+   mode http
+   stats enable
+   stats uri /
+   stats refresh 15s
+   stats realm Haproxy\ Stats
+   stats auth {{ haproxy_user }}:{{ haproxy_password }}
+
+listen mariadb
+  mode tcp
+  option tcpka
+  option mysql-check user haproxy
+  bind {{ kolla_internal_address }}:{{ mariadb_port }}
+  {% raw %}
+  {{range gets "/openstack/database/*"}}
+  server {{base .Key}} {{.Value}}:3306 check inter 2000 rise 2 fall 5
+  {{end}}
+  {% endraw %}
+
+{% if enable_rabbitmq | bool %}
+listen rabbitmq
+  mode tcp
+  option tcpka
+  bind {{ kolla_internal_address }}:{{ rabbitmq_port }}
+  {% raw %}
+  {{range gets "/openstack/rabbitmq/*"}}
+  server {{base .Key}} {{.Value}}:5672 check inter 2000 rise 2 fall 5
+  {{end}}
+  {% endraw %}
+
+listen rabbitmq_management
+  bind {{ kolla_internal_address }}:{{ rabbitmq_management_port }}
+  {% raw %}
+  {{range gets "/openstack/rabbitmq_management/*"}}
+  server {{base .Key}} {{.Value}}:15672 check inter 2000 rise 2 fall 5
+  {{end}}
+  {% endraw %}
+{% endif %}

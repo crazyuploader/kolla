@@ -1,0 +1,17 @@
+{
+    "command": "/bin/consul agent -config-file=/etc/consul/consul.json -config-file=/etc/consul/consul-services.json",
+    "config_files": [
+        {
+            "source": "/opt/kolla/config_files/consul.json",
+            "dest": "/etc/consul/consul.json",
+            "owner": "root",
+            "perm": "0644"
+        },
+        {
+            "source": "/opt/kolla/config_files/consul-services.json",
+            "dest": "/etc/consul/consul-services.json",
+            "owner": "root",
+            "perm": "0644"
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "start_join": [ {% for host in groups['consul-server'] %} "{{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}" {% if not loop.last %},{% endif %} {% endfor %} ],
+    "domain": "{{ consul_domain }}",
+    "data_dir": "/opt/consul/data",
+    "log_level": "{{ consul_log_level }}",
+    "node_name": "{{ inventory_hostname }}",
+    "client_addr": "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}",
+    "addresses" : {
+        "http" : "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    },
+    "bind_addr": "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}",
+    "datacenter": "{{ openstack_region_name }}",
+    {% if inventory_hostname in groups['consul-server'] %}
+    "server": true,
+    "bootstrap_expect": {{ groups['consul-server']|length }},
+    "ui_dir": "/ui",
+    {% endif %}
+    "rejoin_after_leave": true,
+    "leave_on_terminate": false
+}

@@ -1,0 +1,16 @@
+---
+- name: Ensuring config directory exists
+  file:
+    path: "{{ node_config_directory }}/consul-server/"
+    state: "directory"
+    recurse: "yes"
+
+- name: Copying over config(s)
+  template:
+    src: "consul.json.j2"
+    dest: "{{ node_config_directory }}/consul-server/consul.json"
+
+- name: Copying over consul-server JSON configuration file
+  template:
+    src: "consul-server.json.j2"
+    dest: "{{ node_config_directory }}/consul-server/config.json"
