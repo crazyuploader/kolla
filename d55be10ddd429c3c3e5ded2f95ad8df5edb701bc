@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9a1a9d01_579a9a6f",
+        "filename": "docker/heat/heat-engine/start.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-10-03T05:44:45Z",
+      "side": 0,
+      "message": "no this is cruft from the initial implemntation, the db_sync is done from the api container. In fact, this code never executed once in the project because the playbooks never set KOLLA_BOOTSTRAP for this image, only the api\n\nhttps://review.openstack.org/#/c/229371/10/docker/heat/heat-api/extend_start.sh",
+      "parentUuid": "9a1a9d01_226594e0",
+      "revId": "d55be10ddd429c3c3e5ded2f95ad8df5edb701bc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a1a9d01_427be87b",
         "filename": "docker/mariadb/Dockerfile.j2",
         "patchSetId": 10
@@ -30,6 +48,24 @@
       "writtenOn": "2015-10-02T04:16:12Z",
       "side": 0,
       "message": "What happens to config-galera.sh?\n\nShouldn\u0027t you remove it if it\u0027s unused?",
+      "revId": "d55be10ddd429c3c3e5ded2f95ad8df5edb701bc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1a9d01_97903250",
+        "filename": "docker/mariadb/Dockerfile.j2",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-10-03T05:44:45Z",
+      "side": 0,
+      "message": "If you look in the review you will see that i renamed config-galera.sh to extend_start.sh\n\ndocker/mariadb/extend_start.sh\nrenamed from docker/mariadb/config-galera.sh",
+      "parentUuid": "9a1a9d01_427be87b",
       "revId": "d55be10ddd429c3c3e5ded2f95ad8df5edb701bc",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
