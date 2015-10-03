@@ -1,0 +1,36 @@
+{
+    "services": [
+        {
+            "name": "database",
+            "port": {{ mariadb_port }},
+            "tags": ["database"],
+            "check": {
+                "id": "database-service",
+                "name": "database Status",
+                "script": "/opt/kolla/consul-bin/service_register.sh database",
+                "interval": "2s"
+            }
+        },
+        {
+            "name": "keystone",
+            "tags": ["keystone"],
+            "check": {
+                "id": "keystone-service",
+                "name": "keystone Status",
+                "script": "/opt/kolla/consul-bin/service_register.sh keystone",
+                "interval": "2s"
+            }
+        },
+        {
+            "name": "rabbitmq",
+            "port": {{ rabbitmq_port }},
+            "tags": ["rabbitmq"],
+            "check": {
+                "id": "rabbitmq-service",
+                "name": "rabbitmq Status",
+                "script": "/opt/kolla/consul-bin/service_register.sh rabbitmq",
+                "interval": "2s"
+            }
+        }
+    ]
+}

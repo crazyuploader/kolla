@@ -1,0 +1,84 @@
+global
+  daemon
+  maxconn 4000
+  stats socket /run/haproxy.sock
+
+defaults
+  mode http
+  option redispatch
+  retries 3
+  timeout http-request 10s
+  timeout queue 1m
+  timeout connect 10s
+  timeout client 1m
+  timeout server 1m
+  timeout check 10s
+
+listen stats :{{ haproxy_stats_port }}
+   mode http
+   stats enable
+   stats uri /
+   stats refresh 15s
+   stats realm Haproxy\ Stats
+   stats auth {{ haproxy_user }}:{{ haproxy_password }}
+
+{% if enable_rabbitmq | bool %}
+listen mariadb
+  mode tcp
+  option tcpka
+  option mysql-check user haproxy
+  bind {{ kolla_internal_address }}:{{ mariadb_port }}
+  {% raw %}
+  {{range $index, $element := gets "/openstack/database/*"}}
+  {% endraw %}
+  {% raw %} server {{base .Key}} {{.Value}}:{% endraw %}{{ mariadb_port }} {% raw %} check inter 2000 rise 2 fall 5  {{if gt $index 0}} backup {{end}} {% endraw %}
+  {% raw %}
+  {{end}}
+  {% endraw %}
+{% endif %}
+
+{% if enable_rabbitmq | bool %}
+listen rabbitmq
+  mode tcp
+  option tcpka
+  bind {{ kolla_internal_address }}:{{ rabbitmq_port }}
+  {% raw %}
+  {{range $index, $element := gets "/openstack/rabbitmq/*"}}
+  {% endraw %}
+  {% raw %} server {{base .Key}} {{.Value}}:{% endraw %}{{ rabbitmq_port }} {% raw %}check inter 2000 rise 2 fall 5 {{if gt $index 0}} backup {{end}} {% endraw %}
+  {% raw %}
+  {{end}}
+  {% endraw %}
+
+listen rabbitmq_management
+  bind {{ kolla_internal_address }}:{{ rabbitmq_management_port }}
+  {% raw %}
+  {{range $index, $element := gets "/openstack/rabbitmq_management/*"}}
+  {% endraw %}
+  {% raw %} server {{base .Key}} {{.Value}}:{% endraw %}{{ rabbitmq_management_port }} {% raw %}check inter 2000 rise 2 fall 5 {{if gt $index 0}} backup {{end}} {% endraw %}
+  {% raw %}
+  {{end}}
+  {% endraw %}
+{% endif %}
+
+{% if enable_keystone | bool %}
+listen keystone_public
+  bind {{ kolla_internal_address }}:{{ keystone_public_port }}
+  {% raw %}
+  {{range $index, $element := gets "/openstack/keystone_public/*"}}
+  {% endraw %}
+  {% raw %} server {{base .Key}} {{.Value}}:{% endraw %}{{ keystone_public_port }} {% raw %}check inter 2000 rise 2 fall 5 {% endraw %}
+  {% raw %}
+  {{end}}
+  {% endraw %}
+
+listen keystone_admin
+  bind {{ kolla_internal_address }}:{{ keystone_admin_port }}
+  {% raw %}
+  {{range $index, $element := gets "/openstack/keystone_admin/*"}}
+  {% endraw %}
+  {% raw %} server {{base .Key}} {{.Value}}:{% endraw %}{{ keystone_admin_port }} {% raw %}check inter 2000 rise 2 fall 5 {% endraw %}
+  {% raw %}
+  {{end}}
+  {% endraw %}
+{% endif %}

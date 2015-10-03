@@ -1,0 +1,12 @@
+[template]
+src = "haproxy.cfg.tmpl"
+dest = "/etc/haproxy/haproxy.cfg"
+keys = [
+     "/openstack",
+]
+
+# File ownership and mode information
+owner = "root"
+mode = "0644"
+
+reload_cmd = "/usr/sbin/haproxy  -f /etc/haproxy/haproxy.cfg  -p /var/run/haproxy.pid -sf $(cat /var/run/haproxy.pid)"
