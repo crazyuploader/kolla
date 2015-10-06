@@ -122,4 +122,44 @@ Known issues
    Get more information about the issue from DockerBug_.
 
 
+Setting up Docker local registry
+--------------------------------
+
+It's recommended to set up local registry when building images.
+
+Running Docker registry is easy. Just use the following command:
+
+::
+
+   docker run -d -p 4000:5000 --restart=always --name registry registry
+
+The default port of Docker registry is 5000.
+But the 5000 port is also the port of keystone-api. To avoid conflict,
+use 4000 port as Docker registry port.
+
+Now the Docker registry service is running.
+
+To make docker can pull images from local registry,
+Docker configuration need to be modified. The guide assumes that
+the IP of the machine running Docker registry is 172.22.2.81.
+
+In ubuntu, add ``--insecure-registry 172.22.2.81:4000``
+to ``DOCKER_OPTS`` in ``/etc/default/docker``.
+
+In centos, add ``--insecure-registry 172.22.2.81:4000``
+to ``DOCKER_OPTS`` in ``/etc/sysconfig/docker``.
+
+And restart the docker service.
+
+To build and push images to local registry, use the following command:
+
+::
+
+    tools/build.py --namespace 172.22.2.81:4000 --push
+
+To make kolla-ansible pull images from local registry,
+set ``"docker_registry"`` to ``"172.22.2.81:4000"`` in
+``"/etc/kolla/globals.yml"``.
+
+
 .. _DockerBug: https://github.com/docker/docker/issues/6980
