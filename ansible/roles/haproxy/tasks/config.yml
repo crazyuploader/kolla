@@ -33,3 +33,40 @@
   template:
     src: "keepalived.conf.j2"
     dest: "{{ node_config_directory }}/keepalived/keepalived.conf"
+
+# reconfigure for haproxy using consul and confd
+
+- debug: msg = "consule enabled for haproxy"
+  when: enable_consul | bool
+
+- name: Ensuring cond config directory exists
+  file:
+    path: "{{ node_config_directory }}/haproxy/confd/conf.d"
+    state: "directory"
+    recurse: "yes"
+  when: enable_consul | bool
+
+- name: Ensuring cond config directory exists
+  file:
+    path: "{{ node_config_directory }}/haproxy/confd/templates"
+    state: "directory"
+    recurse: "yes"
+  when: enable_consul | bool
+
+- name: Copying over haproxy toml file
+  copy:
+    src: "haproxy.toml"
+    dest: "{{ node_config_directory }}/haproxy/confd/conf.d/haproxy.toml"
+  when: enable_consul | bool
+
+- name: Copying over haproxy template file
+  template:
+    src: "haproxy.cfg.tmpl.j2"
+    dest: "{{ node_config_directory }}/haproxy/confd/templates/haproxy.cfg.tmpl"
+  when: enable_consul | bool
+
+- name: Copying confd JSON configuration file to boot haproxy
+  template:
+    src: "confd.json.j2"
+    dest: "{{ node_config_directory }}/haproxy/config.json"
+  when: enable_consul | bool

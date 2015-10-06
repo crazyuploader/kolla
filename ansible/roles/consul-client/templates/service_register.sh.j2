@@ -1,0 +1,160 @@
+#! /bin/bash
+
+# To run the script
+#    # ./service_register.sh <service name, e.g., glance>
+#
+#
+
+insert_key_value() {
+    keyname=$1
+    curl -X PUT -d '{{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}' http://{{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}:8500/v1/kv/openstack/${keyname}/{{ inventory_hostname }}
+}
+
+remove_key_value() {
+    keyname=$1
+    curl -X DELETE  http://{{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}:8500/v1/kv/openstack/${keyname}/{{ inventory_hostname }}
+}
+
+
+if [ "$#" -lt 1 ]
+then
+   echo "No service name provided"
+   exit 2
+fi
+
+service_name=$1
+
+echo "Check service ${service_name}"
+
+case "${service_name}" in
+
+    database)
+        /usr/bin/check_port.pl -p {{ mariadb_port }} -h {{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}
+        if [ $? -ne 0 ]; then
+            remove_key_value database
+            exit 2
+        fi
+
+        # more advanced database check
+
+        # passed all the checks, register the service
+        insert_key_value database
+        exit 0
+        ;;
+
+    rabbitmq)
+        /usr/bin/check_port.pl -p {{ rabbitmq_port }} -h {{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}
+        if [ $? -ne 0 ]; then
+            remove_key_value rabbitmq
+            remove_key_value rabbitmq_management
+            exit 2
+        fi
+        /usr/bin/check_port.pl -p {{ rabbitmq_management_port }} -h {{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}
+        if [ $? -ne 0 ]; then
+            remove_key_value rabbitmq
+            remove_key_value rabbitmq_management
+            exit 2
+        fi
+
+        # more advanced rabbitmq check
+
+        # passed all the checks, register the service
+        insert_key_value rabbitmq
+        insert_key_value rabbitmq_managemen
+        exit 0
+        ;;
+
+    keystone)
+        /usr/bin/check_port.pl -p {{ keystone_public_port }} -h {{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}
+        if [ $? -ne 0 ]; then
+            remove_key_value keystone_public
+            remove_key_value keystone_admin
+            exit 2
+        fi
+        /usr/bin/check_port.pl -p {{ keystone_admin_port }} -h {{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}
+        if [ $? -ne 0 ]; then
+            remove_key_value keystone_public
+            remove_key_value keystone_admin
+            exit 2
+        fi
+
+        # more advanced keystone check
+        # e.g., run openstack user list
+
+        # passed all the checks, register the service
+        insert_key_value keystone_public
+        insert_key_value keystone_admin
+        exit 0
+        ;;
+
+    glance)
+        /usr/bin/check_port.pl -p {{ glance_registry_port }} -h {{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}
+        if [ $? -ne 0 ]; then
+            remove_key_value glance_registry
+            remove_key_value glance_api
+            exit 2
+        fi
+        /usr/bin/check_port.pl -p {{ glance_api_port }} -h {{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}
+        if [ $? -ne 0 ]; then
+            remove_key_value glance_registry
+            remove_key_value glance_api
+            exit 2
+        fi
+
+        # more advanced glance check
+
+        # passed all the checks, register the service
+        insert_key_value glance_registry
+        insert_key_value glance_api
+        exit 0
+        ;;
+
+    nova)
+        /usr/bin/check_port.pl -p {{ nova_api_port }} -h {{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}
+        if [ $? -ne 0 ]; then
+            remove_key_value nova_api
+            remove_key_value nova_api_ec2
+            remove_key_value nova_metadata
+            remove_key_value nova_novncproxy
+            exit 2
+        fi
+        /usr/bin/check_port.pl -p {{ nova_api_ec2_port }} -h {{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}
+        if [ $? -ne 0 ]; then
+            remove_key_value nova_api
+            remove_key_value nova_api_ec2
+            remove_key_value nova_metadata
+            remove_key_value nova_novncproxy
+            exit 2
+        fi
+        /usr/bin/check_port.pl -p {{ nova_metadata_port }} -h {{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}
+        if [ $? -ne 0 ]; then
+            remove_key_value nova_api
+            remove_key_value nova_api_ec2
+            remove_key_value nova_metadata
+            remove_key_value nova_novncproxy
+            exit 2
+        fi
+        /usr/bin/check_port.pl -p {{ nova_novncproxy_port }} -h {{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}
+        if [ $? -ne 0 ]; then
+            remove_key_value nova_api
+            remove_key_value nova_api_ec2
+            remove_key_value nova_metadata
+            remove_key_value nova_novncproxy
+            exit 2
+        fi
+
+        # more advanced nova check
+
+        # passed all the checks, register the service
+        insert_key_value nova_api
+        insert_key_value nova_api_ec2
+        insert_key_value nova_metadata
+        insert_key_value nova_novncproxy
+        exit 0
+        ;;
+
+    *)
+        echo "Invalid service name"
+        exit 2
+        ;;
+esac

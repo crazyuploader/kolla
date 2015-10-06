@@ -22,4 +22,7 @@ COPY ensure_latest_config.sh /usr/local/bin/kolla_ensure_haproxy_latest_config
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_ensure_haproxy_latest_config
 
+RUN curl -L  https://github.com/kelseyhightower/confd/releases/download/v0.10.0/confd-0.10.0-linux-amd64 -o /usr/bin/confd
+RUN chmod +x /usr/bin/confd
+
 {{ include_footer }}
