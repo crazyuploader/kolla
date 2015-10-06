@@ -25,9 +25,9 @@ containers_to_kill="
     swift_{account_{auditor,reaper,replicator,server},container_{auditor,expirer,replicator,server,updater},proxy_server,rsyncd}"
 
 echo "Stopping containers..."
-(docker stop -t 2 ${containers_to_kill} 2>&1) > /dev/null
+(docker stop -t 2 `eval echo $containers_to_kill` 2>&1) > /dev/null
 
 echo "Removing containers..."
-(docker rm -v -f ${containers_to_kill} 2>&1) > /dev/null
+(docker rm -v -f `eval echo $containers_to_kill` 2>&1) > /dev/null
 
 echo "All cleaned up!"
