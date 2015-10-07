@@ -58,7 +58,8 @@ RUN apt-get install -y --no-install-recommends \
 
     {% endif %}
 
-RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
+#RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
+RUN curl https://raw.githubusercontent.com/pypa/pip/master/contrib/get-pip.py -o get-pip.py \
     && python get-pip.py \
     && rm get-pip.py \
     && pip --no-cache-dir install -U \
