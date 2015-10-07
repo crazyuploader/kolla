@@ -23,6 +23,7 @@ from kolla.cmd import build
 
 LOG = logging.getLogger(__name__)
 
+main_images = ["ceph", "data", "glance", "haproxy", "horizon", "keepalived", "kolla-ansible", "memcached", "nova", "openvswitch", "cinder", "heat", "ironic", "keystone", "rsyslog", "mariadb", "neutron", "rabbitmq"]
 
 class BuildTest(base.BaseTestCase):
 
@@ -82,5 +83,6 @@ class BuildTestCentosSource(BuildTest):
 class BuildTestUbuntuSource(BuildTest):
     def setUp(self):
         super(BuildTestUbuntuSource, self).setUp()
+        self.build_args.extend(main_images)
         self.build_args.extend(["--base", "ubuntu",
                                 "--type", "source"])
