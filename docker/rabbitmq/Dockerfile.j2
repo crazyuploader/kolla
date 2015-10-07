@@ -25,5 +25,6 @@ RUN /usr/lib/rabbitmq/bin/rabbitmq-plugins enable --offline rabbitmq_management 
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
+USER rabbitmq
 
 {{ include_footer }}
