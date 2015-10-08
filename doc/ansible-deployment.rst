@@ -31,6 +31,9 @@ also have the Python library docker-py>=1.2.0 installed.
 On the target nodes you must have docker>=1.6.0 and docker-py>=1.2.0
 installed.
 
+It is required to run with root privilege because some directory like
+`/etc/kolla` will be changed.
+
 Deploying
 ---------
 
