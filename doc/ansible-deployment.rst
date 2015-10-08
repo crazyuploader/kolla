@@ -31,6 +31,14 @@ also have the Python library docker-py>=1.2.0 installed.
 On the target nodes you must have docker>=1.6.0 and docker-py>=1.2.0
 installed.
 
+When deploying, the following directories will be modified. Make sure
+kolla-ansible have permission to access them.
+
+- /etc
+- /etc/kolla/
+- /usr/share/kolla
+
+
 Deploying
 ---------
 
