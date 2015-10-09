@@ -1,0 +1,8 @@
+FROM {{ namespace }}/{{ image_prefix }}consul-base:{{ tag }}
+MAINTAINER Kolla Project (https://launchpad.net/kolla)
+
+RUN yum -y install perl python-openstackclient
+
+COPY check_port.pl /usr/bin/
+
+{{ include_footer }}
