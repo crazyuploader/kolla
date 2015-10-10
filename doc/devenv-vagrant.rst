@@ -40,6 +40,13 @@ On Fedora 22 it is as easy as::
 
     sudo dnf install vagrant ruby-devel libvirt-devel
 
+Then install the libvirt plugin::
+
+    vagrant plugin install vagrant-libvirt
+
+Some Linux distributions offer vagrant-libvirt packages, but they tend to
+provide too old version of plugin to run Kolla.
+
 Next install the hostmanager plugin so all hosts are recorded in /etc/hosts
 (inside each vm)::
 
@@ -62,12 +69,12 @@ than VirtualBox shared folders. On Fedora 22::
 
 Find a location in the system's home directory and checkout the Kolla repo::
 
-    git clone https://github.com/openstack/kolla.git ~/dev/kolla
+    git clone https://github.com/openstack/kolla.git
 
 Developers can now tweak the Vagrantfile or bring up the default AIO
 Centos7-based environment::
 
-    cd ~/dev/kolla/vagrant && vagrant up
+    cd kolla/dev/vagrant && vagrant up
 
 The command ``vagrant status`` provides a quick overview of the VMs composing
 the environment.
@@ -98,9 +105,10 @@ Building images
 
 Once logged on the *operator* VM call the ``kolla-build`` utility::
 
-    kolla-build
+    kolla-build --push
 
-``kolla-build`` accept arguments as documented in :doc:`image-building`.
+``kolla-build`` accept arguments as documented in :doc:`image-building`. Option
+*--push* pushes built images to registry, which is neededed by the next steps.
 
 
 Deploying OpenStack with Kolla
