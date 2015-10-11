@@ -63,7 +63,7 @@ def main():
 
         for line in disks:
             d = line.split(' ')
-            if d[0] == 'Disk':
+            if d[0] == 'Disk' and d[1] != 'Flags:':
                 dev = d[1][:-1]
 
             if line.find(partition_name) != -1:
@@ -71,9 +71,10 @@ def main():
                 # We can ignore that, it is safe
                 p = subprocess.Popen("blkid " + dev + "*", shell=True, stdout=subprocess.PIPE)
                 fs_uuid = p.communicate()[0]
+                fs_uuid = filter(lambda l: partition_name in l, fs_uuid.split("\n"))[0]
                 # The dev doesn't need to have a uuid, will be '' otherwise
                 if fs_uuid:
-                    fs_uuid = fs_uuid.split('"')[1]
+                    fs_uuid = fs_uuid.split('UUID="')[1].split('"')[0]
                 ret.append({'device': dev, 'fs_uuid': fs_uuid})
 
         module.exit_json(disks=ret)
