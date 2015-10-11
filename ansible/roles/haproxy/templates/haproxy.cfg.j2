@@ -98,6 +98,8 @@ listen nova_metadata
 {% endfor %}
 
 listen nova_novncproxy
+  balance source
+  hash-type consistent
   bind {{ kolla_internal_address }}:{{ nova_novncproxy_port }}
 {% for host in groups['nova-novncproxy'] %}
   server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:{{ nova_novncproxy_port }} check inter 2000 rise 2 fall 5
@@ -114,6 +116,8 @@ listen neutron_server
 
 {% if enable_horizon | bool %}
 listen horizon
+  balance source
+  hash-type consistent
   bind {{ kolla_internal_address }}:80
 {% for host in groups['horizon'] %}
   server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}:80 check inter 2000 rise 2 fall 5
