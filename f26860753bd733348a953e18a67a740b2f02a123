@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7a2fa921_a44535b4",
+        "filename": "doc/dev-quickstart.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-10-12T15:37:38Z",
+      "side": 1,
+      "message": "Disagree.  I never setup NTP because I didn\u0027t realize a timer mismatch of 60 seconds would cause OpenStack to implode.  This section explains why you need to install NTP and helps people understand how critical timestamps are to OpenStack operation.",
+      "parentUuid": "7a2fa921_aa10b75a",
+      "revId": "f26860753bd733348a953e18a67a740b2f02a123",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a2fa921_0503dc0e",
         "filename": "doc/dev-quickstart.rst",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-10-12T03:46:25Z",
       "side": 1,
       "message": "This says nothing about setting up ntpd to point to internal timer servers (running ntpd on the control nodes or somewhere inside the local environment) and that is needed to get the precision required to not have issues.\n\nIn multinode \u003e0.5 second differences in time can cause lots of issues (messages out of order mostly) and \u003e0.05 seconds can break ceph for the same reasons. You can\u0027t get that precision without a local ntp server (still the ntpd package)",
+      "revId": "f26860753bd733348a953e18a67a740b2f02a123",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a2fa921_c46cf138",
+        "filename": "doc/dev-quickstart.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-10-12T15:37:38Z",
+      "side": 1,
+      "message": "I doubt you could get a 1000 node cluster to maintain 0.5 second accuracy across the cluster even with a local ntpd.  So if that is the case, openstack is critically flawed,\n\nAnyway our documentation is incremental, feel free to incrementally improve it :)",
+      "parentUuid": "7a2fa921_0503dc0e",
       "revId": "f26860753bd733348a953e18a67a740b2f02a123",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
