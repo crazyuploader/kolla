@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a2fa921_aa10b75a",
+        "filename": "doc/dev-quickstart.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-10-12T03:46:25Z",
+      "side": 1,
+      "message": "I dont believe these two sentences are needed. There are many reasons not to do what you suggest in your \u0027rather\u0027 and this isn\u0027t the place to talk about them. The part about the timer interval being 60 seconds is just fluff here.\n\n\"OpenStack uses timestamps in messages and requires all time to be in sync across your servers. NTPd is the recommended method to do this.\"",
+      "revId": "f26860753bd733348a953e18a67a740b2f02a123",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a2fa921_0503dc0e",
+        "filename": "doc/dev-quickstart.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-10-12T03:46:25Z",
+      "side": 1,
+      "message": "This says nothing about setting up ntpd to point to internal timer servers (running ntpd on the control nodes or somewhere inside the local environment) and that is needed to get the precision required to not have issues.\n\nIn multinode \u003e0.5 second differences in time can cause lots of issues (messages out of order mostly) and \u003e0.05 seconds can break ceph for the same reasons. You can\u0027t get that precision without a local ntp server (still the ntpd package)",
+      "revId": "f26860753bd733348a953e18a67a740b2f02a123",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
