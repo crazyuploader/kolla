@@ -78,7 +78,8 @@ RUN apt-get install -y --no-install-recommends \
 RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
     && python get-pip.py \
     && rm get-pip.py \
-    && pip --no-cache-dir install -U \
+    && git clone --depth=1 https://github.com/openstack/requirements \
+    && pip --no-cache-dir install -U -c requirements/upper-constraints.txt \
         python-barbicanclient \
         python-ceilometerclient \
         python-congressclient \
