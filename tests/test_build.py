@@ -38,8 +38,7 @@ class BuildTest(base.BaseTestCase):
             bad_results, good_results, unmatched_results = build.main()
 
         # these are images that are known to not build properly
-        excluded_images = ["gnocchi-base",
-                           "murano-base",
+        excluded_images = ["murano-base",
                            "ironic-pxe",
                            "ironic-discoverd"]
 
