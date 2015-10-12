@@ -67,7 +67,7 @@ Find a location in the system's home directory and checkout the Kolla repo::
 Developers can now tweak the Vagrantfile or bring up the default AIO
 Centos7-based environment::
 
-    cd ~/dev/kolla/vagrant && vagrant up
+    cd ~/dev/kolla/dev/vagrant && vagrant up
 
 The command ``vagrant status`` provides a quick overview of the VMs composing
 the environment.
