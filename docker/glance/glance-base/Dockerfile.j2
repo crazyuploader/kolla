@@ -9,7 +9,10 @@ RUN yum -y install \
         python-oslo-i18n \
         python-castellan \
         python-cryptography \
-    && yum clean all
+        python-rbd \
+        python-rados \
+    && yum clean all \
+    && mkdir -p /etc/ceph/
 
     {% endif %}
 {% elif install_type == 'source' %}
