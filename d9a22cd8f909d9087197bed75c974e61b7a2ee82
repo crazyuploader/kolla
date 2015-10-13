@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "7a2fa921_03463fbf",
+        "filename": "doc/ansible-deployment.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 13747
+      },
+      "writtenOn": "2015-10-13T08:11:36Z",
+      "side": 1,
+      "message": "The error details:\n\nfailed: [localhost] \u003d\u003e {\"failed\": true, \"parsed\": false}\nTraceback (most recent call last):\n  File \"/home/user/.ansible/tmp/ansible-tmp-1444723378.92-237443368695464/sysctl\", line 1947, in \u003cmodule\u003e\n    main()\n  File \"/home/user/.ansible/tmp/ansible-tmp-1444723378.92-237443368695464/sysctl\", line 335, in main\n    result \u003d SysctlModule(module)    \n  File \"/home/user/.ansible/tmp/ansible-tmp-1444723378.92-237443368695464/sysctl\", line 118, in __init__\n    self.process()\n  File \"/home/user/.ansible/tmp/ansible-tmp-1444723378.92-237443368695464/sysctl\", line 164, in process\n    self.write_sysctl()\n  File \"/home/user/.ansible/tmp/ansible-tmp-1444723378.92-237443368695464/sysctl\", line 302, in write_sysctl\n    fd, tmp_path \u003d tempfile.mkstemp(\u0027.conf\u0027, \u0027.ansible_m_sysctl_\u0027, os.path.dirname(self.sysctl_file))\n  File \"/usr/lib/python2.7/tempfile.py\", line 308, in mkstemp\n    return _mkstemp_inner(dir, prefix, suffix, flags)\n  File \"/usr/lib/python2.7/tempfile.py\", line 239, in _mkstemp_inner\n    fd \u003d _os.open(file, flags, 0600)\nOSError: [Errno 13] Permission denied: \u0027/etc/.ansible_m_sysctl_gO0wAp.conf\u0027\n\n\nThe line try to create file in \u0027/etc/\u0027\n\nhttps://github.com/ansible/ansible-modules-core/blob/devel/system/sysctl.py#L323",
+      "parentUuid": "7a2fa921_a8816a4f",
+      "revId": "d9a22cd8f909d9087197bed75c974e61b7a2ee82",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a2fa921_626ff492",
         "filename": "doc/ansible-deployment.rst",
         "patchSetId": 4
