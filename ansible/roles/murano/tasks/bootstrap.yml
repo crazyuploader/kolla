@@ -30,6 +30,8 @@
 
 - name: Starting Murano bootstrap container
   docker:
+    tty: True
+    tty: True
     detach: False
     net: host
     pull: "{{ docker_pull_policy }}"
@@ -56,6 +58,8 @@
 
 - name: Cleaning up Murano boostrap container
   docker:
+    tty: True
+    tty: True
     name: bootstrap_murano
     image: "{{ murano_api_image_full }}"
     state: absent

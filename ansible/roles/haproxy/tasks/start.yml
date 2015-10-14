@@ -1,6 +1,8 @@
 ---
 - name: Starting keepalived container
   docker:
+    tty: True
+    tty: True
     net: host
     pull: "{{ docker_pull_policy }}"
     restart_policy: "{{ docker_restart_policy }}"
@@ -22,6 +24,8 @@
 
 - name: Starting HAProxy container
   docker:
+    tty: True
+    tty: True
     net: host
     pull: "{{ docker_pull_policy }}"
     restart_policy: "{{ docker_restart_policy }}"

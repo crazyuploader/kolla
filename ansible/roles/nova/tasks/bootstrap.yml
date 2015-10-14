@@ -29,6 +29,9 @@
 
 - name: Starting Nova data container
   docker:
+    tty: True
+    tty: True
+    tty: True
     net: host
     pull: "{{ docker_pull_policy }}"
     restart_policy: "{{ docker_restart_policy }}"
@@ -46,6 +49,9 @@
 
 - name: Starting Nova bootstrap container
   docker:
+    tty: True
+    tty: True
+    tty: True
     detach: False
     net: host
     pull: "{{ docker_pull_policy }}"
@@ -74,6 +80,9 @@
 
 - name: Cleaning up Nova bootstrap container
   docker:
+    tty: True
+    tty: True
+    tty: True
     name: bootstrap_nova
     image: "{{ nova_api_image_full }}"
     state: absent

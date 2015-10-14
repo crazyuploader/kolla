@@ -29,6 +29,9 @@
 
 - name: Starting Cinder data container
   docker:
+    tty: True
+    tty: True
+    tty: True
     net: host
     pull: "{{ docker_pull_policy }}"
     restart_policy: "{{ docker_restart_policy }}"
@@ -44,6 +47,9 @@
 
 - name: Starting Cinder bootstrap container
   docker:
+    tty: True
+    tty: True
+    tty: True
     detach: False
     net: host
     pull: "{{ docker_pull_policy }}"
@@ -74,6 +80,9 @@
 
 - name: Cleaning up Cinder bootstrap container
   docker:
+    tty: True
+    tty: True
+    tty: True
     name: bootstrap_cinder
     image: "{{ cinder_api_image_full }}"
     state: absent
