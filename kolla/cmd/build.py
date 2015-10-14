@@ -285,6 +285,9 @@ def merge_args_and_config(settings_from_config_file):
     parser.add_argument('--template-only',
                         help=("Don't build images. Generate Dockerfile only"),
                         action='store_true')
+    parser.add_argument('--registry',
+                        help=("the docker registry host"),
+                        type=str, default=None)
     return vars(parser.parse_args())
 
 
@@ -294,7 +297,12 @@ class KollaWorker(object):
         self.base_dir = os.path.abspath(find_base_dir())
         LOG.debug("Kolla base directory: " + self.base_dir)
         self.images_dir = os.path.join(self.base_dir, 'docker')
+        self.registry = config['registry']
         self.namespace = config['namespace']
+        if self.registry:
+            self.repository = self.registry + '/' + self.namespace
+        else:
+            self.repository = self.namespace
         self.base = config['base']
         self.base_tag = config['base_tag']
         self.install_type = config['install_type']
@@ -348,7 +356,7 @@ class KollaWorker(object):
                       'install_metatype': self.install_metatype,
                       'image_prefix': self.image_prefix,
                       'install_type': self.install_type,
-                      'namespace': self.namespace,
+                      'repository': self.repository,
                       'tag': self.tag}
             if self.include_header:
                 with open(self.include_header, 'r') as f:
@@ -457,11 +465,11 @@ class KollaWorker(object):
             image = dict()
             image['status'] = "unprocessed"
             image['name'] = os.path.basename(path)
-            image['fullname'] = self.namespace + '/' + self.image_prefix + \
+            image['fullname'] = self.repository + '/' + self.image_prefix + \
                 image['name'] + ':' + self.tag
             image['path'] = path
             image['parent_name'] = content.split(' ')[1].split('\n')[0]
-            if not image['parent_name'].startswith(self.namespace + '/'):
+            if not image['parent_name'].startswith(self.repository + '/'):
                 image['parent'] = None
             image['children'] = list()
 
