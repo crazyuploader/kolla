@@ -24,9 +24,12 @@ More information on the Ansible inventory file can be found in the Ansible
 Prerequisites
 -------------
 
-On the deployment host you must have Ansible>=1.9.2 installed. That is
-the only requirement for deploying. To build the images locally you must
-also have the Python library docker-py>=1.2.0 installed.
+.. NOTE:: Components required may be more recent than apt-get or yum packages
+
+On the deployment host you must have Ansible>=1.9.2 installed. 
+
+To build the images locally you must also have the Python library
+docker-py>=1.2.0 installed.
 
 On the target nodes you must have docker>=1.6.0 and docker-py>=1.2.0
 installed.
