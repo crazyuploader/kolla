@@ -27,23 +27,23 @@
   roles:
     - { role: swift, tags: swift, when: enable_swift | bool }
 
-- hosts: [glance-api, glance-registry, ceph-mon]
+- hosts: [glance-api, glance-registry, ceph-mon, rabbitmq]
   roles:
     - { role: glance, tags: glance, when: enable_glance | bool }
 
-- hosts: [nova-api, nova-conductor, nova-consoleauth, nova-novncproxy, nova-scheduler, compute, ceph-mon, glance-api]
+- hosts: [nova-api, nova-conductor, nova-consoleauth, nova-novncproxy, nova-scheduler, compute, ceph-mon, glance-api, rabbitmq]
   roles:
     - { role: nova, tags: nova, when: enable_nova | bool }
 
-- hosts: [neutron-server, neutron-agents, compute]
+- hosts: [neutron-server, neutron-agents, compute, rabbitmq]
   roles:
     - { role: neutron, tags: neutron, when: enable_neutron | bool }
 
-- hosts: [cinder-api, cinder-backup, cinder-scheduler, cinder-volume, ceph-mon]
+- hosts: [cinder-api, cinder-backup, cinder-scheduler, cinder-volume, ceph-mon, rabbitmq]
   roles:
     - { role: cinder, tags: cinder, when: enable_cinder | bool }
 
-- hosts: [heat-api, heat-api-cfn, heat-engine]
+- hosts: [heat-api, heat-api-cfn, heat-engine, rabbitmq]
   roles:
     - { role: heat, tags: heat, when: enable_heat | bool }
 
@@ -55,6 +55,6 @@
   roles:
     - { role: murano, tags: murano, when: enable_murano | bool }
 
-- hosts: [ironic-api, ironic-conductor, ironic-discoverd, ironic-pxe]
+- hosts: [ironic-api, ironic-conductor, ironic-discoverd, ironic-pxe, rabbitmq]
   roles:
     - {role: ironic, tags: ironic, when: enable_ironic | bool }
