@@ -39,6 +39,64 @@
   delay: 5
   run_once: True
 
+- name: Creating the Heat domain
+  command: docker exec -t kolla_ansible /usr/bin/ansible localhost
+    -m kolla_keystone_domain
+    -a "name=heat
+        description='Orchestration domain'
+        endpoint_region={{ openstack_region_name }}
+        admin_url='http://{{ kolla_internal_address }}:{{ heat_api_port }}/v1'
+        internal_url='http://{{ kolla_internal_address }}:{{ heat_api_cfn_port }}/v1'
+        public_url='http://{{ kolla_external_address }}:{{ heat_api_cfn_port }}/v1'
+        region_name={{ openstack_region_name }}
+        auth={{ '{{ openstack_heat_auth }}' }}"
+    -e "{'openstack_heat_auth':{{ openstack_heat_auth }}}"
+  register: heat_domain
+  changed_when: "{{ heat_domain.stdout.find('localhost | SUCCESS => ') != -1 and (heat_domain.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed }}"
+
+
+- name: Creating the Heat domain admin user
+  command: docker exec -t kolla_ansible /usr/bin/ansible localhost
+    -m kolla_keystone_user_domain
+    -a "name=heat_domain_admin
+        password={{ heat_keystone_password }}
+        domain=heat
+        endpoint_region={{ openstack_region_name }}
+        admin_url='http://{{ kolla_internal_address }}:{{ heat_api_port }}/v1'
+        internal_url='http://{{ kolla_internal_address }}:{{ heat_api_cfn_port }}/v1'
+        public_url='http://{{ kolla_external_address }}:{{ heat_api_cfn_port }}/v1'
+        region_name={{ openstack_region_name }}
+        auth={{ '{{ openstack_heat_auth }}' }}"
+    -e  "{'openstack_heat_auth':{{ openstack_heat_auth }}}"
+  register: heat_domain_user
+  changed_when: "{{ heat_domain_user.stdout.find('localhost | SUCCESS => ') != -1 and (heat_domain_user.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed }}"
+
+- name: Creating the Heat stack owner role
+  command: docker exec -t kolla_ansible /usr/bin/ansible localhost
+    -m kolla_keystone_role
+    -a "name=heat_stack_owner
+        endpoint_region={{ openstack_region_name }}
+        admin_url='http://{{ kolla_internal_address }}:{{ heat_api_port }}/v1'
+        internal_url='http://{{ kolla_internal_address }}:{{ heat_api_cfn_port }}/v1'
+        public_url='http://{{ kolla_external_address }}:{{ heat_api_cfn_port }}/v1'
+        region_name={{ openstack_region_name }}
+        auth={{ '{{ openstack_heat_auth }}' }}"
+  register: heat_owner_role
+  changed_when: "{{ heat_owner_role.stdout.find('localhost | SUCCESS => ') != -1 and (heat_owner_role.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed }}"
+
+- name: Creating the Heat stack user role
+  command: docker exec -t kolla_ansible /usr/bin/ansible localhost
+    -m kolla_keystone_role
+    -a "name=heat_stack_user
+        endpoint_region={{ openstack_region_name }}
+        admin_url='http://{{ kolla_internal_address }}:{{ heat_api_port }}/v1'
+        internal_url='http://{{ kolla_internal_address }}:{{ heat_api_cfn_port }}/v1'
+        public_url='http://{{ kolla_external_address }}:{{ heat_api_cfn_port }}/v1'
+        region_name={{ openstack_region_name }}
+        auth={{ '{{ openstack_heat_auth }}' }}"
+  register: heat_user_role
+  changed_when: "{{ heat_user_role.stdout.find('localhost | SUCCESS => ') != -1 and (heat_user_role.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed }}"
+
 - name: Creating the Heat project, user, and role
   command: docker exec -t kolla_ansible /usr/bin/ansible localhost
     -m kolla_keystone_user
