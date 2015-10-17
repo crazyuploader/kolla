@@ -1,0 +1,76 @@
+[DEFAULT]
+enable_authentication = true
+trusts_delegated_roles = magnum_assembly_update
+#pybasedir = /home/user/magnum/magnum
+# Directory where magnum binaries are installed. (string value)
+#bindir = $pybasedir/bin
+#state_path = $pybasedir
+#rootwrap_config = /etc/magnum/rootwrap.conf
+#tempdir = <None>
+
+debug = true
+verbose = true
+
+use_syslog = false
+syslog_log_facility = LOG_LOCAL0
+
+[api]
+port = 9511
+#host = 127.0.0.1
+
+[bay]
+k8s_atomic_template_path = $pybasedir/templates/heat-kubernetes/kubecluster.yaml
+k8s_coreos_template_path = $pybasedir/templates/heat-kubernetes/kubecluster-coreos.yaml
+#coreos_discovery_token_url = <None>
+swarm_atomic_template_path = $pybasedir/templates/docker-swarm/swarm.yaml
+#swarm_discovery_url_format = <None>
+#public_swarm_discovery = true
+public_swarm_discovery_url = https://discovery-stage.hub.docker.com/v1/clusters
+enabled_definitions = magnum_vm_atomic_k8s,magnum_vm_coreos_k8s,magnum_vm_atomic_swarm
+
+[conductor]
+#topic = magnum-conductor
+#conductor_life_check_timeout = 4
+
+[database]
+backend = sqlalchemy
+connection = mysql://{{ magnum_database_user }}:{{ magnum_database_password }}@{{ magnum_database_address}}/{{ magnum_database_name }}
+
+[docker]
+#docker_remote_api_version = 1.17
+#api_insecure = false
+#ca_file = <None>
+#cert_file = <None>
+#key_file = <None>
+
+[heat_client]
+#region_name = <None>
+endpoint_type = publicURL
+#ca_file = <None>
+#cert_file = <None>
+#key_file = <None>
+insecure = false
+
+[k8s_heat]
+max_attempts = 2000
+wait_interval = 1
+bay_create_timeout = <None>
+
+[keystone_authtoken]
+auth_uri = http://{{ kolla_internal_address }}:{{ keystone_public_port }}
+#check_revocations_for_cached = false
+#hash_algorithms = md5
+identity_uri = {{ openstack_auth.auth_url }}
+admin_user = {{ magnum_keystone_user }}
+admin_password = {{ magnum_keystone_password }}
+admin_tenant_name = {{ openstack_auth.project_name }}
+
+[oslo_concurrency]
+#disable_process_locking = false
+#lock_path = <None>
+
+[oslo_messaging_rabbit]
+rabbit_host = {{ kolla_internal_address }}
+rabbit_userid ={{ rabbitmq_user }}
+rabbit_password = {{ rabbitmq_password }}
+rabbit_ha_queues = true
