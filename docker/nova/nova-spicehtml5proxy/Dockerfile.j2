@@ -10,7 +10,7 @@ RUN echo 'ERROR: The specified distro has no Kolla images to build: "{{ base_dis
     {% endif %}
 {% elif install_type == 'source' %}
 
-ADD nova-spicehtml5proxy /usr/share/nova-spicehtml5proxy-source
+ADD nova-spicehtml5proxy-archive /usr/share/nova-spicehtml5proxy-source
 RUN cd /usr/share && ln -s nova-spicehtml5proxy-source/* spice-html5
 
 {% endif %}
