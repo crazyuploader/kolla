@@ -17,13 +17,11 @@
     - "nova-libvirt"
   when: inventory_hostname in groups['compute']
 
-# TODO(SamYaple): Improve failed_when and changed_when tests
-- name: Creating ceph pool for vms
-  command: docker exec ceph_mon ceph osd pool create {{ ceph_nova_pool_name }} 16 16 {{ ceph_pool_type }}
-  delegate_to: "{{ groups['ceph-mon'][0] }}"
-  changed_when: False
-  failed_when: False
-  run_once: True
+- include: "../../ceph_pools.yml"
+  vars:
+    pool_name: "{{ ceph_nova_pool_name }}"
+    pool_type: "{{ nova_ceph_pool_type }}"
+    cache_mode: "{{ nova_ceph_cache_mode }}"
 
 # TODO(SamYaple): Improve failed_when and changed_when tests
 - name: Pulling cephx keyring for nova
