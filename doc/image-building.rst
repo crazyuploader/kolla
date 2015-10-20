@@ -190,4 +190,34 @@ images from insecure registry. See
 `Docker Insecure Registry Config`_.
 
 
+Building behind a proxy
++++++++++++++++++++++++
+
+The build script supports augmenting the base image environment via `header` and
+`footer` files. A common use case for this is to insert http_proxy settings into
+the images to fetch packages during build, and then unset them at the end to
+avoid having them carry through to the final images.
+
+To use this feature, create a file called ``.buildconf``, with the following
+content for example:
+
+::
+
+    ENV http_proxy=https://evil.corp.proxy:80
+    ENV https_proxy=https://evil.corp.proxy:80
+
+Then create another file called ``.runconf``, with the following content:
+
+::
+
+    ENV http_proxy=""
+    ENV https_proxy=""
+
+Finally, pass them to the build script using the ``-i`` and ``-I`` flags:
+
+::
+
+    tools/build.py -i .buildconf -I .runconf
+
+
 .. _DockerBug: https://github.com/docker/docker/issues/6980
