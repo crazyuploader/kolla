@@ -26,9 +26,9 @@ containers_to_kill=(
 )
 
 echo "Stopping containers..."
-(docker stop -t 2 ${containers_to_kill[@]} 2>&1) > /dev/null
+(eval docker stop -t 2 ${containers_to_kill[@]} 2>&1) > /dev/null
 
 echo "Removing containers..."
-(docker rm -v -f ${containers_to_kill[@]} 2>&1) > /dev/null
+(eval docker rm -v -f ${containers_to_kill[@]} 2>&1) > /dev/null
 
 echo "All cleaned up!"
