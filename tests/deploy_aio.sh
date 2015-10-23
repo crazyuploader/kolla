@@ -15,17 +15,21 @@ function print_failure {
 # Populate globals.yml
 cat << EOF > /etc/kolla/globals.yml
 ---
-kolla_base_distro: "$1"
-kolla_install_type: "$2"
-kolla_internal_address: "169.254.169.10"
+kolla_base_distro: "$BASE"
+kolla_install_type: "$TYPE"
+kolla_internal_address: "$KOLLA_INTERNAL_ADDRESS"
+
 docker_pull_policy: "missing"
 docker_restart_policy: "no"
+
 network_interface: "eth0"
 neutron_external_interface: "fake_interface"
 EOF
 
 # Create dummy interface for neutron
-ip l a fake_interface type dummy
+if [[ "$(ip a | grep fake_interface)" == "" ]]; then
+    ip l a fake_interface type dummy
+fi
 
 # Actually do the deployment
 tools/kolla-ansible deploy || print_failure
@@ -33,4 +37,36 @@ tools/kolla-ansible deploy || print_failure
 # TODO(SamYaple): Actually validate that all containers are started
 docker ps -a
 
-# TODO(SamYaple): Actually do functional testing of OpenStack
+cat << EOF > $TMPDIR/tempest.conf
+[DEFAULT]
+
+[auth]
+use_dynamic_credentials = true
+admin_username = admin
+admin_tenant_name = admin
+admin_password = password
+
+[compute-feature-enabled]
+ec2_api = false
+
+[identity]
+uri = http://$KOLLA_INTERNAL_ADDRESS:5000/v2.0
+auth_version = v2
+
+[identity-feature-enabled]
+api_v3 = false
+
+[oslo_concurrency]
+lock_path = /etc/tempest/tempest_lock
+
+[service_available]
+boto = false
+cinder = false
+swift = false
+ceilometer = false
+EOF
+
+docker run -it \
+    -v $TMPDIR/tempest.conf:/etc/tempest/tempest.conf \
+    kollaglue/$BASE-$TYPE-tempest \
+    /tempest/run_tempest.sh --no-virtual-env
