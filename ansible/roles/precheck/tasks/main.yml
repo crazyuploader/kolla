@@ -1,0 +1,33 @@
+---
+- name: Checking docker deamon is up
+  service: name=docker state=started enabled=yes
+
+- name: Checking ntp server is up
+  service: name=ntpd state=started enabled=yes
+
+- name: Ensuring httpd is not running on controllers
+  service: name=httpd state=stopped enabled=no
+  when: inventory_hostname in groups['control']
+
+- name: Ensuring apache2 is not running on controllers
+  service: name=apache2 state=stopped enabled=no
+  when: inventory_hostname in groups['control']
+
+- name: Ensuring mysql server is not running on controllers
+  service: name=mysqld state=stopped enabled=no
+
+- name: Ensuring mariadb server is not running on controllers
+  service: name=mariadb state=stopped enabled=no
+
+- name: Ensuring libvirtd is not running on compute hosts
+  service: name=libvirtd state=stopped enabled=no
+  when: inventory_hostname in groups['compute']
+
+- name: Ensuring iscsid is not running on compute hosts
+  service: name=iscsid state=stopped enabled=no
+  when: inventory_hostname in groups['compute']
+
+- name: Check cinder-volumes VG exists if necessary
+  command: vgs cinder-volumes
+  when: inventory_hostname in groups['cinder-volume']
+        and cinder_volume_driver == "lvm"

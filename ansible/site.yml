@@ -1,4 +1,8 @@
 ---
+- hosts: all
+  roles:
+    - { role: precheck, tags: precheck, when: enable_precheck | bool }
+
 - hosts: [ceph-mon, ceph-osd]
   roles:
     - { role: ceph, tags: ceph, when: enable_ceph | bool }
