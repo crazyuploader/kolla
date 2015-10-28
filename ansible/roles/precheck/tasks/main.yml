@@ -1,0 +1,47 @@
+---
+- name: Checking docker deamon is up
+  service: name=docker state=started enabled=yes
+
+- name: Checking ntp server is up
+  service: name={{ 'ntpd' if ansible_os_family == 'RedHat' else 'ntp' }}
+           state=started enabled=yes
+
+- name: Ensuring http server is not running on controllers
+  service: name={{ 'httpd' if ansible_os_family == 'RedHat' else 'apache2' }}
+           state=stopped enabled=no
+  register: result
+  failed_when: (result | failed) and not (result.msg | match("no service or tool found"))
+  when: inventory_hostname in groups['horizon']
+
+- name: Ensuring mysql server is not running on controllers
+  service: name={{ 'mysqld' if ansible_os_family == 'RedHat' else 'mysql' }}
+           state=stopped enabled=no
+  register: result
+  failed_when: (result | failed) and not (result.msg | match("no service or tool found"))
+  when: inventory_hostname in groups['mariadb']
+
+- name: Ensuring mariadb server is not running on controllers
+  service: name=mariadb state=stopped enabled=no
+  register: result
+  failed_when: (result | failed) and not (result.msg | match("no service or tool found"))
+  when: inventory_hostname in groups['mariadb']
+
+- name: Ensuring libvirt server is not running on compute hosts
+  service: name={{ 'libvirtd' if ansible_os_family == 'RedHat' else 'libvirt-bin' }}
+           state=stopped enabled=no
+  register: result
+  failed_when: (result | failed) and not (result.msg | match("no service or tool found"))
+  when: inventory_hostname in groups['compute']
+
+- name: Ensuring iscsi client service is not running on compute hosts
+  service: name={{ 'iscsid' if ansible_os_family == 'RedHat' else 'open-iscsi' }}
+           state=stopped enabled=no
+  register: result
+  failed_when: (result | failed) and not (result.msg | match("no service or tool found"))
+  when: inventory_hostname in groups['compute']
+
+# TODO(vbel): enable when cinder is fixed
+#- name: Check cinder-volumes VG exists if necessary
+#  command: vgs cinder-volumes
+#  when: inventory_hostname in groups['cinder-volume']
+#        and cinder_volume_driver == "lvm"
