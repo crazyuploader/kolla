@@ -44,6 +44,9 @@ nova_data_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docke
 nova_data_tag: "{{ openstack_release }}"
 nova_data_image_full: "{{ nova_data_image }}:{{ nova_data_tag }}"
 
+nova_iscsi_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-nova-iscsi"
+nova_iscsi_tag: "{{ openstack_release }}"
+nova_iscsi_image_full: "{{ nova_iscsi_image }}:{{ nova_iscsi_tag }}"
 
 ####################
 # Openstack
