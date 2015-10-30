@@ -20,6 +20,7 @@
       - "/run:/run"
       - "/sys/fs/cgroup:/sys/fs/cgroup"
       - "/lib/modules:/lib/modules:ro"
+      - "/dev:/dev"
     volumes_from:
       - nova_data
     env:
@@ -153,6 +154,33 @@
       - "/lib/modules:/lib/modules:ro"
       - "/run:/run"
       - "/var/lib/kolla/dev/log:/dev/log"
+      - "/dev:/dev"
+    volumes_from:
+      - nova_data
+    env:
+      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+  when: inventory_hostname in groups['compute']
+
+- name: Starting Nova-iscsi container
+  docker:
+    docker_api_version: "{{ docker_api_version }}"
+    net: host
+    pull: "{{ docker_pull_policy }}"
+    restart_policy: "{{ docker_restart_policy }}"
+    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    state: reloaded
+    registry: "{{ docker_registry }}"
+    username: "{{ docker_registry_username }}"
+    password: "{{ docker_registry_password }}"
+    insecure_registry: "{{ docker_insecure_registry }}"
+    privileged: True
+    name: nova_iscsi
+    image: "{{ nova_iscsi_image_full }}"
+    volumes:
+      - "{{ node_config_directory }}/nova-iscsi/:/opt/kolla/nova-iscsi/:ro"
+      - "/lib/modules:/lib/modules:ro"
+      - "/var/lib/kolla/dev/log:/dev/log"
+      - "/dev:/dev"
     volumes_from:
       - nova_data
     env:
