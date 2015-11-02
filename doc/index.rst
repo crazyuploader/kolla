@@ -23,19 +23,17 @@ customization. This permits operators with little experience to deploy
 OpenStack quickly and as experience grows modify the OpenStack configuration to
 suit the operator's exact requirements.
 
-Deployment Information
-======================
-
 .. toctree::
    :maxdepth: 1
 
-   dev-quickstart
-   ansible-deployment
-   devenv-vagrant
-   devenv-heat
+   deployment-philosophy
+   quckstart
+   heat-dev-env
+   vagrant-dev-env
    image-building
-   deploy-all-in-one-node
-   customize-deployment
+   advanced-configuration
+   operating-kolla
+
 
 Services in Kolla
 =================
