@@ -27,9 +27,7 @@ suit the operator's exact requirements.
    :maxdepth: 1
 
    deployment-philosophy
-   quckstart
-   ansible-deployment
-   deploy-all-in-one-node
+   quickstart
    heat-dev-env
    vagrant-dev-env
    image-building
