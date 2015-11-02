@@ -29,12 +29,10 @@ Deployment Information
 .. toctree::
    :maxdepth: 1
 
-   dev-quickstart
-   ansible-deployment
+   quickstart
    devenv-vagrant
    devenv-heat
    image-building
-   deploy-all-in-one-node
    customize-deployment
 
 Services in Kolla
