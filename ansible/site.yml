@@ -1,4 +1,8 @@
 ---
+- hosts: all
+  tasks:
+    - include_vars: "group_vars/os_{{ ansible_distribution }}.yml"
+
 - hosts: [ceph-mon, ceph-osd]
   roles:
     - { role: ceph, tags: ceph, when: enable_ceph | bool }

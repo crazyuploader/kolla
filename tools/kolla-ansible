@@ -7,6 +7,8 @@ function find_base_dir {
     local dir_name="$(dirname "$real_path")"
     if [[ ${dir_name} == "/usr/bin" ]]; then
         BASEDIR=/usr/share/kolla
+    elif [[ ${dir_name} == "/usr/local/bin" ]]; then
+        BASEDIR=/usr/local/share/kolla
     else
         BASEDIR="${dir_name}/.."
     fi
@@ -26,8 +28,10 @@ function usage {
 Usage: $0 COMMAND [options]
 
 Options:
-    --inventory, -i <inventory_path> Specify path to ansible inventory file
-    --playbook, -p <playbook_path>   Specify path to ansible playbook file
+    --inventory, -i <inventory_name> Specify name of ansible inventory file.
+                                     Default is "all-in-one"
+    --playbook, -p <playbook_name>   Specify name of ansible playbook file.
+                                     Default is "site.yml"
     --help, -h                       Show this usage information
 
 Commands:
@@ -40,8 +44,10 @@ eval set -- "$ARGS"
 
 find_base_dir
 
-INVENTORY="${BASEDIR}/ansible/inventory/all-in-one"
-PLAYBOOK="${BASEDIR}/ansible/site.yml"
+INVENTORY_BASE="${BASEDIR}/ansible/inventory"
+PLAYBOOK_BASE="${BASEDIR}/ansible"
+INVENTORY=${INVENTORY:="all-in-one"}
+PLAYBOOK=${PLAYBOOK:="site.yml"}
 
 while [ "$#" -gt 0 ]; do
     case "$1" in
@@ -78,7 +84,7 @@ case "$1" in
 
 (deploy)
         ACTION="Deploying Playbook"
-        CMD="ansible-playbook -i $INVENTORY -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml $PLAYBOOK"
+        CMD="ansible-playbook -i $INVENTORY_BASE/$INVENTORY -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml $PLAYBOOK_BASE/$PLAYBOOK"
         ;;
 
 (*)     usage
