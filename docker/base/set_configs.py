@@ -46,6 +46,9 @@ def validate_config(config):
 def validate_source(data):
     source = data.get('source')
 
+    if source.startswith('zk://'):
+        return True
+
     if not os.path.exists(source):
         if data.get('optional'):
             LOG.warn('{} does not exist, but is not required'.format(source))
@@ -55,6 +58,11 @@ def validate_source(data):
             sys.exit(1)
 
     return True
+
+
+def copy_file_from_zk(source, dest):
+    # TODO(asalkeld) stuff here...
+    pass
 
 
 def copy_files(data):
@@ -67,6 +75,9 @@ def copy_files(data):
             shutil.rmtree(dest)
         else:
             os.remove(dest)
+
+    if source.startswith('zk://'):
+        return copy_file_from_zk(source, dest)
 
     if os.path.isdir(source):
         source_path = source
