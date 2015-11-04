@@ -25,3 +25,9 @@
   template:
     src: "wsgi-keystone.conf.j2"
     dest: "{{ node_config_directory }}/keystone/wsgi-keystone.conf"
+
+- name: Creating admin openrc file on the deploy node
+  template:
+    src: "admin-openrc.sh.j2"
+    dest: "{{ node_config_directory }}/admin-openrc.sh"
+  connection: local
