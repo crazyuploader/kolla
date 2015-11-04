@@ -248,7 +248,7 @@ def merge_args_and_config(settings_from_config_file):
                         help='The base distro image tag',
                         type=str)
     parser.add_argument('-t', '--type',
-                        help='The method of the Openstack install',
+                        help='The method of the Openstack install, binary or source',
                         type=str,
                         dest='install_type')
     parser.add_argument('--no-cache',
@@ -326,6 +326,8 @@ class KollaWorker(object):
                 self.install_metatype = 'rdo'
             elif self.install_type == 'source':
                 self.install_metatype = 'mixed'
+            else:
+                raise Exception('Unknown install type')
 
         self.tag = config['tag']
         self.include_header = config['include_header']
