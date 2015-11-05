@@ -151,7 +151,7 @@ Running Docker registry is easy. Just use the following command:
 
 ::
 
-   docker run -d -p 4000:5000 --restart=always --name registry registry
+   docker run -d -p 4000:5000 --restart=always --name registry registry:2
 
 The default port of Docker registry is 5000.
 But the 5000 port is also the port of keystone-api.
