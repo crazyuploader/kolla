@@ -23,5 +23,14 @@ mkdir logs
 # We symlink the logs dir to a known location
 ln -s $(pwd)/logs /tmp/logs
 
-distro=$(awk -F'[="]'+ '/^ID/ {print tolower($2); exit}' /etc/*-release)
-exec tests/setup_${distro}.sh
+ip a
+
+ls /etc/nodepool/
+
+for ip in $(cat /etc/nodepool/sub_nodes_private); do
+    ssh $ip ip a
+done
+
+sudo -H pip install "ansible<2"
+
+ansible all -m setup
