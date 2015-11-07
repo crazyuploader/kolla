@@ -5,23 +5,68 @@ set -o errexit
 
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
-# TODO(SamYaple): This check could be much better, but should work for now
-if [[ $(hostname | grep rax) ]]; then
-    export DEV="xvde"
-else
-    echo "Assuming this is an hpcloud box"
-    export DEV="vdb"
-fi
-
 # Just for mandre :)
 if [[ ! -f /etc/sudoers.d/jenkins ]]; then
     echo "jenkins ALL=(:docker) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/jenkins
 fi
 
-# This creates a logs directory for the devstack logs publisher
-mkdir logs
-# We symlink the logs dir to a known location
-ln -s $(pwd)/logs /tmp/logs
+function detect_disk {
+    # TODO(SamYaple): This check could be much better, but should work for now
+    if [[ $(hostname | grep rax) ]]; then
+        export DEV="xvde"
+    else
+        echo "Assuming this is an hpcloud box"
+        export DEV="vdb"
+    fi
+}
 
-distro=$(awk -F'[="]'+ '/^ID/ {print tolower($2); exit}' /etc/*-release)
-exec tests/setup_${distro}.sh
+function setup_ssh {
+    # Generate a new keypair that Ansible will use
+    ssh-keygen -f /home/jenkins/.ssh/id_rsa -N ''
+    cat /home/jenkins/.ssh/id_rsa.pub >> /home/jenkins/.ssh/authorized_keys
+
+    # Push the the public key around to all of the nodes
+    for ip in $(cat /etc/nodepool/sub_nodes_private); do
+        scp /home/jenkins/.ssh/id_rsa.pub ${ip}:/home/jenkins/.ssh/authorized_keys
+    done
+}
+
+function setup_inventory {
+    local counter=0
+
+    echo -e "127.0.0.1\tlocalhost" > /tmp/hosts
+    for ip in $(cat /etc/nodepool/{node_private,sub_nodes_private}); do
+        : $((counter++))
+        echo -e "${ip}\tnode${counter} $(ssh ${ip} hostname)" >> /tmp/hosts
+        echo "node${counter}" >> ${INVENTORY}
+    done
+
+    sudo chmod 644 /tmp/hosts
+    sudo mv /tmp/hosts /etc/hosts
+}
+
+function setup_ansible {
+    mkdir /tmp/kolla
+    INVENTORY=/tmp/kolla/raw_inventory
+
+    setup_inventory
+
+    sudo -H pip install "ansible<2" virtualenv
+    ansible all -i ${INVENTORY} -m setup > /tmp/logs/ansible/initial-setup
+}
+
+function setup_nodes {
+    detect_disk
+    ansible-playbook -i ${INVENTORY} -edocker_dev=${DEV} tests/setup_nodes.yml
+}
+
+function setup_logging {
+    mkdir logs
+    ln -s $(pwd)/logs /tmp/logs
+    mkdir -p /tmp/logs/{ansible,build}
+}
+
+setup_logging
+setup_ssh
+setup_ansible
+setup_nodes
