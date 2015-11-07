@@ -1,0 +1,24 @@
+---
+- hosts: all
+  tasks:
+    - name: This should run
+      copy:
+        src: /etc/hosts
+        dest: /tmp/nowhere
+
+- hosts: all
+  tasks:
+    - name: This might break
+      become: yes
+      become_method: sudo
+      copy:
+        src: /etc/hosts
+        dest: /tmp/nowhere
+
+- hosts: all
+  sudo: yes
+  tasks:
+  - name: Setup /etc/hosts
+    copy:
+      src: /etc/hosts
+      dest: /tmp/nowhere3
