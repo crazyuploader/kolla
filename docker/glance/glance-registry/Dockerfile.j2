@@ -1,4 +1,8 @@
 FROM {{ namespace }}/{{ image_prefix }}glance-base:{{ tag }}
 MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
+RUN chown -R glance: /etc/glance /usr/local/bin /var/lib/kolla
+
+USER glance
+
 {{ include_footer }}
