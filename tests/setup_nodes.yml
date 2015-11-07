@@ -1,0 +1,14 @@
+---
+- hosts: all
+  sudo: yes
+  tasks:
+  - name: Setup /etc/hosts
+    copy:
+      src: /etc/hosts
+      dest: /etc/hosts
+  - name: Setup hostname
+    copy:
+      content: "{{ ansible_hostname }}"
+      dest: /etc/hostname
+  - name: Assign hostname
+    command: hostname {{ ansible_hostname }}
