@@ -169,8 +169,9 @@ def load_config():
 
     LOG.info('Writing out command to execute')
     LOG.debug('Command is: {}'.format(config['command']))
-    # The value from the 'command' key will be written to '/run_command'
-    with open('/run_command', 'w+') as f:
+    # The value from the 'command' key will be written
+    # to '/usr/local/bin/run_command'
+    with open('/usr/local/bin/run_command', 'w+') as f:
         f.write(config['command'])
 
 
@@ -185,12 +186,14 @@ def execute_config_strategy():
     if config_strategy == "COPY_ALWAYS":
         load_config()
     elif config_strategy == "COPY_ONCE":
-        if os.path.exists('/configured'):
+        if (os.path.exists('/var/lib/kolla/configured')) or \
+            (os.path.exists('/configured')):
+
             LOG.info("The config strategy prevents copying new configs")
             sys.exit(0)
         else:
             load_config()
-            f = open('/configured', 'w+')
+            f = open('/var/lib/kolla/configured', 'w+')
             f.close()
     else:
         LOG.error('KOLLA_CONFIG_STRATEGY is not set properly')

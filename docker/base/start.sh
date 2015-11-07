@@ -3,7 +3,7 @@ set -o errexit
 
 # Processing /opt/kolla/config_files/config.json
 python /usr/local/bin/kolla_set_configs
-CMD=$(cat /run_command)
+CMD=$(cat /usr/local/bin/run_command)
 ARGS=""
 
 # Run additional commands if present
