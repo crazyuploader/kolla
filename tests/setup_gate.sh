@@ -18,5 +18,12 @@ if [[ ! -f /etc/sudoers.d/jenkins ]]; then
     echo "jenkins ALL=(:docker) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/jenkins
 fi
 
-distro=$(awk -F'[="]'+ '/^ID/ {print tolower($2); exit}' /etc/*-release)
-exec tests/setup_${distro}.sh
+ip a
+
+pip freeze
+
+mkdir logs
+echo "test" > logs/testing
+pwd
+
+ansible all -m setup
