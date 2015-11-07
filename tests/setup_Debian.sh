@@ -3,7 +3,7 @@
 set -o xtrace
 set -o errexit
 
-sudo mount
+DEV=$1
 
 # Setup Docker repo and add signing key
 echo 'deb http://apt.dockerproject.org/repo ubuntu-trusty main' | sudo tee /etc/apt/sources.list.d/docker.list
