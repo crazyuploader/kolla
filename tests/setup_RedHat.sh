@@ -3,6 +3,8 @@
 set -o xtrace
 set -o errexit
 
+DEV=$1
+
 cat | sudo tee /etc/yum.repos.d/docker.repo << EOF
 [docker]
 name=Docker Main Repository
