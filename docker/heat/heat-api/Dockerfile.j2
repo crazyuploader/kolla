@@ -13,4 +13,8 @@ RUN yum -y install openstack-heat-api \
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
 
+RUN chown -R heat: /etc/heat /usr/local/bin /var/lib/kolla
+
+USER heat
+
 {{ include_footer }}

@@ -10,4 +10,8 @@ RUN yum -y install openstack-heat-api-cfn \
     {% endif %}
 {% endif %}
 
+RUN chown -R heat: /etc/heat /usr/local/bin /var/lib/kolla
+
+USER heat
+
 {{ include_footer }}
