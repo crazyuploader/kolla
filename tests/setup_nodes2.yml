@@ -1,0 +1,10 @@
+---
+- hosts: all
+  tasks:
+  - name: Create log directory for node
+    file:
+      state: directory
+      path: /tmp/{{ inventory_hostname }}
+
+  - name: Run node setup
+    shell: /tmp/setup.sh {{ docker_dev }} 2>&1 > /tmp/logs/setup-nodes
