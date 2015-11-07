@@ -23,5 +23,8 @@ mkdir logs
 # We symlink the logs dir to a known location
 ln -s $(pwd)/logs /tmp/logs
 
-distro=$(awk -F'[="]'+ '/^ID/ {print tolower($2); exit}' /etc/*-release)
-exec tests/setup_${distro}.sh
+ip a
+
+pip freeze
+
+ansible all -m setup
