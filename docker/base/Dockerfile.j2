@@ -168,6 +168,10 @@ RUN apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com 199369E5404BD
 COPY set_configs.py /usr/local/bin/kolla_set_configs
 COPY start.sh /usr/local/bin/kolla_start
 RUN touch /usr/local/bin/kolla_extend_start \
-    && chmod 755 /usr/local/bin/kolla_start /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_set_configs
+    && chmod 755 /usr/local/bin/kolla_start /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_set_configs \
+    && groupadd openstack \
+    && echo "Defaults: %openstack setenv" > /etc/sudoers \
+    && echo "root ALL=(ALL) ALL" >> /etc/sudoers \
+    && echo "%openstack ALL=(ALL) NOPASSWD: /usr/bin/python /usr/local/bin/kolla_set_configs" >> /etc/sudoers
 
 CMD ["kolla_start"]
