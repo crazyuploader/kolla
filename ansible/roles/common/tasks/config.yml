@@ -1,4 +1,9 @@
 ---
+- name: Setting Kolla version
+  copy:
+    content: "{{ kolla_version }}"
+    dest: "{{ node_config_directory }}"
+
 - name: Ensuring config directory exists
   file:
     path: "{{ node_config_directory }}/rsyslog/"
