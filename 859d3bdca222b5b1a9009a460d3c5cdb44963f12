@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "da85f559_a11d0a75",
+        "filename": "ansible/roles/magnum/tasks/bootstrap.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-11-09T08:44:56Z",
+      "side": 1,
+      "message": "these shouldn\u0027t be needed unless Magnum is using trusts now.  Is magnum using trusts now?  Last I had seen it was not, but perhaps that has changed.",
+      "revId": "859d3bdca222b5b1a9009a460d3c5cdb44963f12",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_61172252",
+        "filename": "ansible/roles/magnum/tasks/bootstrap.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-11-09T08:44:56Z",
+      "side": 1,
+      "message": "End where stuff not needed unless using trusts.  Note this is used by the container bootstrapping code to bootstrap.",
+      "revId": "859d3bdca222b5b1a9009a460d3c5cdb44963f12",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da85f559_ae866eb7",
         "filename": "ansible/roles/magnum/templates/magnum.conf.j2",
         "patchSetId": 5
@@ -115,6 +149,92 @@
       "writtenOn": "2015-11-07T14:57:36Z",
       "side": 1,
       "message": "please use the format of keystone_authtoken sections in the other config files. This way is the deprecated way of doing it.",
+      "revId": "859d3bdca222b5b1a9009a460d3c5cdb44963f12",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_819566e5",
+        "filename": "ansible/roles/magnum/templates/magnum.conf.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-11-09T08:44:56Z",
+      "side": 1,
+      "message": "agree - please use modern auth mechanisms (keystone v3).",
+      "parentUuid": "da85f559_aead0e33",
+      "revId": "859d3bdca222b5b1a9009a460d3c5cdb44963f12",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_81eec689",
+        "filename": "ansible/roles/magnum/templates/magnum.conf.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-11-09T08:44:56Z",
+      "side": 1,
+      "message": "/var/lib/magnum/lock - you may need to create this directory in the dockerfile.",
+      "revId": "859d3bdca222b5b1a9009a460d3c5cdb44963f12",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_a1c18ae6",
+        "filename": "ansible/roles/magnum/templates/magnum.conf.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-11-09T08:44:56Z",
+      "side": 1,
+      "message": "is this correct?  I thought our HA system currently went through haproxy - although I know Sam is interested in removing this behavior.  Has it already been removed?  (not reason for -1) but worth answering in any regard.",
+      "revId": "859d3bdca222b5b1a9009a460d3c5cdb44963f12",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_7c9b49ca",
+        "filename": "tools/cleanup-containers",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-11-09T08:44:56Z",
+      "side": 1,
+      "message": "magnum goes here.",
+      "revId": "859d3bdca222b5b1a9009a460d3c5cdb44963f12",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_dc5fd50c",
+        "filename": "tools/cleanup-containers",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-11-09T08:44:56Z",
+      "side": 1,
+      "message": "please keep this list alphabetical.  I\u0027m not sure why memcached got in this list in a non-alphabetical way.  Please please where marked above.",
       "revId": "859d3bdca222b5b1a9009a460d3c5cdb44963f12",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
