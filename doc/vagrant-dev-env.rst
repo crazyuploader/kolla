@@ -48,6 +48,16 @@ Next install the hostmanager plugin so all hosts are recorded in /etc/hosts
 
     vagrant plugin install vagrant-hostmanager
 
+If you are working behind a http proxy, you will also want to install the
+following plugin:
+
+    vagrant plugin install vagrant-proxyconf
+
+, and uncomment/configure the following lines in the Vagrantfile:
+
+  config.proxy.http     = "http://my.proxy.com:80"
+  config.proxy.https    = "https://my.proxy.com:443"
+
 Vagrant supports a wide range of virtualization technologies. This
 documentation describes libvirt. To install vagrant-libvirt plugin::
 
