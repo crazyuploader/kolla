@@ -43,6 +43,12 @@ end
 Vagrant.configure(2) do |config|
   config.vm.box = get_default(:base_image)
 
+  # config.proxy.http     = ""
+  # config.proxy.https    = ""
+  # config.proxy.no_proxy = "/var/run/docker.sock,localhost,127.0.0.1"
+  # TODO(pbourke): https://github.com/tmatilai/vagrant-proxyconf/issues/138
+  # config.proxy.enabled = { docker: false }
+
   # Next to the hostonly NAT-network there is a host-only network with all
   # nodes attached. Plus, each node receives a 3rd adapter connected to the
   # outside public network.
@@ -87,7 +93,6 @@ Vagrant.configure(2) do |config|
   config.vm.define "operator" do |admin|
     admin.vm.hostname = "operator.local"
     admin.vm.provision :shell, path: "bootstrap.sh", args: "operator #{MULTINODE ? 'multinode' : 'aio'}"
-    admin.vm.synced_folder "../..", "/home/vagrant/kolla", create:"True", type: get_default(:sync_method)
     admin.vm.synced_folder "storage/operator/", "/data/host", create:"True", type: get_default(:sync_method)
     admin.vm.synced_folder "storage/shared/", "/data/shared", create:"True", type: get_default(:sync_method)
     admin.vm.synced_folder ".", get_default(:vagrant_shared_folder), disabled: true

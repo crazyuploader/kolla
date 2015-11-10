@@ -3,9 +3,6 @@
 # Bootstrap script to configure all nodes.
 #
 
-export http_proxy=
-export https_proxy=
-
 if [ $2 = 'aio' ]; then
     # Run registry on port 4000 since it may collide with keystone when doing AIO
     REGISTRY_PORT=4000
@@ -101,11 +98,31 @@ function configure_operator {
     yum install -y git mariadb && yum clean all
     pip install --upgrade ansible python-openstackclient tox
 
+    if [[ ! -d "~vagrant/kolla" ]]; then
+        git clone https://github.com/openstack/kolla ~vagrant/kolla
+        chown -R vagrant: ~vagrant/kolla
+    fi
+
     pip install ~vagrant/kolla
 
-    # Note: this trickery requires a patched docker binary.
-    if [ "$http_proxy" = "" ]; then
-        su - vagrant sh -c "echo BUILDFLAGS=\\\"--build-env=http_proxy=$http_proxy --build-env=https_proxy=$https_proxy\\\" > ~/kolla/.buildconf"
+    if [[ "$http_proxy" != "" ]]; then
+        cat > ~vagrant/kolla/.buildconf << EOF
+ENV HTTP_PROXY=${http_proxy}
+ENV HTTPS_PROXY=${https_proxy}
+ENV http_proxy=${http_proxy}
+ENV https_proxy=${https_proxy}
+ENV no_proxy=localhost,127.0.0.1
+EOF
+        chown vagrant: ~vagrant/kolla/.buildconf
+
+        mkdir -p /etc/systemd/system/docker.service.d
+        cat > /etc/systemd/system/docker.service.d/http-proxy.conf << EOF
+[Service]
+Environment="HTTP_PROXY=${http_proxy}" "HTTPS_PROXY="${https_proxy}"
+EOF
+        systemctl daemon-reload
+        systemctl restart docker
+
     fi
 
     cp -r ~vagrant/kolla/etc/kolla/ /etc/kolla
