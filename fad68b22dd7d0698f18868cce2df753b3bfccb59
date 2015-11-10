@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da85f559_562b8f94",
+        "filename": "docker/horizon/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-11-10T05:15:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da85f559_16642747",
+      "revId": "fad68b22dd7d0698f18868cce2df753b3bfccb59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da85f559_96d7b7be",
         "filename": "docker/horizon/Dockerfile.j2",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-11-10T05:06:27Z",
       "side": 1,
       "message": "can you expand on this a bit more. I am not so sure why this is required...",
+      "revId": "fad68b22dd7d0698f18868cce2df753b3bfccb59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_765fb341",
+        "filename": "docker/horizon/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-11-10T05:15:33Z",
+      "side": 1,
+      "message": "In order for a process to bind to port 80 as horizon does by default, it must either have root credentials or more specifically have the NET_BIND_SERVICE capability.  This change permanently gives the apache2/httpd proceess the NET_BIND_SERVICE capability.  Without this change, apache2 or httpd fails to bind and exits.",
+      "parentUuid": "da85f559_96d7b7be",
       "revId": "fad68b22dd7d0698f18868cce2df753b3bfccb59",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "da85f559_163507f6",
+        "filename": "docker/horizon/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-11-10T05:15:33Z",
+      "side": 1,
+      "message": "For some reason on ubuntu, /var/log/apache2 contains some log files when we get to this stage.  Rather then delete them I just chown them to avoid an extra layer.  without the -R, httpd exits when it tries to write the root owned files.",
+      "parentUuid": "da85f559_835f7740",
+      "revId": "fad68b22dd7d0698f18868cce2df753b3bfccb59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da85f559_364febbe",
         "filename": "docker/horizon/Dockerfile.j2",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2015-11-10T05:06:27Z",
       "side": 1,
       "message": "this can be combinded with the run line above",
+      "revId": "fad68b22dd7d0698f18868cce2df753b3bfccb59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_b612fb60",
+        "filename": "docker/horizon/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2015-11-10T05:15:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da85f559_364febbe",
       "revId": "fad68b22dd7d0698f18868cce2df753b3bfccb59",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
