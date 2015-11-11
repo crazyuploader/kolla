@@ -1,0 +1,7 @@
+---
+- name: docker-py must be installed
+  command: python -c "import docker; print docker.__version__"
+  register: result
+
+- fail: msg="Correct version of docker-py must be >= {{ docker_py_version_min }}"
+  when: result.stdout | version_compare(docker_py_version_min, '<')

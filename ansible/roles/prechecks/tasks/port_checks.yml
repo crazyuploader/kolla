@@ -1,0 +1,408 @@
+---
+- name: Cinder API
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ cinder_api_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['cinder-api']
+
+- name: Cinder API HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ cinder_api_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: Glance API
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ glance_api_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['glance-api']
+
+- name: Glance API HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ glance_api_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: Glance Registry
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ glance_registry_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['glance-registry']
+
+- name: Glance Registry HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ glance_registry_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: HAProxy stats
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ haproxy_stats_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: Heat API
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ heat_api_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['heat-api']
+
+- name: Heat API HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ heat_api_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: Heat API CFN
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ heat_api_cfn_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['heat-api-cfn']
+
+- name: Heat API CFN HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ heat_api_cfn_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: Horizon
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "80"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['horizon']
+
+- name: Horizon HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "80"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: Ironic
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ ironic_api_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['ironic-api']
+
+- name: Ironic HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ ironic_api_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: iSCSI Target
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + storage_interface]['ipv4']['address'] }}"
+    port: "3260"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['cinder-volume']
+
+- name: Keystone Admin
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ keystone_admin_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['keystone']
+
+- name: Keystone Admin HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ keystone_admin_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: Keystone Public
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ keystone_public_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['keystone']
+
+- name: Keystone Public HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ keystone_public_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: MariaDB
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ mariadb_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['mariadb']
+
+- name: MariaDB HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ mariadb_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: MariaDB WSREP
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ mariadb_wsrep_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['mariadb']
+
+- name: MariaDB IST
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ mariadb_ist_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['mariadb']
+
+- name: MariaDB SST
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ mariadb_sst_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['mariadb']
+
+- name: Memcached
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ memcached_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['memcached']
+
+- name: Murano API
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ murano_api_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['murano-api']
+
+- name: Murano API HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ murano_api_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: Neutron Server
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ neutron_server_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['neutron-server']
+
+- name: Neutron Server HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ neutron_server_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: Nova API
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ nova_api_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['nova-api']
+
+- name: Nova API HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ nova_api_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: Nova API EC2
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ nova_api_ec2_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['nova-api']
+
+- name: Nova API EC2 HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ nova_api_ec2_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: Nova Metadata
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ nova_metadata_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['nova-api']
+
+- name: Nova Metadata HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ nova_metadata_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: Nova NoVNC Proxy
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ nova_novncproxy_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['nova-novncproxy']
+
+- name: Nova NoVNC HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ nova_novncproxy_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: Nova Spice HTML5 Proxy
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ nova_spicehtml5proxy_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['nova-spicehtml5proxy']
+
+- name: Nova Spice HTML5 HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ nova_spicehtml5proxy_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: RabbitMQ
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ rabbitmq_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['rabbitmq']
+
+- name: RabbitMQ Management
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ rabbitmq_management_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['rabbitmq']
+
+- name: RabbitMQ Management HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ rabbitmq_management_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
+
+- name: RabbitMQ Cluster
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ rabbitmq_cluster_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['rabbitmq']
+
+- name: RabbitMQ EPMD
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ rabbitmq_epmd_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['rabbitmq']
+
+- name: Rsync
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + storage_interface]['ipv4']['address'] }}"
+    port: "873"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['swift-object-server']
+
+- name: Swift Object Server
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ swift_object_server_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['swift-object-server']
+
+- name: Swift Account Server
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ swift_account_server_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['swift-account-server']
+
+- name: Swift Container Server
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ swift_container_server_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['swift-container-server']
+
+- name: Swift Proxy Server
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+    port: "{{ swift_proxy_server_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['swift-proxy-server']
+
+- name: Swift Proxy Server HAProxy
+  wait_for:
+    host: "{{ kolla_internal_address }}"
+    port: "{{ swift_proxy_server_port }}"
+    connect_timeout: 1
+    state: stopped
+  when: inventory_hostname in groups['haproxy']
