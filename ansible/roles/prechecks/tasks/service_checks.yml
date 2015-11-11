@@ -1,0 +1,7 @@
+---
+- name: Libvirt must not run
+  shell: test ! -e /var/run/libvirt/libvirt-sock
+  when: inventory_hostname in groups['compute']
+
+- name: Docker must run
+  shell: docker ps &> /dev/null
