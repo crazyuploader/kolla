@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da85f559_032d7efd",
+        "filename": "ansible/roles/prechecks/tasks/file_checks.yml",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-11T11:40:34Z",
+      "side": 1,
+      "message": "you don\u0027t have to include vars like this if you have a main.yml in the vars folder\n\nno -1 for this",
+      "revId": "b0078b79b97dcfd25529ab4d9dc1fc42ca13c662",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_03b81ec7",
+        "filename": "ansible/roles/prechecks/tasks/file_checks.yml",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-11T11:40:34Z",
+      "side": 1,
+      "message": "to match our existing style of yamls this section needs to looks a bit different\n\n    - fail:\n        msg: \"ERROR - wrong state of {{ item.item.path }}, should be {{ item.item }}\"\u0027\n      when:\n        - not item | skipped\n        - item.item.exists !\u003d item.stat.exists\n      with_items: file_checks.results",
+      "revId": "b0078b79b97dcfd25529ab4d9dc1fc42ca13c662",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_63448ab6",
+        "filename": "ansible/roles/prechecks/tasks/port_checks.yml",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-11T11:40:34Z",
+      "side": 1,
+      "message": "view my other comment on formating",
+      "revId": "b0078b79b97dcfd25529ab4d9dc1fc42ca13c662",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
