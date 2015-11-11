@@ -1,0 +1,14 @@
+---
+- include_vars: ports.yml
+
+- name: Checking free ports
+  shell: nc {{ hostvars[inventory_hostname]['ansible_' + item.interface ]['ipv4']['address'] }} {{ item.port }} &> /dev/null < /dev/null
+  register: port_checks
+  failed_when: False
+  ignore_errors: True
+  when: inventory_hostname in groups[ "{{ item.hostgroup }}" ]
+  with_items: service_ports
+
+- fail: msg="PORT CHECK FAILED for port {{ item.item.port }} on interface {{ item.item.interface }} ({{ item.item.name }})"
+  when: (not item|skipped) and item.rc == 0
+  with_items: port_checks.results

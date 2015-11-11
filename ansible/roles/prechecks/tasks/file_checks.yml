@@ -1,0 +1,16 @@
+---
+- include_vars: files.yml
+
+- name: Checking files
+  stat: path="{{ item.path }}"
+  register: file_checks
+  failed_when: False
+  ignore_errors: True
+  when: inventory_hostname in groups[ "{{ item.hostgroup }}" ]
+  with_items: service_files
+
+- fail: 'msg="ERROR - wrong state of {{ item.item.path }}, should be {{ item.item }}"'
+  when: >
+        not item|skipped
+        and item.item.exists != item.stat.exists
+  with_items: file_checks.results

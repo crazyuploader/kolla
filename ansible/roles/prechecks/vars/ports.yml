@@ -1,0 +1,17 @@
+# http://docs.openstack.org/liberty/config-reference/content/firewalls-default-ports.html
+---
+service_ports:
+  - name: 'Cinder API'
+    hostgroup: 'cinder-api'
+    interface: "{{ api_interface }}"
+    port: "{{ cinder_api_port }}"
+
+  - name: 'Nova API'
+    hostgroup: 'compute'
+    interface: "{{ api_interface }}"
+    port: "{{ nova_api_port }}"
+
+  - name: 'NoVNC Proxy'
+    hostgroup: 'nova-novncproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ nova_novncproxy_port }}"
