@@ -1,0 +1,9 @@
+---
+- name: Checking services
+  shell: "{{ item.test }} &> /dev/null < /dev/null"
+  register: result
+  failed_when:
+    - not result | skipped
+    - result.rc != {{ 0 if item.running else 1 }}
+  when: inventory_hostname in groups[ "{{ item.hostgroup }}" ]
+  with_items: services

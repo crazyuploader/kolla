@@ -1,0 +1,9 @@
+---
+- name: Checking files
+  stat: path="{{ item.path }}"
+  register: result
+  failed_when:
+    - not result | skipped
+    - result.stat.exists != item.exists
+  when: inventory_hostname in groups[ "{{ item.hostgroup }}" ]
+  with_items: service_files

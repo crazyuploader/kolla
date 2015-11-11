@@ -1,0 +1,5 @@
+---
+- name: Checking packages
+  shell: "{{ item.test }} &> /dev/null < /dev/null"
+  when: inventory_hostname in groups[ "{{ item.hostgroup }}" ]
+  with_items: packages

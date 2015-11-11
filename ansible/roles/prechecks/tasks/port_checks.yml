@@ -1,0 +1,9 @@
+---
+- name: Checking free ports
+  wait_for:
+    host: "{{ item.address if item.address|default(False) else hostvars[inventory_hostname]['ansible_' + item.interface]['ipv4']['address'] }}"
+    port: "{{ item.port }}"
+    timeout: 1
+    state: stopped
+  when: inventory_hostname in groups[ "{{ item.hostgroup }}" ]
+  with_items: service_ports
