@@ -1,0 +1,14 @@
+---
+- name: Libvirt must not run
+  stat: path=/var/run/libvirt/libvirt-sock
+  register: result
+  failed_when: result.stat.exists
+  when: inventory_hostname in groups['compute']
+
+- name: Docker must run
+  command: docker version
+  register: result
+
+- fail: msg="Supported versions of Docker are {{ docker_version_min }}-{{ docker_version_max }}"
+  when: ((result.stdout | from_yaml).Server.Version | version_compare(docker_version_min, '<'))
+        or ((result.stdout | from_yaml).Server.Version | version_compare(docker_version_max, '>'))
