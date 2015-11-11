@@ -1,0 +1,14 @@
+---
+- name: Checking free ports
+  shell: echo > /dev/tcp/{{ item.address if item.address|default(False) else hostvars[inventory_hostname]['ansible_' + item.interface]['ipv4']['address'] }}/{{ item.port }} &> /dev/null
+  register: port_checks
+  ignore_errors: True
+  failed_when: False
+  when: inventory_hostname in groups[ "{{ item.hostgroup }}" ]
+  with_items: service_ports
+
+- fail: msg="PORT CHECK FAILED for port {{ item.item.port }} ({{ item.item.name }})"
+  when:
+    - not item | skipped
+    - item.rc == 0
+  with_items: port_checks.results

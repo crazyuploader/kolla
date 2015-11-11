@@ -1,0 +1,14 @@
+---
+- name: Checking packages
+  shell: "{{ item.test }} &> /dev/null < /dev/null"
+  register: package_checks
+  failed_when: False
+  ignore_errors: True
+  when: inventory_hostname in groups[ "{{ item.hostgroup }}" ]
+  with_items: services
+
+- fail: msg="PACKAGE CHECK FAILED for '{{ item.item.name }}' (tested with '{{ item.item.test }}')"
+  when:
+    - not item | skipped
+    - item.rc != 0
+  with_items: package_checks.results
