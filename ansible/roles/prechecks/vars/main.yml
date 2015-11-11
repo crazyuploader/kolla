@@ -1,0 +1,300 @@
+---
+# List of services running or absent on hosts
+services:
+
+  - name: 'docker'
+    hostgroup: 'all'
+    running: True
+    test: 'docker ps'
+
+
+# List of packages that should be present
+packages:
+
+  - name: 'docker-py'
+    hostgroup: 'all'
+    test: 'python -c "import docker"'
+
+
+# List of files that should exist or be absent, sockets, etc.
+service_files:
+
+  - name: 'Libvirt'
+    hostgroup: 'compute'
+    path: '/var/run/libvirt/libvirt-sock'
+    exists: False
+
+  - name: 'Libvirt read-only'
+    hostgroup: 'compute'
+    path: '/var/run/libvirt/libvirt-sock-ro'
+    exists: False
+
+
+# List of ports that should be free
+# http://docs.openstack.org/liberty/config-reference/content/firewalls-default-ports.html
+service_ports:
+
+  - name: 'Cinder API'
+    hostgroup: 'cinder-api'
+    interface: "{{ api_interface }}"
+    port: "{{ cinder_api_port }}"
+
+  - name: 'Cinder API HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ cinder_api_port }}"
+
+  - name: 'Nova API'
+    hostgroup: 'nova-api'
+    interface: "{{ api_interface }}"
+    port: "{{ nova_api_port }}"
+
+  - name: 'Nova API HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ nova_api_port }}"
+
+  - name: 'Nova API EC2'
+    hostgroup: 'nova-api'
+    interface: "{{ api_interface }}"
+    port: "{{ nova_api_ec2_port }}"
+
+  - name: 'Nova API EC2 HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ nova_api_ec2_port }}"
+
+  - name: 'Nova Metadata'
+    hostgroup: 'nova-api'
+    interface: "{{ api_interface }}"
+    port: "{{ nova_metadata_port }}"
+
+  - name: 'Nova Metadata HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ nova_metadata_port }}"
+
+  - name: 'Nova NoVNC Proxy'
+    hostgroup: 'nova-novncproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ nova_novncproxy_port }}"
+
+  - name: 'Nova NoVNC HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ nova_novncproxy_port }}"
+
+  - name: 'Nova Spice HTML5 Proxy'
+    hostgroup: 'nova-spicehtml5proxy'
+    interface: "{{ api_interface }}"
+    port: "{{ nova_spicehtml5proxy_port }}"
+
+  - name: 'Nova Spice HTML5 HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ nova_spicehtml5proxy_port }}"
+
+  - name: 'Keystone Admin'
+    hostgroup: 'keystone'
+    interface: "{{ api_interface }}"
+    port: "{{ keystone_admin_port }}"
+
+  - name: 'Keystone Admin HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ keystone_admin_port }}"
+
+  - name: 'Keystone Public'
+    hostgroup: 'keystone'
+    interface: "{{ api_interface }}"
+    port: "{{ keystone_public_port }}"
+
+  - name: 'Keystone Public HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ keystone_public_port }}"
+
+  - name: 'Glance API'
+    hostgroup: 'glance-api'
+    interface: "{{ api_interface }}"
+    port: "{{ glance_api_port }}"
+
+  - name: 'Glance API HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ glance_api_port }}"
+
+  - name: 'Glance Registry'
+    hostgroup: 'glance-registry'
+    interface: "{{ api_interface }}"
+    port: "{{ glance_registry_port }}"
+
+  - name: 'Glance Registry HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ glance_registry_port }}"
+
+  - name: 'Neutron Server'
+    hostgroup: 'neutron-server'
+    interface: "{{ api_interface }}"
+    port: "{{ neutron_server_port }}"
+
+  - name: 'Neutron Server HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ neutron_server_port }}"
+
+  - name: 'Swift Object Server'
+    hostgroup: 'swift-object-server'
+    interface: "{{ api_interface }}"
+    port: "{{ swift_object_server_port }}"
+
+  - name: 'Swift Account Server'
+    hostgroup: 'swift-account-server'
+    interface: "{{ api_interface }}"
+    port: "{{ swift_account_server_port }}"
+
+  - name: 'Swift Container Server'
+    hostgroup: 'swift-container-server'
+    interface: "{{ api_interface }}"
+    port: "{{ swift_container_server_port }}"
+
+  - name: 'Swift Proxy Server'
+    hostgroup: 'swift-proxy-server'
+    interface: "{{ api_interface }}"
+    port: "{{ swift_proxy_server_port }}"
+
+  - name: 'Swift Proxy Server HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ swift_proxy_server_port }}"
+
+  - name: 'Heat API'
+    hostgroup: 'heat-api'
+    interface: "{{ api_interface }}"
+    port: "{{ heat_api_port }}"
+
+  - name: 'Heat API HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ heat_api_port }}"
+
+  - name: 'Heat API CFN'
+    hostgroup: 'heat-api-cfn'
+    interface: "{{ api_interface }}"
+    port: "{{ heat_api_cfn_port }}"
+
+  - name: 'Heat API CFN HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ heat_api_cfn_port }}"
+
+  - name: 'Murano API'
+    hostgroup: 'murano-api'
+    interface: "{{ api_interface }}"
+    port: "{{ murano_api_port }}"
+
+  - name: 'Murano API HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ murano_api_port }}"
+
+  - name: 'Horizon'
+    hostgroup: 'horizon'
+    interface: "{{ api_interface }}"
+    port: "80"
+
+  - name: 'Horizon HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "80"
+
+  - name: 'rsync'
+    hostgroup: 'swift-object-server'
+    interface: "{{ api_interface }}"
+    port: "873"
+
+  - name: 'rsync'
+    hostgroup: 'swift-object-server'
+    interface: "{{ api_interface }}"
+    port: "873"
+
+  - name: 'iSCSI Target'
+    hostgroup: 'cinder-volume'
+    interface: "{{ storage_interface }}"
+    port: "3260"
+
+  - name: 'iSCSI Target'
+    hostgroup: 'cinder-volume'
+    interface: "{{ storage_interface }}"
+    port: "3260"
+
+  - name: 'MariaDB'
+    hostgroup: 'mariadb'
+    interface: "{{ api_interface }}"
+    port: "{{ mariadb_port }}"
+
+  - name: 'MariaDB HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ mariadb_port }}"
+
+  - name: 'MariaDB WSREP'
+    hostgroup: 'mariadb'
+    interface: "{{ api_interface }}"
+    port: "{{ mariadb_wsrep_port }}"
+
+  - name: 'MariaDB IST'
+    hostgroup: 'mariadb'
+    interface: "{{ api_interface }}"
+    port: "{{ mariadb_ist_port }}"
+
+  - name: 'MariaDB SST'
+    hostgroup: 'mariadb'
+    interface: "{{ api_interface }}"
+    port: "{{ mariadb_sst_port }}"
+
+  - name: 'RabbitMQ'
+    hostgroup: 'rabbitmq'
+    interface: "{{ api_interface }}"
+    port: "{{ rabbitmq_port }}"
+
+  - name: 'RabbitMQ Management'
+    hostgroup: 'rabbitmq'
+    interface: "{{ api_interface }}"
+    port: "{{ rabbitmq_management_port }}"
+
+  - name: 'RabbitMQ Management HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ rabbitmq_management_port }}"
+
+  - name: 'RabbitMQ Cluster'
+    hostgroup: 'rabbitmq'
+    interface: "{{ api_interface }}"
+    port: "{{ rabbitmq_cluster_port }}"
+
+  - name: 'RabbitMQ EPMD'
+    hostgroup: 'rabbitmq'
+    interface: "{{ api_interface }}"
+    port: "{{ rabbitmq_epmd_port }}"
+
+  - name: 'Memcached'
+    hostgroup: 'memcached'
+    interface: "{{ api_interface }}"
+    port: "{{ memcached_port }}"
+
+  - name: 'Ironic'
+    hostgroup: 'ironic-api'
+    interface: "{{ api_interface }}"
+    port: "{{ ironic_api_port }}"
+
+  - name: 'Ironic HAProxy'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ ironic_api_port }}"
+
+  - name: 'HAProxy stats'
+    hostgroup: 'haproxy'
+    interface: "{{ api_interface }}"
+    port: "{{ haproxy_stats_port }}"
