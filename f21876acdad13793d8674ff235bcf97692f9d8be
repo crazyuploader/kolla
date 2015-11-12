@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da85f559_ec65741d",
+        "filename": "ansible/roles/prechecks/tasks/package_checks.yml",
+        "patchSetId": 15
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-12T16:58:47Z",
+      "side": 1,
+      "message": "Since we will also want to verify versions of these packages since Kolla does have version requirements from time to time, The safer approach here would be to register the output of \u0027pip freeze\u0027 and then look for docker-py and the appropriate version.\n\nBut in anycase, we need to not be using shell",
+      "revId": "f21876acdad13793d8674ff235bcf97692f9d8be",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_cc0d1090",
+        "filename": "ansible/roles/prechecks/tasks/service_checks.yml",
+        "patchSetId": 15
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-12T16:58:47Z",
+      "side": 1,
+      "message": "this can use the stat module or possibly the file module",
+      "revId": "f21876acdad13793d8674ff235bcf97692f9d8be",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_6c70a40b",
+        "filename": "ansible/roles/prechecks/tasks/service_checks.yml",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-12T16:58:47Z",
+      "side": 1,
+      "message": "Perhaps we should be using `docker info` or `docker version` and validating its running and the version of docker at the same time.",
+      "revId": "f21876acdad13793d8674ff235bcf97692f9d8be",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
