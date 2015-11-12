@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "da85f559_a84202ac",
+        "filename": "ansible/roles/magnum/tasks/bootstrap.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2015-11-12T14:36:08Z",
+      "side": 1,
+      "message": "You don\u0027t use any of these env vars other than KOLLA_BOOTSTRAP and KOLLA_CONFIG_STRATEGY.  The env vars being listed here reminds me of the days when we did config internal.  The main config here should be done externally in the config file unless I\u0027m missing something that magnum is doing here.  Either way I don\u0027t see it reflected in the Dockerfile/kolla_extend_start.",
+      "revId": "859d3bdca222b5b1a9009a460d3c5cdb44963f12",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da85f559_a11d0a75",
         "filename": "ansible/roles/magnum/tasks/bootstrap.yml",
         "patchSetId": 5
@@ -201,6 +218,23 @@
       "writtenOn": "2015-11-09T08:44:56Z",
       "side": 1,
       "message": "is this correct?  I thought our HA system currently went through haproxy - although I know Sam is interested in removing this behavior.  Has it already been removed?  (not reason for -1) but worth answering in any regard.",
+      "revId": "859d3bdca222b5b1a9009a460d3c5cdb44963f12",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_e856cacc",
+        "filename": "docker/magnum/magnum-api/extend_start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2015-11-12T14:36:08Z",
+      "side": 1,
+      "message": "Did upgrade replace db_sync in magnum?  Why would you run a db upgrade?",
       "revId": "859d3bdca222b5b1a9009a460d3c5cdb44963f12",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
