@@ -4,13 +4,13 @@
         {
             "source": "{{ container_config_directory }}/haproxy.cfg",
             "dest": "/etc/haproxy/haproxy.cfg",
-            "owner": "root",
+            "owner": "haproxy",
             "perm": "0644"
         },
         {
             "source": "{{ container_config_directory }}/haproxy.pem",
             "dest": "/etc/haproxy/haproxy.pem",
-            "owner": "root",
+            "owner": "haproxy",
             "perm": "0600",
             "optional": {{ (not kolla_enable_tls_external | bool) | string | lower }}
         }
