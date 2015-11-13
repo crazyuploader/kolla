@@ -4,6 +4,26 @@ Building Container Images
 The ``tools/build.py`` script in this repository is
 responsible for building docker images.
 
+
+Prerequirement
+--------------
+
+There are some issues in linux kernel with docker. Using the newest kerneli
+version is better. If running the following command with error, try to
+upgrade the kernel.
+
+::
+
+    docker run ubuntu  setcap 'cap_net_bind_service=ep'  /bin/bash
+
+
+In ubuntu 14.04, try to upgrade the kernel using the following command if hitting
+the issue.
+
+::
+
+    apt-get install linux-image-generic-lts-vivid
+
 Guide
 -----
 
