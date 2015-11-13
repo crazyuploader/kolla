@@ -1,3 +1,3 @@
 #!/bin/bash
 
-modprobe openvswitch
+sudo modprobe openvswitch
