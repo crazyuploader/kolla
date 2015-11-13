@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da85f559_7402900d",
+        "filename": "docker/rabbitmq/extend_start.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-13T07:50:22Z",
+      "side": 1,
+      "message": "No it isn\u0027t mandre since none of these commands are running as root. It is running as the rabbitmq user",
+      "parentUuid": "da85f559_1fed6625",
+      "revId": "22def41d37d8046541b25fca1fe806090bf14638",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da85f559_df127e09",
         "filename": "docker/rabbitmq/rabbitmq_sudoers",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2015-11-13T02:03:32Z",
       "side": 1,
       "message": "I\u0027d prefer a templated sudoers files with custom path to chown instead of putting both paths in the same one.",
+      "revId": "22def41d37d8046541b25fca1fe806090bf14638",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_2824a8ad",
+        "filename": "docker/rabbitmq/rabbitmq_sudoers",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-13T07:50:22Z",
+      "side": 1,
+      "message": "I would too. But this is the model that we have for mariadb already merged and sdake has asked us to use.\n\nI purpose we update this after all the drop-root patchsets settle since there will be others like this.\n\nI am not personally a fan of the comma seperated values either. I would like to do a sudoers conf file alot like neutron or nova",
+      "parentUuid": "da85f559_df127e09",
       "revId": "22def41d37d8046541b25fca1fe806090bf14638",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
