@@ -14,3 +14,15 @@ RUN apt-get install -y --no-install-recommends memcached \
 {% endif %}
 
 {{ include_footer }}
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN usermod -a -G kolla memcached
+USER memcached
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN usermod -a -G kolla memcache
+USER memcache
+
+{% endif %}
