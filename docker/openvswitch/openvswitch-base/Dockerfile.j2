@@ -13,3 +13,11 @@ RUN apt-get install -y --no-install-recommends openvswitch-switch \
     && apt-get clean
 
 {% endif %}
+
+COPY openvswitch_sudoers /etc/sudoers.d/openvswitch_sudoers
+RUN useradd --user-group openvswitch \
+    && mkdir -p /etc/openvswitch /var/log/openvswitch /home/openvswitch \
+    && chown -R openvswitch: /etc/openvswitch /var/log/openvswitch /home/openvswitch \
+    && mkdir -p "/run/openvswitch" \
+    && chown openvswitch: /run/openvswitch \
+    && usermod -a -G kolla openvswitch
