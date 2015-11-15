@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "da85f559_17a2ef4b",
+        "filename": "specs/mesos-deployment.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 8143
+      },
+      "writtenOn": "2015-11-15T03:31:20Z",
+      "side": 1,
+      "message": "@Angus: just to clarify \u0027restart/scaling/rolling/restarts/upgrades\u0027 it\u0027s not Mesos features. Framework (e.g. Marathon need to implement them).",
+      "revId": "ab7bc2fd33a74999b474d8051163810709900410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da85f559_57d156fa",
         "filename": "specs/mesos-deployment.rst",
         "patchSetId": 7
@@ -47,6 +64,23 @@
       "writtenOn": "2015-11-15T02:21:10Z",
       "side": 1,
       "message": "This is not what Mesos can provide but Marathon.",
+      "revId": "ab7bc2fd33a74999b474d8051163810709900410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_f76c0b0a",
+        "filename": "specs/mesos-deployment.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 8143
+      },
+      "writtenOn": "2015-11-15T03:31:20Z",
+      "side": 1,
+      "message": "@Angus: I think it better to use \u0027Marathon scheduler\u0027 instead \u0027Mesos scheduler\u0027. Also it\u0027s very questionable how effective is Marathon ;), but it make sense to use it because it has basic functionality witch Kolla need.",
       "revId": "ab7bc2fd33a74999b474d8051163810709900410",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -87,6 +121,108 @@
     },
     {
       "key": {
+        "uuid": "da85f559_77725ae5",
+        "filename": "specs/mesos-deployment.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 8143
+      },
+      "writtenOn": "2015-11-15T03:31:20Z",
+      "side": 1,
+      "message": "@Angus: \u0027start all the containers at the same time\u0027, it\u0027s not possible with OpenStack now. Does it mean you are planning to change Kolla containers to handle such deployment model?",
+      "revId": "ab7bc2fd33a74999b474d8051163810709900410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_571b9780",
+        "filename": "specs/mesos-deployment.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 8143
+      },
+      "writtenOn": "2015-11-15T03:31:20Z",
+      "side": 1,
+      "message": "@Angus: I believe Mesos doesn\u0027t have LB implementation yet. Marathon has over simplistic version with HA proxy. Also you introduce \"service registry\" concept, do you have strong ideas how it will be implemented? if yes, maybe it male sense to add it to this document.",
+      "revId": "ab7bc2fd33a74999b474d8051163810709900410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_97433e6c",
+        "filename": "specs/mesos-deployment.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 8143
+      },
+      "writtenOn": "2015-11-15T03:31:20Z",
+      "side": 1,
+      "message": "@Agnus: \"mesos service registry\", I don\u0027t think such registry exists.",
+      "revId": "ab7bc2fd33a74999b474d8051163810709900410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_5725d6bf",
+        "filename": "specs/mesos-deployment.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 8143
+      },
+      "writtenOn": "2015-11-15T03:31:20Z",
+      "side": 1,
+      "message": "@Agnus: I think it\u0027s better to use \u0027watcher\u0027 instead of signal (very common term/pattern in Zookeeper/etcd world).",
+      "revId": "ab7bc2fd33a74999b474d8051163810709900410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_9711fe5f",
+        "filename": "specs/mesos-deployment.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 8143
+      },
+      "writtenOn": "2015-11-15T03:31:20Z",
+      "side": 1,
+      "message": "@Agnus: just fyi, to do full \"micro-service\" you need application ready for this, unfortunately it\u0027s not a case for OpenStack and use coordinated deployment maybe realistic option (e.g. Kub Deployment Manager https://github.com/kubernetes/deployment-manager)",
+      "revId": "ab7bc2fd33a74999b474d8051163810709900410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_b714424d",
+        "filename": "specs/mesos-deployment.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 8143
+      },
+      "writtenOn": "2015-11-15T03:31:20Z",
+      "side": 1,
+      "message": "@Agnus: sorry but I confused \"scripts to setup the database, keystone etc\". Does it mean you are not planning to put these services under Mesos? Maybe it make sense to add section at beginning which will explain what Mesos will manage.",
+      "revId": "ab7bc2fd33a74999b474d8051163810709900410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da85f559_535f5872",
         "filename": "specs/mesos-deployment.rst",
         "patchSetId": 7
@@ -98,6 +234,57 @@
       "writtenOn": "2015-11-09T07:28:48Z",
       "side": 1,
       "message": "extra CR needs removal if you do a new rev",
+      "revId": "ab7bc2fd33a74999b474d8051163810709900410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_ba0bc723",
+        "filename": "specs/mesos-deployment.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 8143
+      },
+      "writtenOn": "2015-11-15T03:31:20Z",
+      "side": 1,
+      "message": "@Agnus: maybe it makes sense to add that you are planning to run Mesos/Marathon with enabled authentication (most people not ;)). But authorization is still gray area for both ):.",
+      "revId": "ab7bc2fd33a74999b474d8051163810709900410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_ba22e7a1",
+        "filename": "specs/mesos-deployment.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 8143
+      },
+      "writtenOn": "2015-11-15T03:31:20Z",
+      "side": 1,
+      "message": "@Agnus: may be we should add section which explain operation benefits, have system like Mesos to manage OpenStack control plane it\u0027s huge win.",
+      "revId": "ab7bc2fd33a74999b474d8051163810709900410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_7a3c7fbf",
+        "filename": "specs/mesos-deployment.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 8143
+      },
+      "writtenOn": "2015-11-15T03:31:20Z",
+      "side": 1,
+      "message": "@Agnus: maybe it make sense to generalize this section, sorry but you cannot eliminate such strong product as Kub with one sentence ;)",
       "revId": "ab7bc2fd33a74999b474d8051163810709900410",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
