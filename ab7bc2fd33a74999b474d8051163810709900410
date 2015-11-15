@@ -190,6 +190,24 @@
     },
     {
       "key": {
+        "uuid": "da85f559_c3e7bfaa",
+        "filename": "specs/mesos-deployment.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 14027
+      },
+      "writtenOn": "2015-11-15T21:13:36Z",
+      "side": 1,
+      "message": "I\u0027m almost sure he meant ZooKeeper, which may be considered as a \"service registry\" and is already a dependency of Mesos.",
+      "parentUuid": "da85f559_60ca8e51",
+      "revId": "ab7bc2fd33a74999b474d8051163810709900410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da85f559_5725d6bf",
         "filename": "specs/mesos-deployment.rst",
         "patchSetId": 7
@@ -241,6 +259,24 @@
     },
     {
       "key": {
+        "uuid": "da85f559_0395c7e2",
+        "filename": "specs/mesos-deployment.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 14027
+      },
+      "writtenOn": "2015-11-15T21:13:36Z",
+      "side": 1,
+      "message": "@Egor: We are planning to run database and Keystone on Mesos. But in main kolla repo there are:\n\n- kolla-ansible container - which sets up users, groups in Keystone for each OpenStack service\n- bootstrap containers - which are single runs of Kolla containers, but only for doing database migration\n\nThese are a single tasks. We can use Chronos framework for that. Honestly, I\u0027m even preparing a patch about this. ;)",
+      "parentUuid": "da85f559_b714424d",
+      "revId": "ab7bc2fd33a74999b474d8051163810709900410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da85f559_535f5872",
         "filename": "specs/mesos-deployment.rst",
         "patchSetId": 7
@@ -269,6 +305,24 @@
       "writtenOn": "2015-11-15T03:31:20Z",
       "side": 1,
       "message": "@Agnus: maybe it makes sense to add that you are planning to run Mesos/Marathon with enabled authentication (most people not ;)). But authorization is still gray area for both ):.",
+      "revId": "ab7bc2fd33a74999b474d8051163810709900410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_e36f63fa",
+        "filename": "specs/mesos-deployment.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 14027
+      },
+      "writtenOn": "2015-11-15T21:13:36Z",
+      "side": 1,
+      "message": "That\u0027s a hard thing. Mesos/Marathon has only HTTP basic auth, not really secure. It would be nice to have some LDAP integration or whatever, but I\u0027m afraid that for now we\u0027ll be too busy to contribute directly to Mesos/Marathon.",
+      "parentUuid": "da85f559_ba0bc723",
       "revId": "ab7bc2fd33a74999b474d8051163810709900410",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -337,6 +391,24 @@
       "writtenOn": "2015-11-15T05:15:19Z",
       "side": 1,
       "message": "@Agnus: I just asked Tim Hockin and Kub 1.1 has hostPid: true option which should handle pid\u003dhost. Just to clarify, I am not trying promote Kub, I think Mesos is good choice specially if team is comfortable with it.",
+      "revId": "ab7bc2fd33a74999b474d8051163810709900410",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_034aa783",
+        "filename": "specs/mesos-deployment.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 14027
+      },
+      "writtenOn": "2015-11-15T21:13:36Z",
+      "side": 1,
+      "message": "Agree with Jay and Egor. I mentioned it on mailing list too. For now Kubernetes supports all these things, so dropping it for these reasons is a history.\n\nI would only here mention that Kubernetes exists, can be used by ourselves and can be an alternative when Marathon will be a failure.",
+      "parentUuid": "da85f559_1ae533a7",
       "revId": "ab7bc2fd33a74999b474d8051163810709900410",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
