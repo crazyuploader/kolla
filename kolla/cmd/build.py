@@ -36,6 +36,7 @@ import docker
 import git
 import jinja2
 from requests.exceptions import ConnectionError
+import six
 
 logging.basicConfig()
 LOG = logging.getLogger(__name__)
@@ -472,7 +473,7 @@ class KollaWorker(object):
         if self.image_statuses_bad:
             LOG.info("Images that failed to build")
             LOG.info("===========================")
-            for name, status in self.image_statuses_bad.iteritems():
+            for name, status in six.iteritems(self.image_statuses_bad):
                 LOG.error('{}\r\t\t\t Failed with status: {}'.format(
                     name, status))
 
@@ -543,7 +544,7 @@ class KollaWorker(object):
         for image in self.images:
             sort_images[image['fullname']] = image
 
-        for parent_name, parent in sort_images.iteritems():
+        for parent_name, parent in six.iteritems(sort_images):
             for image in sort_images.values():
                 if image['parent_name'] == parent_name:
                     parent['children'].append(image)
