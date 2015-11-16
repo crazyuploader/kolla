@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba8a016a_4fd6cdc6",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-16T20:06:30Z",
+      "side": 1,
+      "message": "How will the REST API solve this issue?",
+      "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_0f8765b6",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-16T20:06:30Z",
+      "side": 1,
+      "message": "for kolla-ansible this could be accomplished by an ansible playbook\n\nIn kolla-mesos, mesos has this information",
+      "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_cf039d0e",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-16T20:06:30Z",
+      "side": 1,
+      "message": "crudini does this for openstack files, but all of the guides directly open the service files on openstack.org nowadays\n\nI am unsure how a REST API will solve this issue. It will just be another non-standard way of modifying files. Nonwhere in OpenStack do we currently update config files this way. The accepted practice is to update the config files directly.",
+      "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_7274d49b",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-16T20:06:30Z",
+      "side": 1,
+      "message": "For config files, the variable that are not set forth in the globals.yml or group_vars/all.yml are not meant to be interacted with directly. We should not be encouraging behavior to do so.",
+      "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_32f3ac0c",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-16T20:06:30Z",
+      "side": 1,
+      "message": "As is Ansible best practice, this is handled via inventory files. One inventory per environment.\n\nThat said, just using an inventory file would not allow differences of configs. So this would be something that a service would help with.\n\nYou could just us a different config file per environment. This is something I expect to be in the kolla cli.",
+      "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_9587e260",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-16T20:06:30Z",
+      "side": 1,
+      "message": "This will be provided by our monitoring container (it has not been started yet. It was identified as a blueprint that will be solved by end of Mitaka at the summit) and any GUI can interact with that.",
+      "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_32b40cf1",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-16T20:06:30Z",
+      "side": 1,
+      "message": "This is not difficult to do correctly with Ansible in the slightest, its what ansible is designed to do.\n\nThis sounds like something we need documentation for if it is perceived as difficult.",
+      "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_1293085d",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-16T20:06:30Z",
+      "side": 1,
+      "message": "no other openstack services are packaging rpms or debs, I am not ok with us doing that.",
+      "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_f2f8c47e",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-16T20:06:30Z",
+      "side": 1,
+      "message": "The rest of the openstack services use keystone as the auth mechanism. How would be be able to do this with the kolla api? We have no keystone setup.\n\nThis is my biggest arguement against the Kolla REST stuff. We would have to rewrite and re-implement things that OpenStack as a whole has already solved. I am not OK with that at all.",
+      "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
