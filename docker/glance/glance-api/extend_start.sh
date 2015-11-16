@@ -6,3 +6,5 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     glance-manage db_sync
     exit 0
 fi
+
+sudo chown glance: /var/lib/glance/
