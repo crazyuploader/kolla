@@ -79,6 +79,20 @@ class BuildTestCentosSource(BuildTest):
                                 "--type", "source"])
 
 
+class BuildTestOracleLinuxBinary(BuildTest):
+    def setUp(self):
+        super(BuildTestCentosBinary, self).setUp()
+        self.build_args.extend(["--base", "oraclelinux",
+                                "--type", "binary"])
+
+
+class BuildTestOracleLinuxSource(BuildTest):
+    def setUp(self):
+        super(BuildTestCentosSource, self).setUp()
+        self.build_args.extend(["--base", "oraclelinux",
+                                "--type", "source"])
+
+
 class BuildTestUbuntuSource(BuildTest):
     def setUp(self):
         super(BuildTestUbuntuSource, self).setUp()
@@ -98,6 +112,22 @@ class DeployTestCentosSource(BuildTest):
     def setUp(self):
         super(DeployTestCentosSource, self).setUp()
         self.build_args.extend(["--base", "centos",
+                                "--type", "source",
+                                "--profile", "gate"])
+
+
+class DeployTestOracleLinuxBinary(BuildTest):
+    def setUp(self):
+        super(DeployTestCentosBinary, self).setUp()
+        self.build_args.extend(["--base", "oraclelinux",
+                                "--type", "binary",
+                                "--profile", "gate"])
+
+
+class DeployTestOracleLinuxSource(BuildTest):
+    def setUp(self):
+        super(DeployTestCentosSource, self).setUp()
+        self.build_args.extend(["--base", "oraclelinux",
                                 "--type", "source",
                                 "--profile", "gate"])
 
