@@ -24,6 +24,11 @@
     src: "roles/magnum/templates/magnum-api.json.j2"
     dest: "{{ node_config_directory }}/magnum-api/config.json"
 
+- name: Copying over Magnum API Policy configuration file
+  template:
+    src: "roles/magnum/templates/policy.json.j2"
+    dest: "{{ node_config_directory }}/magnum-api/policy.json"
+
 - include: ../../config.yml
   vars:
     service_name: "magnum-conductor"
