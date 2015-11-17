@@ -207,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "ba8a016a_ddf908ca",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 16520
+      },
+      "writtenOn": "2015-11-17T00:41:13Z",
+      "side": 1,
+      "message": "Well, without hunting through the filesystem, both under /etc/kolla and where the .j2 files are stored it is difficult to know what config files can be edited, and where to go to change them.  If there were actually augmentation files for all config files under /etc/kolla that would be a bit simpler, but that isn\u0027t the case.\n\nThe intent would be, in addition to making a method for people to find a list of all the configuration file that they can change (and show it in relationship to its service), there would also be a means to download the file through the REST API and another method to upload a config file to have it be put into place.\n\nI think having knowledge of every config option in every config file and figuring out where to put that would be overly complicated, though eventually we could certainly have an API that would do that for some sub-set of configuration options that we find people want to change very often.",
+      "parentUuid": "ba8a016a_665f3673",
+      "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba8a016a_7274d49b",
         "filename": "specs/client-rest-api.rst",
         "patchSetId": 2
@@ -270,6 +288,24 @@
       "writtenOn": "2015-11-16T21:37:10Z",
       "side": 1,
       "message": "this is helpful but needs extra work - for example keepalived will implode because of its use of multicast on the same multicast address.  Make sure to note the keepalived thing.\n\nI\u0027m not entirely clear how you could hae /etc/kolla/deploymentA and /etc/kolla/deploymentB and have the current ansible code work together.  This almost sounds like an entirely separate work area beyond the scope of the ReST API.",
+      "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_1d355045",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 16520
+      },
+      "writtenOn": "2015-11-17T00:41:13Z",
+      "side": 1,
+      "message": "This refers to using the CLI on some client system, and having multiple kolla deployments (lets say A and B) which both have separate REST services deployed.  Then an administrator, from a single machine, could manage multiple remote kolla installations.  This also would allow someone to programatically develop a remote provisioning system that could centrally interact with multiple kolla deployments.  This has often been a feature asked of the virtualization management systems I have worked on in the past.",
+      "parentUuid": "ba8a016a_a668bef6",
       "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -445,6 +481,24 @@
       "writtenOn": "2015-11-16T21:37:10Z",
       "side": 1,
       "message": "absolutely not.  We will not be doing any type of inception code.  I am good with password authentication via PAM and possibly ldap (I don\u0027t know how ldap works, but if it works via PAM that should be straight forward).  I do not want a keystone dependency anywhere near the ReST API as that requires deploying openstack just to deploy OpenStack.  This type of scenario places serious risk on the Kolla program, and I will not vote +1 until it is clear in this specification absolutely no OpenStack server dependencies will be required to deploy the software.",
+      "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_bd1d24bf",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 16520
+      },
+      "writtenOn": "2015-11-17T00:41:13Z",
+      "side": 1,
+      "message": "I don\u0027t specifically mean auth against the keystone of the environment we are managing.  This is meant more in relation to a federated keystone, which is gaining interest.",
+      "parentUuid": "ba8a016a_41269c69",
       "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
