@@ -8,11 +8,14 @@ RUN yum -y install \
         mariadb-libs \
         MySQL-python \
         openssl \
+        patch \
     && yum clean all
 {% endif %}
 
 {% if install_type == 'binary' %}
     {% if base_distro in ['fedora', 'centos', 'oraclelinux', 'rhel'] %}
+
+COPY oslo-log.patch /var/lib/kolla/oslo-log.patch
 
 RUN yum -y install \
         python-barbicanclient \
@@ -33,7 +36,9 @@ RUN yum -y install \
         python-zaqarclient \
         python-openstackclient \
         MySQL-python \
-    && yum clean all
+        python-oslo-log \
+    && yum clean all \
+    && patch -d /usr/lib/python2.7/site-packages/oslo_log -p1 < /var/lib/kolla/oslo-log.patch
 
     {% endif %}
 {% elif install_type == 'source' %}
