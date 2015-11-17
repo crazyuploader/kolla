@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "ba8a016a_c1828252",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-17T01:58:46Z",
+      "side": 1,
+      "message": "You are not closing this bug, this should be \u0027Related-Bug\u0027",
+      "revId": "2614db77d8f8ccc4f7837c4b5fcaa692b9be4079",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_218eee78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-17T01:58:46Z",
+      "side": 1,
+      "message": "no need for backport flag since you have the bug attached. setup the bug to track the backport by clicking the \u0027Target to Series\u0027 and selecting liberty",
+      "revId": "2614db77d8f8ccc4f7837c4b5fcaa692b9be4079",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba8a016a_ce3e42b8",
         "filename": "docker/glance/glance-api/extend_start.sh",
         "patchSetId": 2
@@ -31,6 +65,41 @@
       "side": 1,
       "message": "I purposely left this out as I felt it was unnecessary. Only the glance process (ran by the glance user) should be creating files under this dir. We may incur a performance hit by recursively scanning it if it\u0027s large on start up. That said, maybe we need it for an upgrade scenario? Thoughts appreciated.",
       "parentUuid": "ba8a016a_ce3e42b8",
+      "revId": "2614db77d8f8ccc4f7837c4b5fcaa692b9be4079",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_4169b2bd",
+        "filename": "docker/glance/glance-api/extend_start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-17T01:58:46Z",
+      "side": 1,
+      "message": "I would tend to agree with your assessment of the situation here pbourke since only the glance user should ever be writing here. If a different user is creating files I think we should know about that (aka breakage/bug report) rather than stomping permissions at each container start.\n\nThat said, I disagree with the performance hit. These files will be images. Even with 1000 files (at 1GB per image thats a TB of files) this operation would happen instantly.\n\nPerhaps what we _should_ do is move the chown into the bootstrap section so that it only runs once. Then there definitely will not be a need for the -R\n\nAlso, as a question, do we need to create teh /var/lib/glance folder? What creates that?",
+      "parentUuid": "ba8a016a_cf9cfd6b",
+      "revId": "2614db77d8f8ccc4f7837c4b5fcaa692b9be4079",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_0163aadd",
+        "filename": "docker/glance/glance-base/glance_sudoers",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-17T01:58:46Z",
+      "side": 1,
+      "message": "check the mariadb and friends sudoer file, but this needs to have /bin/chown and /usr/bin/chown",
       "revId": "2614db77d8f8ccc4f7837c4b5fcaa692b9be4079",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
