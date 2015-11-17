@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "ba8a016a_e9d8d6f1",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 17386
+      },
+      "writtenOn": "2015-11-17T15:45:56Z",
+      "side": 1,
+      "message": "That is definitely our intention. Though there is still a desire to be able to run\nthe CLI locally without requiring a webserver running somewhere. We\u0027d like\nto structure the code so that the CLI is stripped of its business logic but can access a library (common to both the CLI and REST API server) to perform operations. Do you also see value in this?",
+      "parentUuid": "ba8a016a_86dd7a16",
+      "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba8a016a_267a8e25",
         "filename": "specs/client-rest-api.rst",
         "patchSetId": 2
@@ -139,6 +157,24 @@
     },
     {
       "key": {
+        "uuid": "ba8a016a_8e7c8573",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 17386
+      },
+      "writtenOn": "2015-11-17T15:45:56Z",
+      "side": 1,
+      "message": "Our experience with kolla is that when containers fail to deploy, the first thing you want to look at is the log of the failed container. To simplify that, the REST API would have the ability to bring the specific container log to the user for viewing. I wouldn\u0027t expect us to develop analysis tools etc, just a way to simply view a container log.",
+      "parentUuid": "ba8a016a_f98df27b",
+      "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba8a016a_0f8765b6",
         "filename": "specs/client-rest-api.rst",
         "patchSetId": 2
@@ -202,6 +238,24 @@
       "writtenOn": "2015-11-17T08:34:25Z",
       "side": 1,
       "message": "Do you have any concrete idea how this health check will come from? I would use Rally or/and Tempest for it to not reinvent the wheel. And I\u0027m probably against any other idea. ;)",
+      "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_e3c76a10",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 17386
+      },
+      "writtenOn": "2015-11-17T15:45:56Z",
+      "side": 1,
+      "message": "The idea here is to have a lightweight mechanism to monitor the basics of a kolla deployment (new deployments and upgrading). For deployment and upgrades, the ability to gather the run status of the containers (basically the status available via docker ps) to show container health. And specifically for upgrading, gathering the versions of the deployed images so you can can appropriately tailor your upgrades and verify that the images were upgraded. Rally/Tempest can still be used, but this is specifically targeted to the container environment of kolla.",
+      "parentUuid": "ba8a016a_b98d2a33",
       "revId": "4c76428ea18e126f55519f018d9bf7b4529f742d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
