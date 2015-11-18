@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ba8a016a_c5f0dcff",
+        "filename": "docker/dind/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-18T20:18:12Z",
+      "side": 1,
+      "message": "im sorry I meant it should not have docker-py installed in a virtualenv\n\nAnsible doesnt work with virutalenv installed things\n\nEither way this entire image is special and used for the gate. It should be left alone",
+      "parentUuid": "ba8a016a_86442c1b",
+      "revId": "2fb5e5e2b017accbb3e3c9a3efecaeadbbb8ae24",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba8a016a_d67f49a9",
         "filename": "docker/kolla-ansible/Dockerfile.j2",
         "patchSetId": 7
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I just wanted to follow the principle - that everything which doesn\u0027t come from packages, should be installed in venv. Your approach probably will not break anything here. So it\u0027s only about whether we want use system-wide pip installations at all.\n\nI don\u0027t have a strong opinion here. This patch in the current form aims to remove all system-wide pip installations. It\u0027s up to the others whether you agree with that or not.",
       "parentUuid": "ba8a016a_d67f49a9",
+      "revId": "2fb5e5e2b017accbb3e3c9a3efecaeadbbb8ae24",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_250c48ec",
+        "filename": "docker/kolla-ansible/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-18T20:18:12Z",
+      "side": 1,
+      "message": "I disagree, this will break things in a non-obvious way.\n\nWe do nasty horrible things with this container that I don\u0027t really like to talk about but those things include calling ansible binary directly and screen scrapping the output (this is why we have a pinned version of ansible, to ensure no output changes)\n\nThis would install the binary at /root/.kolla-venv/bin/ansible which is not a path that we know about in the playbooks so it won\u0027t actually work.... at all.\n\nI dont want to go updating all the playbooks when we could just leave this container alone\n\nThats my take on it",
+      "parentUuid": "ba8a016a_c696b43e",
       "revId": "2fb5e5e2b017accbb3e3c9a3efecaeadbbb8ae24",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
