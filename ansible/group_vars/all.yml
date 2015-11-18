@@ -161,6 +161,9 @@ enable_magnum: "no"
 
 ironic_keystone_user: "ironic"
 
+# Prefix for the most of OpenStack services' commands
+openstack_prefix: "{{ '/usr/bin' if kolla_install_type == 'binary' else '/var/lib/kolla/venv/bin' }}"
+
 
 ####################
 # RabbitMQ options
