@@ -13,16 +13,27 @@ RUN yum -y install \
         openssh-clients \
     && yum clean all
 
-RUN pip install -U pip wheel
+{% endif %}
+
+{% if install_type == 'binary' %}
+
+# NOTE(nihilifer): Shade isn't packaged for CentOS, even in delorean, and we
+# have to install it by pip. Therefore we have to create a virtualenv for it
+# in binary builds.
+
+RUN virtualenv /root/.kolla-venv \
+    && curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
+    && rm get-pip.py
 
 {% endif %}
 
-RUN pip --no-cache-dir install shade
+RUN /root/.kolla-venv/bin/pip -U wheel \
+    && /root/.kolla-venv/bin/pip --no-cache-dir install shade
 
 RUN git clone --depth 1 -b v2.0.0-0.2.alpha2 https://github.com/ansible/ansible.git \
     && cd ansible \
     && git submodule update --init --recursive \
-    && pip --no-cache-dir install .
+    && /root/.kolla-venv/bin/pip --no-cache-dir install .
 
 RUN mkdir -p /etc/ansible /usr/share/ansible /home/ansible \
     && echo 'localhost ansible_connection=local' > /etc/ansible/hosts \

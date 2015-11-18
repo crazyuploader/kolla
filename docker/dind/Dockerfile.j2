@@ -17,8 +17,18 @@ RUN echo 'deb http://apt.dockerproject.org/repo ubuntu-trusty main' > /etc/apt/s
         btrfs-tools \
         docker-engine=1.8.2-0~trusty \
         openssh-server \
-    && apt-get clean \
-    && pip --no-cache-dir install docker-py
+    && apt-get clean
+
+{% endif %}
+
+{% if install_type == 'binary' %}
+
+# docker-py isn't packaged for CentOS
+RUN /bin/true
+
+{% elif install_type == 'source' %}
+
+RUN /root/.kolla-venv/bin/pip --no-cache-dir install docker-py
 
 {% endif %}
 
