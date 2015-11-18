@@ -35,6 +35,7 @@ import git
 import jinja2
 from requests.exceptions import ConnectionError
 import six
+import yaml
 
 logging.basicConfig()
 LOG = logging.getLogger(__name__)
@@ -240,7 +241,8 @@ def merge_args_and_config(settings_from_config_file):
         "retries": 3,
         "registry": None
     }
-    defaults.update(settings_from_config_file.items('kolla-build'))
+    if settings_from_config_file['kolla-build']:
+        defaults.update(settings_from_config_file['kolla-build'].items())
     parser.set_defaults(**defaults)
 
     parser.add_argument('regex',
@@ -347,8 +349,10 @@ class KollaWorker(object):
         self.include_footer = config['include_footer']
         self.regex = config['regex']
         self.profile = config['profile']
-        self.source_location = six.moves.configparser.SafeConfigParser()
-        self.source_location.read(find_config_file('kolla-build.conf'))
+        # TODO(pbourke): file was already loaded in main(), should not be doing
+        # again here
+        with open(find_config_file('kolla-build.conf'), 'r') as stream:
+            self.source_location = yaml.load(stream)['images']
         self.image_statuses_bad = dict()
         self.image_statuses_good = dict()
         self.image_statuses_unmatched = dict()
@@ -418,17 +422,17 @@ class KollaWorker(object):
 
         if self.profile:
             for profile in self.profile:
-                try:
-                    filter_ += self.source_location.get('profiles',
-                                                        profile
-                                                        ).split(',')
-                except six.moves.configparser.NoSectionError:
+                if 'profiles' not in self.source_location:
                     LOG.error('No [profiles] section found in {}'.format(
                         find_config_file('kolla-build.conf')))
-                except six.moves.configparser.NoOptionError:
+                    break
+                if profile not in self.source_location['profiles']:
                     LOG.error('No profile named "{}" found in {}'.format(
                         self.profile,
                         find_config_file('kolla-build.conf')))
+                else:
+                    filter_ += self.source_location['profiles'][profile] \
+                        .split(',')
 
         if filter_:
             patterns = re.compile(r"|".join(filter_).join('()'))
@@ -518,20 +522,17 @@ class KollaWorker(object):
 
             if self.install_type == 'source':
                 image['source'] = dict()
-                try:
+                if image['name'] in self.source_location:
                     image['source']['type'] = \
-                        self.source_location.get(image['name'], 'type')
+                        self.source_location[image['name']]['type']
                     image['source']['source'] = \
-                        self.source_location.get(image['name'], 'location')
+                        self.source_location[image['name']]['location']
                     if image['source']['type'] == 'git':
                         image['source']['reference'] = \
-                            self.source_location.get(image['name'],
-                                                     'reference')
-
-                except six.moves.configparser.NoSectionError:
+                            self.source_location[image['name']]['reference']
+                else:
                     LOG.debug('{}:No source location found'.format(
                         image['name']))
-                    pass
 
             self.images.append(image)
 
@@ -586,8 +587,8 @@ def push_image(image):
 
 
 def main():
-    build_config = six.moves.configparser.SafeConfigParser()
-    build_config.read(find_config_file('kolla-build.conf'))
+    with open(find_config_file('kolla-build.conf'), 'r') as stream:
+        build_config = yaml.load(stream)
     config = merge_args_and_config(build_config)
     if config['debug']:
         LOG.setLevel(logging.DEBUG)
