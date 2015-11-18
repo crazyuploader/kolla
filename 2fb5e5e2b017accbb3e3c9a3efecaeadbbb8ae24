@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ba8a016a_86442c1b",
+        "filename": "docker/dind/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 14027
+      },
+      "writtenOn": "2015-11-18T15:56:02Z",
+      "side": 1,
+      "message": "If this image shouldn\u0027t have docker-py installed, can we just remove it from this dockerfile?",
+      "parentUuid": "ba8a016a_b6ce452c",
+      "revId": "2fb5e5e2b017accbb3e3c9a3efecaeadbbb8ae24",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba8a016a_d67f49a9",
         "filename": "docker/kolla-ansible/Dockerfile.j2",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2015-11-18T14:19:13Z",
       "side": 1,
       "message": "I am not sure we need or care about doing a virtualenv in this container. The reason being nothing is based on this and the pip installed packages will rule over any package installed ones.\n\nJust a thought. I would like to hear other opinions",
+      "revId": "2fb5e5e2b017accbb3e3c9a3efecaeadbbb8ae24",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_c696b43e",
+        "filename": "docker/kolla-ansible/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 14027
+      },
+      "writtenOn": "2015-11-18T15:56:02Z",
+      "side": 1,
+      "message": "I just wanted to follow the principle - that everything which doesn\u0027t come from packages, should be installed in venv. Your approach probably will not break anything here. So it\u0027s only about whether we want use system-wide pip installations at all.\n\nI don\u0027t have a strong opinion here. This patch in the current form aims to remove all system-wide pip installations. It\u0027s up to the others whether you agree with that or not.",
+      "parentUuid": "ba8a016a_d67f49a9",
       "revId": "2fb5e5e2b017accbb3e3c9a3efecaeadbbb8ae24",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
