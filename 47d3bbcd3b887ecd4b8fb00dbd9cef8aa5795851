@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "ba8a016a_7c98adc0",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 16520
+      },
+      "writtenOn": "2015-11-18T19:28:06Z",
+      "side": 1,
+      "message": "nowhere do we suggest running an agent,  i believe if not in the spec there have been specific comments that gathering of the status of containers or hosts would be on a pull / as needed basis.",
+      "parentUuid": "ba8a016a_b61f256b",
+      "revId": "47d3bbcd3b887ecd4b8fb00dbd9cef8aa5795851",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba8a016a_914f8b6a",
         "filename": "specs/client-rest-api.rst",
         "patchSetId": 3
@@ -47,6 +65,24 @@
       "writtenOn": "2015-11-18T14:30:02Z",
       "side": 1,
       "message": "This will be done by Elkstack (centralized logging bp), and elastic search has great API for that. You\u0027ll be able to use this one.",
+      "revId": "47d3bbcd3b887ecd4b8fb00dbd9cef8aa5795851",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_1c96413f",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 16520
+      },
+      "writtenOn": "2015-11-18T19:28:06Z",
+      "side": 1,
+      "message": "is this comment suggesting a problem with this item or just mentioning there will be a nice programmatic way to access the logs in the future via what we have now?  this line is stating that the end user needs better visibility into the logs.  the mechanism the client uses to get these logs can certainly change.",
+      "parentUuid": "ba8a016a_914f8b6a",
       "revId": "47d3bbcd3b887ecd4b8fb00dbd9cef8aa5795851",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "ba8a016a_ffd1ef57",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 16520
+      },
+      "writtenOn": "2015-11-18T19:28:06Z",
+      "side": 1,
+      "message": "I think mesos + marathon is fine for those that want to use it.  I think for those that want to use base kolla only but have some simple state knowledge on top of it, that should be possible.",
+      "parentUuid": "ba8a016a_f1bff7a7",
+      "revId": "47d3bbcd3b887ecd4b8fb00dbd9cef8aa5795851",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba8a016a_f1729710",
         "filename": "specs/client-rest-api.rst",
         "patchSetId": 3
@@ -98,6 +152,24 @@
       "writtenOn": "2015-11-18T14:30:02Z",
       "side": 1,
       "message": "I feel bad about service modifying conf files. This would need root privileges and that means we\u0027ll need to run our service with root privileges and that\u0027s huge security impact. Also that could be done by simple ansible script.",
+      "revId": "47d3bbcd3b887ecd4b8fb00dbd9cef8aa5795851",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_ff2d6f46",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 16520
+      },
+      "writtenOn": "2015-11-18T19:28:06Z",
+      "side": 1,
+      "message": "no need for root if there is a kolla group / kolla user and those config files are kolla group writeable.  the whole point of the client work is to make kolla easier to use.  what is the usability of the \"simple ansible script\" you suggest?  what kind of knowledge is required by the end user?",
+      "parentUuid": "ba8a016a_f1729710",
       "revId": "47d3bbcd3b887ecd4b8fb00dbd9cef8aa5795851",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -166,6 +238,24 @@
       "writtenOn": "2015-11-18T14:30:02Z",
       "side": 1,
       "message": "that will produce chicken/egg problem - you need to deploy keystone to deploy keystone",
+      "revId": "47d3bbcd3b887ecd4b8fb00dbd9cef8aa5795851",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_1fbdd3b6",
+        "filename": "specs/client-rest-api.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 16520
+      },
+      "writtenOn": "2015-11-18T19:28:06Z",
+      "side": 1,
+      "message": "this comment was discussed in the general review comments already.  this is not authentication against the embedded keystone service, this would be auth against federated keystone.  this is probably the part of the spec i would be most willing to dump, especially for mitaka.",
+      "parentUuid": "ba8a016a_b11f2f6b",
       "revId": "47d3bbcd3b887ecd4b8fb00dbd9cef8aa5795851",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
