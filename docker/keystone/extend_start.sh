@@ -16,21 +16,21 @@ fi
 # Bootstrap and exit if KOLLA_BOOTSTRAP variable is set. This catches all cases
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
-    sudo -H -u keystone keystone-manage db_sync
+    sudo -H -u keystone ${OPENSTACK_PREFIX}/keystone-manage db_sync
     # Start the api to set initial endpoint and users with the admin_token
     $CMD
     sleep 5
 
-    openstack service create --name keystone --description "OpenStack Identity" identity
-    openstack endpoint create --region "${REGION_NAME}" \
+    ${OPENSTACK_PREFIX}/openstack service create --name keystone --description "OpenStack Identity" identity
+    ${OPENSTACK_PREFIX}/openstack endpoint create --region "${REGION_NAME}" \
                                 --publicurl "${PUBLIC_URL}" \
                                 --internalurl "${INTERNAL_URL}" \
                                 --adminurl "${ADMIN_URL}" \
                                 identity
-    openstack project create --description "Admin Project" admin
-    openstack user create --password "${KEYSTONE_ADMIN_PASSWORD}" admin
-    openstack role create admin
-    openstack role add --project admin --user admin admin
+    ${OPENSTACK_PREFIX}/openstack project create --description "Admin Project" admin
+    ${OPENSTACK_PREFIX}/openstack user create --password "${KEYSTONE_ADMIN_PASSWORD}" admin
+    ${OPENSTACK_PREFIX}/openstack role create admin
+    ${OPENSTACK_PREFIX}/openstack role add --project admin --user admin admin
     exit 0
 fi
 
