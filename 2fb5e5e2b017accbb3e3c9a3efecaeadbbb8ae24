@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba8a016a_b6ce452c",
+        "filename": "docker/dind/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-18T14:19:13Z",
+      "side": 1,
+      "message": "you can leave this entire file alone. Also it should not have docker-py installed",
+      "revId": "2fb5e5e2b017accbb3e3c9a3efecaeadbbb8ae24",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_d67f49a9",
+        "filename": "docker/kolla-ansible/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-18T14:19:13Z",
+      "side": 1,
+      "message": "I am not sure we need or care about doing a virtualenv in this container. The reason being nothing is based on this and the pip installed packages will rule over any package installed ones.\n\nJust a thought. I would like to hear other opinions",
+      "revId": "2fb5e5e2b017accbb3e3c9a3efecaeadbbb8ae24",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_f62a8d8f",
+        "filename": "docker/openstack-base/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-18T14:19:13Z",
+      "side": 1,
+      "message": "pip and virtualenv should not be installed from the packaging like this.\n\nFor ubuntu this pulls in other deps we dont want, and I would bet it does on centos as well",
+      "revId": "2fb5e5e2b017accbb3e3c9a3efecaeadbbb8ae24",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_d11bd371",
+        "filename": "docker/openstack-base/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-18T14:19:13Z",
+      "side": 1,
+      "message": "We should pip install virutalenv around this point and then build the virtualenv for the rest of the stuff",
+      "revId": "2fb5e5e2b017accbb3e3c9a3efecaeadbbb8ae24",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
