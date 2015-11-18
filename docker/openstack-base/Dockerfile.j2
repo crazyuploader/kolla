@@ -52,6 +52,8 @@ RUN yum -y install \
         postgresql \
         postgresql-devel \
         python-devel \
+        python-pip \
+        python-virtualenv \
         sqlite-devel \
     && yum clean all
 
@@ -61,6 +63,8 @@ RUN apt-get install -y --no-install-recommends \
         ca-certificates \
         build-essential \
         python-dev \
+        python-pip \
+        python-virtualenv \
         libssl-dev \
         libmariadbclient-dev \
         libxslt1-dev \
@@ -74,10 +78,11 @@ RUN apt-get install -y --no-install-recommends \
 
 ADD openstack-base-archive /openstack-base-source
 RUN ln -s openstack-base-source/* /requirements \
+    && virtualenv /root/.kolla-venv \
     && curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
-    && python get-pip.py \
+    && /root/.kolla-venv/bin/python get-pip.py \
     && rm get-pip.py \
-    && pip --no-cache-dir install -U -c requirements/upper-constraints.txt \
+    && /root/.kolla-venv/bin/pip --no-cache-dir install -U -c requirements/upper-constraints.txt \
         python-barbicanclient \
         python-ceilometerclient \
         python-congressclient \
