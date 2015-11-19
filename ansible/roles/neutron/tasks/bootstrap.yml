@@ -48,7 +48,13 @@
   run_once: True
   when:
     - database.stdout.find('localhost | SUCCESS => ') != -1 and (database.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed
-    - inventory_hostname in groups['neutron-server']
+    # NOTE(yuanying): This is a temporary work around.
+    # When `run_once` is used, this task will execute on the first host, as
+    # defined by inventory, in the group(s) of hosts targeted by the play.
+    # So, this task will try to execute on `compute` host but it is not a
+    # `neutron-server`. This behaviour causes skipping this task in multinode
+    # environment. https://bugs.launchpad.net/kolla/+bug/1517774
+    # - inventory_hostname in groups['neutron-server']
 
 # https://github.com/ansible/ansible-modules-core/pull/1031
 - name: Waiting for bootstrap container to exit
