@@ -3,7 +3,9 @@ MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
 {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
 
-RUN yum -y install \
+RUN yum -y install yum-plugin-versionlock \
+    && yum versionlock add ceph-common-0.94.5-0.el7.* \
+    && yum -y install \
         libvirt-daemon \
         libguestfs \
         qemu-system-x86 \
@@ -16,7 +18,7 @@ RUN yum -y install \
 {% elif base_distro in ['ubuntu', 'debian'] %}
 
 RUN apt-get install -y --no-install-recommends \
-        ceph-common \
+        ceph-common-0.94.5-1* \
         libvirt-bin \
         dmidecode \
         pm-utils \

@@ -4,14 +4,16 @@ MAINTAINER Kolla Project (https://launchpad.net/kolla)
 {% if install_type == 'binary' %}
     {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
 
-RUN yum -y install openstack-cinder \
-    python-automaton \
-    lvm2 \
-    ceph-common \
-  && yum clean all \
-  && mkdir -p /etc/ceph \
-  && sed -i "s|udev_rules = 1|udev_rules = 0|g" /etc/lvm/lvm.conf \
-  && sed -i "s|udev_sync = 1|udev_sync = 0|g" /etc/lvm/lvm.conf
+RUN yum -y install yum-plugin-versionlock \
+    && yum versionlock add ceph-common-0.94.5-0.el7.* \
+    && yum -y install openstack-cinder \
+        python-automaton \
+        lvm2 \
+        ceph-common \
+    && yum clean all \
+    && mkdir -p /etc/ceph \
+    && sed -i "s|udev_rules = 1|udev_rules = 0|g" /etc/lvm/lvm.conf \
+    && sed -i "s|udev_sync = 1|udev_sync = 0|g" /etc/lvm/lvm.conf
 
 # NOTE(sdake): The sed operations make LVM tools work inside a container - see
 # https://groups.google.com/forum/#!topic/docker-user/n4Xtvsb4RAw
@@ -27,7 +29,7 @@ RUN yum -y install lvm2 \
 
 RUN apt-get install -y --no-install-recommends \
         lvm2 \
-        ceph-common \
+        ceph-common-0.94.5-1* \
     && apt-get clean \
     && mkdir -p /etc/ceph
 

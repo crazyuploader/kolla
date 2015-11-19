@@ -4,7 +4,9 @@ MAINTAINER Kolla Project (https://launchpad.net/kolla)
 {% if install_type == 'binary' %}
     {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
 
-RUN yum -y install \
+RUN yum -y install yum-plugin-versionlock \
+    && yum versionlock add ceph-common-0.94.5-0.el7.* \
+    && yum -y install \
         openstack-nova-compute \
         openvswitch \
         sysfsutils \
@@ -16,6 +18,8 @@ RUN yum -y install \
     {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
 
 RUN pip uninstall -y requests \
+    && yum -y install yum-plugin-versionlock \
+    && yum versionlock add ceph-common-0.94.5-0.el7.* \
     && yum -y install \
         libvirt-python \
         openvswitch \
@@ -28,7 +32,7 @@ RUN pip uninstall -y requests \
 
 RUN apt-get install -y --no-install-recommends \
         qemu-utils \
-        ceph-common \
+        ceph-common-0.94.5-1* \
     && apt-get clean \
     && mkdir -p /etc/ceph
 
