@@ -3,6 +3,7 @@
   vars:
     service_name: "ironic-api"
     config_source:
+      - "roles/ironic/templates/api.conf.j2"
       - "roles/ironic/templates/ironic.conf.j2"
       - "/etc/kolla/config/global.conf"
       - "/etc/kolla/config/database.conf"
@@ -10,6 +11,7 @@
       - "/etc/kolla/config/{{ project_name }}.conf"
       - "/etc/kolla/config/{{ project_name }}/{{ service_name }}.conf"
     config_template_dest:
+      - "{{ node_templates_directory }}/{{ service_name }}/api.conf_minimal"
       - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_minimal"
       - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_global"
       - "{{ node_templates_directory }}/{{ service_name }}/{{ project_name }}.conf_database"
