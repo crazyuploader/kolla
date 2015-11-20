@@ -4,6 +4,10 @@ MAINTAINER {{ maintainer }}
 {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
 
 RUN yum -y install \
+        ceph-libs-compat \
+    && yum clean all
+
+RUN yum -y install \
         libvirt-daemon \
         libguestfs \
         qemu-system-x86 \
