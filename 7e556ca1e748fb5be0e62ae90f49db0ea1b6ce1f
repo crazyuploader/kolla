@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba8a016a_e5ba5c71",
+        "filename": "docker/base/apt_preferences",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-11-20T12:44:24Z",
+      "side": 1,
+      "message": "if we are going to pin like this then we need to pin to the official ceph archives. cloud-archive provides a pinned version otherwise.\n\nAdditionally this isn\u0027t going to pin the way you want. And there are more packages that we use than just ceph and ceph-common\n\nIf you think we should pin ceph for ubuntu, then we need to do so through the official ceph repo. For consistency across the project I am ok with this idea. But this pin file will not do what you want it to do as-is.\n\nThis should go in sources.list\n\n    deb http://download.ceph.com/debian-hammer/ trusty main\n\n\nThis file should be updated to\n\n    Package: *\n    Pin: origin \"download.ceph.com\", v\u003d0.94.5-1trusty\n    Pin-Priority: 700\n\n\nAnd you will have to add a new key to the build process\n\n    apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com 08B73419AC32B4E966C1A330E84AC2C0460F3994",
+      "revId": "7e556ca1e748fb5be0e62ae90f49db0ea1b6ce1f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
