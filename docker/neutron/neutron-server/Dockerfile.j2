@@ -1,7 +1,9 @@
 FROM {{ namespace }}/{{ image_prefix }}neutron-base:{{ tag }}
 MAINTAINER Kolla Project (https://launchpad.net/kolla)
 
+ADD plugins-archive /
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
-RUN chmod 755 /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start \
+    && if [[ "$(ls /plugins)" ]]; then pip install /plugins/*; fi
 
 {{ include_footer }}
