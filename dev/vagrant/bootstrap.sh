@@ -32,6 +32,7 @@ function prep_work {
     yum install -y http://mirror.nl.leaseweb.net/epel/7/x86_64/e/epel-release-7-5.noarch.rpm
     yum install -y MySQL-python vim-enhanced python-pip python-devel gcc openssl-devel libffi-devel libxml2-devel libxslt-devel && yum clean all
     pip install --upgrade docker-py
+    yum update -y
 }
 
 # Install and configure a quick&dirty docker daemon.
@@ -52,12 +53,11 @@ EOF
         # Pin Docker version to 1.8.2 before including this change
         # https://github.com/ansible/ansible-modules-core/pull/2258
         # in some tagged version of Ansible.
-        yum install -y yum-plugin-versionlock
-        yum versionlock add docker-engine-1.8.2-1.el7.centos.*
+        #yum install -y yum-plugin-versionlock
+        #yum versionlock add docker-engine-1.8.2-1.el7.centos.*
         # Also upgrade device-mapper here because of:
         # https://github.com/docker/docker/issues/12108
         yum install -y docker-engine device-mapper
-
         # Despite it shipping with /etc/sysconfig/docker, Docker is not configured to
         # load it from it's service file.
         sed -i -r "s,(ExecStart)=(.+),\1=/usr/bin/docker -d --insecure-registry ${REGISTRY} --registry-mirror=http://${REGISTRY}," /usr/lib/systemd/system/docker.service
