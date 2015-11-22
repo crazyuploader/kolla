@@ -13,10 +13,9 @@ else
     export DEV="vdb"
 fi
 
-# Just for mandre :)
-if [[ ! -f /etc/sudoers.d/jenkins ]]; then
-    echo "jenkins ALL=(:docker) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/jenkins
-fi
+# Add current user to docker group and refresh privileges
+sudo groupadd docker
+sudo usermod -a -G docker $USER; newgrp docker
 
 # This creates a logs directory for the devstack logs publisher
 mkdir logs
