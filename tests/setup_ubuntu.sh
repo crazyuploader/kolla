@@ -11,6 +11,9 @@ sudo apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 58
 sudo apt-get update
 sudo apt-get install -y --no-install-recommends docker-engine=1.8.2-0~trusty btrfs-tools
 
+# Add current user to docker group and refresh privileges
+sudo usermod -a -G docker $USER; newgrp docker
+
 # The reason for using BTRFS is stability. There are numerous issues with the
 # devicemapper backed on Ubuntu and AUFS is slow. BTRFS is very solid as a
 # backend in my experince. I use ie almost exclusively.

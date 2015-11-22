@@ -14,6 +14,9 @@ EOF
 
 sudo yum install -y libffi-devel openssl-devel docker-engine-1.8.2 xfsprogs
 
+# Add current user to docker group and refresh privileges
+sudo usermod -a -G docker $USER; newgrp docker
+
 # Setup backing disk for use with Docker. This is to ensure we use the ephemeral
 # disk provided to the build instance. It ensures the correct disk and storage
 # driver are used for Docker. It is recommend to use the thin provisioning
