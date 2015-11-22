@@ -1,0 +1,20 @@
+---
+- hosts: all
+  tasks:
+  - kolla_docker:
+      common:
+        action: "create_volume"
+      name: "test"
+      image: ""
+#  - kolla_docker:
+#      common:
+#        action: "remove_volume"
+#      name: "test"
+#      image: ""
+  - kolla_docker:
+      common:
+        action: "start_container"
+      name: "test"
+      image: "kollaglue/ubuntu-source-data:1.0.0"
+
+
