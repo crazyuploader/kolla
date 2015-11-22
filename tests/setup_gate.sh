@@ -13,11 +13,6 @@ else
     export DEV="vdb"
 fi
 
-# Just for mandre :)
-if [[ ! -f /etc/sudoers.d/jenkins ]]; then
-    echo "jenkins ALL=(:docker) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/jenkins
-fi
-
 # This creates a logs directory for the devstack logs publisher
 mkdir logs
 # We symlink the logs dir to a known location
