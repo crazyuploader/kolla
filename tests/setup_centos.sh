@@ -3,7 +3,7 @@
 set -o xtrace
 set -o errexit
 
-cat | sudo tee /etc/yum.repos.d/docker.repo << EOF
+cat << EOF > /tmp/docker.repo
 [docker]
 name=Docker Main Repository
 baseurl=https://yum.dockerproject.org/repo/main/centos/7
@@ -11,6 +11,7 @@ enabled=1
 gpgcheck=1
 gpgkey=https://yum.dockerproject.org/gpg
 EOF
+sudo mv /tmp/docker.repo /etc/yum.repos.d/
 
 sudo yum install -y libffi-devel openssl-devel docker-engine-1.8.2 xfsprogs
 
