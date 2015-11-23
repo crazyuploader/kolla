@@ -51,3 +51,5 @@ RUN ln -s neutron-base-source/* neutron \
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
+
+RUN usermod -a -G kolla neutron
