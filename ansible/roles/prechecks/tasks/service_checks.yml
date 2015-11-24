@@ -5,6 +5,12 @@
   failed_when: result.stat.exists
   when: inventory_hostname in groups['compute']
 
+- name: Ensure KVM module is loaded on compute node(s)
+  modprobe:
+    name: kvm
+    state: present
+  when: inventory_hostname in groups['compute'] and "{{ virt_type }}" == "kvm"
+
 - name: Checking Docker version
   command: docker version
   register: result
