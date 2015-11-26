@@ -75,6 +75,9 @@ admin_username = admin
 admin_tenant_name = admin
 admin_password = password
 
+[dashboard]
+dashboard_url = http://$KOLLA_INTERNAL_ADDRESS/
+
 [identity]
 uri = http://$KOLLA_INTERNAL_ADDRESS:5000/v2.0
 auth_version = v2
@@ -105,14 +108,15 @@ api_v3 = false
 api_v1 = false
 
 [service_available]
-ceilometer = false
-cinder = false
 glance = true
 heat = false
-horizon = false
-ironic = false
+horizon = true
 neutron = false
 nova = false
+
+ceilometer = false
+cinder = false
+ironic = false
 sahara = false
 swift = false
 trove = false
