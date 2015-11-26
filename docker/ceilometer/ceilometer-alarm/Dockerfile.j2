@@ -4,8 +4,11 @@ MAINTAINER {{ maintainer }}
 {% if install_type == 'binary' %}
     {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
 
-RUN yum install -y openstack-ceilometer-alarm \
-  && yum clean all
+# TODO(coolsvap) We need to discuss ceilometer -> audh
+# https://blueprints.launchpad.net/kolla/+spec/add-aodh
+
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
 
     {% endif %}
 {% endif %}
