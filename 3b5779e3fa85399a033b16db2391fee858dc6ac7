@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a8ffd7b_45715c75",
+        "filename": "kolla/cmd/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 14027
+      },
+      "writtenOn": "2015-12-02T16:23:26Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t notice that docker.Client is used in many places.\n\nCan we move this code to the function, to not duplicate it in many places? Something like:\n\n def docker_client():\n     docker_kwargs \u003d docker.utils.kwargs_from_env()\n     docker_kwargs[\u0027version\u0027] \u003d \u00271.19\u0027\n     self.dc \u003d docker.Client(**docker_kwargs)\n\nAnd then just use it like:\n\n dc \u003d docker_client()",
+      "revId": "3b5779e3fa85399a033b16db2391fee858dc6ac7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
