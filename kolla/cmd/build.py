@@ -58,7 +58,9 @@ class WorkerThread(Thread):
         self.nocache = config['no_cache']
         self.forcerm = not config['keep']
         self.retries = config['retries']
-        self.dc = docker.Client(**docker.utils.kwargs_from_env())
+        docker_kwargs = docker.utils.kwargs_from_env()
+        docker_kwargs['version'] = '1.19'
+        self.dc = docker.Client(**docker_kwargs)
         super(WorkerThread, self).__init__()
 
     def end_task(self, image):
@@ -581,7 +583,9 @@ class KollaWorker(object):
 
 
 def push_image(image):
-    dc = docker.Client(**docker.utils.kwargs_from_env())
+    docker_kwargs = docker.utils.kwargs_from_env()
+    docker_kwargs['version'] = '1.19'
+    dc = docker.Client(**docker_kwargs)
     image['push_logs'] = str()
 
     for response in dc.push(image['fullname'],
