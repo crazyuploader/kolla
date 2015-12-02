@@ -31,7 +31,7 @@ function prep_work {
 
     yum install -y http://mirror.nl.leaseweb.net/epel/7/x86_64/e/epel-release-7-5.noarch.rpm
     yum install -y MySQL-python vim-enhanced python-pip python-devel gcc openssl-devel libffi-devel libxml2-devel libxslt-devel && yum clean all
-    pip install --upgrade docker-py
+    pip install "docker-py>=1.4.0,<1.6.0"
 }
 
 # Install and configure a quick&dirty docker daemon.
