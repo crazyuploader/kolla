@@ -17,6 +17,7 @@
 import argparse
 import datetime
 import errno
+import graphviz
 import json
 import logging
 import os
@@ -338,6 +339,11 @@ def merge_args_and_config(settings_from_config_file):
     parser.add_argument('--template-only',
                         help=("Don't build images. Generate Dockerfile only"),
                         action='store_true')
+    parser.add_argument('--save-dependency',
+                        metavar='DEPENDENCY_FILE',
+                        help=('Path to the file to store the docker '
+                              'image dependency in Graphviz dot format'),
+                        type=str),
     parser.add_argument('--registry',
                         help=("the docker registry host"),
                         type=str)
@@ -590,6 +596,17 @@ class KollaWorker(object):
 
             self.images.append(image)
 
+    def save_dependency(self, to_file):
+        dot = graphviz.Digraph(comment='Docker Images Dependency')
+        dot.body.extend(['rankdir=LR'])
+        for image in self.images:
+            dot.node(image['name'])
+            if image['parent'] is not None:
+                dot.edge(image['parent']['name'], image['name'])
+
+        with open(to_file, 'w') as f:
+            f.write(dot.source)
+
     def find_parents(self):
         """Associate all images with parents and children"""
         sort_images = dict()
@@ -661,6 +678,12 @@ def main():
     kolla.set_time()
 
     queue = kolla.build_queue()
+
+    if config['save_dependency']:
+        kolla.save_dependency(config['save_dependency'])
+        LOG.info('Docker images dependency is saved in {}'.format(
+            config['save_dependency']))
+        return
 
     for x in six.moves.xrange(config['threads']):
         worker = WorkerThread(queue, config)
