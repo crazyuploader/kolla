@@ -1,0 +1,10 @@
+---
+- name: Starting Kibana container
+  docker:
+    net: host
+    name: kibana
+    image: "kibana:{{ kibana_image_tag }}"
+    state: started
+    volumes:
+      - "{{ node_config_directory }}/config/elk/kibana/config:/opt/kibana/config/"
+  run_once: True
