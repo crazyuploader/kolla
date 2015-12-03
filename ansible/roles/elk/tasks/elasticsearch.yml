@@ -1,0 +1,10 @@
+---
+- name: Starting Elasticsearch container
+  docker:
+    net: host
+    name: elasticsearch
+    image: "elasticsearch:{{ elasticsearch_image_tag }}"
+    state: started
+    volumes_from:
+       - "log_data"
+  run_once: True
