@@ -1,0 +1,32 @@
+---
+- name: Starting Kibana container
+  docker:
+    net: host
+    name: kibana
+    image: "kibana:{{ kibana_image_tag }}"
+    state: started
+    volumes:
+      - "{{ node_config_directory }}/config/elk/kibana/config:/opt/kibana/config/"
+  run_once: True
+
+- name: Waiting for Elasticsearch port
+  wait_for:
+    host: "{{ elasticsearch_host }}"
+    port: "{{ elasticsearch_port }}"
+    timeout: 10
+
+- name: Creating Kibana index
+  run_once: True
+  uri:
+    url: "http://{{ elasticsearch_host }}:{{ elasticsearch_port }}/.kibana/index-pattern/logstash-*"
+    method: "PUT"
+    body: '{"title":"logstash-*","timeFieldName":"@timestamp","customFormats":"{}"}'
+    status_code: 200, 201
+
+- name: Setting Kibana default index
+  run_once: True
+  uri:
+    url: "http://{{ elasticsearch_host }}:{{ elasticsearch_port}}/.kibana/config/{{ kibana_image_tag }}"
+    method: "PUT"
+    body: '{"defaultIndex" : "logstash-*"}'
+    status_code: 200, 201

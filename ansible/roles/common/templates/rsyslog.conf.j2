@@ -1,11 +1,15 @@
 # provides support for local system logging
 $ModLoad imuxsock
-
 $ModLoad imklog
 $KLogPermitNonKernelFacility on
 $ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat
 $RepeatedMsgReduction on
 
+{% if enable_elk|bool  %}
+#send logs to logstash
+*.* @@{{ kolla_internal_address }}:{{ logstash_port }}
+
+{% else %}
 $template KollaAnsibleFile,"/var/log/kolla_ansible.log"
 :syslogtag,contains,"ansible" ?KollaAnsibleFile
 
@@ -141,4 +145,5 @@ $template MagnumConductorFile,"/var/log/magnum/magnum-conductor.log"
 
 $template DynFile,"/var/log/syslog.log"
 *.* ?DynFile
+{% endif %}
 & ~
