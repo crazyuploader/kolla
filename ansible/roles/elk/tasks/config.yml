@@ -1,0 +1,9 @@
+- name: Copying over Logstash configuration file
+  template:
+     src: "roles/elk/templates/logstash.conf.j2"
+     dest: "{{ node_config_directory }}/config/elk/logstash/config/logstash.conf"
+
+- name: Copying over Kibana configuration file
+  template:
+     src: "roles/elk/templates/kibana.yml.j2"
+     dest: "{{ node_config_directory }}/config/elk/kibana/config/kibana.yml"

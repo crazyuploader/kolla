@@ -1,0 +1,12 @@
+---
+- name: kibana container
+  docker:
+    net: host
+    name: kibana
+    image: "kibana:latest"
+    state: started
+    volumes:
+       - "{{ node_config_directory }}/config/elk/kibana/config:/opt/kibana/config/"
+    ports:
+       - "{{ kibana_port }}:{{ kibana_port }}"
+  run_once: True

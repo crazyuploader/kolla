@@ -1,0 +1,15 @@
+---
+- name: Starting Logstash container
+  docker:
+    net: host
+    name: logstash
+    image: "logstash:latest"
+    state: started
+    volumes:
+    - "{{ node_config_directory }}/config/elk/logstash/config:/etc/logstash/"
+    expose:
+      - "{{ logstash_port }}"
+    ports:
+      - "{{ logstash_port }}:{{ logstash_port }}"
+    command: '-f /etc/logstash'
+  run_once: True

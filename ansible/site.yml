@@ -1,5 +1,12 @@
 ---
 - hosts:
+    - elk
+  roles:
+    - { role: elk,
+        tags: elk,
+        when: enable_elk | bool }
+
+- hosts:
     - ceph-mon
     - ceph-osd
   roles:
@@ -149,3 +156,4 @@
     - { role: magnum,
         tags: magnum,
         when: enable_magnum | bool }
+
