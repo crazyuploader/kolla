@@ -1,0 +1,9 @@
+---
+- name: Starting Elasticsearch container
+  kolla_docker:
+    action: "start_container"
+    name: elasticsearch
+    image: "elasticsearch:{{ elasticsearch_image_tag }}"
+    volumes_from:
+       - "log_data"
+  run_once: True

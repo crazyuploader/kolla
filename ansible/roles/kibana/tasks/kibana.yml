@@ -1,0 +1,10 @@
+---
+- name: Starting Kibana container
+  kolla_docker:
+    action: "start_container"
+    name: kibana
+    image: "kibana:{{ kibana_image_tag }}"
+    volumes:
+      - "{{ node_config_directory }}/kibana/config:/opt/kibana/config/"
+  run_once: True
+

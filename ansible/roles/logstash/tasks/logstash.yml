@@ -1,0 +1,9 @@
+---
+- name: Starting Logstash container
+  kolla_docker:
+    action: "start_container"
+    name: logstash
+    image: "logstash:{{ logstash_image_tag }}"
+    volumes:
+    - "{{ node_config_directory }}/logstash/config:/etc/logstash/"
+  run_once: True

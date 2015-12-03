@@ -1,0 +1,12 @@
+input {
+  tcp {
+    host => "{{ logstash_host }}"
+    port => "{{ logstash_port }}"
+  }
+}
+
+output {
+  elasticsearch {
+    hosts => "{{ kolla_internal_address }}:{{ elasticsearch_port }}"
+    }
+}

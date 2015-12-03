@@ -26,6 +26,24 @@
         tags: haproxy,
         when: enable_haproxy | bool }
 
+- hosts: elasticsearch
+  roles:
+    - { role: elasticsearch,
+        tags: elasticsearch,
+        when: enable_elk | bool }
+
+- hosts: logstash
+  roles:
+    - { role: logstash,
+        tags: logstash,
+        when: enable_elk | bool }
+
+- hosts: kibana
+  roles:
+    - { role: kibana,
+        tags: kibana,
+        when: enable_elk | bool }
+
 - hosts: memcached
   roles:
     - { role: memcached,
