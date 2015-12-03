@@ -25,6 +25,13 @@
         tags: haproxy,
         when: enable_haproxy | bool }
 
+- hosts:
+    - elk
+  roles:
+    - { role: elk,
+        tags: elk,
+        when: enable_elk | bool }
+
 - hosts: memcached
   roles:
     - { role: memcached,
