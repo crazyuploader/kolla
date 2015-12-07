@@ -1,0 +1,11 @@
+---
+
+# - include: database.yml
+#   when:
+#     - inventory_hostname in groups['nova-api']
+#     - kolla_upgrade
+
+- include: conductors.yml
+  when:
+    - inventory_hostname in groups['nova-conductor']
+    - kolla_upgrade
