@@ -1,1 +1,19 @@
 ---
+# Create new set of configs on nodes
+- include: config.yml
+
+- include: bootstrap_service.yml
+  when: inventory_hostname in groups['nova-api']
+
+- include: upgrade/conductors.yml
+  when:
+    - inventory_hostname in groups['nova-conductor']
+
+- include: upgrade/control.yml
+  serial: "30%"
+
+- include: upgrade/compute.yml
+  serial: "10%"
+
+- include: upgrade/reload.yml
+  serial: "30%"
