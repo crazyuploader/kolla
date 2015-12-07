@@ -1,0 +1,56 @@
+---
+
+- name: Get version of running nova_conductor
+  get_container_labels:
+    name: nova_conductor
+    type: container
+  register: running_version
+
+- name: Get version of conductor image
+  get_container_labels:
+    name: "{{ nova_conductor_image_full }}"
+    type: image
+  register: deploy_version
+
+# We assume that if there is no version defined for running_container, its 1.0.0
+- name: Stopping all nova_conductor containers if release is older than current
+  docker:
+    tty: True
+    net: host
+    pull: "{{ docker_pull_policy }}"
+    restart_policy: "{{ docker_restart_policy }}"
+    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    state: stopped
+    registry: "{{ docker_registry }}"
+    username: "{{ docker_registry_username }}"
+    password: "{{ docker_registry_password }}"
+    insecure_registry: "{{ docker_insecure_registry }}"
+    name: nova_conductor
+    image: "{{ nova_conductor_image_full }}"
+    volumes:
+      - "/var/lib/kolla/dev/log:/dev/log"
+      - "{{ node_config_directory }}/nova-conductor/:{{ container_config_directory }}/:ro"
+    env:
+      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+  when: "{{ running_version.labels.kolla_version | default ('1.0.0') != deploy_version.labels.kolla_version }}"
+
+- name: Upgrading Nova-conductor container
+  docker:
+    tty: True
+    net: host
+    pull: "{{ docker_pull_policy }}"
+    restart_policy: "{{ docker_restart_policy }}"
+    restart_policy_retry: "{{ docker_restart_policy_retry }}"
+    state: reloaded
+    registry: "{{ docker_registry }}"
+    username: "{{ docker_registry_username }}"
+    password: "{{ docker_registry_password }}"
+    insecure_registry: "{{ docker_insecure_registry }}"
+    name: nova_conductor
+    image: "{{ nova_conductor_image_full }}"
+    volumes:
+      - "/var/lib/kolla/dev/log:/dev/log"
+      - "{{ node_config_directory }}/nova-conductor/:{{ container_config_directory }}/:ro"
+    env:
+      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+  when: inventory_hostname in groups['nova-conductor']
