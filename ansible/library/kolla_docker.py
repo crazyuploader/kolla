@@ -38,6 +38,8 @@ options:
       - remove_container
       - remove_volume
       - start_container
+      - stop_container
+      - compare_image
   api_version:
     description:
       - The version of the api for docker-py to use when contacting docker
@@ -237,16 +239,16 @@ class DockerWorker(object):
         container_info = self.dc.inspect_container(self.params.get('name'))
 
         return (
-            self.compare_image(container_info) or
-            self.compare_labels(container_info) or
-            self.compare_privileged(container_info) or
-            self.compare_pid_mode(container_info) or
-            self.compare_volumes(container_info) or
-            self.compare_volumes_from(container_info) or
-            self.compare_environment(container_info)
+            self._compare_image(container_info) or
+            self._compare_labels(container_info) or
+            self._compare_privileged(container_info) or
+            self._compare_pid_mode(container_info) or
+            self._compare_volumes(container_info) or
+            self._compare_volumes_from(container_info) or
+            self._compare_environment(container_info)
         )
 
-    def compare_pid_mode(self, container_info):
+    def _compare_pid_mode(self, container_info):
         new_pid_mode = self.params.get('pid_mode')
         current_pid_mode = container_info['HostConfig'].get('PidMode')
         if not current_pid_mode:
@@ -255,19 +257,25 @@ class DockerWorker(object):
         if new_pid_mode != current_pid_mode:
             return True
 
-    def compare_privileged(self, container_info):
+    def _compare_privileged(self, container_info):
         new_privileged = self.params.get('privileged')
         current_privileged = container_info['HostConfig']['Privileged']
         if new_privileged != current_privileged:
             return True
 
-    def compare_image(self, container_info):
+    def compare_image(self):
+        container = self.check_container()
+        if not container:
+            return True
+        container_info = self.dc.inspect_container(self.params.get('name'))
+        return self._compare_image(container_info)
+
+    def _compare_image(self, container_info):
         new_image = self.check_image()
         current_image = container_info['Image']
-        if new_image['Id'] != current_image:
-            return True
+        return new_image['Id'] != current_image
 
-    def compare_labels(self, container_info):
+    def _compare_labels(self, container_info):
         new_labels = self.params.get('labels')
         current_labels = container_info['Config'].get('Labels', dict())
         image_labels = self.check_image().get('Labels', dict())
@@ -281,7 +289,7 @@ class DockerWorker(object):
         if new_labels != current_labels:
             return True
 
-    def compare_volumes_from(self, container_info):
+    def _compare_volumes_from(self, container_info):
         new_vols_from = self.params.get('volumes_from')
         current_vols_from = container_info['HostConfig'].get('VolumesFrom')
         if not new_vols_from:
@@ -292,7 +300,7 @@ class DockerWorker(object):
         if set(current_vols_from).symmetric_difference(set(new_vols_from)):
             return True
 
-    def compare_volumes(self, container_info):
+    def _compare_volumes(self, container_info):
         volumes, binds = self.generate_volumes()
         current_vols = container_info['Config'].get('Volumes')
         current_binds = container_info['HostConfig'].get('Binds')
@@ -314,7 +322,7 @@ class DockerWorker(object):
         if set(new_binds).symmetric_difference(set(current_binds)):
             return True
 
-    def compare_environment(self, container_info):
+    def _compare_environment(self, container_info):
         if self.params.get('environment'):
             current_env = dict()
             for kv in container_info['Config'].get('Env', list()):
@@ -493,6 +501,13 @@ class DockerWorker(object):
             if self.params.get('remove_on_exit'):
                 self.remove_container()
 
+    def stop_container(self):
+        name = self.params.get('name')
+        container = self.check_container()
+        if not container['Status'].startswith('Exited '):
+            self.changed = True
+            self.dc.stop(name)
+
     def create_volume(self):
         if not self.check_volume():
             self.changed = True
@@ -521,7 +536,9 @@ def generate_module():
                                                         'pull_image',
                                                         'remove_container',
                                                         'remove_volume',
-                                                        'start_container']),
+                                                        'start_container',
+                                                        'stop_container',
+                                                        'compare_image']),
         api_version=dict(required=False, type='str', default='auto'),
         auth_email=dict(required=False, type='str'),
         auth_password=dict(required=False, type='str'),
@@ -594,8 +611,8 @@ def main():
 
     try:
         dw = DockerWorker(module)
-        getattr(dw, module.params.get('action'))()
-        module.exit_json(changed=dw.changed)
+        result = getattr(dw, module.params.get('action'))()
+        module.exit_json(changed=dw.changed, result=result)
     except Exception as e:
         module.exit_json(failed=True, changed=True, msg=repr(e))
 
