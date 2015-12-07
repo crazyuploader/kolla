@@ -30,6 +30,9 @@
   when: inventory_hostname in groups['nova-api'] or
         inventory_hostname in groups['compute']
 
+- include: bootstrap_service.yml
+  when: inventory_hostname in groups['nova-api']
+
 - include: start.yml
   when: inventory_hostname in groups['compute'] or
         inventory_hostname in groups['nova-api'] or

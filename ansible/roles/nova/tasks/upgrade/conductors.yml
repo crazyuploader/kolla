@@ -1,0 +1,31 @@
+---
+- name: Get version of running nova_conductor
+  get_docker_labels:
+    name: nova_conductor
+    type: container
+  register: running_version
+
+- name: Get version of conductor image
+  get_docker_labels:
+    name: "{{ nova_conductor_image_full }}"
+    type: image
+  register: deploy_version
+
+# We assume that if there is no version defined for running_container, its 1.0.0
+- name: Stopping all nova_conductor containers if release is different than current
+  kolla_docker:
+    action: "stop_container"
+    common_options: "{{ docker_common_options }}"
+    name: "nova_conductor"
+  when: "running_version.labels.kolla_version | default ('1.0.0') != deploy_version.labels.kolla_version"
+
+- name: Starting nova-conductor container
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    name: "nova_conductor"
+    image: "{{ nova_conductor_image_full }}"
+    volumes:
+      - "{{ node_config_directory }}/nova-conductor/:{{ container_config_directory }}/:ro"
+      - "/var/lib/kolla/dev/log:/dev/log"
+  when: inventory_hostname in groups['nova-conductor']

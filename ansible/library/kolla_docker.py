@@ -38,6 +38,7 @@ options:
       - remove_container
       - remove_volume
       - start_container
+      - stop_container
   api_version:
     description:
       - The version of the api for docker-py to use when contacting docker
@@ -493,6 +494,11 @@ class DockerWorker(object):
             if self.params.get('remove_on_exit'):
                 self.remove_container()
 
+    def stop_container(self):
+        name = self.params.get('name')
+        self.dc.stop(name)
+        self.changed = True
+
     def create_volume(self):
         if not self.check_volume():
             self.changed = True
@@ -521,7 +527,8 @@ def generate_module():
                                                         'pull_image',
                                                         'remove_container',
                                                         'remove_volume',
-                                                        'start_container']),
+                                                        'start_container',
+                                                        'stop_container']),
         api_version=dict(required=False, type='str', default='auto'),
         auth_email=dict(required=False, type='str'),
         auth_password=dict(required=False, type='str'),
