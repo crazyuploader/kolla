@@ -1,0 +1,34 @@
+# This play calls sighup on every service to refresh upgrade levels
+---
+
+- name: Sighup Nova-api
+  command: docker exec -t nova_api kill -1 1
+  when: inventory_hostname in groups['nova-api']
+
+- name: Sighup Nova-conductor
+  command: docker exec -t nova_conductor kill -1 1
+  when: inventory_hostname in groups['nova-conductor']
+
+- name: Sighup Nova-consoleauth
+  command: docker exec -t nova_consoleauth kill -1 1
+  when: inventory_hostname in groups['nova-consoleauth']
+
+- name: Sighup Nova-novncproxy
+  command: docker exec -t nova_novncproxy kill -1 1
+  when:
+    - inventory_hostname in groups['nova-novncproxy']
+    - nova_console == 'novnc'
+
+- name: Sighup Nova-scheduler
+  command: docker exec -t nova_scheduler kill -1 1
+  when: inventory_hostname in groups['nova-scheduler']
+
+- name: Sighup Nova-spicehtml5proxy
+  command: docker exec -t nova_spicehtml5proxy kill -1 1
+  when:
+    - inventory_hostname in groups['nova-spicehtml5proxy']
+    - nova_console == 'spice'
+
+- name: Sighup Nova-compute
+  command: docker exec -t nova_compute kill -1 1
+  when: inventory_hostname in groups['compute']

@@ -1,0 +1,30 @@
+---
+
+# Create new set of configs on nodes
+- include: ../config.yml
+  when:
+    - kolla_upgrade
+
+- include: database.yml
+  when:
+    - inventory_hostname in groups['nova-api']
+    - kolla_upgrade
+
+- include: conductors.yml
+  when:
+    - inventory_hostname in groups['nova-conductor']
+    - kolla_upgrade
+
+- include: control.yml
+  when:
+    - kolla_upgrade
+  serial: "30%"
+
+- include: compute.yml
+  when:
+    - kolla_upgrade
+  serial: "8"
+
+- include: reload.yml
+  when:
+    - kolla_upgrade
