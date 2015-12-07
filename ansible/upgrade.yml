@@ -1,0 +1,17 @@
+---
+
+- hosts:
+    - ceph-mon
+    - compute
+    - glance-api
+    - nova-api
+    - nova-conductor
+    - nova-consoleauth
+    - nova-novncproxy
+    - nova-scheduler
+    - rabbitmq
+  roles:
+    - { role: nova,
+        tags: nova}
+  vars:
+    - kolla_upgrade: true
