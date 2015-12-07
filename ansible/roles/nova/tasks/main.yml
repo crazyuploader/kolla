@@ -9,25 +9,37 @@
         inventory_hostname in groups['nova-consoleauth'] or
         inventory_hostname in groups['nova-novncproxy'] or
         inventory_hostname in groups['nova-scheduler']
+    - not kolla_upgrade
 
 - include: register.yml
   when: inventory_hostname in groups['nova-api']
 
 - include: config.yml
-  when: inventory_hostname in groups['compute'] or
+  when: 
+    - inventory_hostname in groups['compute'] or
         inventory_hostname in groups['nova-api'] or
         inventory_hostname in groups['nova-conductor'] or
         inventory_hostname in groups['nova-consoleauth'] or
         inventory_hostname in groups['nova-novncproxy'] or
         inventory_hostname in groups['nova-scheduler']
+    - not kolla_upgrade
 
 - include: bootstrap.yml
-  when: inventory_hostname in groups['nova-api']
+  when:
+    - inventory_hostname in groups['nova-api']
+    - not kolla_upgrade
 
 - include: start.yml
-  when: inventory_hostname in groups['compute'] or
+  when: 
+    - inventory_hostname in groups['compute'] or
         inventory_hostname in groups['nova-api'] or
         inventory_hostname in groups['nova-conductor'] or
         inventory_hostname in groups['nova-consoleauth'] or
         inventory_hostname in groups['nova-novncproxy'] or
         inventory_hostname in groups['nova-scheduler']
+    - not kolla_upgrade
+
+- include: upgrade/database.yml
+  when:
+    - inventory_hostname in groups['nova-api']
+    - kolla_upgrade
