@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a740942_34132d5d",
+        "filename": "ansible/roles/common/templates/rsyslog.conf.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-12-07T15:21:11Z",
+      "side": 1,
+      "message": "please add conditional {% if enable_elk %} and else log to files, no need to have them around when elkstack is in place",
+      "revId": "00fd2c7d83ecf10e84f27554c790ad7a6784d933",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a740942_d4498961",
+        "filename": "ansible/roles/elk/tasks/elasticsearch.yml",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-12-07T15:21:11Z",
+      "side": 1,
+      "message": "you should add data container to this as well. Idea behind that is you can safely remove your running elastic container and replace it with let say newer version, but you keep your data",
+      "revId": "00fd2c7d83ecf10e84f27554c790ad7a6784d933",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a740942_d460a9d1",
+        "filename": "ansible/roles/elk/tasks/logstash.yml",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2015-12-07T15:21:11Z",
+      "side": 1,
+      "message": "I\u0027m not sure if logstash needs data container, but if it does...",
+      "revId": "00fd2c7d83ecf10e84f27554c790ad7a6784d933",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
