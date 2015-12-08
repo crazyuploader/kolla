@@ -11,9 +11,7 @@
         host='%'"
   register: haproxy_user
   changed_when: "{{ haproxy_user.stdout.find('localhost | SUCCESS => ') != -1 and (haproxy_user.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed }}"
-  until: haproxy_user.stdout.split()[2] == 'SUCCESS'
-  retries: 10
-  delay: 5
+  run_once: true
 
 - name: Cleaning up facts
   set_fact:
