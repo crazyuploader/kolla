@@ -64,18 +64,22 @@
     username: "{{ docker_registry_username }}"
     password: "{{ docker_registry_password }}"
     insecure_registry: "{{ docker_insecure_registry }}"
-    name: mariadb
+    name: bootstrap_mariadb
     image: "{{ mariadb_image_full }}"
-    volumes: "{{ node_config_directory }}/mariadb/:{{ container_config_directory }}/:ro"
+    volumes:
+      - "{{ node_config_directory }}/mariadb/:{{ container_config_directory }}/:ro"
     volumes_from:
       - "mariadb_data"
     env:
       KOLLA_BOOTSTRAP:
       KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
       DB_ROOT_PASSWORD: "{{ database_password }}"
+      DB_PID_FILE: "{{ database_data_dir }}/{{ hostvars[inventory_hostname]['ansible_hostname'] }}-galera.pid"
   when: delegate_host == 'None' and inventory_hostname == groups['mariadb'][0]
 
-- name: Sleeping for 15 seconds while the cluster starts
-  command: sleep 15
-  changed_when: False
+- name: Waiting for MariaDB bootstrap container to exit
+  command: docker wait bootstrap_mariadb
+  register: bootstrap_result
+  run_once: True
+  failed_when: bootstrap_result.stdout != "0"
   when: delegate_host == 'None' and inventory_hostname == groups['mariadb'][0]
