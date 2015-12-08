@@ -5,7 +5,9 @@ project_name: "mariadb"
 # Database
 ####################
 database_cluster_name: "openstack"
-
+database_data_dir: "/var/lib/mysql/"
+database_cluster_exists_file: "{{ database_data_dir }}cluster.exists"
+database_max_timeout: 60
 
 ####################
 # Docker
