@@ -260,7 +260,7 @@ inventory file, see:
 
     https://github.com/SamYaple/yaodu/blob/master/ansible/inventories/production
 
-To the untrained eye, this looks like a bunch of heavy wizardy.  I personally
+To the untrained eye, this looks like a bunch of heavy wizardy. I personally
 believe we will in some way merge our globals.yml and the inventory file into
 one master configuration file and generate the globals.yml and Ansible-specific
 inventory file on each kolla-ansible operation.  The long term goal is to get
