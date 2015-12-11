@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a740942_b353c538",
+        "filename": "kolla/cmd/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-11T09:23:39Z",
+      "side": 1,
+      "message": "Eat original error is not a good idea.  When there is no permission to the directory, it will raise OSError too.\n\n$ cat a.py\nimport os\nos.mkdir(\u0027/a\u0027)\n\n$ python2 a.py                                                                                                                                                                                \nTraceback (most recent call last):\n  File \"a.py\", line 5, in \u003cmodule\u003e\n    os.mkdir(\u0027/a\u0027)\nOSError: [Errno 13] Permission denied: \u0027/a\u0027\n\nIn another way, just add a debug info is not enough. this message should notice the Ops to do something. \n\nSo I think waring level should be used at least.",
+      "revId": "28acb60a399d990f8741614436b9e3431967cc02",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
