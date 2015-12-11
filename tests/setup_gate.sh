@@ -10,8 +10,11 @@ fi
 
 function detect_disk {
     # TODO(SamYaple): This check could be much better, but should work for now
+    # TODO(mandre): agreed it can be better
     if [[ $(hostname | grep rax) ]]; then
         export DEV="xvde"
+    elif [[ $(hostname | grep ovh) ]]; then
+        export DEV="vda"
     else
         echo "Assuming this is an hpcloud box"
         export DEV="vdb"
