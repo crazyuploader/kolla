@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7a740942_6bec5dbb",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3098
+      },
+      "writtenOn": "2015-12-11T22:12:47Z",
+      "side": 1,
+      "message": "Forgive my ignorance, but does k8s support anything other than etcd? (Consul is listed in their issue tracker as incomplete, so that obviously couldn\u0027t be used.)",
+      "parentUuid": "7a740942_78d27536",
+      "revId": "ec7026a26609b74879e6371638c85b7995428711",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a740942_06418e39",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-12-09T22:21:34Z",
       "side": 1,
       "message": "Currently it seems we have two alternatives for bootstrap:\n\n- using Ansible (inc0\u0027s proposal)\n- using Chronos - and that would involve using k8s as Mesos framework (my proposal)\n\nI, selfishly, prefer my idea, since it doesn\u0027t introduce any other elements than just a cluster for microservices when deploying OpenStack. Ansible idea seems to mix the traditional approach for configuration management with clustered microservices. That architecture looks a little bit inconsistent for me.\n\nIn my idea, Ansible might be the element outside, which deploys only Mesos with frameworks and ZooKeeper. But the process of OpenStack deployment would include only using container clusters and key-value stores - without any kind of traditional deployment tool.\n\nBut on the other hand I don\u0027t want to enforce my point of view on everyone. It would be the best to allow both options. If kolla-kubernetes repo will contain some configuration files/templates, tool for feeding etcd and some script/lib for calling Kubernetes, then maybe it would be possible to reuse it somehow in kolla-mesos for \"k8s as Mesos framework\" scenario. It\u0027s something for people behind kolla-mesos to think about.",
+      "revId": "ec7026a26609b74879e6371638c85b7995428711",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a740942_3650fc31",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3098
+      },
+      "writtenOn": "2015-12-11T22:12:47Z",
+      "side": 1,
+      "message": "Whenever I first heard about this BP, I immediately thought that maybe it could be leveraged in kolla-mesos. I never really saw any type of comparison between Marathon and Kubernetes-Mesos. I believe Kubernetes wasn\u0027t talked about all that much due to old information as cited in the first paragraph.",
+      "parentUuid": "7a740942_06418e39",
       "revId": "ec7026a26609b74879e6371638c85b7995428711",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
