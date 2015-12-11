@@ -179,7 +179,11 @@ class WorkerThread(Thread):
                     plugin_archive_tar.extractall(
                         path=os.path.join(image['path'], 'plugins'))
         else:
-            os.mkdir(os.path.join(image['path'], 'plugins'))
+            try:
+                os.mkdir(os.path.join(image['path'], 'plugins'))
+            except OSError:
+                LOG.debug('Directory {} already exists'.format(
+                    os.path.join(image['path'], 'plugins')))
         with tarfile.open(os.path.join(image['path'], 'plugins-archive'),
                           'w') as tar:
             tar.add(os.path.join(image['path'], 'plugins'), arcname='plugins')
