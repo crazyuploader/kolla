@@ -16,6 +16,7 @@
 
 import argparse
 import datetime
+import errno
 import json
 import logging
 import os
@@ -179,7 +180,17 @@ class WorkerThread(Thread):
                     plugin_archive_tar.extractall(
                         path=os.path.join(image['path'], 'plugins'))
         else:
-            os.mkdir(os.path.join(image['path'], 'plugins'))
+            try:
+                os.mkdir(os.path.join(image['path'], 'plugins'))
+            except OSError as e:
+                if e.errno == errno.EEXIST:
+                    LOG.info('Directory {} already exist. Skipping.'.format(
+                        os.path.join(image['path'], 'plugins')))
+                else:
+                    LOG.error('Failed to create directory {}: {}'.format(
+                        os.path.join(image['path'], 'plugins'), e))
+                    image['status'] = "error"
+                    return
         with tarfile.open(os.path.join(image['path'], 'plugins-archive'),
                           'w') as tar:
             tar.add(os.path.join(image['path'], 'plugins'), arcname='plugins')
