@@ -34,6 +34,24 @@
       "revId": "28acb60a399d990f8741614436b9e3431967cc02",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a740942_a9ed94b8",
+        "filename": "kolla/cmd/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-12-11T10:00:39Z",
+      "side": 1,
+      "message": "Michal, I originally chose to handle the exception because of multithreading (another thread might create the directory between the time of your check and the time you try to create it). Now that can\u0027t actually occur since a given image is only build once at a time so that should be safe.\n\nJeffrey, you\u0027re right it\u0027s generally not a good idea to eat the exception like that. However in this case since we control the environment -- we have root privilege, not likely to fill disk -- i think it\u0027s not dramatic. But yeah, I agree it\u0027s ugly.",
+      "parentUuid": "7a740942_b353c538",
+      "revId": "28acb60a399d990f8741614436b9e3431967cc02",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
