@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a710552_61e73e13",
+        "filename": "ansible/roles/mariadb/templates/galera.cnf.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-14T18:39:42Z",
+      "side": 1,
+      "message": "why is the database directory varible? it is inside a container and this should_not be a variable. it should always be /var/lib/mysql",
+      "revId": "24e2dc3d4238d837a9731f02e3b20a62342edd1c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a710552_410002ab",
+        "filename": "docker/mariadb/extend_start.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-14T18:39:42Z",
+      "side": 1,
+      "message": "this will break multinode, the \"bootstrap\" container must be running",
+      "revId": "24e2dc3d4238d837a9731f02e3b20a62342edd1c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
