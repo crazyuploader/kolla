@@ -30,8 +30,8 @@ def zk_connection(zk_host, zk_port):
 def main():
     module = AnsibleModule(
         argument_spec=dict(
-            zk_host=dict(required=True, type='str'),
-            zk_port=dict(required=True, type='str'),
+            host=dict(required=True, type='str'),
+            port=dict(required=True, type='str'),
             path=dict(required=True, type='str'),
             value=dict(required=False, default=None, type='str')
         )
