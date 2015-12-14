@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5a710552_f60451c7",
+        "filename": "ansible/roles/neutron/tasks/config-neutron-fake.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2015-12-14T20:17:46Z",
+      "side": 1,
+      "message": "Will update",
+      "parentUuid": "5a710552_c1395243",
+      "revId": "a565a5e3990fa3b235b15a04ebb405a9a2be5be0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a710552_a10be67c",
         "filename": "ansible/roles/neutron/tasks/main.yml",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-12-14T18:47:43Z",
       "side": 1,
       "message": "same comment about formating of when conditional in a list",
+      "revId": "a565a5e3990fa3b235b15a04ebb405a9a2be5be0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a710552_5600c5aa",
+        "filename": "ansible/roles/neutron/tasks/main.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2015-12-14T20:17:46Z",
+      "side": 1,
+      "message": "will update",
+      "parentUuid": "5a710552_a10be67c",
       "revId": "a565a5e3990fa3b235b15a04ebb405a9a2be5be0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5a710552_b981dafd",
+        "filename": "ansible/roles/neutron/tasks/start.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2015-12-14T20:17:46Z",
+      "side": 1,
+      "message": "The purpose of separating them is to distinguish starting the neutron-openvswitch-agent container.\n\nWhen nova_fake is disabled, the above section will run the regular neutron-openvswitch-agent on both neutron-agents group and compute group.\n\nHowever, when using nova_fake, neutron-openvswitch-agent is only needed on the neutron-agents group, which is this section does. On the compute node, we will start neutron-openvswitch-agent-fake containers, which use br-int-fake-id in the configure files.\n\nGiven that ansible put all conditions in a single \"when\" statement, I separate the section into two.",
+      "parentUuid": "5a710552_c15e3276",
+      "revId": "a565a5e3990fa3b235b15a04ebb405a9a2be5be0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a710552_e1bb2e74",
         "filename": "ansible/roles/nova/tasks/config-nova-fake.yml",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "5a710552_b959da90",
+        "filename": "ansible/roles/nova/tasks/config-nova-fake.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2015-12-14T20:17:46Z",
+      "side": 1,
+      "message": "I understand it is better to do it in the config template. For example, it should be\n\n- include ../../config\n  ....\n  with_sequence: start\u003d1 end\u003d{{ num_nova_fake_per_node }}\n\nso that you could use template module for each fake directory.\n\nHowever, the latest pip ansible version is 1.9.4, which does not support include with for loop. I have to use this as a work-around. We definitely should change this to use template when ansible 2.0 is ready in pip.",
+      "parentUuid": "5a710552_e1bb2e74",
+      "revId": "a565a5e3990fa3b235b15a04ebb405a9a2be5be0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a710552_21e5b6a7",
         "filename": "ansible/roles/nova/tasks/config-nova-fake.yml",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2015-12-14T18:47:43Z",
       "side": 1,
       "message": "why are you ignoring errors?",
+      "revId": "a565a5e3990fa3b235b15a04ebb405a9a2be5be0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a710552_597eb6af",
+        "filename": "ansible/roles/nova/tasks/config-nova-fake.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2015-12-14T20:17:46Z",
+      "side": 1,
+      "message": "Not all nodes have the {{ node_config_directory }}/nova-api/ directory.",
+      "parentUuid": "5a710552_21e5b6a7",
       "revId": "a565a5e3990fa3b235b15a04ebb405a9a2be5be0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
