@@ -1,0 +1,11 @@
+---
+
+- include: ../config.yml
+  when: inventory_hostname in groups['keystone']
+
+- include: database.yml
+  when: inventory_hostname in groups['keystone']
+
+- include: control.yml
+  serial: "30%"
+  when: inventory_hostname in groups['keystone']
