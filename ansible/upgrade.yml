@@ -1,0 +1,8 @@
+---
+- hosts: keystone
+  roles:
+    - { role: keystone,
+        tags: keystone,
+        when: enable_keystone | bool }
+  vars:
+    action: "upgrade"
