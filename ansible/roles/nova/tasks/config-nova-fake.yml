@@ -1,0 +1,65 @@
+---
+- name: Ensuring templates config directory exists on fake node(s)
+  file:
+    path: "{{ node_config_directory }}/nova-compute-fake-{{ item }}"
+    state: "directory"
+    recurse: yes
+  with_sequence: start=1 end={{ num_nova_fake_per_node }}
+  when: inventory_hostname in groups['compute']
+
+- name: Copying config to fake node(s)
+  shell: "cp -ra {{ node_config_directory }}/nova-compute/* {{ node_config_directory }}/nova-compute-fake-{{ item }}/"
+  with_sequence: start=1 end={{ num_nova_fake_per_node }}
+  when: inventory_hostname in groups['compute']
+
+- name: Use fake driver for fake nodes
+  ini_file:
+    dest: "{{ node_config_directory }}/nova-compute-fake-{{ item }}/nova.conf"
+    section: DEFAULT
+    option: compute_driver
+    value: fake.FakeDriver
+  with_sequence: start=1 end={{ num_nova_fake_per_node }}
+  when: inventory_hostname in groups['compute']
+
+- name: Update scheduler filter for fake node
+  ini_file:
+    dest: "{{ node_config_directory }}/nova-compute-fake-{{ item }}/nova.conf"
+    section: DEFAULT
+    option: scheduler_default_filters
+    value: RetryFilter,AvailabilityZoneFilter,ComputeFilter,ComputeCapabilitiesFilter,ImagePropertiesFilter
+  with_sequence: start=1 end={{ num_nova_fake_per_node }}
+  when: inventory_hostname in groups['compute']
+
+- name: Update scheduler filter for nova api node
+  ini_file:
+    dest: "{{ node_config_directory }}/nova-api/nova.conf"
+    section: DEFAULT
+    option: scheduler_default_filters
+    value: RetryFilter,AvailabilityZoneFilter,ComputeFilter,ComputeCapabilitiesFilter,ImagePropertiesFilter
+  when: ( enable_nova_fake | bool)
+  ignore_errors: yes
+
+- name: Update scheduler filter for nova scheduler node
+  ini_file:
+    dest: "{{ node_config_directory }}/nova-scheduler/nova.conf"
+    section: DEFAULT
+    option: scheduler_default_filters
+    value: RetryFilter,AvailabilityZoneFilter,ComputeFilter,ComputeCapabilitiesFilter,ImagePropertiesFilter
+  when: ( enable_nova_fake | bool)
+  ignore_errors: yes
+
+- name: User different host name for fake nodes
+  ini_file:
+    dest: "{{ node_config_directory }}/nova-compute-fake-{{ item }}/nova.conf"
+    section: DEFAULT
+    option: host
+    value: "{{ inventory_hostname }}_{{ item }}"
+  with_sequence: start=1 end={{ num_nova_fake_per_node }}
+  when: inventory_hostname in groups['compute']
+
+- name: Copying Nova Compute JSON configuration file to fake nodes
+  template:
+    src: "roles/nova/templates/nova-compute.json.j2"
+    dest: "{{ node_config_directory }}/nova-compute-fake-{{ item }}/config.json"
+  with_sequence: start=1 end={{ num_nova_fake_per_node }}
+  when: inventory_hostname in groups['compute']

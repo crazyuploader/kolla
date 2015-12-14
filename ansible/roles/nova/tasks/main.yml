@@ -21,6 +21,12 @@
         inventory_hostname in groups['nova-novncproxy'] or
         inventory_hostname in groups['nova-scheduler']
 
+- include: config-nova-fake.yml
+  when: (inventory_hostname in groups['compute'] or
+        inventory_hostname in groups['nova-api'] or
+        inventory_hostname in groups['nova-scheduler'])
+        and ( enable_nova_fake | bool)
+
 - include: bootstrap.yml
   when: inventory_hostname in groups['nova-api']
 

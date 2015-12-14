@@ -1,0 +1,61 @@
+---
+- name: Ensuring templates config directory exists to fake node(s)
+  file:
+    path: "{{ node_config_directory }}/neutron-openvswitch-agent-fake-{{ item }}"
+    state: "directory"
+    recurse: yes
+  with_sequence: start=1 end={{ num_nova_fake_per_node }}
+  when: inventory_hostname in groups['compute']
+
+
+- name: Copying config to fake neutron agents node(s)
+  shell: "cp -ra {{ node_config_directory }}/neutron-openvswitch-agent/* {{ node_config_directory }}/neutron-openvswitch-agent-fake-{{ item }}/"
+  with_sequence: start=1 end={{ num_nova_fake_per_node }}
+  when: inventory_hostname in groups['compute'] and ( enable_nova_fake | bool)
+
+- name: Use individual br-int for fake nodes
+  ini_file:
+    dest: "{{ node_config_directory }}/neutron-openvswitch-agent-fake-{{ item }}/neutron.conf"
+    section: DEFAULT
+    option: ovs_integration_bridge
+    value: br-int-{{ item }}
+  with_sequence: start=1 end={{ num_nova_fake_per_node }}
+  when: inventory_hostname in groups['compute'] and ( enable_nova_fake | bool)
+
+- name: Use individual br-int for fake nodes
+  ini_file:
+    dest: "{{ node_config_directory }}/neutron-openvswitch-agent-fake-{{ item }}/neutron.conf"
+    section: DEFAULT
+    option: ovs_integration_bridge
+    value: br-int-{{ item }}
+  with_sequence: start=1 end={{ num_nova_fake_per_node }}
+  when: inventory_hostname in groups['compute'] and ( enable_nova_fake | bool)
+        and neutron_plugin_agent == "openvswitch"
+
+- name: Set host for fake nodes
+  ini_file:
+    dest: "{{ node_config_directory }}/neutron-openvswitch-agent-fake-{{ item }}/neutron.conf"
+    section: DEFAULT
+    option: host
+    value: "{{ inventory_hostname }}_{{ item }}"
+  with_sequence: start=1 end={{ num_nova_fake_per_node }}
+  when: inventory_hostname in groups['compute'] and ( enable_nova_fake | bool)
+        and neutron_plugin_agent == "openvswitch"
+
+- name: Use individual br-int in ml2 conf fake nodes
+  ini_file:
+    dest: "{{ node_config_directory }}/neutron-openvswitch-agent-fake-{{ item }}/ml2_conf.ini"
+    section: ovs
+    option: integration_bridge
+    value: br-int-{{ item }}
+  with_sequence: start=1 end={{ num_nova_fake_per_node }}
+  when: inventory_hostname in groups['compute'] and ( enable_nova_fake | bool)
+        and neutron_plugin_agent == "openvswitch"
+
+- name: Copying neutron agent JSON configuration file to fake nodes
+  template:
+    src: "roles/neutron/templates/neutron-openvswitch-agent.json.j2"
+    dest: "{{ node_config_directory }}/neutron-openvswitch-agent-fake-{{ item }}/config.json"
+  with_sequence: start=1 end={{ num_nova_fake_per_node }}
+  when: inventory_hostname in groups['compute'] and ( enable_nova_fake | bool)
+        and neutron_plugin_agent == "openvswitch"
