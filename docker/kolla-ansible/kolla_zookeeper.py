@@ -16,7 +16,8 @@
 
 import contextlib
 
-import kazoo
+import kazoo.client
+import kazoo.exceptions
 
 
 @contextlib.contextmanager
