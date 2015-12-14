@@ -1,11 +1,7 @@
 ---
-- include: config.yml
-  when: inventory_hostname in groups['keystone']
 
-- include: bootstrap.yml
-  when: inventory_hostname in groups['keystone']
+- include: install.yml
+  when: not kolla_upgrade
 
-- include: start.yml
-  when: inventory_hostname in groups['keystone']
-
-- include: check.yml
+- include: upgrade/main.yml
+  when: kolla_upgrade
