@@ -17,6 +17,16 @@ fi
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     sudo -H -u keystone keystone-manage db_sync
+
+    # Check if there is keystone running and it was already bootstrapped
+    set +e
+    bootstrapped=`openstack user list 2>&1 | grep admin`; error=`echo $?`
+    set -e
+    if [ $error -eq 0 ] && [ bootstrapped ]; then
+        echo "Keystone already bootstrapped. Exiting."
+        exit 0
+    fi
+
     # Start the api to set initial endpoint and users with the admin_token
     $CMD
     sleep 5
