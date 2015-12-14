@@ -285,6 +285,9 @@ def merge_args_and_config(settings_from_config_file):
         "threads": 8,
         "retries": 3,
         "registry": None,
+        "delorean_repo": "current-passed-ci",
+        "custom_repo_url": None,
+        "custom_repo_file": None,
         "maintainer": "Kolla Project (https://launchpad.net/kolla)"
     }
     defaults.update(settings_from_config_file.items('kolla-build'))
@@ -356,7 +359,21 @@ def merge_args_and_config(settings_from_config_file):
                                   find_config_file('kolla-build.conf'))),
                         type=str,
                         action='append')
-
+    parser.add_argument('--delorean-repo',
+                        help=("Build containers with a specific" \
+                              "delorean repo"),
+                        type=str,
+                        dest='delorean_repo')
+    parser.add_argument('--custom-repo-url',
+                        help=("Build containers with a custom repo url"),
+                        type=str,
+                        action='append',
+                        dest='custom_repo_url')
+    parser.add_argument('--custom-repo-file',
+                        help=("Build containers with a custom repo file"),
+                        type=str,
+                        action='append',
+                        dest='custom_repo_file')
     return vars(parser.parse_args())
 
 
@@ -376,6 +393,9 @@ class KollaWorker(object):
         self.install_type = config['install_type']
         self.tag = config['tag']
         self.images = list()
+        self.delorean_repo = config['delorean_repo']
+        self.custom_repo_url = config['custom_repo_url']
+        self.custom_repo_file = config['custom_repo_file']
 
         if self.install_type == 'binary':
             self.install_metatype = 'rdo'
@@ -434,6 +454,9 @@ class KollaWorker(object):
                       'image_prefix': self.image_prefix,
                       'install_type': self.install_type,
                       'namespace': self.namespace,
+                      'delorean_repo': self.delorean_repo,
+                      'custom_repo_url': self.custom_repo_url,
+                      'custom_repo_file': self.custom_repo_file,
                       'tag': self.tag,
                       'maintainer': self.maintainer}
             if self.include_header:
