@@ -143,6 +143,23 @@
     },
     {
       "key": {
+        "uuid": "5a710552_922603b9",
+        "filename": "ansible/roles/nova/tasks/config-nova-fake.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-15T15:47:09Z",
+      "side": 1,
+      "message": "We will need to do this better, you can do a wit_items template.\n\nWe should not be using shell unless it is absolutely necessary, and in this case it wouldn\u0027t be",
+      "revId": "a565a5e3990fa3b235b15a04ebb405a9a2be5be0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a710552_e1bb2e74",
         "filename": "ansible/roles/nova/tasks/config-nova-fake.yml",
         "patchSetId": 1
@@ -208,6 +225,24 @@
       "side": 1,
       "message": "Sorry about the confusion. My last reply was answering why the current implementation can not use template. But laster when ansible 2.0 is available in pip; we definitely will improve.\n\nRegarding idempotent, I tested running the patch several times, it does not hurt the deployment. So the implementation is idempotent. - Hui",
       "parentUuid": "5a710552_5b20e5f7",
+      "revId": "a565a5e3990fa3b235b15a04ebb405a9a2be5be0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a710552_77402957",
+        "filename": "ansible/roles/nova/tasks/config-nova-fake.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-15T15:47:09Z",
+      "side": 1,
+      "message": "This task _will_ change things each time depending on the users configuration, that breaks idempotency. You will need to bake these changes into the template. It is possible to do with ansible 1.9.x",
+      "parentUuid": "5a710552_c74b8f2a",
       "revId": "a565a5e3990fa3b235b15a04ebb405a9a2be5be0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
