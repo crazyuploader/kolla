@@ -43,6 +43,10 @@ LOG.setLevel(logging.INFO)
 
 signal.signal(signal.SIGINT, signal.SIG_DFL)
 
+RDO_MIRROR = "http://trunk.rdoproject.org/centos7"
+DELOREAN = "{0}/current/delorean.repo".format(RDO_MIRROR)
+DELOREAN_DEPS = "{0}/delorean-deps.repo".format(RDO_MIRROR)
+
 
 class KollaDirNotFoundException(Exception):
     pass
@@ -227,6 +231,37 @@ class WorkerThread(Thread):
         LOG.info('{}:Built'.format(image['name']))
 
 
+def build_rpm_setup(rpm_file, rpm_repo_file, rpm_repo_url):
+    """Generates a list of docker commands to setup RPM repos
+
+    :param rpm_file: path or url to a .rpm file (package or repository)
+    :param rpm_repo_file: path to a .repo file
+    :param rpm_repo_url: url to a .repo file
+    :return: List of docker commands
+    """
+    rpm_setup = list()
+
+    # If no rpm repository settings are set, provide sane defaults
+    if not any((rpm_file, rpm_repo_file, rpm_repo_url)):
+        rpm_repo_url = [DELOREAN, DELOREAN_DEPS]
+    else:
+        for file in rpm_file:
+            cmd = "RUN yum -y install {file}".format(file=file)
+            rpm_setup.append(cmd)
+
+        for file in rpm_repo_file:
+            cmd = "COPY {file} /etc/yum.repos.d/".format(file=file)
+            rpm_setup.append(cmd)
+
+    for url in rpm_repo_url:
+        name = url.split('/')[-1]
+        cmd = "RUN curl {url} -o /etc/yum.repos.d/{name}".format(url=url,
+                                                                 name=name)
+        rpm_setup.append(cmd)
+
+    return rpm_setup
+
+
 def get_kolla_version():
     local_conf_path = os.path.join(find_base_dir(), "setup.cfg")
     config = six.moves.configparser.RawConfigParser()
@@ -276,6 +311,9 @@ def merge_args_and_config(settings_from_config_file):
     defaults = {
         "base": "centos",
         "base_tag": "latest",
+        "rpm_file": None,
+        "rpm_repo_file": None,
+        "rpm_repo_url": None,
         "install_type": "binary",
         "keep": False,
         "maintainer": "Kolla Project (https://launchpad.net/kolla)",
@@ -375,6 +413,13 @@ class KollaWorker(object):
         self.install_type = config['install_type']
         self.tag = config['tag']
         self.images = list()
+        self.rpm_file = config['rpm_file'].split(',')
+        self.rpm_repo_file = config['rpm_repo_file'].split(',')
+        self.rpm_repo_url = config['rpm_repo_url'].split(',')
+
+        self.rpm_setup = build_rpm_setup(self.rpm_file,
+                                         self.rpm_repo_file,
+                                         self.rpm_repo_url)
 
         if self.install_type == 'binary':
             self.install_metatype = 'rdo'
@@ -435,7 +480,8 @@ class KollaWorker(object):
                       'namespace': self.namespace,
                       'tag': self.tag,
                       'maintainer': self.maintainer,
-                      'kolla_version': get_kolla_version()}
+                      'kolla_version': get_kolla_version(),
+                      'rpm_setup': self.rpm_setup}
             if self.include_header:
                 with open(self.include_header, 'r') as f:
                     values['include_header'] = f.read()
