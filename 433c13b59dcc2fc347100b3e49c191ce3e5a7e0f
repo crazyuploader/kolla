@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "5a710552_fdadee31",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-15T10:46:55Z",
+      "side": 1,
+      "message": "agreed.\n\nfound this should helpful[0]. we can use following curl command line which just like wget\n\ncurl -J -O -L http://trunk.rdoproject.org/centos7/delorean-deps.repo \n\n[0] http://stackoverflow.com/a/8841522",
+      "parentUuid": "5a710552_9d762a3d",
+      "revId": "433c13b59dcc2fc347100b3e49c191ce3e5a7e0f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a710552_13f30b0c",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-15T10:46:55Z",
+      "side": 1,
+      "message": "this line is enough \n\nRUN cd /etc/yum.repos.d/ \u0026\u0026 curl -J -O -L http://trunk.rdoproject.org/centos7/{{ delorean_repo }}/delorean.repo",
+      "revId": "433c13b59dcc2fc347100b3e49c191ce3e5a7e0f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a710552_0642ec3e",
         "filename": "docker/base/Dockerfile.j2",
         "patchSetId": 3
@@ -48,6 +83,24 @@
       "side": 1,
       "message": "+1 -- I think changing the {% if custom_repo_url %} to {% elsif ... %} will satisfy this",
       "parentUuid": "5a710552_0642ec3e",
+      "revId": "433c13b59dcc2fc347100b3e49c191ce3e5a7e0f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a710552_f3799f30",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-15T10:46:55Z",
+      "side": 1,
+      "message": "I think, the custom repo ans delorean repo are different.\n\nI expect:\n\n1. can enable/disable delorean repo\n2. add arbitrary custom repos. (for example: a custom mariadb repo)",
+      "parentUuid": "5a710552_5ddd2213",
       "revId": "433c13b59dcc2fc347100b3e49c191ce3e5a7e0f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
