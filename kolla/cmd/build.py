@@ -43,6 +43,10 @@ LOG.setLevel(logging.INFO)
 
 signal.signal(signal.SIGINT, signal.SIG_DFL)
 
+RDO_MIRROR = "http://trunk.rdoproject.org/centos7"
+DELOREAN = "{}/current/delorean.repo".format(RDO_MIRROR)
+DELOREAN_DEPS = "{}/delorean-deps.repo".format(RDO_MIRROR)
+
 
 class KollaDirNotFoundException(Exception):
     pass
@@ -276,6 +280,9 @@ def merge_args_and_config(settings_from_config_file):
     defaults = {
         "base": "centos",
         "base_tag": "latest",
+        "rpm_file": '',
+        "rpm_repo_file": '',
+        "rpm_repo_url": '',
         "install_type": "binary",
         "keep": False,
         "maintainer": "Kolla Project (https://launchpad.net/kolla)",
@@ -375,6 +382,12 @@ class KollaWorker(object):
         self.install_type = config['install_type']
         self.tag = config['tag']
         self.images = list()
+        # Split values by ',' or return an empty list
+        self.rpm_file = filter(None, config['rpm_file'].split(','))
+        self.rpm_repo_url = filter(None, config['rpm_repo_url'].split(','))
+        self.rpm_repo_file = filter(None, config['rpm_repo_file'].split(','))
+
+        self.rpm_setup = self.build_rpm_setup()
 
         if self.install_type == 'binary':
             self.install_metatype = 'rdo'
@@ -404,6 +417,32 @@ class KollaWorker(object):
         self.image_statuses_good = dict()
         self.image_statuses_unmatched = dict()
         self.maintainer = config['maintainer']
+
+    def build_rpm_setup(self):
+        """Generates a list of docker commands to setup RPM repos
+
+        :return: List of docker commands
+        """
+        rpm_setup = list()
+
+        # Default to sane repositories if no settings were provided
+        if not any((self.rpm_file, self.rpm_repo_file, self.rpm_repo_url)):
+            self.rpm_repo_url = [DELOREAN, DELOREAN_DEPS]
+        else:
+            for file in self.rpm_file:
+                cmd = "RUN yum -y install {}".format(file)
+                rpm_setup.append(cmd)
+
+            for file in self.rpm_repo_file:
+                cmd = "COPY {} /etc/yum.repos.d/".format(file)
+                rpm_setup.append(cmd)
+
+        for url in self.rpm_repo_url:
+            name = url.split('/')[-1]
+            cmd = "RUN curl {} -o /etc/yum.repos.d/{}".format(url, name)
+            rpm_setup.append(cmd)
+
+        return rpm_setup
 
     def setup_working_dir(self):
         """Creates a working directory for use while building"""
@@ -435,7 +474,8 @@ class KollaWorker(object):
                       'namespace': self.namespace,
                       'tag': self.tag,
                       'maintainer': self.maintainer,
-                      'kolla_version': get_kolla_version()}
+                      'kolla_version': get_kolla_version(),
+                      'rpm_setup': self.rpm_setup}
             if self.include_header:
                 with open(self.include_header, 'r') as f:
                     values['include_header'] = f.read()
