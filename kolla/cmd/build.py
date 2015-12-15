@@ -43,6 +43,10 @@ LOG.setLevel(logging.INFO)
 
 signal.signal(signal.SIGINT, signal.SIG_DFL)
 
+RDO_MIRROR = "http://trunk.rdoproject.org/centos7"
+DELOREAN = "%s/current-passed-ci/delorean.repo" % RDO_MIRROR
+DELOREAN_DEPS = "%s/delorean-deps.repo" % RDO_MIRROR
+
 
 class KollaDirNotFoundException(Exception):
     pass
@@ -276,6 +280,9 @@ def merge_args_and_config(settings_from_config_file):
     defaults = {
         "base": "centos",
         "base_tag": "latest",
+        "rpm_file": None,
+        "rpm_repo_file": None,
+        "rpm_repo_url": None,
         "install_type": "binary",
         "keep": False,
         "maintainer": "Kolla Project (https://launchpad.net/kolla)",
@@ -375,6 +382,33 @@ class KollaWorker(object):
         self.install_type = config['install_type']
         self.tag = config['tag']
         self.images = list()
+        self.rpm_file = config['rpm_file']
+        self.rpm_repo_file = config['rpm_repo_file']
+        self.rpm_repo_url = config['rpm_repo_url']
+
+        self.rpm_setup = list()
+        # If no rpm repository settings are set, provide sane defaults
+        if not any((self.rpm_file,
+                    self.rpm_repo_file,
+                    self.rpm_repo_url)):
+            self.rpm_repo_url = [DELOREAN, DELOREAN_DEPS]
+
+        if self.rpm_file:
+            for rpm_file in self.rpm_file:
+                cmd = "RUN yum -y install %s" % rpm_file
+                self.rpm_setup.append(cmd)
+
+        if self.rpm_repo_file:
+            for repo_file in self.rpm_repo_file:
+                cmd = "COPY %s /etc/yum.repos.d/" % repo_file
+                self.rpm_setup.append(cmd)
+
+        if self.rpm_repo_url:
+            for repo_file in self.rpm_repo_url:
+                repo_name = repo_file.split('/')[-1]
+                cmd = "RUN curl %s -o /etc/yum.repos.d/%s" % (repo_file,
+                                                              repo_name)
+                self.rpm_setup.append(cmd)
 
         if self.install_type == 'binary':
             self.install_metatype = 'rdo'
@@ -435,7 +469,8 @@ class KollaWorker(object):
                       'namespace': self.namespace,
                       'tag': self.tag,
                       'maintainer': self.maintainer,
-                      'kolla_version': get_kolla_version()}
+                      'kolla_version': get_kolla_version(),
+                      'rpm_setup': self.rpm_setup}
             if self.include_header:
                 with open(self.include_header, 'r') as f:
                     values['include_header'] = f.read()
