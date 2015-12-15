@@ -43,6 +43,9 @@ LOG.setLevel(logging.INFO)
 
 signal.signal(signal.SIGINT, signal.SIG_DFL)
 
+DELOREAN = "http://trunk.rdoproject.org/centos7/current/delorean.repo"
+DELOREAN_DEPS = "http://trunk.rdoproject.org/centos7/delorean-deps.repo"
+
 
 class KollaDirNotFoundException(Exception):
     pass
@@ -276,6 +279,8 @@ def merge_args_and_config(settings_from_config_file):
     defaults = {
         "base": "centos",
         "base_tag": "latest",
+        "repo_url": None,
+        "repo_rpm": None,
         "install_type": "binary",
         "keep": False,
         "maintainer": "Kolla Project (https://launchpad.net/kolla)",
@@ -336,6 +341,16 @@ def merge_args_and_config(settings_from_config_file):
     parser.add_argument('--registry',
                         help=("the docker registry host"),
                         type=str)
+    parser.add_argument('--repo-file',
+                        help=("Build containers with the specified .repo"
+                              " file(s)"),
+                        type=str,
+                        action='append')
+    parser.add_argument('--repo-rpm',
+                        help=("Build containers with the specified .rpm"
+                              " repository file(s)"),
+                        type=str,
+                        action='append')
     parser.add_argument('-t', '--type',
                         help='The method of the Openstack install: binary,'
                              ' source, rdo, or rhos',
@@ -375,6 +390,24 @@ class KollaWorker(object):
         self.install_type = config['install_type']
         self.tag = config['tag']
         self.images = list()
+        self.repo_file = config['repo_file']
+        self.repo_rpm = config['repo_rpm']
+
+        self.yum_setup = list()
+        # If both repo_file and repo_rpm are not set, provide sane defaults
+        if not self.repo_file and not self.repo_rpm:
+            self.repo_file = [DELOREAN, DELOREAN_DEPS]
+
+        if self.repo_file:
+            for repo_file in self.repo_file:
+                repo_name = repo_file.split('/')[-1]
+                cmd = "RUN curl %s -o /etc/yum.repos.d/%s" % (repo_file,
+                                                              repo_name)
+                self.yum_setup.append(cmd)
+        if self.repo_rpm:
+            for repo_rpm in self.repo_rpm:
+                cmd = "RUN yum -y install %s" % repo_rpm
+                self.yum_setup.append(cmd)
 
         if self.install_type == 'binary':
             self.install_metatype = 'rdo'
@@ -434,7 +467,8 @@ class KollaWorker(object):
                       'install_type': self.install_type,
                       'namespace': self.namespace,
                       'tag': self.tag,
-                      'maintainer': self.maintainer}
+                      'maintainer': self.maintainer,
+                      'yum_setup': self.yum_setup}
             if self.include_header:
                 with open(self.include_header, 'r') as f:
                     values['include_header'] = f.read()
