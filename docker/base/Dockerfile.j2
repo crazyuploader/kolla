@@ -192,4 +192,6 @@ RUN touch /usr/local/bin/kolla_extend_start \
     && chmod 440 /etc/sudoers \
     && groupadd kolla
 
+RUN echo {{ kolla_version }} > /kolla_version && chmod 777 /kolla_version
+
 CMD ["kolla_start"]
