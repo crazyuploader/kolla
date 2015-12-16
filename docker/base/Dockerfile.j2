@@ -64,10 +64,7 @@ RUN yum-config-manager --enable rhel-7-server-rpms \
 
     {% if base_distro == 'centos' %}
 
-# CentOS 7.1 workaround for conflicting packages with libvirt
-RUN rpm -e --nodeps systemd-container systemd-container-libs \
-    && rpm -e --nodeps yum-plugin-fastestmirror \
-    && yum -y install systemd systemd-libs systemd-devel \
+RUN rpm -e --nodeps yum-plugin-fastestmirror \
     && yum install -y epel-release \
     && yum clean all
 
