@@ -16,6 +16,24 @@
       "revId": "03fd08d867ec7967d2f0ec8813d865ea25a93a06",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a7e1126_eb1bbb7e",
+        "filename": "ansible/roles/mariadb/tasks/register.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 7693
+      },
+      "writtenOn": "2015-12-17T21:31:21Z",
+      "side": 0,
+      "message": "Okay I understand the intent here for what you are saying to test accessibility, but I actually disagree with the approach here. \nSo, by the time the code execution reaches this step, the expectation is:\n\n1. The multi node galera cluster is properly set up.\n2. Given #1 is accomplished, theoretically only the first node to complete this action should really have the \"changed\" \u003d true, and the other nodes should get \"changed\" \u003d false, given #1 is true.\n3. In case for #2 if we see \"changed\" \u003d true for all 3 nodes, that means we actually did not get #1 set up properly. and after this statement, the transactionid on all 3 nodes possibly will be different, and may cause the cluster to be not properly setup in future.\n\n\nI believe a better approach would be to query the cluster status and check if the cluster reports the right number of nodes as we expect, and then only issue this command to one node, and have the cluster take care of replicating that.",
+      "parentUuid": "3a7e1126_09d8de52",
+      "revId": "03fd08d867ec7967d2f0ec8813d865ea25a93a06",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }

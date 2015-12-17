@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a7e1126_8bb477f2",
+        "filename": "ansible/roles/mariadb/defaults/main.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 7693
+      },
+      "writtenOn": "2015-12-17T21:31:21Z",
+      "side": 1,
+      "message": "Actually, I do need this as a variable since I need to access this from the yml playbook as well.\n\nHad it been just this template, I would agree to go with the {% set %} approach.",
+      "parentUuid": "3a7e1126_89f60ed6",
+      "revId": "61d672ce6aed0dbfa9e5de44f56dc6e5ac93693f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a7e1126_e98eb226",
         "filename": "ansible/roles/mariadb/tasks/start.yml",
         "patchSetId": 5
@@ -64,6 +82,24 @@
       "writtenOn": "2015-12-17T01:29:18Z",
       "side": 1,
       "message": "This is the reason you think multinode \"never worked\" because you are exiting here. In the current method this _doesn\u0027t_ exit, allowing the --wsrep-new-cluster option to pass through to the exec in the base/start.sh",
+      "revId": "61d672ce6aed0dbfa9e5de44f56dc6e5ac93693f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a7e1126_3d56e6d2",
+        "filename": "docker/mariadb/extend_start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 7693
+      },
+      "writtenOn": "2015-12-17T21:31:21Z",
+      "side": 1,
+      "message": "well not really, since with the unchanged code, in my environment, I could not get even a single successful db setup with the original code, thus it let me to investigate whats happening. \n\nHowever, the point I missed, is the fact that the extended start scrip is not directly executed, but rather is executed as part of the base start.sh.\n\nNow, I think the true reason for the failure on my environment for the original code, was just pure timing and nothing else.\n\nI will address this in a different way, in the next patch.",
+      "parentUuid": "3a7e1126_e9879210",
       "revId": "61d672ce6aed0dbfa9e5de44f56dc6e5ac93693f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
