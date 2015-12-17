@@ -6,10 +6,9 @@ set -o errexit
 # not be writable by the dropped-privileged user, especially /run_command
 sudo -E kolla_set_configs
 CMD=$(cat /run_command)
-ARGS=""
 
 # Run additional commands if present
 source kolla_extend_start
 
-echo "Running command: '${CMD}${ARGS:+ $ARGS}'"
+echo "Running command: '${CMD} ${ARGS}'"
 exec ${CMD} ${ARGS}
