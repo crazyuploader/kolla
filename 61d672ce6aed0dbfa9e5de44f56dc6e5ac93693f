@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a7e1126_89f60ed6",
+        "filename": "ansible/roles/mariadb/defaults/main.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-17T01:29:18Z",
+      "side": 1,
+      "message": "even given your explaination about not repeating this, this value should not be variable. If you want it to be a variable, use the {% set %} jinja2 stuff in the template itself.",
+      "revId": "61d672ce6aed0dbfa9e5de44f56dc6e5ac93693f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a7e1126_e98eb226",
+        "filename": "ansible/roles/mariadb/tasks/start.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-17T01:29:18Z",
+      "side": 1,
+      "message": "There is no \"master\" mariadb galera node and this should not be here. Plus this won\u0027t work without your base/start.sh and that is not something you can change in this patchset",
+      "revId": "61d672ce6aed0dbfa9e5de44f56dc6e5ac93693f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a7e1126_89cb6e72",
+        "filename": "docker/base/start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-17T01:29:18Z",
+      "side": 1,
+      "message": "This file should absolutely _not_ be modified. And certainly not in this patchset as this has far reaching changes.",
+      "revId": "61d672ce6aed0dbfa9e5de44f56dc6e5ac93693f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a7e1126_e9879210",
+        "filename": "docker/mariadb/extend_start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-17T01:29:18Z",
+      "side": 1,
+      "message": "This is the reason you think multinode \"never worked\" because you are exiting here. In the current method this _doesn\u0027t_ exit, allowing the --wsrep-new-cluster option to pass through to the exec in the base/start.sh",
+      "revId": "61d672ce6aed0dbfa9e5de44f56dc6e5ac93693f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
