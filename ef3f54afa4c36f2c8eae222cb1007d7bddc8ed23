@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a7e1126_8b5b0d2e",
+        "filename": "ansible/roles/mariadb/defaults/main.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-17T22:21:14Z",
+      "side": 1,
+      "message": "again, this is not a variable that will be here. Since this is _not_ a variable that the end user can use, it should not be a variable here.\n\nYes that means you will have to write /var/lib/mysql in several places.",
+      "revId": "ef3f54afa4c36f2c8eae222cb1007d7bddc8ed23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a7e1126_cb9fd5b2",
+        "filename": "ansible/roles/mariadb/templates/galera.cnf.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-17T22:21:14Z",
+      "side": 1,
+      "message": "same comment about this not being variable (under no circumstance will this be a variable there are hard coded dockerfile things that use /var/lib/mysql)",
+      "revId": "ef3f54afa4c36f2c8eae222cb1007d7bddc8ed23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a7e1126_2bdf796a",
+        "filename": "docker/mariadb/extend_start.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-17T22:21:14Z",
+      "side": 1,
+      "message": "please leave this alone, turning this into a variable that is passed into the container has no value and runs counter to most of our other code.\n\nSince this file will always exist at _this_ location, it should be static",
+      "revId": "ef3f54afa4c36f2c8eae222cb1007d7bddc8ed23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
