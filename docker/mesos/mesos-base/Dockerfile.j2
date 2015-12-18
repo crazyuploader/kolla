@@ -1,0 +1,20 @@
+FROM {{ namespace }}/{{ image_prefix }}mesosphere-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+# NOTE(nihilifer): Mesos is currently pinned to 0.24.0, because 0.26.0
+# does "systemd check" on start, which is failing.
+# TODO(nihilifer): Find a solution to run Mesos higher than 0.24.0.
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN yum install -y \
+        mesos-0.24.0 \
+    && yum clean all
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN apt-get install -y --no-install-recommends \
+        mesos-0.24.0 \
+    && apt-get clean
+
+{% endif %}
