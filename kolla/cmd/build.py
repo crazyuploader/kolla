@@ -640,7 +640,10 @@ def get_conf():
                              'haproxy', 'heat', 'horizon', 'keepalived',
                              'keystone', 'kolla-ansible', 'mariadb',
                              'memcached', 'neutron', 'nova', 'openvswitch',
-                             'rabbitmq', 'rsyslog'])
+                             'rabbitmq', 'rsyslog']),
+        cfg.ListOpt('mesos',
+                    default=['zookeeper', 'mesos-master', 'marathon',
+                             'mesos-slave'])
     ]
 
     _kolla_cli_opts = [
