@@ -1,0 +1,24 @@
+FROM {{ namespace }}/{{ image_prefix }}mesosphere-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN yum install -y \
+        chronos \
+    && yum clean all
+
+{% elif %}
+
+RUN apt-get install -y --no-install-recommends \
+        chronos \
+    && apt-get clean
+
+{% endif %}
+
+RUN useradd --user-group chronos
+
+CMD ["chronos"]
+
+{{ include_footer }}
+
+USER chronos
