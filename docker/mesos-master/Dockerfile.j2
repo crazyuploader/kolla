@@ -1,0 +1,8 @@
+FROM {{ namespace }}/{{ image_prefix }}mesos-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+RUN useradd --user-group mesos
+
+USER mesos
+
+CMD ["mesos-master"]
