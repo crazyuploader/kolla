@@ -1,0 +1,8 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+
+{% endif %}

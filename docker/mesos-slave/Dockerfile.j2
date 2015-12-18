@@ -1,0 +1,9 @@
+FROM {{ namespace }}/{{ image_prefix }}mesos-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+ENV MESOS_CONTAINERIZERS docker,mesos
+
+# This container should run as a root, because it's talking to the Docker
+# socket directly.
+
+CMD ["mesos-slave"]
