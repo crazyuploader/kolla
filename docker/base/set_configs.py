@@ -71,10 +71,7 @@ def validate_source(data):
 def is_zk_transport(path):
     if path.startswith('zk://'):
         return True
-    if os.environ.get("KOLLA_ZK_HOSTS") is not None:
-        return True
-
-    return False
+    return os.environ.get("KOLLA_ZK_HOSTS") is not None
 
 
 @contextlib.contextmanager
@@ -268,12 +265,8 @@ def load_config():
 
 
 def execute_config_strategy():
-    try:
-        config_strategy = os.environ.get("KOLLA_CONFIG_STRATEGY")
-        LOG.info('Kolla config strategy set to: {}'.format(config_strategy))
-    except KeyError:
-        LOG.error("KOLLA_CONFIG_STRATEGY is not set properly.")
-        sys.exit(1)
+    config_strategy = os.environ.get("KOLLA_CONFIG_STRATEGY")
+    LOG.info('Kolla config strategy set to: {}'.format(config_strategy))
 
     if config_strategy == "COPY_ALWAYS":
         load_config()
