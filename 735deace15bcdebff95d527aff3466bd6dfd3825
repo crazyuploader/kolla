@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a7e1126_1dad1131",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 14027
+      },
+      "writtenOn": "2015-12-18T07:46:27Z",
+      "side": 1,
+      "message": "Aww, I noticed that right now...\n\nPlease don\u0027t do format in logging. Log methods already use C-like formatting and get *args for that. So this should look like this:\n\n LOG.error(\u0027Error while setting permissions for %s: %r\u0027, file, e)\n\nIt\u0027s important, because it there will be an error with formatting when using format - the program will close and exit 1 on this exception. When using formatting by LOG, then formatting problems don\u0027t interfere with program execution.",
+      "revId": "735deace15bcdebff95d527aff3466bd6dfd3825",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a7e1126_dda6a952",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 14027
+      },
+      "writtenOn": "2015-12-18T07:46:27Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "735deace15bcdebff95d527aff3466bd6dfd3825",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
