@@ -1,0 +1,30 @@
+FROM {{ namespace }}/{{ image_prefix }}mesosphere-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN yum install -y \
+        mesosphere-zookeeper \
+    && yum clean all
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN apt-get install -y --no-install-recommends \
+        zookeeper \
+    && apt-get clean
+
+{% endif %}
+
+COPY zookeeper_sudoers /etc/sudoers.d/zookeeper_sudoers
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start \
+    && useradd --user-group zookeeper \
+    && chown zookeeper:zookeeper /var/lib/zookeeper
+
+ENV ZOOCFGDIR=/etc/zookeeper/conf
+
+CMD ["/opt/mesosphere/zookeeper/bin/zkServer.sh", "start-foreground"]
+
+{{ include_footer }}
+
+USER zookeeper
