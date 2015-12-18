@@ -629,7 +629,8 @@ def get_conf():
                              'swift']),
         cfg.ListOpt('aux',
                     default=['aodh', 'designate', 'gnocchi', 'ironic',
-                             'magnum', 'mistral', 'trove,' 'zaqar']),
+                             'magnum', 'mistral', 'trove,' 'zaqar',
+                             'zookeeper']),
         cfg.ListOpt('default',
                     default=['data', 'kolla-ansible', 'glance', 'haproxy',
                              'heat', 'horizon', 'keepalived', 'keystone',
@@ -640,7 +641,10 @@ def get_conf():
                              'haproxy', 'heat', 'horizon', 'keepalived',
                              'keystone', 'kolla-ansible', 'mariadb',
                              'memcached', 'neutron', 'nova', 'openvswitch',
-                             'rabbitmq', 'rsyslog'])
+                             'rabbitmq', 'rsyslog']),
+        cfg.ListOpt('mesos',
+                    default=['chronos', 'marathon', 'mesos-master',
+                             'mesos-slave', 'zookeeper'])
     ]
 
     _kolla_cli_opts = [
