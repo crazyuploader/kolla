@@ -1,0 +1,31 @@
+FROM {{ namespace }}/{{ image_prefix }}mesos-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN yum install -y \
+        marathon \
+    && yum clean all
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+
+COPY webupd8team-java.list /etc/apt/sources.list.d/webupd8team-java.list
+
+RUN apt-key adv --keyserver keyserver.ubuntu.com --recv 7B2C3B0889BF5709A105D03AC2518248EEA14886 \
+    && apt-get update
+
+RUN apt-get install -y --no-install-recommends \
+        oracle-java8-installer \
+        oracle-java8-set-default \
+        marathon \
+    && apt-get clean
+
+{% endif %}
+
+RUN useradd --user-group marathon
+
+CMD ["marathon", "--no-logger"]
+
+{{ include_footer }}
+
+USER marathon
