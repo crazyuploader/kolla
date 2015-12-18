@@ -1,0 +1,7 @@
+FROM {{ namespace }}/{{ image_prefix }}mesos-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+# This container should run as a root, because it's talking to the Docker
+# socket directly.
+
+CMD ["mesos-master"]
