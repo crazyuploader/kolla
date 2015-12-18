@@ -1,0 +1,24 @@
+FROM {{ namespace }}/{{ image_prefix }}mesosphere-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN yum install -y \
+        mesosphere-zookeeper \
+    && yum clean all
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN apt-get install -y --no-install-recommends \
+        zookeeper \
+    && apt-get clean
+
+{% endif %}
+
+RUN useradd --user-group zookeeper
+
+CMD ["/opt/mesosphere/zookeeper/bin/zkServer.sh", "start-foreground"]
+
+{{ include_footer }}
+
+USER zookeeper
