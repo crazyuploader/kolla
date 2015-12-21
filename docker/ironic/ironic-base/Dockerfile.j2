@@ -14,6 +14,14 @@ RUN yum -y install \
         python-oslo-versionedobjects \
     && yum clean all
 
+    {% elif base_distro in ['ubuntu'] %}
+RUN apt-get install -y --no-install-recommends \
+        ironic-common \
+        python-oslo-log \
+        python-oslo-concurrency \
+        python-oslo-policy \
+        python-oslo-versionedobjects \
+    && apt-get clean
     {% endif %}
 {% elif install_type == 'source' %}
 

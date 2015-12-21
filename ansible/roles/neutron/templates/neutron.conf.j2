@@ -7,10 +7,20 @@ use_syslog = True
 syslog_log_facility = LOG_LOCAL0
 
 bind_host = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
+{% if kolla_install_type == 'binary' %}
+    {% if kolla_base_distro not in ['ubuntu'] %}
 bind_port = {{ neutron_server_port }}
+    {% endif %}
+{% endif %}
 
 #lock_path = /var/lock/neutron
+{% if kolla_install_type == 'binary' %}
+    {% if kolla_base_distro in ['ubuntu'] %}
+api_paste_config = /etc/neutron/api-paste.ini
+    {% endif %}
+{% else %}
 api_paste_config = /usr/share/neutron/api-paste.ini
+{% endif %}
 
 notification_driver = noop
 

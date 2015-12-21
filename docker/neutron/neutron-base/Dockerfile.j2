@@ -13,6 +13,13 @@ RUN yum -y install \
 # TODO (sdake): remove once RDO adds to the openstack-neutron package
 RUN pip install oslo.versionedobjects
 
+    {% elif base_distro in ['ubuntu'] %}
+RUN apt-get install -y --no-install-recommends \
+        neutron-plugin-ml2 \
+        openvswitch-switch \
+	neutron-common \
+	neutron-server \
+    && apt-get clean
     {% endif %}
 {% elif install_type == 'source' %}
     {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
@@ -33,7 +40,6 @@ RUN apt-get install -y --no-install-recommends \
         ipset \
         openvswitch-switch \
     && apt-get clean
-
     {% endif %}
 
 ADD neutron-base-archive /neutron-base-source

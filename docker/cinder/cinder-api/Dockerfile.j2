@@ -6,6 +6,11 @@ MAINTAINER {{ maintainer }}
 
 RUN yum install -y python-keystone \
   && yum clean all
+    {% elif base_distro in ['ubuntu'] %}
+RUN apt-get install -y --no-install-recommends \
+		cinder-api \
+		python-keystone \
+	&& apt-get clean
 
     {% endif %}
 {% endif %}

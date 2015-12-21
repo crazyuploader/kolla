@@ -1,5 +1,8 @@
 {% set apache_dir = 'apache2' if kolla_base_distro in ['ubuntu', 'debian'] else 'httpd' %}
 {% set python_path = '/usr/lib/python2.7/site-packages' if kolla_install_type == 'binary' else '/var/lib/kolla/venv/lib/python2.7/site-packages' %}
+{% if kolla_install_type == 'binary' %}
+    {% set python_path = '/usr/lib/python2.7/site-packages' if kolla_base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] else '/usr/share/openstack-dashboard'%}
+{% endif %}
 Listen {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}:80
 
 <VirtualHost *:80>
@@ -16,8 +19,13 @@ Listen {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['addr
     <Location "/">
         Require all granted
     </Location>
-
+{% if kolla_install_type == 'binary' %}
+    {% if kolla_base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
     Alias /static {{ python_path }}/static
+    {% else %}
+    Alias /static {{ python_path }}/openstack_dashboard/static
+    {% endif %}
+{% endif %}
     <Location "/static">
         SetHandler None
     </Location>
