@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a7e1126_0e9c0b68",
+        "filename": "ansible/roles/mariadb/defaults/main.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 7693
+      },
+      "writtenOn": "2015-12-21T18:58:27Z",
+      "side": 1,
+      "message": "But does that mean that every variable that you have in the defaults/main.yml files across code base is expected to be overridden by the user? Thoughts?? \n\nokay, may be this is just a coding style choice. I prefer not to have literal repetition in the code (DRY principal), which motivated me to add this as a variable.\nBut I will take that out, if that is against the coding style here.",
+      "parentUuid": "3a7e1126_8b5b0d2e",
+      "revId": "ef3f54afa4c36f2c8eae222cb1007d7bddc8ed23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a7e1126_cb9fd5b2",
         "filename": "ansible/roles/mariadb/templates/galera.cnf.j2",
         "patchSetId": 6
@@ -47,6 +65,24 @@
       "writtenOn": "2015-12-17T22:21:14Z",
       "side": 1,
       "message": "please leave this alone, turning this into a variable that is passed into the container has no value and runs counter to most of our other code.\n\nSince this file will always exist at _this_ location, it should be static",
+      "revId": "ef3f54afa4c36f2c8eae222cb1007d7bddc8ed23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a7e1126_67323e61",
+        "filename": "docker/mariadb/extend_start.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 7693
+      },
+      "writtenOn": "2015-12-21T18:58:27Z",
+      "side": 1,
+      "message": "This is needed to be a variable since we need to refer to this file in the ansible code. If we keep it hardcoded here, and replicate the same path manually again at other places in ansible, it will soon become extremely difficult to track. As one is under docker folder and other under the ansible folder.\nSo, IMHO there is a lot of value in passing this from ansible as it makes code more \"maintainable\" in long run.",
+      "parentUuid": "3a7e1126_2bdf796a",
       "revId": "ef3f54afa4c36f2c8eae222cb1007d7bddc8ed23",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
