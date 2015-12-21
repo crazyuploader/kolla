@@ -2,12 +2,15 @@ FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
 MAINTAINER {{ maintainer }}
 
 {% if install_type == 'binary' %}
-
+    {% if base_distro in ['ubuntu'] %}
+RUN apt-get install -y --no-install-recommends murano-common \
+    && apt-get clean
+    {% else %}
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
     && /bin/false
-
-{% elif install_type == 'source' %}
-
+    {% endif %}
+{% endif %}
+{% if install_type == 'source' %}
 ADD murano-base-archive /murano-base-source
 RUN ln -s murano-base-source/* murano \
     && useradd --user-group murano \
