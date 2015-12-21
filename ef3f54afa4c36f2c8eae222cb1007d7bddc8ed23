@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3a7e1126_18285132",
+        "filename": "ansible/roles/mariadb/defaults/main.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-21T20:17:39Z",
+      "side": 1,
+      "message": "expected, no. Possible to be overriden, yes.\n\nCode that is hardcoded in the container (like paths) should never be variables.\n\nAdditionally using the variable only respects DRY if it is variable to begin with, which this value is not variable.",
+      "parentUuid": "3a7e1126_0e9c0b68",
+      "revId": "ef3f54afa4c36f2c8eae222cb1007d7bddc8ed23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a7e1126_cb9fd5b2",
         "filename": "ansible/roles/mariadb/templates/galera.cnf.j2",
         "patchSetId": 6
@@ -83,6 +101,24 @@
       "side": 1,
       "message": "This is needed to be a variable since we need to refer to this file in the ansible code. If we keep it hardcoded here, and replicate the same path manually again at other places in ansible, it will soon become extremely difficult to track. As one is under docker folder and other under the ansible folder.\nSo, IMHO there is a lot of value in passing this from ansible as it makes code more \"maintainable\" in long run.",
       "parentUuid": "3a7e1126_2bdf796a",
+      "revId": "ef3f54afa4c36f2c8eae222cb1007d7bddc8ed23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a7e1126_78f075c9",
+        "filename": "docker/mariadb/extend_start.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-21T20:17:39Z",
+      "side": 1,
+      "message": "No. this should not change as we also have kolla-mesos. Making this variable is not acceptable, this is what is expected in the container at a specific location.\n\nWe don\u0027t pass in external values like this into the container since this value is not meant to be variable",
+      "parentUuid": "3a7e1126_67323e61",
       "revId": "ef3f54afa4c36f2c8eae222cb1007d7bddc8ed23",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
