@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a7e1126_ce3d182c",
+        "filename": "etc/kolla/kolla-build.conf",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2015-12-22T05:51:23Z",
+      "side": 1,
+      "message": "Here rpm_file accepts both path and URL, whereas there is a distinction between file repo file and repo URL. There is technically no reason to do so.\n\nI wish we could merge these in a single \u0027rpm_sources\u0027 option, and have some logic in build.py to produce the correct Dockerfile instruction based on the filetype and location. This will reduce the number of loops in `build_rpm_setup()`.",
+      "revId": "a58234df745cde3355f3b3793b6b07c1b9f46816",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
