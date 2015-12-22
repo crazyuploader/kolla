@@ -287,7 +287,7 @@ def merge_args_and_config(settings_from_config_file):
         "tag": get_kolla_version(),
         "threads": 8
     }
-    defaults.update(settings_from_config_file.items('kolla-build'))
+    defaults.update(settings_from_config_file.items('DEFAULT'))
     parser.set_defaults(**defaults)
 
     parser.add_argument('-b', '--base',
