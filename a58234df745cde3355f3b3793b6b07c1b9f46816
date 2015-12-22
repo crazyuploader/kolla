@@ -16,6 +16,24 @@
       "revId": "a58234df745cde3355f3b3793b6b07c1b9f46816",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a7e1126_4f76f1d9",
+        "filename": "etc/kolla/kolla-build.conf",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 9061
+      },
+      "writtenOn": "2015-12-22T13:38:44Z",
+      "side": 1,
+      "message": "The reason rpm_file can accept both a path and an url is simply because of how yum works.\nYou can do the following and it\u0027ll work:\nyum install \u003cpackage\u003e\nyum install /root/\u003cpackage\u003e.rpm\nyum install http://url/package.rpm\n\nAnd all three methods will work.\n\nWhen setting up a repository from a .repo file, however, it does not leverage yum. We need to place the contents of the .repo file to /etc/yum.repos.d/. This is done with docker COPY when the .repo file is on the filesystem or with curl when the .repo file is located at an URL.\n\nMerging these parameters would mean adding more logic to build_rpm_repo, something like \"if http in \u003cstring\u003e\" and \"if os.path.isfile()\" and adding .endwith(\".rpm\") and then doing something according to results.\nCan definitely be done but is not simpler than the current approach IMO, it does however reduce the amount of parameters so it does alleviate complexity user-side.",
+      "parentUuid": "3a7e1126_ce3d182c",
+      "revId": "a58234df745cde3355f3b3793b6b07c1b9f46816",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
