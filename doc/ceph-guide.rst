@@ -60,6 +60,23 @@ Enable Ceph in /etc/kolla/globals.yml:
     enable_ceph: "yes"
 
 
+RadosGW is optional, enable it in /etc/kolla/globals.yml:
+
+::
+
+    enable_ceph_rgw: "yes"
+
+To successfull deploy, RGW requires healthy cluster.
+When RGW starting first time, it creating several pools.
+First pool should be in operational state to proceed with second one, and so on.
+So, in case of all-in-one deployment, it is necessary to change the default number of copies
+for the pools before deployment. Modify the file /etc/kolla/config/ceph.conf and add the contents::
+
+    [global]
+    osd pool default size = 1
+    osd pool default min size = 1
+
+
 Finally deploy the Ceph-enabled OpenStack:
 
 ::
