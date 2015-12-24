@@ -33,12 +33,21 @@ password = {{ glance_keystone_password }}
 flavor = keystone
 
 [glance_store]
-{% if enable_ceph | bool %}
+{% if glance_default_store == 'rbd' %}
 default_store = rbd
 stores = rbd
 rbd_store_user = glance
 rbd_store_pool = {{ ceph_glance_pool_name }}
 rbd_store_chunk_size = 8
+{% elif glance_default_store == 'rgw' %}
+stores = swift
+default_store = swift
+swift_store_auth_version = 1
+swift_store_auth_address = http://{{ kolla_internal_address }}:{{ rgw_port }}/auth/1.0
+swift_store_user = glance:swift
+swift_store_key = {{ glance_rgw_secret }}
+swift_store_container = glance
+swift_store_create_container_on_put = True
 {% else %}
 default_store = file
 filesystem_store_datadir = /var/lib/glance/images/

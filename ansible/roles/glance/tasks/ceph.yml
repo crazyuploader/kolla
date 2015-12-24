@@ -16,6 +16,7 @@
     pool_name: "{{ glance_pool_name }}"
     pool_type: "{{ glance_pool_type }}"
     cache_mode: "{{ glance_cache_mode }}"
+  when: glance_default_store == "rbd"
 
 # TODO(SamYaple): Improve changed_when tests
 - name: Pulling cephx keyring
@@ -24,10 +25,19 @@
   delegate_to: "{{ groups['ceph-mon'][0] }}"
   changed_when: False
   run_once: True
+  when: glance_default_store == "rbd"
 
 - name: Pushing cephx keyring
   copy:
     content: "{{ cephx_key.stdout }}\n\r"
     dest: "{{ node_config_directory }}/glance-api/ceph.client.glance.keyring"
     mode: "0600"
-  when: inventory_hostname in groups['glance-api']
+  when:
+    - inventory_hostname in groups['glance-api']
+    - glance_default_store == "rbd"
+
+- include: rgw.yml
+  vars:
+    rgw_secret: "{{ glance_rgw_secret }}"
+    tempurl_key: "{{ glance_tempurl_key }}"
+  when: glance_default_store == "rgw"

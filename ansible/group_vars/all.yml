@@ -164,7 +164,7 @@ enable_ironic: "no"
 enable_magnum: "no"
 
 ironic_keystone_user: "ironic"
-
+glance_default_store: "{{ 'rbd' if enable_ceph | bool else 'file' }}"
 
 ####################
 # RabbitMQ options

@@ -1,0 +1,28 @@
+---
+- name: Creating RGW user
+  command: docker exec ceph_rgw radosgw-admin user create --uid="glance" --display-name="User for Glance"
+  delegate_to: "{{ groups['ceph-rgw'][0] }}"
+  changed_when: False
+  failed_when: False
+  run_once: True
+
+- name: Creating RGW subuser
+  command: docker exec ceph_rgw radosgw-admin subuser create --uid=glance --subuser=glance:swift --access=full
+  delegate_to: "{{ groups['ceph-rgw'][0] }}"
+  changed_when: False
+  failed_when: False
+  run_once: True
+
+- name: Creating RGW key
+  command: docker exec ceph_rgw radosgw-admin key create --subuser=glance:swift --key-type=swift --secret={{ rgw_secret }}
+  delegate_to: "{{ groups['ceph-rgw'][0] }}"
+  changed_when: False
+  failed_when: False
+  run_once: True
+
+- name: Adding Tempurl key for RGW user
+  command: docker exec ceph_rgw radosgw-admin user modify --uid=glance --temp-url-key={{ tempurl_key }}
+  delegate_to: "{{ groups['ceph-rgw'][0] }}"
+  changed_when: False
+  failed_when: False
+  run_once: True
