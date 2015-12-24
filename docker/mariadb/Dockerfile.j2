@@ -8,11 +8,7 @@ RUN yum install -y \
         MariaDB-client \
         rsync \
         galera \
-        socat \
-        hostname \
         percona-xtrabackup \
-        pv \
-        tar \
         expect \
     && rm -rf /var/lib/mysql/*
 
@@ -21,7 +17,6 @@ RUN yum install -y \
 RUN apt-get install -y --no-install-recommends \
         mariadb-galera-server \
         percona-xtrabackup \
-        socat \
         expect \
     && apt-get clean \
     && rm -rf /var/lib/mysql/*
