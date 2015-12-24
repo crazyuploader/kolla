@@ -60,6 +60,17 @@ Enable Ceph in /etc/kolla/globals.yml:
     enable_ceph: "yes"
 
 
+RadosGW is optional, enable it in /etc/kolla/globals.yml:
+
+::
+
+    enable_ceph_rgw: "yes"
+
+To successfull deploy, RGW requires healthy cluster.
+So, in case of all-in-one deployment, Ceph should be configured with appropriate
+default pools size before deployment. See #managing-ceph
+
+
 Finally deploy the Ceph-enabled OpenStack:
 
 ::
@@ -142,27 +153,8 @@ indicates a healthy cluster:
 
 If Ceph is run in an all-in-one deployment or with less than three storage nodes, further
 configuration is required. It is necessary to change the default number of copies for the pool.
-The following example demonstrates how to change the number of copies for the pool to 1:
+Before deploy, modify the file /etc/kolla/config/ceph.conf and add the contents::
 
-::
-
-    docker exec ceph_mon ceph osd pool set rbd size 1
-
-If Glance, Nova, and cinder have been deployed, all pools have to be modified.
-An example of modifying the pools to have 2 copies:
-
-::
-
-    for p in images vms volumes backups; do docker exec ceph_mon ceph osd pool set ${p} size 2; done
-
-If using a cache tier, these changes must be made as well:
-
-::
-
-    for p in images vms volumes backups; do docker exec ceph_mon ceph osd pool set ${p}-cache size 2; done
-
-The default pool Ceph creates is named 'rbd'. It is safe to remove this pool:
-
-::
-
-    docker exec ceph_mon ceph osd pool delete rbd rbd --yes-i-really-really-mean-it
+    [global]
+    osd pool default size = 1
+    osd pool default min size = 1
