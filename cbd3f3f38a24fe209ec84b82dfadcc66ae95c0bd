@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a7b0d38_193765e4",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-25T14:36:24Z",
+      "side": 1,
+      "message": "module.fail_json may be better.\n\nthe exit_json(failed\u003dTrue) will add a changed parameter, which is meaningless when failed.",
+      "revId": "cbd3f3f38a24fe209ec84b82dfadcc66ae95c0bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_75022f71",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-25T14:36:24Z",
+      "side": 1,
+      "message": "When the docker is exist but not started. we should start it here rather than exist/return.",
+      "revId": "cbd3f3f38a24fe209ec84b82dfadcc66ae95c0bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_75878fd7",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-25T14:36:24Z",
+      "side": 1,
+      "message": "no need to wait.\n\nwhen using detach\u003dFalse, the start(line 231) will block until the container exit.",
+      "revId": "cbd3f3f38a24fe209ec84b82dfadcc66ae95c0bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_7af77cf5",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-25T14:36:24Z",
+      "side": 1,
+      "message": "It is really necessary to make `pull_image` as a action? Why not make it as a option of start_container like now( pull_policy does).\n\nas a action, we will add one more task to test where to pull image than now.",
+      "revId": "cbd3f3f38a24fe209ec84b82dfadcc66ae95c0bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_fae36c31",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-25T14:36:24Z",
+      "side": 1,
+      "message": "duplicated start_container. see line 267.",
+      "revId": "cbd3f3f38a24fe209ec84b82dfadcc66ae95c0bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_7a021c71",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-25T14:36:24Z",
+      "side": 1,
+      "message": "not used now.",
+      "revId": "cbd3f3f38a24fe209ec84b82dfadcc66ae95c0bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_1a28b8e1",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-25T14:36:24Z",
+      "side": 1,
+      "message": "pid name is more reasonable and better.\n\n1. same with ansible docker mode parameter name.\n2. same with `docker run` parameter name.",
+      "revId": "cbd3f3f38a24fe209ec84b82dfadcc66ae95c0bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_750d4f36",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-25T14:36:24Z",
+      "side": 1,
+      "message": "we\u0027d better set this default to False.\n\nnormally, only un-detached container has the concept of remove on exit. So then the detach has the `True` default value. The remove_on_exist value the be `False` default.\n\nSimilarly, the docker cli can not let this two value to True at the same time.\n\n$ docker run -d --rm centos bash                                                                                                              \nConflicting options: --rm and -d",
+      "revId": "cbd3f3f38a24fe209ec84b82dfadcc66ae95c0bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
