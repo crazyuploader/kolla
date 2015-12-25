@@ -68,6 +68,7 @@ def docker_client():
 class WorkerThread(Thread):
 
     def __init__(self, queue, config):
+        self.config = config
         self.queue = queue
         self.nocache = config['no_cache']
         self.forcerm = not config['keep']
@@ -231,6 +232,11 @@ class WorkerThread(Thread):
         image['status'] = "built"
 
         LOG.info('%s:Built', image['name'])
+        if self.config['push']:
+            LOG.debug('%s:Try to push the image', image['name'])
+            push_image(image)
+            LOG.info('%s:Push successfully', image['name'])
+
 
 
 def get_kolla_version():
@@ -721,11 +727,6 @@ def main():
 
     # block until queue is empty
     queue.join()
-
-    if config['push']:
-        for image in kolla.images:
-            if image['status'] == "built":
-                push_image(image)
 
     kolla.summary()
     kolla.cleanup()
