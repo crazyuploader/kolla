@@ -121,6 +121,23 @@
     },
     {
       "key": {
+        "uuid": "1a7b0d38_ec92cc9e",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-26T11:37:35Z",
+      "side": 1,
+      "message": "just remove the container is danger. Especial for data container. It may remove the MariaDB data eventually. \n\nI check the ansible docker module, and found he just remove and start the docker, too.\n\nI expect that, in some case, we may case use the docker commit feature[0].\n\n* commit a container to a image with the configuration\n* stop the container\n* start the image as a new container\n\nBut, yet, this will be a lot of work. At least, I expect we leave a TODO here to explain this case and a future solution.\n\n[0] https://docs.docker.com/engine/reference/commandline/commit/",
+      "revId": "a819f4bc22d9cf63bc856bb79bcc40d8a3e1622e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a7b0d38_11e891b3",
         "filename": "ansible/library/kolla_docker.py",
         "patchSetId": 9
