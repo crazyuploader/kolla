@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a7b0d38_1ba0b042",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-26T11:02:00Z",
+      "side": 1,
+      "message": "#110 -#130\n\nwe can use like below to simplify the logic:\n\nreturn ( not self.check_container() or\n           self.compare_image(container_info) or\n           self.compare_privileged(container_info) or\n           self.compare_pid_mode(container_info) or\n           ....\n        )",
+      "revId": "a819f4bc22d9cf63bc856bb79bcc40d8a3e1622e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_3b71ece0",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-26T11:02:00Z",
+      "side": 1,
+      "message": "return new_pid_mode !\u003d current_pid_mode",
+      "revId": "a819f4bc22d9cf63bc856bb79bcc40d8a3e1622e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_db78e8c6",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-26T11:02:00Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "a819f4bc22d9cf63bc856bb79bcc40d8a3e1622e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_9b826093",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-26T11:02:00Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "a819f4bc22d9cf63bc856bb79bcc40d8a3e1622e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_bb7ddcb2",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-26T11:02:00Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "a819f4bc22d9cf63bc856bb79bcc40d8a3e1622e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_f11ce514",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-26T11:02:00Z",
+      "side": 1,
+      "message": "We should handle the case that the Docker Env has value, whereas the environment is none. In this case, it mean remove the all the exist Env.",
+      "revId": "a819f4bc22d9cf63bc856bb79bcc40d8a3e1622e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_1b13d067",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-26T11:02:00Z",
+      "side": 1,
+      "message": "here should be\n    vol_list.append(split_vol[0])\n\nthe first is the volume, second is the bind path.",
+      "revId": "a819f4bc22d9cf63bc856bb79bcc40d8a3e1622e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_11e891b3",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-26T11:02:00Z",
+      "side": 1,
+      "message": "you are right about the detach.( I comment in PS5)",
+      "revId": "a819f4bc22d9cf63bc856bb79bcc40d8a3e1622e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_31102da8",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2015-12-26T11:02:00Z",
+      "side": 1,
+      "message": "not used now.",
+      "revId": "a819f4bc22d9cf63bc856bb79bcc40d8a3e1622e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
