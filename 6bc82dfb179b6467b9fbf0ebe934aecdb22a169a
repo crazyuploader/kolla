@@ -154,6 +154,24 @@
       "revId": "6bc82dfb179b6467b9fbf0ebe934aecdb22a169a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_9b123c08",
+        "filename": "docker/zookeeper/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 19300
+      },
+      "writtenOn": "2015-12-28T16:48:52Z",
+      "side": 1,
+      "message": "I understand why \"USER zookeeper\" needs to be after \"{{ include_footer }}\". That makes some sense.\n\nBut when you do:\n\n    CMD [\"zkServer.sh\", \"start-foreground\"]\n\n    {{ include_footer }}\n\n    USER zookeeper\n\ndoes it mean that the zkServer.sh command will be run as root?\n\nBy doing:\n\n    USER zookeeper\n\n    CMD [\"zkServer.sh\", \"start-foreground\"]\n\nI guess Michal\u0027s goal was to use user \"zookeeper\" to run the zkServer.sh command.",
+      "parentUuid": "1a7b0d38_a038293e",
+      "revId": "6bc82dfb179b6467b9fbf0ebe934aecdb22a169a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
