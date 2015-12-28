@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a7b0d38_7f609b01",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-28T17:54:52Z",
+      "side": 1,
+      "message": "youre incorrect",
+      "parentUuid": "1a7b0d38_1f8f172b",
+      "revId": "d16a976bff57c1fd4d6c13a0a03c37e11e90998f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a7b0d38_ffd1eb57",
         "filename": "ansible/library/kolla_docker.py",
         "patchSetId": 10
@@ -30,6 +48,30 @@
       "writtenOn": "2015-12-28T17:40:02Z",
       "side": 1,
       "message": "current_vols \u003d container_info[\u0027Config\u0027].get(\u0027Volumes\u0027, []) is enough",
+      "range": {
+        "startLine": 161,
+        "startChar": 8,
+        "endLine": 163,
+        "endChar": 33
+      },
+      "revId": "d16a976bff57c1fd4d6c13a0a03c37e11e90998f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_ff19eb88",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-28T17:54:52Z",
+      "side": 1,
+      "message": "you are incorrect because container_info[\u0027Config\u0027] will be returned as None not as a list (because the value actually exists).\n\nAdditionally this is one of the things that changes between docker 1.8.2-\u003e1.8.3. I am leaving this as is because it works with all cases, even though it\u0027s a bit more verbose",
+      "parentUuid": "1a7b0d38_ffd1eb57",
       "range": {
         "startLine": 161,
         "startChar": 8,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "1a7b0d38_7f0e5b3c",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-28T17:54:52Z",
+      "side": 1,
+      "message": "current_env will _always_ be a superset of what we want it to be. Docker doesnt return the environment it was launched with, it returns the environment that is running. This includes PATH and anything we set during the build of the image",
+      "parentUuid": "1a7b0d38_bfda8349",
+      "revId": "d16a976bff57c1fd4d6c13a0a03c37e11e90998f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a7b0d38_7f6adbb4",
         "filename": "ansible/library/kolla_docker.py",
         "patchSetId": 10
@@ -70,6 +130,24 @@
       "writtenOn": "2015-12-28T17:40:02Z",
       "side": 1,
       "message": "let\u0027s hope docker won\u0027t introduce i18n;)",
+      "revId": "d16a976bff57c1fd4d6c13a0a03c37e11e90998f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_5f011f05",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-28T17:54:52Z",
+      "side": 1,
+      "message": "docker-py would have to do that, but we will fix it if needed. we should be fine.",
+      "parentUuid": "1a7b0d38_7f6adbb4",
       "revId": "d16a976bff57c1fd4d6c13a0a03c37e11e90998f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "1a7b0d38_222d1c95",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-28T17:54:52Z",
+      "side": 1,
+      "message": "It would not be an error because it would be no action was needed. If the container doesn\u0027t exist, it doesn\u0027t have to be removed and not change occurs, we return that information to the user",
+      "parentUuid": "1a7b0d38_9f7b0728",
+      "revId": "d16a976bff57c1fd4d6c13a0a03c37e11e90998f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a7b0d38_bfada385",
         "filename": "ansible/library/kolla_docker.py",
         "patchSetId": 10
@@ -104,6 +200,24 @@
       "writtenOn": "2015-12-28T17:40:02Z",
       "side": 1,
       "message": "can\u0027t you just return emtpy lists, it will make if easier in different places",
+      "revId": "d16a976bff57c1fd4d6c13a0a03c37e11e90998f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_a2402c35",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-28T17:54:52Z",
+      "side": 1,
+      "message": "one is a dict and one is a list\n\nI could return those and we would save a single if statement. I personally prefer returning None since it matches docker-py as far as what is returned when the list is empty.\n\nI am not strongly opinionated on this though.",
+      "parentUuid": "1a7b0d38_bfada385",
       "revId": "d16a976bff57c1fd4d6c13a0a03c37e11e90998f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "1a7b0d38_82b17049",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-28T17:54:52Z",
+      "side": 1,
+      "message": "basic_config is no good. I happen to like common :/ but I will go with something else. I am not direly attached to it.\n\ncommon_options would be my suggestion",
+      "parentUuid": "1a7b0d38_bf412365",
+      "revId": "d16a976bff57c1fd4d6c13a0a03c37e11e90998f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a7b0d38_5f535f39",
         "filename": "ansible/library/kolla_docker.py",
         "patchSetId": 10
@@ -138,6 +270,30 @@
       "writtenOn": "2015-12-28T17:45:22Z",
       "side": 1,
       "message": "this also should be part of common, and default to auto there",
+      "range": {
+        "startLine": 364,
+        "startChar": 8,
+        "endLine": 368,
+        "endChar": 55
+      },
+      "revId": "d16a976bff57c1fd4d6c13a0a03c37e11e90998f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_227bdc8d",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-28T17:54:52Z",
+      "side": 1,
+      "message": "thats not how ansible modules work, these should be right where they are",
+      "parentUuid": "1a7b0d38_5f535f39",
       "range": {
         "startLine": 364,
         "startChar": 8,
