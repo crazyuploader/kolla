@@ -52,6 +52,10 @@ bridge_mappings = physnet1:{{ neutron_bridge_name }}
 [linux_bridge]
 physical_interface_mappings = physnet1:{{ neutron_external_interface }}
 
+{% if (enable_nova_fake | bool) %}
+ovs_integration_bridge = br-int-{{ item }}
+{% endif %}
+
 [vxlan]
 l2_population = true
 {% endif %}
