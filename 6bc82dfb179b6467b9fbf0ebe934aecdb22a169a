@@ -172,6 +172,24 @@
       "revId": "6bc82dfb179b6467b9fbf0ebe934aecdb22a169a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_e2d394d3",
+        "filename": "docker/zookeeper/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2015-12-28T18:21:52Z",
+      "side": 1,
+      "message": "No the CMD is not run at that moment. setting USER after CMD wont mean CMD runs as root.\n\nCMD would run as USER zookeeper with\n\n    CMD [\"zkServer.sh\", \"start-foreground\"]\n    {{ include_footer }}\n    USER zookeeper",
+      "parentUuid": "1a7b0d38_9b123c08",
+      "revId": "6bc82dfb179b6467b9fbf0ebe934aecdb22a169a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
