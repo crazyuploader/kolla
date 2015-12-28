@@ -1,0 +1,9 @@
+# TODO(nihilifer): Define exact rules.
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.libvirt.unix.manage"
+        && subject.local
+        && subject.active
+        && subject.isInGroup("nova")) {
+        return polkit.Result.YES;
+    }
+});

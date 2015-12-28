@@ -29,9 +29,12 @@ RUN apt-get install -y --no-install-recommends \
 
 {% endif %}
 
+COPY 80-libvirt.rules /etc/polkit-1/rules.d/80-libvirt.rules
+
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
-RUN chmod 755 /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start \
+    && useradd --user-group nova
 
 {{ include_footer }}
 
-# TODO(coolsvap/nihilifer): Run libvirt daemon as non-root user.
+# Libvirt process should run as root. Please do not use the "USER" clause here.
