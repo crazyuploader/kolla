@@ -52,6 +52,23 @@
       "revId": "85a988f706938527473de46048305d09e0d2c918",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7b0d38_abd6b3ee",
+        "filename": "docker/nova/nova-libvirt/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 14027
+      },
+      "writtenOn": "2015-12-29T14:40:47Z",
+      "side": 1,
+      "message": "Please remove this TODO. It\u0027s just inaccurate.\n\nWe shouldn\u0027t run libvirt daemon as non-root. And doing that is just impossible, because libvirt talks to the hypervisors, so it needs root provileges.\n\nLibvirt daemon should be always runned by root. Any clients that communicate with libvirt (like nova-compute) should run as non-root. This change is about providing those non-root client users a permission to talk to the libvirt daemon\u0027s socket.",
+      "revId": "85a988f706938527473de46048305d09e0d2c918",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
