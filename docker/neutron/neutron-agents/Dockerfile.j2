@@ -13,6 +13,8 @@ COPY supervisord.conf /etc/
 {% elif base_distro in ['ubuntu', 'debian'] %}
 
 RUN apt-get install -y --no-install-recommends supervisor \
+        neutron-metadata-agent \
+        neutron-dhcp-agent \
     && apt-get clean
 
 COPY supervisord.conf /etc/supervisor/
