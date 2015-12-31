@@ -5,12 +5,13 @@
 function find_base_dir {
     local real_path=$(python -c "import os,sys;print os.path.realpath('$0')")
     local dir_name="$(dirname "$real_path")"
-    if [[ ${dir_name} == "/usr/bin" ]]; then
-        BASEDIR=/usr/share/kolla
-    elif [[ ${dir_name} == "/usr/local/bin" ]]; then
-        BASEDIR=/usr/local/share/kolla
-    else
+    if [[ ${dir_name} =~ "/bin" ]]; then
+        BASEDIR=${dir_name}/../share/kolla
+    elif [[ ${dir_name} =~ "/tools" ]]; then
         BASEDIR="${dir_name}/.."
+    else
+        echo "Can not guess the ansible directory, exiting..."
+        return 1
     fi
 }
 
@@ -40,7 +41,7 @@ EOF
 ARGS=$(getopt -o hi:p: -l help,inventory:,playbook: --name "$0" -- "$@") || { usage >&2; exit 2; }
 eval set -- "$ARGS"
 
-find_base_dir
+find_base_dir || exit 1
 
 INVENTORY="${BASEDIR}/ansible/inventory/all-in-one"
 PLAYBOOK="${BASEDIR}/ansible/site.yml"
