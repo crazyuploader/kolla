@@ -211,17 +211,20 @@ class DockerWorker(object):
 
         image, tag = self.parse_image()
 
-        status = [
+        statuses = [
             json.loads(line.strip()) for line in self.dc.pull(
                 repository=image, tag=tag, stream=True
             )
         ]
 
-        if "Downloaded newer image for" in status[-1].get('status'):
-            self.changed = True
-        elif "Image is up to date for" in status[-1].get('status'):
-            # No new layer was pulled, no change
-            pass
+        # Get the last not empty dict status
+        for status in reversed(statuses):
+            if status and status.get('status'):
+                if "Downloaded newer image for" in status.get('status'):
+                    self.changed = True
+                    break
+                elif "Image is up to date for" in status[-1].get('status'):
+                    break
         else:
             self.module.fail_json(
                 msg="Invalid status returned from pull",
