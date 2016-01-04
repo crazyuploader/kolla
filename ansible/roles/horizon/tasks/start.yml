@@ -17,3 +17,8 @@
     env:
       KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
   when: inventory_hostname in groups['horizon']
+
+- name: Start manage.py compress
+  command: docker exec horizon manage.py compress
+  run_once: True
+  when: inventory_hostname in groups['horizon'] and kolla_base_distro == 'ubuntu' and kolla_install_type == 'binary'

@@ -21,6 +21,33 @@ RUN sed -i "s|WEBROOT = '/dashboard/'|WEBROOT = '/'|" /etc/openstack-dashboard/l
     && /usr/bin/python /usr/bin/manage.py collectstatic --noinput --clear \
     && /usr/bin/python /usr/bin/manage.py compress --force
 
+    {% elif base_distro in ['ubuntu'] %}
+
+# This will prevent questions from being asked during the install
+ENV DEBIAN_FRONTEND noninteractive
+RUN apt-get install -y --no-install-recommends \
+        openstack-dashboard \
+        apache2 \
+        libapache2-mod-wsgi \
+        && apt-get clean
+
+RUN ln -s /usr/share/openstack-dashboard/openstack_dashboard/conf/keystone_policy.json /etc/openstack-dashboard/keystone_policy.json \
+    && ln -s /usr/share/openstack-dashboard/openstack_dashboard/conf/ceilometer_policy.json /etc/openstack-dashboard/ceilometer_policy.json \
+    && ln -s /usr/share/openstack-dashboard/openstack_dashboard/conf/cinder_policy.json /etc/openstack-dashboard/cinder_policy.json \
+    && ln -s /usr/share/openstack-dashboard/openstack_dashboard/conf/glance_policy.json /etc/openstack-dashboard/glance_policy.json \
+    && ln -s /usr/share/openstack-dashboard/openstack_dashboard/conf/heat_policy.json /etc/openstack-dashboard/heat_policy.json \
+    && ln -s /usr/share/openstack-dashboard/openstack_dashboard/conf/neutron_policy.json /etc/openstack-dashboard/neutron_policy.json \
+    && ln -s /usr/share/openstack-dashboard/openstack_dashboard/conf/nova_policy.json /etc/openstack-dashboard/nova_policy.json \
+    && rm /etc/apache2/conf-enabled/openstack-dashboard.conf \
+    && echo "" > /etc/apache2/ports.conf \
+    && rm /etc/openstack-dashboard/local_settings.py \
+    && rm /usr/share/openstack-dashboard/openstack_dashboard/local/local_settings.py \
+    && ln -s /etc/openstack-dashboard/local_settings /usr/share/openstack-dashboard/openstack_dashboard/local/local_settings.py \
+    && ln -s /etc/openstack-dashboard/local_settings /etc/openstack-dashboard/local_settings.py \
+    && ln -s /usr/share/openstack-dashboard/openstack_dashboard /usr/lib/python2.7/site-packages/openstack_dashboard \
+    && ln -s /usr/share/openstack-dashboard/static /usr/lib/python2.7/site-packages/static \
+    && cp /usr/share/openstack-dashboard/manage.py /usr/bin/manage.py
+
     {% endif %}
 {% elif install_type == 'source' %}
     {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
