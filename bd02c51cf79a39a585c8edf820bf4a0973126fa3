@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "fa69d971_a3863411",
+        "filename": "docker/horizon/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 19542
+      },
+      "writtenOn": "2016-01-04T13:01:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa69d971_179c2268",
+      "revId": "bd02c51cf79a39a585c8edf820bf4a0973126fa3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa69d971_d793ea4d",
         "filename": "docker/horizon/Dockerfile.j2",
         "patchSetId": 2
@@ -82,6 +100,24 @@
       "writtenOn": "2016-01-04T11:10:11Z",
       "side": 1,
       "message": "copying each json like this seems like asking for problems. perhaps just copying them all into /etc/openstack-dashboard in one line is the way to go and to make it more \u0027future-proof\u0027",
+      "revId": "bd02c51cf79a39a585c8edf820bf4a0973126fa3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa69d971_c3bd6869",
+        "filename": "docker/horizon/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 19542
+      },
+      "writtenOn": "2016-01-04T13:01:39Z",
+      "side": 1,
+      "message": "I thought about it, but if I copy them there will be some inconsistency because there will be the same files in other location, so if one change some file it not provide changes in other file. I know that we care about the same locations like in centos, but if for example in the future someone will work with these files in debian style he can be misled. \nIt\u0027s the reason why I solved it like this, but of course I\u0027ll change it to copy.",
+      "parentUuid": "fa69d971_d793ea4d",
       "revId": "bd02c51cf79a39a585c8edf820bf4a0973126fa3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
