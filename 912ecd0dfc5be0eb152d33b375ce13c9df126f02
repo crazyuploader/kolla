@@ -34,6 +34,24 @@
       "revId": "912ecd0dfc5be0eb152d33b375ce13c9df126f02",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa69d971_f7bf0ef9",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-04T11:04:11Z",
+      "side": 0,
+      "message": "a few things to keep in mind here. We will rarely if ever push multiple images under the same tag (kollaglue/ubuntu-source-base:2.0.0) and as such the \u0027always\u0027 option wouldn\u0027t apply.\n\nWhen we _do_ we don\u0027t want to restart teh container out of the blue, we would want to run the upgrade script. So the upgrade script would call the pull playbooks to force an image update if its there.\n\nInitially this was the plan all along but the docker module didnt support that flow. I still think it is the right course of action now.",
+      "parentUuid": "fa69d971_ac0cee94",
+      "revId": "912ecd0dfc5be0eb152d33b375ce13c9df126f02",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
