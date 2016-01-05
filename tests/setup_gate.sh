@@ -21,6 +21,9 @@ function detect_disk {
 function setup_config {
     # Copy configs
     sudo cp -a etc/kolla /etc/
+    oslo-config-generator --config-file \
+        ~vagrant/kolla/etc/oslo-config-generator/kolla-build.conf \
+        --output-file /etc/kolla/kolla-build.conf
 }
 
 function detect_distro {
