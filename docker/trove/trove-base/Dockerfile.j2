@@ -11,6 +11,14 @@ RUN yum -y install \
     {% endif %}
 
 {% elif install_type == 'source' %}
+    {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+# TODO(mandre) remove MariaDB-shared once Percona has fixed its packaging issue
+RUN yum -y install \
+        MariaDB-shared \
+    && yum clean all
+
+    {% endif %}
 
 ADD trove-base-archive /trove-base-source
 RUN ln -s trove-base-source/* trove \
