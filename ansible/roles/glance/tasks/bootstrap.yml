@@ -36,6 +36,19 @@
   run_once: True
   delegate_to: "{{ groups['glance-api'][0] }}"
 
+- name: Creating a glance user on the host
+  user:
+    name: glance
+
+- name: Preparing bind mount for glance data directory
+  file:
+    path: "/var/lib/kolla/glance"
+    state: "directory"
+    mode: 0777
+    owner: "glance"
+    group: "glance"
+    recurse: yes
+
 - name: Running Glance bootstrap container
   kolla_docker:
     action: "start_container"

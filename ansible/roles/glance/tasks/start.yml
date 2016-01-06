@@ -19,5 +19,5 @@
     volumes:
       - "{{ node_config_directory }}/glance-api/:{{ container_config_directory }}/:ro"
       - "/var/lib/kolla/dev/log:/dev/log"
-      - "glance:/var/lib/glance/"
+      - "/var/lib/kolla/glance:/var/lib/glance/"
   when: inventory_hostname in groups['glance-api']
