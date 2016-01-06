@@ -34,6 +34,24 @@
       "revId": "f66d1fa70922cb8b40d3d59acf9f7ebcd5110b61",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa69d971_856f1cfb",
+        "filename": "ansible/roles/common/tasks/main.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-01-06T05:43:53Z",
+      "side": 1,
+      "message": "@Ryan this trick is different with run_once.\n\n@Sam, is the variable defined in `defaults/main.yml` redundant?\n\nWe can use like\n\n- include: \"{{ action }}.yml\"\n  when: common_ran is undefined\n\n- name: xxxx\n  set_fact:\n    common_ran: True\n  when: common_run is undefined",
+      "parentUuid": "fa69d971_421fda07",
+      "revId": "f66d1fa70922cb8b40d3d59acf9f7ebcd5110b61",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
