@@ -1,0 +1,70 @@
+#!/usr/bin/env python
+
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import argparse
+import os
+from subprocess import check_call
+
+import utils
+
+
+BASE_DIR = utils.find_base_dir()
+DEFAULT_PLAYBOOK_PATH = os.path.join(BASE_DIR, 'ansible',
+                                     'site.yml')
+DEFAULT_INVENTORY_PATH = os.path.join(BASE_DIR, 'ansible',
+                                      'inventory', 'all-in-one')
+
+
+def run_playbook(args):
+    cmd = ['ansible-playbook', '-i', args.inventory, '-e',
+           '@/etc/kolla/globals.yml', '-e', '@/etc/kolla/passwords.yml',
+           args.playbook, '-e', 'action={}'.format(args.action)]
+    check_call(cmd)
+
+
+def add_parser(subparsers, action_name):
+    deploy_parser = subparsers.add_parser(action_name)
+    deploy_parser.set_defaults(action=action_name)
+
+    deploy_parser.add_argument('-p', '--playbook', type=str,
+                               default=DEFAULT_PLAYBOOK_PATH,
+                               help='playbookk')
+
+
+def main():
+    parser = argparse.ArgumentParser(description='kolla-ansible')
+
+    parser.add_argument('-i', '--inventory', type=str,
+                        default=DEFAULT_INVENTORY_PATH,
+                        help='inventory path')
+
+    subparsers = parser.add_subparsers()
+
+    add_parser(subparsers, 'deploy')
+    add_parser(subparsers, 'pull')
+    add_parser(subparsers, 'upgrade')
+
+    action_map = {
+        'deploy': run_playbook,
+        'pull': run_playbook,
+        'upgrade': run_playbook,
+    }
+
+    args = parser.parse_args()
+
+    action_map[args.action](args)
+
+
+if __name__ == '__main__':
+    main()
