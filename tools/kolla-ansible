@@ -1,96 +1,119 @@
-#!/bin/bash
+#! /usr/bin/env python
+
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
 #
-# This script can be used to interact with kolla via ansible.
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 
-function find_base_dir {
-    local real_path=$(python -c "import os;print(os.path.realpath('$0'))")
-    local dir_name="$(dirname "$real_path")"
-    if [[ ${dir_name} == "/usr/bin" ]]; then
-        BASEDIR=/usr/share/kolla
-    elif [[ ${dir_name} == "/usr/local/bin" ]]; then
-        BASEDIR=/usr/local/share/kolla
-    else
-        BASEDIR="${dir_name}/.."
-    fi
-}
+import argparse
+import os
+import os.path
+from subprocess import check_call
 
-function process_cmd {
-    echo "$ACTION : $CMD"
-    $CMD
-    if [[ $? -ne 0 ]]; then
-        echo "Command failed $CMD"
-        exit 1
-    fi
-}
 
-function usage {
-    cat <<EOF
-Usage: $0 COMMAND [options]
+def find_base_dir():
+    dir_path = os.path.realpath(os.path.dirname(__file__))
+    if dir_path == '/usr/bin':
+        base_dir = '/usr/share/kolla'
+    elif dir_path == '/usr/local/bin':
+        base_dir = '/usr/local/share/kolla'
+    else:
+        base_dir = os.path.join(dir_path, '..')
+    return base_dir
 
-Options:
-    --inventory, -i <inventory_path> Specify path to ansible inventory file
-    --playbook, -p <playbook_path>   Specify path to ansible playbook file
-    --help, -h                       Show this usage information
 
-Commands:
-    deploy  Deploy and start all kolla containers
-    pull    Pull all images for containers (only pulls, no runnnig container changes)
-EOF
-}
+PROJECT_ROOT = find_base_dir()
+DEFAULT_PLAYBOOK_PATH = os.path.join(PROJECT_ROOT, 'ansible',
+                                     'site.yml')
+DEFAULT_INVENTORY_PATH = os.path.join(PROJECT_ROOT, 'ansible',
+                                      'inventory', 'all-in-one')
 
-ARGS=$(getopt -o hi:p: -l help,inventory:,playbook: --name "$0" -- "$@") || { usage >&2; exit 2; }
-eval set -- "$ARGS"
 
-find_base_dir
+def deploy_or_pull(args):
+    cmd = ['ansible-playbook', '-i', args.inventory, '-e',
+           '@/etc/kolla/globals.yml', '-e', '@/etc/kolla/passwords.yml',
+           args.playbook, '-e', 'action=%s' % args.action]
+    check_call(cmd)
 
-INVENTORY="${BASEDIR}/ansible/inventory/all-in-one"
-PLAYBOOK="${BASEDIR}/ansible/site.yml"
 
-while [ "$#" -gt 0 ]; do
-    case "$1" in
+def remove_containers(args):
+    script_path = os.path.join(PROJECT_ROOT, 'tools', 'cleanup-containers')
+    call_remove_script(script_path, args)
 
-    (--inventory|-i)
-            INVENTORY="$2"
-            shift 2
-            ;;
 
-    (--playbook|-p)
-            PLAYBOOK="$2"
-            shift 2
-            ;;
+def remove_images(args):
+    script_path = os.path.join(PROJECT_ROOT, 'tools', 'cleanup-images')
+    call_remove_script(script_path, args)
 
-    (--help|-h)
-            usage
-            shift
-            exit 0
-            ;;
 
-    (--)
-            shift
-            break
-            ;;
+def call_remove_script(script_path, args):
+    cmd = ['ansible', args.host_pattern, '-i', args.inventory,
+           '-m', 'script', '-a', '"%s"' % (script_path), '-b']
+    check_call(cmd)
 
-    (*)
-            echo "error"
-            exit 3
-            ;;
-esac
-done
 
-case "$1" in
+def add_deploy_parser(subparsers):
+    deploy_parser = subparsers.add_parser('deploy')
+    deploy_parser.set_defaults(action='deploy')
 
-(deploy)
-        ACTION="Deploying Playbooks"
-        CMD="ansible-playbook -i $INVENTORY -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml $PLAYBOOK -e action=deploy"
-        ;;
-(pull)
-        ACTION="Pulling Docker images"
-        CMD="ansible-playbook -i $INVENTORY -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml $PLAYBOOK -e action=pull"
-        ;;
+    deploy_parser.add_argument('-p', '--playbook', type=str,
+                               default=DEFAULT_PLAYBOOK_PATH,
+                               help='playbookk')
 
-(*)     usage
-        exit 0
-        ;;
-esac
 
-process_cmd
+def add_pull_parser(subparsers):
+    pull_parser = subparsers.add_parser('pull')
+    pull_parser.set_defaults(action='pull')
+
+    pull_parser.add_argument('--playbook', type=str,
+                             default=DEFAULT_PLAYBOOK_PATH,
+                             help='playbookk')
+
+
+def add_remove_containers_parser(subparsers):
+    remove_containers_parser = subparsers.add_parser('remove-containers')
+
+    remove_containers_parser.add_argument('--host-pattern', type=str,
+                                          default='all',
+                                          help='host pattern')
+
+    remove_containers_parser.add_argument('--containers', type=str,
+                                          default='',
+                                          help='containers')
+
+    remove_containers_parser.set_defaults(action='remove-containers')
+
+
+def main():
+    parser = argparse.ArgumentParser(description='kolla-ansible')
+
+    parser.add_argument('-i', '--inventory', type=str,
+                        default=DEFAULT_INVENTORY_PATH,
+                        help='inventory path')
+
+    subparsers = parser.add_subparsers()
+
+    add_deploy_parser(subparsers)
+    add_pull_parser(subparsers)
+    add_remove_containers_parser(subparsers)
+
+    action_map = {
+        'deploy': deploy_or_pull,
+        'pull': deploy_or_pull,
+        'remove-containers': remove_containers,
+    }
+
+    args = parser.parse_args()
+
+    action_map[args.action](args)
+
+
+if __name__ == '__main__':
+    main()
