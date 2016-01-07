@@ -93,6 +93,9 @@ function setup_logging {
     mkdir -p /tmp/logs/{ansible,build}
 }
 
+sudo mount
+sudo fdisk -l
+exit 1
 setup_logging
 setup_ssh
 setup_ansible
