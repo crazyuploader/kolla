@@ -5,6 +5,12 @@
   failed_when: result.stat.exists
   when: inventory_hostname in groups['compute']
 
+- name: Checking KVM module on compute node(s) if needed
+  shell: lsmod | grep kvm
+  register: result
+  failed_when: result.rc == 1
+  when: inventory_hostname in groups['compute'] and "{{ virt_type }}" == "kvm"
+
 - name: Checking Docker version
   command: docker version
   register: result
