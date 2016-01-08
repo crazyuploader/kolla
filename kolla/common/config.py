@@ -14,6 +14,7 @@ import itertools
 
 from oslo_config import cfg
 from oslo_config import types
+import six
 
 from kolla import version
 
@@ -63,6 +64,8 @@ _CLI_OPTS = [
     cfg.BoolOpt('debug', short='d', default=False,
                 deprecated_group='kolla-build',
                 help='Turn on debugging log level'),
+    cfg.DictOpt('build-args',
+                help='Set docker build time variables'),
     cfg.StrOpt('include-header', short='i',
                deprecated_group='kolla-build',
                help=('Path to custom file to be added at '
@@ -240,7 +243,7 @@ def get_source_opts(type_=None, location=None, reference=None):
 
 
 def gen_all_source_opts():
-    for name, params in SOURCES.iteritems():
+    for name, params in six.iteritems(SOURCES):
         type_ = params['type']
         location = params['location']
         reference = params.get('reference')
