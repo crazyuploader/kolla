@@ -48,4 +48,25 @@ class WorkerThreadTest(base.TestCase):
                                            nocache=False,
                                            rm=True,
                                            pull=True,
-                                           forcerm=True)
+                                           forcerm=True,
+                                           buildargs=None)
+
+    @mock.patch('docker.Client.build')
+    def test_build_image_with_build_arg(self, mock_build):
+        build_args = {
+            'HTTP_PROXY': 'http://localhost:8080',
+            'NO_PROXY': '127.0.0.1'
+        }
+        self.conf.set_override('build_args', build_args)
+        worker = build.WorkerThread(mock.Mock(),
+                                    mock.Mock(),
+                                    self.conf)
+        worker.builder(FAKE_IMAGE)
+
+        mock_build.assert_called_once_with(path=FAKE_IMAGE['path'],
+                                           tag=FAKE_IMAGE['fullname'],
+                                           nocache=False,
+                                           rm=True,
+                                           pull=True,
+                                           forcerm=True,
+                                           buildargs=build_args)
