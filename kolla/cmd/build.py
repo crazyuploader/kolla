@@ -261,7 +261,8 @@ class WorkerThread(Thread):
                                       nocache=self.nocache,
                                       rm=True,
                                       pull=pull,
-                                      forcerm=self.forcerm):
+                                      forcerm=self.forcerm,
+                                      buildargs=self.conf.build_args):
             stream = json.loads(response.decode('utf-8'))
 
             if 'stream' in stream:
@@ -612,6 +613,7 @@ class KollaWorker(object):
 def main():
     conf = cfg.ConfigOpts()
     common_config.parse(conf, sys.argv[1:], prog='kolla-build')
+    import ipdb; ipdb.set_trace()
 
     if conf.debug:
         LOG.setLevel(logging.DEBUG)
