@@ -1,4 +1,4 @@
-FROM {{ namespace }}/{{ image_prefix }}swift-base:{{ tag }}
+FROM {{ namespace }}/{{ image_prefix }}swift-account:{{ tag }}
 MAINTAINER {{ maintainer }}
 
 {% if install_type == 'binary' %}
@@ -9,5 +9,3 @@ RUN yum -y install openstack-swift-account \
 
     {% endif %}
 {% endif %}
-
-{{ include_footer }}
