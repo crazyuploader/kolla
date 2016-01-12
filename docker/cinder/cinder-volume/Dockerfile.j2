@@ -8,6 +8,13 @@ RUN yum install -y \
         lvm2 \
         scsi-target-utils \
     && yum clean all
+#if base distro is RPM variant, openstack-cinder in the base container
+#installs all binary packaging
+   {% elif base_distro in ['ubuntu'] %}
+
+RUN apt-get install -y --no-install-recommends \
+        cinder-volume \
+    && apt-get clean
 
     {% endif %}
 {% endif %}
