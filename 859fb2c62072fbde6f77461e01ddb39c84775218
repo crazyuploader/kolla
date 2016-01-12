@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da6ed579_b81a1c6d",
+        "filename": "tools/kolla-ansible",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-12T16:04:47Z",
+      "side": 1,
+      "message": "Since we are full fleged python here, we should really be in kolla/kolla/cmd/* and reusing other Kolla bits",
+      "revId": "859fb2c62072fbde6f77461e01ddb39c84775218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_fd7406d0",
+        "filename": "tools/kolla-ansible",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-12T16:04:47Z",
+      "side": 1,
+      "message": "should not havea space after the #!\n\n    #!/usr/bin/env python",
+      "revId": "859fb2c62072fbde6f77461e01ddb39c84775218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_fd096632",
+        "filename": "tools/kolla-ansible",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-12T16:04:47Z",
+      "side": 1,
+      "message": "this should be the same method as finding root in the build script.\n\nIf that means a refactor to reuse code from build, thats probably a good thing.",
+      "revId": "859fb2c62072fbde6f77461e01ddb39c84775218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_9834f8de",
+        "filename": "tools/kolla-ansible",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-12T16:04:47Z",
+      "side": 1,
+      "message": "this should be more dynamically named. We will ahve deploy, pull, upgrade, possibly remove, etc",
+      "revId": "859fb2c62072fbde6f77461e01ddb39c84775218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_984b9859",
+        "filename": "tools/kolla-ansible",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-12T16:04:47Z",
+      "side": 1,
+      "message": "please use .format()\n\n    \u0027action\u003d{}\u0027.format(args.action)",
+      "revId": "859fb2c62072fbde6f77461e01ddb39c84775218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_58e9a019",
+        "filename": "tools/kolla-ansible",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-12T16:04:47Z",
+      "side": 1,
+      "message": "this should be a separate patchset (where this one is a refactor of teh existing into python)\n\nAdditionally, this should call an ansible cleanup script rather than the one in tools",
+      "revId": "859fb2c62072fbde6f77461e01ddb39c84775218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_78eee423",
+        "filename": "tools/kolla-ansible",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-12T16:04:47Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "859fb2c62072fbde6f77461e01ddb39c84775218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_38f86ce5",
+        "filename": "tools/kolla-ansible",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-12T16:04:47Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "859fb2c62072fbde6f77461e01ddb39c84775218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_d8f910ca",
+        "filename": "tools/kolla-ansible",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-12T16:04:47Z",
+      "side": 1,
+      "message": "I do not see why you need seperate parsers like this when only the action is changing (pull vs deploy vs upgrade) all the other code (like tags and filters) would be shared.",
+      "revId": "859fb2c62072fbde6f77461e01ddb39c84775218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_f8f654d6",
+        "filename": "tools/kolla-ansible",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-12T16:04:47Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "859fb2c62072fbde6f77461e01ddb39c84775218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_b8ee9cea",
+        "filename": "tools/kolla-ansible",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-12T16:04:47Z",
+      "side": 1,
+      "message": "please move this to a new patchset and review comments above\n\nbut on this note, there should be a safegaurd in here to prevent accidental removal. Whether special long option names, or a promt of some kind or both",
+      "revId": "859fb2c62072fbde6f77461e01ddb39c84775218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
