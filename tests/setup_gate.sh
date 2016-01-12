@@ -27,16 +27,6 @@ function dump_node_info {
     set -o errexit
 }
 
-function detect_disk {
-    # TODO(SamYaple): This check could be much better, but should work for now
-    if [[ $(hostname | grep rax) ]]; then
-        export DEV="xvde"
-    else
-        echo "Assuming this is a hpcloud box"
-        export DEV="vdb"
-    fi
-}
-
 function setup_config {
     # generate the config
     tox -e genconfig
@@ -100,8 +90,7 @@ function setup_ansible {
 }
 
 function setup_node {
-    detect_disk
-    ansible-playbook -i ${RAW_INVENTORY} -edocker_dev=${DEV} tests/setup_nodes.yml
+    ansible-playbook -i ${RAW_INVENTORY} tests/setup_nodes.yml
 }
 
 function setup_logging {
