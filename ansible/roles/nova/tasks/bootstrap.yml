@@ -46,7 +46,9 @@
     image: "{{ nova_api_image_full }}"
     name: "bootstrap_nova"
     restart_policy: "never"
-    volumes: "{{ node_config_directory }}/nova-api/:{{ container_config_directory }}/:ro"
+    volumes:
+      - "{{ node_config_directory }}/nova-api/:{{ container_config_directory }}/:ro"
+      - "nova_compute:/var/lib/nova/"
   run_once: True
   delegate_to: "{{ groups['nova-api'][0] }}"
   when: database_created

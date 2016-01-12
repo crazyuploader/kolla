@@ -48,9 +48,9 @@ ADD nova-base-archive /nova-base-source
 RUN ln -s nova-base-source/* nova \
     && useradd --user-group nova \
     && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /nova \
-    && mkdir -p /etc/nova /var/log/nova /home/nova /var/lib/nova \
+    && mkdir -p /etc/nova /var/log/nova /home/nova /var/lib/nova /var/lib/nova/instances\
     && cp -r /nova/etc/nova/* /etc/nova/ \
-    && chown -R nova: /etc/nova /var/log/nova /home/nova /var/lib/nova
+    && chown -R nova: /etc/nova /var/log/nova /home/nova /var/lib/nova /var/lib/nova/instances
 
 {% endif %}
 
