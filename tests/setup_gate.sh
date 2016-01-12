@@ -27,14 +27,21 @@ function dump_node_info {
     set -o errexit
 }
 
-function detect_disk {
+function setup_disk {
+    sudo fallocate -l 8G /swapfile
+    sudo /sbin/swapon /swapfile
+
     # TODO(SamYaple): This check could be much better, but should work for now
     if [[ $(hostname | grep rax) ]]; then
         export DEV="xvde"
     else
-        echo "Assuming this is a hpcloud box"
         export DEV="vdb"
     fi
+
+    sudo umount /dev/${DEV} || true
+    sudo fallocate -l 20G /docker
+    losetup -f /docker
+    DEV=$(losetup -a | awk -F: '/\/docker/ {print $1}')
 }
 
 function setup_config {
