@@ -87,6 +87,24 @@
     },
     {
       "key": {
+        "uuid": "da6ed579_c5d7a921",
+        "filename": "tools/kolla-ansible",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-13T15:39:02Z",
+      "side": 1,
+      "message": "We absolutely should not. This has come up a few times and we can discuss it further, but at this stage I am -2 on an implementation that tries to use python to import ansible.\n\nA big problem with this is Ansible was never meant to be importable like that. As such they don\u0027t have a stable \"api\" into the module. It changes from one version to the next (even minor versions). And finally there is no resemblance at all between the 1.x and 2.x branch.\n\nIf we are ever going to \"import ansible\" then it will have to be, at earliest, when everything is using ansible 2.0",
+      "parentUuid": "da6ed579_090dfc8f",
+      "revId": "859fb2c62072fbde6f77461e01ddb39c84775218",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da6ed579_984b9859",
         "filename": "tools/kolla-ansible",
         "patchSetId": 3
