@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da6ed579_47165356",
+        "filename": "docker/nova/nova-compute/extend_start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-13T18:56:54Z",
+      "side": 1,
+      "message": "this should not be recursive.\n\nAdditionally I liked Hui\u0027s [1] changing of the volume to include /var/lib/nova since there are other things we need from that folder as well.\n\nIf you chown /var/lib/nova with the proper volume you only need to do it once.\n\n[1] https://review.openstack.org/#/c/266575/",
+      "revId": "fcb7965fa3a8cf97cd436988643851f1ed010719",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_1a21929f",
+        "filename": "docker/nova/nova-libvirt/extend_start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-13T18:56:54Z",
+      "side": 1,
+      "message": "this is not needed and is potentially dangerous to do. if the nova user is different in one containre than the other then youll be changing uids back and forth.",
+      "revId": "fcb7965fa3a8cf97cd436988643851f1ed010719",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
