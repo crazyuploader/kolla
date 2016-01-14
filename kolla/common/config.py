@@ -14,6 +14,7 @@ import itertools
 
 from oslo_config import cfg
 from oslo_config import types
+import six
 
 from kolla import version
 
@@ -240,7 +241,7 @@ def get_source_opts(type_=None, location=None, reference=None):
 
 
 def gen_all_source_opts():
-    for name, params in SOURCES.iteritems():
+    for name, params in six.iteritems(SOURCES):
         type_ = params['type']
         location = params['location']
         reference = params.get('reference')
