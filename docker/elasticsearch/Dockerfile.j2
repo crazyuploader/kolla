@@ -1,0 +1,49 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+ENV ELASTICSEARCH_VERSION 2.1.1
+ENV JAVA_HOME /usr/lib/jvm/java-7-openjdk-amd64
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN yum -y install \
+        java-1.7.0-openjdk \
+        elasticsearch-$ELASTICSEARCH_VERSION \
+    && yum clean all
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN apt-get -y install \
+        openjdk-7-jre \
+        wget \
+    && apt-get -y clean
+
+RUN wget -qO - https://packages.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add - \
+    && echo "deb http://packages.elastic.co/elasticsearch/2.x/debian stable main" | sudo tee -a /etc/apt/sources.list.d/elasticsearch-2.x.list
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+       elasticsearch=$ELASTICSEARCH_VERSION \
+    && apt-get -y clean
+
+{% endif %}
+
+RUN mkdir -p /usr/share/elasticsearch/data /usr/share/elasticsearch/logs /usr/share/elasticsearch/config/scripts \
+    && chown -R elasticsearch:elasticsearch /usr/share/elasticsearch
+
+COPY elasticsearch_sudoers /etc/sudoers.d/elasticsearch_sudoers
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start \
+    && chmod 750 /etc/sudoers.d \
+    && chmod 440 /etc/sudoers.d/elasticsearch_sudoers \
+    && usermod -a -G kolla elasticsearch
+
+
+#by default elasticsearch shell is /bin/false, we need
+#/bin/bash to run elasticsearch as non-root
+#https://discuss.elastic.co/t/running-as-non-root-user-service-wrapper-has-changed/7863
+RUN usermod -s /bin/bash elasticsearch -d /usr/share/elasticsearch
+
+{{ include_footer }}
+
+USER elasticsearch
