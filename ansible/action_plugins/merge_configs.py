@@ -14,8 +14,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from ConfigParser import ConfigParser
-from cStringIO import StringIO
+from six.moves.configparser import ConfigParser
+from six.moves import cStringIO
 import os
 
 from ansible.runner.return_data import ReturnData
@@ -38,7 +38,7 @@ class ActionModule(object):
                                                     source, inject)
 
             # Read in new results and merge this with the existing config
-            fakefile = StringIO(resultant)
+            fakefile = cStringIO(resultant)
             config.readfp(fakefile)
             fakefile.close()
 
@@ -77,7 +77,7 @@ class ActionModule(object):
                                   result={'failed': True, 'msg': str(e)})
 
         # Dump configparser to string via an emulated file
-        fakefile = StringIO()
+        fakefile = cStringIO()
         config.write(fakefile)
         # Template the file to fill out any variables
         content = template.template(self.runner.basedir, fakefile.getvalue(),
