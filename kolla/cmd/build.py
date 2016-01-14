@@ -204,6 +204,30 @@ class WorkerThread(Thread):
 
         return dest_archive
 
+    def create_buildargs(self):
+        buildargs = dict()
+        if os.environ.get('HTTP_PROXY'):
+            buildargs['HTTP_PROXY'] = os.environ.get('HTTP_PROXY')
+        if os.environ.get('http_proxy'):
+            buildargs['http_proxy'] = os.environ.get('http_proxy')
+
+        if os.environ.get('HTTPS_PROXY'):
+            buildargs['HTTPS_PROXY'] = os.environ.get('HTTPS_PROXY')
+        if os.environ.get('https_proxy'):
+            buildargs['https_proxy'] = os.environ.get('https_proxy')
+
+        if os.environ.get('FTP_PROXY'):
+            buildargs['FTP_PROXY'] = os.environ.get('FTP_PROXY')
+        if os.environ.get('ftp_proxy'):
+            buildargs['ftp_proxy'] = os.environ.get('ftp_proxy')
+
+        if os.environ.get('NO_PROXY'):
+            buildargs['NO_PROXY'] = os.environ.get('NO_PROXY')
+        if os.environ.get('no_proxy'):
+            buildargs['no_proxy'] = os.environ.get('no_proxy')
+
+        return buildargs
+
     def builder(self, image):
         LOG.debug('%s:Processing', image['name'])
         if image['status'] == 'unmatched':
@@ -261,7 +285,8 @@ class WorkerThread(Thread):
                                       nocache=self.nocache,
                                       rm=True,
                                       pull=pull,
-                                      forcerm=self.forcerm):
+                                      forcerm=self.forcerm,
+                                      buildargs=self.create_buildargs()):
             stream = json.loads(response.decode('utf-8'))
 
             if 'stream' in stream:
