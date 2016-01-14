@@ -159,6 +159,7 @@ EXAMPLES = '''
 import os
 
 import docker
+import six
 
 
 class DockerWorker(object):
@@ -287,7 +288,7 @@ class DockerWorker(object):
 
         new_binds = list()
         if binds:
-            for k, v in binds.iteritems():
+            for k, v in six.iteritems(binds):
                 new_binds.append("{}:{}:{}".format(k, v['bind'], v['mode']))
 
         if set(new_binds).symmetric_difference(set(current_binds)):
@@ -300,7 +301,7 @@ class DockerWorker(object):
                 k, v = kv.split('=', 1)
                 current_env.update({k: v})
 
-            for k, v in self.params.get('environment').iteritems():
+            for k, v in six.iteritems(self.params.get('environment')):
                 if k not in current_env:
                     return True
                 if current_env[k] != v:
