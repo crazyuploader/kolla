@@ -1,4 +1,16 @@
 ---
+- name: Remove existing container ceph_mon
+  kolla_docker:
+    action: "remove_container"
+    common_options: "{{ docker_common_options }}"
+    name: "ceph_mon"
+
+- name: Remove existing ceph_mon_config
+  kolla_docker:
+    action: "remove_volume"
+    common_options: "{{ docker_common_options }}"
+    name: "ceph_mon_config"
+
 - name: Generating initial Ceph keyrings and monmap
   kolla_docker:
     action: "start_container"
