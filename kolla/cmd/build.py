@@ -204,6 +204,35 @@ class WorkerThread(Thread):
 
         return dest_archive
 
+    def update_buildargs(self):
+        buildargs = dict()
+        if self.conf.build_args:
+            buildargs = dict(self.conf.build_args)
+
+        if os.environ.get('HTTP_PROXY') and 'HTTP_PROXY' not in buildargs:
+            buildargs['HTTP_PROXY'] = os.environ.get('HTTP_PROXY')
+        if os.environ.get('http_proxy') and 'http_proxy' not in buildargs:
+            buildargs['http_proxy'] = os.environ.get('http_proxy')
+
+        if os.environ.get('HTTPS_PROXY') and 'HTTPS_PROXY' not in buildargs:
+            buildargs['HTTPS_PROXY'] = os.environ.get('HTTPS_PROXY')
+        if os.environ.get('https_proxy') and 'https_proxy' not in buildargs:
+            buildargs['https_proxy'] = os.environ.get('https_proxy')
+
+        if os.environ.get('FTP_PROXY') and 'FTP_PROXY' not in buildargs:
+            buildargs['FTP_PROXY'] = os.environ.get('FTP_PROXY')
+        if os.environ.get('ftp_proxy') and 'ftp_proxy' not in buildargs:
+            buildargs['ftp_proxy'] = os.environ.get('ftp_proxy')
+
+        if os.environ.get('NO_PROXY') and 'NO_PROXY' not in buildargs:
+            buildargs['NO_PROXY'] = os.environ.get('NO_PROXY')
+        if os.environ.get('no_proxy') and 'no_proxy' not in buildargs:
+            buildargs['no_proxy'] = os.environ.get('no_proxy')
+
+        if not buildargs:
+            return None
+        return buildargs
+
     def builder(self, image):
         LOG.debug('%s:Processing', image['name'])
         if image['status'] == 'unmatched':
@@ -256,13 +285,14 @@ class WorkerThread(Thread):
         pull = True if image['parent'] is None else False
 
         image['logs'] = str()
+        buildargs = self.update_buildargs()
         for response in self.dc.build(path=image['path'],
                                       tag=image['fullname'],
                                       nocache=self.nocache,
                                       rm=True,
                                       pull=pull,
                                       forcerm=self.forcerm,
-                                      buildargs=self.conf.build_args):
+                                      buildargs=buildargs):
             stream = json.loads(response.decode('utf-8'))
 
             if 'stream' in stream:
