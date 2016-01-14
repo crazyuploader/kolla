@@ -1,0 +1,14 @@
+- name: Running Elasticsearch bootstrap container
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    environment:
+      KOLLA_BOOTSTRAP:
+      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+    name: "elasticsearch"
+    image: "{{ elasticsearch_image_full }}"
+    restart_policy: "never"
+    volumes:
+      - "{{ node_config_directory }}/elasticsearch/:{{ container_config_directory }}/:ro"
+      - "elasticsearch:/usr/share/elasticsearch/data"
+  when: inventory_hostname == groups['elasticsearch'][0]

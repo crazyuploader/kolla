@@ -1,0 +1,40 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+ENV ELASTICSEARCH_VERSION 2.1.1
+ENV JAVA_HOME /usr/lib/jvm/java-7-openjdk-amd64
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN yum -y install java-1.7.0-openjdk && \
+    yum clean all
+
+RUN yum install -y elasticsearch-$ELASTICSEARCH_VERSION && \
+    yum clean all
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN apt-get update && apt-get -y install wget openjdk-7-jre  && \
+    apt-get -y clean
+
+RUN wget https://download.elasticsearch.org/elasticsearch/release/org/elasticsearch/distribution/deb/elasticsearch/$ELASTICSEARCH_VERSION/elasticsearch-$ELASTICSEARCH_VERSION.deb
+RUN dpkg -i elasticsearch-$ELASTICSEARCH_VERSION.deb
+RUN rm -f elasticsearch-$ELASTICSEARCH_VERSION.deb
+
+{% endif %}
+
+ENV elastic_dir /usr/share/elasticsearch
+RUN mkdir -p $elastic_dir/data $elastic_dir/logs $elastic_dir/config/scripts
+RUN chown -R elasticsearch:elasticsearch $elastic_dir
+
+#by default elasticsearch shell is /bin/false, we need
+#/bin/bash to run elasticsearch as non-root
+#https://discuss.elastic.co/t/running-as-non-root-user-service-wrapper-has-changed/7863
+RUN usermod -s /bin/bash elasticsearch -d $elastic_dir \
+    && usermod -a -G kolla elasticsearch
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start
+
+USER elasticsearch
+{{ include_footer }}
