@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da6ed579_e9a28398",
+        "filename": "ansible/roles/nova/tasks/bootstrap.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-14T15:44:11Z",
+      "side": 1,
+      "message": "hmm this needs a special case.\n\nTechnically we _only_ want to do this if the nova_compute named volume does not exist. So i need to extend kolla_docker to return a list of volumes and check if nova_compute is in there. If it is _not_ in there then we need to do this.\n\nOtherwise this gets done on every single run (which is not idempotent)\n\nAdditionally, I don\u0027t think this should be in bootstrap due to the way we use bootstrap.yml at this current time.\n\nAs you have it api tasks can run on compute nodes",
+      "revId": "5600838efdaa53e0d08dbfba4fea5584201b6b7a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_09fcb770",
+        "filename": "ansible/roles/nova/tasks/bootstrap.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-14T15:44:11Z",
+      "side": 1,
+      "message": "shouldn\u0027t be api",
+      "revId": "5600838efdaa53e0d08dbfba4fea5584201b6b7a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_89f0a792",
+        "filename": "ansible/roles/nova/tasks/deploy.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-14T15:44:11Z",
+      "side": 1,
+      "message": "this will cause longer lasting problems",
+      "revId": "5600838efdaa53e0d08dbfba4fea5584201b6b7a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_69321361",
+        "filename": "docker/nova/nova-base/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-14T15:44:11Z",
+      "side": 1,
+      "message": "This change isn\u0027t needed",
+      "revId": "5600838efdaa53e0d08dbfba4fea5584201b6b7a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_29389b3c",
+        "filename": "docker/nova/nova-base/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-14T15:44:11Z",
+      "side": 1,
+      "message": "This change isn\u0027t needed",
+      "revId": "5600838efdaa53e0d08dbfba4fea5584201b6b7a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_295dfb78",
+        "filename": "docker/nova/nova-compute/extend_start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-14T15:44:11Z",
+      "side": 1,
+      "message": "again this shouldn\u0027t be _recursive_. With recursively we are basically saying we don\u0027t know what we are changing and if there are 1000\u0027s of files it can potentially take a longtime and cause problems by changing perms",
+      "revId": "5600838efdaa53e0d08dbfba4fea5584201b6b7a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
