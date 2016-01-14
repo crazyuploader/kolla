@@ -34,8 +34,8 @@ class WorkerThreadTest(base.TestCase):
         # NOTE(jeffrey4l): use a real, temporary dir
         FAKE_IMAGE['path'] = self.useFixture(fixtures.TempDir()).path
 
-    @mock.patch('docker.Client.build')
-    def test_build_image(self, mock_build):
+    @mock.patch('docker.Client')
+    def test_build_image(self, mock_client):
         queue = mock.Mock()
         push_queue = mock.Mock()
         worker = build.WorkerThread(queue,
@@ -43,9 +43,6 @@ class WorkerThreadTest(base.TestCase):
                                     self.conf)
         worker.builder(FAKE_IMAGE)
 
-        mock_build.assert_called_once_with(path=FAKE_IMAGE['path'],
-                                           tag=FAKE_IMAGE['fullname'],
-                                           nocache=False,
-                                           rm=True,
-                                           pull=True,
-                                           forcerm=True)
+        mock_client().build.assert_called_once_with(
+            path=FAKE_IMAGE['path'], tag=FAKE_IMAGE['fullname'],
+            nocache=False, rm=True, pull=True, forcerm=True)
