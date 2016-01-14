@@ -17,6 +17,8 @@ RUN apt-get install -y --no-install-recommends \
     {% endif %}
 {% endif %}
 
+RUN rm /etc/nova/nova-compute.conf
+
 {{ include_footer }}
 
 USER nova
