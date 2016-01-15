@@ -12,18 +12,25 @@
   run_once: True
 
 # TODO(SamYaple): Improve failed_when check
-- name: Checking if a previous cluster exists
-  command: docker exec ceph_mon_data stat /etc/ceph/ceph.monmap
-  register: exists
+- name: Checking if a volume exists from previous cluster
+  command: docker volume inspect ceph_mon_config
+  register: volume_exists
   changed_when: False
   failed_when: False
   always_run: True
+
+- name: Checking if monmap exists in previous cluster
+  command: docker run --rm -v ceph_mon_config:/etc/ceph {{ ceph_mon_image_full }} stat /etc/ceph/ceph.monmap
+  register: monmap_exists
+  changed_when: False
+  failed_when: False
+  when: volume_exists.rc == 0
 
 - name: Writing hostname of host with existing cluster files to temp file
   local_action: copy content={{ ansible_hostname }} dest=/tmp/kolla_ceph_cluster mode=0600
   changed_when: False
   always_run: True
-  when: exists.rc == 0
+  when: volume_exists.rc == 0 and monmap_exists.rc == 0
 
 - name: Registering host from temp file
   set_fact:
