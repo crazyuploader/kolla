@@ -12,10 +12,11 @@
 
 import fixtures
 import mock
+import os
+import tempfile
 
 from kolla.cmd import build
 from kolla.tests import base
-
 
 FAKE_IMAGE = {
     'name': 'image-base',
@@ -46,3 +47,39 @@ class WorkerThreadTest(base.TestCase):
         mock_client().build.assert_called_once_with(
             path=FAKE_IMAGE['path'], tag=FAKE_IMAGE['fullname'],
             nocache=False, rm=True, pull=True, forcerm=True)
+
+
+class KollaWorker(base.TestCase):
+
+    def setUp(self):
+        super(KollaWorker, self).setUp()
+
+    def test_build_image_list_adds_plugins(self):
+        fake_config = os.path.join(tempfile.tempdir, 'kolla-build.conf')
+        with open(fake_config, 'w') as f:
+            f.write("""[DEFAULT]
+install_type = source
+
+[neutron-server-plugin-networking-arista]
+reference = master
+location = https://github.com/openstack/networking-arista
+type = git
+            """)
+        self.conf(['--config-file', fake_config])
+
+        fake_dockerfile = os.path.join(tempfile.tempdir, 'neutron-server',
+                                       'Dockerfile')
+        os.makedirs(os.path.dirname(fake_dockerfile))
+        with open(fake_dockerfile, 'w') as f:
+            f.write('FROM oraclelinux\n')
+
+        kolla = build.KollaWorker(self.conf)
+        kolla.docker_build_paths = [os.path.dirname(fake_dockerfile)]
+        kolla.build_image_list()
+        expected_plugin = {
+            'name': 'neutron-server-plugin-networking-arista',
+            'reference': 'master',
+            'source': 'https://github.com/openstack/networking-arista',
+            'type': 'git'
+        }
+        self.assertEqual(kolla.images[0]['plugins'][0], expected_plugin)
