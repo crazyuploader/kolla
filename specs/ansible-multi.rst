@@ -154,8 +154,8 @@ The following bindmounts would be applied to the container in the above example
 for different CONFIG_STRATEGY values:
 
     CONFIG_INSIDE - no bind mount
-    CONFIG_OUTSIDE_COPY_ONCE - {{ HOST_CONFIG_DIR }}/keystone:/opt/kolla/configs/keystone:ro
-    CONFIG_OUTSIDE_COPY_ALWAYS - {{ HOST_CONFIG_DIR }}/keystone:/opt/kolla/configs/keystone:ro
+    CONFIG_OUTSIDE_COPY_ONCE - {{ HOST_CONFIG_DIR }}/keystone:/var/lib/kolla/config_files:ro
+    CONFIG_OUTSIDE_COPY_ALWAYS - {{ HOST_CONFIG_DIR }}/keystone:/var/lib/kolla/config_files:ro
 
 {{ HOST_CONFIG_DIR }} would be an Ansible variable with the default of
 /opt/kolla/configs. This same pattern will be used for most containers, unless
