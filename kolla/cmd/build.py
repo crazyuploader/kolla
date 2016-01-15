@@ -123,6 +123,7 @@ class WorkerThread(Thread):
         self.push_queue = push_queue
         self.nocache = not conf.cache or conf.no_cache
         self.forcerm = not conf.keep
+        self.buildargs = conf.build_arg
         self.dc = docker_client()
         super(WorkerThread, self).__init__()
 
@@ -256,12 +257,29 @@ class WorkerThread(Thread):
         pull = True if image['parent'] is None else False
 
         image['logs'] = str()
-        for response in self.dc.build(path=image['path'],
-                                      tag=image['fullname'],
-                                      nocache=self.nocache,
-                                      rm=True,
-                                      pull=pull,
-                                      forcerm=self.forcerm):
+
+        args = {
+            'path': image['path'],
+            'tag': image['fullname'],
+            'nocache': self.nocache,
+            'rm': True,
+            'pull': pull,
+            'forcerm': self.forcerm,
+        }
+
+        # if we have client > 1.6.0 we can pass --build-arg to it
+        if self.buildargs:
+            if docker.utils.compare_version(docker.__version__, '1.6.0') != 1:
+                args['buildargs'] = {}
+                for arg in self.buildargs:
+                    name, value = arg.split('=')
+                    args['buildargs'][name] = value
+            else:
+                LOG.error('Cannot handle build args yet, update docker-py')
+                image['status'] = "error"
+                return
+
+        for response in self.dc.build(**args):
             stream = json.loads(response.decode('utf-8'))
 
             if 'stream' in stream:

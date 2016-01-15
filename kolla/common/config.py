@@ -63,6 +63,9 @@ _CLI_OPTS = [
     cfg.BoolOpt('debug', short='d', default=False,
                 deprecated_group='kolla-build',
                 help='Turn on debugging log level'),
+    cfg.MultiOpt('build-arg', types.String(), short='a',
+               deprecated_group='kolla-build',
+               help=('Build time environment variable, e.g. http_proxy')),
     cfg.StrOpt('include-header', short='i',
                deprecated_group='kolla-build',
                help=('Path to custom file to be added at '
