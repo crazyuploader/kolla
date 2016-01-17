@@ -11,7 +11,8 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     partprobe || true
 
     # We look up the appropriate device path with partition.
-    OSD_PARTITION=$(ls "${OSD_DEV}"* | egrep "${OSD_DEV}p?1")
+    OSD_DEVICE_NAME=$(lsblk -no KNAME "${OSD_DEV}" | egrep "p?1")
+    OSD_PARTITION="/dev/${OSD_DEVICE_NAME}"
     JOURNAL_PARTITION="${OSD_PARTITION%?}2"
 
     OSD_ID=$(ceph osd create)
