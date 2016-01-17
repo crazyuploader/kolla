@@ -1,6 +1,6 @@
 ---
 - name: Fetching Ceph keyrings
-  command: docker exec ceph_mon fetch_ceph_keys.py
+  command: docker exec bootstrap_ceph_mon fetch_ceph_keys.py
   register: ceph_files_json
   changed_when: "{{ (ceph_files_json.stdout | from_json).changed }}"
   failed_when: "{{ (ceph_files_json.stdout | from_json).failed }}"
