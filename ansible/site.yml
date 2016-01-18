@@ -87,9 +87,9 @@
         when: enable_nova | bool }
 
 - hosts:
+    - neutron-server
     - compute
     - neutron-agents
-    - neutron-server
     - rabbitmq
   roles:
     - { role: neutron,
