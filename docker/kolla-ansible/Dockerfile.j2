@@ -11,6 +11,7 @@ RUN yum -y install \
         openssl-devel \
         python-devel \
         openssh-clients \
+    && yum -y remove python-six \
     && yum clean all
 
 RUN pip install -U pip wheel
