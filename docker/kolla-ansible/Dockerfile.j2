@@ -15,6 +15,10 @@ RUN yum -y install \
 
 RUN pip install -U pip wheel
 
+    {% if install_type == 'binary' %}
+RUN yum -y remove python-six
+    {% endif %}
+
 {% endif %}
 
 RUN pip --no-cache-dir install \
