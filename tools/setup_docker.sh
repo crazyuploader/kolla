@@ -7,7 +7,7 @@
 
 set -xu
 
-DOCKER_MIN_VERSION=1.6.0
+DOCKER_MIN_VERSION=1.9.0
 
 function check_prerequisites {
     if [[ $EUID -ne 0 ]]; then
