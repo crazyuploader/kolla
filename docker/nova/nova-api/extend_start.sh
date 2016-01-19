@@ -6,3 +6,8 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     nova-manage db sync
     exit 0
 fi
+
+# FIXME: the code in nova-base/Dockerfile.j2 that creates the /var/log/nova
+# directory in the image is to be removed
+mkdir -p /var/log/nova
+chmod 755 /var/log/nova
