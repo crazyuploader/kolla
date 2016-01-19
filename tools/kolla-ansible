@@ -31,6 +31,7 @@ Options:
     --inventory, -i <inventory_path> Specify path to ansible inventory file
     --playbook, -p <playbook_path>   Specify path to ansible playbook file
     --help, -h                       Show this usage information
+    --tags, -t <tags>                Only run plays and tasks tagged with these values
 
 Commands:
     deploy       Deploy and start all kolla containers
@@ -39,13 +40,14 @@ Commands:
 EOF
 }
 
-ARGS=$(getopt -o hi:p: -l help,inventory:,playbook: --name "$0" -- "$@") || { usage >&2; exit 2; }
+ARGS=$(getopt -o hi:p:t: -l help,inventory:,playbook:tags --name "$0" -- "$@") || { usage >&2; exit 2; }
 eval set -- "$ARGS"
 
 find_base_dir
 
 INVENTORY="${BASEDIR}/ansible/inventory/all-in-one"
 PLAYBOOK="${BASEDIR}/ansible/site.yml"
+ANSIBLE_OPTS=""
 
 while [ "$#" -gt 0 ]; do
     case "$1" in
@@ -57,6 +59,10 @@ while [ "$#" -gt 0 ]; do
 
     (--playbook|-p)
             PLAYBOOK="$2"
+            shift 2
+            ;;
+    (--tags|-t)
+            ANSIBLE_OPTS="$ANSIBLE_OPTS --tags $2"
             shift 2
             ;;
 
@@ -82,20 +88,20 @@ case "$1" in
 
 (deploy)
         ACTION="Deploying Playbooks"
-        CMD="ansible-playbook -i $INVENTORY -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml $PLAYBOOK -e action=deploy"
+        CMD="ansible-playbook $ANSIBLE_OPTS -i $INVENTORY -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml $PLAYBOOK -e action=deploy"
         ;;
 (post-deploy)
         ACTION="Post-Deploying Playbooks"
         PLAYBOOK="${BASEDIR}/ansible/post-deploy.yml"
-        CMD="ansible-playbook -i $INVENTORY -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml $PLAYBOOK"
+        CMD="ansible-playbook $ANSIBLE_OPTS -i $INVENTORY -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml $PLAYBOOK"
         ;;
 (pull)
         ACTION="Pulling Docker images"
-        CMD="ansible-playbook -i $INVENTORY -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml $PLAYBOOK -e action=pull"
+        CMD="ansible-playbook $ANSIBLE_OPTS -i $INVENTORY -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml $PLAYBOOK -e action=pull"
         ;;
 (upgrade)
         ACTION="Upgrading OpenStack Environment"
-        CMD="ansible-playbook -i $INVENTORY -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml $PLAYBOOK -e action=upgrade"
+        CMD="ansible-playbook $ANSIBLE_OPTS -i $INVENTORY -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml $PLAYBOOK -e action=upgrade"
         ;;
 
 (*)     usage
