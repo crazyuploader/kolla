@@ -1,15 +1,14 @@
 ---
-- name: Starting rsyslog container
+- name: Starting heka container
   kolla_docker:
     action: "start_container"
     common_options: "{{ docker_common_options }}"
-    image: "{{ rsyslog_image_full }}"
-    name: "rsyslog"
-    privileged: True
+    image: "{{ heka_image_full }}"
+    name: "heka"
     volumes:
-      - "{{ node_config_directory }}/rsyslog/:{{ container_config_directory }}/:ro"
-      - "/var/lib/kolla/dev:/dev"
-      - "rsyslog:/var/log"
+      - "{{ node_config_directory }}/heka/:{{ container_config_directory }}/:ro"
+      - "log:/var/log"
+      - "/var/lib/kolla/dev:/mnt-dev"
 
 - name: Starting kolla-ansible container
   kolla_docker:
