@@ -1,0 +1,33 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if install_type == 'binary' %}
+    {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN yum -y install https://github.com/mozilla-services/heka/releases/download/v0.10.0/heka-0_10_0-linux-amd64.rpm
+
+    {% elif base_distro in ['ubuntu'] %}
+
+# FIXME
+
+    {% endif %}
+{% endif %}
+
+COPY plugins/decoders/openstack_log.lua /usr/share/heka/lua_decoders/
+COPY plugins/common/lma_utils.lua /usr/share/heka/lua_modules/
+COPY plugins/common/patterns.lua /usr/share/heka/lua_modules/
+COPY plugins/common/table_utils.lua /usr/share/heka/lua_modules/
+
+COPY heka_sudoers /etc/sudoers.d/heka_sudoers
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+RUN useradd -g kolla heka \
+    && chmod 755 /usr/local/bin/kolla_extend_start \
+    && chown -R heka: /usr/share/heka \
+    && mkdir -p /var/cache/hekad \
+    && chown -R heka: /var/cache/hekad
+
+
+{{ include_footer }}
+
+USER heka
