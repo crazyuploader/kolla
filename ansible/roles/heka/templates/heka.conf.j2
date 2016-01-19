@@ -1,0 +1,11 @@
+[hekad]
+maxprocs = 8
+
+[openstack_log_decoder]
+type = "SandboxDecoder"
+filename = "lua_decoders/openstack_log.lua"
+
+[docker_log_input]
+type = "DockerLogInput"
+endpoint = "unix:///var/run/docker.sock"
+decoder = "openstack_log_decoder"
