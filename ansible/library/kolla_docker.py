@@ -422,7 +422,7 @@ class DockerWorker(object):
             'image': self.params.get('image'),
             'name': self.params.get('name'),
             'volumes': volumes,
-            'tty': True
+            'tty': False
         }
 
     def create_container(self):
