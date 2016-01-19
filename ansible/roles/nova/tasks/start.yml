@@ -25,7 +25,8 @@
     volumes:
       - "{{ node_config_directory }}/nova-api/:{{ container_config_directory }}/:ro"
       - "/lib/modules:/lib/modules:ro"
-      - "/var/lib/kolla/dev/log:/dev/log"
+    volumes_from:
+      - "heka_data"
   when: inventory_hostname in groups['nova-api']
 
 - name: Starting nova-conductor container

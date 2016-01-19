@@ -1,0 +1,12 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+RUN useradd -g kolla heka
+
+RUN rm -rf /var/log/* \
+    && chown heka:kolla /var/log \
+    && chmod 775 /var/log
+
+CMD ["/bin/sleep", "infinity"]
+
+{{ include_footer }}

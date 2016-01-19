@@ -1,0 +1,22 @@
+[hekad]
+maxprocs = 8
+
+[openstack_log_decoder]
+type = "SandboxDecoder"
+filename = "lua_decoders/openstack_log.lua"
+
+[logstreamer_input]
+type = "LogstreamerInput"
+decoder = "openstack_log_decoder"
+log_directory = "/var/log/nova"
+file_match = 'nova-api\.log'
+differentiator = ["nova_nova-api"]
+
+[payload_encoder]
+type = "PayloadEncoder"
+append_newlines = false
+
+[log_output]
+type = "LogOutput"
+message_matcher = "TRUE"
+encoder = "payload_encoder"

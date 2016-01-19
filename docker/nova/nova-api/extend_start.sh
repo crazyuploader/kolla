@@ -6,3 +6,7 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     nova-manage db sync
     exit 0
 fi
+
+mkdir -p /var/log/nova
+chown nova:kolla /var/log/nova
+chmod 775 /var/log/nova
