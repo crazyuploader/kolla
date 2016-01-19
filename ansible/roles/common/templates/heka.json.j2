@@ -1,0 +1,11 @@
+{
+    "command": "/usr/bin/hekad -config=/etc/heka/heka.conf",
+    "config_files": [
+        {
+            "source": "{{ container_config_directory }}/heka.conf",
+            "dest": "/etc/heka/heka.conf",
+            "owner": "root",
+            "perm": "0664"
+        }
+    ]
+}
