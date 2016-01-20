@@ -42,6 +42,8 @@ function setup_config {
     tox -e genconfig
     # Copy configs
     sudo cp -a etc/kolla /etc/
+    # create vault password file
+    sudo echo "password" > /root/.vault_pass.txt
 }
 
 function detect_distro {
