@@ -40,6 +40,17 @@ Commands:
 EOF
 }
 
+function encrypt_pass_file {
+
+    [[ -f $VAULT_PASS_FILE ]] || {
+        echo "Please create the password file $VAULT_PASS_FILE with your encrypt"\
+             "password in and make sure it is not readable by others!"
+        exit 1
+    }
+
+    ansible-vault encrypt --vault-password-file=$VAULT_PASS_FILE /etc/kolla/passwords.yml
+}
+
 ARGS=$(getopt -o hi:p: -l help,inventory:,playbook: --name "$0" -- "$@") || { usage >&2; exit 2; }
 eval set -- "$ARGS"
 
@@ -47,6 +58,7 @@ find_base_dir
 
 INVENTORY="${BASEDIR}/ansible/inventory/all-in-one"
 PLAYBOOK="${BASEDIR}/ansible/site.yml"
+VAULT_PASS_FILE=~/.vault_pass.txt
 
 while [ "$#" -gt 0 ]; do
     case "$1" in
@@ -80,6 +92,7 @@ esac
 done
 
 EXTRA_OPTS="-e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml"
+EXTRA_OPTS="$EXTRA_OPTS --vault-password-file=$VAULT_PASS_FILE"
 
 case "$1" in
 
@@ -110,4 +123,5 @@ case "$1" in
 esac
 
 CMD="ansible-playbook -i $INVENTORY $EXTRA_OPTS $PLAYBOOK"
+encrypt_pass_file
 process_cmd
