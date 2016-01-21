@@ -56,6 +56,10 @@ RUN ln -s neutron-base-source/* neutron \
     && mv /etc/neutron/neutron/ /etc/neutron/plugins/ \
     && chown -R neutron: /etc/neutron /usr/share/neutron /var/log/neutron /home/neutron
 
+COPY neutron_sudoers /etc/sudoers.d/neutron_sudoers
+RUN chmod 750 /etc/sudoers.d \
+    && chmod 440 /etc/sudoers.d/neutron_sudoers
+
 {% endif %}
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
