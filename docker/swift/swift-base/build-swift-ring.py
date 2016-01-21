@@ -19,6 +19,7 @@ This script is a simple wrapper used to create and rebalance Swift ring files.
 """
 
 import argparse
+from six.moves import xrange
 import subprocess
 import sys
 
