@@ -69,7 +69,13 @@ the Docker configuration needs to be modified. See
 
 The build script reads its configuration from ``/etc/kolla/kolla-build.conf``
 or ``etc/kolla/kolla-build.conf``. This is where to change the default
-settings.
+settings. While we now change to use oslo-config-generator to generate the
+``etc/kolla/kolla-build.conf`` automatically, you can generate the
+``etc/kolla/kolla-build.conf`` by the following command:
+
+::
+
+    tox -e genconfig
 
 
 Build OpenStack from Source
