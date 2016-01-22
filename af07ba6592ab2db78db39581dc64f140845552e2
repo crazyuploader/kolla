@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a68dd71_d8e3e7a2",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 14027
+      },
+      "writtenOn": "2016-01-22T17:35:21Z",
+      "side": 1,
+      "message": "See the gate results:\n\nhttp://logs.openstack.org/14/267714/5/check/gate-kolla-dsvm-deploy-centos-binary/63b80bf/console.html\n\nThe gate doesn\u0027t build elasticsearch image (because it\u0027s not present in the \"gate\" profile), but you require the deployment of it by this line.\n\nIf you want to deploy ELK in the gate, please add \"elasticsearch\" here: https://github.com/openstack/kolla/blob/master/kolla/common/config.py#L47-L53\n\nIf you don\u0027t want to do any things in the gate, just set this line to \"no\". ;)",
+      "revId": "af07ba6592ab2db78db39581dc64f140845552e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
