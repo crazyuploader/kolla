@@ -25,9 +25,9 @@ import sys
 
 def setup_args():
     parser = argparse.ArgumentParser()
-    parser.add_argument("-f", "--ring-file",
+    parser.add_argument("-f", "--builder-file",
                         required=True,
-                        help="Path to ring file")
+                        help="Path to ring builder file")
     parser.add_argument("-p", "--part-power",
                         required=True,
                         help="Part power")
@@ -68,7 +68,7 @@ def run(args):
         sys.exit(1)
 
     run_cmd(['swift-ring-builder',
-             args.ring_file,
+             args.builder_file,
              'create',
              args.part_power,
              args.num_replicas,
@@ -76,12 +76,12 @@ def run(args):
 
     for i in xrange(len(hosts)):
         run_cmd(['swift-ring-builder',
-                 args.ring_file,
+                 args.builder_file,
                  'add',
                  'z{}-{}/{}'.format(zones[i], hosts[i], devices[i]),
                  weights[i]])
 
-    run_cmd(['swift-ring-builder', args.ring_file, 'rebalance'])
+    run_cmd(['swift-ring-builder', args.builder_file, 'rebalance'])
 
 
 def main():
