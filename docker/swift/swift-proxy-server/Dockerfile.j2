@@ -8,6 +8,10 @@ RUN yum -y install openstack-swift-proxy \
     && yum clean all
 
     {% endif %}
+{% elif install_type == 'source' %}
+
+RUN /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt keystonemiddleware
+
 {% endif %}
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
