@@ -121,7 +121,7 @@ export OS_AUTH_URL="http://${SUPPORT_NODE}:35357/v3"
 export OS_USERNAME=admin
 export OS_PASSWORD=password
 export OS_TENANT_NAME=admin
-export OS_VOLUME_API_VERSION=3
+export OS_IDENTITY_API_VERSION=3
 export OS_USER_DOMAIN_ID=default
 EOF
     chown vagrant: ~vagrant/openrc
