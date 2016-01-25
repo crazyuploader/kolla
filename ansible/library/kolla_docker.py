@@ -352,7 +352,8 @@ class DockerWorker(object):
                     return
                 else:
                     self.module.fail_json(
-                        msg="Invalid status returned from pull",
+                        msg="Invalid status returned from pull (status: %s)" %
+                            status.get('status'),
                         changed=True,
                         failed=True
                     )
