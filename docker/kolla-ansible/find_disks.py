@@ -20,16 +20,28 @@
 DOCUMENTATION = '''
 ---
 module: find_disks
-short_description: Return list of devices containing a specfied label
+short_description: Return list of devices containing a specfied name or label
 description:
-     - This will return a list of all devices with a GPT partition label with
-       the name specified.
+     - This will return a list of all devices with either GPT partition name
+       or filesystem label of the name specified.
 options:
+  fs_label:
+    description:
+      - Label name of filesystem
+    required: False
+    type: str
+  match_mode:
+    description:
+      - Label match mode, either strict or prefix
+    default: 'strict'
+    required: False
+    choices: [ "strict", "prefix" ]
+    type: str
   partition_name:
     description:
       - Partition name
-    required: True
-    type: bool
+    required: False
+    type: str
 author: Sam Yaple
 '''
 
@@ -37,9 +49,23 @@ EXAMPLES = '''
 - hosts: ceph-osd
   tasks:
     - name: Return all valid formated devices with the name KOLLA_CEPH_OSD
-      ceph_osd_list:
+      find_disks:
           partition_name: 'KOLLA_CEPH_OSD'
       register: osds
+
+- hosts: swift-object-server
+  tasks:
+    - name: Return all valid devices with the name KOLLA_SWIFT
+      find_disks:
+          fs_label: 'KOLLA_SWIFT'
+      register: swift_disks
+
+- hosts: swift-object-server
+  tasks:
+    - name: Return all valid devices with wildcard name 'swift_d*'
+      find_disks:
+          fs_label: 'swift_d' match_mode: 'prefix'
+      register: swift_disks
 '''
 
 import json
@@ -48,21 +74,51 @@ import pyudev
 
 def main():
     argument_spec = dict(
-        partition_name=dict(required=True, type='str')
+        fs_label=dict(required=False, type='str'),
+        match_mode=dict(required=False, choices=['strict', 'prefix'],
+                        default='strict'),
+        partition_name=dict(required=False, type='str')
     )
     module = AnsibleModule(argument_spec)
-    partition_name = module.params.get('partition_name')
+    if module.params.get('partition_name'):
+        dev_type = 'partition'
+        pattern = module.params.get('partition_name')
+    elif module.params.get('fs_label'):
+        dev_type = 'disk'
+        pattern = module.params.get('fs_label')
+    else:
+        module.fail_json(msg='could not find neither "partition_name" '
+                             'nor "fs_label" in argument')
+
+    match_mode = module.params.get('match_mode')
+
+    def is_dev_label_matched(dev, pattern):
+        if dev_type == 'partition':
+            dev_label = dev.get('ID_PART_ENTRY_NAME', '')
+        else:
+            dev_label = dev.get('ID_FS_LABEL', '')
+
+        if match_mode == 'strict':
+            return dev_label == pattern
+        elif match_mode == 'prefix':
+            return dev_label.startswith(pattern)
+        else:
+            return False
 
     try:
         ret = list()
         ct = pyudev.Context()
-        for dev in ct.list_devices(subsystem='block', DEVTYPE='partition'):
-            if dev.get('ID_PART_ENTRY_NAME') == partition_name:
-                fs_uuid = dev.get('ID_FS_UUID')
-                if not fs_uuid:
-                    fs_uuid = ''
-                dev_parent = dev.find_parent('block').device_node
-                ret.append({'device': dev_parent, 'fs_uuid': fs_uuid})
+        for dev in ct.list_devices(subsystem='block', DEVTYPE=dev_type):
+            if is_dev_label_matched(dev, pattern):
+                fs_uuid = dev.get('ID_FS_UUID', '')
+                fs_label = dev.get('ID_FS_LABEL', '')
+                if dev_type == 'partition':
+                    device_node = dev.find_parent('block').device_node
+                else:
+                    device_node = dev.device_node
+                ret.append({'device': device_node,
+                            'fs_uuid': fs_uuid,
+                            'fs_label': fs_label})
         module.exit_json(disks=json.dumps(ret))
     except Exception as e:
         module.exit_json(failed=True, msg=repr(e))
