@@ -47,7 +47,7 @@
       DB_PID_FILE: "/var/lib/mysql/{{ hostvars[inventory_hostname]['ansible_hostname'] }}-galera.pid"
       DB_MAX_TIMEOUT: "{{ database_max_timeout }}"
     image: "{{ mariadb_image_full }}"
-    name: "mariadb"
+    name: "bootstrap_mariadb"
     restart_policy: "never"
     volumes:
       - "{{ node_config_directory }}/mariadb/:{{ container_config_directory }}/:ro"
@@ -55,10 +55,19 @@
   when: delegate_host == 'None' and inventory_hostname == groups['mariadb'][0]
 
 - name: Waiting for MariaDB service to be ready
-  command: "docker exec mariadb ls /var/lib/mysql/{{ hostvars[inventory_hostname]['ansible_hostname'] }}-galera.pid /var/lib/mysql/cluster.exists"
+  command: "docker exec bootstrap_mariadb ls /var/lib/mysql/{{ hostvars[inventory_hostname]['ansible_hostname'] }}-galera.pid /var/lib/mysql/cluster.exists"
   register: bootstrap_result
   when: delegate_host == 'None' and inventory_hostname == groups['mariadb'][0]
   until: bootstrap_result|success
   changed_when: False
   retries: 6
   delay: 10
+
+- name: Remove the MariaDB bootstrap container
+  kolla_docker:
+    action: "remove_container"
+    name: "bootstrap_mariadb"
+  when:
+    - bootstrap_result|success
+    - delegate_host == 'None'
+    - inventory_hostname == groups['mariadb'][0]
