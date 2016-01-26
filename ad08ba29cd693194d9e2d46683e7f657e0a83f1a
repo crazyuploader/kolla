@@ -135,6 +135,108 @@
       "revId": "ad08ba29cd693194d9e2d46683e7f657e0a83f1a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a68dd71_60814f4d",
+        "filename": "ansible/roles/manila/templates/manila.conf.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-26T20:12:02Z",
+      "side": 1,
+      "message": "I have not been through this whole file in detail, but it needs work.\n\n[default] section should be listed at the top.\n[keystone_authtoken] section should be at bottom or near bottom (follow what nova has for structure)\n\nAll options specifying default values should be removed",
+      "revId": "ad08ba29cd693194d9e2d46683e7f657e0a83f1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a68dd71_207b577d",
+        "filename": "ansible/roles/manila/templates/manila.conf.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-26T20:12:02Z",
+      "side": 1,
+      "message": "lowercase",
+      "revId": "ad08ba29cd693194d9e2d46683e7f657e0a83f1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a68dd71_8051e310",
+        "filename": "ansible/roles/manila/templates/manila.conf.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-26T20:12:02Z",
+      "side": 1,
+      "message": "/var/lib/manila/tmp",
+      "revId": "ad08ba29cd693194d9e2d46683e7f657e0a83f1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a68dd71_60e86f17",
+        "filename": "ansible/roles/manila/templates/manila.conf.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-26T20:12:02Z",
+      "side": 1,
+      "message": "remove logging options (we do consistent logging in Kolla so if you want these logging changes lets get them applied globally)",
+      "revId": "ad08ba29cd693194d9e2d46683e7f657e0a83f1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a68dd71_a0e66742",
+        "filename": "ansible/roles/manila/templates/manila.conf.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-26T20:12:02Z",
+      "side": 1,
+      "message": "this should be in its own oslo_messaging section, view other confs as reference",
+      "revId": "ad08ba29cd693194d9e2d46683e7f657e0a83f1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a68dd71_20403707",
+        "filename": "ansible/roles/manila/templates/manila.conf.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-26T20:12:02Z",
+      "side": 1,
+      "message": "configparser does not distinguish between DEFAULT and default and these sectiosn will get merged, name it something else",
+      "revId": "ad08ba29cd693194d9e2d46683e7f657e0a83f1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
