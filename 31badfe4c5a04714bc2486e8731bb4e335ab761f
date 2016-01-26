@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9a68dd71_96760905",
+        "filename": "ansible/roles/ceph/tasks/bootstrap_osds.yml",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-26T22:54:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a68dd71_22391f42",
+      "revId": "31badfe4c5a04714bc2486e8731bb4e335ab761f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a68dd71_a2450fb4",
         "filename": "ansible/roles/ceph/tasks/start_osds.yml",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "9a68dd71_1659b98e",
+        "filename": "ansible/roles/ceph/tasks/start_osds.yml",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-26T22:54:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a68dd71_a2450fb4",
+      "revId": "31badfe4c5a04714bc2486e8731bb4e335ab761f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a68dd71_8276cb04",
         "filename": "docker/kolla-ansible/find_disks.py",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2016-01-26T19:31:14Z",
       "side": 1,
       "message": "please use an alias not a second param if we even need to add label_name, which I am not sure we do",
+      "revId": "31badfe4c5a04714bc2486e8731bb4e335ab761f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a68dd71_b151d7da",
+        "filename": "docker/kolla-ansible/find_disks.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-26T22:54:40Z",
+      "side": 1,
+      "message": "I\u0027m not sure which alias you wanna make it to, is it partition_name alias to label_name? They\u0027re not actually alias to each other, but rather different entities.\n\nThe idea here for this change, is about making find_disks module able to detect filesystem label in addition to partition name.\n\nI get your point in the other patch that partitioned disk is the best practice to do. But still for the case Kolla taking over an existing Swift deployment, all the disks could already holding data but don\u0027t have partition table in place from the beginning.\n\nThe feature here in find_disks is about to give deployer a choice.",
+      "parentUuid": "9a68dd71_8276cb04",
       "revId": "31badfe4c5a04714bc2486e8731bb4e335ab761f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
