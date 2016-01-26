@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "9a68dd71_78981f6b",
+        "filename": "ansible/roles/swift/defaults/main.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-26T23:19:09Z",
+      "side": 1,
+      "message": "I understand. Combing your other comments, I\u0027m thinking about making partitioned disk the default setting, but still exposing detection logic here so that deployer can choose.\n\nEven you mentioned that, for Kolla taking over existing non-Kolla deployement case, one can rename each disk / partition so that Kolla can detect. But for existing deployment using entire disk (no partition table), I don\u0027t know if there is a safe way to do without risking losing data.",
+      "parentUuid": "9a68dd71_82c32b38",
+      "revId": "87e4c7c852aceb6289c7b2fe836ebdca69fde094",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a68dd71_b3e33605",
         "filename": "ansible/roles/swift/tasks/start.yml",
         "patchSetId": 1
@@ -190,6 +208,24 @@
       "side": 1,
       "message": "\u003e Using entire disk without partition table is nothing wrong,\n\nActually it is a problem. I\u0027ll give you an example. There was a bug in a Dell bios for the R710\u0027s that would prevent the node from starting up if the raw disk was used without a partition and the disk was greater than 2TB.\n\nBest practice for disks is to use a partition, even if it is a single partition. This includes when doing something like setting up LVM [1] and the like.\n\nI am strongly against ever using the raw disk over a partition. It is bad practice.\n\n[1] http://www.tldp.org/HOWTO/LVM-HOWTO/initdisks.html",
       "parentUuid": "9a68dd71_2c483687",
+      "revId": "87e4c7c852aceb6289c7b2fe836ebdca69fde094",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a68dd71_5ba0b590",
+        "filename": "doc/swift-guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-26T23:19:09Z",
+      "side": 1,
+      "message": "I researched a little bit, seems the main difference is for management purpose. I can update it to use partition, but for Kolla taking over existing deployment without partition table case, I still wanna make detection logic configurable",
+      "parentUuid": "9a68dd71_22e11fff",
       "revId": "87e4c7c852aceb6289c7b2fe836ebdca69fde094",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
