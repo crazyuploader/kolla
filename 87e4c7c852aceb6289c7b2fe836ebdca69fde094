@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9a68dd71_0c59b28e",
+        "filename": "ansible/roles/swift/defaults/main.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-26T18:58:11Z",
+      "side": 1,
+      "message": "It\u0027s about giving deployer an option. Or... even in a rare case, say if I wanna use Kolla to take over my existing Swift cluster (existing disks filled with data), I wanna disk detection to be customizable.",
+      "parentUuid": "9a68dd71_73edbeee",
+      "revId": "87e4c7c852aceb6289c7b2fe836ebdca69fde094",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a68dd71_b3e33605",
         "filename": "ansible/roles/swift/tasks/start.yml",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-01-26T14:02:54Z",
       "side": 1,
       "message": "please split this to multiline",
+      "revId": "87e4c7c852aceb6289c7b2fe836ebdca69fde094",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a68dd71_2cd596b8",
+        "filename": "ansible/roles/swift/tasks/start.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-26T18:58:11Z",
+      "side": 1,
+      "message": "Simply followed the pattern in ceph playbooks, will update",
+      "parentUuid": "9a68dd71_b3e33605",
       "revId": "87e4c7c852aceb6289c7b2fe836ebdca69fde094",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9a68dd71_8ce4c2ac",
+        "filename": "ansible/roles/swift/tasks/start.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-26T18:58:11Z",
+      "side": 1,
+      "message": "sure, will do",
+      "parentUuid": "9a68dd71_53f0bac9",
+      "revId": "87e4c7c852aceb6289c7b2fe836ebdca69fde094",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a68dd71_13b9e2ec",
         "filename": "doc/swift-guide.rst",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2016-01-26T14:02:54Z",
       "side": 1,
       "message": "This is encouraging using the raw disk rather than a partition. This is not ok. There absolutely should be a partition on the disk, even if its a single one. And as such I would prefer we follow the ceph model of naming the Partition KOLLA_SWIFT",
+      "revId": "87e4c7c852aceb6289c7b2fe836ebdca69fde094",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a68dd71_2c483687",
+        "filename": "doc/swift-guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-26T18:58:11Z",
+      "side": 1,
+      "message": "Multiple partition is only useful for demo setup, in production it\u0027s doing no good to spread swift data across multiple partitions. Once disk dies, the whole disk dies.\n\nUsing entire disk without partition table is nothing wrong, it is even true for commercial Swift deployment like SwiftStack. It is also the case in our production Swift deployment.\n\nSo yes, I\u0027d like to encourage using the raw disk rather than partition.",
+      "parentUuid": "9a68dd71_13b9e2ec",
       "revId": "87e4c7c852aceb6289c7b2fe836ebdca69fde094",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
