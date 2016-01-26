@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9a68dd71_82c32b38",
+        "filename": "ansible/roles/swift/defaults/main.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-26T19:28:26Z",
+      "side": 1,
+      "message": "Well actually thats the exact scenario I am talking about. I _dont_ want the disk detection to pick up things in your existing environment. Thats the reason we for the ceph stuff ot be named KOLLA_CEPH_OSD. You can convert an existing ceph install (I have done this) but you must manually rename each OSD.\n\nThat same method should be used for Swift. We do not want to accidentally pick anything up.",
+      "parentUuid": "9a68dd71_0c59b28e",
+      "revId": "87e4c7c852aceb6289c7b2fe836ebdca69fde094",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a68dd71_b3e33605",
         "filename": "ansible/roles/swift/tasks/start.yml",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Simply followed the pattern in ceph playbooks, will update",
       "parentUuid": "9a68dd71_b3e33605",
+      "revId": "87e4c7c852aceb6289c7b2fe836ebdca69fde094",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a68dd71_42b9b3eb",
+        "filename": "ansible/roles/swift/tasks/start.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-26T19:28:26Z",
+      "side": 1,
+      "message": "yea we have been slowly updating the playbooks with the new pattern when we modify them, check the bootstrap.ymls from the other services.",
+      "parentUuid": "9a68dd71_2cd596b8",
       "revId": "87e4c7c852aceb6289c7b2fe836ebdca69fde094",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -136,6 +172,24 @@
       "side": 1,
       "message": "Multiple partition is only useful for demo setup, in production it\u0027s doing no good to spread swift data across multiple partitions. Once disk dies, the whole disk dies.\n\nUsing entire disk without partition table is nothing wrong, it is even true for commercial Swift deployment like SwiftStack. It is also the case in our production Swift deployment.\n\nSo yes, I\u0027d like to encourage using the raw disk rather than partition.",
       "parentUuid": "9a68dd71_13b9e2ec",
+      "revId": "87e4c7c852aceb6289c7b2fe836ebdca69fde094",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a68dd71_22e11fff",
+        "filename": "doc/swift-guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-26T19:28:26Z",
+      "side": 1,
+      "message": "\u003e Using entire disk without partition table is nothing wrong,\n\nActually it is a problem. I\u0027ll give you an example. There was a bug in a Dell bios for the R710\u0027s that would prevent the node from starting up if the raw disk was used without a partition and the disk was greater than 2TB.\n\nBest practice for disks is to use a partition, even if it is a single partition. This includes when doing something like setting up LVM [1] and the like.\n\nI am strongly against ever using the raw disk over a partition. It is bad practice.\n\n[1] http://www.tldp.org/HOWTO/LVM-HOWTO/initdisks.html",
+      "parentUuid": "9a68dd71_2c483687",
       "revId": "87e4c7c852aceb6289c7b2fe836ebdca69fde094",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
