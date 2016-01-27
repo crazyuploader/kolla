@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9a68dd71_be1c3a78",
+        "filename": "docker/kolla-ansible/find_disks.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-27T17:33:26Z",
+      "side": 1,
+      "message": "Yep, sounds good.",
+      "parentUuid": "9a68dd71_49c78f45",
+      "revId": "da2cebb88eaaeaf0eba7fdd7d7fdb842c3b4b9d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a68dd71_e9c3e336",
         "filename": "docker/kolla-ansible/find_disks.py",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2016-01-27T00:23:37Z",
       "side": 1,
       "message": "remove this param",
+      "revId": "da2cebb88eaaeaf0eba7fdd7d7fdb842c3b4b9d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a68dd71_815b1b2e",
+        "filename": "docker/kolla-ansible/find_disks.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-27T17:33:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a68dd71_e9c3e336",
       "revId": "da2cebb88eaaeaf0eba7fdd7d7fdb842c3b4b9d2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9a68dd71_21410f3a",
+        "filename": "docker/kolla-ansible/find_disks.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-27T17:33:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a68dd71_09c1972e",
+      "revId": "da2cebb88eaaeaf0eba7fdd7d7fdb842c3b4b9d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a68dd71_293fbb26",
         "filename": "docker/kolla-ansible/find_disks.py",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "7a5de9d1_9ba72e4f",
+        "filename": "docker/kolla-ansible/find_disks.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-27T17:33:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a68dd71_293fbb26",
+      "revId": "da2cebb88eaaeaf0eba7fdd7d7fdb842c3b4b9d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a68dd71_e9da0317",
         "filename": "docker/kolla-ansible/find_disks.py",
         "patchSetId": 3
@@ -81,6 +153,24 @@
       "writtenOn": "2016-01-27T00:23:37Z",
       "side": 1,
       "message": "can you explain why this is needed to be returned? device and fs_uuid should be plenty, no?",
+      "revId": "da2cebb88eaaeaf0eba7fdd7d7fdb842c3b4b9d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5de9d1_3e3708b2",
+        "filename": "docker/kolla-ansible/find_disks.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-27T17:33:26Z",
+      "side": 1,
+      "message": "this is for later on mounting swift disk to the location according to the label.\n\nFor example: disk LABEL\u003d\u0027d0\u0027 will be mounted to /srv/node/d0, and this d0 should match the device name when creating the ring.\n\nThe reason doing this, is for multinode setup, better to name the device uniquely in the ring for management purpose while also human readable. Unlike Ceph, there\u0027s no `whoami` in osd drive to identify disk themselves.\n\nSo marking swift disk by label is a practice we do in production. And it works well.",
+      "parentUuid": "9a68dd71_e9da0317",
       "revId": "da2cebb88eaaeaf0eba7fdd7d7fdb842c3b4b9d2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
