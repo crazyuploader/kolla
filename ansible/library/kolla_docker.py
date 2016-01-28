@@ -271,7 +271,7 @@ class DockerWorker(object):
         new_labels = self.params.get('labels')
         current_labels = container_info['Config'].get('Labels', dict())
         image_labels = self.check_image().get('Labels', dict())
-        for k, v in image_labels.copy().iteritems():
+        for k, v in image_labels.iteritems():
             if k in new_labels:
                if v != new_labels[k]:
                     return True
