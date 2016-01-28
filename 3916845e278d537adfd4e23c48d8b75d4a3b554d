@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "7a5de9d1_24a34351",
+        "filename": "doc/swift-guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2016-01-28T15:10:08Z",
+      "side": 1,
+      "message": "Can you confirm the above steps work? Right now I\u0027m testing with loopback devices as follows, but the find_disks task is not detecting them:\n\n(e.g. for the first disk)\n\n# fallocate -l 1G /dev/sdc\n\n# losetup /dev/loop0 /sdc\n\n# parted /dev/loop0 -s -- mklabel gpt mkpart KOLLA_SWIFT_DATA 1 -1\n\n# parted /dev/loop0 print\nModel: Loopback device (loopback)\nDisk /dev/loop0: 1074MB\nSector size (logical/physical): 512B/512B\nPartition Table: gpt\nDisk Flags: \n\nNumber  Start   End     Size    File system  Name              Flags\n 1      1049kB  1073MB  1072MB               KOLLA_SWIFT_DATA\n\n$ mkfs.xfs -f -L d0 /dev/loop0\n\n$ parted /dev/loop0 print\nModel: Loopback device (loopback)\nDisk /dev/loop0: 1074MB\nSector size (logical/physical): 512B/512B\nPartition Table: loop\nDisk Flags: \n\nNumber  Start  End     Size    File system  Flags\n 1      0.00B  1074MB  1074MB  xfs\n\nThe mkfs.xfs command seems to remove the disk label. If I understand correctly we want to support disk *or* partition labels, but I think it would be better to be consistent with how ceph works (disk labels), and get that working before implementing the partition method.",
+      "revId": "3916845e278d537adfd4e23c48d8b75d4a3b554d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a5de9d1_b1fea236",
         "filename": "doc/swift-guide.rst",
         "patchSetId": 4
