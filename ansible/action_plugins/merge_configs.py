@@ -16,6 +16,7 @@
 
 from ConfigParser import ConfigParser
 from cStringIO import StringIO
+import base64
 import os
 
 from ansible.runner.return_data import ReturnData
@@ -84,6 +85,23 @@ class ActionModule(object):
                                     inject)
         fakefile.close()
 
+        local_cksum = utils.checksum_s(content)
+        remote_cksum = self.runner._remote_checksum(conn, tmp, dest, inject)
+
+        dest_contents = ''
+        if self.runner.diff:
+            dest_result = self.runner._execute_module(conn, tmp, 'slurp',
+                                                      "path=%s" % dest,
+                                                      inject=inject,
+                                                      persist_files=True)
+            if 'content' in dest_result.result:
+                dest_contents = dest_result.result['content']
+                if dest_result.result['encoding'] == 'base64':
+                    dest_contents = base64.b64decode(dest_contents)
+                else:
+                    raise Exception("unknown encoding, failed: %{result}",
+                                    {'result': dest_result.result})
+
         # Ship this content over to a new file for use with the copy module
         xfered = self.runner._transfer_str(conn, tmp, 'source', content)
 
@@ -93,6 +111,19 @@ class ActionModule(object):
             original_basename=os.path.basename(source),
             follow=True,
         )
-        return self.runner._execute_module(conn, tmp, 'copy', '',
-                                           inject=inject,
-                                           complex_args=copy_module_args)
+
+        if self.runner.noop_on_check(inject) and (local_cksum != remote_cksum):
+            # NOTE(qiuyu): setting `after_header` to dest as real source are
+            # megered and generated from various sources
+            return ReturnData(conn=conn, comm_ok=True,
+                              result=dict(changed=True),
+                              diff=dict(before_header=dest, after_header=dest,
+                                        before=dest_contents, after=content))
+        else:
+            res = self.runner._execute_module(conn, tmp, 'copy', '',
+                                              inject=inject,
+                                              complex_args=copy_module_args)
+            if res.result.get('changed', False):
+                res.diff = dict(before_header=dest, after_header=dest,
+                                before=dest_contents, after=content)
+            return res
