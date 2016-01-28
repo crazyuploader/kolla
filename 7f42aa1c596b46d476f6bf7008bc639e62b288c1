@@ -16,6 +16,24 @@
       "revId": "7f42aa1c596b46d476f6bf7008bc639e62b288c1",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5de9d1_ec776d00",
+        "filename": "specs/logging-with-heka.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 19300
+      },
+      "writtenOn": "2016-01-28T07:43:35Z",
+      "side": 1,
+      "message": "I was expecting this comment.  I wanted to give \"data-only containers\" a try, to see if that could help me meet my requirements, and that sort of did.\n\nMy requirements are:\n\n* have the service containers write logs to a shared volume\n* have the Heka container read logs from that shared volume\n* use a non-root user to run the hekad daemon\n\nWith a named volume I have to use sudo commands in an extend_start.sh script of the Heka container.  I wanted to see if I could use a data-only container to avoid that \"sudo mess\".\n\nBut, although I\u0027d like to know more about the issues you\u0027ve had with data containers, I\u0027m fine to go back to a named volume and the \"sudo\" dance.\n\nThanks for your comment.",
+      "parentUuid": "7a5de9d1_2a41fb0b",
+      "revId": "7f42aa1c596b46d476f6bf7008bc639e62b288c1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
