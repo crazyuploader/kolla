@@ -14,13 +14,13 @@
   with_items:
     - "horizon"
 
+
 - name: Copying over horizon.conf
   template:
     src: "{{ item }}.conf.j2"
     dest: "{{ node_config_directory }}/{{ item }}/{{ item }}.conf"
   with_items:
     - "horizon"
-
 
 - name: Copying over local_settings
   template:
