@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7a5de9d1_8b9f9f02",
+        "filename": "ansible/roles/swift/defaults/main.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-28T16:52:22Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "7a5de9d1_f7472a75",
+      "revId": "3916845e278d537adfd4e23c48d8b75d4a3b554d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a5de9d1_8e26e3cc",
         "filename": "doc/swift-guide.rst",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2016-01-28T12:35:40Z",
       "side": 1,
       "message": "missing \u0027done\u0027 to close loop",
+      "revId": "3916845e278d537adfd4e23c48d8b75d4a3b554d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5de9d1_700fb22e",
+        "filename": "doc/swift-guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-28T16:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a5de9d1_8e26e3cc",
       "revId": "3916845e278d537adfd4e23c48d8b75d4a3b554d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "7a5de9d1_90feee69",
+        "filename": "doc/swift-guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-28T16:52:22Z",
+      "side": 1,
+      "message": "The mkfs above need to update use the partition name other then disk name (/dev/sdc1 instead of /dev/sdc).\n\nThere was back and forth change regarding partition vs entire disk. I failed to update the example here in the doc. Thanks for the catch, Paul.\n\n\n$ sudo parted /dev/vde -s -- mklabel gpt mkpart KOLLA_SWIFT_DATA 1 -1\n\n$ sudo mkfs.xfs -f -L d0 /dev/vde1\n\u003c...\u003e\n\n$ sudo parted /dev/vde print\nModel: Virtio Block Device (virtblk)\nDisk /dev/vde: 1074MB\nSector size (logical/physical): 512B/512B\nPartition Table: gpt\n\nNumber  Start   End     Size    File system  Name              Flags\n 1      1049kB  1073MB  1072MB  xfs          KOLLA_SWIFT_DATA\n\n$ sudo blkid /dev/vde1\n/dev/vde1: LABEL\u003d\"d0\" UUID\u003d\"8e368000-dfee-4061-baf8-f83380f5e674\" TYPE\u003d\"xfs\"\n\n$ docker exec -t kolla_ansible /usr/bin/ansible localhost -m find_disks -a \"name\u003d\u0027KOLLA_SWIFT_DATA\u0027\"\nlocalhost | SUCCESS \u003d\u003e {\n    \"changed\": false,\n    \"disks\": \"[{\\\"device\\\": \\\"/dev/vde\\\", \\\"fs_uuid\\\": \\\"8e368000-dfee-4061-baf8-f83380f5e674\\\", \\\"fs_label\\\": \\\"d0\\\"}]\"\n}",
+      "parentUuid": "7a5de9d1_24a34351",
+      "revId": "3916845e278d537adfd4e23c48d8b75d4a3b554d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a5de9d1_b1fea236",
         "filename": "doc/swift-guide.rst",
         "patchSetId": 4
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "7a5de9d1_b03e8ad8",
+        "filename": "doc/swift-guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-28T16:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a5de9d1_b1fea236",
+      "revId": "3916845e278d537adfd4e23c48d8b75d4a3b554d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a5de9d1_b18542ae",
         "filename": "doc/swift-guide.rst",
         "patchSetId": 4
@@ -99,6 +171,24 @@
       "writtenOn": "2016-01-28T12:35:40Z",
       "side": 1,
       "message": "for i in {0..2}; do",
+      "revId": "3916845e278d537adfd4e23c48d8b75d4a3b554d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5de9d1_7021f2b3",
+        "filename": "doc/swift-guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-01-28T16:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a5de9d1_b18542ae",
       "revId": "3916845e278d537adfd4e23c48d8b75d4a3b554d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
