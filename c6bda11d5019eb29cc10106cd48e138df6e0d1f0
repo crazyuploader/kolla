@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a5de9d1_7ce8e8e2",
+        "filename": "ansible/roles/elasticsearch/defaults/main.yml",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-28T18:22:31Z",
+      "side": 1,
+      "message": "this doesn\u0027t need to be a variable here at all, we use the api_interface ip (like all the other containers)",
+      "revId": "c6bda11d5019eb29cc10106cd48e138df6e0d1f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5de9d1_9ce36405",
+        "filename": "ansible/roles/elasticsearch/defaults/main.yml",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-28T18:22:31Z",
+      "side": 1,
+      "message": "Are these paths inside of the container? if so they should not be configurable here.",
+      "revId": "c6bda11d5019eb29cc10106cd48e138df6e0d1f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5de9d1_3cf270d3",
+        "filename": "ansible/roles/elasticsearch/templates/elasticsearch.json.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-28T18:22:31Z",
+      "side": 1,
+      "message": "parmissions should be either 600 (prefered) or 644",
+      "revId": "c6bda11d5019eb29cc10106cd48e138df6e0d1f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5de9d1_1cbe94d4",
+        "filename": "ansible/roles/elasticsearch/templates/elasticsearch.yml.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-28T18:22:31Z",
+      "side": 1,
+      "message": "this should be api_interface, not configurable ip address",
+      "revId": "c6bda11d5019eb29cc10106cd48e138df6e0d1f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5de9d1_bcb420f2",
+        "filename": "ansible/roles/elasticsearch/templates/elasticsearch.yml.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-28T18:22:31Z",
+      "side": 1,
+      "message": "see commends in defaults/main.yml",
+      "revId": "c6bda11d5019eb29cc10106cd48e138df6e0d1f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5de9d1_5cedeced",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-28T18:22:31Z",
+      "side": 1,
+      "message": "is the same thing needed for ubuntu? pulling the keyring?",
+      "revId": "c6bda11d5019eb29cc10106cd48e138df6e0d1f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5de9d1_dcb79cf3",
+        "filename": "docker/elasticsearch/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-28T18:22:31Z",
+      "side": 1,
+      "message": "please combine these lines",
+      "revId": "c6bda11d5019eb29cc10106cd48e138df6e0d1f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5de9d1_7ccf887f",
+        "filename": "docker/elasticsearch/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-28T18:22:31Z",
+      "side": 1,
+      "message": "Is there no repo for this? Not a fan of pulling debs from the internet like this",
+      "revId": "c6bda11d5019eb29cc10106cd48e138df6e0d1f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5de9d1_9cca846d",
+        "filename": "docker/elasticsearch/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-28T18:22:31Z",
+      "side": 1,
+      "message": "please combine lines",
+      "revId": "c6bda11d5019eb29cc10106cd48e138df6e0d1f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5de9d1_3cc91079",
+        "filename": "docker/elasticsearch/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-28T18:22:31Z",
+      "side": 1,
+      "message": "we dont set ENV variables for use like this since they persist for the life of the image, please remove",
+      "revId": "c6bda11d5019eb29cc10106cd48e138df6e0d1f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5de9d1_5cc40c5e",
+        "filename": "docker/elasticsearch/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-28T18:22:31Z",
+      "side": 1,
+      "message": "please combine lines",
+      "revId": "c6bda11d5019eb29cc10106cd48e138df6e0d1f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5de9d1_fcba98e0",
+        "filename": "docker/elasticsearch/extend_start.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-01-28T18:22:31Z",
+      "side": 1,
+      "message": "this should only be done when the permissions are wrong",
+      "revId": "c6bda11d5019eb29cc10106cd48e138df6e0d1f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
