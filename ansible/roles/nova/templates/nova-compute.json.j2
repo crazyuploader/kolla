@@ -4,20 +4,20 @@
         {
             "source": "{{ container_config_directory }}/nova.conf",
             "dest": "/etc/nova/nova.conf",
-            "owner": "nova",
-            "perm": "0600"
+            "owner": "root",
+            "perm": "0644"
         }{% if enable_ceph | bool %},
         {
             "source": "{{ container_config_directory }}/ceph.client.nova.keyring",
             "dest": "/etc/ceph/ceph.client.nova.keyring",
-            "owner": "nova",
-            "perm": "0600"
+            "owner": "root",
+            "perm": "0644"
         },
         {
             "source": "{{ container_config_directory }}/ceph.conf",
             "dest": "/etc/ceph/ceph.conf",
-            "owner": "nova",
-            "perm": "0600"
+            "owner": "root",
+            "perm": "0644"
         }{% endif %}
     ]
 }
