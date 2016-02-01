@@ -3,22 +3,8 @@ MAINTAINER {{ maintainer }}
 
 LABEL kolla_version="{{ kolla_version }}"
 
-{# Early failure for bases and types #}
-{% if base_distro in ['fedora', 'centos', 'oraclelinux', 'rhel'] %}
-    {% if install_type not in ['source', 'binary', 'rdo', 'rhel'] %}
-
-RUN echo 'ERROR: {{ install_type }} is unavailable for {{ base_distro }}' \
-    && /bin/false
-
-    {% endif %}
-{% elif base_distro in ['ubuntu', 'debian'] %}
-    {% if install_type not in ['source','binary'] %}
-
-RUN echo 'ERROR: {{ install_type }} is unavailable for {{ base_distro }}' \
-    && /bin/false
-
-    {% endif %}
-{% else %}
+{# Early failure for bases #}
+{% if base_distro not in ['fedora', 'centos', 'oraclelinux', 'rhel', 'ubuntu', 'debian'] %}
 
 RUN echo 'ERROR: The specified distro has no Kolla images to build: "{{ base_distro }}"' \
     && /bin/false
