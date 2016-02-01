@@ -64,6 +64,10 @@ class KollaUnknownBuildTypeException(Exception):
     pass
 
 
+class KollaUnmatchBaseTypeException(Exception):
+    pass
+
+
 class KollaRpmSetupUnknownConfig(Exception):
     pass
 
@@ -321,6 +325,20 @@ class KollaWorker(object):
         self.images = list()
         rpm_setup_config = filter(None, conf.rpm_setup_config)
         self.rpm_setup = self.build_rpm_setup(rpm_setup_config)
+
+        rh_base = ['fedora', 'centos', 'oraclelinux', 'rhel']
+        rh_type = ['source', 'binary', 'rdo', 'rhos']
+        de_base = ['ubuntu', 'debian']
+        de_type = ['source', 'binary']
+
+        if self.base in rh_base and self.install_type in rh_type:
+            pass
+        elif self.base in de_base and self.install_type in de_type:
+            pass
+        else:
+            raise KollaUnmatchBaseTypeException(
+                'Install base and type is unmatched'
+            )
 
         if self.install_type == 'binary':
             self.install_metatype = 'rdo'
