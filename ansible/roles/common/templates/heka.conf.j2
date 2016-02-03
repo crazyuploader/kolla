@@ -1,0 +1,27 @@
+[hekad]
+maxprocs = 8
+
+[syslog_log_decoder]
+type = "SandboxDecoder"
+filename = "lua_decoders/rsyslog.lua"
+  [syslog_log_decoder.config]
+  template = '<%PRI%>%TIMESTAMP% %syslogtag% %msg%'
+  type = "Syslog"
+
+[syslog_input]
+type = "UdpInput"
+net = "unixgram"
+address = "/host-dev/log"
+decoder = "syslog_log_decoder"
+splitter = "NullSplitter"
+
+[payload_encoder]
+type = "PayloadEncoder"
+prefix_ts = true
+ts_format = "%Y/%m/%d %l:%M:%S%p %Z"
+
+[file_output]
+type = "FileOutput"
+message_matcher = "Type == 'Syslog'"
+path = "/var/log/syslog"
+encoder = "payload_encoder"
