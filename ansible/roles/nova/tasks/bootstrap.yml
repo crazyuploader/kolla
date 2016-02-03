@@ -84,7 +84,9 @@
       BOOTSTRAP:
     name: "bootstrap_nova"
     restart_policy: "never"
-    volumes: "{{ node_config_directory }}/nova-api/:{{ container_config_directory }}/:ro"
+    volumes:
+      - "{{ node_config_directory }}/nova-api/:{{ container_config_directory }}/:ro"
+      - "kolla_logs:/var/log/kolla"
   run_once: True
   delegate_to: "{{ groups['nova-api'][0] }}"
   when: database_created
@@ -115,6 +117,7 @@
     volumes:
       - "{{ node_config_directory }}/nova-compute/:{{ container_config_directory }}/:ro"
       - "nova_compute:/var/lib/nova/"
+      - "kolla_logs:/var/log/kolla"
   when:
     - inventory_hostname in groups['compute']
     - not enable_nova_fake | bool
