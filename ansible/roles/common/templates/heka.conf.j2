@@ -12,6 +12,10 @@ filename = "lua_decoders/rsyslog.lua"
 type = "SandboxDecoder"
 filename = "lua_decoders/openstack_log.lua"
 
+[mariadb_log_decoder]
+type = "SandboxDecoder"
+filename = "lua_decoders/mysql_log.lua"
+
 [syslog_input]
 type = "UdpInput"
 net = "unixgram"
@@ -19,12 +23,19 @@ address = "/host-dev/log"
 decoder = "syslog_log_decoder"
 splitter = "NullSplitter"
 
-[logstreamer_input]
+[openstack_logstreamer_input]
 type = "LogstreamerInput"
 decoder = "openstack_log_decoder"
 log_directory = "/var/log"
 file_match = '(?P<Service>nova)/(?P<Program>.*)\.log'
 differentiator = ["Service", "_", "Program"]
+
+[mariadb_logstreamer_input]
+type = "LogstreamerInput"
+decoder = "mariadb_log_decoder"
+log_directory = "/var/log"
+file_match = 'mariadb\.log'
+differentiator = ['mariadb']
 
 [payload_encoder]
 type = "PayloadEncoder"
