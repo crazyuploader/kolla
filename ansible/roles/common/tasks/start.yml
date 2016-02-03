@@ -11,6 +11,19 @@
       - "rsyslog:/var/log"
       - "/run/kolla/:/run/kolla/"
 
+- name: Starting heka container
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    image: "{{ heka_image_full }}"
+    name: "heka"
+    volumes:
+      - "{{ node_config_directory }}/heka/:{{ container_config_directory }}/:ro"
+      - "log:/var/log/kolla"
+      - "heka:/var/cache/hekad"
+      - "/run/heka-kolla:/run/kolla"
+  when: "{{ enable_elk | bool }}"
+
 - name: Starting kolla-toolbox container
   kolla_docker:
     action: "start_container"
