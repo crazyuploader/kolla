@@ -7,3 +7,10 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     mkdir /var/lib/nova/instances
     exit 0
 fi
+
+if [[ ! -d "/var/log/kolla/nova" ]]; then
+    mkdir -p /var/log/kolla/nova
+fi
+if [[ $(stat -c %a /var/log/kolla/nova) != "755" ]]; then
+    chmod 755 /var/log/kolla/nova
+fi
