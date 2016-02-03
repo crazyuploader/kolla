@@ -1,15 +1,38 @@
 FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
 MAINTAINER {{ maintainer }}
 
-{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+{% macro compileOVS() %}
+    ENV OVS_DIR=${OVS_DIR:-/opt/ovs}
+    ADD openvswitch-base-archive /opt/
+    RUN mv /opt/openvswitch-base-archive-* ${OVS_DIR}
 
-RUN yum install -y \
-        openvswitch \
-    && yum clean all
+    WORKDIR ${OVS_DIR}
+
+    RUN ./boot.sh; \
+        ./configure --with-rundir=/run/openvswitch \
+        --prefix=/usr --with-dbdir=/etc/openvswitch; \
+        make -j $(nproc) EXTRA_CFLAGS='-O3 -march=native'; \
+        make install ; \
+        make modules_install
+{% endmacro %}
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+    {% if install_type == 'binary' %}
+        RUN yum install -y \
+            openvswitch \
+            && yum clean all
+    {% else %}
+        RUN yum install -y autoconf libtool kernel-headers kernel-devel kernel-modules-extra
+        {{ compileOVS() }}
+    {% endif %}
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
-
-RUN apt-get install -y --no-install-recommends openvswitch-switch \
-    && apt-get clean
-
+    {% if install_type == 'binary' %}
+        RUN apt-get install -y --no-install-recommends openvswitch-switch \
+            && apt-get clean
+    {% else %}
+        RUN apt-get update && apt-get install -y autoconf libtool linux-headers-`uname -r` build-essential; apt-get clean
+        {{ compileOVS() }}
+    {% endif %}
 {% endif %}
+

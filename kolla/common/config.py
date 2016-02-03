@@ -218,6 +218,10 @@ SOURCES = {
     'nova-novncproxy': {
         'type': 'url',
         'location': 'http://github.com/kanaka/noVNC/tarball/v0.5.1'},
+    'openvswitch-base': {
+        'type': 'git',
+        'location': 'https://github.com/openvswitch/ovs.git',
+        'reference': 'branch-2.4'},
     'swift-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/swift/'
