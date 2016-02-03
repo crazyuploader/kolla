@@ -1,0 +1,16 @@
+[hekad]
+maxprocs = {{ ansible_processor_count * ansible_processor_cores }}
+
+[syslog_log_decoder]
+type = "SandboxDecoder"
+filename = "lua_decoders/rsyslog.lua"
+  [syslog_log_decoder.config]
+  template = '<%PRI%>%TIMESTAMP% %syslogtag% %msg%'
+  type = "Syslog"
+
+[syslog_input]
+type = "UdpInput"
+net = "unixgram"
+address = "/run/kolla/log"
+decoder = "syslog_log_decoder"
+splitter = "NullSplitter"
