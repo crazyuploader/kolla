@@ -10,6 +10,7 @@
       - "{{ node_config_directory }}/keepalived/:{{ container_config_directory }}/:ro"
       - "/run:/run"
       - "/lib/modules:/lib/modules:ro"
+      - "/run/heka-kolla/log:/dev/log"
 
 - name: Starting haproxy container
   kolla_docker:
@@ -21,6 +22,7 @@
     volumes:
       - "{{ node_config_directory }}/haproxy/:{{ container_config_directory }}/:ro"
       - "/run:/run"
+      - "/run/heka-kolla/log:/dev/log"
 
 - name: Ensuring latest haproxy config is used
   command: docker exec haproxy /usr/local/bin/kolla_ensure_haproxy_latest_config
