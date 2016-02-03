@@ -10,6 +10,7 @@
       - "{{ node_config_directory }}/keepalived/:{{ container_config_directory }}/:ro"
       - "/run:/run"
       - "/lib/modules:/lib/modules:ro"
+      - "/var/lib/kolla/heka-dev/log:/dev/log"
 
 - name: Starting haproxy container
   kolla_docker:
