@@ -1,0 +1,19 @@
+# HAProxy and Keepalived write their logs to Syslog, so the generic
+# Syslog input set in heka-global.toml.j2 is used.
+
+[haproxy_keepalived_payload_encoder]
+type = "PayloadEncoder"
+prefix_ts = true
+ts_format = "%Y/%m/%d %l:%M:%S%p %Z"
+
+[haproxy_file_output]
+type = "FileOutput"
+message_matcher = "Type == 'Syslog' && Fields[programname] =~ /(?i:haproxy)/"
+path = "/var/log/kolla/haproxy.log"
+encoder = "haproxy_keepalived_payload_encoder"
+
+[keepalived_file_output]
+type = "FileOutput"
+message_matcher = "Type == 'Syslog' && Fields[programname] =~ /(?i:keepalived)/"
+path = "/var/log/kolla/keepalived.log"
+encoder = "haproxy_keepalived_payload_encoder"
