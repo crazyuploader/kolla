@@ -1,11 +1,18 @@
 global
   daemon
+{% if enable_elk | bool %}
+  log /dev/log local0
+{% endif %}
   maxconn 4000
   stats socket /run/haproxy.sock
 
 defaults
+  log global
   mode http
   option redispatch
+{% if enable_elk | bool %}
+  option httplog
+{% endif %}
   retries 3
   timeout http-request 10s
   timeout queue 1m
@@ -25,6 +32,9 @@ listen stats {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']
 {% if enable_mariadb | bool %}
 listen mariadb
   mode tcp
+{% if enable_elk | bool %}
+  option tcplog
+{% endif %}
   option tcpka
   option mysql-check user haproxy
   bind {{ kolla_internal_address }}:{{ mariadb_port }}
