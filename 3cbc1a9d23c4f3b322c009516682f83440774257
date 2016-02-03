@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a5ae5dd_1df0f98f",
+        "filename": "ansible/library/get_docker_labels.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-03T18:59:12Z",
+      "side": 1,
+      "message": "We actually address labels in kolla_docker module now. I don\u0027t think this module is actually needed.",
+      "revId": "3cbc1a9d23c4f3b322c009516682f83440774257",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_5d24310c",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-03T18:59:12Z",
+      "side": 1,
+      "message": "No this isn\u0027t proper. you need to check that it is running, if it is running then you stop it and register a change",
+      "revId": "3cbc1a9d23c4f3b322c009516682f83440774257",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_7dd1edcc",
+        "filename": "ansible/roles/nova/tasks/bootstrap.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-03T18:59:12Z",
+      "side": 1,
+      "message": "You need to add the include here to run the bootstrap_service.yml",
+      "revId": "3cbc1a9d23c4f3b322c009516682f83440774257",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_bdee8589",
+        "filename": "ansible/roles/nova/tasks/bootstrap_service.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-03T18:59:12Z",
+      "side": 1,
+      "message": "this should not be here, but rather in bootstrap.yml only",
+      "revId": "3cbc1a9d23c4f3b322c009516682f83440774257",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_5d00b134",
+        "filename": "ansible/roles/nova/tasks/deploy.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-03T18:59:12Z",
+      "side": 1,
+      "message": "please follow the keystone (and current) model of including the bootstrap_service.yml from the bootstrap.yml",
+      "revId": "3cbc1a9d23c4f3b322c009516682f83440774257",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_9dbb8972",
+        "filename": "ansible/roles/nova/tasks/upgrade/compute.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-03T18:59:12Z",
+      "side": 1,
+      "message": "you need the nova_libvirt container in here",
+      "revId": "3cbc1a9d23c4f3b322c009516682f83440774257",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_5d7511c9",
+        "filename": "ansible/roles/nova/tasks/upgrade/conductors.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-03T18:59:12Z",
+      "side": 1,
+      "message": "This task will have undesired results if this had a partial upgrade and containers are running different versions. You need to stop _all_ containers if one of them doesn\u0027t match that latest version",
+      "revId": "3cbc1a9d23c4f3b322c009516682f83440774257",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_9d49498e",
+        "filename": "ansible/roles/nova/tasks/upgrade/reload.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-03T18:59:12Z",
+      "side": 1,
+      "message": "please use lowercase for nova-api in task name",
+      "revId": "3cbc1a9d23c4f3b322c009516682f83440774257",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
