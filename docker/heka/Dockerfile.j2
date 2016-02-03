@@ -14,6 +14,9 @@ RUN curl --location https://github.com/mozilla-services/heka/releases/download/v
 
 {% endif %}
 
+COPY plugins/decoders/*.lua /usr/share/heka/lua_decoders/
+COPY plugins/common/*.lua /usr/share/heka/lua_modules/
+
 COPY heka_sudoers /etc/sudoers.d/heka_sudoers
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
