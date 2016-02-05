@@ -40,6 +40,7 @@ sudo apt-get install -y --no-install-recommends docker-engine btrfs-tools
 sudo service docker stop
 setup_disk
 echo 'DOCKER_OPTS="-s btrfs"' | sudo tee /etc/default/docker
+sudo mount --make-shared /run
 sudo service docker start
 
 sudo docker info
