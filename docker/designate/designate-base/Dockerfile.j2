@@ -17,6 +17,14 @@ RUN yum install -y \
     && rpm -e openstack-designate-api \
     && mv /tmp/policy.json /etc/designate/
 
+    {% elif base_distro in ['ubuntu'] %}
+
+RUN apt-get install -y --no-install-recommends \
+        designate-api \
+        designate-common \
+        python-tooz \
+    && apt-get clean
+
     {% endif %}
 {% elif install_type == 'source' %}
 
