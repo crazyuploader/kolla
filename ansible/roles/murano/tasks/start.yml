@@ -6,8 +6,8 @@
     image: "{{ murano_engine_image_full }}"
     name: "murano_engine"
     volumes:
+      - "{{ node_config_directory }}/dev/log:/dev/log"
       - "{{ node_config_directory }}/murano-engine/:{{ container_config_directory }}/:ro"
-      - "/var/lib/kolla/dev/log:/dev/log"
   when: inventory_hostname in groups['murano-engine']
 
 - name: Starting murano-api container
@@ -17,6 +17,6 @@
     image: "{{ murano_api_image_full }}"
     name: "murano_api"
     volumes:
+      - "{{ node_config_directory }}/dev/log:/dev/log"
       - "{{ node_config_directory }}/murano-api/:{{ container_config_directory }}/:ro"
-      - "/var/lib/kolla/dev/log:/dev/log"
   when: inventory_hostname in groups['murano-api']
