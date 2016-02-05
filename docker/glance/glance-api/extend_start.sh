@@ -7,3 +7,10 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     sudo chown -R glance: /var/lib/glance/
     exit 0
 fi
+
+if [[ ! -e "/var/log/glance" ]]; then
+    mkdir -p /var/log/glance
+fi
+if [[ $(stat -c %a /var/log/glance) != "755" ]]; then
+    chmod 755 /var/log/glance
+fi
