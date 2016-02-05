@@ -7,8 +7,8 @@
     name: "rsyslog"
     privileged: True
     volumes:
+      - "{{ node_config_directory }}/dev:/dev"
       - "{{ node_config_directory }}/rsyslog/:{{ container_config_directory }}/:ro"
-      - "/var/lib/kolla/dev:/dev"
       - "rsyslog:/var/log"
 
 - name: Starting kolla-toolbox container
@@ -22,6 +22,6 @@
     name: "kolla_toolbox"
     privileged: True
     volumes:
+      - "{{ node_config_directory }}/dev/log:/dev/log"
       - "/dev/:/dev/"
       - "/run/:/run/"
-      - "/var/lib/kolla/dev/log:/dev/log"

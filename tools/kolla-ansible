@@ -30,6 +30,7 @@ Usage: $0 COMMAND [options]
 Options:
     --inventory, -i <inventory_path> Specify path to ansible inventory file
     --playbook, -p <playbook_path>   Specify path to ansible playbook file
+    --configdir <config_path>         Specify path to directory with globals.yml
     --keyfile, -k <key_file>         Specify path to ansible vault keyfile
     --help, -h                       Show this usage information
     --tags, -t <tags>                Only run plays and tasks tagged with these values
@@ -44,7 +45,7 @@ EOF
 
 
 SHORT_OPTS="hi:p:t:k:"
-LONG_OPTS="help,inventory:,playbook:,tags:,keyfile:"
+LONG_OPTS="help,inventory:,playbook:,tags:,keyfile:,configdir:"
 ARGS=$(getopt -o "${SHORT_OPTS}" -l "${LONG_OPTS}" --name "$0" -- "$@") || { usage >&2; exit 2; }
 
 eval set -- "$ARGS"
@@ -53,7 +54,7 @@ find_base_dir
 
 INVENTORY="${BASEDIR}/ansible/inventory/all-in-one"
 PLAYBOOK="${BASEDIR}/ansible/site.yml"
-EXTRA_OPTS="-e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml"
+CONFIG_OPTS="-e @/root/kolla_config/globals.yml -e @/root/kolla_config/passwords.yml"
 
 while [ "$#" -gt 0 ]; do
     case "$1" in
@@ -69,6 +70,11 @@ while [ "$#" -gt 0 ]; do
             ;;
     (--tags|-t)
             EXTRA_OPTS="$EXTRA_OPTS --tags $2"
+            shift 2
+            ;;
+
+    (--configdir)
+            CONFIG_OPTS="-e @$2/globals.yml -e @$2/passwords.yml"
             shift 2
             ;;
 
@@ -124,5 +130,5 @@ case "$1" in
         ;;
 esac
 
-CMD="ansible-playbook -i $INVENTORY $EXTRA_OPTS $PLAYBOOK"
+CMD="ansible-playbook -i $INVENTORY $CONFIG_OPTS $EXTRA_OPTS $PLAYBOOK"
 process_cmd

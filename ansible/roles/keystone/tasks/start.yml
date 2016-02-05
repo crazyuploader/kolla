@@ -6,8 +6,8 @@
     image: "{{ keystone_image_full }}"
     name: "keystone"
     volumes:
+      - "{{ node_config_directory }}/dev/log:/dev/log"
       - "{{ node_config_directory }}/keystone/:{{ container_config_directory }}/:ro"
-      - "/var/lib/kolla/dev/log:/dev/log"
 
 - name: Wait for keystone startup
   wait_for: host={{ keystone_admin_address }} port={{ keystone_admin_port }}
