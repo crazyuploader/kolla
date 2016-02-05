@@ -19,6 +19,25 @@ function check_failure {
     fi
 }
 
+function collect_logs {
+    if [[ -f /var/log/upstart/docker.log ]]; then
+        cp /var/log/upstart/docker.log /tmp/logs/docker.log
+    else
+        journalctl -u docker >> /tmp/logs/docker.log
+    fi
+
+    #DEBUG
+    set +o errexit
+    cat /var/log/upstart/docker.log
+    journalctl -u docker
+    docker run -it -d ubuntu sleep infinity
+    docker ps -a
+    docker info
+    pip freeze
+    mount
+    exit 1
+}
+
 # Populate globals.yml
 cat << EOF > /etc/kolla/globals.yml
 ---
@@ -34,7 +53,7 @@ EOF
 ip l a fake_interface type dummy
 
 # Actually do the deployment
-tools/kolla-ansible deploy
+tools/kolla-ansible deploy || collect_logs
 
 check_failure
 
