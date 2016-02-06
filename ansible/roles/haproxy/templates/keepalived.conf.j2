@@ -14,6 +14,10 @@ vrrp_instance Floating {
     virtual_ipaddress {
         {{ kolla_internal_address }}
     }
+    authentication {
+        auth_type PASS
+        auth_pass {{ keepalived_password }}
+    }
     track_script {
         check_alive
     }
