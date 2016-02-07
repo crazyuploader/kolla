@@ -13,6 +13,16 @@ function setup_config {
     tox -e genconfig
     # Copy configs
     sudo cp -a etc/kolla /etc/
+
+    # Optimize the repos to take advantage of the Infra provided mirrors for Ubuntu
+    sed -i 's|^#apt_sources_list.*|apt_sources_list = /etc/kolla/sources.list|' /etc/kolla/kolla-build.conf
+    sudo cp /etc/apt/sources.list /etc/kolla/sources.list
+    cat << EOF | sudo tee -a /etc/kolla/sources.list
+deb http://ubuntu-cloud.archive.canonical.com/ubuntu trusty-updates/liberty main
+deb http://nyc2.mirrors.digitalocean.com/mariadb/repo/10.0/ubuntu trusty main
+deb http://repo.percona.com/apt trusty main
+deb http://download.ceph.com/debian-hammer/ trusty main
+EOF
 }
 
 function detect_distro {
@@ -39,7 +49,6 @@ function setup_ssh {
 function setup_inventory {
     local counter=0
 
-    detect_distro
     if [[ "${DISTRO}" == "Debian" ]]; then
         ANSIBLE_CONNECTION_TYPE=ssh
     else
@@ -84,6 +93,7 @@ function setup_logging {
     mkdir -p /tmp/logs/{ansible,build}
 }
 
+detect_distro
 setup_logging
 tools/dump_info.sh
 setup_ssh
