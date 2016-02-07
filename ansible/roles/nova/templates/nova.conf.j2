@@ -140,6 +140,9 @@ password = {{ nova_keystone_password }}
 
 [libvirt]
 connection_uri = "qemu+tcp://{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}/system"
+{% if hostvars[inventory_hostname]['ansible_virtualization_role'] == "guest" %}
+virt_type = qemu
+{% endif %}
 {% if enable_ceph | bool %}
 images_type = rbd
 images_rbd_pool = {{ ceph_nova_pool_name }}
