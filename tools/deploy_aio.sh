@@ -5,6 +5,10 @@ set -o errexit
 
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
+function detect_distro {
+    DISTRO=$(ansible all -i "localhost," -msetup -clocal | awk -F\" '/ansible_os_family/ {print $4}')
+}
+
 function check_failure {
     docker ps -a
     failed_containers=$(docker ps -a --format "{{.Names}}" --filter status=exited)
@@ -18,6 +22,18 @@ function check_failure {
         exit 1
     fi
 }
+
+# Optimize the repos to take advantage of the Infra provided mirrors for Ubuntu
+detect_distro
+if [[ "${DISTRO}" == "Debian" ]]; then
+    cp /etc/apt/sources.list /etc/kolla/sources.list
+    cat << EOF >> /etc/apt/sources.list
+deb http://ubuntu-cloud.archive.canonical.com/ubuntu trusty-updates/liberty main
+deb http://nyc2.mirrors.digitalocean.com/mariadb/repo/10.0/ubuntu trusty main
+deb http://repo.percona.com/apt trusty main
+deb http://download.ceph.com/debian-hammer/ trusty main
+EOF
+fi
 
 # Populate globals.yml
 cat << EOF > /etc/kolla/globals.yml
