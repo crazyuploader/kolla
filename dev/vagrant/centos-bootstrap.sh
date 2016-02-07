@@ -13,13 +13,21 @@ export https_proxy=
 if [ "$MODE" = 'aio' ]; then
     # Run registry on port 4000 since it may collide with keystone when doing AIO
     REGISTRY_PORT=4000
-    SUPPORT_NODE=operator
+    SUPPORT_NODE=operator.local
 else
     REGISTRY_PORT=5000
-    SUPPORT_NODE=support01
+    SUPPORT_NODE=support01.local
 fi
 REGISTRY=operator.local:${REGISTRY_PORT}
 ADMIN_PROTOCOL="http"
+
+# Get the devicename based on the number it is listed as when running the
+# command `ip link`.
+function get_netdev {
+    local devicenumber=$1
+    NETDEV=$(ip link show | awk -v pattern="^${devicenumber}: " '$0 ~ pattern { print $2}')
+    echo ${NETDEV/:}
+}
 
 # Install common packages and do some prepwork.
 function prep_work {
@@ -29,6 +37,11 @@ function prep_work {
     # This removes the fqdn from /etc/hosts's 127.0.0.1. This name.local will
     # resolve to the public IP instead of localhost.
     sed -i -r "s/^(127\.0\.0\.1\s+)(.*) `hostname` (.+)/\1 \3/" /etc/hosts
+
+    # Add the external IP on the 2nd interface with `hostname` to /etc/hosts,
+    # for proper resolving.
+    IP=$(ip route show dev $(get_netdev 3) | awk '/ / { print $7 }')
+    echo "${IP} `hostname`" >> /etc/hosts
 
     yum install -y epel-release
     rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-7
@@ -78,8 +91,8 @@ function configure_kolla {
     sed -i -r "s,^[# ]*docker_namespace:.+$,docker_namespace: \"lokolla\"," /etc/kolla/globals.yml
     sed -i -r "s,^[# ]*docker_insecure_registry:.+$,docker_insecure_registry: \"True\"," /etc/kolla/globals.yml
     # Set network interfaces
-    sed -i -r "s,^[# ]*network_interface:.+$,network_interface: \"eth1\"," /etc/kolla/globals.yml
-    sed -i -r "s,^[# ]*neutron_external_interface:.+$,neutron_external_interface: \"eth2\"," /etc/kolla/globals.yml
+    sed -i -r "s,^[# ]*network_interface:.+$,network_interface: \"$(get_netdev 3)\"," /etc/kolla/globals.yml
+    sed -i -r "s,^[# ]*neutron_external_interface:.+$,neutron_external_interface: \"$(get_netdev 2)\"," /etc/kolla/globals.yml
 }
 
 # Configure the operator node and install some additional packages.
@@ -117,23 +130,11 @@ scp_if_ssh=True
 EOF
     chown vagrant: ~vagrant/.ansible.cfg
 
-    # The openrc file.
-    cat > ~vagrant/openrc <<EOF
-export OS_AUTH_URL="$(ADMIN_PROTOCOL)://${SUPPORT_NODE}:35357/v3"
-export OS_USERNAME=admin
-export OS_PASSWORD=password
-export OS_TENANT_NAME=admin
-export OS_VOLUME_API_VERSION=3
-export OS_USER_DOMAIN_ID=default
-EOF
-    chown vagrant: ~vagrant/openrc
-
     mkdir -p /etc/kolla/config/nova/
     cat > /etc/kolla/config/nova/nova-compute.conf <<EOF
 [libvirt]
 virt_type=qemu
 EOF
-
 
     # Launch a local registry (and mirror) to speed up pulling images.
     # 0.9.1 is actually the _latest_ tag.
