@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "5a5ae5dd_0a62440a",
+        "filename": "docker/glance/glance-base/extend_start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19300
+      },
+      "writtenOn": "2016-02-08T11:11:15Z",
+      "side": 1,
+      "message": "So currently only glance-api has an extend_start.sh script (for the bootstrap operation).\n\nIn my case I need to ensure that the /var/log/glance directory is present for any Glance program, not only glance-api.  So I\u0027ve decided to add an extend_start.sh script to glance-base.\n\nAnd glance-api\u0027s extend_start.sh script overriding that of glance-base I need to repeat the commands in glance-api/extend_start.sh. This violates the DRY principle but I don\u0027t know how to do differently. FWIW, I\u0027ve seen other places in the Kolla code base when this sort of repetition is made.",
+      "parentUuid": "5a5ae5dd_15d5a51a",
+      "revId": "ec33f73fce991c00ca6c56c902e48349f858a267",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a5ae5dd_35da214d",
         "filename": "docker/glance/glance-base/extend_start.sh",
         "patchSetId": 2
