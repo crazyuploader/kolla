@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5a5ae5dd_5a07b381",
+        "filename": "ansible/roles/elasticsearch/tasks/bootstrap.yml",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 16620
+      },
+      "writtenOn": "2016-02-08T10:24:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a5ae5dd_13b2f394",
+      "revId": "ed6f00e39d4bf6c7a62f8c19bee8d1402739a9c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a5ae5dd_2fd797ee",
         "filename": "ansible/roles/elasticsearch/tasks/bootstrap.yml",
         "patchSetId": 9
@@ -30,6 +48,24 @@
       "writtenOn": "2016-02-04T10:02:46Z",
       "side": 1,
       "message": "Why do you need a bootstrap container for Elasticsearch?  What does the bootstrap container do exactly?",
+      "revId": "ed6f00e39d4bf6c7a62f8c19bee8d1402739a9c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_b733a2aa",
+        "filename": "ansible/roles/elasticsearch/tasks/bootstrap.yml",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 16620
+      },
+      "writtenOn": "2016-02-08T10:24:17Z",
+      "side": 1,
+      "message": "previously I used it to chown on bootstrap, but now there is a different condition in extend_start, so I think that you are right and we can remove bootstrap",
+      "parentUuid": "5a5ae5dd_2fd797ee",
       "revId": "ed6f00e39d4bf6c7a62f8c19bee8d1402739a9c4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5a5ae5dd_5dfccd71",
+        "filename": "ansible/roles/elasticsearch/tasks/start.yml",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 16620
+      },
+      "writtenOn": "2016-02-08T10:24:17Z",
+      "side": 1,
+      "message": "\"In order for elasticsearch to configure itself in the most optimal way possible, you\u0027ll want to run the container privileged. This isn\u0027t required, but will do things like jvm malloc.\" \n(Source: https://github.com/Hewlett-Packard-ESS/docker-elasticsearch)\n\nthat\u0027s why I used privileged, but I can change it if you think that we don\u0027t need it",
+      "parentUuid": "5a5ae5dd_73ba4770",
+      "revId": "ed6f00e39d4bf6c7a62f8c19bee8d1402739a9c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a5ae5dd_33adaf31",
         "filename": "docker/elasticsearch/Dockerfile.j2",
         "patchSetId": 9
@@ -64,6 +118,24 @@
       "writtenOn": "2016-02-04T16:41:20Z",
       "side": 1,
       "message": "1. Could you put the repos for CentOS and Ubuntu to the same place? Either in base or in elasticsearch Dockerfile\n2. In ubuntu, we are in favor of fetching key from keyserver.ubuntu.com[0]\n\n[0] https://github.com/openstack/kolla/blob/master/docker/base/Dockerfile.j2#L152",
+      "revId": "ed6f00e39d4bf6c7a62f8c19bee8d1402739a9c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_fc96d1ee",
+        "filename": "docker/elasticsearch/Dockerfile.j2",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 16620
+      },
+      "writtenOn": "2016-02-08T10:24:17Z",
+      "side": 1,
+      "message": "1. done - both in base\n2. done",
+      "parentUuid": "5a5ae5dd_33adaf31",
       "revId": "ed6f00e39d4bf6c7a62f8c19bee8d1402739a9c4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "5a5ae5dd_bc9cd90e",
+        "filename": "docker/elasticsearch/Dockerfile.j2",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 16620
+      },
+      "writtenOn": "2016-02-08T10:24:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a5ae5dd_d3abfb1b",
+      "revId": "ed6f00e39d4bf6c7a62f8c19bee8d1402739a9c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a5ae5dd_f3a63752",
         "filename": "docker/elasticsearch/Dockerfile.j2",
         "patchSetId": 9
@@ -98,6 +188,24 @@
       "writtenOn": "2016-02-04T16:41:20Z",
       "side": 1,
       "message": "I do not test this. But could we put the data/logs/scripts folder to /var/lib/elasticsearch? In the linuxs conventional: /var contains files which may change in size.",
+      "revId": "ed6f00e39d4bf6c7a62f8c19bee8d1402739a9c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_9caf9d29",
+        "filename": "docker/elasticsearch/Dockerfile.j2",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 16620
+      },
+      "writtenOn": "2016-02-08T10:24:17Z",
+      "side": 1,
+      "message": "we can, but then we have to specify these paths in elasticsearch.yml (see elasticsearch.yml.j2 in next patch)",
+      "parentUuid": "5a5ae5dd_f3a63752",
       "revId": "ed6f00e39d4bf6c7a62f8c19bee8d1402739a9c4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "5a5ae5dd_fc4b3185",
+        "filename": "docker/elasticsearch/Dockerfile.j2",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 16620
+      },
+      "writtenOn": "2016-02-08T10:24:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a5ae5dd_9364a322",
+      "revId": "ed6f00e39d4bf6c7a62f8c19bee8d1402739a9c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a5ae5dd_b3675f24",
         "filename": "docker/elasticsearch/Dockerfile.j2",
         "patchSetId": 9
@@ -132,6 +258,24 @@
       "writtenOn": "2016-02-04T16:41:20Z",
       "side": 1,
       "message": "Add a space between the \u0027#\u0027 and words in comments.",
+      "revId": "ed6f00e39d4bf6c7a62f8c19bee8d1402739a9c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_1c516d36",
+        "filename": "docker/elasticsearch/Dockerfile.j2",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 16620
+      },
+      "writtenOn": "2016-02-08T10:24:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a5ae5dd_b3675f24",
       "revId": "ed6f00e39d4bf6c7a62f8c19bee8d1402739a9c4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
