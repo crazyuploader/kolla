@@ -10,6 +10,14 @@ RUN yum install -y \
         python-pecan \
     && yum clean all
 
+    {% elif base_distro in ['ubuntu'] %}
+
+RUN apt-get install -y --no-install-recommends \
+        ceilometer-agent-compute \
+        python-ceilometerclient \
+        python-pecan \
+    && apt-get clean
+
     {% endif %}
 {% endif %}
 
