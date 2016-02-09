@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a5ae5dd_d55a5150",
+        "filename": "docker/nova/nova-compute/extend_start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-09T09:50:22Z",
+      "side": 1,
+      "message": "We need an additional check in here that will adjust the perms for /var/lib/nova/instances should it have the wrong perms if there is a scenario where it could already exist.\n\nLook at the mariadb extend_start for an example of the if+stat command that im talking about\n\nThat said, this _should_ be a named volume and as such it shouldn\u0027t have any directories underneath it",
+      "revId": "23deecf0d824c253b33cd1b80bb4750c18f2afa0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
