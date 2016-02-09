@@ -4,6 +4,6 @@
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     sudo chown nova: /var/lib/nova/
-    mkdir /var/lib/nova/instances
+    mkdir -p /var/lib/nova/instances
     exit 0
 fi
