@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5a5ae5dd_2187e313",
+        "filename": "ansible/roles/common/tasks/start.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 19300
+      },
+      "writtenOn": "2016-02-09T11:01:49Z",
+      "side": 1,
+      "message": "The use of /run/heka-kolla instead of /run/kolla for he host directory is temporary.  This is to avoid conflicts with Rsyslog.  See the commit message for more detail.\n\nAnd yes, I named the directory /run/kolla in the container.  Do you see a problem with that?",
+      "parentUuid": "5a5ae5dd_a112f356",
+      "revId": "ffd87206c6e28bd9b96d58f002c06e05d68b77e4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a5ae5dd_c10fef2c",
         "filename": "ansible/roles/common/templates/heka-global.toml.j2",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2016-02-09T10:48:22Z",
       "side": 1,
       "message": "this should be /dev/log\n\nWhen you bind from a container do it like this\n\n  - \"/run/kolla/log:/dev/log\"\n\nThat way /dev/log in a container is always the appropriate log",
+      "revId": "ffd87206c6e28bd9b96d58f002c06e05d68b77e4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_c1d7efbd",
+        "filename": "ansible/roles/common/templates/heka-global.toml.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 19300
+      },
+      "writtenOn": "2016-02-09T11:01:49Z",
+      "side": 1,
+      "message": "Note that Heka plays the role of the Syslog server here.  Heka is the one creating the \"log\" socket.  So I cannot use\n\n    - \"/run/kolla/log:/dev/log\"\n\nfor Heka itself.  That\u0027s the reason I\u0027ve used:\n\n    - \"/run/kolla-heka:/run/kolla\"\n\n(which will become \"/run/kolla:/run/kolla\" when Rsyslog is gone)",
+      "parentUuid": "5a5ae5dd_c10fef2c",
       "revId": "ffd87206c6e28bd9b96d58f002c06e05d68b77e4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
