@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a5ae5dd_a112f356",
+        "filename": "ansible/roles/common/tasks/start.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-09T10:48:22Z",
+      "side": 1,
+      "message": "this confuses me. Why are we binding /run/heka-kolla on the host to /run/kolla in the container?",
+      "revId": "ffd87206c6e28bd9b96d58f002c06e05d68b77e4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_c10fef2c",
+        "filename": "ansible/roles/common/templates/heka-global.toml.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-09T10:48:22Z",
+      "side": 1,
+      "message": "this should be /dev/log\n\nWhen you bind from a container do it like this\n\n  - \"/run/kolla/log:/dev/log\"\n\nThat way /dev/log in a container is always the appropriate log",
+      "revId": "ffd87206c6e28bd9b96d58f002c06e05d68b77e4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
