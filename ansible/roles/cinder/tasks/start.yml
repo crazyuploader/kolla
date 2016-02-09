@@ -47,3 +47,14 @@
       - "/run/:/run/"
       - "/run/kolla/log:/dev/log"
   when: inventory_hostname in groups['cinder-volume']
+
+- name: Starting cinder-backup container
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    name: "cinder_backup"
+    image: "{{ cinder_backup_image_full }}"
+    volumes:
+      - "{{ node_config_directory }}/cinder-backup/:{{ container_config_directory }}/:ro"
+      - "/run/kolla/log:/dev/log"
+  when: inventory_hostname in groups['cinder-backup']
