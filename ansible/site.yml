@@ -32,6 +32,12 @@
         tags: kibana,
         when: enable_elk | bool }
 
+- hosts: logstash
+  roles:
+    - { role: logstash,
+        tags: logstash,
+        when: enable_elk | bool }
+
 - hosts: memcached
   roles:
     - { role: memcached,

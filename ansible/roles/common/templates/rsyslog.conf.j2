@@ -7,6 +7,11 @@ $KLogPermitNonKernelFacility on
 $ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat
 $RepeatedMsgReduction on
 
+{% if enable_elk|bool  %}
+#send logs to logstash
+*.* @@{{ kolla_internal_address }}:{{ logstash_port }}
+
+{% else %}
 $template KollaToolboxFile,"/var/log/kolla_toolbox.log"
 :syslogtag,contains,"toolbox" ?KollaToolboxFile
 
@@ -145,3 +150,4 @@ $template DynFile,"/var/log/syslog.log"
   ?DynFile
   stop
 }
+{% endif %}

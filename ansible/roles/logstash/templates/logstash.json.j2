@@ -1,0 +1,11 @@
+{
+    "command": "/opt/logstash/bin/logstash -f /etc/logstash",
+    "config_files": [
+        {
+            "source": "{{ container_config_directory }}/logstash.conf",
+            "dest": "/etc/logstash/logstash.conf",
+            "owner": "logstash",
+            "perm": "0600"
+        }
+    ]
+}

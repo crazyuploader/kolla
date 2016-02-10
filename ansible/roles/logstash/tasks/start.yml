@@ -1,0 +1,9 @@
+---
+- name: Starting logstash container
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    image: "{{ logstash_image_full }}"
+    name: "logstash"
+    volumes:
+      - "{{ node_config_directory }}/logstash/:{{ container_config_directory }}/:ro"
