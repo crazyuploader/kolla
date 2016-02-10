@@ -79,7 +79,11 @@ To install Kolla tools and Python dependencies use:
 ::
 
     git clone https://git.openstack.org/openstack/kolla
+
+    #if you are in virtual environemnt:
     pip install kolla/
+    #otherwise:
+    sudo pip install kolla/
 
 Copy Kolla configuration to /etc:
 
