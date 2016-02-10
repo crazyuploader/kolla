@@ -49,7 +49,7 @@ and OverlayFS. In order to update kernel in Ubuntu 14.04 LTS to 4.2, run:
 
 ::
 
-    sudo apt-get install linux-image-generic-lts-wily
+    apt-get install linux-image-generic-lts-wily
 
 .. NOTE:: Install is *very* sensitive about version of components.  Please
   review carefully because default Operating System repos are likely out of
@@ -64,6 +64,8 @@ Docker Python           1.6.0        none         On target nodes
 Python Jinja2           2.6.0        none         On deployment host
 =====================   ===========  ===========  =========================
 
+.. NOTE:: Some commands below may require root permissions (e.g. pip, apt-get).
+
 Make sure "pip" package manager is installed before procceed:
 
 ::
@@ -72,7 +74,7 @@ Make sure "pip" package manager is installed before procceed:
     easy_install pip
 
     # Ubuntu 14.04 LTS
-    sudo apt-get install python-pip
+    apt-get install python-pip
 
 To install Kolla tools and Python dependencies use:
 
@@ -116,7 +118,7 @@ is 1.8.3 or later and you are running Liberty, downgrade using these commands:
     systemctl restart docker.service
 
     # Ubuntu 14.04 LTS
-    sudo apt-get install docker-engine=1.8.2-0~trusty
+    apt-get install docker-engine=1.8.2-0~trusty
 
 On the system where the OpenStack CLI/Python code is run, the Kolla community
 recommends installing the OpenStack python clients if they are not installed.
@@ -127,7 +129,7 @@ following requirements are needed to build the client code:
 ::
 
    # Ubuntu
-   sudo apt-get install -y python-dev libffi-dev libssl-dev gcc
+   apt-get install -y python-dev libffi-dev libssl-dev gcc
 
    # Centos 7
    yum install -y python-devel libffi-devel openssl-devel gcc
