@@ -14,6 +14,14 @@
       - "rsyslog:/var/log"
       - "rsyslog_socket:/var/lib/kolla/rsyslog/"
 
+- name: Waiting the rsyslog service to be ready
+  command: "docker exec rsyslog test -S /var/lib/kolla/rsyslog/log"
+  register: check_log_file
+  until: check_log_file | success
+  changed_when: False
+  retries: 10
+  delay: 2
+
 - name: Starting kolla-toolbox container
   kolla_docker:
     action: "start_container"
