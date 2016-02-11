@@ -689,13 +689,7 @@ class KollaWorker(object):
         return queue
 
 
-def main():
-    conf = cfg.ConfigOpts()
-    common_config.parse(conf, sys.argv[1:], prog='kolla-build')
-
-    if conf.debug:
-        LOG.setLevel(logging.DEBUG)
-
+def build(conf):
     kolla = KollaWorker(conf)
     kolla.setup_working_dir()
     kolla.find_dockerfiles()
@@ -735,6 +729,22 @@ def main():
     kolla.cleanup()
 
     return kolla.get_image_statuses()
+
+
+def main():
+    conf = cfg.ConfigOpts()
+    common_config.parse(conf, sys.argv[1:], prog='kolla-build')
+
+    if conf.debug:
+        LOG.setLevel(logging.DEBUG)
+
+    result = build(conf)
+    bad_results = result[0]
+
+    if len(bad_results) > 0:
+        sys.exit(1)
+    else:
+        sys.exit(0)
 
 
 if __name__ == '__main__':
