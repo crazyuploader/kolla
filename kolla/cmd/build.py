@@ -701,7 +701,7 @@ def main():
     kolla.summary()
     kolla.cleanup()
 
-    return kolla.get_image_statuses()
+    LOG.info(kolla.get_image_statuses())
 
 
 if __name__ == '__main__':
