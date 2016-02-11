@@ -15,6 +15,7 @@ import os
 import sys
 
 from mock import patch
+from oslo_config import fixture as cfg
 from oslo_log import fixture as log_fixture
 from oslo_log import log as logging
 from oslotest import base
@@ -24,6 +25,7 @@ import testtools
 sys.path.append(
     os.path.abspath(os.path.join(os.path.dirname(__file__), '../tools')))
 from kolla.cmd import build
+from kolla.common import config
 
 LOG = logging.getLogger(__name__)
 
@@ -36,14 +38,19 @@ class BuildTest(object):
         super(BuildTest, self).setUp()
         self.useFixture(log_fixture.SetLogLevel([__name__],
                                                 logging.logging.INFO))
-        self.build_args = [__name__, "--debug", '--threads', '4']
+
+        self.CONF = self.useFixture(cfg.Config()).conf
+        for group, opts in config.list_opts():
+            self.CONF.register_opts(opts, group)
+
+        self.CONF.debug = True
+        self.CONF.threads = 4
 
     @testtools.skipUnless(os.environ.get('DOCKER_BUILD_TEST'),
                           'Skip the docker build test')
     def runTest(self):
-        with patch.object(sys, 'argv', self.build_args):
-            LOG.info("Running with args %s", self.build_args)
-            bad_results, good_results, unmatched_results = build.main()
+        bad_results, good_results, unmatched_results = \
+            build.build(self.CONF)
 
         failures = 0
         for image, result in six.iteritems(bad_results):
@@ -76,8 +83,8 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
 
     def setUp(self):
         super(BuildTestCentosBinary, self).setUp()
-        self.build_args.extend(["--base", "centos",
-                                "--type", "binary"])
+        self.CONF.base = "centos"
+        self.CONF.type = "binary"
 
 
 class BuildTestCentosSource(BuildTest, base.BaseTestCase):
@@ -89,8 +96,8 @@ class BuildTestCentosSource(BuildTest, base.BaseTestCase):
 
     def setUp(self):
         super(BuildTestCentosSource, self).setUp()
-        self.build_args.extend(["--base", "centos",
-                                "--type", "source"])
+        self.CONF.base = "centos"
+        self.CONF.type = "source"
 
 
 class BuildTestUbuntuSource(BuildTest, base.BaseTestCase):
@@ -98,23 +105,23 @@ class BuildTestUbuntuSource(BuildTest, base.BaseTestCase):
 
     def setUp(self):
         super(BuildTestUbuntuSource, self).setUp()
-        self.build_args.extend(["--base", "ubuntu",
-                                "--type", "source"])
+        self.CONF.base = "ubuntu"
+        self.CONF.type = "source"
 
 
 class DeployTestCentosBinary(BuildTestCentosBinary):
     def setUp(self):
         super(DeployTestCentosBinary, self).setUp()
-        self.build_args.extend(["--profile", "gate"])
+        self.CONF.profile = "gate"
 
 
 class DeployTestCentosSource(BuildTestCentosSource):
     def setUp(self):
         super(DeployTestCentosSource, self).setUp()
-        self.build_args.extend(["--profile", "gate"])
+        self.CONF.profile = "gate"
 
 
 class DeployTestUbuntuSource(BuildTestUbuntuSource):
     def setUp(self):
         super(DeployTestUbuntuSource, self).setUp()
-        self.build_args.extend(["--profile", "gate"])
+        self.CONF.profile = "gate"
