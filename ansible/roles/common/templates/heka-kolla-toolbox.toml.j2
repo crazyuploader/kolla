@@ -1,0 +1,8 @@
+# kolla-toolbox writes its logs to Syslog, so the generic Syslog input
+# set in heka-global.toml.j2 is used.
+
+[kolla-toolbox_file_output]
+type = "FileOutput"
+message_matcher = "Type == 'Syslog' && (Fields[programname] == 'sudo' || Fields[programname] =~ /(?i:ansible)/)"
+path = "/var/log/kolla/kolla-toolbox.log"
+encoder = "syslog_encoder"
