@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a57f1b5_5016ef4c",
+        "filename": "tools/kolla-ansible",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-02-12T02:34:15Z",
+      "side": 1,
+      "message": "and the passwords.yml?",
+      "revId": "62558e8ec4a8ccfc243393cf470038f7d1c586c1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a57f1b5_7013eb5b",
+        "filename": "tools/kolla-ansible",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-02-12T02:34:15Z",
+      "side": 1,
+      "message": "this variable name is a little confused. how about use the logical like\n\nEXTRA_OPTS\u003d\"\"\nCONFIG_DIR\u003d/etc/kolla\n...\n\n   (--configdir)\n           CONFIG_DIR\u003d$2\n           shift 2\n           ;;\n...\nCMD\u003d\"ansible-playbook ${EXTRA_OPTS} -e @${CONFIG_DIR}/globals.yml -e @${CONFIG_DIR}/passwords.yml ....\"",
+      "revId": "62558e8ec4a8ccfc243393cf470038f7d1c586c1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
