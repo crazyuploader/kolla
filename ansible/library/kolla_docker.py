@@ -220,9 +220,11 @@ class DockerWorker(object):
                     return image
 
     def check_volume(self):
-        for vol in self.dc.volumes()['Volumes']:
-            if vol['Name'] == self.params.get('name'):
-                return vol
+        volumes = self.dc.volumes()['Volumes']
+        if volumes:
+            for vol in volumes:
+                if vol['Name'] == self.params.get('name'):
+                    return vol
 
     def check_container(self):
         find_name = '/{}'.format(self.params.get('name'))
