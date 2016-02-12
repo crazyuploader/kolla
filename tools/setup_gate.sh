@@ -79,6 +79,7 @@ function setup_ansible {
     mkdir /tmp/kolla
 
     sudo -H pip install "ansible<2" "docker-py>=1.6.0"
+    detect_distro
 
     setup_inventory
 
@@ -100,7 +101,6 @@ function setup_logging {
     mkdir -p /tmp/logs/{ansible,build}
 }
 
-detect_distro
 setup_logging
 tools/dump_info.sh
 setup_ssh
