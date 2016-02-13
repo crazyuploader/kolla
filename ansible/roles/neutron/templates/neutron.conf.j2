@@ -33,6 +33,7 @@ service_plugins = router
 [nova]
 auth_url = http://{{ kolla_internal_address }}:{{ keystone_admin_port }}
 auth_type = password
+auth_plugin = password
 project_domain_id = default
 user_domain_id = default
 region_name = {{ openstack_region_name }}
@@ -59,6 +60,7 @@ connection = mysql+pymysql://{{ neutron_database_user }}:{{ neutron_database_pas
 auth_uri = http://{{ kolla_internal_address }}:{{ keystone_public_port }}
 auth_url = http://{{ kolla_internal_address }}:{{ keystone_admin_port }}
 auth_type = password
+auth_plugin = password
 project_domain_id = default
 user_domain_id = default
 project_name = service
