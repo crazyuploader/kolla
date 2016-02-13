@@ -56,7 +56,7 @@
     - inventory_hostname == groups['mariadb'][0]
 
 - name: Waiting for MariaDB service to be ready
-  command: "docker exec mariadb ls /var/lib/mysql/mariadb.pid"
+  command: "docker exec mariadb ls /var/lib/mysql/cluster.exists"
   register: bootstrap_result
   when:
     - delegate_host == 'None'
