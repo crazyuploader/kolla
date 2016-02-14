@@ -9,6 +9,7 @@
     - "cinder-backup"
     - "cinder-scheduler"
     - "cinder-volume"
+    - "cinder-rpcbind"
 
 - name: Copying over config.json files for services
   template:
@@ -19,6 +20,7 @@
     - "cinder-backup"
     - "cinder-scheduler"
     - "cinder-volume"
+    - "cinder-rpcbind"
 
 - name: Copying over cinder.conf
   merge_configs:
@@ -38,3 +40,11 @@
     - "cinder-backup"
     - "cinder-scheduler"
     - "cinder-volume"
+
+- name: Copying over nfs_shares files for cinder_volume
+  template:
+    src: "{{ node_custom_config }}/cinder/nfs_shares.j2"
+    dest: "{{ node_config_directory }}/{{ item }}/nfs_shares"
+  with_items:
+    - "cinder-volume"
+  when: enable_cinder_backend_nfs | bool

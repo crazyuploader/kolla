@@ -65,3 +65,17 @@
     privileged: True
     volumes: '{{ cinder_backup_mounts | reject("equalto", "") | list}}'
   when: inventory_hostname in groups['cinder-backup']
+
+- name: Starting cinder-rpcbind container
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    name: "cinder_rpcbind"
+    image: "{{ cinder_rpcbind_image_full }}"
+    volumes:
+      - "{{ node_config_directory }}/cinder-rpcbind/:{{ container_config_directory }}/:ro"
+      - "/etc/localtime:/etc/localtime:ro"
+      - "kolla_logs:/var/log/kolla/"
+  when:
+      - enable_cinder_backend_nfs | bool
+      - inventory_hostname in groups['cinder-volume']
