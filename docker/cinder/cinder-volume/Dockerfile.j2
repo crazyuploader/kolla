@@ -12,7 +12,7 @@ RUN yum install -y \
    {% elif base_distro in ['ubuntu'] %}
 
 RUN apt-get install -y --no-install-recommends \
-        cinder-volume \
+        cinder-volume nfs-common\
     && apt-get clean
 
     {% endif %}
