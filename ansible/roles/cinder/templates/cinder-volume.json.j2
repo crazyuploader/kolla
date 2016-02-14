@@ -19,5 +19,12 @@
             "owner": "cinder",
             "perm": "0600"
         }{% endif %}
+        {% if cinder_volume_driver == "nfs" %},
+        {
+            "source": "{{ container_config_directory }}/nfs_shares",
+            "dest": "/etc/cinder/nfs_shares",
+            "owner": "cinder",
+            "perm": "0600"
+        }{% endif %}
     ]
 }
