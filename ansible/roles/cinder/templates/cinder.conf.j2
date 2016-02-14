@@ -21,6 +21,9 @@ enabled_backends = lvmdriver-1
 {% elif cinder_volume_driver == "ceph" %}
 default_volume_type = rbd-1
 enabled_backends = rbd-1
+{% elif cinder_volume_driver == "nfs" %}
+default_volume_type = nfs-1
+enabled_backends = nfs-1
 {% endif %}
 
 {% if service_name == "cinder-backup" and cinder_volume_driver == "ceph" %}
@@ -82,5 +85,9 @@ rbd_store_chunk_size = 4
 rados_connect_timeout = -1
 rbd_user = cinder
 rbd_secret_uuid = {{ rbd_secret_uuid }}
+{% elif cinder_volume_driver == "nfs" %}
+[nfs-1]
+volume_driver = cinder.volume.drivers.nfs.NfsDriver
+volume_backend_name = nfs-1
+nfs_shares_config = /etc/cinder/nfs_shares
 {% endif %}
-
