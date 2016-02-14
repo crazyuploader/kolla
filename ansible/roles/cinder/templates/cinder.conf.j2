@@ -85,6 +85,12 @@ volume_backend_name = lvm-1
 iscsi_helper = tgtadm
 iscsi_protocol = iscsi
 
+{% elif enable_cinder_backend_nfs | bool %}
+[nfs-1]
+volume_driver = cinder.volume.drivers.nfs.NfsDriver
+volume_backend_name = nfs-1
+nfs_shares_config = /etc/cinder/nfs_shares
+
 {% elif enable_ceph | bool and cinder_backend_ceph | bool %}
 [rbd-1]
 volume_driver = cinder.volume.drivers.rbd.RBDDriver

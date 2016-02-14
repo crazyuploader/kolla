@@ -34,6 +34,10 @@ cinder_volume_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ d
 cinder_volume_tag: "{{ openstack_release }}"
 cinder_volume_image_full: "{{ cinder_volume_image }}:{{ cinder_volume_tag }}"
 
+cinder_rpcbind_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-cinder-rpcbind"
+cinder_rpcbind_tag: "{{ openstack_release }}"
+cinder_rpcbind_image_full: "{{ cinder_rpcbind_image }}:{{ cinder_rpcbind_tag }}"
+
 cinder_scheduler_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-cinder-scheduler"
 cinder_scheduler_tag: "{{ openstack_release }}"
 cinder_scheduler_image_full: "{{ cinder_scheduler_image }}:{{ cinder_scheduler_tag }}"
@@ -74,6 +78,9 @@ cinder_backends:
   - name: "lvm-1"
     driver: "lvm"
     enabled: "{{ enable_cinder_backend_lvm | bool }}"
+  - name: "nfs-1"
+    driver: "nfs"
+    enabled: "{{ enable_cinder_backend_nfs | bool }}"
 
 cinder_enabled_backends: "{{ cinder_backends|selectattr('enabled', 'equalto', true)|list }}"
 
