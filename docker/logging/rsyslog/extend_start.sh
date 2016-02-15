@@ -1,5 +1,5 @@
 #!/bin/bash
 
-if [[ -e "/dev/log" ]]; then
-    rm -rf /dev/log
+if [[ -e "/var/lib/kolla/log" ]]; then
+    rm -rf /var/lib/kolla/log
 fi
