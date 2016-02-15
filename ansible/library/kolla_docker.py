@@ -162,6 +162,7 @@ EXAMPLES = '''
         name: name_of_volume
 '''
 
+import collections
 import os
 
 import docker
@@ -404,7 +405,7 @@ class DockerWorker(object):
             return None, None
 
         vol_list = list()
-        vol_dict = dict()
+        vol_dict = collections.OrderedDict()
 
         for vol in volumes:
             if ':' not in vol:
