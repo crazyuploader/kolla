@@ -19,10 +19,10 @@ function check_failure {
     journalctl --no-pager -u docker.service || :
     cat /var/log/upstart/docker.log || :
 
-    if [[ -n ${failed_containers} ]]; then
-        echo 'FAILED'
-        exit 1
-    fi
+    nova serivce-list
+    neutron agent-list
+    nova list
+    nova list | awk '/4/ {print $2}' | xargs -n1 nova show
 }
 
 function write_configs {
@@ -69,5 +69,12 @@ ip l a fake_interface type dummy
 
 # Actually do the deployment
 tools/kolla-ansible -vvv deploy
+tools/kolla-ansible -vvv post-deploy
 
-# TODO(SamYaple): Actually do functional testing of OpenStack
+# Test OpenStack Environment
+source /etc/kolla/admin-openrc.sh
+tools/init-runonce
+nova boot --poll --image $(openstack image list | awk '/cirros/ {print $2}') --nic net-id=$(openstack network list | awk '/demo-net/ {print $2}') --flavor 1 kolla_boot_test
+
+# If the status is not ACTIVE, print info and exit 1
+nova show kolla_boot_test | awk '{buf=buf"\n"$0} $2=="status" && $4!="ACTIVE" {failed="yes"}; END {if (failed=="yes") print buf; exit 1}'
