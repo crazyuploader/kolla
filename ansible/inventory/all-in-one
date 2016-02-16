@@ -78,6 +78,10 @@ control
 [mistral:children]
 control
 
+[manila:children]
+control
+
+
 # Additional control implemented here. These groups allow you to control which
 # services run on which hosts at a per-service level.
 #
@@ -138,6 +142,16 @@ storage
 cinder
 
 [cinder-volume:children]
+storage
+
+# Manila
+[manila-api:children]
+manila
+
+[manila-scheduler:children]
+manila
+
+[manila-share:children]
 storage
 
 # Swift
