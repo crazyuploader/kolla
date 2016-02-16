@@ -8,6 +8,7 @@ fi
 
 if [ -n "$1" ]; then
     containers_to_kill=($(docker ps | grep -E "$1" | awk '{print $1}'))
+    volumes_to_remove=($(docker volume ls | grep -E "$1" | awk '{print $1}'))
 else
     containers_to_kill=(
         cinder_{volume,scheduler,backup,api} \
@@ -32,6 +33,17 @@ else
         rsyslog \
         swift_{account_{auditor,reaper,replicator,server},container_{auditor,replicator,server,updater},object_{auditor,expirer,replicator,server,updater},proxy_server,rsyncd}
     )
+    volumes_to_remove=(
+        glance \
+        ironic-pxe \
+        mariadb \
+        openvswitch_db \
+        neutron_metadata_socket \
+        nova_{compute,libvirt} \
+        ceph_mon_config \
+        rabbitmq \
+        rsyslog{,_socket}
+    )
 fi
 
 echo "Stopping containers..."
@@ -39,5 +51,8 @@ echo "Stopping containers..."
 
 echo "Removing containers..."
 (docker rm -v -f ${containers_to_kill[@]} 2>&1) > /dev/null
+
+echo "Removing volumes..."
+(docker volume rm ${volumes_to_remove[@]} 2>&1) > /dev/null
 
 echo "All cleaned up!"
