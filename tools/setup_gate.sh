@@ -81,7 +81,7 @@ function setup_ansible {
     RAW_INVENTORY=/tmp/kolla/raw_inventory
     mkdir /tmp/kolla
 
-    sudo -H pip install "ansible<2" "docker-py>=1.6.0"
+    sudo -H pip install "ansible<2" "docker-py>=1.6.0" "python-openstackclient"
     detect_distro
 
     setup_inventory
