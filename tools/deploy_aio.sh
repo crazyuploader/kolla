@@ -30,6 +30,7 @@ kolla_internal_address: "169.254.169.10"
 docker_restart_policy: "never"
 network_interface: "eth0"
 neutron_external_interface: "fake_interface"
+enable_ironic: "yes"
 EOF
 
 # Create dummy interface for neutron
