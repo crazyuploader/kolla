@@ -38,6 +38,7 @@ network_interface: "eth0"
 neutron_external_interface: "fake_interface"
 enable_horizon: "no"
 enable_heat: "no"
+enable_ironic: "yes"
 EOF
 
     cat << EOF > /etc/kolla/config/nova.conf
