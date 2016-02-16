@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "dae33548_29fbd1c2",
+        "filename": "docker/base/start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-02-16T15:35:09Z",
+      "side": 1,
+      "message": "found the `/dev/log` is not created as link.\n\n    # docker exec -it kolla_toolbox bash\n    bash-4.2$ ls -alh /dev/log\n    srw-rw-rw-. 1 root root 0 Feb 16 09:10 /dev/log\n    bash-4.2$ logger a\n\nadd make a logger, the host rsyslog will receive it.\n\nthe expected `/dev/log` should be \n\n    lrwsrwsrws. 1 root root 0 Feb 16 09:10 /dev/log -\u003e /var/lib/kolla/rsyslog/log",
+      "parentUuid": "dae33548_be86f910",
+      "revId": "690e6853de1215775c672c9cb6be5190887b37da",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dae33548_5bc6df48",
         "filename": "docker/base/sudoers",
         "patchSetId": 2
