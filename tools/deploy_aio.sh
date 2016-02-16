@@ -70,4 +70,6 @@ ip l a fake_interface type dummy
 # Actually do the deployment
 tools/kolla-ansible -vvv deploy
 
-# TODO(SamYaple): Actually do functional testing of OpenStack
+# Test OpenStack Environment
+tools/init-runonce
+nova boot --poll --image $(openstack image list | awk '/cirros/ {print $2}') --nic net-id=$(openstack network list | awk '/demo-net/ {print $2}') --flavor 1 kolla_boot_test
