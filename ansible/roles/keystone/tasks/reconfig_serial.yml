@@ -1,0 +1,27 @@
+---
+- include: config.yml
+
+- name: Check the configs
+  command: docker exec {{ project_name }} /usr/local/bin/kolla_set_configs --check
+  changed_when: false
+  failed_when: false
+  register: check_result
+
+- name: Remove the {{ project_name }} container
+  kolla_docker:
+    name: "{{ project_name }}"
+    action: "remove_container"
+  when:
+    - config_strategy == "COPY_ONCE"
+    - check_result.rc == 1
+
+- include: start.yml
+  when:
+    - config_strategy == "COPY_ONCE"
+    - check_result.rc == 1
+
+- name: Restart {{ project_name }}service
+  command: docker restart {{ project_name }}
+  when:
+    - config_strategy == 'COPY_ALWAYS'
+    - check_result.rc == 1

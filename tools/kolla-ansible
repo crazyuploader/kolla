@@ -133,7 +133,10 @@ case "$1" in
         ACTION="Upgrading OpenStack Environment"
         EXTRA_OPTS="$EXTRA_OPTS -e action=upgrade"
         ;;
-
+(reconfig)
+        ACTION="Re-configure OpenStack service"
+        EXTRA_OPTS="$EXTRA_OPTS -e action=reconfig"
+        ;;
 (*)     usage
         exit 0
         ;;
