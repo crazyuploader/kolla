@@ -1,0 +1,13 @@
+- include: config.yml
+
+# TODO(Jeffrey4l): how to force remove container when
+# config changed?
+- include: start.yml
+  serial: "30%"
+  when: config_strategy == COPY_ONCE
+
+- name: Restart keystone service
+  # command: docker kill -s HUB keystone
+  command: docker restart keystone
+  serial: "30%"
+  when: config_strategy == COPY_ALWAYS
