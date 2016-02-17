@@ -1,0 +1,20 @@
+---
+- include: config.yml
+
+- name: Check the configs
+  command: docker exec {{ project_name }} /usr/local/bin/kolla_set_configs --check
+  changed_when: false
+  failed_when: false
+  register: check_result
+
+- name: Remove the config marker
+  command: docker exec {{ project_name }} sudo -E rm -f /configured
+  when:
+    - config_strategy == "COPY_ONCE"
+    - check_result.rc == 1
+
+- name: Restart keystone service
+  command: docker restart {{ project_name }}
+  when:
+    - config_strategy == 'COPY_ONCE' or config_strategy == 'COPY_ALWAYS'
+    - check_result.rc == 1
