@@ -11,6 +11,7 @@
   template:
     src: "{{ item }}.json.j2"
     dest: "{{ node_config_directory }}/{{ item }}/config.json"
+  register: keystone_config_json
   with_items:
     - "keystone"
 
@@ -25,6 +26,7 @@
       - "/etc/kolla/config/messaging.conf"
       - "/etc/kolla/config/keystone.conf"
     dest: "{{ node_config_directory }}/{{ item }}/keystone.conf"
+  register: keystone_conf
   with_items:
     - "keystone"
 
@@ -32,3 +34,4 @@
   template:
     src: "wsgi-keystone.conf.j2"
     dest: "{{ node_config_directory }}/keystone/wsgi-keystone.conf"
+  register: wsgi_keystone_conf
