@@ -1,0 +1,20 @@
+- include: config.yml
+
+- name: Remove the container
+  kolla_docker:
+    action: "remove_container"
+    name: "keystone"
+  when:
+    - config_strategy == COPY_ONCE
+    - keystone_config_json.changed or keystone_conf.changed or wsgi_keystone_conf.changed
+
+- include: start.yml
+  when:
+    - config_strategy == COPY_ONCE
+    - keystone_config_json.changed or keystone_conf.changed or wsgi_keystone_conf.changed
+
+- name: Restart keystone service
+  command: docker restart keystone
+  when:
+    - config_strategy == COPY_ALWAYS
+    - keystone_config_json.changed or keystone_conf.changed or wsgi_keystone_conf.changed
