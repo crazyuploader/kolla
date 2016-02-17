@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dae33548_6133e462",
+        "filename": "ansible/roles/nova/tasks/upgrade.yml",
+        "patchSetId": 15
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-17T18:54:49Z",
+      "side": 1,
+      "message": "this is redudant. this should be removed or the one in conductors.yml should be removed",
+      "revId": "74fba81153ab26338af5faa45b231d3b8cef4575",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae33548_c11bd0c8",
+        "filename": "ansible/roles/nova/tasks/upgrade/conductors.yml",
+        "patchSetId": 15
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-17T18:54:49Z",
+      "side": 1,
+      "message": "This is not idempotent. This will always stop the containers whether the containers differ or not.\n\nWe should query the running nova-conductor containers and see if they are all active and running the latest image. if _not_ then we stop the ones that are not running the latest image.\n\nThis may mean additional return info from kolla_docker, I can help you with that if you need it",
+      "revId": "74fba81153ab26338af5faa45b231d3b8cef4575",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
