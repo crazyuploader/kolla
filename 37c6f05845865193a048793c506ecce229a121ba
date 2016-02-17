@@ -16,6 +16,24 @@
       "revId": "37c6f05845865193a048793c506ecce229a121ba",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae33548_a2234ea6",
+        "filename": "docker/heka/extend_start.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 19300
+      },
+      "writtenOn": "2016-02-17T09:50:59Z",
+      "side": 1,
+      "message": "This comes from me trying to make Heka optional.  When enable_elk was false I just wanted to run the heka container is bootstrap mode to set appropriate owner/group/perms on /var/log/kolla (for services to be able to create log files in that directory).\n\nBut I\u0027ve actually identified a problem with making Heka optional.  If Heka doesn\u0027t run then we won\u0027t collect logs from kolla_toolbox/Ansible.  This is not acceptable, so I think we cannot make Heka optional.  So if we agree with that I can indeed remove the execution of the heka container in bootstrap mode.",
+      "parentUuid": "dae33548_d9a05c93",
+      "revId": "37c6f05845865193a048793c506ecce229a121ba",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
