@@ -16,6 +16,24 @@
       "revId": "085f54a4ca057d466786cfee193c1a38aa2b172c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae33548_7e3efa8c",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 19300
+      },
+      "writtenOn": "2016-02-17T12:36:19Z",
+      "side": 1,
+      "message": "This is what dc.volumes() returns when there are no volumes:\n\n    {u\u0027Volumes\u0027: None, u\u0027Warnings\u0027: None}\n\nSo dc.volumes().get(\u0027Volumes\u0027, list()) will return None in that case as the key \"Volumes\" does exist in the dictionary.\n\nOr are you suggesting to use the following:\n\n    for vol in self.dc.volumes().get(\u0027Volumes\u0027) or list():\n\n?",
+      "parentUuid": "dae33548_19ed4def",
+      "revId": "085f54a4ca057d466786cfee193c1a38aa2b172c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
