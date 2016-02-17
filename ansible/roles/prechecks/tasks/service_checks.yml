@@ -10,3 +10,9 @@
   register: result
   failed_when: result | failed
                or (result.stdout | from_yaml).Server.Version | regex_replace('(\\d+\\.\\d+\\.\\d+).*', '\\1') | version_compare(docker_version_min, '<')
+
+- name: Checking if 'MountFlags' in /usr/lib/systemd/system/docker.service is set to 'shared'
+  command: cat /lib/systemd/system/docker.service
+  register: result
+  failed_when: result.stdout.find('MountFlags=shared') == -1
+  when: inventory_hostname in groups['neutron']
