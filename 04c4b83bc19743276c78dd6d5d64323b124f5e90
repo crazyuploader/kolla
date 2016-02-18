@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "dae33548_4964f9b7",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-18T00:11:09Z",
+      "side": 1,
+      "message": "required or not, its a wrong change that is not appropriate. leading underscores prevent import and is an improper coding style for these functions. even if we did go with this change, you could easily call compare_image something else",
+      "parentUuid": "dae33548_13a865da",
+      "revId": "04c4b83bc19743276c78dd6d5d64323b124f5e90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dae33548_9d180477",
         "filename": "ansible/library/kolla_docker.py",
         "patchSetId": 16
@@ -123,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "dae33548_6908ddda",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-18T00:11:09Z",
+      "side": 1,
+      "message": "I disagree entirely with you. You are adding it in this patch, add it correctly",
+      "parentUuid": "dae33548_13cd05b7",
+      "revId": "04c4b83bc19743276c78dd6d5d64323b124f5e90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dae33548_1de074f9",
         "filename": "ansible/roles/nova/tasks/upgrade/conductors.yml",
         "patchSetId": 16
@@ -152,6 +188,24 @@
       "side": 1,
       "message": "If you use check_container_differs you need to add information about mounts, envs and whatever other configs you use on start as well, which is not DRY",
       "parentUuid": "dae33548_1de074f9",
+      "revId": "04c4b83bc19743276c78dd6d5d64323b124f5e90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae33548_49d6b94f",
+        "filename": "ansible/roles/nova/tasks/upgrade/conductors.yml",
+        "patchSetId": 16
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-18T00:11:09Z",
+      "side": 1,
+      "message": "If you are refering to the duplicated Start command below, this was already identified as a violation of DRY. As to not hold up or further complicate the patch this was somethign we were going to refactor later.\n\nPlease use check_container_differs",
+      "parentUuid": "dae33548_f3750198",
       "revId": "04c4b83bc19743276c78dd6d5d64323b124f5e90",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
