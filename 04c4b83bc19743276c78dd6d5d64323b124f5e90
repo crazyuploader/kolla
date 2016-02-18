@@ -72,6 +72,23 @@
     },
     {
       "key": {
+        "uuid": "dae33548_9e70f1a5",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-18T04:25:33Z",
+      "side": 1,
+      "message": "we can update function to say\n\n    def compare_pid_mode(self, container_info\u003dNone):\n        container_info \u003d container_info or self.check_container()",
+      "revId": "04c4b83bc19743276c78dd6d5d64323b124f5e90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dae33548_9d180477",
         "filename": "ansible/library/kolla_docker.py",
         "patchSetId": 16
@@ -195,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "dae33548_bea4d507",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-18T04:25:33Z",
+      "side": 1,
+      "message": "This still needs to be changes in my opinion to always return the same type, either bool or dict\n\nThis will not affect other containers and requires no refactoring of other code because nothing else uses this newly added \"result\"",
+      "parentUuid": "dae33548_c3b3c208",
+      "revId": "04c4b83bc19743276c78dd6d5d64323b124f5e90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dae33548_1de074f9",
         "filename": "ansible/roles/nova/tasks/upgrade/conductors.yml",
         "patchSetId": 16
@@ -278,6 +313,41 @@
       "side": 1,
       "message": "fine then split out the starting nova-conductor (and all the other tasks) in this patchset thats fine\n\ntehn you wont be violating DRY anywhere...",
       "parentUuid": "dae33548_5837a1fe",
+      "revId": "04c4b83bc19743276c78dd6d5d64323b124f5e90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae33548_9e7e3168",
+        "filename": "ansible/roles/nova/tasks/upgrade/conductors.yml",
+        "patchSetId": 16
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-18T04:25:33Z",
+      "side": 1,
+      "message": "To clarify for other reviewers, inc0 is right on this point about not having the mounts so it will violate dry if we still use check_container_differs without a special flag",
+      "parentUuid": "dae33548_6332b6a8",
+      "revId": "04c4b83bc19743276c78dd6d5d64323b124f5e90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae33548_3e90c594",
+        "filename": "ansible/roles/nova/tasks/upgrade/conductors.yml",
+        "patchSetId": 16
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-18T04:25:33Z",
+      "side": 1,
+      "message": "you asked me to comment here saying to refactor this out so we dont violate dry in start.yml",
       "revId": "04c4b83bc19743276c78dd6d5d64323b124f5e90",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
