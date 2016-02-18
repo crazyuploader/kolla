@@ -8,7 +8,7 @@ mon initial members = {% for host in groups['ceph-mon'] %}{{ hostvars[host]['ans
 
 mon host = {% for host in groups['ceph-mon'] %}{{ hostvars[host]['ansible_' + hostvars[host]['storage_interface']]['ipv4']['address'] }}{% if not loop.last %}, {% endif %}{% endfor %}
 
-mon addr = {% for host in groups['ceph-mon'] %}{{ hostvars[host]['ansible_' + hostvars[host]['storage_interface']]['ipv4']['address'] }}:6789{% if not loop.last %}, {% endif %}{% endfor %}
+mon host = {% if ceph_mon_hosts is defined %}{{ ceph_mon_hosts }}{% else %}{% for host in groups['ceph-mon'] %}{{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}
 
 auth cluster required = cephx
 auth service required = cephx
