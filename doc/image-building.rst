@@ -198,37 +198,38 @@ images from insecure registry. See
 Building behind a proxy
 +++++++++++++++++++++++
 
-The build script supports augmenting the Dockerfiles under build via so called
-`header` and `footer` files.  Statements in the `header` file are included at
-the top of the `base` image, while those in `footer` are included at the bottom
-of every Dockerfile in the build.
-
-A common use case for this is to insert http_proxy settings into the images to
-fetch packages during build, and then unset them at the end to avoid having
-them carry through to the environment of the final images. Note however, it's
-not possible to drop the info completely using this method; it will still be
-visible in the layers of the image.
-
-To use this feature, create a file called ``.header``, with the following
-content for example:
+If network connections from the build host need to pass through an HTTP
+proxy, docker needs to be configured with the appropriate settings.  If
+the settings are not correct, you may see an error message like:
 
 ::
 
-    ENV http_proxy=https://evil.corp.proxy:80
-    ENV https_proxy=https://evil.corp.proxy:80
+    ERROR:__main__:base:Network timed out while trying to connect to https://index.docker.io/v1/repositories/library/centos/images. You may want to check your internet connection or if you are behind a proxy.
 
-Then create another file called ``.footer``, with the following content:
-
-::
-
-    ENV http_proxy=""
-    ENV https_proxy=""
-
-Finally, pass them to the build script using the ``-i`` and ``-I`` flags:
+To update the settings, first create a systemd drop-in directory for the docker service:
 
 ::
 
-    tools/build.py -i .header -I .footer
+    mkdir /etc/systemd/system/docker.service.d
 
+Next, create a file called ``/etc/systemd/system/docker.servcie.d/http-proxy.conf``
+that adds the necessary environment variables.
 
-.. _DockerBug: https://github.com/docker/docker/issues/6980
+::
+
+    [Service]
+    Environment="HTTP_PROXY=http://proxy.evil.corp:80/"
+    Environment="HTTPS_PROXY=http://proxy.evil.corp:80/"
+    Environment="NO_PROXY=http://localhost,127.0.0.8/8"
+
+Then, restart docker:
+
+::
+
+    sudo systemctl restart docker
+
+To verify, check the docker settings:
+
+::
+
+    sudo systemctl show docker --property Environment
