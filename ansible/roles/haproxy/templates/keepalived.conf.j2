@@ -12,8 +12,16 @@ vrrp_instance Floating {
     priority {{ groups['haproxy'].index(inventory_hostname) + 1 }}
     advert_int 1
     virtual_ipaddress {
-        {{ kolla_internal_address }}
+        {{ kolla_internal_address }} dev {{ api_interface }}
+{% if haproxy_two_vips | bool %}
+        {{ kolla_external_vip_address }} dev {{ kolla_external_vip_interface }}
+{% endif %}
     }
+{% if haproxy_two_vips | bool and api_interface != kolla_external_vip_interface %}
+    track_interface {
+        {{ kolla_external_vip_interface }}
+    }
+{% endif %}
     track_script {
         check_alive
     }
