@@ -248,9 +248,19 @@ cinder_volume_backend_name: "{{ 'cinder-volumes' if enable_iscsi | bool else '' 
 cinder_iscsi_helper: "{{ 'tgtadm' if enable_iscsi | bool else '' }}"
 cinder_iscsi_protocol: "{{ 'iscsi' if enable_iscsi | bool else '' }}"
 
+#################################
+# Glance - Block Storage options
+#################################
+glance_volume_driver: "{{ 'ceph' if enable_ceph | bool else 'file' }}"
+
+
 ###################
 # Ceph options
 ###################
+
+# mandatory if enable_ceph=no and cinder_volume_driver or glance_volume_driver is set to "ceph"
+#ceph_mon_hosts: "host1, host2"
+
 # Ceph can be setup with a caching to improve performance. To use the cache you
 # must provide separate disks than those for the OSDs
 ceph_enable_cache: "no"
