@@ -196,6 +196,11 @@ class WorkerThread(threading.Thread):
             with tarfile.open(dest_archive, 'w') as tar:
                 tar.add(clone_dir, arcname=os.path.basename(clone_dir))
 
+        elif source.get('type') == 'localgit':
+            with tarfile.open(dest_archive, 'w') as tar:
+                tar.add(source['source'],
+                        arcname=os.path.basename(source['source']))
+
         else:
             LOG.error("%s:Wrong source type '%s'", image['name'],
                       source.get('type'))
