@@ -196,6 +196,14 @@ class WorkerThread(threading.Thread):
             with tarfile.open(dest_archive, 'w') as tar:
                 tar.add(clone_dir, arcname=os.path.basename(clone_dir))
 
+        elif source.get('type') == 'local':
+            if os.path.isdir(source['location']):
+                with tarfile.open(dest_archive, 'w') as tar:
+                    tar.add(source['location'],
+                            arcname=os.path.basename(source['location']))
+            else:
+                shutil.copyfile(source['location'], dest_archive)
+
         else:
             LOG.error("%s:Wrong source type '%s'", image['name'],
                       source.get('type'))
