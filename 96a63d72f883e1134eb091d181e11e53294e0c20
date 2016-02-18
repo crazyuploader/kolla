@@ -33,6 +33,24 @@
       "revId": "96a63d72f883e1134eb091d181e11e53294e0c20",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae33548_76b6e3f9",
+        "filename": "ansible/roles/keystone/templates/keystone.conf.j2",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 19300
+      },
+      "writtenOn": "2016-02-18T11:27:23Z",
+      "side": 1,
+      "message": "The Keystone logs are written to both /var/log/keystone/keystone.log and /var/log/httpd/keystone-apache-*.log, but with different formats and different information.\n\nHere is an example of a log entry in keystone.log:\n\n    2016-02-18 11:17:17.948 31 INFO keystone.common.wsgi [req-1e9ac0b2-68c1-4320-a1d1-99f0b418e4f9 7db577441e8145b79eda9a1312752360 24a6c8649439419292c45535245b9c29 - default default] GET http://10.10.10.254:35357/v2.0/users\n\nAnd this is what this log looks like in keystone-apache-admin-access.log:\n\n    172.28.128.58 - - [18/Feb/2016:11:17:17 +0000] \"GET /v2.0/users HTTP/1.1\" 200 337 10995 \"-\" \"python-keystoneclient\"\n\nThey include different information.  There is some overlap, but both log entries include valuable information.",
+      "parentUuid": "dae33548_8a6a867f",
+      "revId": "96a63d72f883e1134eb091d181e11e53294e0c20",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
