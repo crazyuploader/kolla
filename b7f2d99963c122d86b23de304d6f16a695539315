@@ -16,6 +16,24 @@
       "revId": "b7f2d99963c122d86b23de304d6f16a695539315",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae33548_9c4d949c",
+        "filename": "docker/heka/extend_start.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19300
+      },
+      "writtenOn": "2016-02-18T08:21:21Z",
+      "side": 1,
+      "message": "We could still introduce enable_heka and make Heka optional.\n\nWhen enable_heka is false the services that write their logs in files in the kolla_logs volume would still do so.  The logs would just not be processed by Heka and sent to Elasticsearch.  The logs of services that log to Syslog (HAProxy, Keepalived and Swift) would not be collected at all though.\n\nSo if we introduce that enable_heka flag we will need to keep the bootstrap container for Heka.  Otherwise, we can remove it.\n\nI have no strong opinion, but I think enable_heka would provide some flexibility to the operator.",
+      "parentUuid": "dae33548_e0a1b347",
+      "revId": "b7f2d99963c122d86b23de304d6f16a695539315",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
