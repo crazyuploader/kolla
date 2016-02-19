@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bae84128_22e68eb4",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-19T18:28:42Z",
+      "side": 1,
+      "message": "this is a useful function, it should not start with an underscore\n\n\nhttps://www.python.org/dev/peps/pep-0008/\n\"_single_leading_underscore : weak \"internal use\" indicator. E.g. from M import * does not import objects whose name starts with an underscore.\"",
+      "revId": "21d64c2799b0117076c14e070fbc93c287a65701",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bae84128_82a4ba57",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-19T18:28:42Z",
+      "side": 1,
+      "message": "this _could_ be reduced to\n\n    def compare_image(self, container_info\u003dself._get_container_info()):",
+      "revId": "21d64c2799b0117076c14e070fbc93c287a65701",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bae84128_e2266615",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-19T18:28:42Z",
+      "side": 1,
+      "message": "the current style is preferred since docker-py is known to change its return types between versions (this is what broke 1.8.2-\u003e1.8.3)\n\n    if not container_info:\n        return True",
+      "revId": "21d64c2799b0117076c14e070fbc93c287a65701",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bae84128_e25e6644",
+        "filename": "ansible/roles/nova/tasks/bootstrap_service.yml",
+        "patchSetId": 20
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-19T18:28:42Z",
+      "side": 1,
+      "message": "You have lost your db_sync upgrade\n\nAlso, this task should not be unpaired with the nova_compute_volume creation task",
+      "revId": "21d64c2799b0117076c14e070fbc93c287a65701",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
