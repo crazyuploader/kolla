@@ -37,7 +37,7 @@
             "dest": "/etc/heka/heka-keystone.toml",
             "owner": "heka",
             "perm": "0600"
-        },
+        }{% if enable_swift | bool %},
 {% for swift_service in swift_services %}
         {
             "source": "{{ container_config_directory }}/heka-{{ swift_service }}.toml",
@@ -46,7 +46,8 @@
             "perm": "0600"
         }
 {%- if not loop.last %},{% endif %}
-{% endfor %}
+{% endfor -%}
+{% endif -%}
 
     ]
 }
