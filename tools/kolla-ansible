@@ -41,6 +41,7 @@ Commands:
     deploy       Deploy and start all kolla containers
     post-deploy  Do post deploy on deploy node
     pull         Pull all images for containers (only pulls, no runnnig container changes)
+    certificates Create TLS Certificates for kolla external VIP
 EOF
 }
 
@@ -116,6 +117,10 @@ case "$1" in
 (prechecks)
         ACTION="Pre-deployment checking"
         PLAYBOOK="${BASEDIR}/ansible/prechecks.yml"
+        ;;
+(certificates)
+        ACTION="Generating TLS Certificates"
+        PLAYBOOK="${BASEDIR}/ansible/certificates.yml"
         ;;
 (deploy)
         ACTION="Deploying Playbooks"
