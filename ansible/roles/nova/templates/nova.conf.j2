@@ -138,7 +138,8 @@ username = nova
 password = {{ nova_keystone_password }}
 
 [libvirt]
-connection_uri = "qemu+tcp://{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}/system"
+connection_uri = "{{ nova_hypervisor_driver }}+tcp://{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}/system"
+virt_type = {{nova_hypervisor_driver}}
 {% if enable_ceph | bool %}
 images_type = rbd
 images_rbd_pool = {{ ceph_nova_pool_name }}

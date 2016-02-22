@@ -8,6 +8,9 @@ if [[ -c /dev/kvm ]]; then
     chown root:kvm /dev/kvm
 fi
 
+# Mount xenfs for libxl to work
+mount -t xenfs xenfs /proc/xen
+
 if [[ ! -d "/var/log/kolla/nova" ]]; then
     mkdir -p /var/log/kolla/nova
 fi
