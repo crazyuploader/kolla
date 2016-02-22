@@ -3,14 +3,18 @@ MAINTAINER {{ maintainer }}
 
 {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
 
+ENV MESOS_VERSION 0.27.0
+
 RUN yum install -y \
-        mesos \
+        mesos-$MESOS_VERSION \
     && yum clean all
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
 
+ENV MESOS_VERSION 0.27.0-0.2.190.ubuntu1404
+
 RUN apt-get install -y --no-install-recommends \
-        mesos \
+        mesos=$MESOS_VERSION \
     && apt-get clean
 
 {% endif %}
