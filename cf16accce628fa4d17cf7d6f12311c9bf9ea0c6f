@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bae84128_43389fa0",
+        "filename": "docker/nova/nova-compute/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 20539
+      },
+      "writtenOn": "2016-02-22T17:25:34Z",
+      "side": 1,
+      "message": "installing nova-compute will also install nova-compute-kvm by default. nova-compute-kvm installed a hypervisor configuration file nova-compute.conf. Current ansible script cannot merge nova-compute.conf. So it is better to remove this file and do all configurations in nova.conf.",
+      "parentUuid": "bae84128_7451340e",
+      "revId": "cf16accce628fa4d17cf7d6f12311c9bf9ea0c6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bae84128_94a2f8ac",
         "filename": "docker/nova/nova-libvirt/Dockerfile.j2",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "bae84128_43bb7fe5",
+        "filename": "docker/nova/nova-libvirt/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 20539
+      },
+      "writtenOn": "2016-02-22T17:25:34Z",
+      "side": 1,
+      "message": "This file is used to build docker images. I don\u0027t think it should depends on anything defined in deployment stage, e.g. globals.yml.",
+      "parentUuid": "bae84128_94a2f8ac",
+      "revId": "cf16accce628fa4d17cf7d6f12311c9bf9ea0c6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bae84128_b4af3c93",
         "filename": "docker/nova/nova-libvirt/extend_start.sh",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2016-02-22T08:03:17Z",
       "side": 1,
       "message": "Shouldn\u0027t this be done only when xen is used?",
+      "revId": "cf16accce628fa4d17cf7d6f12311c9bf9ea0c6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bae84128_43b7ffd7",
+        "filename": "docker/nova/nova-libvirt/extend_start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 20539
+      },
+      "writtenOn": "2016-02-22T17:25:34Z",
+      "side": 1,
+      "message": "Checking if Xen or KVM is used in extend_start.sh needs more work. Simply try to mount xenfs works both in Xen and KVM.",
+      "parentUuid": "bae84128_b4af3c93",
       "revId": "cf16accce628fa4d17cf7d6f12311c9bf9ea0c6f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
