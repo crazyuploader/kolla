@@ -1,9 +1,7 @@
 [DEFAULT]
 debug = {{ mistral_logging_debug }}
 
-
-use_syslog = True
-syslog_log_facility = LOG_LOCAL0
+log_dir = /var/log/kolla/mistral
 
 {% if service_name == 'mistral-api' %}
 bind_host = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
