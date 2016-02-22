@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "bae84128_d24593b3",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-22T19:07:38Z",
+      "side": 1,
+      "message": "because the changes you want to do can be done via augment files, please remove this",
+      "revId": "cf16accce628fa4d17cf7d6f12311c9bf9ea0c6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bae84128_b240cfa6",
+        "filename": "ansible/roles/nova/tasks/start_compute.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-22T19:07:38Z",
+      "side": 1,
+      "message": "as discussed please remove this mount",
+      "revId": "cf16accce628fa4d17cf7d6f12311c9bf9ea0c6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bae84128_52398340",
+        "filename": "ansible/roles/nova/templates/nova.conf.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-22T19:07:38Z",
+      "side": 1,
+      "message": "please remove changes to this file. These changes can be done via the augment files",
+      "revId": "cf16accce628fa4d17cf7d6f12311c9bf9ea0c6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bae84128_7451340e",
         "filename": "docker/nova/nova-compute/Dockerfile.j2",
         "patchSetId": 3
@@ -31,6 +82,24 @@
       "side": 1,
       "message": "installing nova-compute will also install nova-compute-kvm by default. nova-compute-kvm installed a hypervisor configuration file nova-compute.conf. Current ansible script cannot merge nova-compute.conf. So it is better to remove this file and do all configurations in nova.conf.",
       "parentUuid": "bae84128_7451340e",
+      "revId": "cf16accce628fa4d17cf7d6f12311c9bf9ea0c6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bae84128_92f4ab87",
+        "filename": "docker/nova/nova-compute/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-22T19:07:38Z",
+      "side": 1,
+      "message": "this is fine",
+      "parentUuid": "bae84128_43389fa0",
       "revId": "cf16accce628fa4d17cf7d6f12311c9bf9ea0c6f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -72,6 +141,41 @@
     },
     {
       "key": {
+        "uuid": "bae84128_12089b90",
+        "filename": "docker/nova/nova-libvirt/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-22T19:07:38Z",
+      "side": 1,
+      "message": "this change is understandable and fine, but it needs to be added on the centos side as well",
+      "parentUuid": "bae84128_43bb7fe5",
+      "revId": "cf16accce628fa4d17cf7d6f12311c9bf9ea0c6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bae84128_b2d28ffe",
+        "filename": "docker/nova/nova-libvirt/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-22T19:07:38Z",
+      "side": 1,
+      "message": "youve included an extra newline at the end of the file here, please remove it",
+      "revId": "cf16accce628fa4d17cf7d6f12311c9bf9ea0c6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bae84128_b4af3c93",
         "filename": "docker/nova/nova-libvirt/extend_start.sh",
         "patchSetId": 3
@@ -101,6 +205,24 @@
       "side": 1,
       "message": "Checking if Xen or KVM is used in extend_start.sh needs more work. Simply try to mount xenfs works both in Xen and KVM.",
       "parentUuid": "bae84128_b4af3c93",
+      "revId": "cf16accce628fa4d17cf7d6f12311c9bf9ea0c6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bae84128_52eb43b0",
+        "filename": "docker/nova/nova-libvirt/extend_start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-22T19:07:38Z",
+      "side": 1,
+      "message": "This absolutely does need to be some sort of check. We don\u0027t need or want to do this for KVM",
+      "parentUuid": "bae84128_43b7ffd7",
       "revId": "cf16accce628fa4d17cf7d6f12311c9bf9ea0c6f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
