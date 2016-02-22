@@ -1,5 +1,5 @@
-Bare Metal Deployment of Kolla
-==============================
+Deployment of Kolla on Bare Metal or Virtual Machine
+====================================================
 
 Evaluation and Developer Environments
 -------------------------------------
@@ -29,7 +29,7 @@ The recommended deployment target requirements:
 - More than 8gb main memory.
 - At least 40gb disk space.
 
-.. NOTE:: Some commands below may require root permissions (e.g. pip, apt-get).
+.. NOTE:: Some commands below may require root (sudo) permissions (e.g. pip, apt-get).
 
 Installing Dependencies
 -----------------------
@@ -44,7 +44,7 @@ these images because a dependent package supermin in CentOS needs to be
 updated to add .xz compressed format support.
 
 Ubuntu: For Ubuntu based systems where Docker is used it is recommended to use
-the latest available lts kernel. The latest lts kernel available is the wily
+the latest available LTS kernel. The latest LTS kernel available is the wily
 kernel (version 4.2). While all kernels should work for Docker, some older
 kernels may have issues with some of the different Docker backends such as AUFS
 and OverlayFS. In order to update kernel in Ubuntu 14.04 LTS to 4.2, run:
@@ -76,7 +76,7 @@ Make sure "pip" package manager is installed before procceed:
     # Ubuntu 14.04 LTS
     apt-get install python-pip
 
-To install Kolla tools and Python dependencies use:
+Install git. To install Kolla tools and Python dependencies use:
 
 ::
 
@@ -122,18 +122,18 @@ is 1.8.3 or later and you are running Liberty, downgrade using these commands:
 
 When running with systemd you must setup docker-engine with the appropriate
 information in the Docker daemon to launch with. This means setting up the
-following information in the docker.service file. If you do not set the
-MountFlags option correctly then Kolla-Ansible will fail to deploy on
-neutron-dhcp-agent container. After changing the service file you must reload
-and restart the docker service:
+following information in the docker.service file in CentOS. If you do not set
+the MountFlags option correctly then Kolla-Ansible will fail to deploy the
+neutron-dhcp-agent container and throws APIError/HTTPError. After changing the
+service file you must reload and restart the docker service:
 
 ::
 
-    # /lib/systemd/system/docker.service
+    # /lib/systemd/system/docker.service in CentOS
     [Service]
     MountFlags=shared
 
-    # Run these commands to reload the daemon
+    # Run these commands to reload the daemon in CentOS
     systemctl daemon-reload
     systemctl restart docker
 
@@ -141,6 +141,7 @@ For Ubuntu 14.04 which uses upstart instead of systemd, run the following:
 
 ::
 
+    # Ubuntu 14.04
     mount --make-shared /run
 
 On the system where the OpenStack CLI/Python code is run, the Kolla community
@@ -188,9 +189,19 @@ To install and start on Debian based systems execute the following:
 
     apt-get install ntp
 
-Libvirt is started by default on many operating systems. Please disable libvirt
-on any machines that will be deployment targets. Only one copy of libvirt may
-be running at a time.
+Libvirt is started by default on many operating systems. Run the following
+commands to check if libvirt is running.
+
+::
+
+    # Centos 7
+    systemctl status libvirtd.service
+
+    # Ubuntu
+    service libvirt-bin status
+
+Please disable libvirt on any machines that will be deployment targets. Only
+one copy of libvirt may be running at a time.
 
 ::
 
@@ -210,7 +221,14 @@ Some implemented distro versions of Ansible are too old to use distro
 packaging.  Currently, CentOS and RHEL package Ansible 1.9.4 which is
 suitable for use with Kolla.
 
-On CentOS or RHEL systems, this can be done using:
+On CentOS or RHEL systems, run the following command to check the available
+Ansible versions in the YUM repositories:
+
+::
+
+    yum --showduplicates list ansible
+
+On CentOS or RHEL systems, Ansible can installed using using:
 
 ::
 
@@ -235,6 +253,15 @@ Finally Ansible 1.9.4 may be installed using:
 ::
 
     pip install -U ansible==1.9.4
+
+On DEB based systems, run the following command to check the available
+Ansible versions:
+
+::
+
+    apt-cache madison ansible
+            or
+    apt-cache policy ansible
 
 If DEB based systems include a version of Ansible that meets Kolla's
 version requirements it can be installed by:
@@ -268,20 +295,42 @@ registry 2.3 do the following:
 Note: Kolla looks for the Docker registry to use port 4000. (Docker default
 is port 5000)
 
+If the above command fails with an error saying docker has not started, run
+the following command to start the docker service.
+
+::
+
+    # Centos 7
+    systemctl start docker.service
+
+    # Ubuntu
+    sudo service docker start
+
+Run the following commands to create the docker group and to add the current
+user to the docker group.
+
+::
+
+    # Ubuntu 14.04
+    sudo groupadd docker
+    sudo gpasswd -a ${USER} docker
+    sudo service docker restart
+    newgrp docker
+
 After enabling the registry, it is necessary to instruct Docker that it will
-be communicating with an insecure registry.  To enable insecure registry
+be communicating with an insecure registry. To enable insecure registry
 communication on CentOS, modify the "/etc/sysconfig/docker" file to contain
 the following where 192.168.1.100 is the IP address of the machine where the
 registry is currently running:
 
 ::
-
+    # Centos 7
     other_args="--insecure-registry 192.168.1.100:4000"
 
 Docker Inc's packaged version of docker-engine for CentOS is defective and
 does not read the other_args configuration options from
-"/etc/sysconfig/docker".  To rectify this problem, set the contents of
-"/usr/lib/systemd/system/docker.service" to:
+"/etc/sysconfig/docker".  To rectify this problem in CentOS, set the contents
+of "/usr/lib/systemd/system/docker.service" to:
 
 ::
 
@@ -303,6 +352,13 @@ does not read the other_args configuration options from
     [Install]
     WantedBy=multi-user.target
 
+To rectify this problem in Ubuntu, add the following to the variable
+DOCKER_OPTS in /etc/default/docker:
+
+::
+
+    DOCKER_OPTS="--insecure-registry 192.168.122.41:4000"
+
 And restart docker by executing the following commands:
 
 ::
@@ -311,6 +367,9 @@ And restart docker by executing the following commands:
     systemctl daemon-reload
     systemctl stop docker
     systemctl start docker
+
+    # Ubuntu
+    sudo service docker restart
 
 Building Container Images
 -------------------------
@@ -324,11 +383,16 @@ The Kolla community builds and pushes tested images for each tagged release of
 Kolla, but if running from master, it is recommended to build images locally.
 
 Before running the below instructions, ensure the docker daemon is running
-or the build process will fail. To build images using default parameters run:
+or the build process will fail. Run the following commands to check if the
+docker daemon is running:
 
 ::
 
-    kolla-build
+    # Centos 7
+    systemctl status docker.service
+
+    # Ubuntu
+    sudo service docker status
 
 By default kolla-build will build all containers using Centos as the base
 image and binary installation as base installation method. To change this
@@ -339,11 +403,21 @@ behavior, please use the following parameters with kolla-build:
 --base [ubuntu|centos|fedora|oraclelinux]
 --type [binary|source]
 
-If pushing to a local registry (recommended) use the flags:
+Run kolla-build to build all the containers and to push them to the local
+registry (do not use the --push argument if you do not want to push the built
+containers to the local registry):
+
+192.168.1.100 below is the IP address of the machine where the local
+registry is currently running.
 
 ::
 
-    kolla-build --registry registry_ip_address:registry_ip_port --push
+    # Centos 7
+    kolla-build --registry 192.168.122.41:4000 --push
+
+    # Ubuntu
+    sudo kolla-build --base ubuntu --type source --threads 2
+        --registry 192.168.122.41:4000 --push
 
 Note --base and --type can be added to the above kolla-build command if
 different distributions or types are desired.
@@ -353,7 +427,18 @@ A docker build of all containers on Xeon hardware with NVME SSDs and
 mirrors are flakey and the RDO delorean repository is not mirrored at all.  As
 a result occasionally some containers fail to build. To rectify build
 problems, the build tool will automatically attempt three retries of a build
-operation if the first one fails.
+operation if the first one fails. Re-running the above kolla-build command
+will rebuild all the failed containers.
+
+Run the following command to check the containers built by kolla-build. As of
+February 22 2016, kolla-build builds 112 containers.
+
+::
+
+    docker images
+
+    # The following command should print 112 (as of February 22 2016)
+    docker images | grep "192.168.122.41:4000" | wc -l
 
 It is also possible to build individual containers. As an example, if the
 glance containers failed to build, all glance related containers can be
@@ -468,15 +553,16 @@ faster or slower but should be near these results.
 
 After successful deployment of OpenStack, the Horizon dashboard will be
 available by entering IP addr or hostname from "kolla_external_address",
-or kolla_internal_address in case then kolla_external_address uses
-kolla_internal_address.
+or kolla_internal_address if kolla_external_address is same as
+kolla_internal_address (10.10.10.254 in this case). The login credentials for
+Horizon are admin/password.
 
 Useful tools
 -------------
-After successful deployment of OpenStack, run the following command can create
-an openrc file \/etc\/kolla\/admin-openrc.sh on the deploy node. Or view
-tools/openrc-example for an example of an openrc that may be used with the
-environment.
+After successful deployment of OpenStack, running the following command can
+create an openrc file \/etc\/kolla\/admin-openrc.sh on the deploy node. Or
+view tools/openrc-example for an example of an openrc that may be used with
+the environment.
 
 ::
 
@@ -520,6 +606,29 @@ If the stdout logs are needed, please run:
 
 Note that some of the containers don't log to stdout at present so the above
 command will provide no information.
+
+Run the following commands to delete all running containers:
+
+::
+
+    sudo docker rm -f `docker ps -aq`
+        or
+    docker rm -f $(docker ps -a -q)
+
+Run the following command to delete all the containers built by kolla-build:
+
+::
+
+    sudo docker rmi -f $(docker images | grep -v registry | awk '{print $3}')
+
+Run the following commands to stop the registry container, delete it, and also
+to delete the local registry image:
+
+::
+
+    docker stop registry
+    docker rm -v registry
+    sudo docker rmi -f registry:2
 
 To learn more about Docker command line operation please refer to `Docker
 documentation <https://docs.docker.com/reference/commandline/cli/>`__.
