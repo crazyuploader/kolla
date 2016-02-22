@@ -1,1 +1,19 @@
 ---
+- include: config.yml
+
+- set_fact: secondary_addresses={{ hostvars['localhost']['ansible_eth0']['ipv4_secondaries'] | map(attribute='address') | list}}
+
+- name: Stopping all slave keepalived containers
+  kolla_docker:
+    action: "keepalived"
+    common_options: "{{ docker_common_options }}"
+    name: "keepalived"
+  when: kolla_internal_address not in secondary_addresses
+
+# Upgrading master keepalived and haproxy
+- include: start.yml
+  when: kolla_internal_address in secondary_addresses
+
+- name: Upgrading slave keepalived and haproxy
+  include: start.yml
+  when: kolla_internal_address not in secondary_addresses
