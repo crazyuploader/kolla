@@ -481,6 +481,37 @@ environment with a glance image and neutron networks:
     source /etc/kolla/admin-openrc.sh
     kolla/tools/init-runonce
 
+Failures
+--------
+
+Nearly always when Kolla fails, it is caused by Operator error.  This can
+include aborting via CTRL-C the deployment process or globals.yml
+misconfiguration.
+
+One common problem is when Operators set the internal_address which should
+be a VIP, to the host's IP address.  The VIP should be an unused IP address
+on the Operator's network.
+
+If a failure during deployment happpens it nearly always happens during
+evaluation of the software.  When evaluating the software, the Operator
+is nieve to how Kolla itself operates.  Once the operator learns the few
+configuration options required, it is highly unlikely they will experience
+a failure in deployment.
+
+Deployment should only happen *ONCE*.  Running deploy again will result
+in the same results as the last deploy operation.  The kolla community has
+separate commands planned for reconfiguring the services and upgrading them.
+
+The fastest way during evaluation to recover from a deployment failure is to
+remove the failed deployment:
+
+On each node where OpenStack is deployed run:
+
+::
+ 
+    tools/cleanup-containers
+    tools/cleanup-host
+
 Debugging Kolla
 ---------------
 
