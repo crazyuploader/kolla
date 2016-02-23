@@ -112,9 +112,10 @@ work with docker 1.8.2, to check you docker version run this command:
 
     docker --version
 
-Docker 1.8.3 and later are incompatible with Kolla Liberty. Versions greater
-than 1.8.2 are functional with master branch (Mitaka). If the version installed
-is 1.8.3 or later and you are running Liberty, downgrade using these commands:
+Docker versions greater than 1.10.0 are functional with master branch (Mitaka),
+while Docker 1.8.3 and later are incompatible with Kolla Liberty. If the version
+installed is 1.8.3 or later and you are running Liberty, downgrade using these
+commands:
 
 ::
 
@@ -213,7 +214,8 @@ packaging if the distro packaging has recommended version available.
 
 Some implemented distro versions of Ansible are too old to use distro
 packaging.  Currently, CentOS and RHEL package Ansible 1.9.4 which is
-suitable for use with Kolla.
+suitable for use with Kolla. Note that you will need to enable access
+to the EPEL repository to install via yum.
 
 On CentOS or RHEL systems, this can be done using:
 
