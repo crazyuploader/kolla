@@ -70,6 +70,24 @@
       "revId": "f5347ae9fa49388c4f9d4c6fcf9c8f9585272c8b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bae84128_4947044b",
+        "filename": "docker/nova/nova-base/extend_start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 19300
+      },
+      "writtenOn": "2016-02-23T07:56:49Z",
+      "side": 1,
+      "message": "I agree with Sam.\n\nnova-base/extend_start.sh is specific to nova, so I don\u0027t see anything wrong with having this script source a file named kolla_nova_extend_start.  It even\nmakes it explicit that this extension script belongs to nova, and that we\u0027re not sourcing a file that was added by a parent image (openstack-base or base).\n\nThe story would obviously be different if all the extension scripts were called from the main start script.  But I decided against this option, for simplicity reasons.  The approach I\u0027ve taken does not make the main start script more complex.  We only change the containers that require that additional extension level.",
+      "parentUuid": "bae84128_5065f11b",
+      "revId": "f5347ae9fa49388c4f9d4c6fcf9c8f9585272c8b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
