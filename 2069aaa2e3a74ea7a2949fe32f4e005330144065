@@ -34,6 +34,24 @@
       "revId": "2069aaa2e3a74ea7a2949fe32f4e005330144065",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bae84128_ddb46a83",
+        "filename": "docker/base/sudoers",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 19300
+      },
+      "writtenOn": "2016-02-23T09:52:43Z",
+      "side": 0,
+      "message": "Err, you are wrong :)  This not needed anymore.\n\nNote that the symlink that this patch removes is to /var/lib/kolla/rsyslog/log, which is a specific to Rsyslog. \n\nThe keepalived container\u0027s extend_start.sh script includes the following line:\n\n    ln -sf /var/lib/kolla/heka/log /dev/log\n\nAnd there is no need to use sudo, as the keepalived container is run as root.",
+      "parentUuid": "bae84128_bbe39504",
+      "revId": "2069aaa2e3a74ea7a2949fe32f4e005330144065",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
