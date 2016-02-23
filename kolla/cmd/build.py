@@ -164,7 +164,14 @@ class WorkerThread(threading.Thread):
         if source.get('type') == 'url':
             LOG.debug("%s:Getting archive from %s", image['name'],
                       source['source'])
-            r = requests.get(source['source'])
+            try:
+                r = requests.get(source['source'], timeout=120)
+            except requests_exc.ConnectionError:
+                LOG.exception('Request timed out while getting archive'
+                              ' from %s', source['source'])
+                image['status'] = "connection_error"
+                return "Request timed out while getting archive from " +\
+                    source['source']
 
             if r.status_code == 200:
                 with open(dest_archive, 'wb') as f:
