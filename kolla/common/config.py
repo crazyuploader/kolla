@@ -51,7 +51,7 @@ _PROFILE_OPTS = [
                 help='Gate images'),
     cfg.ListOpt('mesos',
                 default=['chronos', 'marathon', 'mesos-master', 'mesos-slave',
-                         'zookeeper'],
+                         'zookeeper','mesos-dns'],
                 help='Mesos images')
 ]
 
