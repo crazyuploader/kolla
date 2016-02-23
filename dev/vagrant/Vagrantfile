@@ -19,6 +19,15 @@ PROVIDER ||= "libvirt"
 # Either centos or ubuntu
 DISTRO ||= "centos"
 
+# The libvirt graphics_ip used for each guest. Only applies if PROVIDER
+# is libvirt.
+GRAPHICSIP ||= "127.0.0.1"
+
+# The libvirt graphics_port used for the operator guest. It is incremented for
+# each additional guest. For each example if GRAPHICSPORT is 5900 and compute01
+# is started next its graphics_port will be set to 5901, etc.
+GRAPHICSPORT ||= 5900
+
 PROVIDER_DEFAULTS ||= {
   libvirt: {
     centos: {
@@ -163,10 +172,15 @@ Vagrant.configure(2) do |config|
       vm.memory = MULTINODE ? get_setting(:operator, :memory) : get_setting(:aio, :memory)
       vm.cpus = MULTINODE ? get_setting(:operator, :cpus) : get_setting(:aio, :cpus)
     end
+    admin.vm.provider "libvirt" do |vm|
+      vm.graphics_ip = GRAPHICSIP
+      vm.graphics_port = GRAPHICSPORT
+    end
     admin.hostmanager.aliases = "operator"
   end
 
   if MULTINODE
+    port_index = 1
     ['compute', 'storage', 'network', 'control'].each do |node_type|
       (1..self.class.const_get("NUMBER_OF_#{node_type.upcase}_NODES")).each do |i|
         hostname = "#{node_type}0#{i}"
@@ -180,7 +194,12 @@ Vagrant.configure(2) do |config|
             vm.memory = get_setting(node_type.to_sym, :memory)
             vm.cpus = get_setting(node_type.to_sym, :cpus)
           end
+          node.vm.provider "libvirt" do |vm|
+            vm.graphics_ip = GRAPHICSIP
+            vm.graphics_port = GRAPHICSPORT + port_index
+          end
           node.hostmanager.aliases = hostname
+          port_index += 1
         end
       end
     end
