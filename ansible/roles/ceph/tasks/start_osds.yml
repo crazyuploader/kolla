@@ -31,7 +31,6 @@
     action: "start_container"
     common_options: "{{ docker_common_options }}"
     environment:
-      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
       OSD_ID: "{{ item.0.stdout }}"
       OSD_DEV: "{{ item.1['device'] }}"
     image: "{{ ceph_osd_image_full }}"
