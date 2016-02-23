@@ -36,6 +36,7 @@ import jinja2
 from oslo_config import cfg
 from requests import exceptions as requests_exc
 import six
+import yaml
 
 PROJECT_ROOT = os.path.abspath(os.path.join(
     os.path.dirname(os.path.realpath(__file__)), '../..'))
@@ -164,7 +165,20 @@ class WorkerThread(threading.Thread):
         if source.get('type') == 'url':
             LOG.debug("%s:Getting archive from %s", image['name'],
                       source['source'])
-            r = requests.get(source['source'])
+            try:
+                timeout_in_secs = 120
+                with open("/etc/kolla/globals.yml") as fd:
+                    yml = yaml.load(fd)
+                    if 'timeout_in_secs' in yml:
+                        timeout_in_secs = yml['timeout_in_secs']
+                r = requests.get(source['source'],
+                                 timeout=float(timeout_in_secs))
+            except requests_exc.Timeout:
+                LOG.exception('Request timed out while getting archive'
+                              ' from %s', source['source'])
+                image['status'] = "error"
+                image['logs'] = str()
+                return
 
             if r.status_code == 200:
                 with open(dest_archive, 'wb') as f:
