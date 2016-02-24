@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bae84128_6470db0b",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 11561
+      },
+      "writtenOn": "2016-02-24T13:17:49Z",
+      "side": 1,
+      "message": "I don\u0027t consider haproxy_enable_external_vip a variable.\nIt should not be changed by a user; it is a computed value describing when (kolla_external_vip_address !\u003d kolla_internal_(vip)_address).  It saves repeating that conditional a lot of times. \n\nkolla_external_address does not have to be an address on network_interface.  It should be an FQDN.  It might be an address on the other side of NAT.  Mapping/routing/translating kolla_external_address to kolla_internal_address (to kola_external_vip_address with this patch) is done by the operator outside of the kolla deployment.",
+      "parentUuid": "bae84128_47e684e8",
+      "revId": "2da81815e6b84a4b757bbafffd122bfb3d9fd41a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bae84128_06b9212e",
         "filename": "etc/kolla/globals.yml",
         "patchSetId": 4
