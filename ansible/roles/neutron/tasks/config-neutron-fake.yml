@@ -5,7 +5,9 @@
     state: "directory"
     recurse: yes
   with_sequence: start=1 end={{ num_nova_fake_per_node }}
-  when: inventory_hostname in groups['compute']
+  when:
+    - inventory_hostname in groups['compute']
+    - inventory_hostname in groups['storage']
 
 - name: Copying over config.json files for services
   template:
@@ -14,6 +16,7 @@
   with_sequence: start=1 end={{ num_nova_fake_per_node }}
   when:
     - inventory_hostname in groups['compute']
+    - inventory_hostname in groups['storage']
     - neutron_plugin_agent == "openvswitch"
 
 - name: Copying over neutron.conf
@@ -29,6 +32,7 @@
   with_sequence: start=1 end={{ num_nova_fake_per_node }}
   when:
     - inventory_hostname in groups['compute']
+    - inventory_hostname in groups['storage']
     - neutron_plugin_agent == "openvswitch"
 
 - name: Copying over ml2_conf.ini
@@ -40,4 +44,5 @@
   with_sequence: start=1 end={{ num_nova_fake_per_node }}
   when:
     - inventory_hostname in groups['compute']
+    - inventory_hostname in groups['storage']
     - neutron_plugin_agent == "openvswitch"
