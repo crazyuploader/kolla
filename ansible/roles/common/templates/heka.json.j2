@@ -2,6 +2,15 @@
 {
     "command": "/usr/bin/hekad -config=/etc/heka/",
     "config_files": [
+{% if enable_central_logging | bool %}
+        {
+            "source": "{{ container_config_directory }}/heka-elasticsearch.toml",
+            "dest": "/etc/heka/heka-elasticsearch.toml",
+            "owner": "heka",
+            "perm": "0600",
+            "optional": "True"
+        },
+{% endif %}
         {
             "source": "{{ container_config_directory }}/heka-global.toml",
             "dest": "/etc/heka/heka-global.toml",
