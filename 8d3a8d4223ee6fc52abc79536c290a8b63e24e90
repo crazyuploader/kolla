@@ -89,6 +89,23 @@
     },
     {
       "key": {
+        "uuid": "bae84128_94d3a95f",
+        "filename": "ansible/roles/keystone/tasks/reconfig_serial.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-24T03:10:13Z",
+      "side": 1,
+      "message": "this is not a reliable method. it cannot be used. Look at how we do haproxy to see if there is a change in the container config",
+      "revId": "8d3a8d4223ee6fc52abc79536c290a8b63e24e90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bae84128_73129458",
         "filename": "ansible/roles/keystone/tasks/reconfig_serial.yml",
         "patchSetId": 6
@@ -118,6 +135,23 @@
       "side": 1,
       "message": "Agree with Michal, easy and clean.\nI would suggest to rm the ./configured if config_strategy is COPY_ONCE, and restart container for both cases.",
       "parentUuid": "bae84128_73129458",
+      "revId": "8d3a8d4223ee6fc52abc79536c290a8b63e24e90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bae84128_74d6e54f",
+        "filename": "ansible/roles/keystone/tasks/reconfig_serial.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-24T03:10:13Z",
+      "side": 1,
+      "message": "removing configured removes idempodency. that makes COPY_ONCE pointless. If we are going to keep COPY_ONCE im -2 on removing /configured. If we are going to remove COPY_ONCE..... thats another conv\nersation",
       "revId": "8d3a8d4223ee6fc52abc79536c290a8b63e24e90",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
