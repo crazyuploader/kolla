@@ -527,6 +527,15 @@ On each node where OpenStack is deployed run:
     tools/cleanup-containers
     tools/cleanup-host
 
+NB: During master development, it is possible that the container implementation
+from older versions won't match the Ansible playbooks in a newer version.
+If running multinode from a registry, each node's Docker image cache must
+be cleaned especially on a git pull --rebase, or potentially old images
+will be deployed.  To do that, execute
+
+::
+    tools/cleanup-images
+
 The Operator will have to copy via scp or some other means the cleanup
 scripts to the various nodes where the failed containers are located.
 
