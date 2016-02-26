@@ -10,10 +10,19 @@
       - "/run:/run"
       - "openvswitch_db:/var/lib/openvswitch/"
   when:
-    - (inventory_hostname in groups['compute']
-       or inventory_hostname in groups['neutron-dhcp-agent']
-       or inventory_hostname in groups['neutron-l3-agent']
-       or inventory_hostname in groups['neutron-metadata-agent'])
+    - (
+        ( inventory_hostname in groups['compute']
+          inventory_hostname in groups['manila-share']
+          or inventory_hostname in groups['neutron-dhcp-agent']
+          or inventory_hostname in groups['neutron-l3-agent']
+          or inventory_hostname in groups['neutron-metadata-agent']
+        ) or
+        ( inventory_hostname in groups['compute']
+          inventory_hostname in groups['neutron-dhcp-agent']
+          or inventory_hostname in groups['neutron-l3-agent']
+          or inventory_hostname in groups['neutron-metadata-agent']
+        )
+      )
     - neutron_plugin_agent == "openvswitch"
 
 - name: Waiting the openvswtich_db service to be ready
@@ -24,10 +33,19 @@
   retries: 30
   delay: 2
   when:
-    - (inventory_hostname in groups['compute']
-       or inventory_hostname in groups['neutron-dhcp-agent']
-       or inventory_hostname in groups['neutron-l3-agent']
-       or inventory_hostname in groups['neutron-metadata-agent'])
+    - (
+        ( inventory_hostname in groups['compute']
+          inventory_hostname in groups['manila-share']
+          or inventory_hostname in groups['neutron-dhcp-agent']
+          or inventory_hostname in groups['neutron-l3-agent']
+          or inventory_hostname in groups['neutron-metadata-agent']
+        ) or
+        ( inventory_hostname in groups['compute']
+          inventory_hostname in groups['neutron-dhcp-agent']
+          or inventory_hostname in groups['neutron-l3-agent']
+          or inventory_hostname in groups['neutron-metadata-agent']
+        )
+      )
     - neutron_plugin_agent == "openvswitch"
 
 - name: Ensuring OVS bridge is properly setup
@@ -35,10 +53,19 @@
   register: status
   changed_when: status.stdout.find('changed') != -1
   when:
-    - (inventory_hostname in groups['compute']
-       or inventory_hostname in groups['neutron-dhcp-agent']
-       or inventory_hostname in groups['neutron-l3-agent']
-       or inventory_hostname in groups['neutron-metadata-agent'])
+    - (
+        ( inventory_hostname in groups['compute']
+          inventory_hostname in groups['manila-share']
+          or inventory_hostname in groups['neutron-dhcp-agent']
+          or inventory_hostname in groups['neutron-l3-agent']
+          or inventory_hostname in groups['neutron-metadata-agent']
+        ) or
+        ( inventory_hostname in groups['compute']
+          inventory_hostname in groups['neutron-dhcp-agent']
+          or inventory_hostname in groups['neutron-l3-agent']
+          or inventory_hostname in groups['neutron-metadata-agent']
+        )
+      )
     - neutron_plugin_agent == "openvswitch"
 
 - name: Starting openvswitch-vswitchd container
@@ -53,10 +80,19 @@
       - "/lib/modules:/lib/modules:ro"
       - "/run:/run"
   when:
-    - (inventory_hostname in groups['compute']
-       or inventory_hostname in groups['neutron-dhcp-agent']
-       or inventory_hostname in groups['neutron-l3-agent']
-       or inventory_hostname in groups['neutron-metadata-agent'])
+    - (
+        ( inventory_hostname in groups['compute']
+          inventory_hostname in groups['manila-share']
+          or inventory_hostname in groups['neutron-dhcp-agent']
+          or inventory_hostname in groups['neutron-l3-agent']
+          or inventory_hostname in groups['neutron-metadata-agent']
+        ) or
+        ( inventory_hostname in groups['compute']
+          inventory_hostname in groups['neutron-dhcp-agent']
+          or inventory_hostname in groups['neutron-l3-agent']
+          or inventory_hostname in groups['neutron-metadata-agent']
+        )
+      )
     - neutron_plugin_agent == "openvswitch"
 
 - name: Starting neutron-server container
@@ -84,6 +120,13 @@
       - "kolla_logs:/var/log/kolla/"
   when:
     - (
+        ( inventory_hostname in groups['compute']
+          inventory_hostname in groups['manila-share']
+          or inventory_hostname in groups['neutron-dhcp-agent']
+          or inventory_hostname in groups['neutron-l3-agent']
+          or inventory_hostname in groups['neutron-metadata-agent']
+          and not enable_nova_fake | bool
+        ) or
         ( inventory_hostname in groups['compute']
           or inventory_hostname in groups['neutron-dhcp-agent']
           or inventory_hostname in groups['neutron-l3-agent']
@@ -133,10 +176,19 @@
       - "/run:/run"
       - "kolla_logs:/var/log/kolla/"
   when:
-    - (inventory_hostname in groups['compute']
-       or inventory_hostname in groups['neutron-dhcp-agent']
-       or inventory_hostname in groups['neutron-l3-agent']
-       or inventory_hostname in groups['neutron-metadata-agent'])
+    - (
+        ( inventory_hostname in groups['compute']
+          inventory_hostname in groups['manila-share']
+          or inventory_hostname in groups['neutron-dhcp-agent']
+          or inventory_hostname in groups['neutron-l3-agent']
+          or inventory_hostname in groups['neutron-metadata-agent']
+        ) or
+        ( inventory_hostname in groups['compute']
+          inventory_hostname in groups['neutron-dhcp-agent']
+          or inventory_hostname in groups['neutron-l3-agent']
+          or inventory_hostname in groups['neutron-metadata-agent']
+        )
+      )
     - neutron_plugin_agent == "linuxbridge"
 
 - name: Starting neutron-dhcp-agent container
