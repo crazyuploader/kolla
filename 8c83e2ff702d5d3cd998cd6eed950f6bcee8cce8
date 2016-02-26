@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "9aed3d3a_3d0506c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-02-26T09:13:43Z",
+      "side": 1,
+      "message": "I saw this format many time. In the openstack git message commit wiki[0], `Closes-Bug: #1546804` is recommended. \n\nSo we use the both this two format? Or the only the recommended one?\n\n[0] https://wiki.openstack.org/wiki/GitCommitMessages#Including_external_references",
+      "revId": "8c83e2ff702d5d3cd998cd6eed950f6bcee8cce8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aed3d3a_fd6c3e9e",
+        "filename": "kolla/cmd/build.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-02-26T09:13:43Z",
+      "side": 1,
+      "message": "result is a bad name, pls use image_statuses",
+      "revId": "8c83e2ff702d5d3cd998cd6eed950f6bcee8cce8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9aed3d3a_e474affe",
         "filename": "kolla/cmd/build.py",
         "patchSetId": 5
@@ -13,6 +47,142 @@
       "writtenOn": "2016-02-26T08:18:25Z",
       "side": 1,
       "message": "That will surely not work. Please use sys.exit function to return statuses in Python.",
+      "revId": "8c83e2ff702d5d3cd998cd6eed950f6bcee8cce8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aed3d3a_dd697a8d",
+        "filename": "kolla/cmd/build.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-02-26T09:13:43Z",
+      "side": 1,
+      "message": "yea. pls use sys.exit here or in the `if __name__ \u003d\u003d \u0027__main__\u0027`",
+      "revId": "8c83e2ff702d5d3cd998cd6eed950f6bcee8cce8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aed3d3a_1d0ac2d2",
+        "filename": "tests/test_build.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-02-26T09:13:43Z",
+      "side": 1,
+      "message": "Why use a capitalized conf? it is not cfg.CONF. use the capial word make it confused.\n\nAnd you are using the fixture in wrong way.\nThe right way is:\n\n    from oslo_config import cfg\n    from kolla.common import config as common_config\n\n    self.conf \u003d cfg.ConfigOpts()\n    common_config.parse(self.conf, [])\n    self.useFixutre(conf)\n    \nwhen need override the value[0].(the fixture will handle the cleanup work)\n  \n    self.conf.set_override(\u0027debug\u0027, True)\n    self.conf.set_override(\u0027threads\u0027, 4)\n\n[0] https://github.com/openstack/oslo.config/blob/master/oslo_config/fixture.py#L51",
+      "revId": "8c83e2ff702d5d3cd998cd6eed950f6bcee8cce8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aed3d3a_7d0f8ee1",
+        "filename": "tests/test_build.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-02-26T09:13:43Z",
+      "side": 1,
+      "message": "use self.conf.set_override",
+      "revId": "8c83e2ff702d5d3cd998cd6eed950f6bcee8cce8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aed3d3a_5d144af4",
+        "filename": "tests/test_build.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-02-26T09:13:43Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "8c83e2ff702d5d3cd998cd6eed950f6bcee8cce8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aed3d3a_bdf916cb",
+        "filename": "tests/test_build.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-02-26T09:13:43Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "8c83e2ff702d5d3cd998cd6eed950f6bcee8cce8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aed3d3a_9df6d2d5",
+        "filename": "tests/test_build.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-02-26T09:13:43Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "8c83e2ff702d5d3cd998cd6eed950f6bcee8cce8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aed3d3a_fd039eb6",
+        "filename": "tests/test_build.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-02-26T09:13:43Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "8c83e2ff702d5d3cd998cd6eed950f6bcee8cce8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aed3d3a_dd005aad",
+        "filename": "tests/test_build.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-02-26T09:13:43Z",
+      "side": 1,
+      "message": "ditto",
       "revId": "8c83e2ff702d5d3cd998cd6eed950f6bcee8cce8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
