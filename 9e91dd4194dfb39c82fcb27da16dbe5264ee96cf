@@ -189,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "9aed3d3a_d6578f00",
+        "filename": "ansible/roles/elasticsearch/defaults/main.yml",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 19300
+      },
+      "writtenOn": "2016-02-26T12:34:24Z",
+      "side": 1,
+      "message": "Initially I saw that you used \"elasticsearch_port: {{ elasticsearch_port }}\" so I just removed that line.\n\nI then decided to use \"elasticsearch_port: 9200\" in this file as a default value if the user did not set/unset \"elasticsearch_port\" in his configuration file.\n\nBut I don\u0027t know, and I agree that it is stupid/incorrect to have \"9200\" hard-coded twice in the Kolla code. I just don\u0027t know which one I should remove.\n\nFor now I am going to follow your advice and remove it from this file.",
+      "parentUuid": "9aed3d3a_2dfaf3bd",
+      "revId": "9e91dd4194dfb39c82fcb27da16dbe5264ee96cf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9aed3d3a_1aa008f4",
         "filename": "ansible/roles/elasticsearch/templates/elasticsearch.yml.j2",
         "patchSetId": 7
@@ -260,6 +278,24 @@
       "side": 1,
       "message": "In YAML, quotes are recommended/needed when there\u0027s ambiguity like with a numerical string.\n\n  # 1 as a string\n  w: \"1\"\n  # 1 as a number\n  x: 1 \n  # true as a string\n  y: \"true\"\n  # true as a boolean\n  z: true",
       "parentUuid": "9aed3d3a_a986f8b6",
+      "revId": "9e91dd4194dfb39c82fcb27da16dbe5264ee96cf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aed3d3a_56637fdc",
+        "filename": "ansible/roles/elasticsearch/templates/elasticsearch.yml.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 19300
+      },
+      "writtenOn": "2016-02-26T12:34:24Z",
+      "side": 1,
+      "message": "Thanks Simon. I\u0027ll follow this logic, it makes sense.",
+      "parentUuid": "9aed3d3a_d33a0636",
       "revId": "9e91dd4194dfb39c82fcb27da16dbe5264ee96cf",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
