@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9aed3d3a_ed264b67",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 16620
+      },
+      "writtenOn": "2016-02-26T10:36:58Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "9aed3d3a_ee48065e",
+      "revId": "9e91dd4194dfb39c82fcb27da16dbe5264ee96cf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9aed3d3a_4905acc0",
         "filename": "ansible/roles/common/templates/heka.json.j2",
         "patchSetId": 7
@@ -153,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "9aed3d3a_2dfaf3bd",
+        "filename": "ansible/roles/elasticsearch/defaults/main.yml",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 16620
+      },
+      "writtenOn": "2016-02-26T10:36:58Z",
+      "side": 1,
+      "message": "This variable is set in ansible/group_vars/all.yml so we do not have to define it one more time as long as we use the same name as in all.yml (elasticsearch_port). I know that I put this part (elasticsearch_port: \"{{ elasticsearch_port }}\") here but now I realize that it is not necessary.",
+      "parentUuid": "9aed3d3a_8eb05adf",
+      "revId": "9e91dd4194dfb39c82fcb27da16dbe5264ee96cf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9aed3d3a_1aa008f4",
         "filename": "ansible/roles/elasticsearch/templates/elasticsearch.yml.j2",
         "patchSetId": 7
@@ -188,6 +224,24 @@
       "side": 1,
       "message": "I don\u0027t know. Why did you use quotes for path.conf and friends?",
       "parentUuid": "9aed3d3a_1aa008f4",
+      "revId": "9e91dd4194dfb39c82fcb27da16dbe5264ee96cf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aed3d3a_a986f8b6",
+        "filename": "ansible/roles/elasticsearch/templates/elasticsearch.yml.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 16620
+      },
+      "writtenOn": "2016-02-26T10:36:58Z",
+      "side": 1,
+      "message": "Previously I put them there, but now I think it is not needed and we can remove them everywhere. To follow the same pattern as rest of conf files, for example  https://github.com/openstack/kolla/blob/master/ansible/roles/nova/templates/nova.conf.j2",
+      "parentUuid": "9aed3d3a_6e1196ac",
       "revId": "9e91dd4194dfb39c82fcb27da16dbe5264ee96cf",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
