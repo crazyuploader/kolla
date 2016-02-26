@@ -36,6 +36,7 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
 RUN yum -y install \
         httpd \
         mod_wsgi \
+        patch \
     && yum clean all \
     && sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
 
@@ -44,14 +45,18 @@ RUN yum -y install \
 RUN apt-get install -y --no-install-recommends \
         apache2 \
         libapache2-mod-wsgi \
+        patch \
     && echo > /etc/apache2/ports.conf \
     && apt-get clean
 
     {% endif %}
 
+COPY 8461b064.diff /
 ADD keystone-archive /keystone-source
 RUN ln -s keystone-source/* keystone \
     && useradd --user-group keystone \
+    && cd /keystone \
+    && patch -p1 /8461b064.diff \
     && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /keystone \
     && mkdir -p /etc/keystone /var/www/cgi-bin/keystone /var/log/apache2 /home/keystone \
     && cp -r /keystone/etc/* /etc/keystone/ \
