@@ -41,6 +41,7 @@ fi
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     sudo -H -u keystone keystone-manage db_sync
+    keystone-manage bootstrap --bootstrap-username ${BOOTSTRAP_USERNAME} --bootstrap-password ${BOOTSTRAP_PASSWORD} --bootstrap-project-name ${BOOTSTRAP_PROJECT_NAME} --bootstrap-role-name ${BOOTSTRAP_ROLE_NAME}
     exit 0
 fi
 
