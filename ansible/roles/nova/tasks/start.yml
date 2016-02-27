@@ -102,9 +102,7 @@
       - "/run/kolla/log:/dev/log"
       - "nova_compute:/var/lib/nova/"
       - "nova_libvirt:/var/lib/libvirt"
-  when:
-    - inventory_hostname in groups['compute']
-    - not enable_nova_fake | bool
+  when: inventory_hostname in groups['compute']
 
 - name: Starting nova-compute-ironic container
   kolla_docker:
@@ -118,20 +116,3 @@
   when:
     - inventory_hostname in groups['nova-compute-ironic']
     - enable_ironic | bool
-
-- name: Starting nova-compute-fake containers
-  kolla_docker:
-    action: "start_container"
-    common_options: "{{ docker_common_options }}"
-    image: "{{ nova_compute_image_full }}"
-    name: "nova_compute_fake_{{ item }}"
-    privileged: True
-    volumes:
-      - "{{ node_config_directory }}/nova-compute-fake-{{ item }}/:{{ container_config_directory }}/:ro"
-      - "/lib/modules:/lib/modules:ro"
-      - "/run:/run"
-      - "/run/kolla/log:/dev/log"
-  with_sequence: start=1 end={{ num_nova_fake_per_node }}
-  when:
-    - inventory_hostname in groups['compute']
-    - enable_nova_fake | bool

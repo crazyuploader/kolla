@@ -59,9 +59,7 @@
     common_options: "{{ docker_common_options }}"
     name: "nova_compute"
   register: nova_compute_volume
-  when:
-    - inventory_hostname in groups['compute']
-    - not enable_nova_fake | bool
+  when: inventory_hostname in groups['compute']
 
 - name: Running Nova compute bootstrap container
   kolla_docker:
@@ -81,5 +79,4 @@
       - "nova_compute:/var/lib/nova/"
   when:
     - inventory_hostname in groups['compute']
-    - not enable_nova_fake | bool
     - nova_compute_volume.changed
