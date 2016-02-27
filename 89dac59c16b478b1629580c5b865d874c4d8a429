@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9aed3d3a_41fee537",
+        "filename": "kolla/tests/test_build.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-02-27T18:07:08Z",
+      "side": 1,
+      "message": "\u0027docker.Client\u0027 needs to be mocked here using `@mock.patch(\u0027docker.Client\u0027)` as it is needed to create the \u0027worker\u0027 object in this test.\n \n   worker \u003d build.WorkerThread(mock.Mock(),\n                                       mock.Mock(),\n                                       self.con)\n  \nWithout the mocked docker client (and with \"def test_requests.get_timeout(self, mock_get):\" as the function signature),  I see the following exception as the line `self.dc \u003d docker_client()` in line 129 in kolla/cmd/build.py will create a real docker client and fails.\n \nI ran \"tox -e y27 kolla.tests.test_build.WorkerThreadTest\" to run the test.\n \nINFO:kolla.cmd.build:image-base:Built\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nFAIL: kolla.tests.test_build.WorkerThreadTest.test_requests_get_timeout\ntags: worker-1\n----------------------------------------------------------------------\nEmpty attachments:\n  stderr\n  stdout\n\n Traceback (most recent call last):\n   File \"/home/localadmin/get_timeout/kolla/.tox/py27/local/lib/python2.7/site-packages/mock/mock.py\", line 1305, in patched\n     return func(*args, **keywargs)\n   File \"kolla/tests/test_build.py\", line 115, in test_requests_get_timeout\n     self.conf)\n   File \"kolla/cmd/build.py\", line 129, in __init__\n     self.dc \u003d docker_client()\n   File \"kolla/cmd/build.py\", line 77, in docker_client\n     return docker.Client(version\u003d\u0027auto\u0027, **docker_kwargs)\n   File \"/home/localadmin/get_timeout/kolla/.tox/py27/local/lib/python2.7/site-packages/docker/client.py\", line 77, in __init__\n     self._version \u003d self._retrieve_server_version()\n   File \"/home/localadmin/get_timeout/kolla/.tox/py27/local/lib/python2.7/site-packages/docker/client.py\", line 97, in _retrieve_server_version\n     \u0027Error while fetching server API version: {0}\u0027.format(e)\n docker.errors.DockerException: Error while fetching server API version: (\u0027Connection aborted.\u0027, error(2, \u0027No such file or directory\u0027))\n Ran 5 (-21) tests in 0.023s (-0.261s)\n FAILED (id\u003d329, failures\u003d1)\n error: testr failed (1)\n ERROR: InvocationError:       \u0027/home/localadmin/get_timeout/kolla/.tox/py27/bin/python setup.py test --    slowest --testr-args\u003dkolla.tests.test_build.WorkerThreadTest\u0027\n _______________________________________________ summary  ________________________________________________\n ERROR:   py27: commands failed",
+      "parentUuid": "9aed3d3a_c6ffab65",
+      "revId": "89dac59c16b478b1629580c5b865d874c4d8a429",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9aed3d3a_a602676d",
         "filename": "kolla/tests/test_build.py",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2016-02-27T16:27:01Z",
       "side": 1,
       "message": "pls use timeout\u003d120, we expected call the function with it.",
+      "revId": "89dac59c16b478b1629580c5b865d874c4d8a429",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aed3d3a_c145d570",
+        "filename": "kolla/tests/test_build.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-02-27T18:07:08Z",
+      "side": 1,
+      "message": "Done. New patch set uploaded.",
+      "parentUuid": "9aed3d3a_a602676d",
       "revId": "89dac59c16b478b1629580c5b865d874c4d8a429",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
