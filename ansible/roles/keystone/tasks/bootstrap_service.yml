@@ -7,6 +7,10 @@
     environment:
       KOLLA_BOOTSTRAP:
       KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      BOOTSTRAP_USERNAME: "{{ openstack_auth.username }}"
+      BOOTSTRAP_PASSWORD: "{{ openstack_auth.password }}"
+      BOOTSTRAP_PROJECT_NAME: "{{ openstack_auth.project_name }}"
+      BOOTSTRAP_ROLE_NAME: "admin"
     image: "{{ keystone_image_full }}"
     labels:
       BOOTSTRAP:
