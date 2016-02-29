@@ -1,1 +1,24 @@
 ---
+- include: do_reconfigure.yml
+  vars:
+    container_name: cinder_api
+  serial: "30%"
+  when: inventory_hostname in groups['cinder-api']
+
+- include: do_reconfigure.yml
+  vars:
+    container_name: cinder_scheduler
+  serial: "30%"
+  when: inventory_hostname in groups['cinder-scheduler']
+
+- include: do_reconfigure.yml
+  vars:
+    container_name: cinder_volume
+  serial: "30%"
+  when: inventory_hostname in groups['cinder-volume']
+
+- include: do_reconfigure.yml
+  vars:
+    container_name: cinder_backup
+  serial: "30%"
+  when: inventory_hostname in groups['cinder-backup']
