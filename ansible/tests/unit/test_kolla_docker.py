@@ -1,0 +1,112 @@
+#!/usr/bin/python
+
+# Copyright 2016 NEC Corporation
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import imp
+import mock
+import os
+import sys
+
+
+from oslotest import base
+
+this_dir = os.path.dirname(sys.modules[__name__].__file__)
+kolla_docker_file = os.path.join(this_dir, '..', '..',
+                                 'library', 'kolla_docker.py')
+kd = imp.load_source('kolla_docker', kolla_docker_file)
+
+
+class ModuleArgsTest(base.BaseTestCase):
+
+    def setUp(self):
+        super(ModuleArgsTest, self).setUp()
+
+    def test_module_args(self):
+        """kolla_docker - test module arguments
+
+        :param mock_module:
+        :return:
+        """
+        kd.AnsibleModule = mock.MagicMock()
+
+        argument_spec = dict(
+            common_options=dict(required=False, type='dict', default=dict()),
+            action=dict(requried=True, type='str', choices=['compare_image',
+                                                            'create_volume',
+                                                            'pull_image',
+                                                            'remove_container',
+                                                            'remove_volume',
+                                                            'start_container',
+                                                            'stop_container']),
+            api_version=dict(required=False, type='str', default='auto'),
+            auth_email=dict(required=False, type='str'),
+            auth_password=dict(required=False, type='str'),
+            auth_registry=dict(required=False, type='str'),
+            auth_username=dict(required=False, type='str'),
+            detach=dict(required=False, type='bool', default=True),
+            labels=dict(required=False, type='dict', default=dict()),
+            name=dict(required=False, type='str'),
+            environment=dict(required=False, type='dict'),
+            image=dict(required=False, type='str'),
+            pid_mode=dict(required=False, type='str', choices=['host']),
+            privileged=dict(required=False, type='bool', default=False),
+            remove_on_exit=dict(required=False, type='bool', default=True),
+            restart_policy=dict(required=False, type='str',
+                                choices=['no',
+                                         'never',
+                                         'on-failure',
+                                         'always']),
+            restart_retries=dict(required=False, type='int', default=10),
+            tls_verify=dict(required=False, type='bool', default=False),
+            tls_cert=dict(required=False, type='str'),
+            tls_key=dict(required=False, type='str'),
+            tls_cacert=dict(required=False, type='str'),
+            volumes=dict(required=False, type='list'),
+            volumes_from=dict(required=False, type='list')
+        )
+
+        required_together = [
+            ['tls_cert', 'tls_key']
+        ]
+
+        kd.generate_module()
+        kd.AnsibleModule.assert_called_with(
+            argument_spec=argument_spec,
+            required_together=required_together
+        )
+
+
+class TestContainer(base.BaseTestCase):
+
+    @mock.patch("docker.Client")
+    def setUp(self, mock_dclient):
+        super(TestContainer, self).setUp()
+
+        self.module = mock.MagicMock(params={"api_version": "auto"})
+        self.dw = kd.DockerWorker(self.module)
+
+    def test_create_container(self):
+        """kolla_docker:
+
+                image: ubuntu:latest
+                name: test_container
+                action: create container
+            """
+        fake_data = {'image': 'ubuntu:latest',
+                              'name': 'test_container'}
+        self.dw.build_container_options = mock.MagicMock(
+            return_value=fake_data)
+        self.dw.create_container()
+        self.dw.dc.create_container.assert_called_once_with(
+            **fake_data)
