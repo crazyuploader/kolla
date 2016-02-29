@@ -1,1 +1,12 @@
 ---
+- include: do_reconfigure.yml
+  vars:
+    container_name: glance_api
+  serial: "30%"
+  when: inventory_hostname in groups['glance-api']
+
+- include: do_reconfigure.yml
+  vars:
+    container_name: glance_registry
+  serial: "30%"
+  when: inventory_hostname in groups['glance-registry']
