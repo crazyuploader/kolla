@@ -1,7 +1,7 @@
 Building Container Images
 =========================
 
-The ``tools/build.py`` script in this repository is
+The ``tools/kolla-build.py`` script in this repository is
 responsible for building docker images.
 
 Guide
@@ -11,7 +11,7 @@ In general, you will build images like this:
 
 ::
 
-    $ tools/build.py
+    $ tools/kolla-build.py
 
 By default, the above command would build all images based on centos image.
 
@@ -19,7 +19,7 @@ If you want to change the base distro image, add ``-b``:
 
 ::
 
-    $ tools/build.py -b ubuntu
+    $ tools/kolla-build.py -b ubuntu
 
 There are following distros available for building images:
 
@@ -32,38 +32,38 @@ To push the image after building, add ``--push``:
 
 ::
 
-    $ tools/build.py --push
+    $ tools/kolla-build.py --push
 
 
 If you want to build only keystone image, use the following command:
 
 ::
 
-    $ tools/build.py keystone
+    $ tools/kolla-build.py keystone
 
 
 If you want to build multiple images e.g. keystone and nova, use the following command:
 
 ::
 
-    $ tools/build.py keystone nova
+    $ tools/kolla-build.py keystone nova
 
 
-``tools/build.py`` use ``kollaglue`` as default namespace. If you
+``tools/kolla-build.py`` use ``kollaglue`` as default namespace. If you
 want to push images to your dockerhub, change the namespace like:
 
 ::
 
-   $ tools/build.py -n yourusername --push
+   $ tools/kolla-build.py -n yourusername --push
 
 To push images to local registry, use ``--registry`` flag like the
 following command:
 
 ::
 
-    tools/build.py --registry 172.22.2.81:4000 --push
+    tools/kolla-build.py --registry 172.22.2.81:4000 --push
 
-To trigger build.py to pull images from local registry,
+To trigger kolla-build.py to pull images from local registry,
 the Docker configuration needs to be modified. See
 `Docker Insecure Registry Config`_.
 
@@ -89,7 +89,7 @@ You can change it to ``source`` using the following command:
 
 ::
 
-    tools/build.py -t source
+    tools/kolla-build.py -t source
 
 The locations of OpenStack source code are written in
 ``etc/kolla/kolla-build.conf``.
@@ -183,7 +183,7 @@ To build and push images to local registry, use the following command:
 
 ::
 
-    tools/build.py --registry 172.22.2.81:4000 --push
+    tools/kolla-build.py --registry 172.22.2.81:4000 --push
 
 Kolla-ansible with Local Registry
 +++++++++++++++++++++++++++++++++
@@ -228,7 +228,7 @@ Finally, pass them to the build script using the ``-i`` and ``-I`` flags:
 
 ::
 
-    tools/build.py -i .header -I .footer
+    tools/kolla-build.py -i .header -I .footer
 
 
 .. _DockerBug: https://github.com/docker/docker/issues/6980
