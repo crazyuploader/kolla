@@ -1,4 +1,7 @@
 ---
+- name: Include variables from nova
+  include_vars: "roles/nova/defaults/main.yml"
+
 - name: Allowing IP forwarding on network node
   sysctl: name="net.ipv4.ip_forward" value=1 sysctl_set=yes
   when:
