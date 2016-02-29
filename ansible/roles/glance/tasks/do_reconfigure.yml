@@ -1,0 +1,40 @@
+---
+- include: config.yml
+
+- name: Check {{ container_name }} container config
+  command: docker exec {{ container_name }} /usr/local/bin/kolla_set_configs --check
+  changed_when: false
+  failed_when: false
+  register: check_result
+
+# NOTE(jeffrey4l): when config_strategy == 'COPY_ALWAYS'
+# and container env['KOLLA_CONFIG_STRATEGY'] == 'COPY_ONCE',
+# just remove the container and start again
+- name: Get {{ container_name }} container config strategy
+  command: docker exec {{ container_name }} printenv KOLLA_CONFIG_STRATEGY
+  changed_when: false
+  failed_when: false
+  register: container_config_strategy
+
+- name: Remove {{ container_name }} container
+  kolla_docker:
+    name: "{{ container_name }}"
+    action: "remove_container"
+  register: remove_container
+  when:
+    - config_strategy == "COPY_ONCE" or "{{ container_config_strategy.stdout }}" == "COPY_ONCE"
+    - check_result.rc == 1
+
+- include: start.yml
+  when:
+    - config_strategy == "COPY_ONCE" or "{{ container_config_strategy.stdout }}" == "COPY_ONCE"
+    - check_result.rc == 1
+
+- name: Restart {{ container_name }} container
+  # TODO(jeffrey4l): move to the kolla_docker module when
+  # it has restart_container action
+  command: docker restart {{ container_name }}
+  when:
+    - config_strategy == 'COPY_ALWAYS'
+    - container_config_strategy.stdout != 'COPY_ONCE'
+    - check_result.rc  == 1
