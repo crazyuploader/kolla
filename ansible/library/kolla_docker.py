@@ -40,6 +40,9 @@ options:
       - remove_volume
       - start_container
       - stop_container
+      - restart_container
+      - get_container_env
+      - get_container_state
   api_version:
     description:
       - The version of the api for docker-py to use when contacting docker
@@ -500,12 +503,50 @@ class DockerWorker(object):
             if self.params.get('remove_on_exit'):
                 self.remove_container()
 
+    def get_container_env(self):
+        name = self.params.get('name')
+        info = self.get_container_info()
+        if not info:
+            self.module.fail_json(msg="No such container: {}".format(name))
+        else:
+            envs = {}
+            for env in info['Config']['Env']:
+                if '=' in env:
+                    key, value = env.split('=', 1)
+                else:
+                    key, value = env, ''
+                envs[key] = value
+
+            self.module.exit_json(**envs)
+
+    def get_container_state(self):
+        name = self.params.get('name')
+        info = self.get_container_info()
+        if not info:
+            self.module.fail_json(msg="No such container: {}".format(name))
+        else:
+            self.module.exit_json(**info['State'])
+
     def stop_container(self):
         name = self.params.get('name')
         container = self.check_container()
         if not container['Status'].startswith('Exited '):
             self.changed = True
             self.dc.stop(name)
+
+    def restart_container(self):
+        name = self.params.get('name')
+        info = self.get_container_info()
+        if not info:
+            self.module.fail_json(
+                msg="No such container: {}".format(name))
+        elif info['State']['Status'] != 'running':
+            status = info['State']['Status']
+            self.module.fail_json(
+                msg="The container status is not up: {}".format(status))
+        else:
+            self.changed = True
+            self.dc.restart(name)
 
     def create_volume(self):
         if not self.check_volume():
@@ -537,7 +578,11 @@ def generate_module():
                                                         'remove_container',
                                                         'remove_volume',
                                                         'start_container',
-                                                        'stop_container']),
+                                                        'stop_container',
+                                                        'restart_container',
+                                                        'inspect_container',
+                                                        'get_container_env',
+                                                        'get_container_state']),
         api_version=dict(required=False, type='str', default='auto'),
         auth_email=dict(required=False, type='str'),
         auth_password=dict(required=False, type='str'),
