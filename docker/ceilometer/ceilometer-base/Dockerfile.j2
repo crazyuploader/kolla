@@ -6,12 +6,16 @@ MAINTAINER {{ maintainer }}
 
 RUN yum -y install \
         openstack-ceilometer-common \
+        python-tooz \
+        oslo.db \
     && yum clean all
 
     {% elif base_distro in ['ubuntu'] %}
 
 RUN apt-get install -y --no-install-recommends \
         ceilometer-common \
+        python-tooz \
+        oslo.db \
     && apt-get clean
 
     {% endif %}
@@ -26,6 +30,8 @@ RUN ln -s ceilometer-base-source/* ceilometer \
     && cp -r /ceilometer/etc/ceilometer/* /etc/ceilometer/ \
     && chown -R ceilometer: /etc/ceilometer /var/log/ceilometer /home/ceilometer \
     && sed -i 's|^exec_dirs.*|exec_dirs=/var/lib/kolla/venv/bin,/sbin,/usr/sbin,/bin,/usr/bin,/usr/local/bin,/usr/local/sbin|g' /etc/ceilometer/rootwrap.conf
+
+RUN pip install tooz oslo.db
 
 {% endif %}
 
