@@ -40,6 +40,7 @@ osapi_volume_listen_port = {{ cinder_api_port }}
 
 api_paste_config = /etc/cinder/api-paste.ini
 nova_catalog_info = compute:nova:internalURL
+public_endpoint = {{ public_protocol }}://{{ kolla_external_fqdn }}:{{ cinder_api_port }}
 
 auth_strategy = keystone
 
