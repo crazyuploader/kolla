@@ -1,20 +1,9 @@
 ---
-- name: Creating the admin project, user and role
-  command: docker exec -t kolla_toolbox /usr/bin/ansible localhost
-    -m kolla_keystone_user
-    -a "project=admin
-        user=admin
-        password={{ keystone_admin_password }}
-        role=admin
-        region_name={{ openstack_region_name }}
-        auth_type=admin_token
-        auth={{ '{{ openstack_keystone_token_auth }}' }}"
-    -e "{'openstack_keystone_token_auth':{{ openstack_keystone_token_auth }}}"
-  register: keystone_admin_user
-  changed_when: "{{ keystone_admin_user.stdout.find('localhost | SUCCESS => ') != -1 and (keystone_admin_user.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed }}"
-  until: keystone_admin_user.stdout.split()[2] == 'SUCCESS'
-  retries: 10
-  delay: 5
+- name: Creating initial admin project, user, and role
+  command: docker exec -t keystone kolla_keystone_bootstrap {{ openstack_auth.username }} {{ openstack_auth.password }} {{ openstack_auth.project_name }} admin
+  register: keystone_bootstrap
+  changed_when: "{{ (keystone_bootstrap | from_json).changed }}"
+  failed_when: "{{ (keystone_bootstrap | from_json).failed }}"
   run_once: True
 
 - name: Creating the Keystone service and endpoint
