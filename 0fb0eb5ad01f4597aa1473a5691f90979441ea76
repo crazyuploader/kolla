@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9aed3d3a_d4defe0f",
+        "filename": "ansible/roles/glance/tasks/do_reconfigure.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-29T15:44:59Z",
+      "side": 1,
+      "message": "This does not work like you would expect always. This is not best practice to do and should be avoided (feel free to look up all the bugs around this and people complaining it doesnt work)",
+      "parentUuid": "9aed3d3a_eba1a547",
+      "revId": "0fb0eb5ad01f4597aa1473a5691f90979441ea76",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9aed3d3a_8bef39e8",
         "filename": "ansible/roles/glance/tasks/do_reconfigure.yml",
         "patchSetId": 3
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "actually, we use many of this kinda command. If we want solve this, it should be in another PS. it is out of scope of this PS.[0]\n\n[0] http://paste.openstack.org/show/488579/",
       "parentUuid": "9aed3d3a_8bef39e8",
+      "revId": "0fb0eb5ad01f4597aa1473a5691f90979441ea76",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aed3d3a_b4189ad4",
+        "filename": "ansible/roles/glance/tasks/do_reconfigure.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-29T15:44:59Z",
+      "side": 1,
+      "message": "I am aware we use this in other places, that is after tasks have already run successfully ensuring the container is actually working. You have no such tasks and cannot be confident the container is running or even exists.",
+      "parentUuid": "9aed3d3a_6e8e43d1",
       "revId": "0fb0eb5ad01f4597aa1473a5691f90979441ea76",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -118,6 +154,41 @@
       "side": 1,
       "message": "I told me it is in the queue already[0], so i just leave a TODO here. So if there is no one, i can add it here.\n\n[0] https://review.openstack.org/#/c/281380/8/ansible/roles/keystone/tasks/reconfig_serial.yml",
       "parentUuid": "9aed3d3a_cbbb01e4",
+      "revId": "0fb0eb5ad01f4597aa1473a5691f90979441ea76",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aed3d3a_34012a39",
+        "filename": "ansible/roles/glance/tasks/do_reconfigure.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-29T15:44:59Z",
+      "side": 1,
+      "message": "I know its in teh queue, it needs to merge first. I did not comment back on that issue and i missed it unfortunately.\n\nLets get restart_container merged in first before pushing all of this in. That is a dep here",
+      "parentUuid": "9aed3d3a_4b27f1c9",
+      "revId": "0fb0eb5ad01f4597aa1473a5691f90979441ea76",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aed3d3a_f4b86277",
+        "filename": "ansible/roles/glance/tasks/reconfigure.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-02-29T15:44:59Z",
+      "side": 1,
+      "message": "this pattern duplicates alot of information, please switch to a with_items loop",
       "revId": "0fb0eb5ad01f4597aa1473a5691f90979441ea76",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
