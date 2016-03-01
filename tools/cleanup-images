@@ -6,7 +6,7 @@ cd "$(dirname "$REAL_PATH")/.."
 
 . tools/validate-docker-execute
 
-IMAGES=`docker images -a -q`
+IMAGES=`docker images -a | grep -i -E "ubuntu-source-|ubuntu-binary-|centos-source-|centos-binary-" | awk '{print $3}'`
 if [[ -z "$IMAGES" ]]; then
     echo "No images to cleanup, exit now."
     exit 0
