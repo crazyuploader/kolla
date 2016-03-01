@@ -11,4 +11,5 @@ if [[ -z "$IMAGES" ]]; then
     echo "No images to cleanup, exit now."
     exit 0
 fi
-docker rmi $@ $IMAGES
+service docker restart
+docker rmi --force $@ $IMAGES
