@@ -6,9 +6,12 @@ cd "$(dirname "$REAL_PATH")/.."
 
 . tools/validate-docker-execute
 
-IMAGES=`docker images -a -q`
-if [[ -z "$IMAGES" ]]; then
+FILTER="ubuntu-source-|ubuntu-binary-|centos-source-|centos-binary-"
+KOLLA_IMAGES=`docker images | awk '/'"${FILTER}"'/ {print $3}'`
+if [[ -z "$KOLLA_IMAGES" ]]; then
     echo "No images to cleanup, exit now."
     exit 0
 fi
-docker rmi $@ $IMAGES
+
+docker rmi $@ $KOLLA_IMAGES
+
