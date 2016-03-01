@@ -11,4 +11,11 @@ if [[ -z "$IMAGES" ]]; then
     echo "No images to cleanup, exit now."
     exit 0
 fi
-docker rmi $@ $IMAGES
+
+IF_NOT_REMOVED=`docker rmi $@ $IMAGES | grep "Failed to remove"`
+
+if [[ -z "$IF_NOT_REMOVED" ]]; then
+    docker rmi --force $@ $IMAGES
+fi
+~
+
