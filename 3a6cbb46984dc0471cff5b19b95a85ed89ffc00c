@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "9aed3d3a_70e399d9",
+        "filename": "tools/version_check.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-01T04:28:35Z",
+      "side": 1,
+      "message": "Agreed. The recommended value passed to sys.exit() is 0-127.\n\nLinux does not see the -1 returned by sys.exit(-1). sys.exit(-1) returns the error code 255 to Linux.\n\n    # python -c \"import sys ; sys.exit(-1)\"\n    # echo $?\n    255\n\nhttps://docs.python.org/2/library/sys.html#sys.exit says \"Zero is considered “successful termination” and any nonzero value is considered “abnormal termination” by shells and the like. Most systems require it to be in the range 0-127, and produce undefined results otherwise.\"",
+      "parentUuid": "9aed3d3a_5bbd09b6",
+      "revId": "3a6cbb46984dc0471cff5b19b95a85ed89ffc00c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9aed3d3a_bbaed57e",
         "filename": "tools/version_check.py",
         "patchSetId": 14
