@@ -95,6 +95,7 @@ mongodb_web_port: "28017"
 haproxy_stats_port: "1984"
 
 keystone_public_port: "5000"
+keystone_internal_port: "5000"
 keystone_admin_port: "35357"
 
 glance_api_port: "9292"
@@ -156,14 +157,6 @@ nova_console: "novnc"
 # are changing the admin tenant/project or user.
 openstack_auth:
     auth_url: "{{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}"
-    username: "admin"
-    password: "{{ keystone_admin_password }}"
-    project_name: "admin"
-
-# This shouldn't be needed for long. It is only temporary until we get the
-# ansible modules sorted out
-openstack_auth_v2:
-    auth_url: "{{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}/v2.0"
     username: "admin"
     password: "{{ keystone_admin_password }}"
     project_name: "admin"
