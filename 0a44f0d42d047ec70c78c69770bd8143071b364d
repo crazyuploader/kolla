@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7af24918_4fd832f0",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-03-01T14:12:59Z",
+      "side": 1,
+      "message": "please use\n\n    envs \u003d dict()\n\nits the style we use elsewhere in our modules and is found in ansible alot",
+      "revId": "0a44f0d42d047ec70c78c69770bd8143071b364d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7af24918_afe576a9",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-03-01T14:12:59Z",
+      "side": 1,
+      "message": "restart actions on daemons start if non-stopped, not fail if stopped. Shouldn\u0027t we do the same here?",
+      "revId": "0a44f0d42d047ec70c78c69770bd8143071b364d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7af24918_8fe23a9e",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-03-01T14:12:59Z",
+      "side": 1,
+      "message": "inspect_container doesnt appear to be used",
+      "revId": "0a44f0d42d047ec70c78c69770bd8143071b364d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7af24918_efedbe8f",
+        "filename": "ansible/roles/keystone/tasks/do_reconfigure.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-03-01T14:12:59Z",
+      "side": 1,
+      "message": "this wont catch the case of the container being non-existant",
+      "revId": "0a44f0d42d047ec70c78c69770bd8143071b364d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7af24918_cff2826f",
+        "filename": "ansible/roles/keystone/tasks/do_reconfigure.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-03-01T14:12:59Z",
+      "side": 1,
+      "message": "I am really against this  {{container_name}} abstraction. we dont do that anywhere. We use with_items loop, we have moved away from this variable abstraction stuff",
+      "revId": "0a44f0d42d047ec70c78c69770bd8143071b364d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
