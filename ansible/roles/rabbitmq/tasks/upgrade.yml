@@ -1,1 +1,15 @@
 ---
+- include: config.yml
+
+- name: Find gospel node
+  shell: docker exec -t rabbitmq rabbitmqctl eval 'rabbit_clusterer:status().' | grep -i gospel | cut -d\' -f2 | cut -d@ -f2
+  register: gospel_node
+
+- name: Stopping non-gospel nodes
+  kolla_docker:
+    action: "stop_container"
+    common_options: "{{ docker_common_options }}"
+    name: "rabbitmq"
+  when: ansible_hostname != gospel_node['stdout']
+
+- include: start.yml
