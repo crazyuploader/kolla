@@ -8,15 +8,31 @@ RUN yum -y install \
         openstack-nova-common \
         python-keystoneclient \
         python-cinderclient \
+<<<<<<< HEAD
         python-nova \
         bridge-utils \
     && yum clean all
+=======
+        bridge-utils \
+        openvswitch \
+    && yum clean all
+
+    {% elif base_distro in ['ubuntu'] %}
+
+RUN apt-get install -y --no-install-recommends \
+        nova-common \
+        python-nova \
+        bridge-utils \
+        openvswitch-switch \
+    && apt-get clean
+>>>>>>> 930737e... Libvirt needs openvswitch to connect br-int
 
     {% endif %}
 {% elif install_type == 'source' %}
     {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
 
 RUN yum -y install bridge-utils \
+        openvswitch \
     && yum clean all
 
     {% elif base_distro in ['ubuntu', 'debian'] %}
