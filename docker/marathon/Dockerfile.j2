@@ -33,9 +33,15 @@ RUN equivs-build java8-runtime-headless \
     && dpkg -i java8-runtime-headless_42_all.deb \
     && rm java8-runtime-headless java8-runtime-headless_42_all.deb
 
+# NOTE(ajafo) installation marathon/openjdk break cacerts file
+# so there is purge and install ca-certificates-java
+# as workaround for this problem
+
 RUN apt-get install -y --no-install-recommends \
         marathon \
         openjdk-8-jre-headless \
+    && dpkg --purge --force-depends ca-certificates-java \
+    && apt-get install ca-certificates-java \
     && apt-get clean
 
 {% endif %}
