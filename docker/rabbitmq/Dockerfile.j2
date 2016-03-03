@@ -29,6 +29,7 @@ RUN /usr/lib/rabbitmq/bin/rabbitmq-plugins enable --offline \
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 COPY rabbitmq_sudoers /etc/sudoers.d/rabbitmq_sudoers
+COPY get_gospel_node.py /get_gospel_node.py
 RUN chmod 755 /usr/local/bin/kolla_extend_start \
     && chmod 750 /etc/sudoers.d \
     && chmod 440 /etc/sudoers.d/rabbitmq_sudoers \

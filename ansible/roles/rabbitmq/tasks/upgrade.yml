@@ -1,1 +1,23 @@
 ---
+- include: config.yml
+
+- name: Find gospel node
+  command: docker exec -t rabbitmq python /get_gospel_node.py
+  changed_when: "{{ (gospel_node.stdout | from_json).changed }}"
+  failed_when: "{{ (gospel_node.stdout | from_json).failed }}"
+  register: gospel_node
+
+- name: Stopping non-gospel nodes
+  kolla_docker:
+    action: "stop_container"
+    common_options: "{{ docker_common_options }}"
+    name: "rabbitmq"
+  when: ansible_hostname != (gospel_node.stdout | from_json).hostname
+
+#start gospel nodes
+- include: start.yml
+  when: ansible_hostname == (gospel_node.stdout | from_json).hostname
+
+# start non-gospel nodes
+- include: start.yml
+  when: ansible_hostname != (gospel_node.stdout | from_json).hostname
