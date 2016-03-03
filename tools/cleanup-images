@@ -1,5 +1,28 @@
 #!/bin/bash
 
+function show_help {
+    echo "usage: cleanup-images [OPTION]"
+    echo "OPTION:"
+    echo "   -h, --help      print usage"
+    echo "   -f, --force     use to force remove"
+    exit 0
+}
+
+if [ -n "$2" ]
+then
+    show_help
+elif [ "$1" == "-h" ] || [ "$1" == "--help" ]
+then
+    show_help
+elif [ "$1" == "-f" ] || [ "$1" == "--force" ]
+then
+    force="--force"
+elif [ -n "$1" ]
+then
+    show_help
+fi
+
+
 # Move to top level directory
 REAL_PATH=$(python -c "import os,sys;print os.path.realpath('$0')")
 cd "$(dirname "$REAL_PATH")/.."
@@ -11,4 +34,4 @@ if [[ -z "$IMAGES" ]]; then
     echo "No images to cleanup, exit now."
     exit 0
 fi
-docker rmi $@ $IMAGES
+docker rmi $force $IMAGES
