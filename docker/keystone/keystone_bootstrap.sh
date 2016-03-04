@@ -73,10 +73,16 @@ if [[ ! $(openstack --os-identity-api-version 3 --os-token "${OS_TOKEN}" --os-ur
     )
 fi
 
-get_token
-if [[ ! "${OS_TOKEN}" ]]; then
-    fail_json "Unable to issue token"
+count=0
+while [[ ! "${OS_TOKEN}" && "${count}" -lt 5 ]]; do
+    get_token
+    ((count++))
+    sleep
+done
+if [[ ! "${OS_TOKEN}" ]]
+    fail_json "Unable to retrieve token after 5 attempts"
 fi
+
 create_service
 create_endpoints
 exit_json
