@@ -103,12 +103,10 @@ function setup_logging {
 
     # For ease of access we symlink that logs directory to a known path
     ln -s $(pwd)/logs /tmp/logs
-    mkdir -p /tmp/logs/{ansible,build}
+    mkdir -p /tmp/logs/{ansible,build,kolla}
 }
 
 setup_logging
 tools/dump_info.sh
 setup_ssh
 setup_ansible
-setup_node
-setup_config
