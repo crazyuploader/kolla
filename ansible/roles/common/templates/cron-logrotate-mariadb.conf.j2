@@ -1,0 +1,22 @@
+"/var/log/kolla/mariadb/*.log"
+{
+  copytruncate
+
+  compress
+
+  delaycompress
+
+  missingok
+
+  notifempty
+
+  dateformat -%Y%m%d-%s
+
+  rotate 4
+
+  minsize 30M
+
+  maxsize 100M
+
+  weekly
+}

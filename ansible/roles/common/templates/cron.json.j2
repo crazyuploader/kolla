@@ -1,0 +1,17 @@
+{
+    "command": "crond -s -n",
+    "config_files": [
+        {
+            "source": "{{ container_config_directory }}/cron-logrotate.conf",
+            "dest": "/etc/logrotate.conf",
+            "owner": "root",
+            "perm": "0644"
+        },
+        {
+            "source": "{{ container_config_directory }}/cron-logrotate-mariadb.conf",
+            "dest": "/etc/logrotate.d/mariadb.conf",
+            "owner": "root",
+            "perm": "0644"
+        }
+    ]
+}

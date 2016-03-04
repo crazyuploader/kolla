@@ -6,6 +6,7 @@
     recurse: yes
   with_items:
     - "heka"
+    - "cron"
 
 - name: Copying over config.json files for services
   template:
@@ -13,6 +14,7 @@
     dest: "{{ node_config_directory }}/{{ item }}/config.json"
   with_items:
     - "heka"
+    - "cron"
 
 - name: Copying over heka config files
   template:
@@ -46,3 +48,11 @@
     - "swift-object-updater"
     - "swift-proxy-server"
     - "swift-rsyncd"
+
+- name: Copying over cron config files
+  template:
+    src: "cron-{{ item }}.conf.j2"
+    dest: "{{ node_config_directory }}/cron/cron-{{ item }}.conf"
+  with_items:
+    - "logrotate"
+    - "logrotate-mariadb"
