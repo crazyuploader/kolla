@@ -41,9 +41,9 @@ function check_failure {
     nova list
     nova list | awk '/4/ {print $2}' | xargs -n1 nova show
 
-    # NOTE(SamYaple): The copy logs functions is put on hold until Heka is all
-    # merged in. At that point we will pull the logs from Heka's volume
-    #copy_logs
+    copy_logs
+    # NOTE(Jeffrey4l): wait 30 seconds for copy the logs out of the container
+    sleep 30
 }
 
 function write_configs {
