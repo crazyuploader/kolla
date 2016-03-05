@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7af24918_8c0fda2d",
+        "filename": "ansible/roles/common/templates/heka.json.j2",
+        "patchSetId": 15
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 19300
+      },
+      "writtenOn": "2016-03-05T10:51:05Z",
+      "side": 1,
+      "message": "I don\u0027t agree with this, but that I don\u0027t think that should block this change.\n\nThis use-case: the operator enables central logging and deploys kolla. He then decides that he doesn\u0027t central logging, so it disables it and redeploys. If I remove that enable_central_logging bool test the heka container will have the elasticsearch config file, and it will try to connect to Elasticsearch, which is not deployed. I know this is a special case, but this bool test addresses it. And I don\u0027t see where it could harm.",
+      "parentUuid": "7af24918_c5bd49d9",
+      "revId": "358333478c79132c4283f3508723199eb743026b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7af24918_53d0e6f7",
         "filename": "tools/cleanup-containers",
         "patchSetId": 15
@@ -30,6 +48,24 @@
       "writtenOn": "2016-03-04T19:32:55Z",
       "side": 1,
       "message": "Please, Use alphabetical order in cleanup-containers. Just a rebase should fix it.\nhttps://review.openstack.org/#/c/287626/",
+      "revId": "358333478c79132c4283f3508723199eb743026b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7af24918_2cfe8605",
+        "filename": "tools/cleanup-containers",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 19300
+      },
+      "writtenOn": "2016-03-05T10:51:05Z",
+      "side": 1,
+      "message": "https://review.openstack.org/#/c/287626/, based on this commit, fixes the order. So no need to do something in the commit.",
+      "parentUuid": "7af24918_53d0e6f7",
       "revId": "358333478c79132c4283f3508723199eb743026b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
