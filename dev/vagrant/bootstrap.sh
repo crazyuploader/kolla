@@ -2,6 +2,9 @@
 #
 # Bootstrap script to configure all nodes.
 #
+# This script is intended to be used by vagrant to provision nodes.
+# To use it, set it as 'provision_script' in PROVIDER_DEFAULTS inside your
+# Vagrantfile. You can use Vagrantfile.custom.example as a template for this.
 
 VM=$1
 MODE=$2
@@ -21,20 +24,72 @@ fi
 REGISTRY=operator.local:${REGISTRY_PORT}
 ADMIN_PROTOCOL="http"
 
+function _ensure_lsb_release {
+    if [[ -x $(which lsb_release 2>/dev/null) ]]; then
+        return
+    fi
+
+    if [[ -x $(which apt-get 2>/dev/null) ]]; then
+        sudo apt-get install -y lsb-release
+    elif [[ -x $(which yum 2>/dev/null) ]]; then
+        sudo yum install -y redhat-lsb-core
+    fi
+}
+
+function _is_distro {
+    if [[ -z "$DISTRO" ]]; then
+        _ensure_lsb_release
+        DISTRO=$(lsb_release -si)
+    fi
+
+    [[ "$DISTRO" == "$1" ]]
+}
+
+function is_ubuntu {
+    _is_distro "Ubuntu"
+}
+
+function is_centos {
+    _is_distro "CentOS"
+}
+
 # Install common packages and do some prepwork.
 function prep_work {
-    systemctl stop firewalld
-    systemctl disable firewalld
+    if [[ "$(systemctl is-enabled firewalld)" = "enabled" ]]; then
+        systemctl stop firewalld
+        systemctl disable firewalld
+    fi
 
     # This removes the fqdn from /etc/hosts's 127.0.0.1. This name.local will
     # resolve to the public IP instead of localhost.
     sed -i -r "s/^(127\.0\.0\.1\s+)(.*) `hostname` (.+)/\1 \3/" /etc/hosts
 
-    yum install -y epel-release
-    rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-7
-    yum install -y MySQL-python vim-enhanced python-pip python-devel gcc openssl-devel libffi-devel libxml2-devel libxslt-devel
-    yum clean all
+    if is_centos; then
+        yum install -y epel-release
+        rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-7
+        yum install -y MySQL-python vim-enhanced python-pip python-devel gcc openssl-devel libffi-devel libxml2-devel libxslt-devel
+    elif is_ubuntu; then
+        apt-get update
+        apt-get install -y python-mysqldb python-dev build-essential libssl-dev libffi-dev libxml2-dev libxslt-dev
+        easy_install pip
+    else
+        echo "Unsupported Distro: $DISTRO" 1>&2
+        exit 1
+    fi
+
     pip install --upgrade docker-py
+}
+
+# Do some cleanup after the installation of kola
+function cleanup {
+    if is_centos; then
+        yum clean all
+    elif is_ubuntu; then
+        apt-get clean
+    else
+        echo "Unsupported Distro: $DISTRO" 1>&2
+        exit 1
+    fi
 }
 
 # Install and configure a quick&dirty docker daemon.
@@ -44,7 +99,8 @@ function install_docker {
         cp /vagrant/docker /usr/bin/docker
         chmod +x /usr/bin/docker
     else
-        cat >/etc/yum.repos.d/docker.repo <<-EOF
+        if is_centos; then
+            cat >/etc/yum.repos.d/docker.repo <<-EOF
 [dockerrepo]
 name=Docker Repository
 baseurl=https://yum.dockerproject.org/repo/main/centos/7
@@ -52,22 +108,34 @@ enabled=1
 gpgcheck=1
 gpgkey=https://yum.dockerproject.org/gpg
 EOF
-        # Also upgrade device-mapper here because of:
-        # https://github.com/docker/docker/issues/12108
-        # Upgrade lvm2 to get device-mapper installed
-        yum install -y docker-engine lvm2 device-mapper
+            # Also upgrade device-mapper here because of:
+            # https://github.com/docker/docker/issues/12108
+            # Upgrade lvm2 to get device-mapper installed
+            yum install -y docker-engine lvm2 device-mapper
 
-        # Despite it shipping with /etc/sysconfig/docker, Docker is not configured to
-        # load it from it's service file.
-        sed -i -r "s|(ExecStart)=(.+)|\1=/usr/bin/docker daemon --insecure-registry ${REGISTRY} --registry-mirror=http://${REGISTRY}|" /usr/lib/systemd/system/docker.service
-        sed -i 's|^MountFlags=.*|MountFlags=shared|' /usr/lib/systemd/system/docker.service
+            # Despite it shipping with /etc/sysconfig/docker, Docker is not configured to
+            # load it from it's service file.
+            sed -i -r "s|(ExecStart)=(.+)|\1=/usr/bin/docker daemon --insecure-registry ${REGISTRY} --registry-mirror=http://${REGISTRY}|" /usr/lib/systemd/system/docker.service
+            sed -i 's|^MountFlags=.*|MountFlags=shared|' /usr/lib/systemd/system/docker.service
+        elif is_ubuntu; then
+            apt-key adv --keyserver hkp://pgp.mit.edu:80 --recv-keys 58118E89F3A912897C070ADBF76221572C52609D
+            echo "deb https://apt.dockerproject.org/repo ubuntu-wily main" > /etc/apt/sources.list.d/docker.list
+            apt-get update
+            apt-get install -y docker-engine
+            sed -i -r "s,(ExecStart)=(.+),\1=/usr/bin/docker daemon --insecure-registry ${REGISTRY} --registry-mirror=http://${REGISTRY}|" /lib/systemd/system/docker.service
+        else
+            echo "Unsupported Distro: $DISTRO" 1>&2
+            exit 1
+        fi
 
         systemctl daemon-reload
         systemctl enable docker
         systemctl start docker
     fi
 
-    usermod -aG docker vagrant
+    if is_centos; then
+        usermod -aG docker vagrant
+    fi
 }
 
 function configure_kolla {
@@ -84,23 +152,33 @@ function configure_kolla {
 
 # Configure the operator node and install some additional packages.
 function configure_operator {
-    yum install -y git mariadb && yum clean all
+    if is_centos; then
+        yum install -y git mariadb
+    elif is_ubuntu; then
+        apt-get install -y git mariadb-client selinux-utils
+    else
+        echo "Unsupported Distro: $DISTRO" 1>&2
+        exit 1
+    fi
+
     pip install --upgrade "ansible<2" python-openstackclient python-neutronclient tox
 
-    pip install ~vagrant/kolla
+    pip install ${KOLLA_PATH}
 
     # Note: this trickery requires a patched docker binary.
     if [[ "$http_proxy" = "" ]]; then
-        su - vagrant sh -c "echo BUILDFLAGS=\\\"--build-env=http_proxy=$http_proxy --build-env=https_proxy=$https_proxy\\\" > ~/kolla/.buildconf"
+        su - vagrant sh -c "echo BUILDFLAGS=\\\"--build-env=http_proxy=$http_proxy --build-env=https_proxy=$https_proxy\\\" > ${KOLLA_PATH}/.buildconf"
     fi
 
     # Set selinux to permissive
-    sed -i -r "s,^SELINUX=.+$,SELINUX=permissive," /etc/selinux/config
-    setenforce permissive
+    if [[ "$(getenforce)" == "Enforcing" ]]; then
+        sed -i -r "s,^SELINUX=.+$,SELINUX=permissive," /etc/selinux/config
+        setenforce permissive
+    fi
 
-    cp -r ~vagrant/kolla/etc/kolla/ /etc/kolla
+    cp -r ${KOLLA_PATH}/etc/kolla/ /etc/kolla
     oslo-config-generator --config-file \
-        ~vagrant/kolla/etc/oslo-config-generator/kolla-build.conf \
+        ${KOLLA_PATH}/etc/oslo-config-generator/kolla-build.conf \
         --output-file /etc/kolla/kolla-build.conf
     mkdir -p /usr/share/kolla
     chown -R vagrant: /etc/kolla /usr/share/kolla
@@ -156,3 +234,5 @@ install_docker
 if [[ "$VM" = "operator" ]]; then
     configure_operator
 fi
+
+cleanup
