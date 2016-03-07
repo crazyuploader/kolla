@@ -32,6 +32,7 @@
       - "{{ node_config_directory }}/cinder-volume/:{{ container_config_directory }}/:ro"
       - "/dev/:/dev/"
       - "/run/:/run/"
+      - "/var/lib/cinder:/var/lib/cinder"
       - "kolla_logs:/var/log/kolla/"
   when: inventory_hostname in groups['cinder-volume']
 

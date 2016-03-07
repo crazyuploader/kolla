@@ -125,6 +125,9 @@ RUN yum install -y \
         python-jinja2 \
         python-kazoo \
         python-six \
+        lvm2 \
+        scsi-target-utils \
+        iscsi-initiator-utils \
     && yum clean all
 
     {% endif %}
@@ -141,6 +144,9 @@ RUN yum -y install \
         sudo \
         tar \
         which \
+        lvm2 \
+        scsi-target-utils \
+        iscsi-initiator-utils \
     && yum clean all
 
     {% endif %}
@@ -169,11 +175,13 @@ RUN apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com:80 199369E540
         python-kazoo \
         python-six \
         curl \
+        open-iscsi \
+        tgt \
+        lvm2 \
     && apt-get clean \
     && sed -i "s|'purelib': '\$base/local/lib/python\$py_version_short/dist-packages',|'purelib': '\$base/lib/python\$py_version_short/dist-packages',|;s|'platlib': '\$platbase/local/lib/python\$py_version_short/dist-packages',|'platlib': '\$platbase/lib/python\$py_version_short/dist-packages',|;s|'headers': '\$base/local/include/python\$py_version_short/\$dist_name',|'headers': '\$base/include/python\$py_version_short/\$dist_name',|;s|'scripts': '\$base/local/bin',|'scripts': '\$base/bin',|;s|'data'   : '\$base/local',|'data'   : '\$base',|" /usr/lib/python2.7/distutils/command/install.py \
     && rm -rf /usr/lib/python2.7/site-packages \
     && ln -s dist-packages /usr/lib/python2.7/site-packages
-
 
 {% endif %}
 
@@ -183,6 +191,8 @@ COPY sudoers /etc/sudoers
 RUN touch /usr/local/bin/kolla_extend_start \
     && chmod 755 /usr/local/bin/kolla_start /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_set_configs \
     && chmod 440 /etc/sudoers \
-    && groupadd kolla
+    && groupadd kolla \
+    && sed 's\udev_sync = 1\udev_sync = 0\' < /etc/lvm/lvm.conf > /etc/lvm/lvm.conf.1 \
+    && sed 's\udev_rules = 1\udev_rules = 0\' < /etc/lvm/lvm.conf.1 > /etc/lvm/lvm.conf
 
 CMD ["kolla_start"]
