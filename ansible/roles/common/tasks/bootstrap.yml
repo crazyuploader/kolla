@@ -6,6 +6,20 @@
     name: "kolla_logs"
   register: kolla_logs_volume
 
+- name: Creating cinder targets volume
+  kolla_docker:
+    action: "create_volume"
+    common_options: "{{ docker_common_options }}"
+    name: "cinder_targets"
+  register: cinder_targets_volume
+
+- name: Creating iscsi info volume
+  kolla_docker:
+    action: "create_volume"
+    common_options: "{{ docker_common_options }}"
+    name: "iscsi_info"
+  register: iscsi_info_volume
+
 - name: Starting heka bootstrap container
   kolla_docker:
     action: "start_container"
