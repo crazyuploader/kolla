@@ -1,0 +1,24 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN yum install -y \
+        scsi-target-utils \
+    && yum clean all
+
+RUN sed --quiet '1 i /var/lib/cinder/volumes/*' /etc/tgt/tgtd.conf
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN apt-get install -y --no-install-recommends \
+        tgt \
+    && apt-get clean
+
+RUN sed --quiet '1 i /var/lib/cinder/volumes/*' /etc/tgt/targets.conf
+
+{% endif %}
+
+ENV PATH $PATH:/var/lib/udev
+
+{{ include_footer }}
