@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7af24918_f36d88cd",
+        "filename": "ansible/roles/haproxy/tasks/do_reconfigure.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-07T04:55:27Z",
+      "side": 1,
+      "message": "I think you removed restarting haproxy container here because you have addressed Sam\u0027s comment that haproxy can be reconfigured on the fly without restarting the container. Is it okay to remove the haproxy container in line 45 ? Right now, the reconfigure action will remove haproxy container and not restart it, which means haproxy will be down after reconfigure. Did you test this code ?\n\nIf haproxy is not restarted, why should it be removed in line 45 ?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 44
+      },
+      "revId": "9db6cf438514fd76643e6fd985abaa1924aef586",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
