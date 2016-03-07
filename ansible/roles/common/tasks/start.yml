@@ -28,6 +28,9 @@
       - "/dev/:/dev/"
       - "/run/:/run/"
       - "kolla_logs:/var/log/kolla/"
+      - "/run/lvm/lvmetad.socket:/run/lvm/lvmetad.socket"
+      - "/run/lvmetad.pid:/run/lvmetad.pid"
+      - "/run/lvm/lvmpolld.socket:/run/lvm/lvmpolld.socket"
 
 - name: Starting cron container
   kolla_docker:

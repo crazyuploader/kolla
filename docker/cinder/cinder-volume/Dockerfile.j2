@@ -1,22 +1,24 @@
 FROM {{ namespace }}/{{ image_prefix }}cinder-base:{{ tag }}
 MAINTAINER {{ maintainer }}
 
-{% if install_type == 'binary' %}
-    {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
 
-RUN yum install -y \
-        lvm2 \
-        scsi-target-utils \
-    && yum clean all
+RUN echo "include /var/lib/cinder/volumes/*" > /etc/tgt/tgtd.conf.1 \
+    && cat /etc/tgt/tgtd.conf >> /etc/tgt/tgtd.conf.1 \
+    && mv /etc/tgt/tgtd.conf.1 /etc/tgt/tgtd.conf
 
-   {% elif base_distro in ['ubuntu'] %}
+{% elif base_distro in ['ubuntu'] %}
 
-RUN apt-get install -y --no-install-recommends \
-        cinder-volume \
-    && apt-get clean
+RUN echo "include /var/lib/cinder/volumes/*" > /etc/tgt/targets.conf.1 \
+    && cat /etc/tgt/targets.conf >> /etc/tgt/targets.conf.1 \
+    && mv /etc/tgt/targets.conf.1 /etc/tgt/targets.conf
 
-    {% endif %}
 {% endif %}
+
+COPY cinder_sudoers /etc/sudoers.d/cinder_sudoers
+RUN chmod 750 /etc/sudoers.d \
+    && chmod 440 /etc/sudoers.d/cinder_sudoers \
+   && chmod -R 777 /var/lib/cinder
 
 {{ include_footer }}
 
