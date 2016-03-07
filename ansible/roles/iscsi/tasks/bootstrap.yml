@@ -1,0 +1,70 @@
+---
+#- name: Cleaning up temp file on localhost
+#  local_action: file path=/tmp/kolla_iscsi_cluster state=absent
+#  changed_when: False
+#  always_run: True
+#  run_once: True
+
+#- name: Creating temp file on localhost
+#  local_action: copy content=None dest=/tmp/kolla_iscsi_cluster mode=0600
+#  changed_when: False
+#  always_run: True
+#  run_once: True
+
+#- name: Creating iscsi volume
+#  kolla_docker:
+#    action: "create_volume"
+#    common_options: "{{ docker_common_options }}"
+#    name: "iscsi"
+#  register: iscsi_volume
+
+#- name: Writing hostname of host with existing cluster files to temp file
+#  local_action: copy content={{ ansible_hostname }} dest=/tmp/kolla_iscsi_cluster mode=0600
+#  changed_when: False
+#  always_run: True
+#  when: not iscsi_volume | changed
+
+#- name: Registering host from temp file
+#  set_fact:
+    delegate_host: "{{ lookup('file', '/tmp/kolla_iscsi_cluster') }}"
+
+#- name: Cleaning up temp file on localhost
+#  local_action: file path=/tmp/kolla_iscsi_cluster state=absent
+#  changed_when: False
+#  always_run: True
+#  run_once: True
+
+- name: Starting iscsi bootstrap container
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    environment:
+      KOLLA_BOOTSTRAP:
+      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      DB_ROOT_PASSWORD: "{{ database_password }}"
+      DB_MAX_TIMEOUT: "{{ database_max_timeout }}"
+    image: "{{ iscsi_image_full }}"
+    labels:
+      BOOTSTRAP:
+    name: "iscsi"
+    restart_policy: "never"
+    volumes:
+      - "{{ node_config_directory }}/iscsi/:{{ container_config_directory }}/:ro"
+      - "kolla_logs:/var/log/kolla/"
+  when:
+    - delegate_host == 'None'
+    - inventory_hostname == groups['iscsi'][0]
+
+#- name: Waiting for MariaDB service to be ready
+#  command: "docker exec iscsi ls /var/lib/mysql/{{ item }}"
+#  register: bootstrap_result
+#  when:
+#    - delegate_host == 'None'
+#    - inventory_hostname == groups['iscsi'][0]
+#  until: bootstrap_result | success
+#  changed_when: False
+#  retries: 6
+#  delay: 10
+#  with_items:
+#    - cluster.exists
+#    - iscsi.pid
