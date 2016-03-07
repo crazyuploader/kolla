@@ -28,10 +28,13 @@
     name: "cinder_volume"
     image: "{{ cinder_volume_image_full }}"
     privileged: True
+    ipc_mode: "host"
     volumes:
       - "{{ node_config_directory }}/cinder-volume/:{{ container_config_directory }}/:ro"
       - "/dev/:/dev/"
       - "/run/:/run/"
+      - "cinder:/var/lib/cinder"
+      - { volume: "iscsi_info:/etc/iscsi", enabled: "{{ enable_iscsi }}" }
       - "kolla_logs:/var/log/kolla/"
   when: inventory_hostname in groups['cinder-volume']
 
