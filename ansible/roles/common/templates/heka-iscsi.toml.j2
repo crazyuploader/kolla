@@ -1,0 +1,10 @@
+[iscsi_log_decoder]
+type = "SandboxDecoder"
+filename = "lua_decoders/rsyslog.lua"
+
+[iscsi_logstreamer_input]
+type = "LogstreamerInput"
+decoder = "iscsi_log_decoder"
+log_directory = "/var/log/kolla"
+file_match = 'iscsi/iscsi\.log'
+differentiator = ['iscsi']
