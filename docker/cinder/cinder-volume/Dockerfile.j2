@@ -5,8 +5,7 @@ MAINTAINER {{ maintainer }}
     {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
 
 RUN yum install -y \
-        lvm2 \
-        scsi-target-utils \
+        cinder-volume \
     && yum clean all
 
    {% elif base_distro in ['ubuntu'] %}
@@ -18,6 +17,16 @@ RUN apt-get install -y --no-install-recommends \
     {% endif %}
 {% endif %}
 
+COPY cinder_sudoers /etc/sudoers.d/cinder_sudoers
+RUN chmod 750 /etc/sudoers.d \
+    && chmod 440 /etc/sudoers.d/cinder_sudoers
+
+RUN echo "include /var/lib/cinder/volumes/*" > /etc/tgt/tgtd.conf.1 \
+    && cat /etc/tgt/tgtd.conf >> /etc/tgt/tgtd.conf.1 \
+    && mv /etc/tgt/tgtd.conf.1 /etc/tgt/tgtd.conf \
+    && chmod -R 777 /var/lib/cinder
+
 {{ include_footer }}
 
 USER cinder
+~

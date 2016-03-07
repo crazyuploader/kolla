@@ -1,0 +1,24 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN yum install -y \
+        scsi-target-utils \
+    && yum clean all
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN apt-get install -y --no-install-recommends \
+        tgt \
+    && apt-get clean
+
+{% endif %}
+
+ENV PATH $PATH:/var/lib/udev
+
+RUN echo "include /var/lib/cinder/volumes/*" > /etc/tgt/tgtd.conf.1 \
+    && cat /etc/tgt/tgtd.conf >> /etc/tgt/tgtd.conf.1 \
+    && mv /etc/tgt/tgtd.conf.1 /etc/tgt/tgtd.conf
+
+{{ include_footer }}

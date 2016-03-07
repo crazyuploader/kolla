@@ -1,0 +1,9 @@
+---
+project_name: "iscsi"
+
+####################
+# Docker
+####################
+iscsi_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-iscsi"
+iscsi_tag: "{{ openstack_release }}"
+iscsi_image_full: "{{ iscsi_image }}:{{ iscsi_tag }}"
