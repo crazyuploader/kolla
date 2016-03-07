@@ -5,8 +5,7 @@ MAINTAINER {{ maintainer }}
     {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
 
 RUN yum install -y \
-        lvm2 \
-        scsi-target-utils \
+        cinder-volume \
     && yum clean all
 
    {% elif base_distro in ['ubuntu'] %}
@@ -19,5 +18,4 @@ RUN apt-get install -y --no-install-recommends \
 {% endif %}
 
 {{ include_footer }}
-
 USER cinder
