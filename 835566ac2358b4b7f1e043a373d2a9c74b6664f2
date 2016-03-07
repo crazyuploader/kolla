@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5aef4532_cd8d5e7d",
+        "filename": "ansible/roles/common/tasks/start.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 19300
+      },
+      "writtenOn": "2016-03-07T15:46:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7af24918_e8fdbc09",
+      "revId": "835566ac2358b4b7f1e043a373d2a9c74b6664f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7af24918_c8028009",
         "filename": "ansible/roles/common/templates/cron-logrotate-mariadb.conf.j2",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I agree. I think we also agree that relying on Ansible vars would be a bad idea. Instead the operator should be able to provide his own logrotate config files, possibly overriding config files provided by Kolla. For the OpenStack services the merge_config Ansible module is used for that, but that module cannot be used for config files that cannot be parsed by configparser.",
       "parentUuid": "7af24918_7b8cd87f",
+      "revId": "835566ac2358b4b7f1e043a373d2a9c74b6664f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5aef4532_2d820253",
+        "filename": "ansible/roles/common/templates/cron-logrotate-mariadb.conf.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19300
+      },
+      "writtenOn": "2016-03-07T15:46:30Z",
+      "side": 1,
+      "message": "With my latest code the operator can place logrotate configuration files in /etc/kolla/config/cron/logrotate/. Files in this directory will override the  kolla-provided files in /etc/kolla/cron/logrotate/.",
+      "parentUuid": "5aef4532_1fd655c5",
       "revId": "835566ac2358b4b7f1e043a373d2a9c74b6664f2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
