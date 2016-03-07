@@ -58,6 +58,8 @@ RUN chmod 755 /usr/local/bin/kolla_nova_extend_start \
     && chmod 440 /etc/sudoers.d/nova_compute_sudoers \
     && rm -f /etc/machine-id
 
+ENV PATH $PATH:/var/lib/udev
+
 {{ include_footer }}
 
 USER nova
