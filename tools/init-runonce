@@ -11,7 +11,8 @@ unset LANG
 unset LANGUAGE
 LC_ALL=C
 export LC_ALL
-
+apt-get -y install curl
+pip install python-openstackclient python-neutronclient python-novaclient
 # Move to top level directory
 REAL_PATH=$(python -c "import os,sys;print os.path.realpath('$0')")
 cd "$(dirname "$REAL_PATH")/.."
