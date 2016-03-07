@@ -9,6 +9,7 @@ RUN yum -y install \
         openvswitch \
         sysfsutils \
         ceph-common \
+        iscsi-initiator-utils \
     && yum clean all
 
     {% elif base_distro in ['ubuntu'] %}
@@ -21,6 +22,7 @@ RUN apt-get install -y --no-install-recommends \
         ceph-common \
         ironic-common \
         python-ironicclient \
+        open-iscsi \
     && apt-get clean \
     && rm -f /etc/nova/nova-compute.conf
 
@@ -34,6 +36,7 @@ RUN yum -y install \
         qemu-img \
         sysfsutils \
         ceph-common \
+        iscsi-initiator-utils \
     && yum clean all
 
     {% elif base_distro in ['ubuntu', 'debian'] %}
@@ -42,6 +45,7 @@ RUN apt-get install -y --no-install-recommends \
         libvirt-dev \
         qemu-utils \
         ceph-common \
+        open-iscsi \
     && apt-get clean \
     && mkdir -p /etc/ceph
 
@@ -57,6 +61,8 @@ RUN chmod 755 /usr/local/bin/kolla_nova_extend_start \
     && chmod 750 /etc/sudoers.d \
     && chmod 440 /etc/sudoers.d/nova_compute_sudoers \
     && rm -f /etc/machine-id
+
+ENV PATH $PATH:/lib/udev
 
 {{ include_footer }}
 
