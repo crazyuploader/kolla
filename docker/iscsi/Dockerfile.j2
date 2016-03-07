@@ -1,0 +1,23 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN yum install -y \
+        scsi-target-utils \
+        iscsi-initiator-utils \
+        python-rtslib \
+        targetcli \
+    && yum clean all
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN apt-get install -y --no-install-recommends \
+        open-iscsi \
+        python-rtslib \
+        targetcli \
+    && apt-get clean
+
+{% endif %}
+
+{{ include_footer }}
