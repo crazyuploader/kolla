@@ -1,0 +1,20 @@
+---
+- name: Starting iscsi container
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    image: "{{ iscsi_image_full }}"
+    name: "iscsi"
+    ipc_mode: "host"
+    privileged: True
+    volumes:
+      - "kolla_logs:/var/log/kolla/"
+      - "/dev/:/dev/"
+      - "/run/:/run/"
+      - "/sys/fs/cgroup:/sys/fs/cgroup:ro"
+      - "/lib/modules:/lib/modules"
+      - "/sys/kernel/config:/configfs"
+      - "cinder:/var/lib/cinder"
+      - "iscsi_info:/etc/iscsi"
+      - "{{ node_config_directory }}/iscsi/:{{ container_config_directory }}/:ro"
+  when: inventory_hostname in groups['iscsi']
