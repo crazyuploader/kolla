@@ -25,7 +25,7 @@ INSTALL_TYPE_CHOICES = ['binary', 'source', 'rdo', 'rhos']
 
 _PROFILE_OPTS = [
     cfg.ListOpt('infra',
-                default=['ceph', 'mariadb', 'haproxy',
+                default=['ceph', 'mariadb', 'iscsi', 'haproxy',
                          'keepalived', 'kolla-toolbox', 'memcached',
                          'mongodb', 'openvswitch', 'rabbitmq', 'heka'],
                 help='Infra images'),
@@ -41,12 +41,12 @@ _PROFILE_OPTS = [
     cfg.ListOpt('default',
                 default=['kolla-toolbox', 'glance', 'haproxy',
                          'heat', 'horizon', 'keepalived', 'keystone',
-                         'memcached', 'mariadb', 'neutron', 'nova',
+                         'memcached', 'mariadb', 'iscsi', 'neutron', 'nova',
                          'openvswitch', 'rabbitmq', 'heka'],
                 help='Default images'),
     cfg.ListOpt('gate',
                 default=['glance', 'haproxy', 'keepalived', 'keystone',
-                         'kolla-toolbox', 'mariadb', 'memcached', 'neutron',
+                         'kolla-toolbox', 'mariadb', 'iscsi', 'memcached', 'neutron',
                          'nova', 'openvswitch', 'rabbitmq', 'heka'],
                 help='Gate images'),
     cfg.ListOpt('mesos',
