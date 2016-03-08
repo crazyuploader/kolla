@@ -32,7 +32,11 @@ function check_failure {
         docker logs --tail all ${failed}
     done
 
-    journalctl --no-pager -u docker.service
+    if [[ "${KOLLA_BASE}" == "centos" ]]; then
+        journalctl --no-pager -u docker.service
+    else
+        grep docker /var/log/syslog /var/log/dmesg
+    fi
     cat /var/log/upstart/docker.log
 
     nova service-list
