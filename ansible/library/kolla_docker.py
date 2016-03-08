@@ -168,6 +168,7 @@ EXAMPLES = '''
 '''
 
 import os
+import six
 
 import docker
 
@@ -458,11 +459,15 @@ class DockerWorker(object):
 
         return self.dc.create_host_config(**options)
 
+    def _format_env_vars(self):
+        return {x: (lambda y: y is not None if y else "")(y) for (x, y) in
+                six.iteritems(self.params.get('environment'))}
+
     def build_container_options(self):
         volumes, binds = self.generate_volumes()
         return {
             'detach': self.params.get('detach'),
-            'environment': self.params.get('environment'),
+            'environment': self._format_env_vars(),
             'host_config': self.build_host_config(binds),
             'labels': self.params.get('labels'),
             'image': self.params.get('image'),
@@ -565,7 +570,6 @@ class DockerWorker(object):
                         )
                     )
                 raise
-
 
 def generate_module():
     argument_spec = dict(
