@@ -11,7 +11,15 @@ unset LANG
 unset LANGUAGE
 LC_ALL=C
 export LC_ALL
-
+items=("curl" "nova" "neutron" "openstack")
+for i in "${items[@]}"
+do
+  if ! which $i &>/dev/null
+    then
+    echo "$i not installed. Please install $i before proceeding"
+    exit 1
+  fi
+done
 # Move to top level directory
 REAL_PATH=$(python -c "import os,sys;print os.path.realpath('$0')")
 cd "$(dirname "$REAL_PATH")/.."
