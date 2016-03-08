@@ -12,7 +12,7 @@
     common_options: "{{ docker_common_options }}"
     detach: False
     environment:
-      KOLLA_BOOTSTRAP:
+      KOLLA_BOOTSTRAP: ""
       KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
     image: "{{ heka_image_full }}"
     labels:
@@ -22,4 +22,5 @@
     volumes:
       - "{{ node_config_directory }}/heka/:{{ container_config_directory }}/:ro"
       - "kolla_logs:/var/log/kolla/"
+      ###- "/repo/heka_socket/:/var/lib/kolla/heka/"
   when: kolla_logs_volume.changed
