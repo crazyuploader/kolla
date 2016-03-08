@@ -100,3 +100,5 @@ tools/kolla-ansible -vvv post-deploy
 # Test OpenStack Environment
 source /etc/kolla/admin-openrc.sh
 tools/init-runonce
+tools/kolla-ansible -vvv upgrade
+tools/kolla-ansible -vvv reconfigure
