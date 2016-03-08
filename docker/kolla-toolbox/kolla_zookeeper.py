@@ -15,6 +15,7 @@
 #    under the License.
 
 import contextlib
+import traceback
 
 import kazoo.client
 import kazoo.exceptions
@@ -57,7 +58,8 @@ def main():
 
         module.exit_json(changed=changed)
     except Exception as e:
-        module.exit_json(failed=True, changed=True, msg=e)
+        module.exit_json(failed=True, changed=True,
+                         msg=repr(traceback.format_exc()))
 
 
 # import module snippets
