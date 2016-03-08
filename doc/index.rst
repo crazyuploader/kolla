@@ -52,3 +52,11 @@ Kolla Services
    swift-guide
    ceph-guide
    ironic-guide
+
+Release Notes
+=============
+
+.. toctree::
+   :maxdepth: 1
+
+   critical-data-loss-liberty
