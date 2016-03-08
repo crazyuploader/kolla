@@ -1,5 +1,5 @@
 ---
-- name: Ensuring the nova libvirt, conductor, api, consoleauth and scheduler containers are up
+- name: Ensuring the containers running nova libvirt, conductor, api, consoleauth and scheduler are up
   kolla_docker:
     name: "{{ item.name }}"
     action: "get_container_state"
@@ -13,7 +13,7 @@
     - { name: nova_consoleauth, group: nova-consoleauth }
     - { name: nova_scheduler, group: nova-scheduler }
 
-- name: Ensuring the nova_compute container is up
+- name: Ensuring the containers running nova_compute are up
   kolla_docker:
     name: "nova_compute"
     action: "get_container_state"
@@ -23,7 +23,7 @@
     - inventory_hostname in groups['compute']
     - not enable_nova_fake | bool
 
-- name: Ensuring the nova_compute_ironic container is up
+- name: Ensuring the containers running nova_compute_ironic are up
   kolla_docker:
     name: "nova_compute_ironic"
     action: "get_container_state"
@@ -33,7 +33,7 @@
     - inventory_hostname in groups['nova-compute-ironic']
     - enable_ironic | bool
 
-- name: Ensuring the nova_novncproxy container is up
+- name: Ensuring the containers running nova_novncproxy are up
   kolla_docker:
     name: "nova_novncproxy"
     action: "get_container_state"
@@ -43,7 +43,7 @@
     - inventory_hostname in groups['nova-novncproxy']
     - nova_console == 'novnc'
 
-- name: Ensuring the nova_spicehtml5proxy container is up
+- name: Ensuring the containers running nova_spicehtml5proxy are up
   kolla_docker:
     name: "nova_spicehtml5proxy"
     action: "get_container_state"
@@ -55,7 +55,7 @@
 
 - include: config.yml
 
-- name: Check the configs for nova libvirt, conductor, api, consoleauth and scheduler containers
+- name: Checking the config in the containers running  nova libvirt, conductor, api, consoleauth and scheduler
   command: docker exec {{ item.name }} /usr/local/bin/kolla_set_configs --check
   changed_when: false
   failed_when: false
@@ -68,7 +68,7 @@
     - { name: nova_consoleauth, group: nova-consoleauth }
     - { name: nova_scheduler, group: nova-scheduler }
 
-- name: Check the configs in the nova_compute container
+- name: Checking the config in the containers running nova_compute
   command: docker exec nova_compute /usr/local/bin/kolla_set_configs --check
   changed_when: false
   failed_when: false
@@ -76,7 +76,7 @@
     - inventory_hostname in groups['compute']
     - not enable_nova_fake | bool
 
-- name: Check the configs in the nova_compute_ironic container
+- name: Checking the config in the containers running nova_compute_ironic
   command: docker exec nova_compute_ironic /usr/local/bin/kolla_set_configs --check
   changed_when: false
   failed_when: false
@@ -84,7 +84,7 @@
     - inventory_hostname in groups['nova-compute-ironic']
     - enable_ironic | bool
 
-- name: Check the configs in the nova_novncproxy container
+- name: Checking the config in the containers running nova_novncproxy
   command: docker exec nova_novncproxy /usr/local/bin/kolla_set_configs --check
   changed_when: false
   failed_when: false
@@ -92,7 +92,7 @@
     - inventory_hostname in groups['nova-novncproxy']
     - nova_console == 'novnc'
 
-- name: Check the configs in the nova_spicehtml5proxy container
+- name: Checking the config in the containers running nova_spicehtml5proxy
   command: docker exec nova_spicehtml5proxy /usr/local/bin/kolla_set_configs --check
   changed_when: false
   failed_when: false
@@ -103,7 +103,7 @@
 # NOTE(jeffrey4l): when config_strategy == 'COPY_ALWAYS'
 # and container env['KOLLA_CONFIG_STRATEGY'] == 'COPY_ONCE',
 # just remove the container and start again
-- name: Containers config strategy for nova libvirt, conductor, api, consoleauth and scheduler containers
+- name: Getting config strategy for the containers running nova libvirt, conductor, api, consoleauth and scheduler
   kolla_docker:
     name: "{{ item.name }}"
     action: "get_container_env"
@@ -116,7 +116,7 @@
     - { name: nova_consoleauth, group: nova-consoleauth }
     - { name: nova_scheduler, group: nova-scheduler }
 
-- name: Remove the nova libvirt, conductor, api, consoleauth and scheduler containers
+- name: Removing the containers running nova libvirt, conductor, api, consoleauth and scheduler
   kolla_docker:
     name: "{{ item[0]['name'] }}"
     action: "remove_container"
@@ -137,7 +137,7 @@
 - include: start.yml
   when: remove_containers.changed
 
-- name: Restart the nova libvirt, conductor, api, consoleauth and scheduler containers
+- name: Restarting the containers running nova libvirt, conductor, api, consoleauth and scheduler
   kolla_docker:
     name: "{{ item[0]['name'] }}"
     action: "restart_container"
@@ -155,7 +155,7 @@
     - container_envs.results
     - check_results.results
 
-- name: Restart the nova_compute container
+- name: Restarting the containers running nova_compute
   kolla_docker:
     name: "nova_compute"
     action: "restart_container"
@@ -169,7 +169,7 @@
     - container_envs.results
     - check_results.results
 
-- name: Restart the nova_compute_ironic container
+- name: Restarting the containers running nova_compute_ironic
   kolla_docker:
     name: "nova_compute_ironic"
     action: "restart_container"
@@ -183,7 +183,7 @@
     - container_envs.results
     - check_results.results
 
-- name: Restart the nova_novncproxy container
+- name: Restarting the containers running nova_novncproxy
   kolla_docker:
     name: "nova_novncproxy"
     action: "restart_container"
@@ -197,7 +197,7 @@
     - container_envs.results
     - check_results.results
 
-- name: Restart the nova_spicehtml5proxy container
+- name: Restarting the containers running nova_spicehtml5proxy
   kolla_docker:
     name: "nova_spicehtml5proxy"
     action: "restart_container"

@@ -1,5 +1,5 @@
 ---
-- name: Ensuring the containers up
+- name: Ensuring the containers running murano_api and murano_engine are up
   kolla_docker:
     name: "{{ item.name }}"
     action: "get_container_state"
@@ -12,7 +12,7 @@
 
 - include: config.yml
 
-- name: Check the configs
+- name: Checking the config in the containers running murano_api and murano_engine
   command: docker exec {{ item.name }} /usr/local/bin/kolla_set_configs --check
   changed_when: false
   failed_when: false
@@ -22,7 +22,7 @@
     - { name: murano_api, group: murano-api }
     - { name: murano_engine, group: murano-engine }
 
-- name: Containers config strategy
+- name: Getting config strategy for the containers running murano_api and murano_engine
   kolla_docker:
     name: "{{ item.name }}"
     action: "get_container_env"
@@ -32,7 +32,7 @@
     - { name: murano_api, group: murano-api }
     - { name: murano_engine, group: murano-engine }
 
-- name: Remove the containers
+- name: Removing the containers running murano_api and murano_engine
   kolla_docker:
     name: "{{ item[0]['name'] }}"
     action: "remove_container"
@@ -50,7 +50,7 @@
 - include: start.yml
   when: remove_containers.changed
 
-- name: Restart containers
+- name: Restarting the containers running murano_api and murano_engine
   kolla_docker:
     name: "{{ item[0]['name'] }}"
     action: "restart_container"
