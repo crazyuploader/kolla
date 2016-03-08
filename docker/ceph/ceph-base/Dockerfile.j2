@@ -24,3 +24,5 @@ RUN apt-get install -y --no-install-recommends \
 RUN useradd --user-group ceph \
     && mkdir -p /home/ceph \
     && chown -R ceph: /home/ceph
+
+RUN usermod -a -G kolla ceph
