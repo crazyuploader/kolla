@@ -1,5 +1,5 @@
 ---
-- name: Ensuring the containers up
+- name: Ensuring the containers running cinder_api cinder_scheduler cinder_volume and cinder_backup are up
   kolla_docker:
     name: "{{ item.name }}"
     action: "get_container_state"
@@ -14,7 +14,7 @@
 
 - include: config.yml
 
-- name: Check the configs
+- name: Checking the config in the containers running cinder_api cinder_scheduler cinder_volume and cinder_backup
   command: docker exec {{ item.name }} /usr/local/bin/kolla_set_configs --check
   changed_when: false
   failed_when: false
@@ -29,7 +29,7 @@
 # NOTE(jeffrey4l): when config_strategy == 'COPY_ALWAYS'
 # and container env['KOLLA_CONFIG_STRATEGY'] == 'COPY_ONCE',
 # just remove the container and start again
-- name: Containers config strategy
+- name: Getting config strategy for the containers running cinder_api cinder_scheduler cinder_volume and cinder_backup
   kolla_docker:
     name: "{{ item.name }}"
     action: "get_container_env"
@@ -41,7 +41,7 @@
     - { name: cinder_volume, group: cinder-volume }
     - { name: cinder_backup, group: cinder-backup }
 
-- name: Remove the containers
+- name: Removing the containers running cinder_api cinder_scheduler cinder_volume and cinder_backup
   kolla_docker:
     name: "{{ item[0]['name'] }}"
     action: "remove_container"
@@ -61,7 +61,7 @@
 - include: start.yml
   when: remove_containers.changed
 
-- name: Restart containers
+- name: Restarting the containers running cinder_api cinder_scheduler cinder_volume and cinder_backup
   kolla_docker:
     name: "{{ item[0]['name'] }}"
     action: "restart_container"
