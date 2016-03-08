@@ -1,5 +1,5 @@
 ---
-- name: Ensuring the containers up
+- name: Ensuring the containers running mistral api, engine and executor are up
   kolla_docker:
     name: "{{ item.name }}"
     action: "get_container_state"
@@ -13,7 +13,7 @@
 
 - include: config.yml
 
-- name: Check the configs
+- name: Checking the config in the containers running mistral api, engine and executor
   command: docker exec {{ item.name }} /usr/local/bin/kolla_set_configs --check
   changed_when: false
   failed_when: false
@@ -24,7 +24,7 @@
     - { name: mistral_engine, group: mistral-engine }
     - { name: mistral_executor, group: mistral-executor }
 
-- name: Containers config strategy
+- name: Getting config strategy for the containers running mistral api, engine and executor
   kolla_docker:
     name: "{{ item.name }}"
     action: "get_container_env"
@@ -35,7 +35,7 @@
     - { name: mistral_engine, group: mistral-engine }
     - { name: mistral_executor, group: mistral-executor }
 
-- name: Remove the containers
+- name: Removing the containers running mistral api, engine and executor
   kolla_docker:
     name: "{{ item[0]['name'] }}"
     action: "remove_container"
@@ -54,7 +54,7 @@
 - include: start.yml
   when: remove_containers.changed
 
-- name: Restart containers
+- name: Restarting the containers running mistral api, engine and executor
   kolla_docker:
     name: "{{ item[0]['name'] }}"
     action: "restart_container"

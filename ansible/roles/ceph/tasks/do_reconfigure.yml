@@ -1,5 +1,5 @@
 ---
-- name: Ensuring the containers ceph_mon and ceph_rgw are up
+- name: Ensuring the containers running ceph_mon and ceph_rgw are up
   kolla_docker:
     name: "{{ item.name }}"
     action: "get_container_state"
@@ -17,7 +17,7 @@
   changed_when: False
   failed_when: id.rc != 0
 
-- name: Ensuring the ceph_osd container is up
+- name: Ensuring the containers running ceph_osd are up
   kolla_docker:
     name: "ceph_osd_{{ item.0.stdout }}"
     action: "get_container_state"
@@ -30,7 +30,7 @@
 
 - include: config.yml
 
-- name: Check the configs in ceph_mon and ceph_rgw containers
+- name: Checking the config in the containers running ceph_mon and ceph_rgw
   command: docker exec {{ item.name }} /usr/local/bin/kolla_set_configs --check
   changed_when: false
   failed_when: false
@@ -40,7 +40,7 @@
     - { name: ceph_mon, group: ceph-mon }
     - { name: ceph_rgw, group: ceph-rgw }
 
-- name: Check the configs in the ceph_osd container
+- name: Checking the config in the containers running ceph_osd
   command: docker exec ceph_osd_{{ item.0.stdout }} /usr/local/bin/kolla_set_configs --check
   changed_when: false
   failed_when: false
@@ -52,7 +52,7 @@
 # NOTE(jeffrey4l): when config_strategy == 'COPY_ALWAYS'
 # and container env['KOLLA_CONFIG_STRATEGY'] == 'COPY_ONCE',
 # just remove the container and start again
-- name: Containers config strategy for ceph_mon and ceph_rgw containers
+- name: Getting config strategy for the containers running ceph_mon and ceph_rgw
   kolla_docker:
     name: "{{ item.name }}"
     action: "get_container_env"
@@ -62,7 +62,7 @@
     - { name: ceph_mon, group: ceph-mon }
     - { name: ceph_rgw, group: ceph-rgw }
 
-- name: Containers config strategy for the ceph_osd container
+- name: Getting config strategy for the containers running ceph_osd
   kolla_docker:
     name: "ceph_osd_{{ item.0.stdout }}"
     action: "get_container_env"
@@ -71,7 +71,7 @@
     - osds
   when: osds
 
-- name: Remove the ceph_mon and ceph_rgw containers
+- name: Removing the containers running ceph_mon and ceph_rgw
   kolla_docker:
     name: "{{ item[0]['name'] }}"
     action: "remove_container"
@@ -86,7 +86,7 @@
     - container_envs.results
     - check_results.results
 
-- name: Remove the ceph_osd container
+- name: Removing the containers running ceph_osd
   kolla_docker:
     name: "ceph_osd_{{ item.0.stdout }}"
     action: "remove_container"
@@ -103,7 +103,7 @@
 - include: deploy.yml
   when: remove_containers.changed
 
-- name: Restart the ceph_mon container
+- name: Restarting the containers running ceph_mon
   kolla_docker:
     name: "ceph_mon"
     action: "restart_container"
@@ -116,7 +116,7 @@
     - container_envs.results
     - check_results.results
 
-- name: Restart the ceph_osd container
+- name: Restarting the containers running ceph_osd
   kolla_docker:
     name: "ceph_osd_{{ item.0.stdout }}"
     action: "restart_container"
@@ -131,7 +131,7 @@
     - container_envs.results
     - check_results.results
 
-- name: Restart the ceph_rgw container
+- name: Restarting the containers running ceph_rgw
   kolla_docker:
     name: "ceph_rgw"
     action: "restart_container"

@@ -12,7 +12,7 @@
     - { name: neutron_l3_agent, group: neutron-l3-agent }
     - { name: neutron_metadata_agent, group: neutron-metadata-agent }
 
-- name: Ensuring the neutron_openvswitch_agent container is up
+- name: Ensuring the containers running neutron_openvswitch_agent are up
   kolla_docker:
     name: neutron_openvswitch_agent
     action: "get_container_state"
@@ -35,7 +35,7 @@
       )
     - neutron_plugin_agent == "openvswitch"
 
-- name: Ensuring the neutron_linuxbridge_agent container is up
+- name: Ensuring the containers running neutron_linuxbridge_agent are up
   kolla_docker:
     name: neutron_openvswitch_agent
     action: "get_container_state"
@@ -51,7 +51,7 @@
 
 - include: config.yml
 
-- name: Check the configs in containers running neutron-server and neutron agents
+- name: Checking the config in the containers running neutron-server and neutron agents
   command: docker exec {{ item.name }} /usr/local/bin/kolla_set_configs --check
   changed_when: false
   failed_when: false
@@ -63,7 +63,7 @@
     - { name: neutron_l3_agent, group: neutron-l3-agent }
     - { name: neutron_metadata_agent, group: neutron-metadata-agent }
 
-- name: Check the configs in the neutron_openvswitch_agent container
+- name: Checking the config in the containers running neutron_openvswitch_agent
   command: docker exec neutron_openvswitch_agent /usr/local/bin/kolla_set_configs --check
   changed_when: false
   failed_when: false
@@ -84,7 +84,7 @@
       )
     - neutron_plugin_agent == "openvswitch"
 
-- name: Check the configs in the neutron_linuxbridge_agent container
+- name: Check the configs in the containers running neutron_linuxbridge_agent
   command: docker exec neutron_linuxbridge_agent /usr/local/bin/kolla_set_configs --check
   changed_when: false
   failed_when: false
@@ -99,7 +99,7 @@
 # NOTE(jeffrey4l): when config_strategy == 'COPY_ALWAYS'
 # and container env['KOLLA_CONFIG_STRATEGY'] == 'COPY_ONCE',
 # just remove the container and start again
-- name: Containers config strategy for containers running neutron-server and neutron agents
+- name: Getting strategy for the containers running neutron-server and neutron agents
   kolla_docker:
     name: "{{ item.name }}"
     action: "get_container_env"
@@ -111,7 +111,7 @@
     - { name: neutron_l3_agent, group: neutron-l3-agent }
     - { name: neutron_metadata_agent, group: neutron-metadata-agent }
 
-- name: Container config strategy for the neutron_openvswitch_agent container
+- name: Getting config strategy for the containers running neutron_openvswitch_agent
   kolla_docker:
     name: "neutron_openvswitch_agent"
     action: "get_container_env"
@@ -132,7 +132,7 @@
       )
     - neutron_plugin_agent == "openvswitch"
 
-- name: Container config strategy for the neutron_linuxbridge_agent container
+- name: Getting config strategy for the containers running neutron_linuxbridge_agent
   kolla_docker:
     name: "neutron_linuxbridge_agent"
     action: "get_container_env"
@@ -144,7 +144,7 @@
        or inventory_hostname in groups['neutron-metadata-agent'])
     - neutron_plugin_agent == "linuxbridge"
 
-- name: Remove the containers running neutron-server and neutron agents
+- name: Removing the containers running neutron-server and neutron agents
   kolla_docker:
     name: "{{ item[0]['name'] }}"
     action: "remove_container"
@@ -161,7 +161,7 @@
     - container_envs.results
     - check_results.results
 
-- name: Remove the neutron_openvswitch_agent container
+- name: Removing the containers running neutron_openvswitch_agent
   kolla_docker:
     name: "neutron_openvswitch_agent"
     action: "remove_container"
@@ -188,7 +188,7 @@
     - container_envs.results
     - check_results.results
 
-- name: Remove the neutron_linuxbridge_agent container
+- name: Removing the containers running neutron_linuxbridge_agent
   kolla_docker:
     name: "neutron_linuxbridge_agent"
     action: "remove_container"
@@ -209,7 +209,7 @@
 - include: start.yml
   when: remove_containers.changed
 
-- name: Restart containers running neutron-server and neutron agents
+- name: Restarting the containers running neutron-server and neutron agents
   kolla_docker:
     name: "{{ item[0]['name'] }}"
     action: "restart_container"
@@ -226,7 +226,7 @@
     - container_envs.results
     - check_results.results
 
-- name: Restart the neutron_openvswitch_agent container
+- name: Restarting the containers running neutron_openvswitch_agent
   kolla_docker:
     name: "neutron_openvswitch_agent"
     action: "restart_container"
@@ -253,7 +253,7 @@
     - container_envs.results
     - check_results.results
 
-- name: Restart the neutron_linuxbridge_agent container
+- name: Restarting the containers running neutron_linuxbridge_agent
   kolla_docker:
     name: "neutron_linuxbridge_agent"
     action: "restart_container"
