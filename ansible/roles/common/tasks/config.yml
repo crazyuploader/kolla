@@ -2,11 +2,18 @@
 - name: Looking up storage hostname
   command: getent hosts {{ hostvars[inventory_hostname]['ansible_' + storage_interface]['ipv4']['address'] }}
   changed_when: False
+  failed_when: storage_hostname.rc != 0 or storage_hostname.rc != 2
   register: storage_hostname
 
 - name: Setting storage hostname
   set_fact:
     storage_hostname: "{{ storage_hostname.stdout.split()[1] }}"
+  when: storage_hostname.rc == 0
+
+- name: Setting storage hostname
+  set_fact:
+    storage_hostname: "{{ ansible_hostname }}"
+  when: storage_hostname.rc == 2
 
 - name: Ensuring config directories exist
   file:
