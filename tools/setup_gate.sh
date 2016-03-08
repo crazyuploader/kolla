@@ -94,6 +94,10 @@ function setup_ansible {
 
 function setup_node {
     ansible-playbook -i ${RAW_INVENTORY} tools/setup_nodes.yml
+    echo "sdake displaying id"
+    id
+    echo "sdake displaying group file"
+    cat /etc/group
 }
 
 function setup_logging {
