@@ -1,6 +1,114 @@
 Advanced Configuration
 ======================
 
+Endpoint Network Configuration
+------------------------------
+When an OpenStack cloud is deployed, each services' REST API is presented
+as a series of endpoints.  These endpoints are the admin URL, the internal
+URL, and the external URL.
+
+Kolla offers two options for assigning these endpoints to network addresses.
+These are combined and separate.  For the combined option, all three
+endpoints share the same IP address.  For the separate option, the external
+URL is assigned a different IP address as the internal and admin IP address.
+
+The configuration parameters related to these options are:
+- kolla_internal_vip_address
+- network_interface
+- kolla_external_vip_address
+- kolla_external_vip_interface
+
+For the combined option, set these two variables, while allowing the
+other to accept their default values.  In this configuration all REST
+API requests, internal and external, will flow over the same network.
+::
+
+    kolla_internal_vip_address: "10.10.10.254"
+    network_interface: "eth0"
+
+For the separate option, set these four variables.  In this configuration
+the internal and external REST API requests can flow over separate
+networks.
+::
+
+    kolla_internal_vip_address: "10.10.10.254"
+    network_interface: "eth0"
+    kolla_external_vip_address: "10.10.20.254"
+    kolla_external_vip_interface: "eth1"
+
+
+TLS Configuration
+-----------------
+An additional endpoint configuration option is to enable or disable
+TLS protection for the external VIP.  TLS allows a client to authenticate
+the OpenStack service endpoint and allows for encryption of the requests
+and responses.
+
+.. NOTE:: The kolla_internal_vip_address and kolla_external_vip_address must
+be different to enable TLS on the external network.
+
+The configuration variables that control TLS networking are:
+- kolla_enable_tls_external
+- kolla_external_fqdn_cert
+
+The default for TLS is disabled; to enable TLS networking:
+::
+
+    kolla_enable_tls_external: "yes"
+    kolla_external_fqdn_cert: "{{ node_config_directory }}/certificates/mycert.pem"
+
+Two certificate files are required to use TLS securely with authentication.
+These two files will be provided by your Certificate Authority.  These
+two files are the server certificate with private key and the CA certificate
+with any intermediate certificates.  The server certificate needs to be
+installed with the kolla deployment and is configured with the
+kolla_external_fqdn_cert parameter.  If the server certificate provided
+is not already trusted by the client, then the CA certificate file will
+need to be distributed to the client.
+
+When using TLS to connect to a public endpoint, an OpenStack client will
+have settings similar to this:
+::
+
+    export OS_PROJECT_DOMAIN_ID=default
+    export OS_USER_DOMAIN_ID=default
+    export OS_PROJECT_NAME=demo
+    export OS_USERNAME=demo
+    export OS_PASSWORD=demo-password
+    export OS_AUTH_URL=https://mykolla.example.net:5000
+    export OS_CACERT=/etc/pki/mykolla-cacert.crt
+    export OS_IDENTITY_API_VERSION=3
+
+Self-Signed Certificates
+------------------------
+.. NOTE:: Self-signed certificates should never be used in production.
+
+It is not always practical to get a certificate signed by a well-known
+trust CA, for example a development or internal test kolla deployement.  In
+these cases it can be useful to have a self-signed certificate to use.
+
+For convenience, the kolla-ansible command will generate the necessary
+certificate files based on the information in the globals.yml configuration
+file.
+::
+
+    kolla-ansible certificates
+
+The files haproxy.pem and haproxy-ca.pem will be generated and stored
+in the /etc/kolla/certificates/ directory.
+
+Fully Qualified Domain Name Configuration
+-----------------------------------------
+When addressing a server on the internet, it is more common to use
+a name, like www.example.net, instead of an address like 10.10.10.254.
+If you prefer to use names to address the endpoints in your kolla
+deployement use the variables:
+- kolla_internal_fqdn
+- kolla_external_fqdn
+::
+    kolla_internal_fqdn: inside.mykolla.example.net
+    kolla_external_fqdn: mykolla.example.net
+
 Deployment Configuration
 ------------------------
 TODO(all) fill this section out
