@@ -1,0 +1,40 @@
+---
+#
+# Key Rotation is not a cloud deployment step.
+# It should be done periodicly, by cron job, while keystone is
+# operational.
+#
+- name: Check if fernet keys exist
+  stat:
+    path: "{{ keystone_fernet_keys_repository }}/0"
+  when: inventory_hostname == groups['keystone'][0]
+
+- name: Rotate Fernet Keys
+  command: docker exec keystone keystone-manage fernet_rotate \
+                         --keystone-user keystone --keystone-group keystone
+  run_once: True
+  when:
+    - inventory_hostname == groups['keystone'][0]
+
+- name: Get list of keys
+  command: "docker exec keystone ls /etc/keystone/fernet-keys"
+  register: key_list
+  run_once: True
+  when:
+    - inventory_hostname == groups['keystone'][0]
+
+- name: Pull in generated keys
+  command: "docker exec keystone cat /etc/keystone/fernet-keys/{{ item }}"
+  register: "key-{{ item }}"
+  when:
+    - inventory_hostname == groups['keystone'][0]
+  with_items:
+    - "{{ key_list.stdout.split() }}"
+
+- name: Distribute the keys
+  copy:
+    content: "key-{{ item }}.stdout"
+    dest: "{{ keystone_fernet_keys_repository }}/{{ item }}"
+    mode: "600"
+  with_items:
+    - "{{ key_list.stdout.split() }}"
