@@ -11,12 +11,19 @@ operating system.
 If developing Kolla on an OpenStack cloud environment that supports Heat,
 follow the :doc:`Heat developer environment guide <heat-dev-env>`.
 
-If developing Kolla on a system that provides VirtualBox or Libvirt in addition
-to Vagrant, use the Vagrant virtual environment documented in
+If developing Kolla on a system that provides VirtualBox or Libvirt in
+addition to Vagrant, use the Vagrant virtual environment documented in
 :doc:`Vagrant developer environment guide <vagrant-dev-env>`.
 
+Currently the Heat development environment is entirely non-functional.
+We have debated removing it from the repository but have resisted in
+the off chance a developer wants to take on the act of making it usable
+for Kolla development.  We believe Heat would offer a great way to
+develop Kolla in addition to Vagrant, bare metal, or a manually setup
+virtual machine which is why for the present moment it stays in the repository.
+
 If evaluating Kolla, the community strongly recommends using bare metal or a
-virtual machine during the evaluation period. Follow the instructions in this
+virtual machine during the evaluation period.  Follow the instructions in this
 document to get started with deploying OpenStack on bare metal or a virtual
 machine with Kolla.
 
