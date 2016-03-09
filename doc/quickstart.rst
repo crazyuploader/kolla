@@ -94,6 +94,17 @@ Copy Kolla configuration to /etc:
 
     cp -r kolla/etc/kolla /etc/
 
+
+Curl is required to pull glance image. To install curl use:
+
+::
+
+    # CentOS 7
+    curl comes preinstalled in CentOS.
+
+    # Ubuntu 14.04 LTS
+    apt-get install curl
+
 Since Docker is required to build images as well as be present on all deployed
 targets, the Kolla community recommends installing the official Docker, Inc.
 packaged version of Docker for maximum stability and compatibility with the
@@ -155,6 +166,8 @@ To install these clients use:
 ::
 
     pip install -U python-openstackclient
+    pip install -U python-neutronclient
+    pip install -U python-novalcient
 
 OpenStack, RabbitMQ, and Ceph require all hosts to have matching times to ensure
 proper message delivery. In the case of Ceph, it will complain if the hosts
