@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5aef4532_27ac8c33",
+        "filename": "tests/test_build.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-03-09T01:10:15Z",
+      "side": 1,
+      "message": "please fix the comments I made in the PS5.\n\nI made a mistake for the code example. Should be\n\n    from oslo_config import cfg\n    from kolla.common import config as common_config\n    conf \u003d cfg.ConfigOpts()\n    common_config.parse(conf, [])\n    self.conf \u003d self.useFixutre(conf)\n\nwhen need override the value[0].(the fixture will handle the cleanup work)\n  \n    self.conf.config(\u0027debug\u0027, True)\n    self.conf.config(\u0027threads\u0027, 4)\n\n[0] https://github.com/openstack/oslo.config/blob/master/oslo_config/fixture.py#L51",
+      "revId": "f9bfff34dabeda92b35d934f89dacba1b62b432f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
