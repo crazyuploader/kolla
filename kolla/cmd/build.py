@@ -299,6 +299,11 @@ class WorkerThread(threading.Thread):
 
         image['logs'] = str()
         buildargs = self.update_buildargs()
+        # XXX
+        import subprocess
+        LOG.info(subprocess.check_output(["docker", "images"]))
+        LOG.info(subprocess.check_output(["df", "-h"]))
+        # XXX
         for response in self.dc.build(path=image['path'],
                                       tag=image['fullname'],
                                       nocache=self.nocache,
