@@ -3,8 +3,10 @@ MAINTAINER {{ maintainer }}
 
 {% if install_type == 'binary' %}
 
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
-    && /bin/false
+RUN yum install -y \
+        openstack-gnocchi-common \
+    && yum clean all
+
 
 {% elif install_type == 'source' %}
     {% if base_distro in ['ubuntu', 'debian'] %}
