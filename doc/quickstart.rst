@@ -71,7 +71,7 @@ Make sure the "pip" package manager is installed before proceeding:
 ::
 
     # Centos 7
-    easy_install pip
+    yum install python-pip
 
     # Ubuntu 14.04 LTS
     apt-get install python-pip
@@ -135,6 +135,16 @@ For Ubuntu 14.04 which uses upstart instead of systemd, run the following:
 ::
 
     mount --make-shared /run
+
+
+On the targets you also need an updated version of the Docker python libraries.
+CentOS currently ships with an older version. Using pip it is easy to install
+a newer version:
+
+::
+
+    pip install docker-py
+
 
 On the system where the OpenStack CLI/Python code is run, the Kolla community
 recommends installing the OpenStack python clients if they are not installed.
@@ -291,7 +301,7 @@ does not read the other_args configuration options from
     EnvironmentFile=/etc/sysconfig/docker
     Type=notify
     ExecStart=/usr/bin/docker daemon -H fd:// $other_args
-    MountFlags=slave
+    MountFlags=shared
     LimitNOFILE=1048576
     LimitNPROC=1048576
     LimitCORE=infinity
