@@ -48,6 +48,108 @@
     },
     {
       "key": {
+        "uuid": "3afc51ec_cd51ee10",
+        "filename": "ansible/roles/keystone/tasks/init_fernet.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-03-11T14:54:39Z",
+      "side": 1,
+      "message": "the whole structure of this needs to change. Currently you are generating them if they do not exist... per node. so on multinode you may find keystone[0] doesnt have keys, but keystone[1] does. please look at how this is solved for ceph and maraidb",
+      "revId": "68164e375b8b60a064e8280a17ab188b7bb58541",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afc51ec_2d57b203",
+        "filename": "ansible/roles/keystone/tasks/init_fernet.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-03-11T14:54:39Z",
+      "side": 1,
+      "message": "dont split lines on the command: line",
+      "revId": "68164e375b8b60a064e8280a17ab188b7bb58541",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afc51ec_0d5c7624",
+        "filename": "ansible/roles/keystone/tasks/init_fernet.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-03-11T14:54:39Z",
+      "side": 1,
+      "message": "rotating keys liks this wont do. that means they will rotate everytime the playbooks are run",
+      "revId": "68164e375b8b60a064e8280a17ab188b7bb58541",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afc51ec_6d41ba39",
+        "filename": "ansible/roles/keystone/tasks/init_fernet.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-03-11T14:54:39Z",
+      "side": 1,
+      "message": "dont split lines",
+      "revId": "68164e375b8b60a064e8280a17ab188b7bb58541",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afc51ec_4d3e7eb9",
+        "filename": "ansible/roles/keystone/tasks/init_fernet.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-03-11T14:54:39Z",
+      "side": 1,
+      "message": "for the next task as well youll need to build a script much like the fetch_keys script in ceph to do what you are trying to do.",
+      "revId": "68164e375b8b60a064e8280a17ab188b7bb58541",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afc51ec_ad4bc258",
+        "filename": "ansible/roles/keystone/tasks/init_fernet.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-03-11T14:54:39Z",
+      "side": 1,
+      "message": "cat\u0027ing is not acceptable, it needs to be converted to base64 for portability (see comment in task above)",
+      "revId": "68164e375b8b60a064e8280a17ab188b7bb58541",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3afc51ec_a5676424",
         "filename": "ansible/roles/keystone/tasks/rotate_fernet.yml",
         "patchSetId": 1
@@ -94,6 +196,23 @@
     },
     {
       "key": {
+        "uuid": "3afc51ec_8d48865d",
+        "filename": "ansible/roles/keystone/templates/keystone.conf.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-03-11T14:54:39Z",
+      "side": 1,
+      "message": "lets go ahead and always set the [token] section to the value {{ \u0027keystone_token_provider\u0027 }}",
+      "revId": "68164e375b8b60a064e8280a17ab188b7bb58541",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5aef4532_e0e03cfd",
         "filename": "etc/kolla/globals.yml",
         "patchSetId": 1
@@ -111,6 +230,23 @@
         "endLine": 95,
         "endChar": 34
       },
+      "revId": "68164e375b8b60a064e8280a17ab188b7bb58541",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afc51ec_ed4caa78",
+        "filename": "etc/kolla/globals.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-03-11T14:54:39Z",
+      "side": 1,
+      "message": "vikram, thats not entirely true, see the lines after that. though I would agree we should follow that practice here.",
       "revId": "68164e375b8b60a064e8280a17ab188b7bb58541",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
