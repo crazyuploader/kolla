@@ -94,6 +94,12 @@ Copy Kolla configuration to /etc:
 
     cd kolla
     cp -r etc/kolla /etc/
+
+Install tox and generate the build configuration
+
+::
+
+    pip install tox
     tox -e genconfig
 
 Since Docker is required to build images as well as be present on all deployed
