@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3afc51ec_e0681ebd",
+        "filename": "ansible/roles/manila/templates/manila.conf.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-11T21:19:27Z",
+      "side": 1,
+      "message": "Instead of changing the default value of 100 to a default value of 2 here, I think this should be read as {{ service_instance_flavor_id }} and service_instance_flavor_id could be configurable under the section \"Manila - Shared File Systems Options\" in etc/kolla/globals.yml (https://github.com/openstack/kolla/blob/master/etc/kolla/globals.yml#L115) so that any nova flavor ID (1 for m1.tiny thru 5 for m1.xlarge) will be supported with Manila.\n\nHere are the five default nova flavor IDs.\nhttp://docs.openstack.org/openstack-ops/content/flavors.html",
+      "range": {
+        "startLine": 70,
+        "startChar": 29,
+        "endLine": 70,
+        "endChar": 30
+      },
+      "revId": "d71cd71472a99295f523cbb86dc3acc0ba1ee6f8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
