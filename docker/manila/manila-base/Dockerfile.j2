@@ -7,8 +7,19 @@ MAINTAINER {{ maintainer }}
 RUN yum -y install openstack-manila \
     && yum clean all
 
+    {% elif base_distro in ['ubuntu'] %}
+
     {% endif %}
 {% elif install_type == 'source' %}
+    {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+    {% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN apt-get install -y --no-install-recommends \
+        openvswitch-switch \
+    && apt-get clean
+
+    {% endif %}
 
 ADD manila-base-archive /manila-base-source
 RUN ln -s manila-base-source/* manila \
