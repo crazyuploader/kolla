@@ -34,6 +34,29 @@
       "revId": "19bdb0934eff63fb3349173782e4c6631b19a7f5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afc51ec_b25e5ae7",
+        "filename": "docker/kolla-toolbox/Dockerfile.j2",
+        "patchSetId": 15
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-12T15:56:23Z",
+      "side": 0,
+      "message": "Removing ansible user here for kolla-toolbox will affect all the services when their check.yml / register.yml / bootstrap.yml run.\n\nSee how kolla-toolbox is used by all the services:\nhttps://github.com/openstack/kolla/search?q\u003dkolla_toolbox\n\nCan you send the lvm2 error you see when dealing with files in /dev as non-root user ? I can may be help.\n\nI think you should look into writing a udev rule in /etc/udev/rules.d for lvm2 device files. Can you check:\n\n    /etc/udev/rules.d/README.\n\nhttp://unix.stackexchange.com/questions/72437/how-to-grant-non-root-user-access-to-device-files\n\nhttp://unix.stackexchange.com/questions/111593/allow-non-root-user-to-read-write-dev-files\n\nYou can use \"udevadm\" to determine a device\u0027s SUBSYSTEM\u003d\u003d and KERNEL\u003d\u003d values for the lvm2 udev rule.\n\n    udevadm info -a -n /dev/\u003clvm2 device file\u003e",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 12
+      },
+      "revId": "19bdb0934eff63fb3349173782e4c6631b19a7f5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
