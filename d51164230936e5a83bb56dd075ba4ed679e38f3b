@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3afc51ec_98c1bfe7",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 18
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 16233
+      },
+      "writtenOn": "2016-03-12T22:10:28Z",
+      "side": 1,
+      "message": "Add it here\n\n#######################################\n# Swift options\n#######################################\n# Swift support two mathcing modes, valid options are [ prefix, strict ]\nswift_devices_match_mode: \"prefix\"\n\nAnd add it \nswift_devices_match_mode: {{ swift_devices_match_mode }}\nin https://github.com/openstack/kolla/blob/master/ansible/roles/swift/defaults/main.yml#L40",
+      "revId": "d51164230936e5a83bb56dd075ba4ed679e38f3b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afc51ec_b863db19",
+        "filename": "etc/kolla/globals.yml",
+        "patchSetId": 18
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 16233
+      },
+      "writtenOn": "2016-03-12T22:10:28Z",
+      "side": 1,
+      "message": "What are the values that these variables? Their value depends on swift_devices_match_mode? If so, you can remove them and make this check in main.yml",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 39
+      },
+      "revId": "d51164230936e5a83bb56dd075ba4ed679e38f3b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
