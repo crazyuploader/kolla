@@ -22,6 +22,30 @@
       "revId": "5203d8cfeb789d24fed22e41fba408e34f4f672e",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3afc51ec_81d5ca44",
+        "filename": "docker/kibana/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-13T06:01:50Z",
+      "side": 1,
+      "message": "Thanks for your comment!\n\nYes, the elasticsearch key added for Ubuntu in https://github.com/openstack/kolla/blob/master/docker/base/Dockerfile.j2#L161 worked.\n\nThe binary Kibana 4.3.x Ubuntu package is not available. The binary Kibana package for Ubuntu is available only for Kibana 4.4. Please see https://www.elastic.co/guide/en/kibana/current/setup.html#kibana-apt.\n\nWhen I added 4.3 (deb http://packages.elastic.co/kibana/4.3/debian stable main) in docker/base/sources.list, it did not work.  4.4 works fine.\n\nFor consistency, I updated KIBANA_VERSION for Kibana source to 4.4.2 so that the versions of both Kibana binary and Kibana source containers are same (4.4) and consistent.\n\nI have built and deployed both Kibana 4.4 binary and Kibana 4.4 source containers. Please see the test results at http://paste.openstack.org/show/490301/.",
+      "parentUuid": "3afc51ec_fb09dd2d",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 58
+      },
+      "revId": "5203d8cfeb789d24fed22e41fba408e34f4f672e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
