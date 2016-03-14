@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3afc51ec_f91c05c3",
+        "filename": "ansible/roles/prechecks/tasks/service_checks.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-14T21:13:06Z",
+      "side": 1,
+      "message": "I see that kolla does not use \"command: bash\" as it is unsafe and may return unpredictable output especially if there is pipe redirection (|).\n\nCan you use result.stdout.find instead and search for \"kvm\" in the output of lsmod.\n\n   result.stdout.find(\u0027kvm\u0027)",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "0c14f3b13ee4479012840ef63092d155667f8979",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
