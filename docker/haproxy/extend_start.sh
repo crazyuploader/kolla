@@ -9,7 +9,14 @@ $CMD
 
 # TODO(SamYaple): This has the potential for a race condition triggered by a
 #                 config reload that could cause the container to exit
-while [[ -e "/proc/$(cat /run/haproxy.pid)" ]]; do
+retry=0
+while [ $retry -lt 3 ]; do
+    if [ ! -e "/proc/$(cat /run/haproxy.pid)" ]; then
+        retry=$((retry+1))
+        sleep 2
+        continue
+    fi
+    retry=0
     sleep 5
 done
 
