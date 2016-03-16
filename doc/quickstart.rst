@@ -395,6 +395,15 @@ the Ansible inventory file can be found in the Ansible `inventory introduction
 All variables for the environment can be specified in the files:
 "/etc/kolla/globals.yml" and "/etc/kolla/passwords.yml"
 
+The generate passorts for /etc/kolla/passwords.yml you can use the provided
+tool, kolla-genpwd. It will populate all empty fields in your
+/etc/kolla/passwords.yml file randomly generated values to secure your
+deployment. You can, optionally, populate the file by hand if you wish.
+
+::
+
+    kolla-genpwd
+
 Start by editing /etc/kolla/globals.yml. Check and edit, if needed, these
 parameters: kolla_base_distro, kolla_install_type.
 
