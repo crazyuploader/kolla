@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "1af94dfe_b222ddb7",
+        "filename": "ansible/mariadb_recovery.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-16T04:04:10Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this file be in ansible/roles/mariadb/tasks/ as it is for mariadb service ?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "9aeb487e0a6240683c137a400e1ec3a1ad47d0c0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_cd41cc3b",
+        "filename": "ansible/roles/mariadb/tasks/lookup_cluster.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-16T04:04:10Z",
+      "side": 1,
+      "message": "I suggest add \" on localhost\" at the end so that the operator knows where the hostname is written to.\n\n  Writing hostname of host with existing cluster files to temp file on localhost",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 73
+      },
+      "revId": "9aeb487e0a6240683c137a400e1ec3a1ad47d0c0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_6d7238e7",
+        "filename": "ansible/roles/mariadb/tasks/lookup_cluster.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-16T04:04:10Z",
+      "side": 1,
+      "message": "I think this fact must be named \"mariadb_host\" as it is a fact and no task is delegated to a different host here.",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "9aeb487e0a6240683c137a400e1ec3a1ad47d0c0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_91523e12",
+        "filename": "ansible/roles/mariadb/tasks/lookup_cluster.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-16T04:04:10Z",
+      "side": 1,
+      "message": "Can\u0027t the tasks to cleanup temp file (line 2 and 31), create temp file (line 8) and to write hostname to temp file (line 21) be removed, and the fact be set the following way ? Isn\u0027t this simpler ?\n\n    mariadb_host: {{ ansible_hostname }}",
+      "range": {
+        "startLine": 29,
+        "startChar": 19,
+        "endLine": 29,
+        "endChar": 71
+      },
+      "revId": "9aeb487e0a6240683c137a400e1ec3a1ad47d0c0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1af94dfe_9e925056",
         "filename": "ansible/roles/mariadb/tasks/lookup_cluster.yml",
         "patchSetId": 3
@@ -31,6 +123,75 @@
       "side": 1,
       "message": "no.\n\n1 this is not a new file, this is a refactor of existing code\n\n2 /var/lib/tmp/kolla would not be correct ever\n\n/tmp is the appropriate place for this as we have implemented it",
       "parentUuid": "1af94dfe_9e925056",
+      "revId": "9aeb487e0a6240683c137a400e1ec3a1ad47d0c0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_2d7e70e4",
+        "filename": "ansible/roles/mariadb/tasks/recover_cluster.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-16T04:04:10Z",
+      "side": 1,
+      "message": "delegate_host has the the hostname of just one host. A cluster could be a collection/network of many hosts.\n\n\"Host running MariaDB cluster was not found\" would sound better I think.",
+      "range": {
+        "startLine": 3,
+        "startChar": 10,
+        "endLine": 3,
+        "endChar": 39
+      },
+      "revId": "9aeb487e0a6240683c137a400e1ec3a1ad47d0c0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_0dc5743b",
+        "filename": "ansible/roles/mariadb/tasks/recover_cluster.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-16T04:04:10Z",
+      "side": 1,
+      "message": "should be containers.",
+      "range": {
+        "startLine": 13,
+        "startChar": 36,
+        "endLine": 13,
+        "endChar": 41
+      },
+      "revId": "9aeb487e0a6240683c137a400e1ec3a1ad47d0c0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_0dfd743a",
+        "filename": "ansible/roles/mariadb/tasks/recover_cluster.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-16T04:04:10Z",
+      "side": 1,
+      "message": "fact set in lookup_cluster.yml.",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 28
+      },
       "revId": "9aeb487e0a6240683c137a400e1ec3a1ad47d0c0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
