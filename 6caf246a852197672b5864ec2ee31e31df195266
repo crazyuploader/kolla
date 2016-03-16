@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1af94dfe_794f75bd",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-16T16:24:02Z",
+      "side": 1,
+      "message": "Docker\u0027s default ipc mode is an empty string (\"\"), not None type.\n\nI suggest this is changed to:\n\n  default: \"\"\n\nHere is the output of \"docker inspect\" for a container with default ipc mode.\n\n  $ docker inspect neutron_server | grep -i ipc\n            \"IpcMode\": \"\",",
+      "range": {
+        "startLine": 98,
+        "startChar": 13,
+        "endLine": 98,
+        "endChar": 17
+      },
+      "revId": "6caf246a852197672b5864ec2ee31e31df195266",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
