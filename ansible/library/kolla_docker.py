@@ -442,6 +442,7 @@ class DockerWorker(object):
     def build_host_config(self, binds):
         options = {
             'network_mode': 'host',
+            'ipc_mode': 'host',
             'pid_mode': self.params.get('pid_mode'),
             'privileged': self.params.get('privileged'),
             'volumes_from': self.params.get('volumes_from')
