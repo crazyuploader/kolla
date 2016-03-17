@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1af94dfe_2cfe3137",
+        "filename": "etc/kolla/passwords.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-17T04:50:29Z",
+      "side": 1,
+      "message": "Since this file has only empty fields with no password, how will kolla work after the user copies  etc/kolla  to  /etc/  when installing kolla ? After the user does the following steps, kolla will not see any password for any service. Isn\u0027t this an issue ?\n\n  git clone https://git.openstack.org/openstack/kolla\n  pip install kolla/  \n  cd kolla\n  cp -r etc/kolla /etc/\n\nIs the user expected to run generate_passwords.py after the last step above (cp -r etc/kolla /etc/) ? If yes, I think this patch set must add documentation for it.\n\nAlso, what happens if the user does not run generate_passwords.py after \"cp -r etc/kolla /etc/\" ? How does kolla handle it (kolla-ansible runs generate_passwords.py ?) ?",
+      "revId": "964b121322f343e5a31274c27f3a27abf960511a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
