@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1af94dfe_a3335561",
+        "filename": "ansible/roles/cinder/tasks/start.yml",
+        "patchSetId": 28
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-17T15:06:29Z",
+      "side": 1,
+      "message": "you don\u0027t want to hostmount /var/lib/cinder.  If you need persistent storage, used a name volume such as \"- \"cider_data:/var/lib/icinder\"",
+      "revId": "40267f17198b4e63a13e38f077ee6886a2821a41",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_031cc9bf",
+        "filename": "ansible/roles/cinder/tasks/start.yml",
+        "patchSetId": 28
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-17T15:06:29Z",
+      "side": 1,
+      "message": "are you certain this host mount is needed?  I think if you want a config file for /etc/iscsi, a named volume would be a far superior approach.   It would require bootstrapping the named volume, but that is better then any host bindmmounting.",
+      "revId": "40267f17198b4e63a13e38f077ee6886a2821a41",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_43f53155",
+        "filename": "ansible/roles/common/tasks/start.yml",
+        "patchSetId": 28
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-17T15:06:29Z",
+      "side": 1,
+      "message": "can you test without these special run bindmounts?  The above \"/run/:/run/\" should pull in the entire run filesystem including /run/lvm and /run/lvmmetad.pid.",
+      "revId": "40267f17198b4e63a13e38f077ee6886a2821a41",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_2380e58a",
+        "filename": "ansible/roles/common/templates/heka.json.j2.orig",
+        "patchSetId": 28
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-17T15:06:29Z",
+      "side": 1,
+      "message": "remove this file from the patchset - no need for .orig files which are a patch merge conflict.",
+      "revId": "40267f17198b4e63a13e38f077ee6886a2821a41",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_fe185077",
+        "filename": "ansible/roles/iscsi/tasks/start.yml",
+        "patchSetId": 28
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-17T15:06:29Z",
+      "side": 1,
+      "message": "use that cinder named volume I was speaking of here",
+      "revId": "40267f17198b4e63a13e38f077ee6886a2821a41",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_fe2fb085",
+        "filename": "ansible/roles/iscsi/tasks/start.yml",
+        "patchSetId": 28
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-17T15:06:29Z",
+      "side": 1,
+      "message": "use that etc/iscsi named volume i was speaking of here",
+      "revId": "40267f17198b4e63a13e38f077ee6886a2821a41",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_7e7f2066",
+        "filename": "ansible/roles/nova/tasks/start_compute.yml",
+        "patchSetId": 28
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-17T15:06:29Z",
+      "side": 1,
+      "message": "use /etc/iscsi named volume here.  call it something like etc_iscsi_data",
+      "revId": "40267f17198b4e63a13e38f077ee6886a2821a41",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_7ecd60b6",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 28
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-17T15:06:29Z",
+      "side": 1,
+      "message": "i\u0027d question whether these really belong in base.  can you confirm that?",
+      "revId": "40267f17198b4e63a13e38f077ee6886a2821a41",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_bec36888",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 28
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-17T15:06:29Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "40267f17198b4e63a13e38f077ee6886a2821a41",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_5e3984a3",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 28
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-17T15:06:29Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "40267f17198b4e63a13e38f077ee6886a2821a41",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_fe15f0e4",
+        "filename": "docker/cinder/cinder-volume/Dockerfile.j2",
+        "patchSetId": 28
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-17T15:06:29Z",
+      "side": 1,
+      "message": "space off by one error :)  also /var/lib/cinder hsould be 755 at minimum and owned by cinder:cinder:  /var/lib/cinder should reallly probablybe 750.",
+      "revId": "40267f17198b4e63a13e38f077ee6886a2821a41",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_bea24897",
+        "filename": "docker/nova/nova-compute/Dockerfile.j2",
+        "patchSetId": 28
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-17T15:06:29Z",
+      "side": 1,
+      "message": "what does this do precisely?  How is it used by nova?  Is this just code leftover, or is it actually necessary?",
+      "revId": "40267f17198b4e63a13e38f077ee6886a2821a41",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_9eae6c7f",
+        "filename": "etc/kolla/globals.yml",
+        "patchSetId": 28
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-17T15:06:29Z",
+      "side": 1,
+      "message": "this file should be a separate patch and should go in before rc2.  can you make it so?",
+      "revId": "40267f17198b4e63a13e38f077ee6886a2821a41",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
