@@ -1,4 +1,9 @@
 ---
+- name: Check if all rabbit hostnames are resolvable
+  command: "getent hosts {{ hostvars[item]['ansible_hostname'] }}"
+  changed_when: false
+  with_items: groups['rabbitmq']
+
 - name: Creating rabbitmq volume
   kolla_docker:
     action: "create_volume"
