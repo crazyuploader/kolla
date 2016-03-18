@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1af94dfe_42d06b1f",
+        "filename": "docker/rabbitmq/rabbitmq_get_gospel_node.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-18T04:15:00Z",
+      "side": 1,
+      "message": "Hi Michal, Sam,\n\nI tested this code and there are no issues.  Nice work!\n\nSince this file is called by \"docker exec\", I think it is good to enclose this code in a function like \"def get_gospel_node():\" and call this function in main() and add a main() function to this file.\n\n  def main():\n      get_gospel_node()\n\n  if __name__ \u003d\u003d \u0027__main__\u0027:\n      main()\n\nAll of the following files in kolla are called by \"docker exec \u003ccontainer name\u003e\" and they all have main() function. Hence, for consistency, I think this file must also have a main() function.\n\n  docker/ceph/ceph-mon/fetch_ceph_keys.py\n  docker/base/set_configs.py\n  docker/kolla-toolbox/find_disks.py\n  docker/kolla-toolbox/kolla_keystone_service.py\n  docker/kolla-toolbox/kolla_keystone_user.py\n  docker/kolla-toolbox/kolla_sanity.py\n  docker/kolla-toolbox/kolla_zookeeper.py",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 25
+      },
+      "revId": "3024b3db4c683fc011f0520e3f9139ef2e467b3a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
