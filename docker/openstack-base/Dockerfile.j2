@@ -109,62 +109,7 @@ RUN ln -s openstack-base-source/* /requirements \
     && python get-pip.py \
     && rm get-pip.py \
     && pip --no-cache-dir install -U virtualenv \
-    && virtualenv --system-site-packages /var/lib/kolla/venv \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt \
-        Mako \
-        Paste \
-        PasteDeploy \
-        Routes \
-        SQLAlchemy \
-        Tempita \
-        alembic \
-        ampq \
-        amqp \
-        anyjson \
-        cachetools \
-        contextlib2 \
-        decorator \
-        eventlet \
-        fasteners \
-        futurist \
-        greenlet \
-        jinja2 \
-        kazoo \
-        keystonemiddleware \
-        kombu \
-        oslo.concurrency \
-        oslo.db \
-        oslo.messaging \
-        oslo.middleware \
-        oslo.policy \
-        oslo.service \
-        pika \
-        pika-pool \
-        pymysql \
-        python-barbicanclient \
-        python-ceilometerclient \
-        python-congressclient \
-        python-designateclient \
-        python-editor \
-        python-heatclient \
-        python-ironicclient \
-        python-magnumclient \
-        python-manilaclient \
-        python-memcached \
-        python-mistralclient \
-        python-muranoclient \
-        python-neutronclient \
-        python-openstackclient \
-        python-saharaclient \
-        python-swiftclient \
-        python-troveclient \
-        python-tuskarclient \
-        python-zaqarclient \
-        repoze.lru \
-        retrying \
-        six \
-        sqlalchemy-migrate \
-        sqlparse
+    && virtualenv --system-site-packages /var/lib/kolla/venv
 
 ENV PATH /var/lib/kolla/venv/bin:$PATH
 
