@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1af94dfe_c69a9313",
+        "filename": "tools/deploy_aio.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-03-19T14:03:11Z",
+      "side": 1,
+      "message": "we should change the file permission in the /tmp/logs/kolla rather than the docker volumes backend path folder.\n\ni.e.\n\n   cp -rnL ....\n   chmod -R 777 /tmp/logs/kolla  \n\nor \n   cp -rnL ...\n   chown jenkins: /tmp/logs/kolla\n\nthe logic is that making the /tmp/logs(which the realpath is /home/jenkins/workspace/\u003cjob-name\u003e/logs) file can be readable by jenkins user.",
+      "revId": "dca9f717e483d8b46bfef623710a63d70250b364",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
