@@ -9,7 +9,11 @@ export KOLLA_BASE=$1
 export KOLLA_TYPE=$2
 
 function copy_logs {
+    ls -alh /var/lib/docker/volumes/kolla_logs/_data/*
     cp -rnL /var/lib/docker/volumes/kolla_logs/_data/* /tmp/logs/kolla/
+    ls -alh /tmp/logs/kolla/*
+    chmod -R 777 /tmp/logs/kolla
+    ls -alh /tmp/logs/kolla/*
 }
 
 function check_failure {
