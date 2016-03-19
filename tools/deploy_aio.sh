@@ -9,6 +9,8 @@ export KOLLA_BASE=$1
 export KOLLA_TYPE=$2
 
 function copy_logs {
+    # NOTE(SamYaple): Fix permissions for log extraction in gate
+    chmod -R 777 /var/lib/docker/volumes/kolla_logs/_data/
     cp -rnL /var/lib/docker/volumes/kolla_logs/_data/* /tmp/logs/kolla/
 }
 
