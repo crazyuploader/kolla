@@ -39,6 +39,24 @@
       "revId": "08d99aa7b363fe8b80695d6c16ae47ec605d56c7",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_61344e49",
+        "filename": "docker/ceph/ceph-osd/extend_start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-19T04:25:05Z",
+      "side": 1,
+      "message": "Thanks for the explanation Sam!\n\nCould you add DocImpact to the commit message so that doc/ceph-guide.rst is updated with steps to use the new variable ceph_osd_filesystem.\n\n  # Valid options are [ ext4, btrfs, xfs ]\n  ceph_osd_filesystem: \"xfs\"\n\nAlso, what happens if the user does not set ceph_osd_filesystem or if ceph_osd_filesystem does not match the user\u0027s file system ? Should the ceph playbooks automatically find out user\u0027s filesystem and set ceph_osd_filesystem ? Or, the Ansible tasks that start bootstrap_osd_0 container and mount ceph OSD volumes will fail ?",
+      "parentUuid": "1af94dfe_c1d562e5",
+      "revId": "08d99aa7b363fe8b80695d6c16ae47ec605d56c7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
