@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1af94dfe_a99e3860",
+        "filename": "tools/deploy_aio.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-19T15:59:04Z",
+      "side": 1,
+      "message": "To workaround the intermittent Jenkins read issue, why not copy _just_ the readable files and skip files that cannot be read (skip reading / copying mariadb.log) ?\n\n  find /var/lib/docker/volumes/kolla_logs/_data/ -type f -readable 2\u003e/dev/null | \\\n      xargs -I % cp -rnL % /tmp/logs/kolla/",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 71
+      },
+      "revId": "e9b9a84157735d3ed22fce2d1b63915ff2689691",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
