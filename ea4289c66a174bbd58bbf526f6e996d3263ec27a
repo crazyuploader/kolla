@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa0719c6_1a6afd1a",
+        "filename": "kolla/cmd/genpwd.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-20T01:49:56Z",
+      "side": 1,
+      "message": "from the source code:\nRandom imports _random from system imports here:\nhttps://github.com/python/cpython/blob/master/setup.py#L625\n\nThat module is implemented here:\nhttps://github.com/python/cpython/blob/master/Modules/_randommodule.c\n\nIt is clear that that C code does not use /dev/urandom or the kernel system call in 3.17+ to get random data.\n\nSystemRandom also offers choice which is good for passwords - it just overrides the random() method.",
+      "revId": "ea4289c66a174bbd58bbf526f6e996d3263ec27a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
