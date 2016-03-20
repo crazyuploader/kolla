@@ -36,21 +36,21 @@ from kolla.common import config as common_config
 
 # Use an OrderedDict to ensure the results are displayed alphabetically
 MAJOR_VERSIONS_MAP = collections.OrderedDict([
-    ('ceilometer', 5),
-    ('cinder', 7),
-    ('designate', 1),
-    ('glance', 11),
-    ('gnocchi', 1),
-    ('heat', 5),
-    ('horizon', 8),
-    ('ironic', 4),
-    ('keystone', 8),
-    ('magnum', 1),
-    ('murano', 1),
-    ('neutron', 7),
-    ('nova', 12),
+    ('ceilometer', 6),
+    ('cinder', 8),
+    ('designate', 2),
+    ('glance', 12),
+    ('gnocchi', 2),
+    ('heat', 6),
+    ('horizon', 9),
+    ('ironic', 5),
+    ('keystone', 9),
+    ('magnum', 2),
+    ('murano', 2),
+    ('neutron', 8),
+    ('nova', 13),
     ('swift', 2),
-    ('zaqar', 1)
+    ('zaqar', 2)
 ])
 
 TARBALLS_BASE_URL = 'http://tarballs.openstack.org'
