@@ -8,6 +8,10 @@ if [[ ! -f /etc/sudoers.d/jenkins ]]; then
     echo "jenkins ALL=(:docker) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/jenkins
 fi
 
+# TODO(SamYaple): Remove this after https://review.openstack.org/#/c/294871/
+# NOTE(SamYaple): Temporarily fix RAX gate suffering from glean config issue
+$(ip a s eth1 | grep inet) || (ifdown eth1 && ifup eth1)
+
 function setup_config {
     # generate the config
     tox -e genconfig
