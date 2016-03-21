@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fa0719c6_39d99922",
+        "filename": "docker/horizon/extend_start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-21T20:52:01Z",
+      "side": 1,
+      "message": "For Ubuntu/Debian distros, it is good to delete /run/apache2/* as well in the horizon container.\n\n  $ docker exec horizon ls /run/apache2\n  apache2.pid\n  wsgi.1.0.1.sock\n\nI hit https://bugs.launchpad.net/kolla/+bug/1557036 and had to delete both /var/run/apache2/* and /run/apache2/* in the horizon container to resolve the bug.",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 29
+      },
+      "revId": "28cc39e2fee14d58831e49458a66d6da0a4cd406",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa0719c6_de8323cb",
         "filename": "docker/horizon/extend_start.sh",
         "patchSetId": 1
@@ -13,6 +36,29 @@
       "writtenOn": "2016-03-21T20:23:19Z",
       "side": 1,
       "message": "ditto",
+      "revId": "28cc39e2fee14d58831e49458a66d6da0a4cd406",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_99c70512",
+        "filename": "docker/keystone/extend_start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-21T20:52:01Z",
+      "side": 1,
+      "message": "For Ubuntu/Debian distros, it is good to delete /run/apache2/* as well in the keystone container.\n\n  $ docker exec keystone ls /run/apache2\n  apache2.pid\n  wsgi.1.0.1.sock\n  wsgi.1.0.2.sock\n\nI hit https://bugs.launchpad.net/kolla/+bug/1557036 and had to delete both /var/run/apache2/* and /run/apache2/* in the keystone container to resolve the bug.",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 29
+      },
       "revId": "28cc39e2fee14d58831e49458a66d6da0a4cd406",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -65,6 +111,24 @@
       "writtenOn": "2016-03-21T20:50:04Z",
       "side": 1,
       "message": "what is this _else_ suppose to be if not this?\n\nBut I agree we can remove if it occurs in the future. I imagine it will be part of the normal implement-new-distros changes",
+      "parentUuid": "fa0719c6_5ee6f3b4",
+      "revId": "28cc39e2fee14d58831e49458a66d6da0a4cd406",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_39a8791f",
+        "filename": "docker/keystone/extend_start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-21T20:52:01Z",
+      "side": 1,
+      "message": "Agreed, Gentoo and Chrome OS can come later :) :)",
       "parentUuid": "fa0719c6_5ee6f3b4",
       "revId": "28cc39e2fee14d58831e49458a66d6da0a4cd406",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
