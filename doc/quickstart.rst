@@ -472,6 +472,14 @@ In order to see all available parameters, run:
 
     kolla-ansible -h
 
+.. NOTE:: In case of deploying using the _nested_ environment (*eg*. Using Virtualbox VM's, vSphere VM's), please make sure that you are using **QUEMU** hypervisor in compute node.
+	For this, change the **virt_type** option in the `[libvirt]` section of **nova-compute.conf** file inside the **/etc/kolla/config/** directory. 
+
+::
+
+	[libvirt]
+	virt_type=qemu
+
 A bare metal system with Ceph takes 18 minutes to deploy. A virtual machine
 deployment takes 25 minutes. These are estimates; different hardware may be
 faster or slower but should be near these results.
