@@ -18,6 +18,11 @@
     - "heat-api-cfn"
     - "heat-engine"
 
+- name: Copy the heat-engine environment file
+  template:
+    src: "_deprecated.yaml"
+    dest: "{{ node_config_directory }}/heat-engine/_deprecated.yaml"
+
 - name: Copying over heat.conf
   merge_configs:
     vars:
