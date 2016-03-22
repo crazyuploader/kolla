@@ -1,0 +1,12 @@
+---
+- name: Starting nginx container
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    image: "{{ nginx_image_full }}"
+    name: "nginx"
+    volumes:
+      - "{{ node_config_directory }}/nginx/:{{ container_config_directory }}/:ro"
+
+- name: Set Kibana password
+  command: "docker exec nginx htpasswd -b -c /etc/nginx/htpasswd.users {{ kibana_user }} {{ kibana_password }}"

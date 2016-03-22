@@ -1,0 +1,29 @@
+---
+- name: Ensuring nginx config directories exist
+  file:
+    path: "{{ node_config_directory }}/{{ item }}"
+    state: "directory"
+    recurse: yes
+  with_items:
+    - "nginx"
+
+- name: Copying over config.json files for services
+  template:
+    src: "{{ item }}.json.j2"
+    dest: "{{ node_config_directory }}/{{ item }}/config.json"
+  with_items:
+    - "nginx"
+
+- name: Copying over nginx configuration file
+  template:
+    src: "{{ item }}.conf.j2"
+    dest: "{{ node_config_directory }}/{{ item }}/{{ item }}.conf"
+  with_items:
+    - "nginx"
+
+- name: Copying over nginx kibana configuration file
+  template:
+    src: "kibana.conf.j2"
+    dest: "{{ node_config_directory }}/{{ item }}/kibana.conf"
+  with_items:
+    - "nginx"

@@ -1,0 +1,17 @@
+{
+    "command": "/usr/sbin/nginx",
+    "config_files": [
+        {
+            "source": "{{ container_config_directory }}/nginx.conf",
+            "dest": "/etc/nginx/nginx.conf",
+            "owner": "nginx",
+            "perm": "0640"
+        },
+        {
+            "source": "{{ container_config_directory }}/kibana.conf",
+            "dest": "/etc/nginx/default.d/kibana.conf",
+            "owner": "nginx",
+            "perm": "0640"
+        }
+    ]
+}

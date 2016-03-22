@@ -31,6 +31,9 @@
     - { role: kibana,
         tags: kibana,
         when: enable_central_logging | bool }
+    - { role: nginx,
+        tags: nginx,
+        when: enable_central_logging | bool }
 
 - hosts: elasticsearch
   roles:
