@@ -14,6 +14,7 @@
       - "/sys/fs/cgroup:/sys/fs/cgroup"
       - "libvirtd:/var/lib/libvirt"
       - "nova_compute:/var/lib/nova/"
+      - "kolla_logs:/var/log/kolla/"
   when: inventory_hostname in groups['compute']
 
 - name: Starting nova-compute container
