@@ -33,6 +33,159 @@
       "revId": "d3191bf539c036a24bede73df1034ff9e0a4da97",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_86ce40b2",
+        "filename": "ansible/roles/iscsi/tasks/upgrade.yml",
+        "patchSetId": 33
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-22T22:02:01Z",
+      "side": 1,
+      "message": "please file a techdebt bug for adding upgrade to iscsi infrastructure.",
+      "revId": "d3191bf539c036a24bede73df1034ff9e0a4da97",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_865c80ee",
+        "filename": "ansible/roles/nova/tasks/start_compute.yml",
+        "patchSetId": 33
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-22T22:02:01Z",
+      "side": 1,
+      "message": "I am pretty sure this change isn\u0027t needed.  /lib contians only binaries.  please test without this change.",
+      "revId": "d3191bf539c036a24bede73df1034ff9e0a4da97",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_4609c8dc",
+        "filename": "ansible/roles/nova/tasks/start_compute.yml",
+        "patchSetId": 33
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-22T22:02:01Z",
+      "side": 1,
+      "message": "ditto.",
+      "revId": "d3191bf539c036a24bede73df1034ff9e0a4da97",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_66896c26",
+        "filename": "docker/cinder/cinder-volume/Dockerfile.j2",
+        "patchSetId": 33
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-22T22:02:01Z",
+      "side": 1,
+      "message": "ubuntu an debian pleaes",
+      "revId": "d3191bf539c036a24bede73df1034ff9e0a4da97",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_46e1c8cf",
+        "filename": "docker/cinder/cinder-volume/extend_start.sh",
+        "patchSetId": 33
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-22T22:02:01Z",
+      "side": 1,
+      "message": "I am pretty sure this directory does not need the ssetgid bit set.  please try without 2755 and just use 775 instead throughout this patch.",
+      "revId": "d3191bf539c036a24bede73df1034ff9e0a4da97",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_c63b1837",
+        "filename": "docker/iscsi/Dockerfile.j2",
+        "patchSetId": 33
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-22T22:02:01Z",
+      "side": 1,
+      "message": "this is an odd chnge.  i recall you saying in a previous review it was necessary.  pleae add a comment as to why this line is needed.\n\ne.g.\n\n# NOTE(launchpadid): this is needed because ...",
+      "revId": "d3191bf539c036a24bede73df1034ff9e0a4da97",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_0646b0be",
+        "filename": "docker/nova/nova-compute/Dockerfile.j2",
+        "patchSetId": 33
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-22T22:02:01Z",
+      "side": 1,
+      "message": "ditto on the comment",
+      "revId": "d3191bf539c036a24bede73df1034ff9e0a4da97",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_a6d264d0",
+        "filename": "kolla/common/config.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-22T22:02:01Z",
+      "side": 1,
+      "message": "this change while correct shouldn\u0027t e part of this changeset.  It should be a different patch to sort the config.py options.",
+      "revId": "d3191bf539c036a24bede73df1034ff9e0a4da97",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_0674f0fa",
+        "filename": "kolla/common/config.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-22T22:02:01Z",
+      "side": 1,
+      "message": "this change doesn\u0027t do anything useful and should be reverted to the original.",
+      "revId": "d3191bf539c036a24bede73df1034ff9e0a4da97",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
