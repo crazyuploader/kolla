@@ -11,6 +11,11 @@ RUN yum -y install \
     && yum clean all
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
+{% if base_distro == 'debian' %}
+COPY sources.list.{{ base_distro }} /etc/apt/sources.list.d/kibana.list
+RUN apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com:80 D27D666CD88E42B4 \
+    && apt-get update
+{% endif %}
 
 RUN apt-get install -y --no-install-recommends \
         kibana \
