@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fa0719c6_ed3a26e6",
+        "filename": "ansible/roles/haproxy/templates/haproxy.cfg.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-24T09:34:35Z",
+      "side": 1,
+      "message": "Even though kibana_user and kibana_password are empty in etc/kolla/passwords.yml, the recommendation is to run \"kolla-genpwd\" that generates random UUID4 values as passwords to _all_ the fields in etc/kolla/passwords.yml. This was added in doc/quickstart.rst recently, and \"kolla-genpwd\" must now be run before \"kolla-ansible deploy\".\n\nhttps://github.com/openstack/kolla/blame/master/doc/quickstart.rst#L404-L411\n\nHere is how \"kolla-genpwd\" generates random UUID4 values as passwords in etc/kolla/passwords.yml.\n\nhttp://paste.openstack.org/show/491676/\n\nIf \"kolla-genpwd\" not run, then, the passwords for all services will be empty, and \"kolla-ansible deploy\" will fail anyway as OpenStack services cannot be deployed with empty passwords.\n\nSo, I think a good test would be to run \"kolla-genpwd\" with etc/kolla/passwords.yml in this patch set and check if kibana_user and kibana_password get passwords generated. If not, it would be a bug in \"kolla-genpwd\".",
+      "parentUuid": "fa0719c6_cf7bda79",
+      "revId": "8a568a0f1110da3404e4c73df8a65577afef9310",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa0719c6_efc21e84",
         "filename": "etc/kolla/passwords.yml",
         "patchSetId": 2
@@ -30,6 +48,29 @@
       "writtenOn": "2016-03-24T08:25:00Z",
       "side": 1,
       "message": "I\u0027d be tempted to name those haproxy_kibana_user and haproxy_kibana_password and place them under a \"HAProxy options\" section in this file. I think this would make things more explicit.",
+      "revId": "8a568a0f1110da3404e4c73df8a65577afef9310",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_c85c707f",
+        "filename": "etc/kolla/passwords.yml",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-24T09:34:35Z",
+      "side": 1,
+      "message": "Could you run \"kolla-genpwd\" with this file to make sure that kibana_user and kibana_password get random UUID4 passwords generated.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 15
+      },
       "revId": "8a568a0f1110da3404e4c73df8a65577afef9310",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
