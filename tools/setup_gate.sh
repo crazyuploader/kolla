@@ -61,8 +61,11 @@ function setup_ssh {
         scp /home/jenkins/.ssh/kolla.pub ${ip}:/home/jenkins/.ssh/authorized_keys
         # TODO(SamYaple): Remove this root key pushing once Kolla doesn't
         # require root anymore.
-        ssh ${ip} -i /home/jenkins/.ssh/kolla 'sudo mkdir -p /root/.ssh; sudo cp /home/jenkins/.ssh/* /root/.ssh/'
+        ssh ${ip} -i /home/jenkins/.ssh/kolla 'sudo mkdir -p /root/.ssh/; sudo cp /home/jenkins/.ssh/* /root/.ssh/; sudo chown -R root: /root/.ssh/'
     done
+    sudo mkdir -p /root/.ssh/
+    sudo cp /home/jenkins/.ssh/* /root/.ssh/
+    sudo chown -R root: /root/.ssh/
 
     # From now on use the new IdentityFile for connecting to other hosts
     echo "IdentityFile /home/jenkins/.ssh/kolla" >> /home/jenkins/.ssh/config
@@ -81,6 +84,7 @@ function setup_inventory {
     for ip in $(cat /etc/nodepool/{node_private,sub_nodes_private}); do
         : $((counter++))
         echo -e "${ip}\tnode${counter} $(ssh ${ip} hostname)" >> /tmp/hosts
+        ssh root@${ip} "hostname node${counter}"
         echo "node${counter} ansible_connection=${ANSIBLE_CONNECTION_TYPE}" >> ${RAW_INVENTORY}
     done
 
