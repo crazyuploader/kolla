@@ -52,16 +52,34 @@ function detect_distro {
 }
 
 function setup_ssh {
+    # Setup initial new hosts file
+    cat << EOF | sudo tee /etc/hosts.new
+127.0.0.1       localhost y-work-laptop01 y-work-laptop01.servosity.com
+::1             localhost ip6-localhost ip6-loopback
+ff02::1         ip6-allnodes
+ff02::2         ip6-allrouters
+EOF
+
     # Generate a new keypair that Ansible will use
     ssh-keygen -f /home/jenkins/.ssh/kolla -N ''
     cat /home/jenkins/.ssh/kolla.pub >> /home/jenkins/.ssh/authorized_keys
 
-    # Push the the public key around to all of the nodes
+    # Push the public key around to all of the nodes
     for ip in $(cat /etc/nodepool/sub_nodes_private); do
         scp /home/jenkins/.ssh/kolla.pub ${ip}:/home/jenkins/.ssh/authorized_keys
         # TODO(SamYaple): Remove this root key pushing once Kolla doesn't
         # require root anymore.
         ssh ${ip} -i /home/jenkins/.ssh/kolla 'sudo mkdir -p /root/.ssh; sudo cp /home/jenkins/.ssh/* /root/.ssh/'
+
+        # Correct hostnames in /etc/hosts
+        hostname=$(ssh ${ip} -i /home/jenkins/.ssh/kolla hostname)
+        echo "${ip} ${hostname}" | sudo tee -a /etc/hosts.new
+    done
+    sudo mv /etc/hosts.new /etc/hosts
+
+    # Push the fixed hosts around to all of the nodes
+    for ip in $(cat /etc/nodepool/sub_nodes_private); do
+        scp /etc/hosts root@${ip}:/etc/hosts
     done
 
     # From now on use the new IdentityFile for connecting to other hosts
