@@ -9,10 +9,14 @@ RUN yum install -y \
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
 
-COPY openjdk.list /etc/apt/sources.list.d/openjdk.list
+    {% if base_distro == 'ubuntu' %}
+
+COPY sources.list.{{ base_distro }} /etc/apt/sources.list.d/openjdk.list
 
 RUN apt-key adv --keyserver keyserver.ubuntu.com --recv DA1A4A13543B466853BAF164EB9B1D8886F44E2A \
     && apt-get update
+
+    {% endif %}
 
 # NOTE(nihilifer): Marathon package for Ubuntu depends on Oracle Java and
 # there is no official way to use OpenJDK. There is no way to accept the
