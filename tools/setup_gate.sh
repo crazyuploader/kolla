@@ -81,6 +81,7 @@ function setup_inventory {
     for ip in $(cat /etc/nodepool/{node_private,sub_nodes_private}); do
         : $((counter++))
         echo -e "${ip}\tnode${counter} $(ssh ${ip} hostname)" >> /tmp/hosts
+        ssh root@${ip} -i /home/jenkins/.ssh/kolla "hostname node${counter}"
         echo "node${counter} ansible_connection=${ANSIBLE_CONNECTION_TYPE}" >> ${RAW_INVENTORY}
     done
 
