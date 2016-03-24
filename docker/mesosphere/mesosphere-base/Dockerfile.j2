@@ -9,7 +9,7 @@ RUN rpm -Uvh http://repos.mesosphere.com/el/7/noarch/RPMS/mesosphere-el-repo-7-1
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
 
-COPY mesosphere.list /etc/apt/sources.list.d/mesosphere.list
+COPY mesosphere.list.{{ base_distro }} /etc/apt/sources.list.d/mesosphere.list
 
 RUN apt-key adv --keyserver keyserver.ubuntu.com --recv 81026D0004C44CF7EF55ADF8DF7D54CBE56151BF \
     && apt-get update
