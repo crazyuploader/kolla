@@ -9,7 +9,7 @@ RUN yum -y install https://github.com/mozilla-services/heka/releases/download/v0
 
 {% elif base_distro in ['ubuntu'] %}
 
-RUN curl --location https://github.com/mozilla-services/heka/releases/download/v0.10.0/heka_0.10.0_amd64.deb -o heka_0.10.0_amd64.deb \
+RUN curl --silent --show-error --location https://github.com/mozilla-services/heka/releases/download/v0.10.0/heka_0.10.0_amd64.deb -o heka_0.10.0_amd64.deb \
     && dpkg -i heka_0.10.0_amd64.deb \
     && rm -f heka_0.10.0_amd64.deb
 
