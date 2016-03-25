@@ -3,6 +3,7 @@
 set -o xtrace
 set -o errexit
 
+
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
 export KOLLA_BASE=$1
