@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "da0c15f0_a9356947",
+        "filename": "ansible/roles/cinder/tasks/start.yml",
+        "patchSetId": 40
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-03-25T11:58:26Z",
+      "side": 1,
+      "message": "remember: when the enable_iscsi is no, this volume is not created and useless.",
+      "revId": "d5a3ad94918536dbade8ec33e10320be675deb06",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da0c15f0_09f0d58f",
+        "filename": "ansible/roles/iscsi/tasks/config.yml",
+        "patchSetId": 40
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-03-25T11:58:26Z",
+      "side": 1,
+      "message": "Add\n    when: inventory_hostname in groups[\u0027iscsi\u0027]\n\notherwise, this file will copy to every host",
+      "revId": "d5a3ad94918536dbade8ec33e10320be675deb06",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da0c15f0_692b51ec",
+        "filename": "ansible/roles/iscsi/tasks/config.yml",
+        "patchSetId": 40
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-03-25T11:58:26Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "d5a3ad94918536dbade8ec33e10320be675deb06",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da0c15f0_29f319a0",
+        "filename": "ansible/roles/iscsi/tasks/upgrade.yml",
+        "patchSetId": 40
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-03-25T11:58:26Z",
+      "side": 1,
+      "message": "why this doesn\u0027t implement? this one should be easy.",
+      "revId": "d5a3ad94918536dbade8ec33e10320be675deb06",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da0c15f0_877ea5ac",
         "filename": "ansible/roles/iscsi/templates/iscsi.json.j2",
         "patchSetId": 40
@@ -120,6 +188,57 @@
       "side": 1,
       "message": "Thanks for the explanation Serguei!",
       "parentUuid": "da0c15f0_4782cc01",
+      "revId": "d5a3ad94918536dbade8ec33e10320be675deb06",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da0c15f0_49300d57",
+        "filename": "ansible/roles/prechecks/tasks/port_checks.yml",
+        "patchSetId": 40
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-03-25T11:58:26Z",
+      "side": 1,
+      "message": "add\n  enable_iscsi | bool",
+      "revId": "d5a3ad94918536dbade8ec33e10320be675deb06",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da0c15f0_893a2535",
+        "filename": "ansible/roles/swift/defaults/main.yml",
+        "patchSetId": 40
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-03-25T11:58:26Z",
+      "side": 1,
+      "message": "why these two lines is removed? they should not related.",
+      "revId": "d5a3ad94918536dbade8ec33e10320be675deb06",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da0c15f0_e93f6123",
+        "filename": "docker/iscsi/Dockerfile.j2",
+        "patchSetId": 40
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-03-25T11:58:26Z",
+      "side": 1,
+      "message": "why use this pattern rather than changing the tgtd.conf directlly?",
       "revId": "d5a3ad94918536dbade8ec33e10320be675deb06",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
