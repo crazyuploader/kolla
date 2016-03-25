@@ -1,6 +1,7 @@
 Ceph in Kolla
 =============
 
+
 The out-of-the-box Ceph deployment requires 3 hosts with at least one block
 device on each host that can be dedicated for sole use by Ceph. However, with
 tweaks to the Ceph cluster you can deploy a "healthy" cluster with a single
