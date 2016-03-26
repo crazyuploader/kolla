@@ -1,0 +1,7 @@
+Host *
+  StrictHostKeyChecking no
+
+{% for host in groups['compute'] %}
+Host {{ host }}
+  port {{ nova_ssh_port }}
+{% endfor %}
