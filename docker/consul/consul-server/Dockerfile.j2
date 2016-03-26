@@ -1,0 +1,14 @@
+FROM {{ namespace }}/{{ image_prefix }}consul-base:{{ tag }}
+MAINTAINER Kolla Project (https://launchpad.net/kolla)
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+{% elif base_distro == 'ubuntu' %}
+
+{% endif %}
+
+ADD https://releases.hashicorp.com/consul/0.6.3/consul_0.6.3_web_ui.zip /tmp/webui.zip
+RUN cd /tmp && unzip webui.zip && mkdir /ui && \
+               mv index.html static /ui && rm webui.zip
+
+{{ include_footer }}

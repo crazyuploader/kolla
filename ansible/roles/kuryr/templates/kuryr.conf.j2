@@ -1,0 +1,19 @@
+[DEFAULT]
+kuryr_uri = http://127.0.0.1:2377
+debug = true
+
+[binding]
+
+[keystone_client]
+# TODO: Add v2 identitty in Kolla keystone
+#admin_user = admin
+#admin_tenant_name = admin
+#admin_password = {{ keystone_admin_password }}
+
+#TODO: assign a token from keystone
+admin_token =
+
+auth_uri = http://172.16.1.110:35357/v2
+
+[neutron_client]
+neutron_uri = {{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ neutron_server_port }}

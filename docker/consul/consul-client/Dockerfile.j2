@@ -1,0 +1,19 @@
+FROM {{ namespace }}/{{ image_prefix }}consul-base:{{ tag }}
+MAINTAINER Kolla Project (https://launchpad.net/kolla)
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN yum -y install perl python-openstackclient \
+                   docker net-tools mysql
+
+{% elif base_distro == 'ubuntu' %}
+
+RUN apt-get install -y --no-install-recommends \
+        perl \
+	python-openstackclient \
+	net-tools \
+    && apt-get clean
+
+{% endif %}
+
+{{ include_footer }}
