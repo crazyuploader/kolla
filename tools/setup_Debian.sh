@@ -58,6 +58,7 @@ setup_disk
 echo 'DOCKER_OPTS="-s btrfs"' | sudo tee /etc/default/docker
 sudo mount --make-shared /run
 sudo service docker start
+sudo chmod 777 /run/docker.sock
 
 sudo docker info
 
