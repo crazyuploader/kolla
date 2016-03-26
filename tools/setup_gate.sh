@@ -123,3 +123,8 @@ setup_ssh
 setup_ansible
 setup_node
 setup_config
+sudo usermod -aG docker jenkins
+sudo chmod g+s /usr/bin/tox
+sudo chown root:docker /usr/bin/tox
+echo STEAK
+sudo ls -l /usr/bin/tox
