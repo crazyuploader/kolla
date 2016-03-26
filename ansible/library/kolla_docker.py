@@ -90,6 +90,11 @@ options:
       - Name of the docker image
     required: False
     type: str
+  hostname:
+    description:
+      - Optional hostname for the container
+    required: False
+    type: str
   ipc_mode:
     description:
       - Set docker ipc namespace
@@ -483,7 +488,7 @@ class DockerWorker(object):
 
     def build_container_options(self):
         volumes, binds = self.generate_volumes()
-        return {
+        container_options = {
             'detach': self.params.get('detach'),
             'environment': self._format_env_vars(),
             'host_config': self.build_host_config(binds),
@@ -493,6 +498,11 @@ class DockerWorker(object):
             'volumes': volumes,
             'tty': True
         }
+
+        if self.params.get('hostname'):
+          container_options['hostname'] = self.params.get('hostname')
+
+        return container_options
 
     def create_container(self):
         self.changed = True
@@ -611,6 +621,7 @@ def generate_module():
         detach=dict(required=False, type='bool', default=True),
         labels=dict(required=False, type='dict', default=dict()),
         name=dict(required=False, type='str'),
+        hostname=dict(required=False, type='str'),
         environment=dict(required=False, type='dict'),
         image=dict(required=False, type='str'),
         ipc_mode=dict(required=False, type='str', choices=['host']),
