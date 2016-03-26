@@ -4,7 +4,7 @@
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     sudo chown nova: /var/lib/nova/
-    mkdir -p /var/lib/nova/instances
+    mkdir -p /var/lib/nova/instances /var/lib/nova/.ssh
     # Only update permissions if permissions need to be updated
     if [[ $(stat -c %U:%G /var/lib/nova/instances) != "nova:nova" ]]; then
         sudo chown nova: /var/lib/nova/instances
