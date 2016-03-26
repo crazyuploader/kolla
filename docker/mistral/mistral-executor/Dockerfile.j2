@@ -1,6 +1,8 @@
 FROM {{ namespace }}/{{ image_prefix }}mistral-base:{{ tag }}
 MAINTAINER {{ maintainer }}
 
+ENV KOLLA_SERVICE_NAME mistral-executor
+
 {{ include_footer }}
 
 USER mistral

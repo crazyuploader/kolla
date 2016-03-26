@@ -1,6 +1,8 @@
 FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
 MAINTAINER {{ maintainer }}
 
+ENV KOLLA_SERVICE_NAME kibana
+
 RUN useradd -r -m --user-group kibana \
     && usermod -a -G kolla kibana
 

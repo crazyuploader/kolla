@@ -1,6 +1,8 @@
 FROM {{ namespace }}/{{ image_prefix }}manila-base:{{ tag }}
 MAINTAINER {{ maintainer }}
 
+ENV KOLLA_SERVICE_NAME manila-api
+
 {% if install_type == 'binary' %}
     {% if base_distro in ['ubuntu'] %}
 
