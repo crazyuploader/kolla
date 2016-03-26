@@ -123,3 +123,14 @@ setup_ssh
 setup_ansible
 setup_node
 setup_config
+echo "STEAK DEBUG"
+id
+cat /etc/group
+echo "STEAK DEBUG"
+sed -i 's/docker\:x/docker\:' /etc/group
+cat /etc/group
+newgrp kolla
+id
+
+
+getenforce
