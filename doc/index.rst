@@ -54,3 +54,8 @@ Kolla Services
    ironic-guide
    manila-guide
    swift-guide
+
+`Release Notes <http://docs.openstack.org/releasenotes/kolla/>`__.
+
+Kolla Release Notes
+
