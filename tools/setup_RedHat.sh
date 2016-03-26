@@ -50,6 +50,7 @@ sudo sed -i 's|^MountFlags=.*|MountFlags=shared|' /usr/lib/systemd/system/docker
 sudo systemctl daemon-reload
 
 sudo systemctl start docker
+sudo chmod 777 /run/docker.sock
 sudo docker info
 
 # disable ipv6 until we're sure routes to fedora mirrors work properly
