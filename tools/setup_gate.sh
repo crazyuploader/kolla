@@ -123,3 +123,9 @@ setup_ssh
 setup_ansible
 setup_node
 setup_config
+echo "STEAK DEBUG"
+id
+sudo usermod -aG docker jenkins
+cat /etc/group
+newgrp docker
+id
