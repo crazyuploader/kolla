@@ -1,0 +1,30 @@
+FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if install_type == 'binary' %}
+
+
+
+{% elif install_type == 'source' %}
+
+
+    {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+
+
+    {% elif base_distro in ['ubuntu', 'debian'] %}
+
+
+
+    {% endif %}
+
+## TODO: there is no kuryr release yet.
+ADD kuryr-archive-master /kuryr-source
+
+RUN pip install -r /kuryr-source/requirements.txt
+
+{% endif %}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+{{ include_footer }}

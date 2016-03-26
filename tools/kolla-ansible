@@ -149,6 +149,10 @@ case "$1" in
         ACTION="Generate TLS Certificates"
         PLAYBOOK="${BASEDIR}/ansible/certificates.yml"
         ;;
+(kuryr)
+        ACTION="Deployment kuryr network plugin"
+        PLAYBOOK="${BASEDIR}/ansible/kuryr-network.yml"
+	;;
 (*)     usage
         exit 0
         ;;

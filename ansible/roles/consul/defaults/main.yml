@@ -1,0 +1,26 @@
+---
+project_name: "consul"
+
+####################
+# Docker
+####################
+consul_client_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-consul-client"
+consul_client_tag: "{{ openstack_release }}"
+consul_client_image_full: "{{ consul_client_image }}:{{ consul_client_tag }}"
+
+
+consul_server_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-consul-server"
+consul_server_tag: "{{ openstack_release }}"
+consul_server_image_full: "{{ consul_server_image }}:{{ consul_server_tag }}"
+
+####################
+# Consul TODO, remove the DUPLICATE with the consul-server
+####################
+consul_domain: os.
+consul_log_level: "DEBUG"
+consul_bootstrap_expect: 1
+is_consul_server: false
+has_consul_web_ui: false
+
+consul_web_ui_users:
+  - {name: 'consul', password: 'password'}

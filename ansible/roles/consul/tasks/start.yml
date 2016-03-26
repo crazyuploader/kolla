@@ -1,0 +1,33 @@
+---
+- name: Starting consul server container
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    image: "{{ consul_server_image_full }}"
+    name: "consul_server"
+    privileged: True
+    volumes:
+      - "{{ node_config_directory }}/consul-server/:{{ container_config_directory }}/:ro"
+      - "/run:/run"
+  when: inventory_hostname in groups['consul-server']
+
+- name: Starting consul client container
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    environment:
+      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      IMAGE_VERSION: "{{ ansible_image_version }}"
+    image: "{{ consul_client_image_full }}"
+    name: "consul_client"
+    privileged: True
+    volumes:
+      - "{{ node_config_directory }}/consul-client/:{{ container_config_directory }}/:ro"
+      - "/run:/run"
+  when: inventory_hostname in groups['consul-client']
+
+- name: Waiting for consul client started
+  wait_for:
+    host: "{{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}"
+    port: "8500"
+  when: inventory_hostname in groups['consul-client']

@@ -1,0 +1,14 @@
+---
+- name: Pulling consul-server image
+  kolla_docker:
+    action: "pull_image"
+    common_options: "{{ docker_common_options }}"
+    image: "{{ consul_server_image_full }}"
+  when: inventory_hostname in groups['consul-server']
+
+- name: Pulling consul-client image
+  kolla_docker:
+    action: "pull_image"
+    common_options: "{{ docker_common_options }}"
+    image: "{{ consul_client_image_full }}"
+  when: inventory_hostname in groups['consul-client']
