@@ -1,3 +1,8 @@
+# Note this script should no be run by Operators.  It is very
+# dangerous outside the gate as it changes permissions on docker's
+# socket to be usable by everyone and makes all kinds of other
+# modifications to the system that are OpenStack Infrastructure related.
+
 #!/bin/bash
 
 set -o xtrace
@@ -123,3 +128,4 @@ setup_ssh
 setup_ansible
 setup_node
 setup_config
+chmod 666 /run/docker.sock
