@@ -240,8 +240,11 @@ SOURCES = {
     'zaqar': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/zaqar/'
-                     'zaqar-master.tar.gz')}
-
+                     'zaqar-master.tar.gz')},
+    'kuryr': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/kuryr/'
+                     'kuryr-master.tar.gz')},
 }
 
 
