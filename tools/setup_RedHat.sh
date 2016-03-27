@@ -9,23 +9,6 @@ function setup_disk {
     sudo chmod 0600 /swapfile
     sudo mkswap /swapfile
     sudo /sbin/swapon /swapfile
-
-    sudo dd if=/dev/zero of=/docker bs=1M count=20480
-    losetup -f /docker
-    DEV=$(losetup -a | awk -F: '/\/docker/ {print $1}')
-
-    # Format Disks and setup Docker to use BTRFS
-    sudo parted ${DEV} -s -- mklabel msdos
-    sudo rm -rf /var/lib/docker
-    sudo mkdir /var/lib/docker
-
-    # We want to snapshot the entire docker directory so we have to first create a
-    # subvolume and use that as the root for the docker directory.
-    sudo mkfs.btrfs -f ${DEV}
-    sudo mount ${DEV} /var/lib/docker
-    sudo btrfs subvolume create /var/lib/docker/docker
-    sudo umount /var/lib/docker
-    sudo mount -o noatime,subvol=docker ${DEV} /var/lib/docker
 }
 
 # (SamYaple)TODO: Remove the path overriding
@@ -45,7 +28,7 @@ sudo yum install -y libffi-devel openssl-devel docker-engine btrfs-progs
 setup_disk
 
 # Setup Docker
-sudo sed -i -r 's,(ExecStart)=(.+),\1=/usr/bin/docker daemon --storage-driver btrfs,' /usr/lib/systemd/system/docker.service
+sudo sed -i -r 's,(ExecStart)=(.+),\1=/usr/bin/docker daemon --storage-driver overlay,' /usr/lib/systemd/system/docker.service
 sudo sed -i 's|^MountFlags=.*|MountFlags=shared|' /usr/lib/systemd/system/docker.service
 sudo systemctl daemon-reload
 
