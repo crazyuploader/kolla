@@ -1,0 +1,8 @@
+FROM {{ namespace }}/{{ image_prefix }}consul-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+ADD https://releases.hashicorp.com/consul/0.6.3/consul_0.6.3_web_ui.zip /tmp/webui.zip
+RUN cd /tmp && unzip webui.zip && mkdir /ui && \
+               mv index.html static /ui && rm webui.zip
+
+{{ include_footer }}
