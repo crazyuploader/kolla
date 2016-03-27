@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "da0c15f0_b98ab2bd",
+        "filename": "ansible/roles/nova/templates/id_rsa",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-27T05:54:59Z",
+      "side": 1,
+      "message": "Agreed.  Could ssh-keygen or Ansible\u0027s authorized_key module or the generate_ssh_key option with the “user” module be used to generate the SSH key securely ?\n\nhttp://docs.ansible.com/ansible/authorized_key_module.html\nhttp://docs.ansible.com/ansible/user_module.html",
+      "range": {
+        "startLine": 1,
+        "startChar": 15,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "dd8b84710a4ac3e9d26a247264bc2079ccf9ba0a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da0c15f0_f91eea61",
         "filename": "ansible/roles/nova/templates/id_rsa.pub",
         "patchSetId": 3
@@ -64,6 +87,29 @@
       "writtenOn": "2016-03-27T03:29:54Z",
       "side": 1,
       "message": "no, unless this is generated on the fly.",
+      "revId": "dd8b84710a4ac3e9d26a247264bc2079ccf9ba0a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da0c15f0_796e5a02",
+        "filename": "docker/nova/nova-compute/extend_start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-27T05:54:59Z",
+      "side": 1,
+      "message": "I have seen SSH has issues if the .ssh directory does not have 700 permissions. Shouldn\u0027t the permissions of  /var/lib/nova/.ssh  be changed to 700 here after creating it ?\n\n  chmod 700 /var/lib/nova/.ssh",
+      "range": {
+        "startLine": 7,
+        "startChar": 51,
+        "endLine": 7,
+        "endChar": 55
+      },
       "revId": "dd8b84710a4ac3e9d26a247264bc2079ccf9ba0a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
