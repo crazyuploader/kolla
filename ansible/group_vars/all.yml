@@ -147,6 +147,9 @@ public_protocol: "{{ 'https' if kolla_enable_tls_external | bool else 'http' }}"
 internal_protocol: "http"
 admin_protocol: "http"
 
+etcd_client_port: "2379"
+etcd_peer_port: "2380"
+
 ####################
 # OpenStack options
 ####################
@@ -194,6 +197,7 @@ enable_mistral: "no"
 enable_mongodb: "no"
 enable_murano: "no"
 enable_swift: "no"
+enable_etcd: "no"
 
 ironic_keystone_user: "ironic"
 neutron_keystone_user: "neutron"
