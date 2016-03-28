@@ -147,6 +147,9 @@ public_protocol: "{{ 'https' if kolla_enable_tls_external | bool else 'http' }}"
 internal_protocol: "http"
 admin_protocol: "http"
 
+etcd_client_port: "2379"
+etcd_peer_port: "2380"
+
 ####################
 # OpenStack options
 ####################
@@ -185,6 +188,7 @@ enable_central_logging: "no"
 enable_ceph: "no"
 enable_ceph_rgw: "no"
 enable_cinder: "no"
+enable_etcd: "no"
 enable_heat: "yes"
 enable_horizon: "yes"
 enable_ironic: "no"
