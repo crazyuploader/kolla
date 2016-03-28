@@ -1,0 +1,35 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN yum -y install \
+        etcd \
+    && yum clean all
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN curl -L  https://github.com/coreos/etcd/releases/download/v2.3.0/etcd-v2.3.0-linux-amd64.tar.gz -o etcd-v2.3.0-linux-amd64.tar.gz \
+    && tar xzvf etcd-v2.3.0-linux-amd64.tar.gz \
+    && cp etcd-v2.3.0-linux-amd64/etcd /usr/local/bin/ \
+    && cp etcd-v2.3.0-linux-amd64/etcdctl /usr/local/bin/
+
+RUN useradd --user-group etcd \
+    && mkdir /etc/etcd \
+    && mkdir -p /var/lib/etcd /home/etcd \
+    && chown -R etcd: /etc/etcd /home/etcd /var/lib/etcd
+
+COPY etcd_sudoers /etc/sudoers.d/etcd_sudoers
+RUN chmod 750 /etc/sudoers.d \
+    && chmod 440 /etc/sudoers.d/etcd_sudoers
+
+{% endif %}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+RUN chmod 755 /usr/local/bin/kolla_extend_start
+
+RUN usermod -a -G kolla etcd
+
+{{ include_footer }}
+USER etcd
