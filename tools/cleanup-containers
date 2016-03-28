@@ -69,4 +69,10 @@ echo "Removing containers..."
 echo "Removing volumes..."
 (docker volume rm ${volumes_to_remove[@]} 2>&1) > /dev/null
 
+echo "Creating a fstab backup..."
+cp /etc/fstab /etc/fstab_backup
+
+echo "Removing ceph references from fstab..."
+sudo sed -i '/ceph/d' /etc/fstab #Clean all lines containing ceph
+
 echo "All cleaned up!"
