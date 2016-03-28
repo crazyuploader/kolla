@@ -1,0 +1,7 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+RUN curl -L  https://github.com/coreos/etcd/releases/download/v2.3.0/etcd-v2.3.0-linux-amd64.tar.gz -o etcd-v2.3.0-linux-amd64.tar.gz \
+    && tar xzvf etcd-v2.3.0-linux-amd64.tar.gz \
+
+{{ include_footer }}
