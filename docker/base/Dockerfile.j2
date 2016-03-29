@@ -129,7 +129,8 @@ RUN yum install -y \
         python-jinja2 \
         python-kazoo \
         python-six \
-    && yum clean all
+    && yum clean all \
+    && rpm -qa | grep python
 
     {% endif %}
     {# Endif for install_type binary #}
