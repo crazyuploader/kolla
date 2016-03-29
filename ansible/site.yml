@@ -104,6 +104,13 @@
         when: enable_nova | bool }
 
 - hosts:
+    - compute
+  roles:
+    - { role: kuryr,
+        tags: kuryr,
+        when: enable_kuryr | bool }
+
+- hosts:
     - neutron-server
     - neutron-dhcp-agent
     - neutron-l3-agent
