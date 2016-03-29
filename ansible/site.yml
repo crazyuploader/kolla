@@ -105,6 +105,13 @@
 
 - hosts:
     - compute
+  roles:
+    - { role: kuryr,
+        tags: kuryr,
+        when: enable_kuryr | bool }
+
+- hosts:
+    - compute
     - manila-share
     - neutron-dhcp-agent
     - neutron-l3-agent
