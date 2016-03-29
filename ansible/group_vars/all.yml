@@ -86,6 +86,8 @@ tunnel_interface: "{{ network_interface }}"
 neutron_plugin_agent: "openvswitch"
 
 # The default ports used by each service.
+ceilometer_api_port: "8777"
+
 mariadb_port: "3306"
 mariadb_wsrep_port: "4567"
 mariadb_ist_port: "4568"
@@ -144,6 +146,7 @@ elasticsearch_port: "9200"
 manila_api_port: "8786"
 
 public_protocol: "{{ 'https' if kolla_enable_tls_external | bool else 'http' }}"
+
 internal_protocol: "http"
 admin_protocol: "http"
 
@@ -171,6 +174,7 @@ openstack_auth:
 
 # These roles are required for Kolla to be operation, however a savvy deployer
 # could disable some of these required roles and run their own services.
+enable_ceilometer: "no"
 enable_glance: "yes"
 enable_haproxy: "yes"
 enable_keystone: "yes"
