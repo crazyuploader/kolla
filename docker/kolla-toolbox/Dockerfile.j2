@@ -10,6 +10,7 @@ RUN yum -y install \
         libxml2-devel \
         libxslt-devel \
         MariaDB-devel \
+        MariaDB-shared \
         openssl-devel \
         python-devel \
         openssh-clients \
@@ -57,5 +58,3 @@ COPY ansible.cfg /home/ansible/.ansible.cfg
 CMD ["/bin/sleep", "infinity"]
 
 {{ include_footer }}
-
-USER ansible
