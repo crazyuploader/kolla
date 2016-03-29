@@ -1,0 +1,19 @@
+[DEFAULT]
+kuryr_uri = http://{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}:{{ kuryr_listen_port }}
+debug = {{ kuryr_logging_debug }}
+
+[binding]
+
+[keystone_client]
+# TODO: Add v2 identitty in Kolla keystone
+#admin_user = admin
+#admin_tenant_name = admin
+#admin_password = {{ keystone_admin_password }}
+
+#TODO: assign a token from keystone
+admin_token =
+
+auth_uri = {{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}/v2
+
+[neutron_client]
+neutron_uri = {{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ neutron_server_port }}
