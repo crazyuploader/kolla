@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba0121b8_693507d9",
+        "filename": "docker/kibana/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-29T13:05:18Z",
+      "side": 1,
+      "message": "I see you use the minus / dash sign (-) here to strip whitespaces before and after this block. I see that kolla does not follow this practice.\nhttps://github.com/openstack/kolla/blob/master/docker/neutron/neutron-dhcp-agent/Dockerfile.j2#L4-L12\nCould you recommend what is the good practice here when writing blocks in Dockerfile.j2 ?  Using minus / dash sign (-) or not ?  From the link http://jinja.pocoo.org/docs/dev/templates/#whitespace-control (search for minus in this link), I understand that the minus sign should be used to strip whitespaces when the jijna2 template is rendered.  I think a jinja2 template is \"rendered\" when the output is seen on the screen (like using \u003chead\u003e\u003c/head\u003e, \u003cdiv\u003e\u003c/div\u003e tags in the template) for HTML, XML, CSV, LaTeX files.\nBut, when the jinja2 template for a Dockerfile is rendered, the image is built.  Is the output in the stdout \"rendered\" and whitespace are stripped in stdout ?\nLet me know your thoughts!\nI want to understand how and where is a templatized Dockerfile is \"rendered\".",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 10
+      },
+      "revId": "b6dff54f6c34e54a6d3bfcfb46ba48e6ea9da30f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
