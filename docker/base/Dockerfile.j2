@@ -129,7 +129,9 @@ RUN yum install -y \
         python-jinja2 \
         python-kazoo \
         python-six \
-    && yum clean all
+    && yum clean all \
+    && rpm -e --nodeps pytz \
+    && rpm -e --nodeps setuptools
 
     {% endif %}
     {# Endif for install_type binary #}
@@ -145,7 +147,9 @@ RUN yum -y install \
         sudo \
         tar \
         which \
-    && yum clean all
+    && yum clean all \
+    && rpm -e --nodeps pytz \
+    && rpm -e --nodeps setuptools
 
     {% endif %}
     {# endif for install type is source for RPM based distros #}
