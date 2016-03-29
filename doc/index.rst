@@ -56,6 +56,7 @@ Kolla Services
    manila-guide
    swift-guide
    kibana-guide
+   kuryr-guide
 
 Developer Docs
 ==============

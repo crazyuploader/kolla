@@ -1,0 +1,14 @@
+---
+project_name: "kuryr"
+
+####################
+# Docker
+####################
+kuryr_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-kuryr"
+kuryr_tag: "{{ openstack_release }}"
+kuryr_image_full: "{{ kuryr_image }}:{{ kuryr_tag }}"
+
+####################
+# Kuryr
+####################
+kuryr_logging_debug: "{{ openstack_logging_debug }}"
