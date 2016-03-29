@@ -14,7 +14,14 @@ RUN yum -y install \
         python-devel \
         openssh-clients \
     && yum clean all \
-    && rpm -e --nodeps pytz
+    && easy_install -U setuptools \
+    && rpm -e --nodeps `rpm -qa | grep python | grep noarch` pytz
+
+# pip doesn't know how to upgrade setuptools 0.9.8 on CentOS.  The base
+# images install several python packages which are also removed here since
+# toolbox is a source-only container.  The # workaround in the following
+# bug is used here:
+#   https://github.com/pypa/pip/issues/1117
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
 
