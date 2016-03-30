@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba0121b8_9b4a3dc4",
+        "filename": "ansible/roles/etcd/tasks/bootstrap.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-30T01:01:01Z",
+      "side": 1,
+      "message": "call this kolla_etcd, etcd is too generic and may be used by other host systems.  we don\u0027t want to conflict on namespaces.",
+      "revId": "4f8f44f28f7e5a5bb48c0d68b421b481ea41918e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba0121b8_1b5bcd88",
+        "filename": "docker/etcd/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-30T01:01:01Z",
+      "side": 1,
+      "message": "etcd is available in centos in the epel repository\n\ni suspect it is available in some repository of ubuntu as well.  Copying the tarball from github is not acceptable - needs to be distro packaged please.\n\n[sdake@minime-03 ~]$ sudo yum list etcd\n[sudo] password for sdake: \nLoaded plugins: fastestmirror\nLoading mirror speeds from cached hostfile\n * base: centos-distro.cavecreek.net\n * epel: mirror.chpc.utah.edu\n * extras: ftp.osuosl.org\n * updates: centos.mirror.ndchost.com\nAvailable Packages\netcd.x86_64                          2.2.2-5.el7                          extras",
+      "revId": "4f8f44f28f7e5a5bb48c0d68b421b481ea41918e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba0121b8_3b50515e",
+        "filename": "docker/etcd/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-03-30T01:01:01Z",
+      "side": 1,
+      "message": "missing drop root",
+      "revId": "4f8f44f28f7e5a5bb48c0d68b421b481ea41918e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
