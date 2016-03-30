@@ -67,7 +67,8 @@ RUN usermod -a -G kolla keystone \
     && chmod 755 /var/www/cgi-bin/keystone/*
 
 COPY keystone_bootstrap.sh /usr/local/bin/kolla_keystone_bootstrap
+COPY keystone_bootstrap_liberty.sh /usr/local/bin/kolla_keystone_bootstrap_liberty
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
-RUN chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_keystone_bootstrap
+RUN chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_keystone_bootstrap /usr/local/bin/kolla_keystone_bootstrap_liberty
 
 {{ include_footer }}
