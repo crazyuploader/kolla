@@ -4,6 +4,8 @@ bind-address={{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']
 port={{ mariadb_port }}
 
 log-error=/var/log/kolla/mariadb/mariadb.log
+general_log=1
+general_log_file=/var/log/kolla/mariadb/mysql.log
 
 binlog_format=ROW
 default-storage-engine=innodb
