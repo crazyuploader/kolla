@@ -23,26 +23,29 @@ auth_strategy = keystone
 
 os_region_name = {{ openstack_region_name }}
 
+[cinder]
 cinder_admin_auth_url = {{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}/v2.0
 cinder_admin_tenant_name = service
 cinder_admin_username = cinder
 cinder_admin_password = {{ cinder_keystone_password }}
 
+[nova]
 nova_admin_auth_url = {{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}/v2.0
 nova_admin_tenant_name = service
 nova_admin_username = {{ nova_keystone_user }}
 nova_admin_password = {{ nova_keystone_password }}
 
-[generic]
-# This is custom opt group that is used for storing opts of share-service.
-# This one is used only when enabled using opt `enabled_share_backends`
-# from DEFAULT group.
-
+[neutron]
 neutron_url = {{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ neutron_server_port }}
 neutron_admin_auth_url = {{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}/v2.0
 neutron_admin_project_name = service
 neutron_admin_username = {{ neutron_keystone_user }}
 neutron_admin_password = {{ neutron_keystone_password }}
+
+[generic]
+# This is custom opt group that is used for storing opts of share-service.
+# This one is used only when enabled using opt `enabled_share_backends`
+# from DEFAULT group.
 
 # Set usage of Generic driver which uses Cinder as backend.
 share_driver = manila.share.drivers.generic.GenericShareDriver
