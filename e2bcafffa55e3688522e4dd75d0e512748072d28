@@ -16,6 +16,24 @@
       "revId": "e2bcafffa55e3688522e4dd75d0e512748072d28",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba0121b8_08f7faf5",
+        "filename": "docker/kibana/Dockerfile.j2",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 7888
+      },
+      "writtenOn": "2016-03-30T07:27:12Z",
+      "side": 1,
+      "message": "I disagree:\n\n- sources are added other places as well:\n  http://git.openstack.org/cgit/openstack/kolla/tree/docker/mesos/mesos-slave/Dockerfile.j2#n6\n  https://github.com/openstack/kolla/blob/master/docker/mesos/mesos-slave/Dockerfile.j2#L16\n  http://git.openstack.org/cgit/openstack/kolla/tree/docker/mesosphere/mesosphere-base/Dockerfile.j2#n12\n  in heka container packages are downloaded from github, without repository.\n\n- I think it\u0027s best practice to include only necessary things in a container and to exclude whatever is not needed. \n\n- If kibana gets an update, theres no need to rebuild all the containers it\u0027s sufficient to upgrade the kibana container. If you include the repo in base, all containers needs rebuilding since the apt-db diffs.\n\n- if sources are included in base, you should use apt_preferences to avoid conflicts whith dependencies. Which makes things complicated.",
+      "parentUuid": "ba0121b8_c6d05c56",
+      "revId": "e2bcafffa55e3688522e4dd75d0e512748072d28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
