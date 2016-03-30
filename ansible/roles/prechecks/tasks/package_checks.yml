@@ -11,3 +11,13 @@
   register: result
   changed_when: false
   failed_when: result.stdout | regex_replace('ansible (\\d+\\.\\d+\\.\\d+)', '\\1') | version_compare(ansible_version_max, '>=')
+
+# NOTE(ccesario): If this fails install linux-image-generic-lts-wily
+# package on Ubuntu 14.04
+- name: Checking 'Kernel' version in Ubuntu '14.04' system
+  command: uname -r
+  register: result
+  changed_when: false
+  failed_when: result.stdout | regex_replace('(\\d+\\.\\d+)\?', '\\1') | version_compare(ubuntu_kernel_version_min, '>=')
+  when:
+    - ansible_distribution == 'Ubuntu' and ansible_distribution_version == '14.04'
