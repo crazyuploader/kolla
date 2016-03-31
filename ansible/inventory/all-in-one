@@ -27,6 +27,12 @@ network
 [mariadb:children]
 control
 
+[iscsd:children]
+storage
+
+[tgtd:children]
+storage
+
 [rabbitmq:children]
 control
 
@@ -144,6 +150,13 @@ storage
 cinder
 
 [cinder-volume:children]
+storage
+
+# iSCSI
+[iscsd:children]
+storage
+ 
+[tgtd:children]
 storage
 
 # Manila
