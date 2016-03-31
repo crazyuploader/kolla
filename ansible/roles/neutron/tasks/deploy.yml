@@ -19,7 +19,7 @@
     - enable_nova_fake | bool
 
 - include: bootstrap.yml
-  when: inventory_hostname in groups['neutron-server']
+  when: inventory_hostname == "{{ neutron_bootstrap }}"
 
 - include: start.yml
   when: inventory_hostname in groups['compute']
