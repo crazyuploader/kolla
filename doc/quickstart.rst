@@ -224,6 +224,12 @@ be running at a time.
     service libvirt-bin stop
     update-rc.d libvirt-bin disable
 
+On Ubuntu, apparmor prevents libvirt from working.  Remove it.
+
+::
+
+   sudo apt-get remove -y apparmor
+
 Kolla deploys OpenStack using
 `Ansible <http://www.ansible.com>`__. Install Ansible from distribution
 packaging if the distro packaging has recommended version available.
