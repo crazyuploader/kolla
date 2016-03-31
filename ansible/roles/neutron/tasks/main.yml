@@ -1,2 +1,7 @@
 ---
+#TODO:(gmmaha) This set_fact change needs to be removed as soon as Kolla moves
+#to a version of ansible where delegate_to works with groups variables.
+- set_fact:
+    neutron_bootstrap: "{{ groups['neutron'][0] }}"
+
 - include: "{{ action }}.yml"
