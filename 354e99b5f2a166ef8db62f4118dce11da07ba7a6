@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "ba0121b8_37badd0a",
+        "filename": "ansible/roles/etcd/tasks/bootstrap.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-03-31T01:30:07Z",
+      "side": 1,
+      "message": "Hi Hui,\n\nThis will work in an All-In-One deploy. But, in a multi-node deploy, we need to make sure that the kolla_etcd docker volume is created _only_ on the hosts in the \"etcd\" group.  I see you\u0027ve created the \"etcd\" group to be a parent of the \"control\" group in ansible/inventory/multinode in this patch set.\n\n  [etcd:children]\n  control\n\nThis means that the kolla_etcd docker volume must be created _only_ on the controllers, and not on other hosts (network, storage, compute) in the cloud.  That is why the \"when:\" condition is needed here.\n\nComing to registering the kolla_etcd volume.  In case of nova_compute volume, the variable nova_compute_volume is registered when the volume is created  (https://github.com/openstack/kolla/blob/master/ansible/roles/nova/tasks/bootstrap_service.yml#L26)  _because_  the nova_compute volume is mounted to /var/lib/nova/ inside the container  (https://github.com/openstack/kolla/blob/master/ansible/roles/nova/tasks/bootstrap_service.yml#L47)  when \"nova_compute_volume.changed\" is true  (https://github.com/openstack/kolla/blob/master/ansible/roles/nova/tasks/bootstrap_service.yml#L51).\n\nSo, isn\u0027t an \"etcd\" bootstrap container needed to mount the kolla_etcd volume inside container after it is created ?",
+      "parentUuid": "ba0121b8_ce24b5c6",
+      "revId": "354e99b5f2a166ef8db62f4118dce11da07ba7a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba0121b8_5464d647",
         "filename": "ansible/roles/etcd/tasks/config.yml",
         "patchSetId": 4
