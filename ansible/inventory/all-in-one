@@ -1,16 +1,16 @@
 # These initial groups are the only groups required to be modified. The
 # additional groups are for more control of the environment.
 [control]
-localhost       ansible_connection=local
+192.168.80.24       ansible_connection=ssh
 
 [network]
-localhost       ansible_connection=local
+192.168.80.24       ansible_connection=ssh
 
 [compute]
-localhost       ansible_connection=local
+192.168.80.24       ansible_connection=ssh
 
 [storage]
-localhost       ansible_connection=local
+192.168.80.24       ansible_connection=ssh
 
 
 # You can explicitly specify which hosts run each project by updating the
@@ -26,6 +26,12 @@ network
 
 [mariadb:children]
 control
+
+[iscsd:children]
+storage
+
+[tgtd:children]
+storage
 
 [rabbitmq:children]
 control
