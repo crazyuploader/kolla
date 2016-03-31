@@ -257,3 +257,8 @@ ceph_cache_rule: "cache host firstn"
 #######################################
 manila_enable_dhss: "yes"
 manila_dhss: "{{ 'True' if manila_enable_dhss | bool else 'False' }}"
+
+########################################
+# delegate_to workarounds for bootstrap
+########################################
+neutron_bootstrap_server: "{{ groups['neutron-server'][0] }}"

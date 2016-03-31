@@ -16,4 +16,4 @@
       - "{{ node_config_directory }}/neutron-server/:{{ container_config_directory }}/:ro"
       - "kolla_logs:/var/log/kolla/"
   run_once: True
-  delegate_to: "{{ groups['neutron-server'][0] }}"
+  delegate_to: "{{ neutron_bootstrap_server }}"
