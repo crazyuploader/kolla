@@ -224,6 +224,13 @@ be running at a time.
     service libvirt-bin stop
     update-rc.d libvirt-bin disable
 
+On Ubuntu, apparmor will sometimes prevent libvirt from working.  If you are
+seeing the libvirt container fail, disable the libvirt profile.
+
+::
+
+   sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.libvirtd
+
 Kolla deploys OpenStack using
 `Ansible <http://www.ansible.com>`__. Install Ansible from distribution
 packaging if the distro packaging has recommended version available.
