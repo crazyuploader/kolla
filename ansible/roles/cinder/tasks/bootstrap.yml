@@ -43,6 +43,7 @@
     action: "create_volume"
     common_options: "{{ docker_common_options }}"
     name: "cinder"
+  when: "{{ enable_iscsi | bool }}"
 
 - name: Creating iscsi info volume
   kolla_docker:
