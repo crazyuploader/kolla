@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "ba0121b8_15a6b1ad",
+        "filename": "ansible/roles/etcd/tasks/bootstrap.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-03-31T02:47:15Z",
+      "side": 1,
+      "message": "Hi, Vikram, thanks for your detailed comment. However, I still do not understand why we need this \"inventory_hostname in groups[\u0027etcd\u0027]\". Because in [1], the etcd role will only be run against control nodes, which is the parent of etcd group.\n\nIn contrast, the nova role [https://github.com/openstack/kolla/blob/master/ansible/site.yml#L90] runs on a group of hosts, that is why the \"\"inventory_hostname in groups[\u0027compute\u0027]\" is necessary.\n\nPlease see the log of my output. My control group has two nodes, and the etcd role only runs on those nodes. So I think the when condition is unnecessary. Please correct me. Thanks.\n\n[1] https://review.openstack.org/#/c/298451/5/ansible/site.yml\n[2] https://github.com/openstack/kolla/blob/master/ansible/site.yml#L90\n\n-----------\nTASK: [etcd | Copying over etcd-conf.sh] ************************************** \nok: [9.2.212.54]\nok: [9.2.212.55]\n\nTASK: [etcd | Creating etcd volume] ******************************************* \nok: [9.2.212.54]\nok: [9.2.212.55]\n\nTASK: [etcd | Starting etcd container] **************************************** \nok: [9.2.212.54]\nok: [9.2.212.55]",
+      "parentUuid": "ba0121b8_37badd0a",
+      "revId": "354e99b5f2a166ef8db62f4118dce11da07ba7a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba0121b8_5464d647",
         "filename": "ansible/roles/etcd/tasks/config.yml",
         "patchSetId": 4
