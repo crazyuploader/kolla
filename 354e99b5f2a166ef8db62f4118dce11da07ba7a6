@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "ba0121b8_4c7fcadf",
+        "filename": "ansible/roles/etcd/tasks/bootstrap.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-04-01T02:43:19Z",
+      "side": 1,
+      "message": "Hi, Vikram, regarding the kolla_etcd volume, there is no such etcd bootstrap container. The volume mounted to the container is usable in the container. In the nova-compute case, the extend_start.sh of nova-compute needs to chown of the mount volume [1]. That\u0027s why register is necessary for nova-compute. Is my understanding correct? Thanks. -Hui\n\n[1] https://github.com/openstack/kolla/blob/master/docker/nova/nova-compute/extend_start.sh#L6",
+      "parentUuid": "ba0121b8_37badd0a",
+      "revId": "354e99b5f2a166ef8db62f4118dce11da07ba7a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba0121b8_5464d647",
         "filename": "ansible/roles/etcd/tasks/config.yml",
         "patchSetId": 4
