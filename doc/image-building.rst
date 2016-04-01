@@ -137,6 +137,18 @@ Then build RHEL containers:
     build -b rhel -i ./rhel-include
 
 
+Custom Repos
+------------
+
+The build method allows you to build your containers from custom repos.
+The repos are accepted as a list and can be in the form of .repo, .rpm,
+or a url.
+
+Add to /etc/kolla/kolla-build.conf:
+::
+
+   rpm_setup_config = http://trunk.rdoproject.org/centos7/currrent/delorean.repo,http://trunk.rdoproject.org/centos7/delorean-deps.repo
+
 
 Plugin Functionality
 --------------------
