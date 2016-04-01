@@ -87,6 +87,24 @@
       "revId": "584690a9f26cbc0253f1feddd91c70a905993223",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba0121b8_5cd3fbd4",
+        "filename": "docker/nova/nova-libvirt/extend_start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-01T01:06:47Z",
+      "side": 1,
+      "message": "Hi Jeffrey, Hui, Serguei,\n\nThe permission issue is not with nova_libvirt and cron.\n\nnova_libvirt and cron work fine.\n\n  $ docker exec nova_libvirt cat /var/log/kolla/libvirt/libvirtd.log\n\n  $ docker exec cron cat /var/log/kolla/libvirt/libvirtd.log\n\nThe permission issue is with heka.\n\nThis does not work as libvirtd.log needs \"root\" access in heka container.\n\n  $ docker exec heka cat /var/log/kolla/libvirt/libvirtd.log\n\nHence, this must be done to access libvirtd.log in heka.\n\n  $ docker exec -u root heka cat /var/log/kolla/libvirt/libvirtd.log\n\nSo, this patch set fixes the permission issue to access libvirtd.log in heka so that the following works, and it consistent with nova_libvirt and cron.\n\n  $ docker exec heka cat /var/log/kolla/libvirt/libvirtd.log",
+      "parentUuid": "ba0121b8_dc1f1259",
+      "revId": "584690a9f26cbc0253f1feddd91c70a905993223",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
