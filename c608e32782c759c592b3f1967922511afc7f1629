@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "ba0121b8_9de74aab",
+        "filename": "docker/consul/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-01T06:09:32Z",
+      "side": 1,
+      "message": "Agreed. Just for consistency.",
+      "range": {
+        "startLine": 12,
+        "startChar": 47,
+        "endLine": 12,
+        "endChar": 52
+      },
+      "revId": "c608e32782c759c592b3f1967922511afc7f1629",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba0121b8_46972c90",
         "filename": "docker/consul/Dockerfile.j2",
         "patchSetId": 3
@@ -36,6 +59,29 @@
       "writtenOn": "2016-03-30T01:13:00Z",
       "side": 1,
       "message": "I do not like this method of installation.  can\u0027t you find a repository somewhere that contains the consul bits?  The userspace is not guaranteed to be the same between ubuntu and centos.",
+      "revId": "c608e32782c759c592b3f1967922511afc7f1629",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba0121b8_1d2fbaa1",
+        "filename": "docker/consul/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-01T06:09:32Z",
+      "side": 1,
+      "message": "Yes, this approach is not followed anywhere in kolla.\n\nI see hashicorp has posted the SHA256 checksum for consul_0.6.3_linux_amd64.zip in https://releases.hashicorp.com/consul/0.6.3/consul_0.6.3_SHA256SUMS.\n\nPlease use the following way to get the the SHA256 checksum needed:\n\n  $ curl -s https://releases.hashicorp.com/consul/0.6.3/consul_0.6.3_SHA256SUMS | grep consul_0.6.3_linux_amd64.zip | awk \u0027{print $1}\u0027\n\nThe output of the above command is:\n\n  b0532c61fec4a4f6d130c893fd8954ec007a6ad93effbe283a39224ed237e250",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 82
+      },
       "revId": "c608e32782c759c592b3f1967922511afc7f1629",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
