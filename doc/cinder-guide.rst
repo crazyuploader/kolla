@@ -75,3 +75,29 @@ Check the console log added the disk:
 A /dev/vdb should appear in the console log, at least when booting cirros.
 If the disk stays in the available state, something went wrong during the
 iSCSI mounting of the volume to the guest VM.
+
+Cinder LVM2 backend with iSCSI
+------------------------------
+Now Kolla supports LVM2 as cinder backend. It is accomplished by introducing
+two new containers (tgtd and iscsid). tgtd container serves as a bridge between
+cinder_volume process and a server hosting Logical Volume Groups used by Cinder.
+iscsid container serves as a bridge between nova compute process and the server
+hosting Logical Volume Group (LVG).
+
+Below is the configuration required in cinder.conf to enable LVM2 support.
+
+::
+
+    [DEFAULT]
+    enabled_backends = {local-lvm-name}
+    volume_name_template=volume-%s
+
+    [{local-lvm-name}]
+    lvm_type = default
+    volume_group = {lvg name}
+    volume_driver = cinder.volume.drivers.lvm.LVMVolumeDriver
+    volume_backend_name = {local-lvm-name}
+    iscsi_helper=tgtadm
+    iscsi_ip_address={management ip address of server hosting LVG}
+    iscsi_protocol=iscsi
+::
