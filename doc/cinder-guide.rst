@@ -75,3 +75,46 @@ Check the console log added the disk:
 A /dev/vdb should appear in the console log, at least when booting cirros.
 If the disk stays in the available state, something went wrong during the
 iSCSI mounting of the volume to the guest VM.
+
+Cinder LVM2 backend with iSCSI
+------------------------------
+As of Newton-1 milestone, Kolla supports LVM2 as cinder backend. It is
+accomplished by introducing two new containers tgtd and iscsid.
+tgtd container serves as a bridge between cinder-volume process and a server
+hosting Logical Volume Groups (LVG). iscsid container serves as a bridge
+between nova-compute process and the server hosting LVG.
+
+If you want to use LVM2/iSCSI as cinder backend, in addition to creating a
+volume group, the following configuration is required in cinder.conf.
+
+- local_lvm_name is a name chosen by a user for a spefic LVM2 backend, multiple
+LVM2 backend can be confiugred and each should have a unique name.
+
+- lvg_name is a name Logical Volume Group created for cinder to store volumes.
+
+- management_ip_address_of_server_hosting_LVG is IP address of an interface
+where cinder process is bound to. (Do not use VIP address here, LVG does not
+move from server to server as VIP address does in case of a server failure).
+
+There are two methods to apply new configuration to cinder:
+ 1 - New deployments: create cinder.conf and place it at /etc/kolla/config 
+     folder, then add below configuration lines and run kolla deloyment.
+ 2 - Existing cinder deployments: modify cinder.conf located at
+     /etc/kolla/config by adding below configuration lines and run kolla
+     reconfigure.
+
+::
+
+    [DEFAULT]
+    enabled_backends = {local_lvm_name}
+    volume_name_template=volume-%s
+
+    [{local_lvm_name}]
+    lvm_type = default
+    volume_group = {lvg_name}
+    volume_driver = cinder.volume.drivers.lvm.LVMVolumeDriver
+    volume_backend_name = {local_lvm_name}
+    iscsi_helper=tgtadm
+    iscsi_ip_address={management_ip_address_of_server_hosting_LVG}
+    iscsi_protocol=iscsi
+::
