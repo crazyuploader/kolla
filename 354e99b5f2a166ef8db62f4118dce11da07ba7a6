@@ -127,6 +127,42 @@
     },
     {
       "key": {
+        "uuid": "ba0121b8_7854d620",
+        "filename": "ansible/roles/etcd/tasks/bootstrap.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-02T01:56:13Z",
+      "side": 1,
+      "message": "Hi Hui,\n\nYes, https://github.com/openstack/kolla/blob/master/docker/nova/nova-compute/extend_start.sh is run when the nova bootstrap container (bootstrap_nova_compute) is started.  More importantly, bootstrapping a container mounts all the required volumes.\n\nhttps://github.com/openstack/kolla/blob/master/ansible/roles/nova/tasks/bootstrap_service.yml#L45-L47\n\nIn nova-compute\u0027s case, the chown is done for /var/lib/nova/ in https://github.com/openstack/kolla/blob/master/docker/nova/nova-compute/extend_start.sh#L6  to make sure that the user \"nova\" is the owner of  /var/lib/nova/  inside the container.\n\n  $ docker exec nova_libvirt ls -l /var/lib/nova\n  total 4\n  drwxr-xr-x 5 nova nova 4096 Mar 24 23:36 instances\n\nSo, if an etcd bootstrap container is not needed, and if you see all the volumes mounted properly with \"etcd\" user as the owner, then, yes, an etcd bootstrap container is not needed as there is nothing to bootstrap.",
+      "parentUuid": "ba0121b8_4c7fcadf",
+      "revId": "354e99b5f2a166ef8db62f4118dce11da07ba7a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba0121b8_d8c5220b",
+        "filename": "ansible/roles/etcd/tasks/bootstrap.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-02T01:56:13Z",
+      "side": 1,
+      "message": "Thanks for the reply Hui.\n\nAre 9.2.212.54 and 9.2.212.55 the control nodes ?\n\nI see mariadb and memcached also run on single host in https://github.com/openstack/kolla/blob/master/ansible/site.yml, and do have the \"when:\" condition to check if inventory_hostname is in the right group when starting the container.\n\nmemcached:\nhttps://github.com/openstack/kolla/blob/master/ansible/site.yml#L41\nhttps://github.com/openstack/kolla/blob/master/ansible/roles/memcached/tasks/start.yml#L9\n\nmariadb:\nhttps://github.com/openstack/kolla/blob/master/ansible/site.yml#L47\nhttps://github.com/openstack/kolla/blob/master/ansible/roles/mariadb/tasks/start.yml#L14\n\nThat is why asked.  But, your output shows that the \"when:\" condition is not needed as the etcd container was started just on the control nodes.",
+      "parentUuid": "ba0121b8_15a6b1ad",
+      "revId": "354e99b5f2a166ef8db62f4118dce11da07ba7a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba0121b8_5464d647",
         "filename": "ansible/roles/etcd/tasks/config.yml",
         "patchSetId": 4
