@@ -151,8 +151,8 @@ _BASE_OPTS = [
 SOURCES = {
     'openstack-base': {
         'type': 'url',
-        'location': ('https://github.com/openstack/requirements/tarball/'
-                     'master')},
+        'location': ('https://github.com/openstack/requirements/archive/'
+                     'stable/mitaka.zip')},
     'aodh-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/aodh/'
@@ -180,19 +180,19 @@ SOURCES = {
     'heat-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/heat/'
-                     'heat-6.0.0.0rc1.tar.gz')},
+                     'heat-6.0.0.0rc3.tar.gz')},
     'horizon': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/horizon/'
-                     'horizon-9.0.0.0rc1.tar.gz')},
+                     'horizon-9.0.0.0rc2.tar.gz')},
     'ironic-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/ironic/'
-                     'ironic-5.0.0.tar.gz')},
+                     'ironic-5.1.0.tar.gz')},
     'keystone': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/keystone/'
-                     'keystone-9.0.0.0rc1.tar.gz')},
+                     'keystone-9.0.0.0rc2.tar.gz')},
     'magnum-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/magnum/'
@@ -204,19 +204,19 @@ SOURCES = {
     'mistral-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/mistral/'
-                     'mistral-2.0.0.0rc1.tar.gz')},
+                     'mistral-2.0.0.0rc2.tar.gz')},
     'murano-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/murano/'
-                     'murano-2.0.0.0b3.tar.gz')},
+                     'murano-2.0.0.0rc3.tar.gz')},
     'neutron-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/neutron/'
-                     'neutron-8.0.0.0rc1.tar.gz')},
+                     'neutron-8.0.0.0rc3.tar.gz')},
     'nova-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/nova/'
-                     'nova-13.0.0.0rc1.tar.gz')},
+                     'nova-13.0.0.0rc3.tar.gz')},
     'nova-spicehtml5proxy': {
         'type': 'url',
         'location': ('http://github.com/SPICE/spice-html5/tarball/'
@@ -228,7 +228,7 @@ SOURCES = {
     'swift-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/swift/'
-                     'swift-2.6.0.tar.gz')},
+                     'swift-2.7.0.tar.gz')},
     'tempest': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/tempest/'
@@ -236,11 +236,11 @@ SOURCES = {
     'trove-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/trove/'
-                     'trove-5.0.0.0rc1.tar.gz')},
+                     'trove-5.0.0.0rc2.tar.gz')},
     'zaqar': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/zaqar/'
-                     'zaqar-2.0.0.0rc1.tar.gz')}
+                     'zaqar-2.0.0.0rc2.tar.gz')}
 
 }
 
