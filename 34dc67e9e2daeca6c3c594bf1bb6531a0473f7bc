@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba0121b8_b0a67e51",
+        "filename": "ansible/roles/magnum/templates/magnum.conf.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-04-02T15:10:31Z",
+      "side": 1,
+      "message": "auth_url need point to the v3 version. Because the magnum code use this url directly and doesn\u0027t detect the version like the keystone middleware.\n\nauth_url \u003d { admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}/v3",
+      "revId": "34dc67e9e2daeca6c3c594bf1bb6531a0473f7bc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba0121b8_90241ac7",
+        "filename": "ansible/roles/magnum/templates/magnum.conf.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-04-02T15:10:31Z",
+      "side": 1,
+      "message": "the magnum use the domain_id and amdin_id only, rather than the domain_name and admin_name. So more work is needed.\n\n1. create a magnum domain and admin user in the magnum domain.\n   this can be done in the extend_start.sh shell, in the bootstrap stage\n2. get the domain_id and admin user id from the keystone. Then put them here.\n   this must done before/at the beginning of the config.yml. But we can no such a module or script to do this now. :(. The best solution should be that the magnum can use the domain_name and user_name instead like heat.",
+      "revId": "34dc67e9e2daeca6c3c594bf1bb6531a0473f7bc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
