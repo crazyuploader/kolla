@@ -13,3 +13,11 @@ modprobe ip_vs
 if [ -f /run/keepalived.pid ]; then
     rm /run/keepalived.pid
 fi
+
+# Create log directory, with appropriate permissions
+if [[ ! -d "/var/log/kolla/keepalived" ]]; then
+    mkdir -p /var/log/kolla/keepalived
+fi
+if [[ $(stat -c %a /var/log/kolla/keepalived) != "755" ]]; then
+    chmod 755 /var/log/kolla/keepalived
+fi
