@@ -1,5 +1,14 @@
 #!/bin/bash
 
+# Create log directory, with appropriate permissions
+if [[ ! -d "/var/log/kolla/haproxy" ]]; then
+    mkdir -p /var/log/kolla/haproxy
+fi
+if [[ $(stat -c %a /var/log/kolla/haproxy) != "755" ]]; then
+    chmod 755 /var/log/kolla/haproxy
+fi
+
+
 # We are intentionally not using exec so we can reload the haproxy config later
 echo "Running command: '${CMD}'"
 $CMD
