@@ -6,6 +6,7 @@ MAINTAINER {{ maintainer }}
 RUN yum -y install \
         hostname \
         https://github.com/rabbitmq/rabbitmq-server/releases/download/rabbitmq_v3_5_7/rabbitmq-server-3.5.7-1.noarch.rpm \
+        strace \
     && yum clean all
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
@@ -36,4 +37,4 @@ RUN chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/rabbitmq_get_gosp
 
 {{ include_footer }}
 
-USER rabbitmq
+#USER rabbitmq
