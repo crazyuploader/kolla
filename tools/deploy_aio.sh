@@ -46,6 +46,19 @@ function check_failure {
         docker logs --tail all ${failed}
     done
 
+    if [[ -x "$(command -v journalctl)" ]]; then
+        journalctl --no-pager -u docker.service
+    else
+        cat /var/log/upstart/docker.log
+    fi
+
+    nova service-list
+    neutron agent-list
+
+    nova list
+    nova list | awk '/4/ {print $2}' | xargs -n1 nova show
+
+    docker run -it kollaglue/centos-binary-rabbitmq:2.0.0 yum list installed | grep erlang
     copy_logs
 }
 
