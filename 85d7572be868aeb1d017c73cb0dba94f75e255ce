@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a061dce_62c7ec12",
+        "filename": "ansible/roles/kuryr/templates/kuryr.conf.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-04-04T18:55:08Z",
+      "side": 1,
+      "message": "Vikram, I comment out this because currently kuryr lacks support for v3 [1], while\nas Steven said kolla will not support v2 in the master or future..\n\n[1] https://bugs.launchpad.net/kuryr/+bug/1563011",
+      "parentUuid": "ba0121b8_733997d8",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 47
+      },
+      "revId": "85d7572be868aeb1d017c73cb0dba94f75e255ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba0121b8_13801b46",
         "filename": "ansible/roles/kuryr/templates/kuryr.conf.j2",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2016-04-02T02:17:06Z",
       "side": 1,
       "message": "keystone_admin_token  was removed in Mitaka.  Doesn\u0027t kuryr.conf have a [keystone_authtoken] section ?\n\nhttps://github.com/openstack/kolla/blob/master/ansible/roles/nova/templates/nova.conf.j2#L131-L139",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "85d7572be868aeb1d017c73cb0dba94f75e255ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_224fb4be",
+        "filename": "ansible/roles/kuryr/templates/kuryr.conf.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-04-04T18:55:08Z",
+      "side": 1,
+      "message": "As you see in [1][2], kolla only supports v2 and token authentication.\nSo I test kuryr with kolla master branch, it works only with token. - Hui\n\n[1] https://github.com/openstack/kuryr/blob/e3611f7363dcacd926e047520b8a75ae9357ab10/kuryr/utils.py#L37\n[2] https://github.com/openstack/kuryr/blob/e3611f7363dcacd926e047520b8a75ae9357ab10/kuryr/utils.py#L46",
+      "parentUuid": "ba0121b8_13801b46",
       "range": {
         "startLine": 14,
         "startChar": 0,
