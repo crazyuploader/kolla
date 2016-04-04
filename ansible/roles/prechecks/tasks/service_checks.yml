@@ -34,3 +34,9 @@
        or inventory_hostname in groups['neutron-l3-agent']
        or inventory_hostname in groups['neutron-metadata-agent'])
     - ansible_distribution == 'Ubuntu' and ansible_distribution_version == '14.04'
+
+- name: Checking the SELINUX status not Enforcing
+  command: getenforce
+  register: result
+  changed_when: false
+  failed_when: result.stdout == "Enforcing"
