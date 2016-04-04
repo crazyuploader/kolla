@@ -34,6 +34,24 @@
       "revId": "cf4781f73754056d001a2757d22d156883fdf4bc",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba0121b8_77720eaf",
+        "filename": "kolla/common/config.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-04T02:09:48Z",
+      "side": 1,
+      "message": "I think we should _not_ refer them as \"groups\".  \"Groups\" are in the Ansible inventory file (like [control], [network], [compute], [storage]).\n\n\nThese are \"kolla build profiles\".\n\n\n  $ sudo kolla-build --help\n      --profile PROFILE, -p PROFILE, --kolla-build-profile PROFILE\n                        Build a pre-defined set of images, see [profiles]\n                        section in config. The default profiles are: infra,\n                        main, aux, default, gate, mesos\n\n\nI don\u0027t see any issue with iscsi being in the \"main\" build profile here as iscsi needs cinder and nova.",
+      "parentUuid": "ba0121b8_24a35051",
+      "revId": "cf4781f73754056d001a2757d22d156883fdf4bc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
