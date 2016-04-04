@@ -40,3 +40,11 @@
   register: result
   changed_when: false
   failed_when: result.stdout | regex_replace('(.*nova_ssh_key.*)', '') | search(":")
+
+- name: Checking the SELINUX status not Enforcing
+  command: getenforce
+  register: result
+  changed_when: false
+  failed_when: result.stdout == "Enforcing"
+  when:
+    - ansible_os_family == 'RedHat'
