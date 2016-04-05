@@ -5,6 +5,8 @@
 # valid json that can be parsed with information about if the task has failed
 # and if anything changed.
 
+set -o xtrace
+
 USERNAME=$1
 PASSWORD=$2
 PROJECT=$3
