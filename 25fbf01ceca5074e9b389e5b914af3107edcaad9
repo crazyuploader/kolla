@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9a061dce_f1471e75",
+        "filename": "ansible/roles/etcd/templates/etcd-env.sh.j2",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-04-05T14:01:54Z",
+      "side": 1,
+      "message": "etcd does not have a configuration file; instead it uses environment variables [1].\nI think there are two ways to set environment varialbes for the etcd in the container. (1) one is the way using a script (2) the other is to set these variables in the kolla_docker module.\n\nI choose one because it creates this configuration script that can be used for debugging. What do you think?\n\n[1] https://github.com/coreos/etcd/blob/master/Documentation/configuration.md",
+      "parentUuid": "9a061dce_0ed1db57",
+      "revId": "25fbf01ceca5074e9b389e5b914af3107edcaad9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a061dce_eed3c75d",
         "filename": "docker/etcd/extend_start.sh",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2016-04-05T10:53:09Z",
       "side": 1,
       "message": "What about checking and chowning /var/lib/etcd? I think it should be done here. And I don\u0027t see any place in this patchset where you do this.",
+      "revId": "25fbf01ceca5074e9b389e5b914af3107edcaad9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_5427d811",
+        "filename": "docker/etcd/extend_start.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-04-05T14:01:54Z",
+      "side": 1,
+      "message": "If you see my previous reply to Vikram, the permission of /var/lib/etcd has already been properly set when creating the volume. This is because if installed from yum binary, yum will chown to etcd. If installed from source, [1] set the permission.\nTherefore, there is no need to chown /var/lib/etcd.\n\n[1] https://review.openstack.org/#/c/298451/8/docker/etcd/Dockerfile.j2",
+      "parentUuid": "9a061dce_eed3c75d",
       "revId": "25fbf01ceca5074e9b389e5b914af3107edcaad9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
