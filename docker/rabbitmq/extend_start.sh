@@ -15,3 +15,7 @@ fi
 if [[ $(stat -c %a /var/log/kolla/rabbitmq) != "755" ]]; then
     chmod 755 /var/log/kolla/rabbitmq
 fi
+
+if [[ ! -h "/var/log" ]]; then
+    ln -s /var/lib/kolla/heka/log /dev/log
+fi
