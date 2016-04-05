@@ -221,7 +221,7 @@ RUN apt-get install -y --no-install-recommends \
 ADD openstack-base-archive /openstack-base-source
 RUN ln -s openstack-base-source/* /requirements \
     && mkdir -p /var/lib/kolla \
-    && curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
+    && curl --silent --show-error https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
     && python get-pip.py \
     && rm get-pip.py \
     && pip --no-cache-dir install -U virtualenv \
