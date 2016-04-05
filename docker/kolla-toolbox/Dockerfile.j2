@@ -32,7 +32,7 @@ RUN apt-get -y --no-install-recommends install \
 
 {% endif %}
 
-RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
+RUN curl --silent --show-error https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
     && python get-pip.py \
     && rm get-pip.py \
     && pip --no-cache-dir install \
