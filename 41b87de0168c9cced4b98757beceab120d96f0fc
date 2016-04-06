@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a061dce_ca73187f",
+        "filename": "ansible/roles/nova/templates/qemu.conf.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-04-06T08:06:59Z",
+      "side": 1,
+      "message": "the root cause that need change the group user?",
+      "revId": "41b87de0168c9cced4b98757beceab120d96f0fc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_6a5c8ced",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-04-06T08:06:59Z",
+      "side": 1,
+      "message": "shouldn\u0027t we add some switch for this? Or just use this in\ndefault?\n\nbtw, why not use\n\n    \u0026\u0026 yum -y install \\\n           epel-release \\\n           yum-plugin-priorities \\\n           ...\n\nwe use this pattern in every where.",
+      "revId": "41b87de0168c9cced4b98757beceab120d96f0fc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_aa6ea493",
+        "filename": "docker/nova/nova-api/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-04-06T08:06:59Z",
+      "side": 1,
+      "message": "no this is not need.\nwhen launch container, the named volume will mount at\n/var/lib/nova . it is meanless to change the owner here.",
+      "revId": "41b87de0168c9cced4b98757beceab120d96f0fc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
