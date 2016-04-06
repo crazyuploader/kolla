@@ -7,6 +7,7 @@ When an OpenStack cloud is deployed, each services' REST API is presented
 as a series of endpoints.  These endpoints are the admin URL, the internal
 URL, and the external URL.
 
+
 Kolla offers two options for assigning these endpoints to network addresses.
 These are combined and separate.  For the combined option, all three
 endpoints share the same IP address.  For the separate option, the external
