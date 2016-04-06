@@ -96,6 +96,13 @@ write_configs
 # Create dummy interface for neutron
 ip l a fake_interface type dummy
 
+# FIXME(jeffrey4l): this is a wordround fix for the rabbitmq failed when deploy
+# on CentOS in the CI gate. the ideal fix should set the hostname in
+# setup_gate.sh script. But it do not work as expect with unknown reason
+if [[ -x "$(command -v hostnamectl)" ]]; then
+    hostnamectl set-hostname node1
+fi
+
 # Actually do the deployment
 tools/kolla-ansible -vvv deploy
 tools/kolla-ansible -vvv post-deploy
