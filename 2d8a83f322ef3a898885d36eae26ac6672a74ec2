@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9a061dce_688abd1c",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-04-06T14:55:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a061dce_48f099fe",
+      "revId": "2d8a83f322ef3a898885d36eae26ac6672a74ec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a061dce_a8f17503",
         "filename": "docker/base/Dockerfile.j2",
         "patchSetId": 5
@@ -30,6 +48,41 @@
       "writtenOn": "2016-04-06T14:44:10Z",
       "side": 1,
       "message": "This is not necessary if you copy the repos files to the image like you did. Chose one of the method of installing the repos.",
+      "revId": "2d8a83f322ef3a898885d36eae26ac6672a74ec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_48c1b953",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-04-06T14:55:12Z",
+      "side": 1,
+      "message": "I highly prefer this method as it ensures the repo files are kept up to date with changing centos.  Unfortunately OracleLinux doesn\u0027t offer a mechanism to do such a thing, so copy has to be used for oraclelinux.",
+      "parentUuid": "9a061dce_a8f17503",
+      "revId": "2d8a83f322ef3a898885d36eae26ac6672a74ec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_682d9dfd",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-04-06T14:55:12Z",
+      "side": 1,
+      "message": "@mandre this copy is to handle the fact that oracle linux doesn\u0027t hve these packages.",
       "revId": "2d8a83f322ef3a898885d36eae26ac6672a74ec2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "9a061dce_c853096a",
+        "filename": "docker/base/versionlock.list",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-04-06T14:55:12Z",
+      "side": 1,
+      "message": "the code was there so I adapted to it.  i think pinning ceph does make sense.\n\nQemu less so because we don\u0027t really care which version of qemu is in use as long as it is the latest I suspect.\n\nThat said a followon patch could address pinning more specifically for centos.",
+      "parentUuid": "9a061dce_88f631f7",
+      "revId": "2d8a83f322ef3a898885d36eae26ac6672a74ec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a061dce_c8dca975",
         "filename": "docker/nova/nova-compute/extend_start.sh",
         "patchSetId": 5
@@ -70,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "9a061dce_a86b35f0",
+        "filename": "docker/nova/nova-compute/extend_start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-04-06T14:55:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a061dce_c8dca975",
+      "revId": "2d8a83f322ef3a898885d36eae26ac6672a74ec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a061dce_e8dfed66",
         "filename": "docker/nova/nova-compute/nova_compute_sudoers",
         "patchSetId": 5
@@ -81,6 +170,24 @@
       "writtenOn": "2016-04-06T14:44:10Z",
       "side": 1,
       "message": "I am not sure you can extend the list of commands like you did. You man have to add them to the above line.",
+      "revId": "2d8a83f322ef3a898885d36eae26ac6672a74ec2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_f36a3eb2",
+        "filename": "docker/nova/nova-compute/nova_compute_sudoers",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-04-06T14:55:12Z",
+      "side": 1,
+      "message": "a sudoers file may have multiple entries.  I\u0027m not sure why our codebase puts all these on one line, but for example:\nhttps://github.com/openstack/kolla/blob/master/docker/heka/heka_sudoers\n\nthe man pages indicates this is a-ok.",
+      "parentUuid": "9a061dce_e8dfed66",
       "revId": "2d8a83f322ef3a898885d36eae26ac6672a74ec2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
