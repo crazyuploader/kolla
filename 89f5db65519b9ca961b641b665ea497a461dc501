@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a061dce_6a639042",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-07T14:56:51Z",
+      "side": 1,
+      "message": "Since enable_iscsi is enabled, this patch set is trying to start the iscsid container in gate, and failing as the  \"kollaglue/centos-binary-iscsid:2.0.0\"  image does not exist in gate.\n\n\nhttp://logs.openstack.org/04/300004/14/check/gate-kolla-dsvm-deploy-centos-binary/bcab9b4/console.html#_2016-04-07_13_06_19_498\n\n\nSo, I think this patch set should either build the iscsid image in gate, or disable iscsi here so that this patch set passes in gate.",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 19
+      },
+      "revId": "89f5db65519b9ca961b641b665ea497a461dc501",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
