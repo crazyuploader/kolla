@@ -25,7 +25,9 @@ COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN usermod -a -G kolla heka \
     && chmod 440 /etc/sudoers.d/heka_sudoers \
     && chmod 755 /usr/local/bin/kolla_extend_start \
-    && chown -R heka: /usr/share/heka
+    && chown -R heka: /usr/share/heka \
+    && mkdir /etc/heka \
+    && chown -R heka: /etc/heka
 
 {{ include_footer }}
 
