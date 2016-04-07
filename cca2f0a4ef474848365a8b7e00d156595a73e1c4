@@ -16,6 +16,47 @@
       "revId": "cca2f0a4ef474848365a8b7e00d156595a73e1c4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_7deb41dc",
+        "filename": "tools/cleanup-host",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-07T21:37:09Z",
+      "side": 1,
+      "message": "I tested this patch set, and I like that is deletes everything is /etc/kolla/ _except_ passwords.yml, globals.yml and the config directory.\n\n\nI think this script should not delete passwords.yml, globals.yml and the config directory in /etc/kolla/ because these are created by the operator (see below) and the operator should not have to backup / restore / recreate them before each re-deploy.\n\n\n  1. /etc/kolla/passwords.yml is filled when the operator runs kolla-genpwd.\n  2. /etc/kolla/globals.yml is filled by the operator by hand.\n  3. /etc/kolla/config/ contains customized / non-default config files added by the operator.\n\n\nIf this script deletes the above files, the operator needs to redo / recreate them before each re-deploy.",
+      "parentUuid": "9a061dce_5e6638ed",
+      "revId": "cca2f0a4ef474848365a8b7e00d156595a73e1c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_3d2389be",
+        "filename": "tools/cleanup-host",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-07T21:37:09Z",
+      "side": 1,
+      "message": "Can you use $FOLDER_PATH here as well so that, in case the user needs to change FOLDER_PATH, he/she has to change just one line (line 37 above).",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "cca2f0a4ef474848365a8b7e00d156595a73e1c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
