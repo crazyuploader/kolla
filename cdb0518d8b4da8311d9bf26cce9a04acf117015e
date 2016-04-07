@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a061dce_e827c4b3",
+        "filename": "tools/deploy_aio.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-07T08:34:16Z",
+      "side": 1,
+      "message": "Are you sure that erl_crash.dump will exist in /var/lib/docker/volumes/rabbitmq/_data/ ?\n\nhttps://www.rabbitmq.com/troubleshooting.html  says  \"erl_crash.dump is created in the directory where the server was started\".\n\nI see rabbitmq-server is started in /usr/sbin/ inside the rabbitmq container.\n\n\n  $ docker exec rabbitmq ls -lrt /usr/sbin/rabbitmq-server\n  lrwxrwxrwx 1 root root 43 Jan 19 14:48 /usr/sbin/rabbitmq-server -\u003e ../lib/rabbitmq/bin/rabbitmq-script-wrapper\n\n\nwhich is symlinked to:\n\n\n  $ docker exec rabbitmq ls -lrt /usr/lib/rabbitmq/bin/rabbitmq-script-wrapper\n  -rwxr-xr-x 1 root root 1568 Jan 18 14:05 /usr/lib/rabbitmq/bin/rabbitmq-script-wrapper\n\n\nBut, /usr/sbin/ and /usr/lib/ cannot be accessed inside the rabbitmq container as the container crashes and does not even start.\n\n\nI see and /usr/sbin/  and  /usr/lib/  in the rabbitmq container are not mounted on the host.  Hence, does it make sense to mount kolla_logs to /usr/ inside the rabbitmq container when the rabbitmq container starts, so that erl_crash.dump (that exists in the directory where the server was started) can be accessed on the host at /var/lib/docker/volumes/kolla_logs/_data/rabbitmq/ after the container crashes and exits, and then, /var/lib/docker/volumes/rabbitmq/_data/erl_crash.dump can be copied into /tmp/logs/kolla/ ?\n\n\nhttps://github.com/openstack/kolla/blob/master/ansible/roles/rabbitmq/tasks/start.yml#L9-L11\n\n\n  - \"kolla_logs:/usr/\"",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 64
+      },
+      "revId": "cdb0518d8b4da8311d9bf26cce9a04acf117015e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
