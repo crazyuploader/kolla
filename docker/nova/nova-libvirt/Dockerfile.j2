@@ -1,7 +1,8 @@
-FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+FROM {{ namespace }}/{{ image_prefix }}nova-base:{{ tag }}
 MAINTAINER {{ maintainer }}
 
-{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+{% if install_type == 'binary' %}
+    {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
 
 RUN yum -y install \
         libvirt-daemon \
@@ -13,7 +14,7 @@ RUN yum -y install \
         ceph-common \
     && yum clean all
 
-{% elif base_distro in ['ubuntu', 'debian'] %}
+    {% elif base_distro in ['ubuntu', 'debian'] %}
 
 RUN apt-get install -y --no-install-recommends \
         ceph-common \
@@ -29,6 +30,17 @@ RUN apt-get install -y --no-install-recommends \
     && rm /etc/libvirt/qemu/networks/default.xml /etc/libvirt/qemu/networks/autostart/default.xml \
     && sed -i 's|.*stdio_handler.*|stdio_handler = "file"|' /etc/libvirt/qemu.conf
 
+    {% endif %}
+{% elif install_type == 'source' %}
+    {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN usermod -a -G nova qemu
+
+    {% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN usermod -a -G libvirtd nova
+
+    {% endif %}
 {% endif %}
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
