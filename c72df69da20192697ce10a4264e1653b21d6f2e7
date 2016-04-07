@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a061dce_4a0d0de7",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-07T05:54:15Z",
+      "side": 1,
+      "message": "Won\u0027t this cause permission issue ?  Won\u0027t curlrc work if it is copied to a location like  /usr/local/bin/  or  /etc/  which are used to copy other files (set_configs.py, start.sh, sudoers) in this Dockerfile (in lines 184, 185 and 186) ?\n\n\nAlso, will curlrc work when curl is used by non-root (rabbitmq for example) in a Dockerfile ?\n\n\nhttps://github.com/openstack/kolla/blob/master/docker/rabbitmq/Dockerfile.j2#L23",
+      "range": {
+        "startLine": 187,
+        "startChar": 13,
+        "endLine": 187,
+        "endChar": 17
+      },
+      "revId": "c72df69da20192697ce10a4264e1653b21d6f2e7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_aafe69ab",
+        "filename": "docker/base/curlrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-07T05:54:15Z",
+      "side": 1,
+      "message": "Where do these variables url_effective, http_code, time_total and size_download come from ?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 108
+      },
+      "revId": "c72df69da20192697ce10a4264e1653b21d6f2e7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
