@@ -32,3 +32,16 @@ sudo cp /etc/fstab /etc/fstab_backup
 
 echo "Removing ceph references from fstab..."
 sudo sed -i '/\/var\/lib\/ceph\/osd\//d' /etc/fstab
+
+echo "Getting folders name..."
+FOLDER_PATH="/etc/kolla/"
+for file in /etc/kolla/*; do
+    if [ "$file" == "$FOLDER_PATH""passwords.yml" ] || \
+       [ "$file" == "$FOLDER_PATH""globals.yml" ] || \
+       [ "$file" == "$FOLDER_PATH""config" ]; then
+        echo "Skipping" $file
+    else
+        echo "Removing" ${file##*/} "folder"
+        rm -rf $file
+    fi
+done
