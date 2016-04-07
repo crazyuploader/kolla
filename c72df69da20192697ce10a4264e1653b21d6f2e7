@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a061dce_9ee2c62d",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 7888
+      },
+      "writtenOn": "2016-04-07T06:17:38Z",
+      "side": 1,
+      "message": ".curlrc is the default location used when curl is invoked as root. So this curlrc is not used when invoked as non root. But all the containers are build as root as far as I see (also rabbitmq container). \nI do not see any permission issues.\nIf curlrc is copied to /etc (or /usr/local ...) then I would need to add a parameter --config to all curl invokation, which I think is not necessary.",
+      "parentUuid": "9a061dce_4a0d0de7",
+      "range": {
+        "startLine": 187,
+        "startChar": 13,
+        "endLine": 187,
+        "endChar": 17
+      },
+      "revId": "c72df69da20192697ce10a4264e1653b21d6f2e7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a061dce_aafe69ab",
         "filename": "docker/base/curlrc",
         "patchSetId": 1
