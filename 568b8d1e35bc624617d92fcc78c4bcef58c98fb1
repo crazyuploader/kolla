@@ -45,6 +45,30 @@
       "revId": "568b8d1e35bc624617d92fcc78c4bcef58c98fb1",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_2db26e06",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 16
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-07T08:18:37Z",
+      "side": 1,
+      "message": "Hi Alicja,\n\n\nThese lines were merged into one RUN in patch set 13.  They failed in oraclelinux gate.  Hence, I broke them down into individual RUN statements to find out which exact command fails in oraclelinux.  We now know that line 90 above (that installs epel on oraclelinux) fails in oraclelinux and must be fixed.\n\n\nhttp://logs.openstack.org/36/302036/14/experimental/gate-kolla-dsvm-build-oraclelinux-binary/392bc91/console.html#_2016-04-07_05_27_55_933\n\n\nYes, once all the RUN statements work in oraclelinux, they will be merged back into one RUN.",
+      "parentUuid": "9a061dce_6ddf4669",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "568b8d1e35bc624617d92fcc78c4bcef58c98fb1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
