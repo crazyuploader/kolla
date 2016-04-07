@@ -25,6 +25,10 @@ RUN apt-get install -y --no-install-recommends \
 RUN yum install -y ebtables \
     && yum clean all
 
+    {% elif base_distro in ['ubuntu'] %}
+RUN apt-get install -y ebtables \
+    && apt-get clean
+
     {% endif %}
 {% endif %}
 
