@@ -33,6 +33,7 @@ RUN apt-get install -y --no-install-recommends \
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start \
-    && useradd --user-group nova
+    && useradd --user-group nova \
+    && usermod -a -G nova qemu
 
 {{ include_footer }}
