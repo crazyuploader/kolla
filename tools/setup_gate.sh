@@ -75,6 +75,9 @@ function setup_inventory {
         ANSIBLE_CONNECTION_TYPE=ssh
     else
         ANSIBLE_CONNECTION_TYPE=local
+        # NOTE(pabelanger): Force permissive mode since centos-7 dibs have
+        # SELinux Enforcing by defaults.
+        sudo setenforce 0
     fi
 
     echo -e "127.0.0.1\tlocalhost" > /tmp/hosts
