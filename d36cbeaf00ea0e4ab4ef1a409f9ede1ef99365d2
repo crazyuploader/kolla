@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a061dce_3daed7e7",
+        "filename": "docker/openstack-base/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-04-08T07:45:38Z",
+      "side": 1,
+      "message": "This is probably why the gate is failing here:\nhttp://logs.openstack.org/02/295602/3/check/gate-kolla-dsvm-build-centos-source/46b84b8/console.html#_2016-04-08_01_36_15_445\n\nIf you see in https://github.com/openstack/kolla/blob/master/docker/base/Dockerfile.j2#L131\nsome python stuff is installed.  This is not correct but it is what it is.\n\nWhat needs to happen in openstack-base and kolla-toolbox first is the removal of any pthon packaged installed when deploying from source.  We always deploy from source in kolla-toolbox, but openstack-base needs to be cnoditional.\n\nYou can find most of the python packages by rpm -qa | grep python\n\nfile a bug and if you can\u0027t fix it perhaps someone else can.",
+      "revId": "d36cbeaf00ea0e4ab4ef1a409f9ede1ef99365d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
