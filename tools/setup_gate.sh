@@ -75,6 +75,8 @@ function setup_inventory {
         ANSIBLE_CONNECTION_TYPE=ssh
     else
         ANSIBLE_CONNECTION_TYPE=local
+        sudo getenforce
+        sudo restorecon -v /etc/hostname
     fi
 
     echo -e "127.0.0.1\tlocalhost" > /tmp/hosts
