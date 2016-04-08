@@ -1,0 +1,23 @@
+---
+- name: Creating /tmp_cleanup/tools directory on node
+  file:
+    state: directory
+    path: /tmp_cleanup/tools
+
+- name: Copying validate-docker-execute.sh file
+  copy:
+    src: ../tools/validate-docker-execute.sh
+    dest: /tmp_cleanup/tools
+    mode: 0755
+
+- name: Copying cleanup-containers file
+  copy:
+    src: ../tools/cleanup-containers
+    dest: /tmp_cleanup/tools
+    mode: 0755
+
+- name: Copying cleanup-host file
+  copy:
+    src: ../tools/cleanup-host
+    dest: /tmp_cleanup/tools
+    mode: 0755
