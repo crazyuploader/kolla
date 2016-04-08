@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "9a061dce_b501373c",
+        "filename": "docker/ceilometer/ceilometer-compute/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-04-08T20:43:58Z",
+      "side": 1,
+      "message": "Hi, Vikram\nI like your method to simplify the code. However, apt-get installs ceilometer-agent-compute will conflict with the package installed by source, see the test results in [1].\nIn addition,ceilometer-compute binary package should not be installed when install type is source. This is similar to nova-compute [2].\n\nSo IMO, we should distinguish between source and binary install type here. What do you think? Thanks. - Hui\n\n[1] http://paste.openstack.org/show/493538/\n[2] https://github.com/openstack/kolla/blob/master/docker/nova/nova-compute/Dockerfile.j2#L8",
+      "parentUuid": "9a061dce_926b9c84",
+      "revId": "7fea6a2743f069652fa6ed4cb5c6ce930282f035",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a061dce_19a7ba0b",
         "filename": "docker/ceilometer/ceilometer-compute/Dockerfile.j2",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "writtenOn": "2016-04-07T20:57:21Z",
       "side": 1,
       "message": "Missing -c requirements/upper-constraints.txt",
+      "revId": "7fea6a2743f069652fa6ed4cb5c6ce930282f035",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_2b78288f",
+        "filename": "docker/ceilometer/ceilometer-compute/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-04-08T20:43:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a061dce_19a7ba0b",
       "revId": "7fea6a2743f069652fa6ed4cb5c6ce930282f035",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
