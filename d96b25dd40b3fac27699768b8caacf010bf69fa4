@@ -16,6 +16,24 @@
       "revId": "d96b25dd40b3fac27699768b8caacf010bf69fa4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_146d7c32",
+        "filename": "ansible/roles/prechecks/tasks/port_checks.yml",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-09T05:21:05Z",
+      "side": 1,
+      "message": "Hi Jeffrey,\n\n\nWhen network_interface is eth0 in globals.yml,\n\n\n  ip -4 -o addr show dev {{ network_interface }}\n\n\nwill become\n\n\n  ip -4 -o addr show dev eth0\n\n\nThe output of the above command (on both Ubuntu and CentOS) is:\n\n\n  2: eth0    inet 192.168.122.201/24 brd 192.168.122.255 scope global eth0\\       valid_lft forever preferred_lft forever\n\n\nHence, the registered variable ip_addr_output will have:\n\n\n  2: eth0    inet 192.168.122.201/24 brd 192.168.122.255 scope global eth0\\       valid_lft forever preferred_lft forever\n\n\nip_addr_output.stdout.split()[3]  will have the fourth element in the above output which is  192.168.122.201/24.\n\n\nSo,\n\n\nkolla_internal_vip_address | ipaddr(ip_addr_output.stdout.split()[3])\n\n\nbecomes:\n\n\nkolla_internal_vip_address | ipaddr(192.168.122.201/24)\n\n\nThe above statement does not return an empty string (\"\").  It returns the IP address if the query is True, and False if the query is False.  So, the above statement will make sure that kolla_internal_vip_address (which is 192.168.122.202 in my case) is in the network range 192.168.122.201/24 (192.168.122.0 - 192.168.122.255).  If not, this task will fail.  It is kolla\u0027s requirement that kolla_internal_vip_address must be in the _same_ network range as network_interface on all nodes, and this is the precheck for it. Without this precehck, many new users are seeing issues and filing invalid bugs.\n\n\nAnsible\u0027s documentation for padder is at:\nhttp://docs.ansible.com/ansible/playbooks_filters_ipaddr.html#basic-tests\n\n\nThis precheck passes when kolla_internal_vip_address is in the _same_ network range 192.168.122.201/24 (192.168.122.0 - 192.168.122.255) like 192.168.122.202 for example, and fails if kolla_internal_vip_address is outside the range 192.168.122.201/24 (something like 192.168.121.202 or 172.168.12.20, or 10.2.3.4 or any other IP address outside the network range 192.168.122.201/24).\n\n\nHere are the test results of this patch set:\nhttp://paste.openstack.org/show/493560/",
+      "parentUuid": "9a061dce_dcb8622d",
+      "revId": "d96b25dd40b3fac27699768b8caacf010bf69fa4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
