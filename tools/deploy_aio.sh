@@ -10,6 +10,7 @@ export KOLLA_TYPE=$2
 
 function copy_logs {
     cp -rnL /var/lib/docker/volumes/kolla_logs/_data/* /tmp/logs/kolla/
+    cp -rnL /etc/kolla/* /tmp/logs/kolla_config/
     # NOTE(SamYaple): Fix permissions for log extraction in gate
     chmod -R 777 /tmp/logs/kolla/
 }
