@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a061dce_9da3684f",
+        "filename": "docker/dind/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-10T03:15:10Z",
+      "side": 0,
+      "message": "This Dockerfile is very old.  Kolla works with docker-engine \u003e\u003d 1.10.0.\nhttps://github.com/openstack/kolla/blame/master/doc/quickstart.rst#L92\n\n\nHence, could you please unpin this and also remove the newly added files docker/dind/apt_preferences.debian (which is empty) and docker/dind/apt_preferences.ubuntu as docker-engine need not be pinned to 1.8.2 anymore.\n\n\nJust change this line to:\n\n\n  docker-engine \\\n\n\nsimilar to how docker-engine is installed in the Dockerfile for mesos-slave.\nhttps://github.com/openstack/kolla/blob/master/docker/mesos/mesos-slave/Dockerfile.j2#L22\n\n\nThis installs docker-engine 1.10.3 (latest) for mesos-slave in Ubuntu gate, and should install docker-engine 1.10.3 (latest) for dind as well here.\nhttp://logs.openstack.org/34/297434/3/check/gate-kolla-dsvm-build-ubuntu-source/6d6aaf0/console.html#_2016-04-09_15_06_54_645.",
+      "range": {
+        "startLine": 18,
+        "startChar": 21,
+        "endLine": 18,
+        "endChar": 36
+      },
+      "revId": "cb80996c89ae64b7423d1c2eb3ae424de2e0d7d1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
