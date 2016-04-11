@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7a1b2928_178d8f31",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 17731
+      },
+      "writtenOn": "2016-04-11T17:00:47Z",
+      "side": 1,
+      "message": "Jeffrey, I only replace _ by - for better visualization in shell.\nBy example\ninstead of (docker::nova_compute)[nova@kolla-control /]$\nthis is shown (docker::nova-compute)[nova@kolla-control /]$",
+      "parentUuid": "7a1b2928_a13c5930",
+      "revId": "54954f2072c230733b66a454dc1855a10f28f9df",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a1b2928_613a4138",
         "filename": "docker/base/Dockerfile.j2",
         "patchSetId": 9
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7a1b2928_d7f9574f",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 17731
+      },
+      "writtenOn": "2016-04-11T17:00:47Z",
+      "side": 1,
+      "message": "This only works when used \u0027/bin/sh\u0027 as shell, when used \u0027/bin/bash\u0027 it is needed bashrc file. Bash read PS1 from this file.",
+      "parentUuid": "7a1b2928_613a4138",
+      "revId": "54954f2072c230733b66a454dc1855a10f28f9df",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a1b2928_c13fd523",
         "filename": "docker/base/Dockerfile.j2",
         "patchSetId": 9
@@ -47,6 +83,24 @@
       "writtenOn": "2016-04-11T15:42:08Z",
       "side": 1,
       "message": "if above chage not work. adding to the /etc/profile should enough.\n\n/etc/bash.bashrc  is enough. because this file will be loaded when\nwhatever user log in.\n\nbtw, could we just use one line to solve this? like\n\n    RUN echo \"export PS1\u003dxxxxx\" \u003e\u003e /etc/bash.bashrc",
+      "revId": "54954f2072c230733b66a454dc1855a10f28f9df",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a1b2928_0be8c60f",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 17731
+      },
+      "writtenOn": "2016-04-11T17:00:47Z",
+      "side": 1,
+      "message": "In ubuntu system, the PS1 var is overwritten by $HOME/.bashrc enven defined on /etc/bash.bashrc\nDue this, I did this changes",
+      "parentUuid": "7a1b2928_c13fd523",
       "revId": "54954f2072c230733b66a454dc1855a10f28f9df",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
