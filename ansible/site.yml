@@ -18,15 +18,15 @@
     - cinder-api
     - glance-api
     - haproxy
+    - heat-api
     - keystone
     - mariadb
+    - murano-api
     - murano-api
     - neutron-server
     - nova-api
     - rabbitmq
     - swift-proxy-server
-    - heat-api
-    - murano-api
   roles:
     - { role: haproxy,
         tags: haproxy,
@@ -65,12 +65,12 @@
         when: enable_keystone | bool }
 
 - hosts:
+    - memcached
+    - rabbitmq
     - swift-account-server
     - swift-container-server
     - swift-object-server
     - swift-proxy-server
-    - rabbitmq
-    - memcached
   roles:
     - { role: swift,
         tags: swift,
@@ -80,8 +80,8 @@
     - ceph-mon
     - glance-api
     - glance-registry
-    - rabbitmq
     - memcached
+    - rabbitmq
   roles:
     - { role: glance,
         tags: glance,
@@ -91,13 +91,13 @@
     - ceph-mon
     - compute
     - glance-api
+    - memcached
     - nova-api
     - nova-conductor
     - nova-consoleauth
     - nova-novncproxy
     - nova-scheduler
     - rabbitmq
-    - memcached
   roles:
     - { role: nova,
         tags: nova,
@@ -106,14 +106,14 @@
 # (gmmaha): Please do not change the order listed here. The current order is a
 # workaround to fix the bug https://bugs.launchpad.net/kolla/+bug/1546789
 - hosts:
-    - neutron-server
+    - compute
+    - manila-share
+    - memcached
     - neutron-dhcp-agent
     - neutron-l3-agent
     - neutron-metadata-agent
-    - compute
-    - manila-share
+    - neutron-server
     - rabbitmq
-    - memcached
   roles:
     - { role: neutron,
         tags: neutron,
@@ -125,8 +125,8 @@
     - cinder-backup
     - cinder-scheduler
     - cinder-volume
-    - rabbitmq
     - memcached
+    - rabbitmq
   roles:
     - { role: cinder,
         tags: cinder,
@@ -136,8 +136,8 @@
     - heat-api
     - heat-api-cfn
     - heat-engine
-    - rabbitmq
     - memcached
+    - rabbitmq
   roles:
     - { role: heat,
         tags: heat,
@@ -154,8 +154,8 @@
 - hosts:
     - murano-api
     - murano-engine
-    - rabbitmq
     - memcached
+    - rabbitmq
   roles:
     - { role: murano,
         tags: murano,
@@ -166,8 +166,8 @@
     - ironic-conductor
     - ironic-inspector
     - ironic-pxe
-    - rabbitmq
     - memcached
+    - rabbitmq
   roles:
     - { role: ironic,
         tags: ironic,
@@ -176,8 +176,8 @@
 - hosts:
     - magnum-api
     - magnum-conductor
-    - rabbitmq
     - memcached
+    - rabbitmq
   roles:
     - { role: magnum,
         tags: magnum,
@@ -187,8 +187,8 @@
     - mistral-api
     - mistral-engine
     - mistral-executor
-    - rabbitmq
     - memcached
+    - rabbitmq
   roles:
     - { role: mistral,
         tags: mistral,
@@ -203,10 +203,10 @@
 
 - hosts:
     - manila-api
-    - manila-share
     - manila-scheduler
-    - rabbitmq
+    - manila-share
     - memcached
+    - rabbitmq
   roles:
     - { role: manila,
         tags: manila,
