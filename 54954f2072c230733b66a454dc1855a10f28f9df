@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a1b2928_a13c5930",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-04-11T15:42:08Z",
+      "side": 1,
+      "message": "could u explain the neccessary of the replacement? even though i am OK with this.",
+      "revId": "54954f2072c230733b66a454dc1855a10f28f9df",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a1b2928_613a4138",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-04-11T15:42:08Z",
+      "side": 1,
+      "message": "if this works, why we still need the following changes?",
+      "revId": "54954f2072c230733b66a454dc1855a10f28f9df",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a1b2928_c13fd523",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-04-11T15:42:08Z",
+      "side": 1,
+      "message": "if above chage not work. adding to the /etc/profile should enough.\n\n/etc/bash.bashrc  is enough. because this file will be loaded when\nwhatever user log in.\n\nbtw, could we just use one line to solve this? like\n\n    RUN echo \"export PS1\u003dxxxxx\" \u003e\u003e /etc/bash.bashrc",
+      "revId": "54954f2072c230733b66a454dc1855a10f28f9df",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
