@@ -3,6 +3,9 @@
 set -o xtrace
 set -o errexit
 
+ps auxf
+exit 1
+
 # Enable unbuffered output for Ansible in Jenkins.
 export PYTHONUNBUFFERED=1
 
