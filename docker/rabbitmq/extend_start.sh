@@ -1,5 +1,6 @@
 #!/bin/bash
 
+set -o xtrace
 # Bootstrap and exit if KOLLA_BOOTSTRAP variable is set. This catches all cases
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
@@ -14,4 +15,8 @@ if [[ ! -d "/var/log/kolla/rabbitmq" ]]; then
 fi
 if [[ $(stat -c %a /var/log/kolla/rabbitmq) != "755" ]]; then
     chmod 755 /var/log/kolla/rabbitmq
+fi
+
+if [[ ! -h "/var/log" ]]; then
+    sudo ln -s /var/lib/kolla/heka/log /dev/log
 fi
