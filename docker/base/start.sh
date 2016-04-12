@@ -1,5 +1,6 @@
 #!/bin/bash
 set -o errexit
+set -o xtrace
 
 # Wait for the log socket
 if [[ ! "${!SKIP_LOG_SETUP[@]}" && -e /var/lib/kolla/heka ]]; then
