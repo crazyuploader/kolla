@@ -28,3 +28,9 @@ net = "unixgram"
 address = "/var/lib/kolla/heka/log"
 decoder = "multi_log_decoder"
 splitter = "NullSplitter"
+
+[default_file_output]
+type = "FileOutput"
+message_matcher = 'TRUE'
+path = "/var/log/kolla/default.log"
+encoder = "syslog_encoder"
