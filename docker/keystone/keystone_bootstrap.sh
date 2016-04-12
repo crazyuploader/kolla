@@ -15,16 +15,20 @@ PUBLIC_URL=$7
 REGION=$8
 
 function fail_json {
+    echo '{"failed": true, "msg": "'$1'", "changed": true}' >> /var/log/kolla/keystone/keystone.log
     echo '{"failed": true, "msg": "'$1'", "changed": true}'
     exit 1
 }
 
 function exit_json {
+    echo '{"failed": false, "changed": '"${changed}"'}' >> /var/log/kolla/keystone/keystone.log
     echo '{"failed": false, "changed": '"${changed}"'}'
 }
 
 changed="false"
 keystone_bootstrap=$(keystone-manage bootstrap --bootstrap-username "${USERNAME}" --bootstrap-password "${PASSWORD}" --bootstrap-project-name "${PROJECT}" --bootstrap-role-name "${ROLE}" --bootstrap-admin-url "${ADMIN_URL}" --bootstrap-internal-url "${INTERNAL_URL}" --bootstrap-public-url "${PUBLIC_URL}" --bootstrap-service-name "keystone" --bootstrap-region-id "${REGION}" 2>&1)
+
+echo ${keystone_bootstrap} >> /var/log/kolla/keystone/keystone.log
 if [[ $? != 0 ]]; then
     fail_json "${keystone_bootstrap}"
 fi
