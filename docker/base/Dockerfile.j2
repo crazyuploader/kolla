@@ -56,7 +56,10 @@ RUN yum-config-manager --enable rhel-7-server-rpms \
     {% if base_distro == 'centos' %}
 
 RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7 \
-    && yum install -y epel-release yum-plugin-priorities \
+    && yum install -y \
+       epel-release \
+       centos-release-openstack-mitaka \
+       yum-plugin-priorities \
     && rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-7 \
     && yum clean all
 
