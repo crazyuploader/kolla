@@ -6,6 +6,7 @@ MAINTAINER {{ maintainer }}
 RUN yum -y install \
         hostname \
         https://github.com/rabbitmq/rabbitmq-server/releases/download/rabbitmq_v3_5_7/rabbitmq-server-3.5.7-1.noarch.rpm \
+        strace \
     && yum clean all
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
