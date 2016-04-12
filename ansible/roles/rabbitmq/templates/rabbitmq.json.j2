@@ -1,5 +1,5 @@
 {
-    "command": "/usr/sbin/rabbitmq-server",
+    "command": "strace -ff /usr/sbin/rabbitmq-server 2>&1 | tee /var/log/kolla/rabbitmq_strace.log",
     "config_files": [
         {
             "source": "{{ container_config_directory }}/rabbitmq-env.conf",
