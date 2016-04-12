@@ -10,6 +10,13 @@ export KOLLA_TYPE=$2
 
 function copy_logs {
     cp -rnL /var/lib/docker/volumes/kolla_logs/_data/* /tmp/logs/kolla/
+    ls -alh /var/lib/docker/volumes/rabbitmq/_data/
+    if [[ -f /var/lib/docker/volumes/rabbitmq/_data/erl_crash.dump ]]; then
+        cp /var/lib/docker/volumes/rabbitmq/_data/erl_crash.dump /tmp/logs/kolla/
+    fi
+    journalctl -k >> /tmp/logs/kolla/dmesg.log
+    # collect the configure files
+    cp -rnL /etc/kolla /tmp/logs/kolla_configs/
     # NOTE(SamYaple): Fix permissions for log extraction in gate
     chmod -R 777 /tmp/logs/kolla/
 }

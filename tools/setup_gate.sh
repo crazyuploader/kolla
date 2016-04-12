@@ -80,6 +80,17 @@ function setup_inventory {
         ANSIBLE_CONNECTION_TYPE=local
     fi
 
+    for f in $(ls /etc/nodepool/); do
+        if [[ -f /etc/nodepool/${f} ]]; then
+            echo cat /etc/nodepool/${f}
+            cat /etc/nodepool/${f}
+        else
+            echo cat /etc/nodepool/${f}/*
+            cat /etc/nodepool/${f}/*
+        fi
+    done
+    exit 1
+
     echo -e "127.0.0.1\tlocalhost" > /tmp/hosts
     for ip in $(cat /etc/nodepool/{node_private,sub_nodes_private}); do
         : $((counter++))
@@ -117,7 +128,7 @@ function setup_logging {
 
     # For ease of access we symlink that logs directory to a known path
     ln -s $(pwd)/logs /tmp/logs
-    mkdir -p /tmp/logs/{ansible,build,kolla}
+    mkdir -p /tmp/logs/{ansible,build,kolla,kolla_configs}
 }
 
 setup_logging

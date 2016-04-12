@@ -1,4 +1,9 @@
 ---
+- command: "{{ item }}"
+  with_items:
+    - netstat -nltp
+    - ps aux
+
 - name: Starting rabbitmq container
   kolla_docker:
     action: "start_container"
@@ -9,3 +14,15 @@
       - "{{ node_config_directory }}/rabbitmq/:{{ container_config_directory }}/:ro"
       - "rabbitmq:/var/lib/rabbitmq/"
       - "kolla_logs:/var/log/kolla/"
+      - "heka_socket:/var/lib/kolla/heka/"
+
+- command: sleep 30
+
+- command: "{{ item }}"
+  with_items:
+    - netstat -nltp
+    - ps auxf
+    - docker logs rabbitmq
+    - ip l
+    - ip a
+    - ip r
