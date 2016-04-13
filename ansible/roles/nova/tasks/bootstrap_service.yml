@@ -28,6 +28,15 @@
     - inventory_hostname in groups['compute']
     - not enable_nova_fake | bool
 
+- name: Creating nova-libvirt etc libvirt volume
+  kolla_docker:
+    action: "create_volume"
+    common_options: "{{ docker_common_options }}"
+    name: "nova_libvirt_etc"
+  when:
+    - inventory_hostname in groups['compute']
+    - not enable_nova_fake | bool
+
 - name: Running Nova compute bootstrap container
   kolla_docker:
     action: "start_container"
