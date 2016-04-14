@@ -12,8 +12,8 @@
   failed_when: result | failed
                or (result.stdout | from_yaml).Server.Version | regex_replace('(\\d+\\.\\d+\\.\\d+).*', '\\1') | version_compare(docker_version_min, '<')
 
-- name: Checking if 'MountFlags' in /lib/systemd/system/docker.service is set to 'shared' in RedHat family
-  command: cat /lib/systemd/system/docker.service
+- name: Checking if 'MountFlags' in /etc/systemd/system/docker.service.d/kolla.conf is set to 'shared' in RedHat family
+  command: cat /etc/systemd/system/docker.service.d/kolla.conf
   register: result
   changed_when: false
   failed_when: result.stdout.find('MountFlags=shared') == -1
