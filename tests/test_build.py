@@ -67,7 +67,8 @@ class BuildTest(object):
 
 
 class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
-    excluded_images = ["murano-base",
+    excluded_images = ["congress-base",
+                       "murano-base",
                        "mistral-base",
                        "murano-base"]
 
@@ -78,7 +79,8 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
 
 
 class BuildTestCentosSource(BuildTest, base.BaseTestCase):
-    excluded_images = ["gnocchi-base",
+    excluded_images = ["congress-base",
+                       "gnocchi-base",
                        "murano-base",
                        "mistral-base"]
 
@@ -89,7 +91,8 @@ class BuildTestCentosSource(BuildTest, base.BaseTestCase):
 
 
 class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
-    excluded_images = ["mistral-base",
+    excluded_images = ["congress-base",
+                       "mistral-base",
                        "magnum-base",
                        "zaqar"]
 
@@ -109,7 +112,8 @@ class BuildTestUbuntuSource(BuildTest, base.BaseTestCase):
 
 
 class BuildTestOracleLinuxBinary(BuildTest, base.BaseTestCase):
-    excluded_images = ["murano-base",
+    excluded_images = ["congress-base",
+                       "murano-base",
                        "mistral-base",
                        "murano-base"]
 
