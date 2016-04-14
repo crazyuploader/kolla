@@ -159,3 +159,4 @@ class DeployTestUbuntuSource(BuildTestUbuntuSource):
     def setUp(self):
         super(DeployTestUbuntuSource, self).setUp()
         self.build_args.extend(["--profile", "gate"])
+
