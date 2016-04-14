@@ -1,0 +1,26 @@
+FROM {{ namespace }}/{{ image_prefix}}openstack-base: {{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if install_type == 'binary' %}
+
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+
+{% elif install_type == 'source' %}
+
+ADD congress-base-archive /congress-base-source
+RUN ln -s congress-base-source/* congress \
+    && useradd --user-group congress \
+    && /var/lib/kolla/venv/pip --no-cache-dir install /congress \
+    && mkdir -p /etc/congress /home/congress \
+    && cp -r /congress/etc/* /etc/congress/ \
+    && chown -R congress: /etc/congress /home/congress
+
+{% endif %}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+RUN usermod -a -G kolla congress \
+    && touch /usr/local/bin/kolla_congress_extend_start \
+    && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_congress_extend_start
+
