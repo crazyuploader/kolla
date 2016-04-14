@@ -264,3 +264,11 @@ ceph_cache_rule: "cache host firstn"
 #######################################
 manila_enable_dhss: "yes"
 manila_dhss: "{{ 'True' if manila_enable_dhss | bool else 'False' }}"
+
+
+#######################
+# Horizon options
+#######################
+# Do not add "/" at the end of the path, except the path is "/"
+# Valid option should be a path to horzion webroot, such as "/" or "/path/to/dashboard" 
+dashboard_webroot: "/"
