@@ -11,7 +11,11 @@ COMPRESS_OFFLINE = True
 
 # WEBROOT is the location relative to Webserver root
 # should end with a slash.
-WEBROOT = '/'
+{% if dashboard_webroot.endswith("/") %}
+WEBROOT='{{ dashboard_webroot }}'
+{% else %}
+WEBROOT='{{ dashboard_webroot }}/'
+{% endif %}
 # LOGIN_URL = WEBROOT + 'auth/login/'
 # LOGOUT_URL = WEBROOT + 'auth/logout/'
 #
