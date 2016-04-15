@@ -6,6 +6,20 @@
             "dest": "/opt/kibana/config/kibana.yml",
             "owner": "kibana",
             "perm": "0640"
+        },
+        {
+            "source": "{{ container_config_directory }}/haproxy.pem",
+            "dest": "/opt/kibana/config/haproxy.pem",
+            "owner": "root",
+            "perm": "0644",
+            "optional": {{ (not kolla_enable_tls_external | bool) | string | lower }}
+        },
+        {
+            "source": "{{ container_config_directory }}/haproxy.key",
+            "dest": "/opt/kibana/config/haproxy.key",
+            "owner": "root",
+            "perm": "0644",
+            "optional": {{ (not kolla_enable_tls_external | bool) | string | lower }}
         }
     ]
 }

@@ -1,4 +1,5 @@
 {% set tls_bind_info = 'ssl crt /etc/haproxy/haproxy.pem' if kolla_enable_tls_external | bool else '' %}
+{% set tls_bridging_info = 'ssl verify none' if kolla_enable_tls_external | bool else '' %}
 global
   daemon
   log /var/lib/kolla/heka/log local0
@@ -379,20 +380,26 @@ userlist kibanauser
   user {{ kibana_user }} insecure-password {{ kibana_password }}
 
 listen kibana
-  bind {{ kolla_internal_vip_address }}:{{ kibana_server_port }}
+  bind {{ kolla_internal_vip_address }}:{{ kibana_server_port }} {{ tls_bind_info }}
   acl auth_acl http_auth(kibanauser)
   http-request auth realm basicauth unless auth_acl
+  mode tcp
 {% for host in groups['kibana'] %}
   server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + hostvars[host]['api_interface']]['ipv4']['address'] }}:{{ kibana_server_port }} check inter 2000 rise 2 fall 5
 {% endfor %}
 {% if haproxy_enable_external_vip | bool %}
 
-listen kibana_external
-  bind {{ kolla_external_vip_address }}:{{ kibana_server_port }}
+frontend kibana_external_bridging
+  bind {{ kolla_external_vip_address }}:{{ kibana_server_port }} {{ tls_bind_info }}
+  mode http
   acl auth_acl http_auth(kibanauser)
   http-request auth realm basicauth unless auth_acl
+  default_backend kibana_external
+
+backend kibana_external
+  mode http
 {% for host in groups['kibana'] %}
-  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + hostvars[host]['api_interface']]['ipv4']['address'] }}:{{ kibana_server_port }} check inter 2000 rise 2 fall 5
+  server {{ hostvars[host]['ansible_hostname'] }} {{ hostvars[host]['ansible_' + hostvars[host]['api_interface']]['ipv4']['address'] }}:{{ kibana_server_port }} ssl verify none check inter 2000 rise 2 fall 5
 {% endfor %}
 {% endif %}
 

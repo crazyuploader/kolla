@@ -20,3 +20,19 @@
     dest: "{{ node_config_directory }}/{{ item }}/{{ item }}.yml"
   with_items:
     - "kibana"
+
+- name: Copying over haproxy.pem
+  copy:
+    src: "{{ kolla_external_fqdn_cert }}"
+    dest: "{{ node_config_directory }}/kibana/{{ item }}"
+  with_items:
+    - "haproxy.pem"
+  when: kolla_enable_tls_external | bool
+
+- name: Copying over haproxy.key
+  copy:
+    src: "{{ kolla_external_fqdn_key }}"
+    dest: "{{ node_config_directory }}/kibana/{{ item }}"
+  with_items:
+    - "haproxy.key"
+  when: kolla_enable_tls_external | bool
