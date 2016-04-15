@@ -36,7 +36,7 @@ import xml.etree.ElementTree as etree
 import libvirt
 
 
-class NoPrivateDHCPInterfaceException(Exception):
+class NoPrivateInterfaceException(Exception):
     pass
 
 
@@ -77,17 +77,16 @@ def get_mac_address(conn, domain_name):
     domain_xml = domain.XMLDesc()
     domain_tree = etree.fromstring(domain_xml)
     devices = domain_tree.find('devices')
-    interfaces = devices.iterfind('interface')
+    interfaces = devices.findall('interface')
 
-    for interface in interfaces:
-        source = interface.find('source')
-        if source is None or source.get('network') != 'vagrant-private-dhcp':
-            continue
-        mac_element = interface.find('mac')
-        mac_address = mac_element.get('address')
-        return mac_address
+    try:
+        interface = interfaces[1]
+    except KeyError:
+        raise NoPrivateInterfaceException()
 
-    raise NoPrivateDHCPInterfaceException()
+    mac_element = interface.find('mac')
+    mac_address = mac_element.get('address')
+    return mac_address
 
 
 @libvirt_conn
