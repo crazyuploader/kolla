@@ -1,0 +1,45 @@
+#!/bin/bash
+
+SERVICES="
+enable_central_logging
+enable_ceph
+enable_ceph_rgw
+enable_cinder
+enable_heat
+enable_horizon
+enable_ironic
+enable_magnum
+enable_manila
+enable_mistral
+enable_mongodb
+enable_murano
+enable_swift
+"
+
+echo "##### System Identification #####"
+egrep -w 'PRETTY_NAME|VERSION_ID' /etc/os-release
+
+echo "##### Docker Version #####"
+docker --version
+
+echo "##### Docker Info #####"
+docker info
+
+echo "##### Ansible Version #####"
+ansible --version
+
+echo "##### List installed packages, including editables #####"
+pip list
+
+echo "##### Globals.yml file #####"
+egrep -w 'kolla_base_distro|kolla_install_type|openstack_release' /etc/kolla/globals.yml
+
+for service in $SERVICES; do
+    egrep -w "$service" /etc/kolla/globals.yml
+done
+
+echo "##### Docker Images #####"
+docker images -a --filter "label=kolla_version" --format "{{.ID}} - {{.Repository}}:{{.Tag}} - {{.CreatedSince}}"
+
+echo "##### All Docker Containers  #####"
+docker ps -a
