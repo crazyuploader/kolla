@@ -135,6 +135,11 @@ _CLI_OPTS = [
                 help=("Don't build images. Generate Dockerfile only")),
     cfg.IntOpt('timeout', default=120,
                help='Time in seconds after which any operation times out'),
+    cfg.BoolOpt('no-file-logging', default=False,
+                help='Generate logs to standard outputs instead of log files'),
+    cfg.StrOpt('logging-dir', default=None,
+               help=('Set directory for file-logging. log-<timestamp>'
+                     ' is used if logging-dir not set.')),
 ]
 
 _BASE_OPTS = [
