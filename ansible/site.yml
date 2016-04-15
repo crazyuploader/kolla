@@ -2,10 +2,17 @@
 - hosts:
     - ceph-mon
     - ceph-osd
+    - ceph-rgw
   roles:
     - { role: ceph,
         tags: ceph,
         when: enable_ceph | bool }
+
+- hosts: elasticsearch
+  roles:
+    - { role: elasticsearch,
+        tags: elasticsearch,
+        when: enable_central_logging | bool }
 
 - hosts:
     - cinder-api
@@ -18,10 +25,18 @@
     - nova-api
     - rabbitmq
     - swift-proxy-server
+    - heat-api
+    - murano-api
   roles:
     - { role: haproxy,
         tags: haproxy,
         when: enable_haproxy | bool }
+
+- hosts: kibana
+  roles:
+    - { role: kibana,
+        tags: kibana,
+        when: enable_central_logging | bool }
 
 - hosts: memcached
   roles:
@@ -41,7 +56,9 @@
         tags: rabbitmq,
         when: enable_rabbitmq | bool }
 
-- hosts: keystone
+- hosts:
+    - keystone
+    - memcached
   roles:
     - { role: keystone,
         tags: keystone,
@@ -53,6 +70,7 @@
     - swift-object-server
     - swift-proxy-server
     - rabbitmq
+    - memcached
   roles:
     - { role: swift,
         tags: swift,
@@ -63,6 +81,7 @@
     - glance-api
     - glance-registry
     - rabbitmq
+    - memcached
   roles:
     - { role: glance,
         tags: glance,
@@ -78,16 +97,21 @@
     - nova-novncproxy
     - nova-scheduler
     - rabbitmq
+    - memcached
   roles:
     - { role: nova,
         tags: nova,
         when: enable_nova | bool }
 
 - hosts:
-    - compute
-    - neutron-agents
     - neutron-server
+    - neutron-dhcp-agent
+    - neutron-l3-agent
+    - neutron-metadata-agent
+    - compute
+    - manila-share
     - rabbitmq
+    - memcached
   roles:
     - { role: neutron,
         tags: neutron,
@@ -100,6 +124,7 @@
     - cinder-scheduler
     - cinder-volume
     - rabbitmq
+    - memcached
   roles:
     - { role: cinder,
         tags: cinder,
@@ -110,12 +135,15 @@
     - heat-api-cfn
     - heat-engine
     - rabbitmq
+    - memcached
   roles:
     - { role: heat,
         tags: heat,
         when: enable_heat | bool }
 
-- hosts: horizon
+- hosts:
+    - horizon
+    - memcached
   roles:
     - { role: horizon,
         tags: horizon,
@@ -125,6 +153,7 @@
     - murano-api
     - murano-engine
     - rabbitmq
+    - memcached
   roles:
     - { role: murano,
         tags: murano,
@@ -133,10 +162,50 @@
 - hosts:
     - ironic-api
     - ironic-conductor
-    - ironic-discoverd
+    - ironic-inspector
     - ironic-pxe
     - rabbitmq
+    - memcached
   roles:
     - { role: ironic,
         tags: ironic,
         when: enable_ironic | bool }
+
+- hosts:
+    - magnum-api
+    - magnum-conductor
+    - rabbitmq
+    - memcached
+  roles:
+    - { role: magnum,
+        tags: magnum,
+        when: enable_magnum | bool }
+
+- hosts:
+    - mistral-api
+    - mistral-engine
+    - mistral-executor
+    - rabbitmq
+    - memcached
+  roles:
+    - { role: mistral,
+        tags: mistral,
+        when: enable_mistral | bool }
+
+- hosts:
+    - mongodb
+  roles:
+    - { role: mongodb,
+        tags: mongodb,
+        when: enable_mongodb | bool }
+
+- hosts:
+    - manila-api
+    - manila-share
+    - manila-scheduler
+    - rabbitmq
+    - memcached
+  roles:
+    - { role: manila,
+        tags: manila,
+        when: enable_manila | bool }

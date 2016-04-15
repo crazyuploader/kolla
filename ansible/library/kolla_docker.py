@@ -33,11 +33,16 @@ options:
     required: True
     type: str
     choices:
+      - compare_image
       - create_volume
+      - get_container_env
+      - get_container_state
       - pull_image
       - remove_container
       - remove_volume
+      - restart_container
       - start_container
+      - stop_container
   api_version:
     description:
       - The version of the api for docker-py to use when contacting docker
@@ -85,6 +90,14 @@ options:
       - Name of the docker image
     required: False
     type: str
+  ipc_mode:
+    description:
+      - Set docker ipc namespace
+    required: False
+    type: str
+    default: None
+    choices:
+      - host
   labels:
     description:
       - List of labels to apply to container
@@ -220,7 +233,7 @@ class DockerWorker(object):
                     return image
 
     def check_volume(self):
-        for vol in self.dc.volumes()['Volumes']:
+        for vol in self.dc.volumes()['Volumes'] or list():
             if vol['Name'] == self.params.get('name'):
                 return vol
 
@@ -230,14 +243,17 @@ class DockerWorker(object):
             if find_name in cont['Names']:
                 return cont
 
-    def check_container_differs(self):
+    def get_container_info(self):
         container = self.check_container()
         if not container:
-            return True
-        container_info = self.dc.inspect_container(self.params.get('name'))
+            return None
+        return self.dc.inspect_container(self.params.get('name'))
 
+    def check_container_differs(self):
+        container_info = self.get_container_info()
         return (
             self.compare_image(container_info) or
+            self.compare_ipc_mode(container_info) or
             self.compare_labels(container_info) or
             self.compare_privileged(container_info) or
             self.compare_pid_mode(container_info) or
@@ -245,6 +261,15 @@ class DockerWorker(object):
             self.compare_volumes_from(container_info) or
             self.compare_environment(container_info)
         )
+
+    def compare_ipc_mode(self, container_info):
+        new_ipc_mode = self.params.get('ipc_mode')
+        current_ipc_mode = container_info['HostConfig'].get('IpcMode')
+        if not current_ipc_mode:
+            current_ipc_mode = None
+
+        if new_ipc_mode != current_ipc_mode:
+            return True
 
     def compare_pid_mode(self, container_info):
         new_pid_mode = self.params.get('pid_mode')
@@ -261,10 +286,21 @@ class DockerWorker(object):
         if new_privileged != current_privileged:
             return True
 
-    def compare_image(self, container_info):
+    def compare_image(self, container_info=None):
+        container_info = container_info or self.get_container_info()
+        parse_repository_tag = docker.utils.parse_repository_tag
+        if not container_info:
+            return True
         new_image = self.check_image()
         current_image = container_info['Image']
+        if not new_image:
+            return True
         if new_image['Id'] != current_image:
+            return True
+        # NOTE(Jeffrey4l) when new image and the current image have
+        # the same id, but the tag name different.
+        elif (parse_repository_tag(container_info['Config']['Image']) !=
+              parse_repository_tag(self.params.get('image'))):
             return True
 
     def compare_labels(self, container_info):
@@ -430,6 +466,7 @@ class DockerWorker(object):
     def build_host_config(self, binds):
         options = {
             'network_mode': 'host',
+            'ipc_mode': self.params.get('ipc_mode'),
             'pid_mode': self.params.get('pid_mode'),
             'privileged': self.params.get('privileged'),
             'volumes_from': self.params.get('volumes_from')
@@ -446,11 +483,22 @@ class DockerWorker(object):
 
         return self.dc.create_host_config(**options)
 
+    def _inject_env_var(self, environment_info):
+        newenv = {
+            'KOLLA_SERVICE_NAME': self.params.get('name').replace('_', '-')
+        }
+        environment_info.update(newenv)
+        return environment_info
+
+    def _format_env_vars(self):
+        env = self._inject_env_var(self.params.get('environment'))
+        return {k: "" if env[k] is None else env[k] for k in env}
+
     def build_container_options(self):
         volumes, binds = self.generate_volumes()
         return {
             'detach': self.params.get('detach'),
-            'environment': self.params.get('environment'),
+            'environment': self._format_env_vars(),
             'host_config': self.build_host_config(binds),
             'labels': self.params.get('labels'),
             'image': self.params.get('image'),
@@ -493,6 +541,47 @@ class DockerWorker(object):
             if self.params.get('remove_on_exit'):
                 self.remove_container()
 
+    def get_container_env(self):
+        name = self.params.get('name')
+        info = self.get_container_info()
+        if not info:
+            self.module.fail_json(msg="No such container: {}".format(name))
+        else:
+            envs = dict()
+            for env in info['Config']['Env']:
+                if '=' in env:
+                    key, value = env.split('=', 1)
+                else:
+                    key, value = env, ''
+                envs[key] = value
+
+            self.module.exit_json(**envs)
+
+    def get_container_state(self):
+        name = self.params.get('name')
+        info = self.get_container_info()
+        if not info:
+            self.module.fail_json(msg="No such container: {}".format(name))
+        else:
+            self.module.exit_json(**info['State'])
+
+    def stop_container(self):
+        name = self.params.get('name')
+        container = self.check_container()
+        if not container['Status'].startswith('Exited '):
+            self.changed = True
+            self.dc.stop(name)
+
+    def restart_container(self):
+        name = self.params.get('name')
+        info = self.get_container_info()
+        if not info:
+            self.module.fail_json(
+                msg="No such container: {}".format(name))
+        else:
+            self.changed = True
+            self.dc.restart(name)
+
     def create_volume(self):
         if not self.check_volume():
             self.changed = True
@@ -517,11 +606,16 @@ class DockerWorker(object):
 def generate_module():
     argument_spec = dict(
         common_options=dict(required=False, type='dict', default=dict()),
-        action=dict(requried=True, type='str', choices=['create_volume',
+        action=dict(requried=True, type='str', choices=['compare_image',
+                                                        'create_volume',
+                                                        'get_container_env',
+                                                        'get_container_state',
                                                         'pull_image',
                                                         'remove_container',
                                                         'remove_volume',
-                                                        'start_container']),
+                                                        'restart_container',
+                                                        'start_container',
+                                                        'stop_container']),
         api_version=dict(required=False, type='str', default='auto'),
         auth_email=dict(required=False, type='str'),
         auth_password=dict(required=False, type='str'),
@@ -532,6 +626,7 @@ def generate_module():
         name=dict(required=False, type='str'),
         environment=dict(required=False, type='dict'),
         image=dict(required=False, type='str'),
+        ipc_mode=dict(required=False, type='str', choices=['host']),
         pid_mode=dict(required=False, type='str', choices=['host']),
         privileged=dict(required=False, type='bool', default=False),
         remove_on_exit=dict(required=False, type='bool', default=True),
@@ -580,22 +675,25 @@ def main():
     # TODO(SamYaple): Replace with required_if when Ansible 2.0 lands
     if (module.params.get('action') in ['pull_image', 'start_container']
        and not module.params.get('image')):
-        self.module.fail_json(
+        module.fail_json(
             msg="missing required arguments: image",
             failed=True
         )
     # TODO(SamYaple): Replace with required_if when Ansible 2.0 lands
     if (module.params.get('action') != 'pull_image'
        and not module.params.get('name')):
-        self.module.fail_json(
+        module.fail_json(
             msg="missing required arguments: name",
             failed=True
         )
 
     try:
         dw = DockerWorker(module)
-        getattr(dw, module.params.get('action'))()
-        module.exit_json(changed=dw.changed)
+        # TODO(inc0): We keep it bool to have ansible deal with cosistent
+        # types. If we ever add method that will have to return some
+        # meaningful data, we need to refactor all methods to return dicts.
+        result = bool(getattr(dw, module.params.get('action'))())
+        module.exit_json(changed=dw.changed, result=result)
     except Exception as e:
         module.exit_json(failed=True, changed=True, msg=repr(e))
 

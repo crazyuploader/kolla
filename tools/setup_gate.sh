@@ -3,24 +3,51 @@
 set -o xtrace
 set -o errexit
 
+# Enable unbuffered output for Ansible in Jenkins.
+export PYTHONUNBUFFERED=1
+
 # Just for mandre :)
 if [[ ! -f /etc/sudoers.d/jenkins ]]; then
     echo "jenkins ALL=(:docker) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/jenkins
 fi
 
-function detect_disk {
-    # TODO(SamYaple): This check could be much better, but should work for now
-    if [[ $(hostname | grep rax) ]]; then
-        export DEV="xvde"
-    else
-        echo "Assuming this is an hpcloud box"
-        export DEV="vdb"
-    fi
-}
+# TODO(SamYaple): Remove this after https://review.openstack.org/#/c/294871/
+# NOTE(SamYaple): Temporarily fix RAX gate suffering from glean config issue
+if [[ $(hostname) =~ "rax-ord" ]]; then
+    sudo ifdown eth1
+    sleep 1
+    sudo ifup eth1
+fi
 
 function setup_config {
+    # generate the config
+    tox -e genconfig
     # Copy configs
     sudo cp -a etc/kolla /etc/
+    # Generate passwords
+    sudo tools/generate_passwords.py
+
+    # Use Infra provided pypi
+    echo "RUN echo $(base64 -w0 /etc/pip.conf) | base64 -d > /etc/pip.conf" | sudo tee /etc/kolla/header
+    sed -i 's|^#include_header.*|include_header = /etc/kolla/header|' /etc/kolla/kolla-build.conf
+
+    if [[ "${DISTRO}" == "Debian" ]]; then
+        # Infra does not sign thier mirrors so we ignore gpg signing in the gate
+        echo "RUN echo 'APT::Get::AllowUnauthenticated \"true\";' > /etc/apt/apt.conf" | sudo tee -a /etc/kolla/header
+
+        # Optimize the repos to take advantage of the Infra provided mirrors for Ubuntu
+        sed -i 's|^#apt_sources_list.*|apt_sources_list = /etc/kolla/sources.list|' /etc/kolla/kolla-build.conf
+        sudo cp /etc/apt/sources.list /etc/kolla/sources.list
+        # Append non-infra provided repos to list
+        cat << EOF | sudo tee -a /etc/kolla/sources.list
+deb http://ubuntu-cloud.archive.canonical.com/ubuntu trusty-updates/mitaka main
+deb http://nyc2.mirrors.digitalocean.com/mariadb/repo/10.0/ubuntu trusty main
+deb http://repo.percona.com/apt trusty main
+deb http://download.ceph.com/debian-hammer/ trusty main
+deb http://packages.elastic.co/elasticsearch/2.x/debian stable main
+deb http://packages.elastic.co/kibana/4.4/debian stable main
+EOF
+    fi
 }
 
 function detect_distro {
@@ -47,7 +74,6 @@ function setup_ssh {
 function setup_inventory {
     local counter=0
 
-    detect_distro
     if [[ "${DISTRO}" == "Debian" ]]; then
         ANSIBLE_CONNECTION_TYPE=ssh
     else
@@ -70,7 +96,9 @@ function setup_ansible {
     RAW_INVENTORY=/tmp/kolla/raw_inventory
     mkdir /tmp/kolla
 
-    sudo -H pip install "ansible<2" "docker-py>=1.4.0,<1.6.0"
+    # TODO(SamYaple): Move to virtualenv
+    sudo -H pip install -U "ansible<2" "docker-py>=1.6.0" "python-openstackclient" "python-neutronclient"
+    detect_distro
 
     setup_inventory
 
@@ -79,8 +107,7 @@ function setup_ansible {
 }
 
 function setup_node {
-    detect_disk
-    ansible-playbook -i ${RAW_INVENTORY} -edocker_dev=${DEV} tools/setup_nodes.yml
+    ansible-playbook -i ${RAW_INVENTORY} tools/setup_nodes.yml
 }
 
 function setup_logging {
@@ -90,10 +117,11 @@ function setup_logging {
 
     # For ease of access we symlink that logs directory to a known path
     ln -s $(pwd)/logs /tmp/logs
-    mkdir -p /tmp/logs/{ansible,build}
+    mkdir -p /tmp/logs/{ansible,build,kolla}
 }
 
 setup_logging
+tools/dump_info.sh
 setup_ssh
 setup_ansible
 setup_node
