@@ -80,6 +80,13 @@ function setup_inventory {
         ANSIBLE_CONNECTION_TYPE=local
     fi
 
+    ls -l /etc/nodepool
+    cat /etc/nodepool/node_private
+    cat /etc/nodepool/sub_nodes_private
+    cat /etc/nodepool/node
+    cat /etc/nodepool/sub_nodes
+    exit 255
+    ip link show
     echo -e "127.0.0.1\tlocalhost" > /tmp/hosts
     for ip in $(cat /etc/nodepool/{node_private,sub_nodes_private}); do
         : $((counter++))
