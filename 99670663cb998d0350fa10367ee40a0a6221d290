@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a122d0e_8a5a1282",
+        "filename": "ansible/roles/kuryr/tasks/bootstrap.yml",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-17T03:51:42Z",
+      "side": 1,
+      "message": "Can you tell me why /run is mounted here ?  None of the bootstrap containers mount /run.  Some containers like nova_libvirt, neutron_openvswitch_agent, neutron_linuxbridge_agent, neutron_dhcp_agent mount /run  in start.yml\n\nhttps://github.com/openstack/kolla/blob/master/ansible/roles/neutron/tasks/start.yml#L87",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "99670663cb998d0350fa10367ee40a0a6221d290",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_8ab69288",
+        "filename": "ansible/roles/kuryr/tasks/bootstrap.yml",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-17T03:51:42Z",
+      "side": 1,
+      "message": "Why is this needed ? This path is on Ubuntu, but not on CentOS 7.\nOn CentOS 7, it is /usr/libexec/docker.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "99670663cb998d0350fa10367ee40a0a6221d290",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_4a63da1a",
+        "filename": "ansible/roles/kuryr/tasks/start.yml",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-17T03:51:42Z",
+      "side": 1,
+      "message": "Same comment as given in ansible/roles/kuryr/tasks/bootstrap.yml.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "99670663cb998d0350fa10367ee40a0a6221d290",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_6a7216e7",
+        "filename": "ansible/roles/kuryr/templates/kuryr-lib.json.j2",
+        "patchSetId": 10
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-17T03:51:42Z",
+      "side": 1,
+      "message": "Use  {{ internal_protocol }}\n\nhttps://github.com/openstack/kolla/blob/master/ansible/group_vars/all.yml#L149",
+      "range": {
+        "startLine": 3,
+        "startChar": 13,
+        "endLine": 3,
+        "endChar": 17
+      },
+      "revId": "99670663cb998d0350fa10367ee40a0a6221d290",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_6a49768b",
+        "filename": "ansible/site.yml",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-17T03:51:42Z",
+      "side": 1,
+      "message": "The comments in line 116 and 117 above are not relevant to this block. They are relevant to lines 125-137 below.\n\nHence, move this block to after line 137 below",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 35
+      },
+      "revId": "99670663cb998d0350fa10367ee40a0a6221d290",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
