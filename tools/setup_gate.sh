@@ -54,13 +54,24 @@ function detect_distro {
     DISTRO=$(ansible all -i "localhost," -msetup -clocal | awk -F\" '/ansible_os_family/ {print $4}')
 }
 
+function detect_node_ip {
+    NODEPOOL=/etc/noodpool
+    if [[ -s ${NODEPOOL}/node_private ]];then
+        NODE=${NODEPOOL}/node_private
+        SUB_NODES=${NODEPOOL}/sub_nodes_private
+    else
+        NODE=${NODEPOOL}/node
+        SUB_NODES=${NODEPOOL}/sub_nodes
+    fi
+}
+
 function setup_ssh {
     # Generate a new keypair that Ansible will use
     ssh-keygen -f /home/jenkins/.ssh/kolla -N ''
     cat /home/jenkins/.ssh/kolla.pub >> /home/jenkins/.ssh/authorized_keys
 
     # Push the public key around to all of the nodes
-    for ip in $(cat /etc/nodepool/sub_nodes_private); do
+    for ip in $(cat ${SUB_NODES}); do
         scp /home/jenkins/.ssh/kolla.pub ${ip}:/home/jenkins/.ssh/authorized_keys
         # TODO(SamYaple): Remove this root key pushing once Kolla doesn't
         # require root anymore.
@@ -81,7 +92,7 @@ function setup_inventory {
     fi
 
     echo -e "127.0.0.1\tlocalhost" > /tmp/hosts
-    for ip in $(cat /etc/nodepool/{node_private,sub_nodes_private}); do
+    for ip in $(cat ${NODE} ${SUB_NODES}); do
         : $((counter++))
         echo -e "${ip}\tnode${counter} $(ssh ${ip} hostname)" >> /tmp/hosts
         echo "node${counter} ansible_connection=${ANSIBLE_CONNECTION_TYPE}" >> ${RAW_INVENTORY}
@@ -122,6 +133,7 @@ function setup_logging {
 
 setup_logging
 tools/dump_info.sh
+detect_node_ip
 setup_ssh
 setup_ansible
 setup_node
