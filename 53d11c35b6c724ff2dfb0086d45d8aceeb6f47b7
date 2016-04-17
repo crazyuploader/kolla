@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a122d0e_7d093995",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-04-17T19:43:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a122d0e_856e85c7",
+      "revId": "53d11c35b6c724ff2dfb0086d45d8aceeb6f47b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a122d0e_c5c4fd93",
         "filename": "ansible/roles/ceilometer/tasks/bootstrap.yml",
         "patchSetId": 6
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "1a122d0e_5d4a7dc6",
+        "filename": "ansible/roles/ceilometer/tasks/bootstrap.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-04-17T19:43:33Z",
+      "side": 1,
+      "message": "Hi, Vikram, from my understanding, kolla_toolbox uses ansible modules to create register database, e.g., [1].\nHowever, there is no built-in mongodb ansible module that can create database with user and password. That\u0027s why I have to use mongodb container as a workaround. Another solution is to create the mongdb databse in the extend_start script of ceilometer container, which however requires installing mongodb client in the ceilometer docker image. Which do you think is better? Or would you like to propose other method? Thanks. - Hui \n\n[1] https://github.com/openstack/kolla/blob/master/ansible/roles/nova/tasks/register.yml#L3",
+      "parentUuid": "1a122d0e_c5c4fd93",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 281
+      },
+      "revId": "53d11c35b6c724ff2dfb0086d45d8aceeb6f47b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a122d0e_c5dd1d72",
         "filename": "ansible/roles/ceilometer/tasks/bootstrap.yml",
         "patchSetId": 6
@@ -53,6 +95,24 @@
       "writtenOn": "2016-04-17T04:45:59Z",
       "side": 1,
       "message": "I think you\u0027ll need delegate_to here to make sure that this task runs on the first control node running ceilometer.  Can you add delegate_to and test ?\n\nhttps://github.com/openstack/kolla/blob/master/ansible/roles/neutron/tasks/bootstrap.yml#L14",
+      "revId": "53d11c35b6c724ff2dfb0086d45d8aceeb6f47b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_9d4a5582",
+        "filename": "ansible/roles/ceilometer/tasks/bootstrap.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-04-17T19:43:33Z",
+      "side": 1,
+      "message": "You are absolutely right and I tested the change; it works. - Hui",
+      "parentUuid": "1a122d0e_c5dd1d72",
       "revId": "53d11c35b6c724ff2dfb0086d45d8aceeb6f47b7",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
