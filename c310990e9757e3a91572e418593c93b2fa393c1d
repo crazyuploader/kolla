@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a122d0e_853b25eb",
+        "filename": "ansible/roles/cleanup/tasks/copy_tools.yml",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-17T06:45:17Z",
+      "side": 1,
+      "message": "I doubt this will work when kolla is installed using pip.  This will work when \"kolla-ansible cleanup\" is run in the repo.  I\u0027m curios to know how you tested this ?\n\n\nWhen kolla is pip installed, kolla will be installed in a path like /usr/local/share/kolla/ and \"kolla-ansible cleanup\" will run /usr/local/share/kolla/ansible/cleanup.yml, since the tools directory does not exist in /usr/local/share/kolla/, this will fail:\n\n\n $ cd /usr/local/share/kolla/ansible\n \n $ ls ../tools/validate-docker-execute.sh\n ls: cannot access ../tools/validate-docker-execute.sh: No such file or directory\n \n $ ls ../tools/cleanup-containers\n ls: cannot access ../tools/cleanup-containers: No such file or directory\n \n $ ls ../tools/cleanup-host\n ls: cannot access ../tools/cleanup-host: No such file or directory\n\n\nCan you install kolla using pip and run \"kolla-ansible cleanup\" (not inside the kolla repo) ?\nhttps://github.com/openstack/kolla/blame/master/doc/quickstart.rst#L177-L184\n\n\nIf it fails, then, tools/validate-docker-execute.sh, tools/cleanup-containers and tools/cleanup-host must be installed in /usr/local/share/kolla/ by pip, for which  https://github.com/openstack/kolla/blob/master/setup.cfg#L23-L29  needs to be updated as well.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "c310990e9757e3a91572e418593c93b2fa393c1d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
