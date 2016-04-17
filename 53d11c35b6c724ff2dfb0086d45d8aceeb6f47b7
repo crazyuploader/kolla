@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a122d0e_856e85c7",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-17T04:45:59Z",
+      "side": 1,
+      "message": "Why empty line here ?",
+      "revId": "53d11c35b6c724ff2dfb0086d45d8aceeb6f47b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_c5c4fd93",
+        "filename": "ansible/roles/ceilometer/tasks/bootstrap.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-17T04:45:59Z",
+      "side": 1,
+      "message": "Any reason why kolla_toolbox is not used to create the database here ?\n\nhttps://github.com/openstack/kolla/blob/master/ansible/roles/neutron/tasks/bootstrap.yml#L3-L8",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 281
+      },
+      "revId": "53d11c35b6c724ff2dfb0086d45d8aceeb6f47b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_c5dd1d72",
+        "filename": "ansible/roles/ceilometer/tasks/bootstrap.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 13642
+      },
+      "writtenOn": "2016-04-17T04:45:59Z",
+      "side": 1,
+      "message": "I think you\u0027ll need delegate_to here to make sure that this task runs on the first control node running ceilometer.  Can you add delegate_to and test ?\n\nhttps://github.com/openstack/kolla/blob/master/ansible/roles/neutron/tasks/bootstrap.yml#L14",
+      "revId": "53d11c35b6c724ff2dfb0086d45d8aceeb6f47b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
