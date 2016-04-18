@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1a122d0e_c8169f54",
+        "filename": "ansible/inventory/multinode",
+        "patchSetId": 9
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 21032
+      },
+      "writtenOn": "2016-04-18T20:02:36Z",
+      "side": 1,
+      "message": "You can modify this like the other service :\n\n[ceilometer:children]\ncontrol\n\n[...]\n\n[ceilometer-api:children]\nceilometer\n\n[ceilometer-central:children]\nceilometer\n\n[ceilometer-notification:children]\nceilometer\n\n[ceilometer-collector:children]\nceilometer\n\n[ceilometer-compute:children]\ncompute\n\nAnd change on your bootstrap ceilometer-compute.",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 7
+      },
+      "revId": "3948b8ed033ffaec6b6cff2897381254a957378f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a122d0e_68ddcb0d",
         "filename": "ansible/roles/ceilometer/templates/ceilometer.conf.j2",
         "patchSetId": 9
