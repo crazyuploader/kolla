@@ -7,7 +7,7 @@ Kolla's mission statement is:
 
 ::
 
-    Kolla provides production-ready containers and deployment tools for
+    Kolla provides production ready containers and deployment tools for
     operating OpenStack clouds.
 
 Kolla provides `Docker <http://docker.com/>`__ containers and

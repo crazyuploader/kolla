@@ -3,7 +3,6 @@
 set -o xtrace
 set -o errexit
 
-# Enable unbuffered output for Ansible in Jenkins.
 export PYTHONUNBUFFERED=1
 
 # Just for mandre :)
