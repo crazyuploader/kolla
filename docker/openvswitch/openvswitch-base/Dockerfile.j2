@@ -1,7 +1,8 @@
 FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
 MAINTAINER {{ maintainer }}
 
-{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+{% if install_type == 'binary' %}
+    {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
 
 RUN yum -y install \
         openvswitch \
@@ -12,5 +13,32 @@ RUN yum -y install \
 RUN apt-get install -y --no-install-recommends \
         openvswitch-switch \
     && apt-get clean
+
+    {% endif %}
+{% elif install_type == 'source' %}
+    {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN yum -y install \
+        gcc \
+        make \
+    && yum clean all
+
+    {% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN apt-get install -y --no-install-recommends \
+        automake \
+        autoconf \
+        libtool \
+        make \
+    && apt-get clean
+
+{% endif %}
+
+ADD openvswitch-base-archive /openvswitch-base-source
+RUN ln -s openvswitch-base-source/* openvswitch \
+    && cd openvswitch \
+    && ./configure --prefix=/usr --localstatedir=/ --sysconfdir=/etc \
+    && make \
+    && make install
 
 {% endif %}
