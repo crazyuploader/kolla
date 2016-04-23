@@ -227,6 +227,10 @@ SOURCES = {
         'type': 'url',
         'location': ('http://github.com/kanaka/noVNC/tarball/'
                      'v0.5.1')},
+    'openvswitch-base': {
+        'type': 'url',
+        'location': ('http://openvswitch.org/releases/'
+                     'openvswitch-2.5.0.tar.gz')},
     'swift-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/swift/'
