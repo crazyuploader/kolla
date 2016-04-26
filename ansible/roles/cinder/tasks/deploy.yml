@@ -1,7 +1,7 @@
 ---
 - include: ceph.yml
   when:
-    - enable_ceph | bool
+    - (enable_ceph | bool) or (enable_ceph_external | bool)
     - inventory_hostname in groups['ceph-mon'] or
         inventory_hostname in groups['cinder-api'] or
         inventory_hostname in groups['cinder-volume'] or
