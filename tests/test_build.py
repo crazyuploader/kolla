@@ -95,6 +95,7 @@ class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
     def setUp(self):
         super(BuildTestUbuntuBinary, self).setUp()
         self.build_args.extend(["--base", "ubuntu",
+                                "--base-tag", "14.04",
                                 "--type", "binary"])
 
 
@@ -104,6 +105,7 @@ class BuildTestUbuntuSource(BuildTest, base.BaseTestCase):
     def setUp(self):
         super(BuildTestUbuntuSource, self).setUp()
         self.build_args.extend(["--base", "ubuntu",
+                                "--base-tag", "14.04",
                                 "--type", "source"])
 
 
@@ -153,10 +155,12 @@ class DeployTestOracleLinuxSource(BuildTestOracleLinuxSource):
 class DeployTestUbuntuBinary(BuildTestUbuntuBinary):
     def setUp(self):
         super(DeployTestUbuntuBinary, self).setUp()
-        self.build_args.extend(["--profile", "gate"])
+        self.build_args.extend(["--profile", "gate",
+                                "--base-tag", "14.04"])
 
 
 class DeployTestUbuntuSource(BuildTestUbuntuSource):
     def setUp(self):
         super(DeployTestUbuntuSource, self).setUp()
-        self.build_args.extend(["--profile", "gate"])
+        self.build_args.extend(["--profile", "gate",
+                                "--base-tag", "14.04"])
