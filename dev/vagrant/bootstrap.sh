@@ -118,15 +118,28 @@ EOF
         echo "deb https://apt.dockerproject.org/repo ubuntu-wily main" > /etc/apt/sources.list.d/docker.list
         apt-get update
         apt-get install -y docker-engine
+
         sed -i -r "s,(ExecStart)=(.+),\1=/usr/bin/docker daemon --insecure-registry ${REGISTRY} --registry-mirror=http://${REGISTRY}|" /lib/systemd/system/docker.service
     else
         echo "Unsupported Distro: $DISTRO" 1>&2
         exit 1
     fi
 
+    if [[ "${http_proxy}" != "" ]]; then
+        configure_docker_proxy
+    fi
+
     systemctl daemon-reload
     systemctl enable docker
     systemctl start docker
+}
+
+function configure_docker_proxy {
+    mkdir -p /etc/systemd/system/docker.service.d
+    cat >/etc/systemd/system/docker.service.d/http-proxy.conf <<-EOF
+[Service]
+Environment="HTTP_PROXY=${http_proxy}" "HTTPS_PROXY=${https_proxy}" "NO_PROXY=localhost,127.0.0.1,${REGISTRY}"
+EOF
 }
 
 function configure_kolla {
