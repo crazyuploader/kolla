@@ -579,9 +579,9 @@ class KollaWorker(object):
         if any([self.image_statuses_bad,
                 self.image_statuses_good,
                 self.image_statuses_unmatched]):
-            return (self.image_statuses_bad,
-                    self.image_statuses_good,
-                    self.image_statuses_unmatched)
+
+            return not not self.image_statuses_bad
+
         for image in self.images:
             if image['status'] == "built":
                 self.image_statuses_good[image['name']] = image['status']
@@ -589,9 +589,8 @@ class KollaWorker(object):
                 self.image_statuses_unmatched[image['name']] = image['status']
             else:
                 self.image_statuses_bad[image['name']] = image['status']
-        return (self.image_statuses_bad,
-                self.image_statuses_good,
-                self.image_statuses_unmatched)
+
+            return not not self.image_statuses_bad
 
     def build_image_list(self):
         def process_source_installation(image, section):
