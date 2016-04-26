@@ -6,7 +6,8 @@
   roles:
     - { role: ceph,
         tags: ceph,
-        when: enable_ceph | bool }
+        when: (enable_ceph | bool) and
+              not (enable_ceph_external | bool)  }
 
 - hosts: elasticsearch
   roles:

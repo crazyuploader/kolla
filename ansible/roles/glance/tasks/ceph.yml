@@ -20,14 +20,36 @@
 # TODO(SamYaple): Improve changed_when tests
 - name: Pulling cephx keyring
   command: docker exec ceph_mon ceph auth get-or-create client.glance mon 'allow r' osd 'allow class-read object_prefix rbd_children, allow rwx pool={{ ceph_glance_pool_name }}, allow rwx pool={{ ceph_glance_pool_name }}-cache'
-  register: cephx_key
+  register: cephx_key_glance
   delegate_to: "{{ groups['ceph-mon'][0] }}"
   changed_when: False
   run_once: True
+  when: not (cephx_keys is mapping) or
+        not (cephx_keys['glance'] is defined) or
+        cephx_keys['glance'] is none
 
+# Get key values from config if defined
+- name: Get from passwords cephx keyring
+  command: echo "[client.glance]\n        key = {{ cephx_keys['glance'] }}\n\r"
+  register: cephx_key_glance
+  when:
+    - cephx_keys is mapping
+    - cephx_keys['glance'] is defined
+    - not (cephx_keys['glance'] is none)
+
+#- name: Pushing cephx keyring
+#  copy:
+#    content: "{{ cephx_key_glance.stdout }}\n\r"
+#    dest: "{{ node_config_directory }}/glance-api/ceph.client.glance.keyring"
+#    mode: "0600"
+#  when: inventory_hostname in groups['glance-api']
+
+# TODO: find why cephx_key_glance.stdout is undefined the direct way (above) when pulling keys
 - name: Pushing cephx keyring
   copy:
-    content: "{{ cephx_key.stdout }}\n\r"
-    dest: "{{ node_config_directory }}/glance-api/ceph.client.glance.keyring"
+    content: "{{ item.content }}\n\r"
+    dest: "{{ node_config_directory }}/{{ item.service_name }}/ceph.client.{{ item.key_name }}.keyring"
     mode: "0600"
+  with_items:
+    - { service_name: "glance-api", key_name: "glance", content: "{{ cephx_key_glance.stdout }}" }
   when: inventory_hostname in groups['glance-api']

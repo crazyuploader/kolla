@@ -186,6 +186,7 @@ enable_rabbitmq: "yes"
 enable_central_logging: "no"
 enable_ceph: "no"
 enable_ceph_rgw: "no"
+enable_ceph_external: "no"
 enable_cinder: "no"
 enable_heat: "yes"
 enable_horizon: "yes"
@@ -230,8 +231,7 @@ kibana_user: "kibana"
 #################################
 # Cinder - Block Storage options
 #################################
-cinder_volume_driver: "{{ 'ceph' if enable_ceph | bool else 'lvm' }}"
-
+cinder_volume_driver: "{{ 'ceph' if enable_ceph | bool or enable_ceph_external | bool else 'lvm' }}"
 
 ###################
 # Ceph options
@@ -261,6 +261,15 @@ ceph_erasure_profile: "k=4 m=2 ruleset-failure-domain=host"
 ceph_rule: "default host {{ 'indep' if ceph_pool_type == 'erasure' else 'firstn' }}"
 ceph_cache_rule: "cache host firstn"
 
+# Hash of external monitor hosts => ip:port. Defaults to deployed mons.
+# ex:
+# ceph_external_mons:
+#   mon1-hostname.domain: "<mon ip>:port"
+#   mon2-hostname.domain: "<mon ip>:port"
+ceph_external_mons:
+
+ceph_mon_hosts: "{{ ( ceph_external_mons.keys() | join(',') ) if ceph_external_mons is iterable and enable_ceph_external | bool else '' }}"
+ceph_mon_ips: "{{ ( ceph_external_mons.values() | join(',') ) if ceph_external_mons is iterable and enable_ceph_external | bool else '' }}"
 
 #######################################
 # Manila - Shared File Systems Options
