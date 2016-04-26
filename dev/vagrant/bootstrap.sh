@@ -30,9 +30,9 @@ function _ensure_lsb_release {
     fi
 
     if [[ -x $(which apt-get 2>/dev/null) ]]; then
-        sudo apt-get install -y lsb-release
+        apt-get install -y lsb-release
     elif [[ -x $(which yum 2>/dev/null) ]]; then
-        sudo yum -y install redhat-lsb-core
+        yum -y install redhat-lsb-core
     fi
 }
 
@@ -112,12 +112,19 @@ EOF
         sed -i -r "s|(ExecStart)=(.+)|\1=/usr/bin/docker daemon --insecure-registry ${REGISTRY} --registry-mirror=http://${REGISTRY}|" /usr/lib/systemd/system/docker.service
         sed -i 's|^MountFlags=.*|MountFlags=shared|' /usr/lib/systemd/system/docker.service
 
+        if [[ "${http_proxy}" != "" ]]; then
+            configure_docker_proxy
+        fi
+
         usermod -aG docker vagrant
     elif is_ubuntu; then
         apt-key adv --keyserver hkp://pgp.mit.edu:80 --recv-keys 58118E89F3A912897C070ADBF76221572C52609D
         echo "deb https://apt.dockerproject.org/repo ubuntu-wily main" > /etc/apt/sources.list.d/docker.list
         apt-get update
         apt-get install -y docker-engine
+        if [[ "${http_proxy}" != "" ]]; then
+            configure_docker_proxy
+        fi
         sed -i -r "s,(ExecStart)=(.+),\1=/usr/bin/docker daemon --insecure-registry ${REGISTRY} --registry-mirror=http://${REGISTRY}|" /lib/systemd/system/docker.service
     else
         echo "Unsupported Distro: $DISTRO" 1>&2
@@ -127,6 +134,14 @@ EOF
     systemctl daemon-reload
     systemctl enable docker
     systemctl start docker
+}
+
+function configure_docker_proxy {
+    mkdir -p /etc/systemd/system/docker.service.d
+    cat >/etc/systemd/system/docker.service.d/http-proxy.conf <<-EOF
+[Service]
+Environment="HTTP_PROXY=${http_proxy}" "HTTPS_PROXY=${https_proxy}" "NO_PROXY=localhost,127.0.0.1,${REGISTRY}"
+EOF
 }
 
 function configure_kolla {
