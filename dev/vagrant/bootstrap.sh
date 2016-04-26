@@ -30,9 +30,9 @@ function _ensure_lsb_release {
     fi
 
     if [[ -x $(which apt-get 2>/dev/null) ]]; then
-        sudo apt-get install -y lsb-release
+        apt-get install -y lsb-release
     elif [[ -x $(which yum 2>/dev/null) ]]; then
-        sudo yum install -y redhat-lsb-core
+        yum install -y redhat-lsb-core
     fi
 }
 
@@ -111,6 +111,15 @@ EOF
         # load it from it's service file.
         sed -i -r "s|(ExecStart)=(.+)|\1=/usr/bin/docker daemon --insecure-registry ${REGISTRY} --registry-mirror=http://${REGISTRY}|" /usr/lib/systemd/system/docker.service
         sed -i 's|^MountFlags=.*|MountFlags=shared|' /usr/lib/systemd/system/docker.service
+
+        # Configure proxy if set
+        if [[ "${http_proxy}" != "" ]]; then
+            mkdir /etc/systemd/system/docker.service.d
+            cat >/etc/systemd/system/docker.service.d/http-proxy.conf <<-EOF
+[Service]
+Environment="HTTP_PROXY=${http_proxy}" "HTTPS_PROXY=${https_proxy}" "NO_PROXY=localhost,127.0.0.1,${REGISTRY}"
+EOF
+        fi
 
         usermod -aG docker vagrant
     elif is_ubuntu; then
