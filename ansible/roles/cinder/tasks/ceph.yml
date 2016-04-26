@@ -22,12 +22,14 @@
     pool_name: "{{ cinder_pool_name }}"
     pool_type: "{{ cinder_pool_type }}"
     cache_mode: "{{ cinder_cache_mode }}"
+  when: not (enable_ceph_external | bool)
 
 - include: ../../ceph_pools.yml
   vars:
     pool_name: "{{ cinder_backup_pool_name }}"
     pool_type: "{{ cinder_backup_pool_type }}"
     cache_mode: "{{ cinder_backup_cache_mode }}"
+  when: not (enable_ceph_external | bool)
 
 # TODO(SamYaple): Improve changed_when tests
 - name: Pulling cephx keyring for cinder
@@ -36,6 +38,7 @@
   delegate_to: "{{ groups['ceph-mon'][0] }}"
   changed_when: False
   run_once: True
+  when: cephx_keys['cinder'] is none
 
 # TODO(SamYaple): Improve changed_when tests
 - name: Pulling cephx keyring for cinder-backup
@@ -44,6 +47,18 @@
   delegate_to: "{{ groups['ceph-mon'][0] }}"
   changed_when: False
   run_once: True
+  when: cephx_keys['cinder-backup'] is none
+
+# Get key values from config if defined
+- name: Get from passwords cephx keyring for cinder
+  command: echo "[client.cinder]\n        key = {{ cephx_keys['cinder'] }}\n\r"
+  register: cephx_key_cinder
+  when: not (cephx_keys['cinder'] is none)
+
+- name: Get from passwords cephx keyring for cinder-backup
+  command: echo "[client.cinder-backup]\n        key = {{ cephx_keys['cinder-backup'] }}\n\r"
+  register: cephx_key_cinder_backup
+  when: not (cephx_keys['cinder-backup'] is none)
 
 - name: Pushing cephx keyring
   copy:
