@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "1a122d0e_d346febe",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-04-27T20:32:47Z",
+      "side": 1,
+      "message": "\u0027deployment\u0027 is first available in Kubernetes 1.2.0 release. I think that brings in the version requirement for k8s \u003e\u003d1.2.0. Could you mention it somewhere in the spec?",
+      "revId": "9c9dcd2e2431be5c5a5be50ab7fd5d86ce23a37a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a122d0e_9cb13b92",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 2
@@ -70,6 +87,108 @@
     },
     {
       "key": {
+        "uuid": "1a122d0e_cebbf50d",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-04-27T20:32:47Z",
+      "side": 1,
+      "message": "Regarding the branch model / compatibility, is it going to be one master capable of deploying several releases of Kolla images (Mikata, Newton, etc), or one stable branch for each stable release of Kolla image?\n\nIs it too early to discuss this in the spec, or do you want to have it covered?",
+      "revId": "9c9dcd2e2431be5c5a5be50ab7fd5d86ce23a37a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_220b9d25",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-04-27T20:32:47Z",
+      "side": 1,
+      "message": "Could you elaborate regarding how it gonna work with separate kolla-kubernetes repo model? Does that mean config generation part gonna stick with existing Kolla repo, while loading to configmap part goes into kolla-kubernetes repo?",
+      "revId": "9c9dcd2e2431be5c5a5be50ab7fd5d86ce23a37a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_2259dd35",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-04-27T20:32:47Z",
+      "side": 1,
+      "message": "Is it going to be Jobs?\nhttp://kubernetes.io/docs/user-guide/jobs/",
+      "revId": "9c9dcd2e2431be5c5a5be50ab7fd5d86ce23a37a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_2537274e",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-04-27T20:32:47Z",
+      "side": 1,
+      "message": "My understanding is that bootstrapping is not only for infra preparation (database setup), but also endpoint registration,openstack service account creation etc.",
+      "revId": "9c9dcd2e2431be5c5a5be50ab7fd5d86ce23a37a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_e5d52f43",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-04-27T20:32:47Z",
+      "side": 1,
+      "message": "I think we can have a separate section here to discuss credential management (using k8s secrets)",
+      "revId": "9c9dcd2e2431be5c5a5be50ab7fd5d86ce23a37a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_057aebf0",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-04-27T20:32:47Z",
+      "side": 1,
+      "message": "I saw there\u0027s a -1 vote on the centralized etcd / zookeeper option in Etherpad (https://etherpad.openstack.org/p/kolla-newton-summit-kolla-kubernetes-underlay). Could you brief it here as an alternative, and why we not going that way?",
+      "revId": "9c9dcd2e2431be5c5a5be50ab7fd5d86ce23a37a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a122d0e_95f3d372",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 2
@@ -81,6 +200,23 @@
       "writtenOn": "2016-04-27T15:03:31Z",
       "side": 1,
       "message": "Instead, the boot strap script can create the db\u0027s with jobs, wait for those to be done, launch the keystone Deployment, launch a job to add all the service users to keystone completing the bootstrap, then can add all the other Deployments.\n\nFrom then on out, the cloud services should always be able to parallel start since they will have the right data when the services come up. Its usually the race of having services without data that isn\u0027t tested well in openstack.",
+      "revId": "9c9dcd2e2431be5c5a5be50ab7fd5d86ce23a37a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_258567ce",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-04-27T20:32:47Z",
+      "side": 1,
+      "message": "+1 for the Deployment",
       "revId": "9c9dcd2e2431be5c5a5be50ab7fd5d86ce23a37a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -151,6 +287,23 @@
       "side": 1,
       "message": "Yes, whenever we can.",
       "parentUuid": "1a122d0e_39f599ec",
+      "revId": "9c9dcd2e2431be5c5a5be50ab7fd5d86ce23a37a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_6500ff34",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-04-27T20:32:47Z",
+      "side": 1,
+      "message": "I\u0027d also like to contribute. Would be appreciated if you can put my name here in your next update.\n\nQiu Yu (unicell)",
       "revId": "9c9dcd2e2431be5c5a5be50ab7fd5d86ce23a37a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
