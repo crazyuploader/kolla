@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a122d0e_95f3d372",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-04-27T15:03:31Z",
+      "side": 1,
+      "message": "Instead, the boot strap script can create the db\u0027s with jobs, wait for those to be done, launch the keystone Deployment, launch a job to add all the service users to keystone completing the bootstrap, then can add all the other Deployments.\n\nFrom then on out, the cloud services should always be able to parallel start since they will have the right data when the services come up. Its usually the race of having services without data that isn\u0027t tested well in openstack.",
+      "revId": "9c9dcd2e2431be5c5a5be50ab7fd5d86ce23a37a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_d5a0ab44",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-04-27T15:03:31Z",
+      "side": 1,
+      "message": "This seems like an optimization. If the Deployment just did a rolling upgrade and deleted/relaunched the container with the new config, it would work, but just slower. As the Deployment feature in k8s expands to support notification of config changes to the container, then we could implement this in a separate spec.",
+      "revId": "9c9dcd2e2431be5c5a5be50ab7fd5d86ce23a37a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_39f599ec",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-04-27T15:03:31Z",
+      "side": 1,
+      "message": "\"When ever possible\"?",
+      "revId": "9c9dcd2e2431be5c5a5be50ab7fd5d86ce23a37a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
