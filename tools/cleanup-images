@@ -6,9 +6,64 @@ cd "$(dirname "$REAL_PATH")/.."
 
 . tools/validate-docker-execute.sh
 
-IMAGES=`docker images -a -q`
+base=$(awk -F " = " '/^base/{print $2;}')
+if [ -z $base ]; then
+    base="centos"
+fi
+install_type=$(awk -F " = " '/^install_type/{print $2;}')
+if [ -z $install_type ]; then
+    install_type="binary"
+fi
+IMAGES=(
+    ${base}-${install_type}-aodh
+    ${base}-${install_type}-ceilometer
+    ${base}-${install_type}-ceph
+    ${base}-${install_type}-chronos
+    ${base}-${install_type}-cinder
+    ${base}-${install_type}-cron
+    ${base}-${install_type}-designate
+    ${base}-${install_type}-dind
+    ${base}-${install_type}-elasticsearch
+    ${base}-${install_type}-flance
+    ${base}-${install_type}-gnoccki
+    ${base}-${install_type}-haproxy
+    ${base}-${install_type}-heat
+    ${base}-${install_type}-heka
+    ${base}-${install_type}-horizon
+    ${base}-${install_type}-ironic
+    ${base}-${install_type}-iscsid
+    ${base}-${install_type}-keepalived
+    ${base}-${install_type}-keystone
+    ${base}-${install_type}-kibana
+    ${base}-${install_type}-kolla-toolbox
+    ${base}-${install_type}-magnum
+    ${base}-${install_type}-manila
+    ${base}-${install_type}-marathon
+    ${base}-${install_type}-mariadb
+    ${base}-${install_type}-memcached
+    ${base}-${install_type}-mesos-dns
+    ${base}-${install_type}-nesis
+    ${base}-${install_type}-mesosphere-base
+    ${base}-${install_type}-mistral
+    ${base}-${install_type}-mongodb
+    ${base}-${install_type}-murano
+    ${base}-${install_type}-neutron
+    ${base}-${install_type}-nova
+    ${base}-${install_type}-openstack-base
+    ${base}-${install_type}-openvswitch
+    ${base}-${install_type}-rabbitmq
+    ${base}-${install_type}-swift
+    ${base}-${install_type}-tempest
+    ${base}-${install_type}-tgtd
+    ${base}-${install_type}-trove
+    ${base}-${install_type}-zaqar
+    ${base}-${install_type}-zookeeper
+)
 if [[ -z "$IMAGES" ]]; then
     echo "No images to cleanup, exit now."
     exit 0
 fi
-docker rmi $@ $IMAGES
+for image in $IMAGES; do
+    full_image=$(docker images -a | awk "/$image/{print $3;}")
+    docker rmi $@ $full_image
+done
