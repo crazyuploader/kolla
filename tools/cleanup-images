@@ -6,7 +6,7 @@ cd "$(dirname "$REAL_PATH")/.."
 
 . tools/validate-docker-execute.sh
 
-IMAGES=`docker images -a -q`
+IMAGES=$(docker images -a | tail -n +2 | awk '!/registry/{print $3;}')
 if [[ -z "$IMAGES" ]]; then
     echo "No images to cleanup, exit now."
     exit 0
