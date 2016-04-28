@@ -6,9 +6,50 @@ cd "$(dirname "$REAL_PATH")/.."
 
 . tools/validate-docker-execute.sh
 
-IMAGES=`docker images -a -q`
+IMAGES=(
+    aodh
+    ceilometer
+    ceph
+    cinder
+    cron
+    designate
+    dind
+    elasticsearch
+    glance
+    gnocchi
+    haproxy
+    heat
+    heka
+    horizon
+    ironic
+    iscsid
+    keepalived
+    keystone
+    kibana
+    kolla-toolbox
+    magnum
+    manila
+    mariadb
+    memcached
+    mistral
+    mongodb
+    murano
+    neutron
+    nova
+    openstack-base
+    openvswitch
+    rabbitmq
+    swift
+    tempest
+    tgtd
+    trove
+    zaqar
+)
 if [[ -z "$IMAGES" ]]; then
     echo "No images to cleanup, exit now."
     exit 0
 fi
-docker rmi $@ $IMAGES
+for image in $IMAGES; do
+    full_image=$(docker images -a | awk "/$image/{print $3;}")
+    docker rmi $@ $full_image
+done
