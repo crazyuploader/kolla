@@ -194,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "1a122d0e_4015b13d",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-04-29T18:07:20Z",
+      "side": 1,
+      "message": "Hmm, that\u0027s the confusing part. If I understand this correctly:\n\nservice version means openstack service version\ncontainer version means tag version for the container images. With those images built by Kolla, that means \"openstack_release\" version in Ansible variable\n\nSo when you say master containers with liberty packages, are you suggesting liberty version of services built by master version Kolla? I know technically it is possible to do, but is it really supported? Build N service version images with N+2 version Kolla?\n\nI thought that\u0027s why we had Kolla stable/liberty branch for building stable/liberty version of services. And it can only deployed (supported) by deployment tool up to Mikata version (N+1).",
+      "parentUuid": "1a122d0e_f541220b",
+      "revId": "9c9dcd2e2431be5c5a5be50ab7fd5d86ce23a37a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a122d0e_220b9d25",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 2
@@ -223,6 +241,24 @@
       "side": 1,
       "message": "Good question.  I\u0027d say that\u0027s up for debate as to if we copy that stuff over or we use the kolla repo.  One concern about copying it over is maintaining it in two places.  So it really depends if this is a copy + add a bunch of kubernetes customizations or just a copy.",
       "parentUuid": "1a122d0e_220b9d25",
+      "revId": "9c9dcd2e2431be5c5a5be50ab7fd5d86ce23a37a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_60d42de8",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-04-29T18:07:20Z",
+      "side": 1,
+      "message": "Seems to me kubernetes customization is unavoidable. Take openstack service account credential for example, as a feature requirement, it is pretty nature to ask for credential management with k8s secrets. That means config generation part, existing Ansible model (based on variables) is not enough. And the example list can go on.\n\nMy original question derives from the concern of maintaining in two places (assuming it is just copy over). But even for simplified scenario, I still have concerns over the service endpoints (discovery) in existing Ansible config model.\n\nWith Ansible, service endpoints can be discovered by either predefined VIP (on haproxy), or IP for hosts in specific group (such as memcached servers). But in Kube world, since k8s is handling the service IP by itself, so the ideal way of discovering service endpoint, let it consumed by other services probably better go with some service discovery process.\n\nThat means the config generation part is even subject to more changes. I haven\u0027t really shaped the full idea of how to best handle it, but we can discuss.",
+      "parentUuid": "1a122d0e_b5a5eab5",
       "revId": "9c9dcd2e2431be5c5a5be50ab7fd5d86ce23a37a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
