@@ -1,0 +1,233 @@
+---
+- hosts:
+    - ceph-mon
+    - ceph-osd
+    - ceph-rgw
+  serial: "30%"
+  roles:
+    - { role: ceph,
+        tags: ceph,
+        when: enable_ceph | bool }
+
+- hosts: elasticsearch
+  serial: "30%"
+  roles:
+    - { role: elasticsearch,
+        tags: elasticsearch,
+        when: enable_central_logging | bool }
+
+- hosts:
+    - cinder-api
+    - glance-api
+    - haproxy
+    - keystone
+    - mariadb
+    - murano-api
+    - neutron-server
+    - nova-api
+    - rabbitmq
+    - swift-proxy-server
+    - heat-api
+    - murano-api
+  serial: "30%"
+  roles:
+    - { role: haproxy,
+        tags: haproxy,
+        when: enable_haproxy | bool }
+
+- hosts: kibana
+  serial: "30%"
+  roles:
+    - { role: kibana,
+        tags: kibana,
+        when: enable_central_logging | bool }
+
+- hosts: memcached
+  serial: "30%"
+  roles:
+    - { role: memcached,
+        tags: [memcache, memcached],
+        when: enable_memcached | bool }
+
+- hosts: mariadb
+  serial: "30%"
+  roles:
+    - { role: mariadb,
+        tags: mariadb,
+        when: enable_mariadb | bool }
+
+# NOTE(Jeffrey4l): rabbitmq handle the multi node
+# serial internally
+- hosts: rabbitmq
+  roles:
+    - { role: rabbitmq,
+        tags: rabbitmq,
+        when: enable_rabbitmq | bool }
+
+- hosts:
+    - keystone
+    - memcached
+  serial: "30%"
+  roles:
+    - { role: keystone,
+        tags: keystone,
+        when: enable_keystone | bool }
+
+- hosts:
+    - swift-account-server
+    - swift-container-server
+    - swift-object-server
+    - swift-proxy-server
+    - rabbitmq
+    - memcached
+  serial: "30%"
+  roles:
+    - { role: swift,
+        tags: swift,
+        when: enable_swift | bool }
+
+- hosts:
+    - ceph-mon
+    - glance-api
+    - glance-registry
+    - rabbitmq
+    - memcached
+  serial: "30%"
+  roles:
+    - { role: glance,
+        tags: glance,
+        when: enable_glance | bool }
+
+- hosts:
+    - ceph-mon
+    - compute
+    - glance-api
+    - nova-api
+    - nova-conductor
+    - nova-consoleauth
+    - nova-novncproxy
+    - nova-scheduler
+    - rabbitmq
+    - memcached
+  serial: "30%"
+  roles:
+    - { role: nova,
+        tags: nova,
+        when: enable_nova | bool }
+
+- hosts:
+    - neutron-server
+    - neutron-dhcp-agent
+    - neutron-l3-agent
+    - neutron-metadata-agent
+    - compute
+    - manila-share
+    - rabbitmq
+    - memcached
+  serial: "30%"
+  roles:
+    - { role: neutron,
+        tags: neutron,
+        when: enable_neutron | bool }
+
+- hosts:
+    - ceph-mon
+    - cinder-api
+    - cinder-backup
+    - cinder-scheduler
+    - cinder-volume
+    - rabbitmq
+    - memcached
+  serial: "30%"
+  roles:
+    - { role: cinder,
+        tags: cinder,
+        when: enable_cinder | bool }
+
+- hosts:
+    - heat-api
+    - heat-api-cfn
+    - heat-engine
+    - rabbitmq
+    - memcached
+  serial: "30%"
+  roles:
+    - { role: heat,
+        tags: heat,
+        when: enable_heat | bool }
+
+- hosts:
+    - horizon
+    - memcached
+  serial: "30%"
+  roles:
+    - { role: horizon,
+        tags: horizon,
+        when: enable_horizon | bool }
+
+- hosts:
+    - murano-api
+    - murano-engine
+    - rabbitmq
+    - memcached
+  serial: "30%"
+  roles:
+    - { role: murano,
+        tags: murano,
+        when: enable_murano | bool }
+
+- hosts:
+    - ironic-api
+    - ironic-conductor
+    - ironic-inspector
+    - ironic-pxe
+    - rabbitmq
+    - memcached
+  serial: "30%"
+  roles:
+    - { role: ironic,
+        tags: ironic,
+        when: enable_ironic | bool }
+
+- hosts:
+    - magnum-api
+    - magnum-conductor
+    - rabbitmq
+    - memcached
+  serial: "30%"
+  roles:
+    - { role: magnum,
+        tags: magnum,
+        when: enable_magnum | bool }
+
+- hosts:
+    - mistral-api
+    - mistral-engine
+    - mistral-executor
+    - rabbitmq
+    - memcached
+  serial: "30%"
+  roles:
+    - { role: mistral,
+        tags: mistral,
+        when: enable_mistral | bool }
+
+- hosts:
+    - mongodb
+  serial: "30%"
+  roles:
+    - { role: mongodb,
+        tags: mongodb,
+        when: enable_mongodb | bool }
+
+- hosts:
+    - manila-api
+    - manila-share
+    - manila-scheduler
+    - rabbitmq
+    - memcached
+  serial: "30%"
+  roles:
+    - { role: manila,
+        tags: manila,
+        when: enable_manila | bool }

@@ -152,10 +152,12 @@ case "$1" in
 (upgrade)
         ACTION="Upgrading OpenStack Environment"
         EXTRA_OPTS="$EXTRA_OPTS -e action=upgrade"
+        PLAYBOOK="${BASEDIR}/ansible/site_serial.yml"
         ;;
 (reconfigure)
         ACTION="Reconfigure OpenStack service"
         EXTRA_OPTS="$EXTRA_OPTS -e action=reconfigure"
+        PLAYBOOK="${BASEDIR}/ansible/site_serial.yml"
         ;;
 (certificates)
         ACTION="Generate TLS Certificates"
