@@ -42,7 +42,7 @@ Kolla Overview
    operating-kolla
    selinux
    liberty-deployment-warning
-
+   multinode
 
 Kolla Services
 ==============
