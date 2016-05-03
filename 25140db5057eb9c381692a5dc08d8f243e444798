@@ -59,6 +59,24 @@
     },
     {
       "key": {
+        "uuid": "1a122d0e_21baf70a",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 20596
+      },
+      "writtenOn": "2016-05-03T14:02:17Z",
+      "side": 1,
+      "message": "I did follow what has been suggested in a former proposition by a maintainer.\nDo you confirm that if enable_ceph \u003d \"external\", all bool conditions will fail without errors?\nIs it compliant with the future setup manual (yes/no/other value for \"enable_service\" params) ?\n\nAnother possibility: enable_ceph\u003dyes and set ceph_external_mons. If ceph_external_mons is defined and valid will set the deployment as enable_ceph_external.\n\nWhich is best?",
+      "parentUuid": "1a122d0e_e358758c",
+      "revId": "25140db5057eb9c381692a5dc08d8f243e444798",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a122d0e_23570d59",
         "filename": "ansible/roles/ceph/templates/ceph.conf.j2",
         "patchSetId": 3
@@ -127,6 +145,24 @@
     },
     {
       "key": {
+        "uuid": "1a122d0e_5c50b60a",
+        "filename": "ansible/roles/glance/tasks/ceph.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 20596
+      },
+      "writtenOn": "2016-05-03T14:02:17Z",
+      "side": 1,
+      "message": "Because this is the proper way to do it... but it doesn\u0027t work (cf TODO).\nIf you see any reason...",
+      "parentUuid": "1a122d0e_83654146",
+      "revId": "25140db5057eb9c381692a5dc08d8f243e444798",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a122d0e_c35bb984",
         "filename": "etc/kolla/passwords.yml",
         "patchSetId": 3
@@ -138,6 +174,24 @@
       "writtenOn": "2016-04-28T13:32:51Z",
       "side": 1,
       "message": "when adding this, please ingore the cephx_keys in genpwd.py file\n\nbtw, I think this make thing more complicated. why not create the\npool automatically like now when using external ceph?",
+      "revId": "25140db5057eb9c381692a5dc08d8f243e444798",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_3cb85a2a",
+        "filename": "etc/kolla/passwords.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 20596
+      },
+      "writtenOn": "2016-05-03T14:02:17Z",
+      "side": 1,
+      "message": "This would require the admin keys. I\u0027m not sure everybody wants to give the admin key to an external user/script.\nIt\u0027s a security decision.",
+      "parentUuid": "1a122d0e_c35bb984",
       "revId": "25140db5057eb9c381692a5dc08d8f243e444798",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
