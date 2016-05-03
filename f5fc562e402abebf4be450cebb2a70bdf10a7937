@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a122d0e_7b0bf72b",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2016-05-03T15:00:09Z",
+      "side": 1,
+      "message": "I find it more natural if the default value is a list().",
+      "revId": "f5fc562e402abebf4be450cebb2a70bdf10a7937",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_5b06fb21",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2016-05-03T15:00:09Z",
+      "side": 1,
+      "message": "Same comment.",
+      "revId": "f5fc562e402abebf4be450cebb2a70bdf10a7937",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_bb058f15",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2016-05-03T15:00:09Z",
+      "side": 1,
+      "message": "get() methods accepts a default value. Use it to get rid of conditional on line 294.",
+      "revId": "f5fc562e402abebf4be450cebb2a70bdf10a7937",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_9b009304",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2016-05-03T15:00:09Z",
+      "side": 1,
+      "message": "This conditional can go away if you set the default for the cap_add parameter to empty list. See my comment below on line 670.",
+      "revId": "f5fc562e402abebf4be450cebb2a70bdf10a7937",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_fefd3509",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2016-05-03T15:00:09Z",
+      "side": 1,
+      "message": "You can also avoid this conditional by setting a default value in the get() above.",
+      "revId": "f5fc562e402abebf4be450cebb2a70bdf10a7937",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_de003903",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2016-05-03T15:00:09Z",
+      "side": 1,
+      "message": "Same comment.",
+      "revId": "f5fc562e402abebf4be450cebb2a70bdf10a7937",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_3e084d28",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2016-05-03T15:00:09Z",
+      "side": 1,
+      "message": "Same comment.",
+      "revId": "f5fc562e402abebf4be450cebb2a70bdf10a7937",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_1e0bd125",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2016-05-03T15:00:09Z",
+      "side": 1,
+      "message": "I find it really disturbing to return a boolean in a conditional. I understand the reason why you did it -- to remain consistent with the rest of the file -- so there is no need to change it now, I simply wanted to mention it.",
+      "revId": "f5fc562e402abebf4be450cebb2a70bdf10a7937",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_7e12c559",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2016-05-03T15:00:09Z",
+      "side": 1,
+      "message": "While not strictly required, I\u0027d prefer to set the default to an empty list so that the type of the cap_add option remains the same.",
+      "revId": "f5fc562e402abebf4be450cebb2a70bdf10a7937",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_5e0d4934",
+        "filename": "ansible/library/kolla_docker.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2016-05-03T15:00:09Z",
+      "side": 1,
+      "message": "Same comment.",
+      "revId": "f5fc562e402abebf4be450cebb2a70bdf10a7937",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
