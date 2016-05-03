@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "1a122d0e_54e70146",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-05-03T00:30:17Z",
+      "side": 1,
+      "message": "HA (load balancing) seems to be another problem solved by Kubernetes. So instead of deploying/managing haproxy by ourselves, Kubernetes already taking care of that by \"Service\" abstraction.",
+      "revId": "aa4807619cf199e644f3501e0d757efc8e59be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_349ec5b8",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-05-03T00:30:17Z",
+      "side": 1,
+      "message": "To avoid confusion, it should be Kubernetes Pod spec change, instead of config change for openstack services.\n\nIt is mentioned in Etherpad[1], the feature to notify/bounce Pod once configmap changes is still not there yet on Kubernestes side[2]\n[1] https://etherpad.openstack.org/p/kolla-newton-summit-kolla-kubernetes-underlay\n[2] https://github.com/kubernetes/kubernetes/issues/24957",
+      "revId": "aa4807619cf199e644f3501e0d757efc8e59be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a122d0e_763fa587",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 4
@@ -36,6 +70,23 @@
     },
     {
       "key": {
+        "uuid": "1a122d0e_b90ace25",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-05-03T00:30:17Z",
+      "side": 1,
+      "message": "why it has to be single task for all services? What if later on deployer decide to add new openstack service to their cluster? Can this task / job repeatedly run? What would the bootstrapping process be like in adding new service case (as discussed in patchset v2, it involves more than just database init)",
+      "revId": "aa4807619cf199e644f3501e0d757efc8e59be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a122d0e_f6bc5508",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 4
@@ -47,6 +98,30 @@
       "writtenOn": "2016-05-02T22:47:32Z",
       "side": 1,
       "message": "terminate",
+      "range": {
+        "startLine": 65,
+        "startChar": 72,
+        "endLine": 65,
+        "endChar": 80
+      },
+      "revId": "aa4807619cf199e644f3501e0d757efc8e59be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_7412fd0a",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-05-03T00:30:17Z",
+      "side": 1,
+      "message": "Also, does it (using k8s Job for bootstrapping) change the Kolla container ABI? That \"BOOTSTRAP\" env means starting container in bootstrap mode and run necessary thing for bootstrapping from there.",
+      "parentUuid": "1a122d0e_f6bc5508",
       "range": {
         "startLine": 65,
         "startChar": 72,
@@ -110,6 +185,104 @@
         "endLine": 77,
         "endChar": 21
       },
+      "revId": "aa4807619cf199e644f3501e0d757efc8e59be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_b4f495cf",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-05-03T00:30:17Z",
+      "side": 1,
+      "message": "Probably better to refer it as API object, to avoid confusing with all other type of objects.",
+      "parentUuid": "1a122d0e_36936d02",
+      "range": {
+        "startLine": 77,
+        "startChar": 17,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "aa4807619cf199e644f3501e0d757efc8e59be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_1402a9b4",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-05-03T00:30:17Z",
+      "side": 1,
+      "message": "s/user/operator ?",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 8
+      },
+      "revId": "aa4807619cf199e644f3501e0d757efc8e59be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_b4c5b53e",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-05-03T00:30:17Z",
+      "side": 1,
+      "message": "Same above, I don\u0027t think Kubernetes, for now, has to capability to bounce Pod for configmap change. It can only do for Pod spec change (like container image version bumping)",
+      "revId": "aa4807619cf199e644f3501e0d757efc8e59be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_34e085cc",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-05-03T00:30:17Z",
+      "side": 1,
+      "message": "or replica sets\nhttp://kubernetes.io/docs/user-guide/replicasets/",
+      "revId": "aa4807619cf199e644f3501e0d757efc8e59be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_74eb1d79",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-05-03T00:30:17Z",
+      "side": 1,
+      "message": "Do we really have fencing capability for exsiting Ansible deployment model? If it is not a feature with existing Ansible deployment, I don\u0027t think we need to mention in this spec. \n\nWhat is the problem we\u0027re trying to solve here?\n\nAlso, Kolla has the capability to deploy Ceph cluster. Making assumption of Kolla-Kubernetes can access to pre-deployed Ceph cluster seems not a solution good enough for me.",
       "revId": "aa4807619cf199e644f3501e0d757efc8e59be5f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
