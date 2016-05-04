@@ -16,6 +16,24 @@
       "revId": "dd6e7617126a0c960c62525b1f8bf371501cb08b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_be5bc7f5",
+        "filename": "ansible/roles/horizon/templates/local_settings.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 21463
+      },
+      "writtenOn": "2016-05-04T01:17:49Z",
+      "side": 1,
+      "message": "this line is not for jinja to process, it\u0027s actually python code. But I think it\u0027s a bit ugly after your review.\n\nI think we can change it to this way:\n\n{% if dashboard_webroot.endswith(\"/\") %}\nWEBROOT\u003d\u0027{{ dashboard_webroot }}\u0027\n{% else %}\nWEBROOT\u003d\u0027{{ dashboard_webroot }}/\u0027\n{% endif %}",
+      "parentUuid": "1a122d0e_5e61d3d2",
+      "revId": "dd6e7617126a0c960c62525b1f8bf371501cb08b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
