@@ -12,10 +12,17 @@ RUN yum -y install \
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
 
-ENV JAVA_HOME /usr/lib/jvm/java-1.7.0-openjdk-amd64/
+    {% if base_distro_tag == '16.04' %}
+    ENV JAVA_HOME /usr/lib/jvm/java-1.8.0-openjdk-amd64/
+    RUN apt-get install -y --no-install-recommends  openjdk-8-jre
+
+    {% else %}
+    ENV JAVA_HOME /usr/lib/jvm/java-1.7.0-openjdk-amd64/
+    RUN apt-get install -y --no-install-recommends openjdk-7-jre
+
+    {% endif %}
 
 RUN apt-get install -y --no-install-recommends \
-       openjdk-7-jre \
        elasticsearch \
     && apt-get clean
 
