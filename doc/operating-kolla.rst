@@ -33,4 +33,4 @@ This can be useful when you want to do a new clean deployment, particularly
 one changing the network topology.
 
 ``tools/cleanup-images`` can be used to remove all Docker images from the
-local Docker cache. Note: this will remove the registry also.
+local Docker cache.
