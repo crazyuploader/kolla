@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "faac7902_3202903f",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2016-05-05T20:43:11Z",
+      "side": 1,
+      "message": "Sure. In order to run neutron in \u0027thin containers\u0027, in other words one service per container, we need mount propagation from Docker. Docker added it in 1.10.\n\nMount propagation will allow us to specify \u0027shared\u0027 so that when we mount in \u0027/run/netns/\u0027, network namespaces will be shared between the neutron containers and the host.",
+      "parentUuid": "1a122d0e_3fce1e83",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "b5959759bc299b87b896e83c0f048a32b9579505",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a122d0e_1fc7e245",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 8
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "faac7902_92089c93",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2016-05-05T20:43:11Z",
+      "side": 1,
+      "message": "It is an interesting idea.  We tried this back when kolla did docker-compose.\n\nWe would deploy all the services and have them do a db sync to setup the database.  One issue we ran into was glance-api would run its db sync and try and see if keystone was around.  Keystone would want to do its db sync, but it was being hit by glance requests. This would cause keystone to fail and glance to get stuck restarting.\n\nWe could get around this issue if instead of the containers being constantly restarted on failure, they get replaced. Kubernetes would do this. So it\u0027s possible that we go this route.\n\nOne thing to note though. If we decouple the bootstrapping from the deployment it allows for the operator to have more control over each task.  So there could be some scenarios down the road where we want things decoupled.",
+      "parentUuid": "1a122d0e_1fc7e245",
+      "range": {
+        "startLine": 61,
+        "startChar": 61,
+        "endLine": 61,
+        "endChar": 77
+      },
+      "revId": "b5959759bc299b87b896e83c0f048a32b9579505",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a122d0e_2836e150",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 8
@@ -83,6 +131,30 @@
       "writtenOn": "2016-05-05T19:18:22Z",
       "side": 1,
       "message": "There\u0027s some effort going in Kubernetes contrib project.\nhttps://github.com/kubernetes/contrib/tree/master/keepalived-vip",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 59
+      },
+      "revId": "b5959759bc299b87b896e83c0f048a32b9579505",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_11482c2d",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2016-05-05T20:43:11Z",
+      "side": 1,
+      "message": "thanks for the link!",
+      "parentUuid": "1a122d0e_2836e150",
       "range": {
         "startLine": 103,
         "startChar": 0,
@@ -112,6 +184,24 @@
     },
     {
       "key": {
+        "uuid": "dab17558_917d3cea",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2016-05-05T20:43:11Z",
+      "side": 1,
+      "message": "cool will take note of it, thanks!",
+      "parentUuid": "1a122d0e_7ffff6aa",
+      "revId": "b5959759bc299b87b896e83c0f048a32b9579505",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a122d0e_ff3f86dc",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 8
@@ -123,6 +213,30 @@
       "writtenOn": "2016-05-05T16:16:38Z",
       "side": 1,
       "message": "@Ryan: just curious, does SELinux work well at Ubuntu (all Docker security examples use apparmor)?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 7
+      },
+      "revId": "b5959759bc299b87b896e83c0f048a32b9579505",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_913b7c9c",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2016-05-05T20:43:11Z",
+      "side": 1,
+      "message": "Apparmor. There was a comment about this in the last review and I forgot to change it. I\u0027ll fix it on the next iteration.",
+      "parentUuid": "1a122d0e_ff3f86dc",
       "range": {
         "startLine": 123,
         "startChar": 0,
@@ -163,6 +277,24 @@
       "writtenOn": "2016-05-05T19:18:22Z",
       "side": 1,
       "message": "Are we going to support different types of image for the same service? (centos, ubuntu, source..)",
+      "revId": "b5959759bc299b87b896e83c0f048a32b9579505",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_91d41c48",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2016-05-05T20:43:11Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "1a122d0e_886d7534",
       "revId": "b5959759bc299b87b896e83c0f048a32b9579505",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
