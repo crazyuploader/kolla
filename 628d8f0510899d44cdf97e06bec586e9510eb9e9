@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab17558_20acf4ec",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-05-05T23:15:29Z",
+      "side": 1,
+      "message": "If we\u0027re going to mention this here, we should mention the drawbacks with the approach listed in the other review. Or move the section to an Alternatives section.\n\nI don\u0027t think doing jobs \u0026 deployments are unkubernetes like. To me, it seems to have been built with the idea that some external tool would drive job/deployment creation and image version selection for upgrades. Way too much is hardcoded in the typical kubernetes template, so thats really the only way to manage it at any scale. The ordering of submitting those jobs/deployments should be all we need to create a proper cluster instead of launching everything at once and hoping things eventually converge into something useful.",
+      "revId": "628d8f0510899d44cdf97e06bec586e9510eb9e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_80c84076",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-05-05T23:15:29Z",
+      "side": 1,
+      "message": "I pretty much agree, outside the initial bootstrapping of a service.\n\nI think it would be much better to have the bootstrapping procedure be serial (or semiparallel) and a separate activity then starting back up an existing cloud. The serial process just submits jobs/deployments via kubectl/the k8s api until the bootstrapping is done, then adds all the remaining deployments.\n\nThis could allow you to skip bootstrapping steps too.\n\nFor example, I have an existing cloud. I\u0027ve already bootstrapped everything. I may want to install kubernetes on all the controller nodes, disable nova-api locally, then skip the bootstrap part for nova and just have it deploy the Deployment for nova-api. I\u0027ve then switched out a piece of my cloud to Kolla. If I do that enough times, I can get my whole cloud to Kolla without loosing things.",
+      "revId": "628d8f0510899d44cdf97e06bec586e9510eb9e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_8076803c",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-05-05T23:15:29Z",
+      "side": 1,
+      "message": "all the containers or the relevant ones? I\u0027m comfortable restarting neutron-server say, but not openvswitch-agent/l3-agent usually. We may have to carefully separate configmaps out so its easy to know which services will get restarted, potentially causing things like network outages to vm\u0027s.",
+      "revId": "628d8f0510899d44cdf97e06bec586e9510eb9e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_00e730e5",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-05-05T23:15:29Z",
+      "side": 1,
+      "message": "Should we talk about this one more in this spec or elsewhere? It almost seems like a chicken and the egg problem. \"Do you need cinder deployed to give you persistent volumes so you can deploy a database with Kubernetes for subsequently deploying Cinder?\" :)\n\nMaybe cephfs might work for this use case...",
+      "revId": "628d8f0510899d44cdf97e06bec586e9510eb9e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_c07888fb",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-05-05T23:15:29Z",
+      "side": 1,
+      "message": "An operator guide will be created with a minimum of:\n * Base requirements of a Kubernetes system (extra volume plugins, etc) that are needed to properly deploy Kolla-Kubernetes\n * Procedures for safely recovering your Cloud after power failure.\n * A list of things needing backups for disaster recovery.",
+      "revId": "628d8f0510899d44cdf97e06bec586e9510eb9e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
