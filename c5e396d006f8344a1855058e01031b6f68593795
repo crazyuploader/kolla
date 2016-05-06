@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "dab17558_ec6c829e",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-06T17:28:47Z",
+      "side": 1,
+      "message": "I think you should reference an example when you talk about the customized ansible and inja2 template.  A link I would use is:\nhttps://github.com/openstack/kolla/tree/master/ansible/roles/keystone/templates\n\nThis may require installing kolla alongside kolla-kubernete so we don\u0027t have to maintain these files in two places which would be problematic.",
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_accefa80",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-06T17:28:47Z",
+      "side": 1,
+      "message": "I\u0027d like to see some mention of reading globals.yml and all.yml to produce a list of default config values with their customization.  This customization can then parse the pod.yaml.j2 (and friends) and produce what is ultimately used in the config map.  a reconfigure is simply running this operation again and reloading the config map (with later versions of kubernetes where this configmap feature is promised iiuc).  It may even be a different section entirely.",
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_ecc48241",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-06T17:28:47Z",
+      "side": 1,
+      "message": "approach sounds good.  Why have an alternate in the spec?  I think its just confusing.  Lets stick with one approach until we find it unworkable and then figure out next steps from there.",
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_485af184",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 10
@@ -31,6 +82,40 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "dab17558_485af184",
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_ecf2c299",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-06T17:28:47Z",
+      "side": 1,
+      "message": "does the bootstrap only run once?  Is that a kubernetes new feature since 1.0?  prior to 1.0, no such thing existed.  I don\u0027t want to rely on checking if the database has been created to create it.  This was, as we found with kolla juno and prior a little flakey.  It worked 19 out of 20 times, which gave a warm fuzzy but was hardly production ready ;)\n\nI\u0027d suggest just removing this entire section.",
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_0c1746a4",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-06T17:28:47Z",
+      "side": 1,
+      "message": "the dependencies we use should go in this section.  Kubernetes is only one of them.  Others I see are docker and jinja2.  We may also end up with a dependency on kolla itself to pull in the default configuration.\n\nVersion numbers of minimum deps would be helpful\njinja2.8, docker.1.10, k8s1.3",
       "revId": "c5e396d006f8344a1855058e01031b6f68593795",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -113,6 +198,48 @@
       "writtenOn": "2016-05-06T16:23:06Z",
       "side": 1,
       "message": "@Serguei: I belive kubectl apply/replace apply to any resource include ConfigMap.",
+      "parentUuid": "dab17558_a13a93cb",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 11
+      },
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_cc741eff",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-06T17:28:47Z",
+      "side": 1,
+      "message": "lets get these two issues linked in the spec so we can get people working on them upstream to know they are issues for our implementation.",
+      "parentUuid": "dab17558_6d237a06",
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_0c7e26e4",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-06T17:28:47Z",
+      "side": 1,
+      "message": "groan on idea of iscsi volume :(",
       "parentUuid": "dab17558_a13a93cb",
       "range": {
         "startLine": 91,
@@ -233,6 +360,59 @@
     },
     {
       "key": {
+        "uuid": "dab17558_6c441274",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-06T17:28:47Z",
+      "side": 1,
+      "message": "Kevin,\n\nGood idea, but we definately want one version # for ALL the containers, and not a mixmash of version numbers.  The only use case I have heard that even makes sense for separate version numbers of containers is to (e.g. deploy Mitaka version of Keystone with Liberty versions of other containers).  This can already be done in Ansible by modifying the  globals.yaml file (but its undocumented) or alternately building the keystone mitaka container with the tag 1.1.0.\n\nWe really only want one version number for all containers imo and I\u0027d like it stated in the spec so people don\u0027t go wild with things that become unmaintainable from the CR team\u0027s perspectives of either repo.",
+      "parentUuid": "dab17558_79fe966c",
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_ccf9be4f",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-06T17:28:47Z",
+      "side": 1,
+      "message": "I\u0027d really prefer the deployment of kubernetes for the moment to be handled by the \"saltstack 2.0\" effort to make a deployment tool for kubernetes from bare metal PXE booting -\u003e full kubernetes cluster.  That way we don\u0027t have to duplicate that work and SMEs can focus on that area.\n\nThat said, we will be responsible for orchestrating the orchestrator :) (something about turtles comes to mind...).\n\nWe can do this with python or ansible or even shell.  I htink we can leave it open in the implementation.  I don\u0027t want to force people to use Ansible if they think Kubernetes is the right answer until this saltstack 2.0 effort finishes and we can integrate our work with that.",
+      "parentUuid": "dab17558_13bad023",
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_ac0c3a43",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-06T17:28:47Z",
+      "side": 1,
+      "message": "I have heard over and over strong customer requirements for this use case (controllers should be co-located, compute should be on one node and not mixed with other workloads).  Is locking a set of pods to a specific kube node not achievable?  If not, we need an upstream issue tracked for that bug to make our case in and linked in this review.",
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_6dceda5b",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 10
@@ -304,6 +484,30 @@
     },
     {
       "key": {
+        "uuid": "dab17558_2f4ddc72",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-06T17:28:47Z",
+      "side": 1,
+      "message": "kevin,\n\nRyna\u0027s proposal was to use ansible to deploy our ceph containers on bare metal (IIUC) and use ceph as our persistent storage driver with k8s.  An operator of course would be free to change this default, but we should probably make a case in the spec for how the default will operate.",
+      "parentUuid": "dab17558_b902be3c",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 18
+      },
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_52445773",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 10
@@ -345,6 +549,64 @@
         "endLine": 126,
         "endChar": 19
       },
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_0f873862",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-06T17:28:47Z",
+      "side": 1,
+      "message": "groan to more repos.  +2 to working together on common strategies for securing OpenStack and container workloads.  I do agree though, that security should be built-in as we do today with drop-root and our other security mechanisms in place (including the future work of dropping all unnecessary capabilities).\n\nBTW, please add something about the cap drop work and determine if capabilities may be set per pod currently in k8s or if this will be an ansible-only feature.",
+      "parentUuid": "dab17558_735fdc72",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 19
+      },
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_8fda0877",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-06T17:28:47Z",
+      "side": 1,
+      "message": "create globals.yaml python parser that translates jinja2 yaml files for k8s into usable globals.yaml files.\n\nNeed m0ar work items to distribute the load of  development (to create blueprints mainly).  Please add them here if you got em ;)\nRyan invite poeple to add their work items to the spec by adding a specific line \n\n\u003cPlease add your work items to the review so they may be integrated into the specification\u003e",
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_cfbb700d",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-06T17:28:47Z",
+      "side": 1,
+      "message": "Are we going to take an AIO approach first and then focus on multinode second?  I think this makes the most sense so we don\u0027t overcomplicate what is already a complicated thing :)",
       "revId": "c5e396d006f8344a1855058e01031b6f68593795",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
