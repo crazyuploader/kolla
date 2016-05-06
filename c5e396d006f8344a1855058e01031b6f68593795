@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "dab17558_a13a93cb",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 19384
+      },
+      "writtenOn": "2016-05-06T11:35:56Z",
+      "side": 1,
+      "message": "After reading documentation about configmap, I have doubt that it is a suitable mechanism when reconfiguration is required. I could not find any commands which will let updating existing configmap, it seems the only way then would be to destroy configmap and to re-create it with new configuration files. In this case container must be restarted to pick up new change. As an alternative approach I would like to suggest to use a tiny iSCSI volume, which is supported by Kubernetes, persistent and accessible by others. Others (reconfiguration in whichever form you want to see it), access iSCSI config drive, change configuration and trigger container process to re-read it. Just an idea :-)",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 11
+      },
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_d4bafcbf",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 10
