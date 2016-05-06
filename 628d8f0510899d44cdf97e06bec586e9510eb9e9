@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "dab17558_8cf696d5",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-05-06T17:10:39Z",
+      "side": 1,
+      "message": "Yeah, thats my concern. As an op, the control isn\u0027t fine grained enough and may bite us. Can we get that written up somewhere?\n\nThanks for the link. I think that helps clear up that use case a little bit. I think this is a good tool for some things but not for others.\n\nThis init in pod thing looks to be quite useful for init\u0027ing volumes that haven\u0027t been inited before. So, like, ensure a fresh db volume is available for a local mysql cluster node if it hasn\u0027t had one before on the same host.\n\nI don\u0027t think it is well suited to initing sql databases with initial schema/entries though or performing schema migrations. I think k8s jobs are much better for that case.\n\nSo, yeah, I think we should consider using init pods but carefully consider on a case by case basis which technology should be used for each type of init task. job or podinit.",
+      "parentUuid": "dab17558_090e3434",
+      "revId": "628d8f0510899d44cdf97e06bec586e9510eb9e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_80c84076",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 9
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Migration of existing cloud is a great example.\n\nFor \"bootstrap container inside Pod\" approach, it\u0027s also possible by passing different env variables (idea similar to how KOLLA_BOOTSTRAP changes the behavior of bootstrap container)",
       "parentUuid": "dab17558_80c84076",
+      "revId": "628d8f0510899d44cdf97e06bec586e9510eb9e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_8cc7b644",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-05-06T17:10:39Z",
+      "side": 1,
+      "message": "yeah, that might work, or a flag to whatever\u0027s generating the templates to just skip adding the init containers as needed?\n\nI still think the bits that I\u0027m concerned about (cloud state things: db schema, keystone users, endpoint registration) are probably best handled with jobs. The other init tasks probably could/should be init containers, since those seem to be more about initing the host the pod is to be run on or initing the pod, not initing the greater system the pod is a part of.",
+      "parentUuid": "dab17558_8e7eaaac",
       "revId": "628d8f0510899d44cdf97e06bec586e9510eb9e9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
