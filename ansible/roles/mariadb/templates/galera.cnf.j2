@@ -1,7 +1,7 @@
 {% set wsrep_driver = '/usr/lib/galera/libgalera_smm.so' if kolla_base_distro == 'ubuntu' else '/usr/lib64/galera/libgalera_smm.so' %}
 [mysqld]
 bind-address={{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
-port={{ mariadb_port }}
+port={{ database_port }}
 
 log-error=/var/log/kolla/mariadb/mariadb.log
 
