@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dab17558_090e3434",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-05-06T04:16:23Z",
+      "side": 1,
+      "message": "@Kevin, I fully understand your concern here. Putting bootstrap container inside pod, is kind of making operator feel less control over their cluster.\n\nBut it is also a true pattern other Kubernetes users talking about[1]. Also init container support is now targeting Kubernetes 1.3 release.\n\nI just want it to be mentioned here so that we don\u0027t close the door too early for alternative way of doing things.\n\n[1] https://github.com/kubernetes/kubernetes/issues/1589\n[2] https://github.com/kubernetes/kubernetes/pull/23567",
+      "parentUuid": "dab17558_20acf4ec",
+      "revId": "628d8f0510899d44cdf97e06bec586e9510eb9e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_80c84076",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 9
@@ -30,6 +48,24 @@
       "writtenOn": "2016-05-05T23:15:29Z",
       "side": 1,
       "message": "I pretty much agree, outside the initial bootstrapping of a service.\n\nI think it would be much better to have the bootstrapping procedure be serial (or semiparallel) and a separate activity then starting back up an existing cloud. The serial process just submits jobs/deployments via kubectl/the k8s api until the bootstrapping is done, then adds all the remaining deployments.\n\nThis could allow you to skip bootstrapping steps too.\n\nFor example, I have an existing cloud. I\u0027ve already bootstrapped everything. I may want to install kubernetes on all the controller nodes, disable nova-api locally, then skip the bootstrap part for nova and just have it deploy the Deployment for nova-api. I\u0027ve then switched out a piece of my cloud to Kolla. If I do that enough times, I can get my whole cloud to Kolla without loosing things.",
+      "revId": "628d8f0510899d44cdf97e06bec586e9510eb9e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_8e7eaaac",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-05-06T04:16:23Z",
+      "side": 1,
+      "message": "Migration of existing cloud is a great example.\n\nFor \"bootstrap container inside Pod\" approach, it\u0027s also possible by passing different env variables (idea similar to how KOLLA_BOOTSTRAP changes the behavior of bootstrap container)",
+      "parentUuid": "dab17558_80c84076",
       "revId": "628d8f0510899d44cdf97e06bec586e9510eb9e9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -81,6 +117,23 @@
       "writtenOn": "2016-05-05T23:15:29Z",
       "side": 1,
       "message": "An operator guide will be created with a minimum of:\n * Base requirements of a Kubernetes system (extra volume plugins, etc) that are needed to properly deploy Kolla-Kubernetes\n * Procedures for safely recovering your Cloud after power failure.\n * A list of things needing backups for disaster recovery.",
+      "revId": "628d8f0510899d44cdf97e06bec586e9510eb9e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_c92a6c7e",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 2468
+      },
+      "writtenOn": "2016-05-06T04:16:23Z",
+      "side": 1,
+      "message": "number is missing here after patchset v9 version",
       "revId": "628d8f0510899d44cdf97e06bec586e9510eb9e9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
