@@ -105,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "dab17558_efad9489",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-05-06T17:59:59Z",
+      "side": 1,
+      "message": "The feature may be added to 1.3. Its not fully baked yet.",
+      "parentUuid": "dab17558_ecf2c299",
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_0c1746a4",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 10
@@ -396,6 +414,42 @@
     },
     {
       "key": {
+        "uuid": "dab17558_ef4e34c0",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-05-06T17:59:59Z",
+      "side": 1,
+      "message": "Ah... I was kind of assuming there would be several config maps, one per Deployment or OpenStack Service type (neutron, glance, etc) to kind of match up with openstack config files. But if stuff like passwords were stored in SecretVolumes instead of config maps, maybe one config map to rule them all probably would be just fine?",
+      "parentUuid": "dab17558_6c441274",
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_af026c3c",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-05-06T17:59:59Z",
+      "side": 1,
+      "message": "+1. That gives TripeO a place to work too. they can provide bare metal and maybe k8s deployment. Then we take it from there.",
+      "parentUuid": "dab17558_ccf9be4f",
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_ac0c3a43",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 10
@@ -407,6 +461,24 @@
       "writtenOn": "2016-05-06T17:28:47Z",
       "side": 1,
       "message": "I have heard over and over strong customer requirements for this use case (controllers should be co-located, compute should be on one node and not mixed with other workloads).  Is locking a set of pods to a specific kube node not achievable?  If not, we need an upstream issue tracked for that bug to make our case in and linked in this review.",
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_0a91e699",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-05-06T17:59:59Z",
+      "side": 1,
+      "message": "Slightly more tricky then that... so, the pieces:\n * k8s nodes can be labeled. say, kolla_node_type\u003dcontroller/compute\n * k8s nodes can be labled at a hostname like level. kolla_host\u003dcontroller1\n\nYou could ensure a pod lands on a specific controller by selecting the host specifically. But then you really can\u0027t use Deployments or any of the nice features like rolling upgrades and such.\n\nInstead, you can target a Controller Deployment to the label kolla_node_type\u003dcontroller to keep them away from the computes. It buys you rolling upgrades and such but you can\u0027t easily choose where one lands then. This is where the Persistance layer comes in. If a node fails, it can move the pod to one of the other nodes automatically.\n\nThere are very very few services that really need to persist their data though. Mostly just mysql I think, so maybe just skipping Deployments for that service might be good enough? If not, the next best bet is to build up a small ceph on the kolla_node_type\u003dcontroller nodes and then persist the mysql volumes there. Then they can move around automatically. Since each controller\u0027s the same as the rest, it should be pretty fault tolerant then. There will be a performance hit doing that though.",
+      "parentUuid": "dab17558_ac0c3a43",
       "revId": "c5e396d006f8344a1855058e01031b6f68593795",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -496,6 +568,30 @@
       "side": 1,
       "message": "kevin,\n\nRyna\u0027s proposal was to use ansible to deploy our ceph containers on bare metal (IIUC) and use ceph as our persistent storage driver with k8s.  An operator of course would be free to change this default, but we should probably make a case in the spec for how the default will operate.",
       "parentUuid": "dab17558_b902be3c",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 18
+      },
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_eabbc20c",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-05-06T17:59:59Z",
+      "side": 1,
+      "message": "That would work too. But it would be nice to use kolla-k8s to deploy it if it is reasonable to do so. That way an op doesn\u0027t have to learn two different toolchains.",
+      "parentUuid": "dab17558_2f4ddc72",
       "range": {
         "startLine": 119,
         "startChar": 0,
@@ -607,6 +703,24 @@
       "writtenOn": "2016-05-06T17:28:47Z",
       "side": 1,
       "message": "Are we going to take an AIO approach first and then focus on multinode second?  I think this makes the most sense so we don\u0027t overcomplicate what is already a complicated thing :)",
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_caf99eca",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-05-06T17:59:59Z",
+      "side": 1,
+      "message": "Are AIO and multinode really much different when k8s is involved? Its intended to hide most of that stuff.\n\nPlease add my ops documentation comment from the other review (9 I think?).",
+      "parentUuid": "dab17558_cfbb700d",
       "revId": "c5e396d006f8344a1855058e01031b6f68593795",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
