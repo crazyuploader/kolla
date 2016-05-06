@@ -1,10 +1,36 @@
 #!/bin/bash
 
+function usage {
+    cat <<EOF
+Usage: $0 COMMAND [options]
+Options:
+    --help, -h           Show this usage information
+    --force, -f          Force removal of the image
+EOF
+}
+
+if [ -n "$2" ]
+then
+    usage
+    exit 0
+elif [ "$1" == "-h" ] || [ "$1" == "--help" ]
+then
+    usage
+    exit 0
+elif [ "$1" == "-f" ] || [ "$1" == "--force" ]
+then
+    force="--force"
+elif [ -n "$1" ]
+then
+    usage
+    exit 0
+fi
+
 # Move to top level directory
 REAL_PATH=$(python -c "import os,sys;print os.path.realpath('$0')")
 cd "$(dirname "$REAL_PATH")/.."
 
-. tools/validate-docker-execute
+. tools/validate-docker-execute.sh
 
 KOLLA_IMAGES=$(docker images -a --filter "label=kolla_version" --format "{{.ID}}")
 
@@ -13,4 +39,4 @@ if [[ -z "$KOLLA_IMAGES" ]]; then
     exit 0
 fi
 
-docker rmi $@ $KOLLA_IMAGES
+docker rmi $force $@ $KOLLA_IMAGES
