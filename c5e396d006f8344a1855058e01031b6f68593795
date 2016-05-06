@@ -215,6 +215,24 @@
     },
     {
       "key": {
+        "uuid": "dab17558_79fe966c",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-05-06T16:56:41Z",
+      "side": 1,
+      "message": "Until Kubernetes has better support for the use case, what about just adding a version number into the config map name, incrementing it on change, and then updating the deployments to point to the new number? the Deployment rolling upgrade procedure should then kick in and deal with restarting all the containers safely.",
+      "parentUuid": "dab17558_b65e4d43",
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_6dceda5b",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 10
@@ -250,6 +268,30 @@
       "side": 1,
       "message": "Right, there\u0027s a lot of flexibility here.  There are also many ways this could be orchestrated. \n\nIdeally the community should decouple this so that there is plenty of room for choice.",
       "parentUuid": "dab17558_6dceda5b",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 18
+      },
+      "revId": "c5e396d006f8344a1855058e01031b6f68593795",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_b902be3c",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-05-06T16:56:41Z",
+      "side": 1,
+      "message": "+1 to supporting existing storage on k8s clusters.\n\nBut, in the vain of Kolla providing a batteries included solution to make things easier, what can we do to provide a default solution that would work if the base k8s has no persistence?\n\nI haven\u0027t played with persistence yet. Does the K8s deployer have to configure it, or is it entirely up to the k8s user?\n\nIf the latter, we should be able to use k8s to deploy the persistence layer. maybe we just provide some Deployments for deploying a 3 node ceph on the controller nodes, just for controller state persistence, and then if the user wants to deploy a separate ceph for actual storage for the cloud, that would be a second ceph deployment?",
+      "parentUuid": "dab17558_b31dc411",
       "range": {
         "startLine": 119,
         "startChar": 0,
