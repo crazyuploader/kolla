@@ -18,6 +18,7 @@
     - "cron"
 
 - name: Copying over heka config files
+  register: heka_conf
   template:
     src: "heka-{{ item.src|default(item.name) }}.toml.j2"
     dest: "{{ node_config_directory }}/heka/heka-{{ item.name }}.toml"
@@ -70,3 +71,19 @@
     - "nova"
     - "rabbitmq"
     - "swift"
+
+- name: Ensuring the heka container is up
+  kolla_docker:
+    name: "heka"
+    action: "get_container_state"
+  register: container_state
+  ignore_errors: yes
+
+- name: Restarting the heka container after changing config
+  kolla_docker:
+    name: "heka"
+    action: "restart_container"
+  when:
+    - heka_conf|changed
+    - container_state|success
+    - container_state.Running == true
