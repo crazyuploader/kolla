@@ -11,6 +11,14 @@
     command: restorecon -v /etc/hostname
     when: ansible_os_family == 'RedHat'
 
+# If this fails run "apt-get install linux-image-generic-lts-wily"
+- hosts: all
+  sudo: yes
+  tasks:
+  - name: Checking LTS wily kernel version 4.2 on Ubuntu 14.04
+    command: apt-get install linux-image-generic-lts-wily
+    when: ansible_distribution == 'Ubuntu' and ansible_distribution_version == '14.04'
+
   - name: Assign hostname
     hostname:
       name: "{{ inventory_hostname }}"
