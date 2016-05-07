@@ -101,6 +101,7 @@ write_configs
 ip l a fake_interface type dummy
 
 # Actually do the deployment
+tools/kolla-ansible -vvv prechecks
 tools/kolla-ansible -vvv deploy
 tools/kolla-ansible -vvv post-deploy
 
