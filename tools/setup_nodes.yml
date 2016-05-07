@@ -21,6 +21,14 @@
       dest: /tmp/setup.sh
       mode: 0755
 
+# If this fails run "apt-get install linux-image-generic-lts-wily"
+- hosts: all
+  sudo: yes
+  tasks:
+  - name: Checking LTS wily kernel version 4.2 on Ubuntu 14.04
+    command: apt-get install linux-image-generic-lts-wily
+    when: ansible_distribution == 'Ubuntu' and ansible_distribution_version == '14.04'
+
 - hosts: all
   tasks:
   - name: Create log directory for node
