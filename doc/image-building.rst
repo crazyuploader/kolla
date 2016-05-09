@@ -197,12 +197,13 @@ Known issues
 ------------
 
 
-1. Can't build base image because docker fails to install systemd.
+1. Can't build base image because docker fails to install systemd or httpd.
 
 
    There are some issue between docker and AUFS. The simple workaround
-   to avoid the issue is that add ``-s devicemapper`` to ``DOCKER_OPTS``.
-   Get more information about the issue from DockerBug_.
+   to avoid the issue is that add ``-s devicemapper`` or ``-s btrfs`` to
+   ``DOCKER_OPTS``. Get more information about the issue from DockerBug_ and
+   how to configure Dockerbtrfs_.
 
 
 Docker Local Registry
@@ -312,3 +313,4 @@ precedence.
 
 .. _DockerBug: https://github.com/docker/docker/issues/6980
 .. _drivers: https://wiki.openstack.org/wiki/Neutron#Plugins
+.. _Dockerbtrfs: https://docs.docker.com/engine/userguide/storagedriver/btrfs-driver/#prerequisites
