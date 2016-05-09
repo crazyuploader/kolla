@@ -134,6 +134,11 @@ For Ubuntu 14.04 which uses upstart instead of systemd, run the following:
 
     mount --make-shared /run
 
+.. NOTE:: If centos/fedora/oraclelinux container images are built on an Ubuntu
+host, the backend storage driver must not be AUFS. Installing httpd in the
+container fails due to a recent `Docker issue <https://github.com/docker/docker/issues/6980>`__.
+To fix this, start docker daemon with "-s devicemapper" or "-s btrfs" (
+`configure btrfs for Docker <https://docs.docker.com/engine/userguide/storagedriver/btrfs-driver/#prerequisites>`__).
 
 On the target hosts you also need an updated version of the Docker python
 libraries. CentOS currently ships with an older version. Using pip it is
