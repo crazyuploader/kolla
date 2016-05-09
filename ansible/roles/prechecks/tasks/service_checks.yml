@@ -37,6 +37,15 @@
        or inventory_hostname in groups['neutron-metadata-agent'])
     - ansible_distribution == 'Ubuntu' and ansible_distribution_version == '14.04'
 
+- name: Checking docker backend storage driver. Set to btrfs or devicemapper if this fails
+  command: docker info
+  register: result
+  changed_when: false
+  failed_when: ('aufs' in result.stdout)
+  when:
+    - ansible_distribution == 'Ubuntu'
+    - kolla_base_distro == 'centos'
+
 - name: Checking empty passwords in passwords.yml. Run kolla-genpwd if this task fails
   local_action: command grep '^[^#].*:\s*$' "{{ CONFIG_DIR }}/passwords.yml"
   register: result
