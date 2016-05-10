@@ -8,6 +8,8 @@ RUN yum -y install \
         openstack-neutron \
         openstack-neutron-ml2 \
         openvswitch \
+        openstack-neutron-lbaas \
+        haproxy \
     && yum clean all
 
     {% elif base_distro in ['ubuntu'] %}
@@ -16,6 +18,8 @@ RUN apt-get install -y --no-install-recommends \
         neutron-plugin-ml2 \
         neutron-server \
         openvswitch-switch \
+        neutron-lbaas \
+        haproxy \
     && apt-get clean \
     && mkdir -p /usr/share/neutron \
     && ln -s /etc/neutron/api-paste.ini /usr/share/neutron/api-paste.ini
@@ -28,6 +32,7 @@ RUN yum -y install \
         conntrack-tools \
         dnsmasq \
         dnsmasq-utils \
+        haproxy \
         ipset \
         openvswitch \
         uuid \
@@ -40,6 +45,7 @@ RUN apt-get install -y --no-install-recommends \
         conntrack \
         dnsmasq \
         dnsmasq-utils \
+        haproxy \
         ipset \
         iptables \
         openvswitch-switch \
