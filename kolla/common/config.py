@@ -24,6 +24,19 @@ DELOREAN = "{}/current-passed-ci/delorean.repo".format(RDO_MIRROR)
 DELOREAN_DEPS = "{}/delorean-deps.repo".format(RDO_MIRROR)
 INSTALL_TYPE_CHOICES = ['binary', 'source', 'rdo', 'rhos']
 
+# Global Repos
+ELASTIC_SEARCH = "elasticsearch.yum.repo"
+KIBANA = "kibana.yum.repo"
+MARIADB = "mariadb.yum.repo"
+PERCONA = "http://repo.percona.com/release/7/RPMS/x86_64/" \
+          "percona-release-0.1-3.noarch.rpm"
+
+# Global GPG Keys
+MARIADB_GPG_KEY = "http://yum.mariadb.org/RPM-GPG-KEY-MariaDB"
+PERCONA_GPG_KEY = "/etc/pki/rpm-gpg/RPM-GPG-KEY-Percona"
+ELASTIC_SEARCH_GPG_KEY = "https://packages.elastic.co/GPG-KEY-elasticsearch"
+
+
 _PROFILE_OPTS = [
     cfg.ListOpt('infra',
                 default=['ceph', 'cron', 'mariadb', 'haproxy',
@@ -147,6 +160,18 @@ _BASE_OPTS = [
                 deprecated_group='kolla-build',
                 help=('Comma separated list of .rpm or .repo file(s) '
                       'or URL(s) to install before building containers')),
+    cfg.ListOpt('global_repo_setup', default=[ELASTIC_SEARCH, KIBANA, MARIADB,
+                                              PERCONA],
+                help=('Comma separated list of global repos that will '
+                      'be used to install Elastic search, Kibana, '
+                      'Mariadb, and Percona for both source and binary '
+                      'builds.')),
+    cfg.ListOpt('global_gpg_keys', default=[MARIADB_GPG_KEY, PERCONA_GPG_KEY,
+                                            ELASTIC_SEARCH_GPG_KEY],
+                help=('Comma separated list of global GPG keys that will '
+                      'be imported in order to install Elastic search, '
+                      'Mariadb, and Percona for both source and binary '
+                      'builds.')),
     cfg.StrOpt('apt_sources_list', help=('Path to custom sources.list')),
     cfg.StrOpt('apt_preferences', help=('Path to custom apt/preferences'))
 ]

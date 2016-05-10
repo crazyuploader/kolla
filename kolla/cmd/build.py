@@ -356,7 +356,14 @@ class KollaWorker(object):
         self.install_type = conf.install_type
         self.tag = conf.tag
         self.images = list()
+
+        # Custom Repo and GPG key setup in the base container
+        global_repo_setup = filter(None, conf.global_repo_setup)
+        global_gpg_keys = filter(None, conf.global_gpg_keys)
         rpm_setup_config = filter(None, conf.rpm_setup_config)
+        self.global_repo_setup = self.build_rpm_setup(global_repo_setup)
+        self.global_repo_setup = self.global_repo_setup + self.build_gpg_keys(
+            global_gpg_keys)
         self.rpm_setup = self.build_rpm_setup(rpm_setup_config)
 
         rh_base = ['fedora', 'centos', 'oraclelinux', 'rhel']
@@ -412,6 +419,26 @@ class KollaWorker(object):
         else:
             raise KollaDirNotFoundException('Image dir can not be found')
 
+    def build_gpg_keys(self, gpg_keys):
+        """Generates a list of docker commands based on provided gpg keys.
+
+        :param gpg_keys: A list of paths or URLs
+        :return: A list of docker commands
+        """
+        gpg_list = list()
+
+        for gpg in gpg_keys:
+            if gpg.startswith('http') or gpg.startswith('/etc/pki/rpm-gpg/'):
+                cmd = "RUN rpm --import {}".format(gpg)
+            else:
+                raise KollaRpmSetupUnknownConfig(
+                    'GPG keys must be provided as URLs or files that exist in '
+                    '/etc/pki/rpm-gpg/. Attempted configuration '
+                    'was {}'.format(gpg)
+                )
+            gpg_list.append(cmd)
+        return gpg_list
+
     def build_rpm_setup(self, rpm_setup_config):
         """Generates a list of docker commands based on provided configuration.
 
@@ -440,7 +467,6 @@ class KollaWorker(object):
                 )
 
             rpm_setup.append(cmd)
-
         return rpm_setup
 
     def copy_apt_files(self):
@@ -491,7 +517,8 @@ class KollaWorker(object):
                       'tag': self.tag,
                       'maintainer': self.maintainer,
                       'kolla_version': kolla_version,
-                      'rpm_setup': self.rpm_setup}
+                      'rpm_setup': self.rpm_setup,
+                      'global_repo_setup': self.global_repo_setup}
             if self.include_header:
                 with open(self.include_header, 'r') as f:
                     values['include_header'] = f.read()
