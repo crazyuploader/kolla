@@ -51,7 +51,10 @@ if PROJECT_ROOT not in sys.path:
 from kolla.common import config as common_config
 from kolla import version
 
-logging.basicConfig()
+logging.basicConfig(
+    format="%(asctime)-15s %(levelname)-8s %(message)s",
+    datefmt="%m/%d/%Y %H:%M:%S"
+)
 LOG = logging.getLogger(__name__)
 LOG.setLevel(logging.INFO)
 
@@ -97,16 +100,16 @@ class PushThread(threading.Thread):
         while True:
             try:
                 image = self.queue.get()
-                LOG.debug('%s:Try to push the image', image['name'])
+                LOG.debug('%s: Try to push the image', image['name'])
                 self.push_image(image)
             except requests_exc.ConnectionError:
-                LOG.exception('%s:Make sure Docker is running and that you'
+                LOG.exception('%s: Make sure Docker is running and that you'
                               ' have the correct privileges to run Docker'
                               ' (root)', image['name'])
                 image['status'] = "connection_error"
             finally:
                 if "error" not in image['status']:
-                    LOG.info('%s:Pushed successfully', image['name'])
+                    LOG.info('%s: Pushed successfully', image['name'])
                 self.queue.task_done()
 
     def push_image(self, image):
@@ -119,7 +122,7 @@ class PushThread(threading.Thread):
 
             if 'stream' in stream:
                 image['push_logs'] = image['logs'] + stream['stream']
-                LOG.info('%s', stream['stream'])
+                LOG.info('%s ', stream['stream'])
             elif 'errorDetail' in stream:
                 image['status'] = "error"
                 LOG.error(stream['errorDetail']['message'])
@@ -143,9 +146,9 @@ class WorkerThread(threading.Thread):
         # an 'error' status
         for child in image['children']:
             self.queue.put(child)
-            LOG.debug('%s:Added image to queue', child['name'])
+            LOG.debug('%s: Added image to queue', child['name'])
         self.queue.task_done()
-        LOG.debug('%s:Processed', image['name'])
+        LOG.debug('%s: Processed', image['name'])
 
     def run(self):
         """Executes tasks until the queue is empty"""
@@ -169,7 +172,7 @@ class WorkerThread(threading.Thread):
         dest_archive = os.path.join(image['path'], source['name'] + '-archive')
 
         if source.get('type') == 'url':
-            LOG.debug("%s:Getting archive from %s", image['name'],
+            LOG.debug("%s: Getting archive from %s", image['name'],
                       source['source'])
             try:
                 r = requests.get(source['source'], timeout=self.conf.timeout)
@@ -184,7 +187,7 @@ class WorkerThread(threading.Thread):
                 with open(dest_archive, 'wb') as f:
                     f.write(r.content)
             else:
-                LOG.error('%s:Failed to download archive: status_code %s',
+                LOG.error('%s: Failed to download archive: status_code %s',
                           image['name'], r.status_code)
                 image['status'] = "error"
                 return
@@ -193,16 +196,16 @@ class WorkerThread(threading.Thread):
             clone_dir = '{}-{}'.format(dest_archive,
                                        source['reference'].replace('/', '-'))
             try:
-                LOG.debug("%s:Cloning from %s", image['name'],
+                LOG.debug("%s: Cloning from %s", image['name'],
                           source['source'])
                 git.Git().clone(source['source'], clone_dir)
                 git.Git(clone_dir).checkout(source['reference'])
                 reference_sha = git.Git(clone_dir).rev_parse('HEAD')
-                LOG.debug("%s:Git checkout by reference %s (%s)",
+                LOG.debug("%s: Git checkout by reference %s (%s)",
                           image['name'], source['reference'], reference_sha)
             except Exception as e:
-                LOG.error("%s:Failed to get source from git", image['name'])
-                LOG.error("%s:Error:%s", image['name'], str(e))
+                LOG.error("%s: Failed to get source from git", image['name'])
+                LOG.error("%s: Error:%s", image['name'], str(e))
                 # clean-up clone folder to retry
                 shutil.rmtree(clone_dir)
                 image['status'] = "error"
@@ -212,7 +215,7 @@ class WorkerThread(threading.Thread):
                 tar.add(clone_dir, arcname=os.path.basename(clone_dir))
 
         elif source.get('type') == 'local':
-            LOG.debug("%s:Getting local archive from %s", image['name'],
+            LOG.debug("%s: Getting local archive from %s", image['name'],
                       source['source'])
             if os.path.isdir(source['source']):
                 with tarfile.open(dest_archive, 'w') as tar:
@@ -222,7 +225,7 @@ class WorkerThread(threading.Thread):
                 shutil.copyfile(source['source'], dest_archive)
 
         else:
-            LOG.error("%s:Wrong source type '%s'", image['name'],
+            LOG.error("%s: Wrong source type '%s'", image['name'],
                       source.get('type'))
             image['status'] = "error"
             return
@@ -250,20 +253,20 @@ class WorkerThread(threading.Thread):
         return buildargs
 
     def builder(self, image):
-        LOG.debug('%s:Processing', image['name'])
+        LOG.debug('%s: Processing', image['name'])
         if image['status'] == 'unmatched':
             return
 
         if (image['parent'] is not None and
                 image['parent']['status'] in ['error', 'parent_error',
                                               'connection_error']):
-            LOG.error('%s:Parent image error\'d with message "%s"',
+            LOG.error('%s: Parent image error\'d with message "%s"',
                       image['name'], image['parent']['status'])
             image['status'] = "parent_error"
             return
 
         image['status'] = "building"
-        LOG.info('%s:Building', image['name'])
+        LOG.info('%s: Building', image['name'])
 
         if 'source' in image and 'source' in image['source']:
             self.process_source(image, image['source'])
@@ -315,20 +318,20 @@ class WorkerThread(threading.Thread):
                 image['logs'] = image['logs'] + stream['stream']
                 for line in stream['stream'].split('\n'):
                     if line:
-                        LOG.info('%s:%s', image['name'], line)
+                        LOG.info('%s: %s', image['name'], line)
 
             if 'errorDetail' in stream:
                 image['status'] = "error"
-                LOG.error('%s:Error\'d with the following message',
+                LOG.error('%s: Error\'d with the following message',
                           image['name'])
                 for line in stream['errorDetail']['message'].split('\n'):
                     if line:
-                        LOG.error('%s:%s', image['name'], line)
+                        LOG.error('%s: %s', image['name'], line)
                 return
 
         image['status'] = "built"
 
-        LOG.info('%s:Built', image['name'])
+        LOG.info('%s: Built', image['name'])
         if self.conf.push:
             self.push_queue.put(image)
 
@@ -545,7 +548,7 @@ class KollaWorker(object):
                            image['parent']['status'] != 'matched'):
                         image = image['parent']
                         image['status'] = 'matched'
-                        LOG.debug('%s:Matched regex', image['name'])
+                        LOG.debug('%s: Matched regex', image['name'])
                 else:
                     image['status'] = 'unmatched'
         else:
@@ -558,10 +561,10 @@ class KollaWorker(object):
         # to help us debug and it will be extra helpful in the gate.
         for image in self.images:
             if image['status'] == 'error':
-                LOG.debug("%s:Failed with the following logs", image['name'])
+                LOG.debug("%s: Failed with the following logs", image['name'])
                 for line in image['logs'].split('\n'):
                     if line:
-                        LOG.debug("%s:%s", image['name'], ''.join(line))
+                        LOG.debug("%s: %s", image['name'], ''.join(line))
 
         self.get_image_statuses()
 
@@ -606,7 +609,7 @@ class KollaWorker(object):
             installation = dict()
             # NOTE(jeffrey4l): source is not needed when the type is None
             if self.conf._get('type', self.conf._get_group(section)) is None:
-                LOG.debug('%s:No source location found', section)
+                LOG.debug('%s: No source location found', section)
             else:
                 installation['type'] = self.conf[section]['type']
                 installation['source'] = self.conf[section]['location']
@@ -724,7 +727,7 @@ class KollaWorker(object):
         for image in self.images:
             if image['parent'] is None:
                 queue.put(image)
-                LOG.debug('%s:Added image to queue', image['name'])
+                LOG.debug('%s: Added image to queue', image['name'])
 
         return queue
 
