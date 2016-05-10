@@ -353,6 +353,8 @@ class KollaWorker(object):
         self.install_type = conf.install_type
         self.tag = conf.tag
         self.images = list()
+        global_repo_setup = filter(None, conf.global_repo_setup)
+        self.global_repo_setup = self.build_rpm_setup(global_repo_setup)
         rpm_setup_config = filter(None, conf.rpm_setup_config)
         self.rpm_setup = self.build_rpm_setup(rpm_setup_config)
 
@@ -437,7 +439,7 @@ class KollaWorker(object):
                 )
 
             rpm_setup.append(cmd)
-
+        print (rpm_setup)
         return rpm_setup
 
     def copy_apt_files(self):
@@ -488,7 +490,8 @@ class KollaWorker(object):
                       'tag': self.tag,
                       'maintainer': self.maintainer,
                       'kolla_version': kolla_version,
-                      'rpm_setup': self.rpm_setup}
+                      'rpm_setup': self.rpm_setup,
+                      'global_repo_setup': self.global_repo_setup}
             if self.include_header:
                 with open(self.include_header, 'r') as f:
                     values['include_header'] = f.read()
