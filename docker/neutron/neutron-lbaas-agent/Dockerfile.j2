@@ -1,0 +1,30 @@
+FROM {{ namespace }}/{{ image_prefix }}neutron-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if base_distro in ['ubuntu', 'debian'] %}
+    {% if install_type == 'binary' %}
+
+RUN apt-get install -y --no-install-recommends \
+        neutron-lbaas \
+    && apt-get clean
+
+    {% endif %}
+{% endif %}
+
+{% if install_type == 'source' %}
+
+	ADD neutron-lbaas-archive /neutron-lbaas-source
+	RUN ln -s neutron-lbaas-source/* neutron_lbaas \
+	    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /neutron_lbaas \
+	    && cp -r /neutron_lbaas/etc/* /etc/neutron/ \
+	    && cp -r /neutron_lbaas/etc/neutron/* /etc/neutron/ \
+	    && sed -i 's|^exec_dirs.*|exec_dirs=/var/lib/kolla/venv/bin,/sbin,/usr/sbin,/bin,/usr/bin,/usr/local/bin,/usr/local/sbin|g' /etc/neutron/rootwrap.conf
+
+{% endif %}
+
+COPY extend_start.sh /usr/local/bin/kolla_neutron_extend_start
+RUN chmod 755 /usr/local/bin/kolla_neutron_extend_start
+
+{{ include_footer }}
+
+USER neutron
