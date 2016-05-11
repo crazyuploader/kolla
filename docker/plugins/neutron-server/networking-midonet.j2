@@ -1,0 +1,16 @@
+{% if install_type == 'binary' %}
+
+RUN git clone https://github.com/openstack/networking-midonet.git \
+    && pip install -U networking-midonet/ \
+    && rm -rf networking-midonet
+
+# TODO(mandre)
+# Midokura maintains deb packages at http://builds.midonet.org/
+
+{% elif install_type == 'source' %}
+
+RUN git clone https://github.com/openstack/networking-midonet.git \
+    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt networking-midonet/ \
+    && rm -rf networking-midonet
+
+{% endif %}
