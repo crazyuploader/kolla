@@ -475,11 +475,30 @@ class KollaWorker(object):
         LOG.debug('Set atime and mtime to 0 for all content in working dir')
 
     def create_dockerfiles(self):
+        def get_plugins_directories():
+            # TODO(mandre) add ability to specify additional plugins path
+            # could be a git ref, a local dir, or a url
+            # can add as many sources as desired
+            return [os.path.join(self.working_dir, 'plugins')]
+
+        def build_plugins_list():
+            # NOTE(mandre) oslo.config has replaced dashes by underscores, that
+            # needs to be changed back to dashes to match our folder name
+            # policy
+            return {match.group(1).replace('_', '-'): self.conf[match.group(0)]
+                    for match in (re.search('enabled_(.*)_plugins', opt)
+                                  for opt in self.conf.keys()
+                                  ) if match
+                    }
+
         kolla_version = version.version_info.cached_version_string()
+        additional_plugins_dirs = get_plugins_directories()
+        plugins_list = build_plugins_list()
         for path in self.docker_build_paths:
             template_name = "Dockerfile.j2"
             env = jinja2.Environment(  # nosec: not used to render HTML
-                loader=jinja2.FileSystemLoader(path))
+                loader=jinja2.FileSystemLoader(
+                    [path] + additional_plugins_dirs))
             template = env.get_template(template_name)
             values = {'base_distro': self.base,
                       'base_image': self.conf.base_image,
@@ -491,7 +510,9 @@ class KollaWorker(object):
                       'tag': self.tag,
                       'maintainer': self.maintainer,
                       'kolla_version': kolla_version,
-                      'rpm_setup': self.rpm_setup}
+                      'rpm_setup': self.rpm_setup,
+                      'enabled_plugins': plugins_list,
+                      }
             if self.include_header:
                 with open(self.include_header, 'r') as f:
                     values['include_header'] = f.read()
