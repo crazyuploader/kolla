@@ -1,0 +1,15 @@
+# TODO(mandre) label may contain plugins for which there is no template
+{% macro add_label(plugins='') -%}
+    LABEL enabled_plugins="{{ plugins | join(',') }}"
+{% endmacro %}
+
+{% macro include_plugins_snippets(img_name, plugins='') -%}
+    {% for plugin_name in plugins -%}
+        {% include (img_name, '/', plugin_name, '.j2') | join ignore missing %}
+    {% endfor %}
+{% endmacro %}
+
+{% macro include_plugins(img_name, enabled_plugins) -%}
+    {{ add_label(enabled_plugins[img_name]) }}
+    {{ include_plugins_snippets(img_name, plugins=enabled_plugins[img_name]) }}
+{% endmacro %}
