@@ -1,0 +1,16 @@
+FROM {{ namespace }}/{{ image_prefix }}keystone:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{{ package_install }}
+
+RUN yum clean all
+
+{{ makedirs }}
+
+{{ copyfiles }}
+
+RUN usermod -a -G kolla keystone \
+    && chown -R keystone: /var/www/cgi-bin/keystone \
+    && chmod 755 /var/www/cgi-bin/keystone/*
+
+{{ include_footer }}

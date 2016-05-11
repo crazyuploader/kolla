@@ -359,6 +359,12 @@ class KollaWorker(object):
         rpm_setup_config = filter(None, conf.rpm_setup_config)
         self.rpm_setup = self.build_rpm_setup(rpm_setup_config)
 
+        # Third party plugins
+        package_dict = filter(None, conf.plugin_packages)
+        directory_dict = filter(None, conf.plugin_directories)
+        file_dict = filter(None, conf.plugin_files)
+        self.build_plugin_commands(package_dict, directory_dict, file_dict)
+
         rh_base = ['fedora', 'centos', 'oraclelinux', 'rhel']
         rh_type = ['source', 'binary', 'rdo', 'rhos']
         deb_base = ['ubuntu', 'debian']
@@ -443,6 +449,33 @@ class KollaWorker(object):
 
         return rpm_setup
 
+    def build_plugin_commands(self, package_dict, directories, files):
+        """Generates a list of docker commands based on provided configuration.
+
+        :param packages: A list of packages to install to the base_os
+               directories: A list of directories that neeed to be created
+               files: A list of files that neeed to be copied into the container
+        :return: A list of docker commands
+        """
+        plugin_commands = list()
+
+        for package in package_dict.keys():
+            if self.base in ['fedora', 'centos', 'oraclelinux', 'rhel']:
+                try:
+                    package_dict['package'] = ' '.join(package_dict['package'])
+                except TypeError:
+                    LOG.debug('%s Needs to be a list of strings',
+                              package.values())
+
+                package_dict['package'] = "RUN yum -y install {}".format(
+                    package_dict['package'])
+
+        #TODO: Add more base distro support
+        #TODO: Use the keys to determine what container will get which
+        #packages/dirs/files
+
+        return (package_cmd, directories, files)
+
     def copy_apt_files(self):
         if self.conf.apt_sources_list:
             shutil.copyfile(
@@ -492,6 +525,9 @@ class KollaWorker(object):
                       'maintainer': self.maintainer,
                       'kolla_version': kolla_version,
                       'rpm_setup': self.rpm_setup}
+                      #TODO: Add params here per service that will overwrite
+                      # what's in the dockerfile
+                      # keystone_plugin_packages: self.keystone_plugin_packages
             if self.include_header:
                 with open(self.include_header, 'r') as f:
                     values['include_header'] = f.read()

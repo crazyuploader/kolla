@@ -147,6 +147,19 @@ _BASE_OPTS = [
                 deprecated_group='kolla-build',
                 help=('Comma separated list of .rpm or .repo file(s) '
                       'or URL(s) to install before building containers')),
+    #TODO: default neutron-openvswitch plugin
+    cfg.ListOpt('plugin_packages', help=('A dictionary with keys in the form '
+                'of <service>-plugin whose values contain a comma separated '
+                'list third party plugin(s) packages to be installed.')),
+    cfg.ListOpt('plugin_directories', help=('A dictionary with keys in the '
+                'form of <service>-plugin whose values contain a comma '
+                 'separated list third party plugin(s) directories that will '
+                 'created in the container.')),
+    cfg.ListOpt('plugin_files', help=('A dictionary with keys in the form '
+                'of <service>-plugin whose values contain a comma separated '
+                'list of third party plugin(s) file(s) that will be copyed '
+                'into the container.')),
+
     cfg.StrOpt('apt_sources_list', help=('Path to custom sources.list')),
     cfg.StrOpt('apt_preferences', help=('Path to custom apt/preferences'))
 ]
