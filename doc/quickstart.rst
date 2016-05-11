@@ -433,6 +433,14 @@ deployment.  Optionally, the passwords may be populate in the file by hand.
 
     kolla-genpwd
 
+Encrypt the passwords.yml file using ansible vault
+
+::
+
+    ansible-vault encrypt passwords.yml
+
+and provide the encryption password.
+
 Start by editing /etc/kolla/globals.yml. Check and edit, if needed, these
 parameters: kolla_base_distro, kolla_install_type. These parameters should
 match what you used in the "kolla-build" command line. The default for
