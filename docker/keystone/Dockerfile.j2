@@ -62,6 +62,11 @@ RUN ln -s keystone-source/* keystone \
 
 {% endif %}
 
+# Plugins
+{% import 'plugins_helper.j2' as plugins_helper %}
+{{ plugins_helper.add_label('keystone') }}
+{{ plugins_helper.include_plugins('keystone', {{ keystone_plugin }}) }}
+
 RUN usermod -a -G kolla keystone \
     && chown -R keystone: /var/www/cgi-bin/keystone \
     && chmod 755 /var/www/cgi-bin/keystone/*
