@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "dab17558_a64db2c5",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 19384
+      },
+      "writtenOn": "2016-05-11T21:05:29Z",
+      "side": 1,
+      "message": "Logging\n\nFor logging I would like to suggest the following solution in order to achieve centralized logging but without sharing volumes between pods. Since we have a pod per service and we can run multiple containers in the pod, I propose to have a logging container per service running in the same pod. The purpose of this container is to have shared volume with a service which is mapped to the location where the service example keystone, stores its logs and to transfer/push to central logging pod for storage. This solution will allow much more flexible approach, as the location of centralized logging could change and service\u0027s logging container is capable to discover where the centralized logging pod is and push info towards it.",
+      "revId": "838b6ef0e668bb9489f6ed26c10f76d7d526087c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_8937f64b",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 14
