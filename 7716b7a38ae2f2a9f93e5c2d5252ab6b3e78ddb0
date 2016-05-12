@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab17558_4bcdd985",
+        "filename": "docker/keystone/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2016-05-12T09:07:44Z",
+      "side": 1,
+      "message": "The call to add_label is already in the include_plugins macro and is not needed here.\n\nThe second argument to `include_plugins` must be the enabled_plugins variable:\n{{ plugins_helper.include_plugins(\u0027keystone\u0027, enabled_plugins) }}\n\nThere are ways to not have to pass the variable, but that involve the macro to have access to the whole context and is not less verbose in the end.",
+      "revId": "7716b7a38ae2f2a9f93e5c2d5252ab6b3e78ddb0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
