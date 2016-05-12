@@ -123,3 +123,66 @@ class TestContainer(base.BaseTestCase):
         self.dw.dc.containers = mock.MagicMock(return_value=[expect_data])
         resp_data = self.dw.check_container()
         self.assertEqual(expect_data, resp_data)
+
+    def test_check_container_differs(self):
+        """This test with no difference in container."""
+
+        fake_container_info = dict(
+            HostConfig=dict(IpcMode='FakeIpcMode',
+                            CapAdd=['ALL'],
+                            SecurityOpt=['FakeSecurityOpt'],
+                            PidMode='FakePidMode',
+                            Privileged='FakePrivileged',
+                            VolumesFrom='FakeVolumesFrom',
+                            Binds=dict(mybind='FakeBinds')
+                            ),
+            Config=dict(Image='busybox:buildroot-2014.02',
+                        Labels=dict(mylabels='FakeLabels'),
+                        Volumes=dict(Name="myvol"),
+                        Env=['myenv=FakeEnv']
+                        ),
+            Image='busybox:buildroot-2014.02'
+        )
+
+        self.dw.params = dict(name='test_container',
+                              ipc_mode='FakeIpcMode',
+                              cap_add=['ALL'],
+                              security_opt=['FakeSecurityOpt'],
+                              pid_mode='FakePidMode',
+                              privileged='FakePriviledged',
+                              volumes_from='FakeVolumesFrom',
+                              image='busybox:buildroot-2014.0',
+                              Labels=dict(mylabels='FakeLabels'),
+                              volumes=dict(Name="myvol:mybind:FakeBinds"),
+                              env=['myenv=FakeEnv']
+                              )
+        self.dw.check_container = mock.MagicMock(return_value=True)
+        self.dw.dc.inspect_container = mock.MagicMock(
+            return_value=fake_container_info)
+        kd.docker.utils.parse_repository_tag = mock.MagicMock(
+            return_value='FakeTag')
+        self.dw.self.check_image = mock.MagicMock(
+            return_value={'id': 'busybox:buildroot-2014.02',
+                          'Labels': dict(mylabels='FakeLabels')
+                          })
+        self.dw.check_container_differs()
+        self.dw.compare_cap_add.assert_called_once_with(
+            fake_container_info)
+        self.dw.compare_security_opt.assert_called_once_with(
+            fake_container_info)
+        self.dw.compare_image.assert_called_once_with(
+            fake_container_info)
+        self.dw.compare_ipc_mode.assert_called_once_with(
+            fake_container_info)
+        self.dw.compare_labels.assert_called_once_with(
+            fake_container_info)
+        self.dw.compare_privileged.assert_called_once_with(
+            fake_container_info)
+        self.dw.compare_pid_mode.assert_called_once_with(
+            fake_container_info)
+        self.dw.compare_volumes.assert_called_once_with(
+            fake_container_info)
+        self.dw.compare_volumes_from.assert_called_once_with(
+            fake_container_info)
+        self.dw.compare_environment.assert_called_once_with(
+            fake_container_info)
