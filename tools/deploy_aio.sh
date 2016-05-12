@@ -67,17 +67,15 @@ enable_horizon: "no"
 enable_heat: "no"
 EOF
 
-    cat << EOF > /etc/kolla/config/nova-compute.conf
-[libvirt]
-virt_type=qemu
-EOF
-
     cat << EOF > /etc/kolla/config/nova.conf
 [DEFAULT]
 osapi_compute_workers = 1
 
 [conductor]
 workers = 1
+
+[libvirt]
+virt_type=qemu
 EOF
 
     cat << EOF > /etc/kolla/config/glance.conf
