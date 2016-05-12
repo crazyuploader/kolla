@@ -10,7 +10,9 @@ export KOLLA_TYPE=$2
 export KEEPALIVED_VIRTUAL_ROUTER_ID=$(shuf -i 1-255 -n 1)
 
 function copy_logs {
-    cp -rnL /var/lib/docker/volumes/kolla_logs/_data/* /tmp/logs/kolla/
+    cp -rnL /var/lib/docker/volumes/kolla_logs/_data /tmp/logs/kolla
+    cp -rnL /etc/kolla /tmp/logs/kolla_configs
+    cp -rnL /var/log /tmp/logs/system_logs
     # NOTE(SamYaple): Fix permissions for log extraction in gate
 
     if [[ -x "$(command -v journalctl)" ]]; then
@@ -19,7 +21,8 @@ function copy_logs {
         cp /var/log/upstart/docker.log /tmp/logs/kolla/docker.log
     fi
 
-    chmod -R 777 /tmp/logs/kolla/
+    ls -alh /tmp/logs/
+    chmod -R 777 /tmp/logs/*
 }
 
 function sanity_check {
@@ -65,6 +68,7 @@ network_interface: "${PRIVATE_INTERFACE}"
 neutron_external_interface: "fake_interface"
 enable_horizon: "no"
 enable_heat: "no"
+openstack_logging_debug: "True"
 EOF
 
     cat << EOF > /etc/kolla/config/nova-compute.conf
