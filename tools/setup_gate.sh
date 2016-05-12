@@ -116,10 +116,13 @@ function setup_logging {
     # This directory is the directory that is copied with the devstack-logs
     # publisher. It must exist at /home/jenkins/workspace/<job-name>/logs
     mkdir logs
+    
+    ls -alh logs
 
     # For ease of access we symlink that logs directory to a known path
     ln -s $(pwd)/logs /tmp/logs
-    mkdir -p /tmp/logs/{ansible,build,kolla}
+    mkdir -p /tmp/logs/{ansible,build}
+    ls -alh /tmp/logs
 }
 
 setup_logging
