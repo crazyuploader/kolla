@@ -109,7 +109,19 @@ function setup_ansible {
 }
 
 function setup_node {
-    ansible-playbook -i ${RAW_INVENTORY} tools/setup_nodes.yml
+    ansible-playbook -vvv -i ${RAW_INVENTORY} tools/setup_nodes.yml
+    ansible all -i ${RAW_INVENTORY} -m setup > /tmp/logs/ansible/initial-setup-after-setup-node
+    ansible all -s -i ${RAW_INVENTORY} -m setup > /tmp/logs/ansible/initial-setup-after-setup-node-sudo
+
+    ansible all -i ${RAW_INVENTORY} -a 'uname -a'
+    ansible all -i ${RAW_INVENTORY} -a 'cat /proc/sys/kernel/hostname'
+    ansible all -i ${RAW_INVENTORY} -a 'hostnamectl set-hostname node1'
+    ansible all -i ${RAW_INVENTORY} -a 'uname -a'
+    ansible all -i ${RAW_INVENTORY} -a 'cat /proc/sys/kernel/hostname'
+    ansible all -i ${RAW_INVENTORY} -a 'hostname node1'
+    ansible all -i ${RAW_INVENTORY} -a 'uname -a'
+    ansible all -i ${RAW_INVENTORY} -a 'cat /proc/sys/kernel/hostname'
+    exit 1
 }
 
 function setup_logging {
