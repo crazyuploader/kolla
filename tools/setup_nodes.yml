@@ -2,18 +2,40 @@
 - hosts: all
   sudo: yes
   tasks:
-  - name: Setup /etc/hosts
+  - command: ps auxf
+  - command: cat /etc/hostname
+  - command: hostname
+  - command: hostname -f
+  - command: hostnamectl status
+
+  - name: setup /etc/hosts
+    copy:
+      src: /etc/hosts
+      dest: /etc/hosts
+  - command: hostnamectl status
+
+  - name: setup /etc/hosts
     copy:
       src: /etc/hosts
       dest: /etc/hosts
 
-  - name: Ensure /etc/hostname is valid for SELinux
+  - name: ensure /etc/hostname is valid for selinux
     command: restorecon -v /etc/hostname
     when: ansible_os_family == 'RedHat'
 
-  - name: Assign hostname
+  - name: assign hostname
     hostname:
       name: "{{ inventory_hostname }}"
+
+  - command: hostnamectl set-hostname {{ inventory_hostname }}
+  - command: hostname {{ inventory_hostname }}
+
+  - command: cat /etc/hostname
+  - command: hostname
+  - command: hostname -f
+  - command: hostnamectl status
+  - command: uname -a
+  - command: cat /proc/sys/kernel/hostname
 
   - name: Copy setup script
     copy:
@@ -23,13 +45,14 @@
 
 - hosts: all
   tasks:
+  - command: ps auxf
+  - command: cat /proc/sys/kernel/hostname
+  - command: cat /etc/hostname
+  - command: hostname
+  - command: hostname -f
+  - command: hostnamectl status
+  - command: uname -a
   - name: Create log directory for node
     file:
       state: directory
       path: /tmp/{{ inventory_hostname }}
-
-  - name: Run node setup
-    shell: sudo /tmp/setup.sh
-
-  - name: Changing permissions of docker socket to 666
-    shell: sudo chmod 0666 /run/docker.sock
