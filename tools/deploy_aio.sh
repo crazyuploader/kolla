@@ -11,6 +11,7 @@ export KEEPALIVED_VIRTUAL_ROUTER_ID=$(shuf -i 1-255 -n 1)
 
 function copy_logs {
     cp -rnL /var/lib/docker/volumes/kolla_logs/_data/* /tmp/logs/kolla/
+    cp /etc/hosts /tmp/logs/kolla/
     # NOTE(SamYaple): Fix permissions for log extraction in gate
 
     if [[ -x "$(command -v journalctl)" ]]; then
