@@ -99,7 +99,7 @@ write_configs
 
 # Create dummy interface for neutron
 ip l a fake_interface type dummy
-
+hostname
 # Actually do the deployment
 tools/kolla-ansible -vvv deploy
 tools/kolla-ansible -vvv post-deploy
