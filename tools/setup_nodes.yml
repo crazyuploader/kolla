@@ -2,18 +2,37 @@
 - hosts: all
   sudo: yes
   tasks:
-  - name: Setup /etc/hosts
+  - command: cat /etc/hostname
+  - command: hostname
+  - command: hostname -f
+  - command: hostnamectl status
+
+  - name: setup /etc/hosts
+    copy:
+      src: /etc/hosts
+      dest: /etc/hosts
+  - command: hostnamectl status
+
+  - name: setup /etc/hosts
     copy:
       src: /etc/hosts
       dest: /etc/hosts
 
-  - name: Ensure /etc/hostname is valid for SELinux
+  - name: ensure /etc/hostname is valid for selinux
     command: restorecon -v /etc/hostname
     when: ansible_os_family == 'RedHat'
 
-  - name: Assign hostname
+  - name: assign hostname
     hostname:
       name: "{{ inventory_hostname }}"
+
+  - command: hostnamectl set-hostname {{ inventory_hostname }}
+  - command: hostname {{ inventory_hostname }}
+
+  - command: cat /etc/hostname
+  - command: hostname
+  - command: hostname -f
+  - command: hostnamectl status
 
   - name: Copy setup script
     copy:
@@ -23,6 +42,10 @@
 
 - hosts: all
   tasks:
+  - command: cat /etc/hostname
+  - command: hostname
+  - command: hostname -f
+  - command: hostnamectl status
   - name: Create log directory for node
     file:
       state: directory
