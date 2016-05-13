@@ -1,5 +1,16 @@
 #!/bin/bash
 
+# Bootstrap and exit if KOLLA_BOOTSTRAP variable is set. This catches all cases
+# of the KOLLA_BOOTSTRAP variable being set, including empty.
+if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
+    OPENSTACK_ROLE_LIST=$(openstack role list | grep _member_)
+    if [[ "_member_" != "$OPENSTACK_ROLE_LIST" ]]; then
+        openstack role create _member_
+    fi
+    exit 0
+fi
+exit 0
+
 # NOTE(pbourke): httpd will not clean up after itself in some cases which
 # results in the container not being able to restart. (bug #1489676, 1557036)
 if [[ "${KOLLA_BASE_DISTRO}" =~ debian|ubuntu ]]; then

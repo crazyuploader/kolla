@@ -1,4 +1,7 @@
 ---
 - include: config.yml
 
+- include: bootstrap.yml
+  when: inventory_hostname in groups['horizon']
+
 - include: start.yml
