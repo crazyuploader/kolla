@@ -101,6 +101,8 @@ write_configs
 ip l a fake_interface type dummy
 
 # Actually do the deployment
+ansible all -i 'localhost,' -m setup > /tmp/logs/ansible/befor-deploy
+exit 1
 tools/kolla-ansible -vvv deploy
 tools/kolla-ansible -vvv post-deploy
 
