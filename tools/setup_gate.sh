@@ -79,7 +79,7 @@ function setup_inventory {
     if [[ "${DISTRO}" == "Debian" ]]; then
         ANSIBLE_CONNECTION_TYPE=ssh
     else
-        ANSIBLE_CONNECTION_TYPE=local
+        ANSIBLE_CONNECTION_TYPE=ssh
     fi
 
     echo -e "127.0.0.1\tlocalhost" > /tmp/hosts
@@ -110,6 +110,8 @@ function setup_ansible {
 
 function setup_node {
     ansible-playbook -i ${RAW_INVENTORY} tools/setup_nodes.yml
+    ansible all -i ${RAW_INVENTORY} -m setup > /tmp/logs/ansible/initial-setup-after
+    exit 1
 }
 
 function setup_logging {
