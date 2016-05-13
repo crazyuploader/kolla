@@ -76,17 +76,11 @@ function setup_ssh {
 function setup_inventory {
     local counter=0
 
-    if [[ "${DISTRO}" == "Debian" ]]; then
-        ANSIBLE_CONNECTION_TYPE=ssh
-    else
-        ANSIBLE_CONNECTION_TYPE=local
-    fi
-
     echo -e "127.0.0.1\tlocalhost" > /tmp/hosts
     for ip in $(cat /etc/nodepool/{node_private,sub_nodes_private}); do
         : $((counter++))
         echo -e "${ip}\tnode${counter} $(ssh ${ip} hostname)" >> /tmp/hosts
-        echo "node${counter} ansible_connection=${ANSIBLE_CONNECTION_TYPE}" >> ${RAW_INVENTORY}
+        echo "node${counter}" >> ${RAW_INVENTORY}
     done
 
     sudo chown root: /tmp/hosts
@@ -109,7 +103,31 @@ function setup_ansible {
 }
 
 function setup_node {
-    ansible-playbook -i ${RAW_INVENTORY} tools/setup_nodes.yml
+    ansible-playbook -vvv -i ${RAW_INVENTORY} tools/setup_nodes.yml
+    # hostname here is not correct
+    hostname
+    hostnamectl
+    cat /etc/hostname
+    cat /etc/sysconfig/network
+    cat /proc/sys/kernel/hostname
+    # change the hostname in current session
+    sudo hostnamectl set-hostname node1
+
+    # hostname here is right
+    hostname
+    hostnamectl
+    cat /etc/hostname
+    cat /etc/sysconfig/network
+    cat /proc/sys/kernel/hostname
+    ansible all -i ${RAW_INVENTORY} -m setup > /tmp/logs/ansible/initial-setup-after-setup-node
+
+    sudo hostname
+    sudo hostnamectl
+    sudo cat /etc/hostname
+    sudo cat /etc/sysconfig/network
+    sudo cat /proc/sys/kernel/hostname
+    sudo ansible all -i ${RAW_INVENTORY} -m setup > /tmp/logs/ansible/initial-setup-after-setup-node-sudo
+    exit 1
 }
 
 function setup_logging {
