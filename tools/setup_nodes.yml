@@ -6,6 +6,9 @@
     copy:
       src: /etc/hosts
       dest: /etc/hosts
+  # show the original hostname and inventory_hostname
+  - command:  hostnamectl status
+  - debug: var=inventory_hostname
 
   - name: Ensure /etc/hostname is valid for SELinux
     command: restorecon -v /etc/hostname
@@ -14,6 +17,9 @@
   - name: Assign hostname
     hostname:
       name: "{{ inventory_hostname }}"
+  # the hostname and inventory_hostname is change as expected here
+  - command:  hostnamectl status
+  - debug: var=inventory_hostname
 
   - name: Copy setup script
     copy:
@@ -23,13 +29,17 @@
 
 - hosts: all
   tasks:
+  # the hostname and inventory_hostname here are expected too.
   - name: Create log directory for node
     file:
       state: directory
       path: /tmp/{{ inventory_hostname }}
+  - command: hostnamectl
 
   - name: Run node setup
-    shell: sudo /tmp/setup.sh
+    shell: sudo timeout 600 bash -x /tmp/setup.sh
+    failed_when: false
 
   - name: Changing permissions of docker socket to 666
     shell: sudo chmod 0666 /run/docker.sock
+    failed_when: false
