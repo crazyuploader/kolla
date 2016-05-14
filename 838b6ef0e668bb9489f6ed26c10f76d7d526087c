@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "dab17558_2263ea42",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2016-05-14T16:25:50Z",
+      "side": 1,
+      "message": "There\u0027s a counter argument to this approach.\n\nKubernetes handles an upgrade in a single operation by scaling down the old running containers and scaling up new containers. If kolla-kubernetes has a separate operation for bootstrapping it means that the native kubernetes upgrade can\u0027t be used.  The upgrade would require the operator to tell Kubernetes to scale down a service\u0027s running containers, do a data base sync for that service, and scale back up the new services.\n\nI think the above solution is a possibility, but would require heavy orchestration.\n\nOther options:\n\n1)\nCreate 2 pods per OpenStack service.  One pod is designed to do the bootstrapping/db_sync while the other pod runs as the normal service.  This will also require some orchestration and the bootstrap pod will need to be setup to never restart or be replicated.\n\n2)\nUse a sidecar container in the pod to handle the database sync with proper health checking to make sure the services are coming up healthy.  The big difference between kolla\u0027s old docker-compose solution and Kubernetes, is that docker-compose would only restart the containers.  Kubernetes will completely reschedule them.  Which means, removing the pod and restarting it.  The reason this would fix that race condition failure kolla saw from docker-compose is because glance would be rescheduled on failure allowing keystone to get a chance to sync with the database and become active.  There can also be health checks around this to help determine order.\n\nIf kolla-kubernetes used this sidecar approach, it would regain the use of native Kubernetes upgrades.\n\nhttp://blog.kubernetes.io/2015/06/the-distributed-system-toolkit-patterns.html",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 77
+      },
+      "revId": "838b6ef0e668bb9489f6ed26c10f76d7d526087c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_1d8169fb",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 14
