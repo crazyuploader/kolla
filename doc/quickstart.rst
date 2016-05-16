@@ -18,9 +18,7 @@ Recommended Environment
 If developing or evaluating Kolla, the community strongly recommends using bare
 metal or a virtual machine.  Follow the instructions in this document to get
 started with deploying OpenStack on bare metal or a virtual machine with Kolla.
-
-.. NOTE:: There are other deployment environments referenced below in
-`Additional Environments`_.
+There are other deployment environments referenced below in `Additional Environments`_
 
 
 Install Dependencies
@@ -160,6 +158,7 @@ To install and start on Debian based systems execute the following:
 
     apt-get install ntp
 
+
 Libvirt is started by default on many operating systems. Please disable libvirt
 on any machines that will be deployment targets. Only one copy of libvirt may
 be running at a time.
@@ -276,8 +275,8 @@ Local Registry
 --------------
 
 A local registry is not required for an all-in-one installation.  Check out the
-`multinode doc`_ for more information on using a local registry.  Otherwise, the
-`dockerhub image registry https://hub.docker.com/u/kollaglue/`__ contains all images from each of Kolla's major releases. The latest release tag is
+:doc:`multinode` for more information on using a local registry.  Otherwise, the
+`Docker Hub Image Registry`_ contains all images from each of Kolla's major releases. The latest release tag is
 2.0.0 for Mitaka.
 
 
@@ -289,11 +288,11 @@ These options permit the development of Kolla without disrupting the host
 operating system.
 
 If developing Kolla on an OpenStack cloud environment that supports Heat,
-follow the `Heat developer environment guide <heat-dev-env>`__.
+follow the :doc:`heat-dev-env`.
 
 If developing Kolla on a system that provides VirtualBox or Libvirt in
 addition to Vagrant, use the Vagrant virtual environment documented in
-`Vagrant developer environment guide <vagrant-dev-env>`__.
+:doc:`vagrant-dev-env`.
 
 Currently the Heat development environment is entirely non-functional.
 The Kolla core reviewers have debated removing it from the repository
@@ -317,7 +316,7 @@ using the Docker Hub registry with the current OpenStack CI/CD systems.
 The Kolla community builds and pushes tested images for each tagged release of
 Kolla, but if running from master, it is recommended to build images locally.
 
-Checkout the `image-building doc`_ for more advanced build configuration.
+Checkout the :doc:`image-building` for more advanced build configuration.
 
 Before running the below instructions, ensure the docker daemon is running
 or the build process will fail. To build images using default parameters run:
@@ -375,7 +374,7 @@ to `devstack <http://docs.openstack.org/developer/devstack/>`__ deploy which
 installs all OpenStack services on a single host. In the "multinode" deploy,
 OpenStack services can be run on specific hosts. This documentation only
 describes deploying *all-in-one* method as most simple one. To setup multinode
-see the `multinode doc`_.
+see the :doc:`multinode`.
 
 Each method is represented as an Ansible inventory file. More information on
 the Ansible inventory file can be found in the Ansible `inventory introduction
@@ -626,7 +625,5 @@ prompted to create an index. Please create an index using the name ``log-*``.
 This step is necessary until the default Kibana dashboard is implemented in
 Kolla.
 
-.. _Additional Environments: ./quickstart.rst#additional-environments
-.. _multinode doc: ./multinode.rst
-.. _dockerhub image: https://hub.docker.com/u/kollaglue/
-.. _image-building doc: ./image-building.rst
+.. _Additional Environments: ./quickstart.html#additional-environments
+.. _Docker Hub Image Registry: https://hub.docker.com/u/kollaglue/
