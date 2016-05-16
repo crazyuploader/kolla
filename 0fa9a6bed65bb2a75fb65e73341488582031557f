@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "dab17558_e4ad4eea",
+        "filename": "tools/cleanup-images",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 11105
+      },
+      "writtenOn": "2016-05-16T11:18:03Z",
+      "side": 1,
+      "message": "There are more than one suggested throughout the review\n\n1. Paul suggest to use getopts se getopts or just check the length of \"$#\"\n\n2. Martin suggested, the $@ here means that all arguments passed to cleanup-images will also be passed to `docker rmi`\n\n3. Jeffrey suggested KOLLA_IMAGES\u003d$(docker images --filter \"label\u003dkolla_version\" | awk \u0027{if ($1\u003d\u003d\"\u003cnone\u003e\") print $3;else print $1\":\"$2}\u0027)",
+      "parentUuid": "dab17558_4937cefe",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "0fa9a6bed65bb2a75fb65e73341488582031557f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_808ee4cd",
         "filename": "tools/cleanup-images",
         "patchSetId": 7
