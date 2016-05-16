@@ -125,4 +125,4 @@ Run the deployment:
 
     kolla-ansible deploy -i <path/to/multinode/inventory/file>
 
-.. _quickstart guide: ./quickstart.rst#deploying-kolla
+.. _quickstart guide: ./quickstart.html#deploying-kolla
