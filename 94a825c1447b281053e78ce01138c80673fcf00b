@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab17558_4c2393bd",
+        "filename": "ansible/inventory/all-in-one",
+        "patchSetId": 14
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-16T15:13:19Z",
+      "side": 1,
+      "message": "isn\u0027t there a ceilometer-compute?",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_b731acef",
+        "filename": "ansible/roles/ceilometer/tasks/bootstrap.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-16T15:13:19Z",
+      "side": 1,
+      "message": "nice :)",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_f79b34c7",
+        "filename": "ansible/roles/ceilometer/tasks/bootstrap_service.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-16T15:13:19Z",
+      "side": 1,
+      "message": "something is needed to create the named volume.",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_774c6442",
+        "filename": "ansible/roles/ceilometer/tasks/register.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-16T15:13:19Z",
+      "side": 1,
+      "message": "I htink it is typical to create named volumes here.",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_d7a6f0bf",
+        "filename": "ansible/roles/ceilometer/tasks/start.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-16T15:13:19Z",
+      "side": 1,
+      "message": "why is a run bindmount needed?  I\u0027d really like to get rid of these is at all possible across Kolla.  To get there, can\u0027t add more :)  If you can explain why its mandatory that will be fine.  TIA :)",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_37adbc84",
+        "filename": "ansible/roles/ceilometer/templates/ceilometer.conf.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-16T15:13:19Z",
+      "side": 1,
+      "message": "isn\u0027t auth_url/auth_uri enough here?  Or is this service credentials thing needed?  This seems counter to how the rest of OpenStack operates.",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_3732dc5e",
+        "filename": "ansible/roles/glance/templates/glance-api.conf.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-16T15:13:19Z",
+      "side": 1,
+      "message": "rpc_backend should always be used, as we don\u0027t implement other AMQP backends.  As a result, I\u0027d recommend placing rpc_backend outside the conditional or removing entirely.",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_57d960f2",
+        "filename": "ansible/roles/glance/templates/glance-api.conf.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-16T15:13:19Z",
+      "side": 1,
+      "message": "any downside to just making messagingv2 the default, whatever messagingv2 is ? :)  I\u0027m thinking switching between them after a deployment will be a bear, so might as well bite the bullet and do it now.  Do you have more information available?",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_57004034",
+        "filename": "ansible/roles/glance/templates/glance-api.conf.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-16T15:13:19Z",
+      "side": 1,
+      "message": "might as well just define this stuff all the time without the conditional.",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_5787a0b4",
+        "filename": "ansible/roles/glance/templates/glance-registry.conf.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-05-16T15:13:19Z",
+      "side": 1,
+      "message": "see last comment from glance-api.conf.j2",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
