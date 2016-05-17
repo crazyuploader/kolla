@@ -43,7 +43,7 @@ and OverlayFS. In order to update kernel in Ubuntu 14.04 LTS to 4.2, run:
 
 ::
 
-    apt-get install linux-image-generic-lts-wily
+    apt-get -y install linux-image-generic-lts-wily
 
 .. NOTE:: Install is *very* sensitive about version of components.  Please
   review carefully because default Operating System repos are likely out of
@@ -63,8 +63,8 @@ Make sure the ``pip`` package manager is installed before proceeding:
 ::
 
     # CentOS 7
-    yum install epel-release
-    yum install python-pip
+    yum -y install epel-release
+    yum -y install python-pip
 
     # Ubuntu 14.04 LTS
     apt-get install python-pip
@@ -125,7 +125,7 @@ libraries:
 
 ::
 
-    yum install -y python-docker-py
+    yum -y install python-docker-py
 
 
 Or using ``pip`` to install a latest version:
@@ -256,7 +256,7 @@ client code:
 ::
 
    # Ubuntu
-   apt-get install -y python-dev libffi-dev libssl-dev gcc
+   apt-get -y install python-dev libffi-dev libssl-dev gcc
 
    # CentOS 7
    yum -y install python-devel libffi-devel openssl-devel gcc
@@ -265,7 +265,7 @@ client code:
 To install the clients use:
 
 ::
-    yum install -y python-openstackclient python-neutronclient
+    yum -y install python-openstackclient python-neutronclient
 
     or
 
