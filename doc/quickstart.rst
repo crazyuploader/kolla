@@ -256,7 +256,7 @@ client code:
 ::
 
    # Ubuntu
-   apt-get install -y python-dev libffi-dev libssl-dev gcc
+   apt-get -y install python-dev libffi-dev libssl-dev gcc
 
    # CentOS 7
    yum -y install python-devel libffi-devel openssl-devel gcc
