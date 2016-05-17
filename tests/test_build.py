@@ -88,8 +88,7 @@ class BuildTestCentosSource(BuildTest, base.BaseTestCase):
 
 
 class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
-    excluded_images = ["mistral-base",
-                       "magnum-base",
+    excluded_images = ["magnum-base",
                        "zaqar"]
 
     def setUp(self):
