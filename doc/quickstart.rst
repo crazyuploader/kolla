@@ -43,7 +43,7 @@ and OverlayFS. In order to update kernel in Ubuntu 14.04 LTS to 4.2, run:
 
 ::
 
-    apt-get install linux-image-generic-lts-wily
+    apt-get -y install linux-image-generic-lts-wily
 
 .. NOTE:: Install is *very* sensitive about version of components.  Please
   review carefully because default Operating System repos are likely out of
@@ -256,7 +256,7 @@ client code:
 ::
 
    # Ubuntu
-   apt-get install -y python-dev libffi-dev libssl-dev gcc
+   apt-get -y install python-dev libffi-dev libssl-dev gcc
 
    # CentOS 7
    yum -y install python-devel libffi-devel openssl-devel gcc
