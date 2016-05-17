@@ -99,9 +99,7 @@ class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
     excluded_images = ["gnocchi-base",
                        "mistral-base",
                        "tempest",
-                       "magnum-base",
                        "zaqar"]
-
     def setUp(self):
         super(BuildTestUbuntuBinary, self).setUp()
         self.build_args.extend(["--base", "ubuntu",
