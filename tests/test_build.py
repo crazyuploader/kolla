@@ -67,8 +67,7 @@ class BuildTest(object):
 
 
 class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
-    excluded_images = ["murano-base",
-                       "murano-base"]
+    excluded_images = ["murano-base"]
 
     def setUp(self):
         super(BuildTestCentosBinary, self).setUp()
