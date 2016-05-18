@@ -112,3 +112,59 @@ class TestContainer(base.BaseTestCase):
         self.assertTrue(self.dw.changed)
         self.dw.dc.create_container.assert_called_once_with(
             **fake_data)
+
+    def test_check_container(self):
+        self.dw.params['name'] = 'test_container'
+        expect_data = {'Command': 'test_cmd',
+                       'Created': 1612574844,
+                       'Id': 'test_id',
+                       'Image': 'busybox:buildroot-2014.02',
+                       'Names': ['/test_container'],
+                       'Ports': [],
+                       'Status': 'Up 1 seconds'}
+        self.dw.dc.containers = mock.MagicMock(return_value=[expect_data])
+        resp_data = self.dw.check_container()
+        self.assertEqual(expect_data, resp_data)
+        self.assertFalse(self.dw.changed)
+
+    def test_start_container_without_pull(self):
+        self.dw.params = dict(
+            image='myregistrydomain.com:5000/ubuntu:16.04',
+            name='new_test_container',
+            detach = 'True',
+            auth_username='fake_user',
+            auth_password='fake_psw',
+            auth_registry='myrepo/myapp',
+            auth_email='fake_mail@foogle.com')
+        fake_images = [
+            {'Created': 1462317178, 'Labels': {}, 'VirtualSize': 120759015,
+             'ParentId': '','RepoTags': ['ubuntu:16.04'],
+             'RepoDigests': None, 'Id': 'sha256:c5f1cf30',
+             'Size': 120759015},
+            {'Created': 1461802380, 'Labels': {}, 'VirtualSize': 403096303,
+             'ParentId': '', 'RepoTags': ['centos:7.0'],
+             'RepoDigests': None, 'Id': 'sha256:336a6',
+             'Size': 403096303}]
+        fake_containers = [
+            {'Command': '/bin/bash',
+             'Created': 1463578194,
+             'Status': 'Up 23 hours',
+             'HostConfig': {'NetworkMode': 'default'},
+             'Id': 'e40d8e7187',
+             'Image': 'ubuntu',
+             'ImageID': 'sha256:c5f1cf30',
+             'Labels': {},
+             'Names': ['/test_container']}
+            ]
+
+        self.dw.dc.images = mock.MagicMock(return_value=fake_images)
+        self.dw.dc.containers = mock.MagicMock()
+        self.dw.dc.containers.side_effect = [fake_containers[0].update({
+            'Name': '/test_container', fake_containers[0].update({
+            'Name': '/new_test_container',  'Status': 'Up 2 seconds'} ]
+        self.dw.check_container_differs=mock.MagicMock(return_value=False)
+        self.dw.create_container=mock.magicMock(return_value=fake_containers[0].update({'Name': '/new_test_container',  u'Status': u'Up 2 seconds'}))
+        self.dw.create_containee.assert_called_once_with()
+
+        
+        
