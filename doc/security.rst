@@ -1,16 +1,20 @@
-.. _selinux:
+.. _security:
 
-================
-SELinux in Kolla
-================
+==============
+Kolla Security
+==============
 
-Overview
-========
+Non Root containers
+===================
+The OpenStack services, with a few exceptions, run as non root inside of Kolla's
+containers.  Kolla uses the Docker provided USER flag to set the appropriate
+user for each serivce.
+
+SELinux
+=======
 The state of SELinux in Kolla is a work in progress. The short answer is you
 must disable it until selinux polices are written for the Docker containers.
 
-The Long Answer
-===============
 To understand why Kolla needs to set certain selinux policies for services that
 you wouldn't expect to need them (rabbitmq, mariadb, glance, etc.) we must take
 a step back and talk about Docker.
