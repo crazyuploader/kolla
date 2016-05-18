@@ -19,6 +19,9 @@ function setup_config {
     # Generate passwords
     sudo tools/generate_passwords.py
 
+    for i in /etc/yum.repos.d/*; do echo A----------$i----;cat $i; done
+    exit 1
+
     # Use Infra provided pypi
     echo "RUN echo $(base64 -w0 /etc/pip.conf) | base64 -d > /etc/pip.conf" | sudo tee /etc/kolla/header
     sed -i 's|^#include_header.*|include_header = /etc/kolla/header|' /etc/kolla/kolla-build.conf
