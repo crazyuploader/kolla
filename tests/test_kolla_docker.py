@@ -112,3 +112,17 @@ class TestContainer(base.BaseTestCase):
         self.assertTrue(self.dw.changed)
         self.dw.dc.create_container.assert_called_once_with(
             **fake_data)
+
+    def test_check_container(self):
+        self.dw.params['name'] = 'test_container'
+        expect_data = {'Command': 'test_cmd',
+                       'Created': 1612574844,
+                       'Id': 'test_id',
+                       'Image': 'busybox:buildroot-2014.02',
+                       'Names': ['/test_container'],
+                       'Ports': [],
+                       'Status': 'Up 1 seconds'}
+        self.dw.dc.containers = mock.MagicMock(return_value=[expect_data])
+        resp_data = self.dw.check_container()
+        self.assertEqual(expect_data, resp_data)
+        self.assertFalse(self.dw.changed)
