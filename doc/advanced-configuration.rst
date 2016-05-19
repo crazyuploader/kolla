@@ -143,11 +143,12 @@ OpenStack Service Configuration in Kolla
 .. NOTE:: As of now kolla only supports config overrides for ini based configs.
 
 Kolla allows deployer to override configuration of services. Kolla will look
-for file in `/etc/kolla/config/<< sevice name >>/<< config file >>`. This can
-be done per-project, per-service or per-service-on-specified-host.
+in `/etc/kolla/kolla-ansible/config/<< sevice name >>/<< config file >>` for a
+config file. This can be done per-project, per-service or
+per-service-on-specified-host.
 
 For example to override scheduler_max_attempts in nova scheduler, the operator
-need to create `/etc/kolla/config/nova/nova-scheduler.conf with content`:
+need to create `/etc/kolla/kolla-ansible/config/nova/nova-scheduler.conf with content`:
 
 ::
 
@@ -156,7 +157,7 @@ need to create `/etc/kolla/config/nova/nova-scheduler.conf with content`:
 
 If the operator wants to configure compute node ram allocation ratio
 on host myhost, the operator needs to create file
-`/etc/kolla/config/nova/myhost/nova.conf` with content:
+`/etc/kolla/kolla-ansible/config/nova/myhost/nova.conf` with content:
 
 ::
 
