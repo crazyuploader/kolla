@@ -55,7 +55,7 @@ documentation is extremely mature and well-formulated.
 As an example, consider running Kolla in a virtual machine.  In order to
 launch virtual machines from Nova in a virtual environment, it is necessary
 to use the QEMU hypervisor, rather than the KVM hypervisor.  To achieve this
-result, simply modify the file `/etc/kolla/config/nova/nova-compute.conf` and
+result, simply modify the file `/etc/kolla/kolla-ansible/config/nova/nova-compute.conf` and
 add the contents::
 
     [libvirt]

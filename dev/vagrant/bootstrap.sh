@@ -195,8 +195,8 @@ scp_if_ssh=True
 EOF
     chown vagrant: ~vagrant/.ansible.cfg
 
-    mkdir -p /etc/kolla/config/nova/
-    cat > /etc/kolla/config/nova/nova-compute.conf <<EOF
+    mkdir -p /etc/kolla/kolla-ansible/config/nova/
+    cat > /etc/kolla/kolla-ansible/config/nova/nova-compute.conf <<EOF
 [libvirt]
 virt_type=qemu
 EOF

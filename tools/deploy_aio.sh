@@ -53,7 +53,7 @@ function check_failure {
 }
 
 function write_configs {
-    mkdir -p /etc/kolla/config
+    mkdir -p /etc/kolla/kolla-ansible/config
 
     PRIVATE_ADDRESS=$(cat /etc/nodepool/node_private)
     PRIVATE_INTERFACE=$(ip -4 --oneline address | awk -v pattern=${PRIVATE_ADDRESS} '$0 ~ pattern {print $2}')
@@ -71,13 +71,13 @@ enable_heat: "no"
 openstack_logging_debug: "True"
 EOF
 
-    mkdir /etc/kolla/config/nova
-    cat << EOF > /etc/kolla/config/nova/nova-compute.conf
+    mkdir /etc/kolla/kolla-ansible/config/nova
+    cat << EOF > /etc/kolla/kolla-ansible/config/nova/nova-compute.conf
 [libvirt]
 virt_type=qemu
 EOF
 
-    cat << EOF > /etc/kolla/config/nova.conf
+    cat << EOF > /etc/kolla/kolla-ansible/config/nova.conf
 [DEFAULT]
 osapi_compute_workers = 1
 
@@ -85,12 +85,12 @@ osapi_compute_workers = 1
 workers = 1
 EOF
 
-    cat << EOF > /etc/kolla/config/glance.conf
+    cat << EOF > /etc/kolla/kolla-ansible/config/glance.conf
 [DEFAULT]
 workers = 1
 EOF
 
-    cat << EOF > /etc/kolla/config/neutron.conf
+    cat << EOF > /etc/kolla/kolla-ansible/config/neutron.conf
 [DEFAULT]
 api_workers = 1
 metadata_workers = 1

@@ -53,7 +53,7 @@ flavor-create") or change service_instance_flavor_id to use one of the
 default nova flavor ids.
 Ex: service_instance_flavor_id = 2 to use nova default flavor m1.small.
 
-Create or modify the file /etc/kolla/config/manila.conf and add the contents:
+Create or modify the file /etc/kolla/kolla-ansible/config/manila.conf and add the contents:
 
 .. code-block:: console
 
@@ -167,7 +167,7 @@ Create a shared network
     +-------------------+--------------------------------------+
 
 Create a flavor (Required if you not defined manila_instance_flavor_id in
-/etc/kolla/config/manila.conf file)
+/etc/kolla/kolla-ansible/config/manila.conf file)
 
 .. code-block:: console
 
