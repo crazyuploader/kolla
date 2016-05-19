@@ -487,7 +487,8 @@ support hardware acceleration and you **must** configure libvirt to use
 **QEMU** instead of KVM.
 
 For this, change the **virt_type** option in the `[libvirt]` section
-of **nova-compute.conf** file inside the **/etc/kolla/config/** directory.
+of **nova-compute.conf** file inside the **/etc/kolla/kolla-ansible/config/**
+directory.
 
 ::
 
