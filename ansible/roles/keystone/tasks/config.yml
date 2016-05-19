@@ -20,11 +20,11 @@
       service_name: "{{ item }}"
     sources:
       - "{{ role_path }}/templates/keystone.conf.j2"
-      - "/etc/kolla/config/global.conf"
-      - "/etc/kolla/config/database.conf"
-      - "/etc/kolla/config/messaging.conf"
-      - "/etc/kolla/config/keystone.conf"
-      - "/etc/kolla/config/keystone/{{ inventory_hostname }}/keystone.conf"
+      - "{{ node_config_directory }}/config/global.conf"
+      - "{{ node_config_directory }}/config/database.conf"
+      - "{{ node_config_directory }}/config/messaging.conf"
+      - "{{ node_config_directory }}/config/keystone.conf"
+      - "{{ node_config_directory }}/config/keystone/{{ inventory_hostname }}/keystone.conf"
     dest: "{{ node_config_directory }}/{{ item }}/keystone.conf"
   with_items:
     - "keystone"
