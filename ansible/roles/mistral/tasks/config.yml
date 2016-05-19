@@ -24,12 +24,12 @@
       service_name: "{{ item }}"
     sources:
       - "{{ role_path }}/templates/mistral.conf.j2"
-      - "/etc/kolla/config/global.conf"
-      - "/etc/kolla/config/database.conf"
-      - "/etc/kolla/config/messaging.conf"
-      - "/etc/kolla/config/mistral.conf"
-      - "/etc/kolla/config/mistral/{{ item }}.conf"
-      - "/etc/kolla/config/mistral/{{ inventory_hostname }}/mistral.conf"
+      - "{{ merge_config_directory }}/global.conf"
+      - "{{ merge_config_directory }}/database.conf"
+      - "{{ merge_config_directory }}/messaging.conf"
+      - "{{ merge_config_directory }}/mistral.conf"
+      - "{{ merge_config_directory }}/mistral/{{ item }}.conf"
+      - "{{ merge_config_directory }}/mistral/{{ inventory_hostname }}/mistral.conf"
     dest: "{{ node_config_directory }}/{{ item }}/mistral.conf"
   with_items:
     - "mistral-api"

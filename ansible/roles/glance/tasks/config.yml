@@ -20,12 +20,12 @@
       service_name: "{{ item.service }}"
     sources:
       - "{{ role_path }}/templates/{{ item.service }}.conf.j2"
-      - "/etc/kolla/config/global.conf"
-      - "/etc/kolla/config/database.conf"
-      - "/etc/kolla/config/messaging.conf"
-      - "/etc/kolla/config/glance.conf"
-      - "/etc/kolla/config/glance/{{ item.service }}.conf"
-      - "/etc/kolla/config/glance/{{ inventory_hostname }}/{{ item.service }}.conf"
+      - "{{ merge_config_directory }}/global.conf"
+      - "{{ merge_config_directory }}/database.conf"
+      - "{{ merge_config_directory }}/messaging.conf"
+      - "{{ merge_config_directory }}/glance.conf"
+      - "{{ merge_config_directory }}/glance/{{ item.service }}.conf"
+      - "{{ merge_config_directory }}/glance/{{ inventory_hostname }}/{{ item.service }}.conf"
     dest: "{{ node_config_directory }}/{{ item.service }}/{{ item.service }}.conf"
   when: inventory_hostname in groups[item.group]
   with_items: "{{ glance_service_groups }}"

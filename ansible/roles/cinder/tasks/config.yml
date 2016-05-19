@@ -26,12 +26,12 @@
       service_name: "{{ item }}"
     sources:
       - "{{ role_path }}/templates/cinder.conf.j2"
-      - "/etc/kolla/config/global.conf"
-      - "/etc/kolla/config/database.conf"
-      - "/etc/kolla/config/messaging.conf"
-      - "/etc/kolla/config/cinder.conf"
-      - "/etc/kolla/config/cinder/{{ item }}.conf"
-      - "/etc/kolla/config/cinder/{{ inventory_hostname }}/cinder.conf"
+      - "{{ merge_config_directory }}/global.conf"
+      - "{{ merge_config_directory }}/database.conf"
+      - "{{ merge_config_directory }}/messaging.conf"
+      - "{{ merge_config_directory }}/cinder.conf"
+      - "{{ merge_config_directory }}/cinder/{{ item }}.conf"
+      - "{{ merge_config_directory }}/cinder/{{ inventory_hostname }}/cinder.conf"
     dest: "{{ node_config_directory }}/{{ item }}/cinder.conf"
   with_items:
     - "cinder-api"
