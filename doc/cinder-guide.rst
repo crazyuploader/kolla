@@ -90,10 +90,12 @@ hosting Logical Volume Groups (LVG). iscsid container serves as a bridge
 between nova-compute process and the server hosting LVG.
 
 There are two methods to apply new configuration to cinder:
-  - New deployments: create cinder.conf and place it at /etc/kolla/config
-    folder, then add below configuration lines and run kolla deloyment.
-  - Existing cinder deployments: modify cinder.conf located at /etc/kolla/config
-    by adding below configuration lines and run kolla reconfigure.
+  - New deployments: create cinder.conf and place it in the
+    ``/etc/kolla/kolla-ansible/config`` folder.  Then, add the configuration
+    below and run kolla deployment.
+  - Existing cinder deployments: modify cinder.conf located in the
+    ``/etc/kolla/kolla-ansible/config`` directory and add the configuration
+    mentioned below. Then, run kolla reconfigure.
 
 ::
 
