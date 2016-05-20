@@ -146,8 +146,15 @@ Kolla allows deployer to override configuration of services. Kolla will look
 for file in `/etc/kolla/config/<< sevice name >>/<< config file >>`. This can
 be done per-project, per-service or per-service-on-specified-host.
 
+An operator can change the location where custom config files are read from by
+editing ``ansible/group_vars/all.yml``.
+
+::
+   # The directory to merge custom config files the kolla's config files
+   node_custom_config: "/etc/kolla/config"
+
 For example to override scheduler_max_attempts in nova scheduler, the operator
-need to create `/etc/kolla/config/nova/nova-scheduler.conf with content`:
+needs to create `/etc/kolla/config/nova/nova-scheduler.conf with content`:
 
 ::
 
