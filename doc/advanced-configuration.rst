@@ -56,7 +56,7 @@ deployment use the variables:
     kolla_external_fqdn: mykolla.example.net
 
 Provisions must be taken outside of kolla for these names to map to the
-configured IP addresses.  Using a DNS server or the /etc/hosts file are
+configured IP addresses.  Using a DNS server or the ``/etc/hosts`` file are
 two ways to create this mapping.
 
 TLS Configuration
@@ -130,7 +130,7 @@ file.
     kolla-ansible certificates
 
 The files haproxy.pem and haproxy-ca.pem will be generated and stored
-in the /etc/kolla/certificates/ directory.
+in the ``/etc/kolla/certificates/ directory``.
 
 Deployment Configuration
 ========================
@@ -143,11 +143,18 @@ OpenStack Service Configuration in Kolla
 .. NOTE:: As of now kolla only supports config overrides for ini based configs.
 
 Kolla allows deployer to override configuration of services. Kolla will look
-for file in `/etc/kolla/config/<< sevice name >>/<< config file >>`. This can
+for file in ``/etc/kolla/config/<< sevice name >>/<< config file >>``. This can
 be done per-project, per-service or per-service-on-specified-host.
 
+An operator can change the location where custom config files are read from by
+editing ``ansible/group_vars/all.yml``.
+
+::
+   # The directory to merge custom config files the kolla's config files
+   node_custom_config: "/etc/kolla/config"
+
 For example to override scheduler_max_attempts in nova scheduler, the operator
-need to create `/etc/kolla/config/nova/nova-scheduler.conf with content`:
+needs to create ``/etc/kolla/config/nova/nova-scheduler.conf`` with content:
 
 ::
 
@@ -156,7 +163,7 @@ need to create `/etc/kolla/config/nova/nova-scheduler.conf with content`:
 
 If the operator wants to configure compute node ram allocation ratio
 on host myhost, the operator needs to create file
-`/etc/kolla/config/nova/myhost/nova.conf` with content:
+``/etc/kolla/config/nova/myhost/nova.conf`` with content:
 
 ::
 
