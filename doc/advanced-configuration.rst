@@ -183,3 +183,16 @@ adding:
 Note this method is not recommended and generally not tested by the
 Kolla community, but included since sometimes a free IP is not available
 in a testing environment.
+
+Custom Config Directory
+=======================
+
+Kolla takes any config files from ``/etc/kolla/config`` and merges them with the
+defaults built into the deployment tool.
+
+An operator can change the location where custom config files are read from by
+editing ``ansible/group_vars/all.yml``.
+
+::
+   # The directory to merge custom config files the kolla's config files
+   node_custom_config: "/etc/kolla/config"
