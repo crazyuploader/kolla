@@ -59,15 +59,15 @@
     - "neutron-openvswitch-agent"
     - "neutron-server"
 
-- name: Copying over ml2_conf.ini
+- name: Copying over ml2-conf.ini
   merge_configs:
     vars:
       service_name: "{{ item }}"
     sources:
-      - "{{ role_path }}/templates/ml2_conf.ini.j2"
-      - "/etc/kolla/config/neutron/ml2_conf.ini"
+      - "{{ role_path }}/templates/ml2-conf.ini.j2"
+      - "/etc/kolla/config/neutron/ml2-conf.ini"
       - "/etc/kolla/config/neutron/{{ inventory_hostname }}/neutron.conf"
-    dest: "{{ node_config_directory }}/{{ item }}/ml2_conf.ini"
+    dest: "{{ node_config_directory }}/{{ item }}/ml2-conf.ini"
   with_items:
     - "neutron-dhcp-agent"
     - "neutron-l3-agent"
@@ -76,14 +76,14 @@
     - "neutron-openvswitch-agent"
     - "neutron-server"
 
-- name: Copying over dhcp_agent.ini
+- name: Copying over dhcp-agent.ini
   merge_configs:
     vars:
       service_name: "{{ item }}"
     sources:
-      - "{{ role_path }}/templates/dhcp_agent.ini.j2"
-      - "/etc/kolla/config/neutron/dhcp_agent.ini"
-    dest: "{{ node_config_directory }}/{{ item }}/dhcp_agent.ini"
+      - "{{ role_path }}/templates/dhcp-agent.ini.j2"
+      - "/etc/kolla/config/neutron/dhcp-agent.ini"
+    dest: "{{ node_config_directory }}/{{ item }}/dhcp-agent.ini"
   with_items:
     - "neutron-dhcp-agent"
 
@@ -94,35 +94,35 @@
   with_items:
     - "neutron-dhcp-agent"
 
-- name: Copying over l3_agent.ini
+- name: Copying over l3-agent.ini
   merge_configs:
     vars:
       service_name: "{{ item }}"
     sources:
-      - "{{ role_path }}/templates/l3_agent.ini.j2"
-      - "/etc/kolla/config/neutron/l3_agent.ini"
-    dest: "{{ node_config_directory }}/{{ item }}/l3_agent.ini"
+      - "{{ role_path }}/templates/l3-agent.ini.j2"
+      - "/etc/kolla/config/neutron/l3-agent.ini"
+    dest: "{{ node_config_directory }}/{{ item }}/l3-agent.ini"
   with_items:
     - "neutron-l3-agent"
 
-- name: Copying over fwaas_driver.ini
+- name: Copying over fwaas-driver.ini
   merge_configs:
     vars:
       service_name: "{{ item }}"
     sources:
-      - "{{ role_path }}/templates/fwaas_driver.ini.j2"
-      - "/etc/kolla/config/neutron/fwaas_driver.ini"
-    dest: "{{ node_config_directory }}/{{ item }}/fwaas_driver.ini"
+      - "{{ role_path }}/templates/fwaas-driver.ini.j2"
+      - "/etc/kolla/config/neutron/fwaas-driver.ini"
+    dest: "{{ node_config_directory }}/{{ item }}/fwaas-driver.ini"
   with_items:
     - "neutron-l3-agent"
 
-- name: Copying over metadata_agent.ini
+- name: Copying over metadata-agent.ini
   merge_configs:
     vars:
       service_name: "{{ item }}"
     sources:
-      - "{{ role_path }}/templates/metadata_agent.ini.j2"
-      - "/etc/kolla/config/neutron/metadata_agent.ini"
-    dest: "{{ node_config_directory }}/{{ item }}/metadata_agent.ini"
+      - "{{ role_path }}/templates/metadata-agent.ini.j2"
+      - "/etc/kolla/config/neutron/metadata-agent.ini"
+    dest: "{{ node_config_directory }}/{{ item }}/metadata-agent.ini"
   with_items:
     - "neutron-metadata-agent"
