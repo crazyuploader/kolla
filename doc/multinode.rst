@@ -14,7 +14,7 @@ is required.
 
 The Docker registry prior to version 2.3 has extremely bad performance
 because all container data is pushed for every image rather than taking
-advantage of Docker layering to optimize push operations.  For more
+advantage of Docker layering to optimize push operations. For more
 information reference
 `pokey registry <https://github.com/docker/docker/issues/14018>`__.
 
@@ -30,8 +30,8 @@ Note: Kolla looks for the Docker registry to use port 4000. (Docker default
 is port 5000)
 
 After starting the registry, it is necessary to instruct Docker that it will
-be communicating with an insecure registry.  To enable insecure registry
-communication on CentOS, modify the "/etc/sysconfig/docker" file to contain
+be communicating with an insecure registry. To enable insecure registry
+communication on CentOS, modify the ``/etc/sysconfig/docker`` file to contain
 the following where 192.168.1.100 is the IP address of the machine where the
 registry is currently running:
 
@@ -40,7 +40,7 @@ registry is currently running:
     # CentOS
     other_args="--insecure-registry 192.168.1.100:4000"
 
-For Ubuntu, edit /etc/default/docker and add:
+For Ubuntu, edit ``/etc/default/docker`` and add:
 
 ::
 
@@ -49,9 +49,9 @@ For Ubuntu, edit /etc/default/docker and add:
 
 Docker Inc's packaged version of docker-engine for CentOS is defective and
 does not read the other_args configuration options from
-"/etc/sysconfig/docker".  To rectify this problem, ensure the
+``/etc/sysconfig/docker``. To rectify this problem, ensure the
 following lines appear in the drop-in unit file at
-"/etc/systemd/system/docker.service.d/kolla.conf":
+``/etc/systemd/system/docker.service.d/kolla.conf``:
 
 ::
 
@@ -78,9 +78,9 @@ Edit the Inventory File
 =======================
 
 The ansible inventory file contains all the information needed to determine
-what services will land on which hosts.  Edit the inventory file in the kolla
-directory ansible/inventory/multinode or if kolla was installed with pip, it
-can be found in /usr/share/kolla.
+what services will land on which hosts. Edit the inventory file in the kolla
+directory ``ansible/inventory/multinode`` or if kolla was installed with pip, it
+can be found in ``/usr/share/kolla``.
 
 Add the ip addresses or hostnames to a group and the services associated with
 that group will land on that host:
@@ -96,7 +96,7 @@ that group will land on that host:
 
 
 For more advanced roles, the operator can edit which services will be associated
-in with each group.  Keep in mind that some services have to be grouped together
+in with each group. Keep in mind that some services have to be grouped together
 and changing these around can break your deployment:
 
 ::
