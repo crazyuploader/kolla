@@ -184,7 +184,6 @@ enable_nova: "yes"
 enable_rabbitmq: "yes"
 
 # Additional optional OpenStack services are specified here
-enable_central_logging: "no"
 enable_ceph: "no"
 enable_ceph_rgw: "no"
 enable_cinder: "no"
@@ -206,6 +205,21 @@ nova_keystone_user: "nova"
 # Nova fake driver and the number of fake driver per compute node
 enable_nova_fake: "no"
 num_nova_fake_per_node: 5
+
+
+####################
+# Logging options
+####################
+
+# send logging messages to a central elasticsearch service
+enable_central_logging: "no"
+elasticsearch_address: "{{ kolla_internal_vip_address }}"
+elasticsearch_protocol: "{{ internal_protocol }}"
+
+# deploy elasticsearch and kibana container when enable_central_logging == "yes"
+enable_elasticsearch: "yes"
+enable_kibana: "yes"
+
 
 ####################
 # RabbitMQ options
