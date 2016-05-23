@@ -14,13 +14,13 @@ Currently Kolla can deploy the cinder services:
 - cinder-backup
 - cinder-volume
 
-The cinder implementation defaults to using LVM storage.  The default
-implementation requires a volume group be set up.  This can either be
+The cinder implementation defaults to using LVM storage. The default
+implementation requires a volume group be set up. This can either be
 a real physical volume or a loopback mounted file for development.
 
 Create a Volume Group
 =====================
-Use pvcreate and vgcreate to create the volume group.  For example with
+Use pvcreate and vgcreate to create the volume group. For example with
 the devices /dev/sdb and /dev/sdc:
 
 ::
@@ -30,7 +30,7 @@ the devices /dev/sdb and /dev/sdc:
     pvcreate /dev/sdb /dev/sdc
     vgcreate cinder-volumes /dev/sdb /dev/sdc
 
-During development, it may be desirable to use file backed block storage.  It
+During development, it may be desirable to use file backed block storage. It
 is possible to use a file and mount it as a block device via the loopback
 system.
 
@@ -52,7 +52,7 @@ Create a volume as follows:
     $ openstack volume create  --size 1 steak_volume
     <bunch of stuff printed>
 
-Verify it is available.  If it says "error" here something went wrong during
+Verify it is available. If it says "error" here something went wrong during
 LVM creation of the volume.
 
 ::

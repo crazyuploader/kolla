@@ -19,7 +19,7 @@ Recommended Environment
 =======================
 
 If developing or evaluating Kolla, the community strongly recommends using bare
-metal or a virtual machine.  Follow the instructions in this document to get
+metal or a virtual machine. Follow the instructions in this document to get
 started with deploying OpenStack on bare metal or a virtual machine with Kolla.
 There are other deployment environments referenced below in `Additional Environments`_.
 
@@ -45,7 +45,7 @@ and OverlayFS. In order to update kernel in Ubuntu 14.04 LTS to 4.2, run:
 
     apt-get install linux-image-generic-lts-wily
 
-.. NOTE:: Install is *very* sensitive about version of components.  Please
+.. NOTE:: Install is **very** sensitive about version of components. Please
   review carefully because default Operating System repos are likely out of
   date.
 
@@ -58,7 +58,7 @@ Docker Python           1.6.0        none         On target nodes
 Python Jinja2           2.8.0        none         On deployment host
 =====================   ===========  ===========  =========================
 
-Make sure the "pip" package manager is installed before proceeding:
+Make sure the **pip** package manager is installed before proceeding:
 
 ::
 
@@ -236,7 +236,7 @@ To install Kolla tools and Python dependencies use:
 
     pip install kolla/
 
-Kolla holds configurations files in etc/kolla. Copy the configuration files
+Kolla holds configurations files in ``etc/kolla``. Copy the configuration files
 to /etc:
 
 ::
@@ -274,8 +274,8 @@ To install the clients use:
 Local Registry
 ==============
 
-A local registry is not required for an all-in-one installation.  Check out the
-:doc:`multinode` for more information on using a local registry.  Otherwise, the
+A local registry is not required for an **all-in-one** installation. Check out the
+:doc:`multinode` for more information on using a local registry. Otherwise, the
 `Docker Hub Image Registry`_ contains all images from each of Kolla's major releases. The latest release tag is
 2.0.0 for Mitaka.
 
@@ -296,7 +296,7 @@ addition to Vagrant, use the Vagrant virtual environment documented in
 Currently the Heat development environment is entirely non-functional.
 The Kolla core reviewers have debated removing it from the repository
 but have resisted to provide an opportunity for contributors to make Heat
-usable for Kolla development.  THe Kolla core reviewers believe Heat
+usable for Kolla development. The Kolla core reviewers believe Heat
 would offer a great way to develop Kolla in addition to Vagrant,
 bare metal, or a manually setup virtual machine.
 
@@ -342,8 +342,8 @@ Note --base and --type can be added to the above kolla-build command if
 different distributions or types are desired.
 
 A docker build of all containers on Xeon hardware with NVME SSDs and
-100mbit network takes roughly 30 minutes to a v1 Docker registry.  The CentOS
-mirrors are flakey and the RDO delorean repository is not mirrored at all.  As
+100mbit network takes roughly 30 minutes to a v1 Docker registry. The CentOS
+mirrors are flakey and the RDO delorean repository is not mirrored at all. As
 a result occasionally some containers fail to build. To rectify build
 problems, the build tool will automatically attempt three retries of a build
 operation if the first one fails.
@@ -368,11 +368,11 @@ Deploying Kolla
 ===============
 
 The Kolla community provides two example methods of Kolla
-deploy: *all-in-one* and *multinode*. The "all-in-one" deploy is similar
+deploy: **all-in-one** and **multinode**. The **all-in-one** deploy is similar
 to `devstack <http://docs.openstack.org/developer/devstack/>`__ deploy which
-installs all OpenStack services on a single host. In the "multinode" deploy,
+installs all OpenStack services on a single host. In the **multinode** deploy,
 OpenStack services can be run on specific hosts. This documentation only
-describes deploying *all-in-one* method as most simple one. To setup multinode
+describes deploying **all-in-one** method as most simple one. To setup **multinode**
 see the :doc:`multinode`.
 
 Each method is represented as an Ansible inventory file. More information on
@@ -380,22 +380,22 @@ the Ansible inventory file can be found in the Ansible `inventory introduction
 <https://docs.ansible.com/intro_inventory.html>`__.
 
 All variables for the environment can be specified in the files:
-"/etc/kolla/globals.yml" and "/etc/kolla/passwords.yml"
+``/etc/kolla/globals.yml`` and ``/etc/kolla/passwords.yml``
 
-Generate passwords for /etc/kolla/passwords.yml using the provided
-kolla-genpwd tool.  The tool will populate all empty fields in the
-"/etc/kolla/passwords.yml" file using randomly generated values to secure the
-deployment.  Optionally, the passwords may be populate in the file by hand.
+Generate passwords for ``/etc/kolla/passwords.yml`` using the provided
+``kolla-genpwd`` tool. The tool will populate all empty fields in the
+``/etc/kolla/passwords.yml`` file using randomly generated values to secure the
+deployment. Optionally, the passwords may be populate in the file by hand.
 
 ::
 
     kolla-genpwd
 
-Start by editing /etc/kolla/globals.yml. Check and edit, if needed, these
+Start by editing ``/etc/kolla/globals.yml``. Check and edit, if needed, these
 parameters: kolla_base_distro, kolla_install_type. These parameters should
-match what you used in the "kolla-build" command line. The default for
-kolla_base_distro is "centos" and for kolla_install_type is "binary". If
-you want to use ubuntu with source type, then you should make sure globals.yml
+match what you used in the ``kolla-build`` command line. The default for
+kolla_base_distro is ``centos`` and for kolla_install_type is ``binary``. If
+you want to use ubuntu with source type, then you should make sure ``globals.yml``
 has the following entries
 
 ::
@@ -412,15 +412,15 @@ added to the "api\_interface" as specified in the globals.yml
 
     kolla_internal_vip_address: "10.10.10.254"
 
-The "network\_interface" variable is the interface to which Kolla binds API
+The ``network\_interface`` variable is the interface to which Kolla binds API
 services. For example, when starting up Mariadb it will bind to the
-IP on the interface list in the "network\_interface" variable.
+IP on the interface list in the ``network\_interface`` variable.
 
 ::
 
     network_interface: "eth0"
 
-The "neutron\_external\_interface" variable is the interface that will
+The ``neutron\_external\_interface`` variable is the interface that will
 be used for the external bridge in Neutron. Without this bridge the deployment
 instance traffic will be unable to access the rest of the Internet. In
 the case of a single interface on a machine, a veth pair may be used where
@@ -438,9 +438,9 @@ the local registry is operating on IP address 192.168.1.100 and the port 4000.
 
     docker_registry: "192.168.1.100:4000"
 
-For "all-in-one" deploys, the following commands can be run. These will
+For **all-in-one** deploys, the following commands can be run. These will
 setup all of the containers on the localhost. These commands will be
-wrapped in the kolla-script in the future.  Note even for all-in-one installs
+wrapped in the kolla-script in the future. Note even for **all-in-one** installs
 it is possible to use the docker registry for deployment, although not
 strictly required.
 
@@ -531,14 +531,14 @@ deployment process or a problem in the globals.yml configuration.
 To correct the problem where Operators have a misconfigured
 environment, the Kolla developers have added a precheck feature which
 ensures the deployment targets are in a state where Kolla may deploy
-to them.  To run the prechecks, execute:
+to them. To run the prechecks, execute:
 
 ::
 
     kolla-ansible prechecks
 
 If a failure during deployment occurs it nearly always occurs during
-evaluation of the software.  Once the Operator learns the few
+evaluation of the software. Once the Operator learns the few
 configuration options required, it is highly unlikely they will experience
 a failure in deployment.
 
@@ -561,9 +561,9 @@ scripts to the various nodes where the failed containers are located.
 
 Any time the tags of a release change, it is possible that the container
 implementation from older versions won't match the Ansible playbooks in
-a new version.  If running multinode from a registry, each node's Docker
+a new version. If running multinode from a registry, each node's Docker
 image cache must be refreshed with the latest images before a new deployment
-can occur.  To refresh the docker cache from the local Docker registry:
+can occur. To refresh the docker cache from the local Docker registry:
 
 ::
 
