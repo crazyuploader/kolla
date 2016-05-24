@@ -22,6 +22,47 @@
       "revId": "fee7f9ffec42906db53a34cf83b530cf5e196d4d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bab6814e_ee2bc331",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 21996
+      },
+      "writtenOn": "2016-05-24T21:07:37Z",
+      "side": 1,
+      "message": "There are two separate concerns going on here.\n\nFirst: Triggering the bootstrap (or update -- these should be implemented identially).  This can be done manually by submitting a Job to Kubernetes via Ansible.  Or you can run it as a sidecar or as a proper service.  The sidecar, of course, needs to avoid unnecessarily triggering multiple bootstraps at around the same time.\n\nSecond: Actually running the bootstrap.  This should be a Kubernetes Job.\n\nBootstrap processes and version upgrades (e.g. not just a bugfix release of the executables, but an actual different database schema) need to be handled in the same fashion.",
+      "parentUuid": "dab17558_ae4e806c",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 57
+      },
+      "revId": "fee7f9ffec42906db53a34cf83b530cf5e196d4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bab6814e_9167b6b6",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 21996
+      },
+      "writtenOn": "2016-05-24T21:07:37Z",
+      "side": 1,
+      "message": "The biggest operator headache is major version upgrades.  Unless kolla-kubernetes make these upgrades seamless, it will be a mere toy.  Version upgrades have often come with disruptive changes like SQL schema changes.\n\nKubernetes Deployments will handle the lifecycle of the individual processes but contains no higher-level support for triggering a workload.\n\nUsing the same mechanism as bootstrap (a Job kicked off potentially by multiple different potential mechanisms), kolla-kubernetes needs to be able to execute upgrades with migrations.",
+      "revId": "fee7f9ffec42906db53a34cf83b530cf5e196d4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
