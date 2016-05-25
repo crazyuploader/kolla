@@ -84,6 +84,12 @@ def docker_client():
         sys.exit(1)
 
 
+def get_logger(image):
+    if not image or not image['name']:
+        return logging.getLogger(__name__)
+    return logging.getLogger("".join([__name__, ".", image['name']]))
+
+
 class PushThread(threading.Thread):
 
     def __init__(self, conf, queue):
@@ -95,24 +101,25 @@ class PushThread(threading.Thread):
 
     def run(self):
         while True:
+            image = self.queue.get()
+            logger = get_logger(image)
+            logger.debug("Trying to push the image")
             try:
-                image = self.queue.get()
-                LOG.debug('%s:Try to push the image', image['name'])
-                self.push_image(image)
+                self.push_image(image, logger)
             except requests_exc.ConnectionError:
-                LOG.exception('%s:Make sure Docker is running and that you'
-                              ' have the correct privileges to run Docker'
-                              ' (root)', image['name'])
+                logger.exception('Make sure Docker is running and that you'
+                                 ' have the correct privileges to run Docker'
+                                 ' (root)')
                 image['status'] = "connection_error"
             except Exception:
-                LOG.exception('%s:Unknown error when pushing', image['name'])
+                logger.exception('Unknown error when pushing')
                 image['status'] = "push_error"
             finally:
                 if "error" not in image['status']:
-                    LOG.info('%s:Pushed successfully', image['name'])
+                    logger.info('Pushed successfully')
                 self.queue.task_done()
 
-    def push_image(self, image):
+    def push_image(self, image, logger):
         image['push_logs'] = str()
 
         for response in self.dc.push(image['fullname'],
@@ -122,10 +129,10 @@ class PushThread(threading.Thread):
 
             if 'stream' in stream:
                 image['push_logs'] = image['logs'] + stream['stream']
-                LOG.info('%s', stream['stream'])
+                logger.info('%s', stream['stream'])
             elif 'errorDetail' in stream:
                 image['status'] = "error"
-                LOG.error(stream['errorDetail']['message'])
+                logger.error(stream['errorDetail']['message'])
 
 
 class WorkerThread(threading.Thread):
