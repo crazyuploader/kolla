@@ -41,3 +41,23 @@ fi
 if [[ "${!BOOTSTRAP_ARGS[@]}" ]]; then
     ARGS="${BOOTSTRAP_ARGS}"
 fi
+
+#***** kolla-kubernetes *****
+
+if [[ "${!KOLLA_KUBERNETES_BOOTSTRAP[@]}" ]]; then
+    curl http://${ETCD_HOST}:${ETCD_PORT}/v2/keys/mariadb_bootstrapped -XPUT -d value="false"
+    mariadb=`curl http://${ETCD_HOST}:${ETCD_PORT}/v2/keys/`
+    mysql_install_db
+    bootstrap_db
+    curl http://${ETCD_HOST}:${ETCD_PORT}/v2/keys/mariadb_bootstrapped -XPUT -d value="true"
+    #TODO: signal kubectl here $(kubectl scale rc mariadb-bootstrap --replicas=0)
+
+    exit 0
+fi
+
+MARIADB_BOOTSTRAPPED=`curl -L http://${ETCD_HOST}:${ETCD_PORT}/v2/keys/mariadb_bootstrapped | python -c 'import json,sys;obj=json.load(sys.stdin);print obj["node"]["value"]'`
+
+if [[ "$MARIADB_BOOTSTRAPPED" == "false" ]]; then
+    echo "Mariadb bootstrapping isn't complete"
+    exit 1
+fi
