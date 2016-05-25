@@ -41,3 +41,18 @@ fi
 if [[ "${!BOOTSTRAP_ARGS[@]}" ]]; then
     ARGS="${BOOTSTRAP_ARGS}"
 fi
+
+#***** KOLLA-KUBERNETES *****
+
+# TODO: Get Kubernetes to name mariadb-bootstrap pod without a hash so we don't
+# have to discover its name
+KUBE_TOKEN=$(</var/run/secrets/kubernetes.io/serviceaccount/token)
+bootstrap_url=$(curl -sSk -H "Authorization: Bearer $KUBE_TOKEN" https://$KUBERNETES_SERVICE_HOST:$KUBERNETES_PORT_443_TCPORT/api/v1/namespaces/default/pods | grep /api/v1/namespaces/default/pods/mariadb-bootstrap | cut -d '"' -f 4) || true
+MARIADB_BOOTSTRAPPED=$(curl -sSk -H "Authorization: Bearer $KUBE_TOKEN" https://$KUBERNETES_SERVICE_HOST:$KUBERNETES_PORT_443_TCPORT$bootstrap_url | python -c 'import json,sys;obj=json.load(sys.stdin);print obj["status"]["phase"]') || MARIADB_BOOTSTRAPPED='Succeeded'
+
+if [[ "$MARIADB_BOOTSTRAPPED" != "Succeeded" ]]; then
+    echo "Mariadb bootstrapping isn't complete"
+    exit 1
+fi
+
+#***** KOLLA-KUBERNETES *****
