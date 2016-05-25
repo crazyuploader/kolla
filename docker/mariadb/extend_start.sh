@@ -41,3 +41,24 @@ fi
 if [[ "${!BOOTSTRAP_ARGS[@]}" ]]; then
     ARGS="${BOOTSTRAP_ARGS}"
 fi
+
+#***** KOLLA-KUBERNETES *****
+
+if [[ "${!KOLLA_KUBERNETES_BOOTSTRAP[@]}" ]]; then
+    curl http://${ETCD_HOST}:${ETCD_PORT}/v2/keys/mariadb_bootstrapped -XPUT -d value="false"
+    mysql_install_db
+    bootstrap_db
+    curl http://${ETCD_HOST}:${ETCD_PORT}/v2/keys/mariadb_bootstrapped -XPUT -d value="true"
+    exit 0
+fi
+
+if [[ "${!ETCD_HOST[@]}" && "${!ETCD_PORT}" ]]; then
+    MARIADB_BOOTSTRAPPED=`curl -L http://${ETCD_HOST}:${ETCD_PORT}/v2/keys/mariadb_bootstrapped | python -c 'import json,sys;obj=json.load(sys.stdin);print obj["node"]["value"]'`
+fi
+
+if [[ "$MARIADB_BOOTSTRAPPED" == "false" ]]; then
+    echo "Mariadb bootstrapping isn't complete"
+    exit 1
+fi
+
+#***** KOLLA-KUBERNETES *****
