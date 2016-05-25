@@ -41,3 +41,24 @@ fi
 if [[ "${!BOOTSTRAP_ARGS[@]}" ]]; then
     ARGS="${BOOTSTRAP_ARGS}"
 fi
+
+#***** KOLLA-KUBERNETES *****
+
+if [[ "${!KOLLA_KUBERNETES_BOOTSTRAP[@]}" ]]; then
+    curl http://localhost:8080/api/v1/namespaces/default/replicationcontrollers/mariadb -XPATCH -H "Content-Type: application/strategic-merge-patch+json" -d '{"metadata": {"annotations": {"bootstrapped": "false"}}}'
+    mysql_install_db
+    bootstrap_db
+    curl http://localhost:8080/api/v1/namespaces/default/replicationcontrollers/mariadb -XPATCH -H "Content-Type: application/strategic-merge-patch+json" -d '{"metadata": {"annotations": {"bootstrapped": "false"}}}'
+    exit 0
+fi
+
+if [[ "${!ETCD_HOST[@]}" && "${!ETCD_PORT}" ]]; then
+    MARIADB_BOOTSTRAPPED=`curl -L http://localhost:8080/api/v1/namespaces/default/replicationcontrollers/mariadb | python -c 'import json,sys;obj=json.load(sys.stdin);print obj["metadata"]["annotations"]["bootstrapped"]'`
+fi
+
+if [[ "$MARIADB_BOOTSTRAPPED" == "false" ]]; then
+    echo "Mariadb bootstrapping isn't complete"
+    exit 1
+fi
+
+#***** KOLLA-KUBERNETES *****
