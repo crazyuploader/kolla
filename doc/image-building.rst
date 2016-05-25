@@ -62,7 +62,8 @@ If you want to build only keystone image, use the following command:
     $ tools/build.py keystone
 
 
-If you want to build multiple images e.g. keystone and nova, use the following command:
+If you want to build multiple images e.g. keystone and nova, use the following
+command:
 
 ::
 
@@ -140,7 +141,7 @@ the best use of the docker cache.
 
 To build RHEL containers, it is necessary to use the -i (include header)
 feature to include registration with RHN of the container runtime operating
-system.  To obtain a RHN username/password/pool id, contact Red Hat.
+system. To obtain a RHN username/password/pool id, contact Red Hat.
 
 First create a file called rhel-include:
 
@@ -280,7 +281,7 @@ Building behind a proxy
 -----------------------
 
 The build script supports augmenting the Dockerfiles under build via so called
-`header` and `footer` files.  Statements in the `header` file are included at
+`header` and `footer` files. Statements in the `header` file are included at
 the top of the `base` image, while those in `footer` are included at the bottom
 of every Dockerfile in the build.
 
