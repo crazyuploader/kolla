@@ -16,6 +16,7 @@ from __future__ import print_function
 
 import datetime
 import errno
+import functools
 import graphviz
 import json
 import logging
@@ -51,15 +52,12 @@ from kolla.common import config as common_config
 from kolla.common import task
 from kolla import version
 
-logging.basicConfig()
-LOG = logging.getLogger(__name__)
-LOG.setLevel(logging.INFO)
-
 
 def handle_ctrlc(single, frame):
     kollaobj = frame.f_locals['kolla']
     kollaobj.cleanup()
     sys.exit(1)
+
 
 signal.signal(signal.SIGINT, handle_ctrlc)
 
@@ -98,31 +96,32 @@ STATUS_ERRORS = (STATUS_CONNECTION_ERROR, STATUS_PUSH_ERROR,
                  STATUS_ERROR, STATUS_PARENT_ERROR)
 
 
-class Recorder(object):
-    """Recorder/buffer of (unicode) log lines for eventual display."""
-
-    def __init__(self):
-        self._lines = []
-
-    def write(self, text=""):
-        if isinstance(text, six.text_type):
-            self._lines.append(text)
-        elif isinstance(text, six.binary_type):
-            self._lines.append(text.decode('utf8'))
-        elif isinstance(text, Recorder):
-            self._lines.extend(text._lines)
+def make_a_logger(conf=None, image_name=None):
+    if not image_name or conf is None:
+        log = logging.getLogger(__name__)
+        if not log.handlers:
+            handler = logging.StreamHandler(sys.stdout)
+            handler.setFormatter(logging.Formatter(logging.BASIC_FORMAT))
+            log.addHandler(handler)
+    else:
+        log = logging.getLogger(".".join([__name__, image_name]))
+        if not log.handlers:
+            filename = os.path.join(conf.logs_dir, "%s.log" % image_name)
+            handler = logging.FileHandler(filename)
+            handler.setFormatter(logging.Formatter(logging.BASIC_FORMAT))
+            log.addHandler(handler)
+    if conf is not None:
+        if conf.debug:
+            log.setLevel(logging.DEBUG)
         else:
-            self.write(text=str(text))
+            log.setLevel(logging.INFO)
+    else:
+        log.setLevel(logging.INFO)
+    log.propagate = False
+    return log
 
-    def clear(self):
-        self._lines = []
 
-    def __iter__(self):
-        for line in self._lines:
-            yield line
-
-    def __str__(self):
-        return u"\n".join(self._lines)
+LOG = make_a_logger()
 
 
 def docker_client():
@@ -130,14 +129,16 @@ def docker_client():
         docker_kwargs = docker.utils.kwargs_from_env()
         return docker.Client(version='auto', **docker_kwargs)
     except docker.errors.DockerException:
-        LOG.exception('Can not communicate with docker service.'
-                      'Please check docker service is running without errors')
+        LOG.exception(
+            'Can not communicate with docker service.'
+            ' Please check docker service is running without errors.')
         sys.exit(1)
 
 
 class Image(object):
-    def __init__(self, name, canonical_name, path, parent_name='',
-                 status=STATUS_UNPROCESSED, parent=None, source=None):
+    def __init__(self, name, canonical_name, path, logger=None,
+                 parent_name='', status=STATUS_UNPROCESSED,
+                 parent=None, source=None):
         self.name = name
         self.canonical_name = canonical_name
         self.path = path
@@ -145,15 +146,16 @@ class Image(object):
         self.parent = parent
         self.source = source
         self.parent_name = parent_name
-        self.logs = Recorder()
-        self.push_logs = Recorder()
         self.children = []
         self.plugins = []
+        if logger is None:
+            logger = make_a_logger()
+        self.logger = logger
 
     def __repr__(self):
-        return ("Image(%s, %s, %s, parent_name=%s,"
+        return ("Image(%s, %s, %s, logger=%s, parent_name=%s,"
                 " status=%s, parent=%s, source=%s)") % (
-            self.name, self.canonical_name, self.path,
+            self.name, self.canonical_name, self.path, self.logger,
             self.parent_name, self.status, self.parent, self.source)
 
 
@@ -178,11 +180,12 @@ class PushIntoQueueTask(task.Task):
 class PushTask(task.Task):
     """Task that pushes a image to a docker repository."""
 
-    def __init__(self, conf, image):
+    def __init__(self, conf, image, logger):
         super(PushTask, self).__init__()
         self.dc = docker_client()
         self.conf = conf
         self.image = image
+        self.logger = image.logger
 
     @property
     def name(self):
@@ -191,37 +194,37 @@ class PushTask(task.Task):
     def run(self):
         image = self.image
         try:
-            LOG.debug('%s:Try to push the image', image.name)
+            self.logger.debug('Trying to push the image')
             self.push_image(image)
         except requests_exc.ConnectionError:
-            LOG.exception('%s:Make sure Docker is running and that you'
-                          ' have the correct privileges to run Docker'
-                          ' (root)', image.name)
+            self.logger.exception(
+                'Make sure Docker is running and that you'
+                ' have the correct privileges to run Docker'
+                ' (root)')
             image.status = STATUS_CONNECTION_ERROR
         except Exception:
-            LOG.exception('%s:Unknown error when pushing', image.name)
+            self.logger.exception('Unknown error when pushing')
             image.status = STATUS_PUSH_ERROR
         finally:
             if (image.status not in STATUS_ERRORS
                     and image.status != STATUS_UNPROCESSED):
-                LOG.info('%s:Pushed successfully', image.name)
+                self.logger.info('Pushed successfully')
                 self.success = True
             else:
                 self.success = False
 
     def push_image(self, image):
-        image.push_logs.clear()
         for response in self.dc.push(image.canonical_name,
                                      stream=True,
                                      insecure_registry=True):
             stream = json.loads(response)
             if 'stream' in stream:
-                image.push_logs.write(image.logs)
-                image.push_logs.write(stream['stream'])
-                LOG.info('%s', stream['stream'])
+                for line in stream['stream'].splitlines():
+                    if line:
+                        self.logger.info(line)
             elif 'errorDetail' in stream:
                 image.status = STATUS_ERROR
-                LOG.error(stream['errorDetail']['message'])
+                self.logger.error(stream['errorDetail']['message'])
 
 
 class BuildTask(task.Task):
@@ -234,6 +237,7 @@ class BuildTask(task.Task):
         self.dc = docker_client()
         self.nocache = not conf.cache or conf.no_cache
         self.forcerm = not conf.keep
+        self.logger = image.logger
 
     @property
     def name(self):
@@ -261,23 +265,22 @@ class BuildTask(task.Task):
         dest_archive = os.path.join(image.path, source['name'] + '-archive')
 
         if source.get('type') == 'url':
-            LOG.debug("%s:Getting archive from %s", image.name,
-                      source['source'])
+            self.logger.debug("Getting archive from %s", source['source'])
             try:
                 r = requests.get(source['source'], timeout=self.conf.timeout)
             except requests_exc.Timeout:
-                LOG.exception('Request timed out while getting archive'
-                              ' from %s', source['source'])
+                self.logger.exception(
+                    'Request timed out while getting archive'
+                    ' from %s', source['source'])
                 image.status = STATUS_ERROR
-                image.logs.clear()
                 return
 
             if r.status_code == 200:
                 with open(dest_archive, 'wb') as f:
                     f.write(r.content)
             else:
-                LOG.error('%s:Failed to download archive: status_code %s',
-                          image.name, r.status_code)
+                self.logger.error('Failed to download archive: status_code %s',
+                                  r.status_code)
                 image.status = STATUS_ERROR
                 return
 
@@ -285,16 +288,15 @@ class BuildTask(task.Task):
             clone_dir = '{}-{}'.format(dest_archive,
                                        source['reference'].replace('/', '-'))
             try:
-                LOG.debug("%s:Cloning from %s", image.name,
-                          source['source'])
+                self.logger.debug("Cloning from %s", source['source'])
                 git.Git().clone(source['source'], clone_dir)
                 git.Git(clone_dir).checkout(source['reference'])
                 reference_sha = git.Git(clone_dir).rev_parse('HEAD')
-                LOG.debug("%s:Git checkout by reference %s (%s)",
-                          image.name, source['reference'], reference_sha)
+                self.logger.debug("Git checkout by reference %s (%s)",
+                                  source['reference'], reference_sha)
             except Exception as e:
-                LOG.error("%s:Failed to get source from git", image.name)
-                LOG.error("%s:Error:%s", image.name, str(e))
+                self.logger.error("Failed to get source from git")
+                self.logger.error("Error:%s", str(e))
                 # clean-up clone folder to retry
                 shutil.rmtree(clone_dir)
                 image.status = STATUS_ERROR
@@ -304,8 +306,8 @@ class BuildTask(task.Task):
                 tar.add(clone_dir, arcname=os.path.basename(clone_dir))
 
         elif source.get('type') == 'local':
-            LOG.debug("%s:Getting local archive from %s", image.name,
-                      source['source'])
+            self.logger.debug("Getting local archive from %s",
+                              source['source'])
             if os.path.isdir(source['source']):
                 with tarfile.open(dest_archive, 'w') as tar:
                     tar.add(source['source'],
@@ -314,8 +316,7 @@ class BuildTask(task.Task):
                 shutil.copyfile(source['source'], dest_archive)
 
         else:
-            LOG.error("%s:Wrong source type '%s'", image.name,
-                      source.get('type'))
+            self.logger.error("Wrong source type '%s'", source.get('type'))
             image.status = STATUS_ERROR
             return
 
@@ -342,19 +343,19 @@ class BuildTask(task.Task):
         return buildargs
 
     def builder(self, image):
-        LOG.debug('%s:Processing', image.name)
+        self.logger.debug('Processing image %s', image.name)
         if image.status == STATUS_UNMATCHED:
             return
 
         if (image.parent is not None and
                 image.parent.status in STATUS_ERRORS):
-            LOG.error('%s:Parent image error\'d with message "%s"',
-                      image.name, image.parent.status)
+            self.logger.error('Parent image of %s error\'d with message "%s"',
+                              image.name, image.parent.status)
             image.status = STATUS_PARENT_ERROR
             return
 
         image.status = STATUS_BUILDING
-        LOG.info('%s:Building', image.name)
+        self.logger.info('Building %s', image.name)
 
         if image.source and 'source' in image.source:
             self.process_source(image, image.source)
@@ -377,11 +378,11 @@ class BuildTask(task.Task):
                 os.mkdir(plugins_path)
             except OSError as e:
                 if e.errno == errno.EEXIST:
-                    LOG.info('Directory %s already exist. Skipping.',
-                             plugins_path)
+                    self.logger.debug('Directory %s already exist. Skipping.',
+                                      plugins_path)
                 else:
-                    LOG.error('Failed to create directory %s: %s',
-                              plugins_path, e)
+                    self.logger.error('Failed to create directory %s: %s',
+                                      plugins_path, e)
                     image.status = STATUS_CONNECTION_ERROR
                     return
         with tarfile.open(os.path.join(image.path, 'plugins-archive'),
@@ -390,8 +391,6 @@ class BuildTask(task.Task):
 
         # Pull the latest image for the base distro only
         pull = True if image.parent is None else False
-
-        image.logs.clear()
         buildargs = self.update_buildargs()
         for response in self.dc.build(path=image.path,
                                       tag=image.canonical_name,
@@ -403,23 +402,20 @@ class BuildTask(task.Task):
             stream = json.loads(response.decode('utf-8'))
 
             if 'stream' in stream:
-                image.logs.write(stream['stream'])
                 for line in stream['stream'].split('\n'):
                     if line:
-                        LOG.info('%s:%s', image.name, line)
+                        self.logger.info(line)
 
             if 'errorDetail' in stream:
                 image.status = STATUS_ERROR
-                LOG.error('%s:Error\'d with the following message',
-                          image.name)
+                self.logger.error('Error\'d with the following message')
                 for line in stream['errorDetail']['message'].split('\n'):
                     if line:
-                        LOG.error('%s:%s', image.name, line)
+                        self.logger.error(line)
                 return
 
         image.status = STATUS_BUILT
-
-        LOG.info('%s:Built', image.name)
+        self.logger.info('Built')
 
 
 class WorkerThread(threading.Thread):
@@ -428,10 +424,11 @@ class WorkerThread(threading.Thread):
     #: Object to be put on worker queues to get them to die.
     tombstone = object()
 
-    def __init__(self, conf, queue):
+    def __init__(self, conf, queue, logger):
         super(WorkerThread, self).__init__()
         self.queue = queue
         self.conf = conf
+        self.logger = logger
 
     def run(self):
         while True:
@@ -443,24 +440,26 @@ class WorkerThread(threading.Thread):
             try:
                 for attempt in six.moves.range(self.conf.retries + 1):
                     if attempt > 0:
-                        LOG.debug("Attempting to run task %s for the %s time",
-                                  task.name, attempt + 1)
+                        self.logger.debug(
+                            "Attempting to run task %s for the %s time",
+                            task.name, attempt + 1)
                     else:
-                        LOG.debug("Attempting to run task %s for the first"
-                                  " time", task.name)
+                        self.logger.debug(
+                            "Attempting to run task %s for the first"
+                            " time", task.name)
                     try:
                         task.run()
                         if task.success:
                             break
                     except Exception:
-                        LOG.exception('Unhandled error when running %s',
-                                      task.name)
+                        self.logger.exception(
+                            'Unhandled error when running %s', task.name)
                     # try again...
                     task.reset()
                 if task.success:
                     for next_task in task.followups:
-                        LOG.debug('Added next task %s to queue',
-                                  next_task.name)
+                        self.logger.debug(
+                            'Added next task %s to queue', next_task.name)
                         self.queue.put(next_task)
             finally:
                 self.queue.task_done()
@@ -468,8 +467,10 @@ class WorkerThread(threading.Thread):
 
 class KollaWorker(object):
 
-    def __init__(self, conf):
+    def __init__(self, conf, log_factory):
         self.conf = conf
+        self.log_factory = log_factory
+        self.logger = log_factory()
         self.images_dir = self._get_images_dir()
         self.registry = conf.registry
         if self.registry:
@@ -537,7 +538,8 @@ class KollaWorker(object):
             #                 this is the correct path
             # TODO(SamYaple): Improve this to make this safer
             if os.path.exists(os.path.join(image_path, 'base')):
-                LOG.info('Found the docker image folder at %s', image_path)
+                self.logger.info('Found the docker image folder at %s',
+                                 image_path)
                 return image_path
         else:
             raise KollaDirNotFoundException('Image dir can not be found')
@@ -588,13 +590,15 @@ class KollaWorker(object):
 
     def setup_working_dir(self):
         """Creates a working directory for use while building"""
+        if not os.path.isdir(self.conf.logs_dir):
+            os.makedirs(self.conf.logs_dir)
         ts = time.time()
         ts = datetime.datetime.fromtimestamp(ts).strftime('%Y-%m-%d_%H-%M-%S_')
         self.temp_dir = tempfile.mkdtemp(prefix='kolla-' + ts)
         self.working_dir = os.path.join(self.temp_dir, 'docker')
         shutil.copytree(self.images_dir, self.working_dir)
         self.copy_apt_files()
-        LOG.debug('Created working dir: %s', self.working_dir)
+        self.logger.debug('Created working dir: %s', self.working_dir)
 
     def set_time(self):
         for root, dirs, files in os.walk(self.working_dir):
@@ -602,7 +606,8 @@ class KollaWorker(object):
                 os.utime(os.path.join(root, file_), (0, 0))
             for dir_ in dirs:
                 os.utime(os.path.join(root, dir_), (0, 0))
-        LOG.debug('Set atime and mtime to 0 for all content in working dir')
+        self.logger.debug('Set atime and mtime to 0 for all'
+                          ' content in working dir')
 
     def create_dockerfiles(self):
         kolla_version = version.version_info.cached_version_string()
@@ -641,9 +646,9 @@ class KollaWorker(object):
         for root, dirs, names in os.walk(path):
             if filename in names:
                 self.docker_build_paths.append(root)
-                LOG.debug('Found %s', root.split(self.working_dir)[1])
+                self.logger.debug('Found %s', root.split(self.working_dir)[1])
 
-        LOG.debug('Found %d Dockerfiles', len(self.docker_build_paths))
+        self.logger.debug('Found %d Dockerfiles', len(self.docker_build_paths))
 
     def cleanup(self):
         """Remove temp files"""
@@ -678,7 +683,7 @@ class KollaWorker(object):
                            image.parent.status != STATUS_MATCHED):
                         image = image.parent
                         image.status = STATUS_ERRORS
-                        LOG.debug('%s:Matched regex', image.name)
+                        self.logger.debug('Matched regex to %s', image.name)
                 else:
                     image.status = STATUS_UNMATCHED
         else:
@@ -691,30 +696,31 @@ class KollaWorker(object):
         # to help us debug and it will be extra helpful in the gate.
         for image in self.images:
             if image.status in STATUS_ERRORS:
-                LOG.debug("%s:Failed with the following logs", image.name)
-                for line in image.logs:
-                    if line:
-                        LOG.debug("%s:%s", image.name, line)
+                self.logger.debug("Image %s failed.", image.name)
 
         self.get_image_statuses()
 
         if self.image_statuses_good:
-            LOG.info("Successfully built images")
-            LOG.info("=========================")
+            self.logger.info("=========================")
+            self.logger.info("Successfully built images")
+            self.logger.info("=========================")
             for name in self.image_statuses_good.keys():
-                LOG.info(name)
+                self.logger.info(name)
 
         if self.image_statuses_bad:
-            LOG.info("Images that failed to build")
-            LOG.info("===========================")
+            self.logger.info("===========================")
+            self.logger.info("Images that failed to build")
+            self.logger.info("===========================")
             for name, status in self.image_statuses_bad.items():
-                LOG.error('%s Failed with status: %s', name, status)
+                self.logger.error('%s failed with status: %s',
+                                  name, status)
 
         if self.image_statuses_unmatched:
-            LOG.debug("Images not matched for build by regex")
-            LOG.debug("=====================================")
+            self.logger.debug("=====================================")
+            self.logger.debug("Images not matched for build by regex")
+            self.logger.debug("=====================================")
             for name in self.image_statuses_unmatched.keys():
-                LOG.debug(name)
+                self.logger.debug(name)
 
     def get_image_statuses(self):
         if any([self.image_statuses_bad,
@@ -739,7 +745,8 @@ class KollaWorker(object):
             installation = dict()
             # NOTE(jeffrey4l): source is not needed when the type is None
             if self.conf._get('type', self.conf._get_group(section)) is None:
-                LOG.debug('%s:No source location found', section)
+                self.logger.debug('No source location found'
+                                  ' in section %s', section)
             else:
                 installation['type'] = self.conf[section]['type']
                 installation['source'] = self.conf[section]['location']
@@ -757,7 +764,8 @@ class KollaWorker(object):
             canonical_name = (self.namespace + '/' + self.image_prefix +
                               image_name + ':' + self.tag)
             image = Image(image_name, canonical_name, path,
-                          parent_name=content.split(' ')[1].split('\n')[0])
+                          parent_name=content.split(' ')[1].split('\n')[0],
+                          logger=self.log_factory(image_name=image_name))
 
             if self.install_type == 'source':
                 # NOTE(jeffrey4l): register the opts if the section didn't
@@ -849,7 +857,7 @@ class KollaWorker(object):
         for image in self.images:
             if image.parent is None:
                 queue.put(BuildTask(self.conf, image, push_queue))
-                LOG.debug('%s:Added image to queue', image.name)
+                self.logger.debug('Added image %s to queue', image.name)
 
         return queue
 
@@ -858,10 +866,7 @@ def main():
     conf = cfg.ConfigOpts()
     common_config.parse(conf, sys.argv[1:], prog='kolla-build')
 
-    if conf.debug:
-        LOG.setLevel(logging.DEBUG)
-
-    kolla = KollaWorker(conf)
+    kolla = KollaWorker(conf, functools.partial(make_a_logger, conf))
     kolla.setup_working_dir()
     kolla.find_dockerfiles()
     kolla.create_dockerfiles()
