@@ -1,0 +1,107 @@
+#!/usr/bin/env python
+
+import yaml
+
+class yml_parser(object):
+
+    def __init__(self, yml_filename, distro, build_type, tag):
+        self.distro = distro
+        self.build_type = build_type
+        self.tag = tag
+        self.output = list()
+        with open(yml_filename) as f: self.yml_data = yaml.load(f)
+
+    def parse_repos(self, repo_data):
+        for value in repo_data:
+            if value[:4] == 'http':
+                if value[len(value)-4:len(value)] == 'repo':
+                    repo_name = value[value.rfind('/'):]
+                    self.output.append('RUN curl %s -o /etc/yum.repos.d%s' % (value, repo_name))
+                else:
+                    self.output.append('RUN yum install -y %s && yum clean all' % value)
+            else:
+                self.output.append('COPY %s /etc/yum.repos.d/' % value)
+
+    def parse_packages(self, package_data):
+        counter = 0
+        total_len = len(package_data)
+        for value in package_data:
+            if counter == 0 and counter == total_len - 1:
+                self.output.append('RUN yum -y install %s \\' % value)
+                self.output.append('    && yum clean all')
+            elif counter == 0:
+                self.output.append('RUN yum -y install %s \\' % value)
+            elif counter == total_len - 1:
+                self.output.append('        %s \\' % value)
+                self.output.append('    && yum clean all')
+            else:
+                self.output.append('        %s \\' % value)
+            counter += 1
+
+    def parse_native(self, native_data):
+        copy = list()
+        env = list()
+        run = list()
+        for value in native_data:
+            if value[:4] == 'COPY':
+                copy.append(value)
+            if value[:3] == 'ENV':
+                env.append(value)
+            if value[:3] == 'RUN':
+                run.append(value)
+
+        for i in env:
+            self.output.append(i)
+        for i in copy:
+            self.output.append(i)
+
+        total_len = len(run)
+        counter = 0
+        for value in run:
+            if counter == total_len - 1:
+                self.output.append('    && %s' % value[4:])
+            elif counter == 0:
+                self.output.append('%s \\' % value)
+            else:
+                self.output.append('    &&  %s \\' % value[4:])
+            counter += 1
+
+    def parse_container(self, container_data, all_native):
+        if 'repos' in container_data:
+            self.parse_repos(container_data['repos'])
+        if 'all_packages' in container_data:
+            self.parse_packages(container_data['all_packages'])
+        if self.build_type is 'binary':
+            if 'bin_packages' in container_data:
+                self.parse_packages(container_data['bin_packages'])
+        else:
+            if 'src_packages' in container_data:
+                self.parse_packages(container_data['src_packages'])
+        if 'native_commands' in container_data:
+            self.parse_native(container_data['native_commands'])
+        self.parse_native(all_native)
+
+    def parse_yml(self):
+        for value in self.yml_data:
+            del self.output[:]
+            if self.yml_data[value][self.distro]['parent'] == 'centos:7':
+                self.output.append('FROM %s' % self.yml_data[value][self.distro]['parent'])
+            else:
+                self.output.append('FROM %s-%s-%s:%s' % \
+                    (self.distro, self.build_type,
+                     self.yml_data[value][self.distro]['parent'], self.tag))
+                
+            self.parse_container(self.yml_data[value][self.distro],
+                self.yml_data[value]['native_commands']) 
+            print 'Writing Dockerfile in %s/Dockerfile' % self.yml_data[value]['root']
+            f = open('%s/Dockerfile' % self.yml_data[value]['root'], 'w')
+            for output_line in self.output:
+                f.write('%s\n' % output_line)
+        
+
+def main():
+    parse = yml_parser('elemental.yml', 'centos', 'binary', '3.0.0')
+    parse.parse_yml()
+
+if __name__ == '__main__':
+    main()
