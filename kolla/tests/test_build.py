@@ -10,9 +10,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import copy
 import fixtures
 import itertools
+import logging
 import mock
 import os
 import requests
@@ -30,7 +30,7 @@ class TasksTest(base.TestCase):
 
     def setUp(self):
         super(TasksTest, self).setUp()
-        self.image = copy.deepcopy(FAKE_IMAGE)
+        self.image = FAKE_IMAGE.copy()
         # NOTE(jeffrey4l): use a real, temporary dir
         self.image.path = self.useFixture(fixtures.TempDir()).path
 
@@ -128,7 +128,6 @@ class TasksTest(base.TestCase):
 
         self.assertIsNone(get_result)
         self.assertEqual(self.image.status, build.STATUS_ERROR)
-        self.assertEqual(str(self.image.logs), str())
         mock_get.assert_called_once_with(self.image.source['source'],
                                          timeout=120)
 
@@ -141,9 +140,13 @@ class KollaWorkerTest(base.TestCase):
 
     def setUp(self):
         super(KollaWorkerTest, self).setUp()
-        image = copy.deepcopy(FAKE_IMAGE)
+        image = FAKE_IMAGE.copy()
         image.status = None
         self.images = [image]
+
+    @staticmethod
+    def log_factory(*args, **kwargs):
+        return logging.getLogger(__name__)
 
     def test_supported_base_type(self):
         rh_base = ['fedora', 'centos', 'oraclelinux', 'rhel']
@@ -157,7 +160,7 @@ class KollaWorkerTest(base.TestCase):
             self.conf.set_override('base', base_distro)
             self.conf.set_override('install_type', install_type)
             # should no exception raised
-            build.KollaWorker(self.conf)
+            build.KollaWorker(self.conf, self.log_factory)
 
     def test_unsupported_base_type(self):
         for base_distro, install_type in itertools.product(
@@ -165,13 +168,13 @@ class KollaWorkerTest(base.TestCase):
             self.conf.set_override('base', base_distro)
             self.conf.set_override('install_type', install_type)
             self.assertRaises(build.KollaMismatchBaseTypeException,
-                              build.KollaWorker, self.conf)
+                              build.KollaWorker, self.conf, self.log_factory)
 
     def test_build_image_list_adds_plugins(self):
 
         self.conf.set_override('install_type', 'source')
 
-        kolla = build.KollaWorker(self.conf)
+        kolla = build.KollaWorker(self.conf, self.log_factory)
         kolla.setup_working_dir()
         kolla.find_dockerfiles()
         kolla.create_dockerfiles()
@@ -194,7 +197,7 @@ class KollaWorkerTest(base.TestCase):
                 if image.status == build.STATUS_MATCHED]
 
     def test_without_profile(self):
-        kolla = build.KollaWorker(self.conf)
+        kolla = build.KollaWorker(self.conf, self.log_factory)
         kolla.images = self.images
         kolla.filter_images()
 
@@ -203,7 +206,7 @@ class KollaWorkerTest(base.TestCase):
     def test_pre_defined_exist_profile(self):
         # default profile include the fake image: image-base
         self.conf.set_override('profile', ['default'])
-        kolla = build.KollaWorker(self.conf)
+        kolla = build.KollaWorker(self.conf, self.log_factory)
         kolla.images = self.images
         kolla.filter_images()
 
@@ -212,7 +215,7 @@ class KollaWorkerTest(base.TestCase):
     def test_pre_defined_exist_profile_not_include(self):
         # infra profile do not include the fake image: image-base
         self.conf.set_override('profile', ['infra'])
-        kolla = build.KollaWorker(self.conf)
+        kolla = build.KollaWorker(self.conf, self.log_factory)
         kolla.images = self.images
         kolla.filter_images()
 
@@ -221,7 +224,7 @@ class KollaWorkerTest(base.TestCase):
     def test_pre_defined_not_exist_profile(self):
         # NOTE(jeffrey4l): not exist profile will raise ValueError
         self.conf.set_override('profile', ['not_exist'])
-        kolla = build.KollaWorker(self.conf)
+        kolla = build.KollaWorker(self.conf, self.log_factory)
         kolla.images = self.images
         self.assertRaises(ValueError,
                           kolla.filter_images)
