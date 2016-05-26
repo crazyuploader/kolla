@@ -32,3 +32,23 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
 fi
 
 ARGS="-DFOREGROUND"
+
+#***** kolla-kubernetes *****
+
+if [[ "${!KOLLA_KUBERNETES_BOOTSTRAP[@]}" ]]; then
+    curl http://${ETCD_HOST}:${ETCD_PORT}/v2/keys/keystone_bootstrapped -XPUT -d value="false"
+    sudo -H -u keystone keystone-manage db_sync
+    curl http://${ETCD_HOST}:${ETCD_PORT}/v2/keys/keystone_bootstrapped -XPUT -d value="true"
+    exit 0
+fi
+
+curl http://${ETCD_HOST}:${ETCD_PORT}/v2/keys/keystone_bootstrapped
+curl http://${ETCD_HOST}:${ETCD_PORT}/v2/keys/
+KEYSTONE_BOOTSTRAPPED=`curl -L http://${ETCD_HOST}:${ETCD_PORT}/v2/keys/keystone_bootstrapped | python -c 'import json,sys;obj=json.load(sys.stdin);print obj["node"]["value"]'`
+
+if [[ "$KEYSTONE_BOOTSTRAPPED" == "false" ]]; then
+    echo "Keystone bootstrapping isn't complete"
+    exit 1
+fi
+
+#***** kolla-kubernetes *****
