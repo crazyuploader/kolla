@@ -1,0 +1,31 @@
+[default]
+log_file = /var/log/kolla/tempest/tempest.log
+log_dir = /var/log/kolla/tempest/
+
+[auth]
+admin_username = admin
+admin_password = {{ keystone_admin_password }}
+admin_project_name = admin
+admin_domain_name = default
+
+[identity]
+auth_version = v3
+uri = {{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}/v2
+uri_v3 = {{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}/v3
+
+[dashboard]
+dashboard_url = {{ internal_protocol }}://{{ kolla_internal_fqdn }}
+login_url = {{ internal_protocol }}://{{ kolla_internal_fqdn }}/auth/login/
+
+[service_available]
+cinder = {{ enable_cinder }}
+neutron = {{ enable_neutron }}
+glance = {{ enable_glance }}
+swift = {{ enable_swift }}
+nova = {{ enable_nova }}
+heat = {{ enable_heat }}
+horizon = {{ enable_horizon }}
+
+[compute]
+image_ref=cirros
+image_ref_alt=ubuntu
