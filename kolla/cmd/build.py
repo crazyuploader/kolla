@@ -86,6 +86,35 @@ STATUS_ERRORS = (STATUS_CONNECTION_ERROR, STATUS_PUSH_ERROR,
                  STATUS_ERROR, STATUS_PARENT_ERROR)
 
 
+class Barrier(object):
+    """Barrier that blocks waiting threads until value is zero (or less).
+
+    Simpler version of what is in python 3.2+
+
+    https://docs.python.org/3/library/threading.html#barrier-objects
+    """
+
+    def __init__(self, initial_value):
+        self._cond = threading.Condition()
+        self._value = max(0, initial_value)
+
+    @property
+    def value(self):
+        return self._value
+
+    def decrement(self):
+        with self._cond:
+            self._value = max(0, self._value - 1)
+            self._cond.notify_all()
+
+    def wait(self):
+        with self._cond:
+            while self._value > 0:
+                # Use a small timeout so that keyboard interrupts get
+                # processed correctly (this is a known bug in python 2.7).
+                self._cond.wait(0.1)
+
+
 def make_a_logger(conf=None, image_name=None):
     if not image_name or conf is None:
         log = logging.getLogger(__name__)
@@ -262,9 +291,10 @@ class BuildTask(task.Task):
                     PushTask(self.conf, self.image),
                     self.push_queue),
             ])
-        if self.image.children and self.success:
-            for image in self.image.children:
-                followups.append(BuildTask(self.conf, image, self.push_queue))
+        for image in self.image.children:
+            if image.status != STATUS_UNMATCHED:
+                followups.append(BuildTask(self.conf, image,
+                                           self.push_queue))
         return followups
 
     def process_source(self, image, source):
@@ -430,11 +460,13 @@ class WorkerThread(threading.Thread):
     #: Object to be put on worker queues to get them to die.
     tombstone = object()
 
-    def __init__(self, conf, queue):
+    def __init__(self, conf, queue, logger, barrier=None):
         super(WorkerThread, self).__init__()
         self.queue = queue
         self.conf = conf
         self.needs_to_stop = False
+        self.barrier = barrier
+        self.logger = logger
 
     def run(self):
         while not self.needs_to_stop:
@@ -443,32 +475,39 @@ class WorkerThread(threading.Thread):
                 # Ensure any other threads also get the tombstone.
                 self.queue.put(task)
                 break
-            try:
-                for attempt in six.moves.range(self.conf.retries + 1):
-                    if self.needs_to_stop:
+            for attempt in six.moves.range(self.conf.retries + 1):
+                if self.needs_to_stop:
+                    break
+                if attempt > 0:
+                    self.logger.info(
+                        "Attempting to run task '%s' for the %s"
+                        " time", task.name, attempt + 1)
+                else:
+                    self.logger.info(
+                        "Attempting to run task '%s' for the first"
+                        " time", task.name)
+                try:
+                    task.run()
+                    if task.success:
                         break
-                    if attempt > 0:
-                        LOG.debug("Attempting to run task %s for the %s time",
-                                  task.name, attempt + 1)
-                    else:
-                        LOG.debug("Attempting to run task %s for the first"
-                                  " time", task.name)
-                    try:
-                        task.run()
-                        if task.success:
-                            break
-                    except Exception:
-                        LOG.exception('Unhandled error when running %s',
-                                      task.name)
-                    # try again...
-                    task.reset()
-                if task.success and not self.needs_to_stop:
-                    for next_task in task.followups:
-                        LOG.debug('Added next task %s to queue',
-                                  next_task.name)
-                        self.queue.put(next_task)
-            finally:
-                self.queue.task_done()
+                except Exception:
+                    self.logger.exception(
+                        "Unhandled error when running task '%s'", task.name)
+                # try again...
+                task.reset()
+            if not task.success:
+                self.logger.warn(
+                    "Failed successfully running task '%s'", task.name)
+            if self.barrier is not None:
+                self.barrier.decrement()
+            # We always need to add the followups (even when it fails)
+            # so that the barrier and status of those tasks and images
+            # gets correctly updated; this can be done better in the
+            # future...
+            for next_task in task.followups:
+                self.logger.info(
+                    "Added next task '%s' to work queue", next_task.name)
+                self.queue.put(next_task)
 
 
 class KollaWorker(object):
@@ -846,24 +885,26 @@ class KollaWorker(object):
                     parent.children.append(image)
                     image.parent = parent
 
-    def build_queue(self, push_queue):
-        """Organizes Queue list
+    def build(self):
+        """Populates, returns initial queues + barrier for waiting."""
 
-        Return a list of Queues that have been organized into a hierarchy
-        based on dependencies
-        """
         self.build_image_list()
         self.find_parents()
         self.filter_images()
 
-        queue = six.moves.queue.Queue()
+        push_queue = six.moves.queue.Queue()
+        build_queue = six.moves.queue.Queue()
+        build_count = 0
 
         for image in self.images:
+            if image.status == STATUS_UNMATCHED:
+                continue
+            build_count += 1
             if image.parent is None:
-                queue.put(BuildTask(self.conf, image, push_queue))
+                build_queue.put(BuildTask(self.conf, image, push_queue))
                 self.logger.debug('Added image %s to queue', image.name)
 
-        return queue
+        return (push_queue, build_queue, Barrier(build_count))
 
 
 def run_build():
@@ -899,37 +940,38 @@ def run_build():
         kolla.list_dependencies()
         return
 
-    push_queue = six.moves.queue.Queue()
-    queue = kolla.build_queue(push_queue)
-    workers = []
+    push_queue, build_queue, barrier = kolla.build()
+    if barrier.value:
+        print("Waiting for %s builds to finish" % barrier.value)
+        workers = []
 
-    for x in six.moves.range(conf.threads):
-        worker = WorkerThread(conf, queue)
-        worker.setDaemon(True)
-        worker.start()
-        workers.append(worker)
+        for x in six.moves.range(conf.threads):
+            worker = WorkerThread(
+                conf, build_queue, kolla.logger,
+                barrier=barrier)
+            worker.start()
+            workers.append(worker)
 
-    for x in six.moves.range(conf.push_threads):
-        worker = WorkerThread(conf, push_queue)
-        worker.start()
-        workers.append(worker)
+        for x in six.moves.range(conf.push_threads):
+            worker = WorkerThread(conf, push_queue, kolla.logger)
+            worker.start()
+            workers.append(worker)
 
-    try:
-        while queue.unfinished_tasks or push_queue.unfinished_tasks:
-            time.sleep(3)
-    except KeyboardInterrupt as e:
-        queue.put(WorkerThread.tombstone)
+        try:
+            barrier.wait()
+        except KeyboardInterrupt as e:
+            build_queue.put(WorkerThread.tombstone)
+            push_queue.put(WorkerThread.tombstone)
+            for worker in workers:
+                worker.needs_to_stop = True
+            for worker in workers:
+                worker.join()
+            raise e
+
+        build_queue.put(WorkerThread.tombstone)
         push_queue.put(WorkerThread.tombstone)
         for worker in workers:
-            worker.needs_to_stop = True
-        for worker in workers:
             worker.join()
-        raise e
-
-    queue.put(WorkerThread.tombstone)
-    push_queue.put(WorkerThread.tombstone)
-    for worker in workers:
-        worker.join()
 
     kolla.summary()
     kolla.cleanup()
