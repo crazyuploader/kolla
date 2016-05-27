@@ -107,7 +107,7 @@ def make_a_logger(conf=None, image_name=None):
         log = logging.getLogger(".".join([__name__, image_name]))
         if not log.handlers:
             filename = os.path.join(conf.logs_dir, "%s.log" % image_name)
-            handler = logging.FileHandler(filename)
+            handler = logging.FileHandler(filename, delay=True)
             handler.setFormatter(logging.Formatter(logging.BASIC_FORMAT))
             log.addHandler(handler)
     if conf is not None:
