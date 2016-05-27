@@ -1,0 +1,40 @@
+mariadb:
+  all_common_commands:
+    - COPY mariadb_sudoers /etc/sudoers.d/mariadb_sudoers
+    - COPY extend_start.sh /usr/local/bin/kolla_extend_start
+    - COPY security_reset.expect /usr/local/bin/kolla_security_reset
+    - RUN chmod 755 /usr/local/bin/kolla_extend_start
+    - RUN chmod 755 /usr/local/bin/kolla_security_reset
+    - RUN chmod 750 /etc/sudoers.d
+    - RUN chmod 440 /etc/sudoers.d/mariadb_sudoers
+    - RUN usermod -a -G kolla mysql
+    - USER mysql
+  parent: base
+  root: mariadb
+  centos:
+    all_packages:
+      - MariaDB-Galera-server
+      - MariaDB-client
+      - rsync
+      - galera
+      - socat
+      - hostname
+      - percona-xtrabackup
+      - pv
+      - tar
+      - expect
+    all_common_commands:
+      - RUN rm -rf /var/lib/mysql/*
+  debian:
+  fedora:
+    inherit: centos
+  oraclelinux:
+    inherit: centos
+  ubuntu:
+    all_packages:
+      - mariadb-galera-server
+      - percona-xtrabackup
+      - socat
+      - expect
+    all_common_commands:
+      - RUN rm -rf /var/lib/mysql/*
