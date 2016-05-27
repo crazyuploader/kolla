@@ -1,0 +1,111 @@
+aodh-api:
+  all_common_commands:
+    - COPY extend_start.sh /usr/local/bin/kolla_extend_start
+    - RUN chmod 755 /usr/local/bin/kolla_extend_start
+    - USER aodh
+  root: aodh/aodh-api
+  parent: aodh-base
+  centos:
+    bin_packages:
+      - openstack-aodh-api
+  debian:
+    bin_packages:
+      - aodh-api
+  fedora:
+    bin_packages:
+      - openstack-aodh-api
+  oraclelinux:
+    bin_packages:
+      - openstack-aodh-api
+  ubuntu:
+    bin_packages:
+      - aodh-api
+aodh-base:
+  all_common_commands:
+    - RUN usermod -a -G kolla aodh
+  parent: openstack-base
+  src_common_commands:
+    - ADD aodh-base-archive /aodh-base-source
+    - RUN ln -s aodh-base-source/* aodh
+    - RUN useradd --user-group aodh
+    - RUN /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /aodh
+    - RUN mkdir -p /etc/aodh /var/log/aodh /home/aodh
+    - RUN cp -r /aodh/etc/* /etc/aodh/
+    - RUN chown -R aodh: /etc/aodh /var/log/aodh /home/aodh
+  root: aodh/aodh-base
+  centos:
+    bin_packages:
+      - openstack-aodh-common
+  debian:
+    bin_packages:
+      - aodh-common
+  fedora:
+    bin_packages:
+      - openstack-aodh-common
+  oraclelinux:
+    bin_packages:
+      - openstack-aodh-common
+  ubuntu:
+    bin_packages:
+      - aodh-common
+aodh-evaluator:
+  all_common_commands:
+    - USER aodh
+  parent: aodh-base
+  root: aodh/aodh-evaluator
+  centos:
+    bin_packages:
+      - openstack-aodh-evaluator
+  debian:
+    bin_packages:
+      - aodh-evaluator
+  fedora:
+    bin_packages:
+      - openstack-aodh-evaluator
+  oraclelinux:
+    bin_packages:
+      - openstack-aodh-evaluator
+  ubuntu:
+    bin_packages:
+      - aodh-evaluator
+aodh-expirer:
+  all_common_commands:
+    - USER aodh
+  root: aodh/aodh-expirer
+  parent: adoh-base
+  centos:
+    bin_packages:
+      - openstack-aodh-expirer
+  debian:
+    bin_packages:
+      - aodh-expirer
+  fedora:
+    bin_packages:
+      - openstack-aodh-expirer
+  oraclelinux:
+    bin_packages:
+      - openstack-aodh-expirer
+  ubuntu:
+    bin_packages:
+      - aodh-expirer
+aodh-listener:
+  all_common_commands:
+    - USER aodh
+  root: aodh/aodh-listener
+  parent: aodh-base
+  centos:
+    bin_packages:
+      - openstack-aodh-listener
+  debian:
+    bin_packages:
+      - aodh-listener
+  fedora:
+    bin_packages:
+      - openstack-aodh-listener
+  oraclelinux:
+    bin_packages:
+      - openstack-aodh-listener
+  ubuntu:
+    parent: aodh-base
+    bin_packages:
+      - aodh-listener
