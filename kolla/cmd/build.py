@@ -25,7 +25,6 @@ import pprint
 import re
 import requests
 import shutil
-import signal
 import sys
 import tarfile
 import tempfile
@@ -51,15 +50,6 @@ if PROJECT_ROOT not in sys.path:
 from kolla.common import config as common_config
 from kolla.common import task
 from kolla import version
-
-
-def handle_ctrlc(single, frame):
-    kollaobj = frame.f_locals['kolla']
-    kollaobj.cleanup()
-    sys.exit(1)
-
-
-signal.signal(signal.SIGINT, handle_ctrlc)
 
 
 class KollaDirNotFoundException(Exception):
@@ -444,9 +434,10 @@ class WorkerThread(threading.Thread):
         super(WorkerThread, self).__init__()
         self.queue = queue
         self.conf = conf
+        self.needs_to_stop = False
 
     def run(self):
-        while True:
+        while not self.needs_to_stop:
             task = self.queue.get()
             if task is self.tombstone:
                 # Ensure any other threads also get the tombstone.
@@ -454,6 +445,8 @@ class WorkerThread(threading.Thread):
                 break
             try:
                 for attempt in six.moves.range(self.conf.retries + 1):
+                    if self.needs_to_stop:
+                        break
                     if attempt > 0:
                         LOG.debug("Attempting to run task %s for the %s time",
                                   task.name, attempt + 1)
@@ -469,7 +462,7 @@ class WorkerThread(threading.Thread):
                                       task.name)
                     # try again...
                     task.reset()
-                if task.success:
+                if task.success and not self.needs_to_stop:
                     for next_task in task.followups:
                         LOG.debug('Added next task %s to queue',
                                   next_task.name)
@@ -918,18 +911,25 @@ def main():
         worker.start()
         workers.append(worker)
 
-    # sleep until queue is empty
-    while queue.unfinished_tasks or push_queue.unfinished_tasks:
-        time.sleep(3)
+    try:
+        while queue.unfinished_tasks or push_queue.unfinished_tasks:
+            time.sleep(3)
+    except KeyboardInterrupt as e:
+        queue.put(WorkerThread.tombstone)
+        push_queue.put(WorkerThread.tombstone)
+        for worker in workers:
+            worker.needs_to_stop = True
+        for worker in workers:
+            worker.join()
+        raise e
+
+    queue.put(WorkerThread.tombstone)
+    push_queue.put(WorkerThread.tombstone)
+    for worker in workers:
+        worker.join()
 
     kolla.summary()
     kolla.cleanup()
-
-    # ensure all threads exited happily
-    queue.put(WorkerThread.tombstone)
-    push_queue.put(WorkerThread.tombstone)
-    for w in workers:
-        w.join()
 
     return kolla.get_image_statuses()
 
