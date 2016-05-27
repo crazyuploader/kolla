@@ -47,6 +47,7 @@ Kolla Overview
    operating-kolla
    security
    liberty-deployment-warning
+   elemental-guide
 
 Kolla Services
 ==============
