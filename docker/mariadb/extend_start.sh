@@ -38,6 +38,11 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     exit 0
 fi
 
+# Create a HTTP pseudo-daemon to listen on WSREP health
+while true; do
+    socat TCP-LISTEN:3307,crlf,reuseaddr,fork,max-children=4 EXEC:/usr/local/bin/mysqlchk.sh
+done >/dev/null 2>&1 &
+
 if [[ "${!BOOTSTRAP_ARGS[@]}" ]]; then
     ARGS="${BOOTSTRAP_ARGS}"
 fi
