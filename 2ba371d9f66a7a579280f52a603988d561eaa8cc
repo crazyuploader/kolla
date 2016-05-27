@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9abb7d3a_2aff8e02",
+        "filename": "docker/mariadb/extend_start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-05-27T22:25:36Z",
+      "side": 1,
+      "message": "Very nice in general (happy no xinetd here!), however this layout may be a problem in Kolla because it runs a second daemon for HTTP inside an existing container and there has been a push to move to only thin, single-process containers. Adding a separate container to run alongside each mariadb container for the HTTP daemon and bind-mounting the MySQL socket into that new container might work.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "2ba371d9f66a7a579280f52a603988d561eaa8cc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_0aee0a22",
+        "filename": "docker/mariadb/mysqlchk.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-05-27T22:25:36Z",
+      "side": 1,
+      "message": "The existing haproxy MySQL user appears to only have \u0027USAGE\u0027 granted [1] and in the past I\u0027ve needed either the \u0027PROCESS\u0027 grant by itself or in addition to \u0027RELOAD\u0027 and \u0027REPLICATION CLIENT\u0027 to be able to read the wsrep_local_state variable. Depending on what else the existing haproxy user is used for it may be better to create another user for this (or for the other purposes). If the mysql-check is the only thing this user is currently used for, then IMO the permissions of the user could just be set to what is needed for the mysqlchk.sh script instead. Also need to make sure that the drop-root/privilege drop doesn\u0027t cause problems, but I don\u0027t think it will unless mysql.sock access is limited to only root.\n\n1 - https://github.com/openstack/kolla/blob/b1030263c58dedbcf9cc043014104783e96fa80f/ansible/roles/mariadb/tasks/register.yml#L12",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "2ba371d9f66a7a579280f52a603988d561eaa8cc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
