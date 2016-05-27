@@ -167,7 +167,8 @@ function configure_operator {
         exit 1
     fi
 
-    pip install --upgrade "ansible>=2" python-openstackclient python-neutronclient tox
+    # TODO(Jeffrey4l): ansible 2.1 is not supported now, just install the ansible < 2.1
+    pip install --upgrade "ansible>=2,<2.1" python-openstackclient python-neutronclient tox
 
     pip install ${KOLLA_PATH}
 
