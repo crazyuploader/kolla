@@ -86,6 +86,35 @@ STATUS_ERRORS = (STATUS_CONNECTION_ERROR, STATUS_PUSH_ERROR,
                  STATUS_ERROR, STATUS_PARENT_ERROR)
 
 
+class Barrier(object):
+    """Barrier that blocks waiting threads until value is zero (or less).
+
+    Simpler version of what is in python 3.2+
+
+    https://docs.python.org/3/library/threading.html#barrier-objects
+    """
+
+    def __init__(self, initial_value):
+        self._cond = threading.Condition()
+        self._value = max(0, initial_value)
+
+    @property
+    def value(self):
+        return self._value
+
+    def decrement(self):
+        with self._cond:
+            self._value = max(0, self._value - 1)
+            self._cond.notify_all()
+
+    def wait(self):
+        with self._cond:
+            while self._value > 0:
+                # Use a small timeout so that keyboard interrupts get
+                # processed correctly (this is a known bug in python 2.7).
+                self._cond.wait(0.1)
+
+
 def make_a_logger(conf=None, image_name=None):
     if not image_name or conf is None:
         log = logging.getLogger(__name__)
@@ -262,9 +291,8 @@ class BuildTask(task.Task):
                     PushTask(self.conf, self.image),
                     self.push_queue),
             ])
-        if self.image.children and self.success:
-            for image in self.image.children:
-                followups.append(BuildTask(self.conf, image, self.push_queue))
+        for image in self.image.children:
+            followups.append(BuildTask(self.conf, image, self.push_queue))
         return followups
 
     def process_source(self, image, source):
@@ -848,24 +876,20 @@ class KollaWorker(object):
                     parent.children.append(image)
                     image.parent = parent
 
-    def build_queue(self, push_queue):
-        """Organizes Queue list
-
-        Return a list of Queues that have been organized into a hierarchy
-        based on dependencies
-        """
+    def build(self):
+        """Populates, returns initial queues + barrier for waiting."""
         self.build_image_list()
         self.find_parents()
         self.filter_images()
 
-        queue = six.moves.queue.Queue()
-
+        push_queue = six.moves.queue.Queue()
+        build_queue = six.moves.queue.Queue()
         for image in self.images:
             if image.parent is None:
-                queue.put(BuildTask(self.conf, image, push_queue))
+                build_queue.put(BuildTask(self.conf, image, push_queue))
                 self.logger.debug('Added image %s to queue', image.name)
 
-        return queue
+        return (push_queue, build_queue, Barrier(len(self.images)))
 
 
 def main():
@@ -896,13 +920,11 @@ def main():
         kolla.list_dependencies()
         return
 
-    push_queue = six.moves.queue.Queue()
-    queue = kolla.build_queue(push_queue)
+    push_queue, build_queue, barrier = kolla.build()
     workers = []
 
     for x in six.moves.range(conf.threads):
-        worker = WorkerThread(conf, queue)
-        worker.setDaemon(True)
+        worker = WorkerThread(conf, build_queue)
         worker.start()
         workers.append(worker)
 
@@ -912,10 +934,9 @@ def main():
         workers.append(worker)
 
     try:
-        while queue.unfinished_tasks or push_queue.unfinished_tasks:
-            time.sleep(3)
+        barrier.wait()
     except KeyboardInterrupt as e:
-        queue.put(WorkerThread.tombstone)
+        build_queue.put(WorkerThread.tombstone)
         push_queue.put(WorkerThread.tombstone)
         for worker in workers:
             worker.needs_to_stop = True
@@ -923,7 +944,7 @@ def main():
             worker.join()
         raise e
 
-    queue.put(WorkerThread.tombstone)
+    build_queue.put(WorkerThread.tombstone)
     push_queue.put(WorkerThread.tombstone)
     for worker in workers:
         worker.join()
