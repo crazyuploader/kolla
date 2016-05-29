@@ -1,0 +1,37 @@
+keystone:
+  root: keystone
+  parent: openstack-base
+  all_common_commands:
+    - RUN usermod -a -G kolla keystone
+    - chown -R keystone: /var/www/cgi-bin/keystone
+    - chmod 755 /var/www/cgi-bin/keystone/\*
+    - COPY keystone_bootstrap.sh /usr/local/bin/kolla_keystone_bootstrap
+    - COPY extend_start.sh /usr/local/bin/kolla_extend_start
+    - RUN chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_keystone_bootstrap
+  src_commands:
+    - ADD keystone-archive /keystone-source
+    - RUN ln -s keystone-source/* keystone
+    - RUN useradd --user-group keystone
+    - RUN /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /keystone
+    - RUN mkdir -p /etc/keystone /var/www/cgi-bin/keystone /var/log/apache2 /home/keystone
+    - RUN cp -r /keystone/etc/* /etc/keystone/
+    - RUN cp /var/lib/kolla/venv/bin/keystone-wsgi-admin /var/www/cgi-bin/keystone/admin
+    - RUN cp /var/lib/kolla/venv/bin/keystone-wsgi-public /var/www/cgi-bin/keystone/main
+    - RUN chown -R keystone: /etc/keystone /var/www/cgi-bin/keystone /var/log/apache2 /home/keystone
+  centos:
+    all_packages:
+      - openstack-keystone
+      - python-keystoneclient
+      - httpd
+    bin_commands:
+      - RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
+    src_commands:
+      - RUN echo > /etc/apache2/ports.conf
+  debian:
+    bin_packages:
+  fedora:
+    bin_packages:
+  oraclelinux:
+    bin_packages:
+  ubuntu:
+    bin_packages:
