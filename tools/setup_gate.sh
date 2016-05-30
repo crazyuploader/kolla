@@ -6,6 +6,19 @@ set -o errexit
 # Enable unbuffered output for Ansible in Jenkins.
 export PYTHONUNBUFFERED=1
 
+source /etc/nodepool/provider
+
+NODEPOOL_MIRROR_HOST=${NODEPOOL_MIRROR_HOST:-mirror.$NODEPOOL_REGION.$NODEPOOL_CLOUD.openstack.org}
+NODEPOOL_MIRROR_HOST=$(echo $NODEPOOL_MIRROR_HOST|tr '[:upper:]' '[:lower:]')
+NODEPOOL_PYPI_MIRROR=${NODEPOOL_PYPI_MIRROR:-http://$NODEPOOL_MIRROR_HOST/pypi/simple}
+NODEPOOL_WHEEL_MIRROR=${NODEPOOL_WHEEL_MIRROR:-http://$NODEPOOL_MIRROR_HOST/wheel/$AFS_SLUG}
+NODEPOOL_UBUNTU_MIRROR=${NODEPOOL_UBUNTU_MIRROR:-http://$NODEPOOL_MIRROR_HOST/ubuntu}
+NODEPOOL_CEPH_MIRROR=${NODEPOOL_CEPH_MIRROR:-http://$NODEPOOL_MIRROR_HOST/ceph-deb-hammer}
+NODEPOOL_NPM_MIRROR=${NODEPOOL_NPM_MIRROR:-http://$NODEPOOL_MIRROR_HOST/npm/}
+
+LSBDISTID=$(lsb_release -is)
+LSBDISTCODENAME=$(lsb_release -cs)
+
 # Just for mandre :)
 if [[ ! -f /etc/sudoers.d/jenkins ]]; then
     echo "jenkins ALL=(:docker) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/jenkins
@@ -29,16 +42,21 @@ function setup_config {
 
         # Optimize the repos to take advantage of the Infra provided mirrors for Ubuntu
         sed -i 's|^#apt_sources_list.*|apt_sources_list = /etc/kolla/sources.list|' /etc/kolla/kolla-build.conf
-        sudo cp /etc/apt/sources.list /etc/kolla/sources.list
-        # Append non-infra provided repos to list
-        cat << EOF | sudo tee -a /etc/kolla/sources.list
-deb http://ubuntu-cloud.archive.canonical.com/ubuntu trusty-updates/mitaka main
-deb http://nyc2.mirrors.digitalocean.com/mariadb/repo/10.0/ubuntu trusty main
-deb http://repo.percona.com/apt trusty main
-deb http://download.ceph.com/debian-hammer/ trusty main
+        cat << EOF > /etc/kolla/sources.list
+deb $NODEPOOL_UBUNTU_MIRROR $LSBDISTCODENAME main universe
+deb $NODEPOOL_UBUNTU_MIRROR $LSBDISTCODENAME-updates main universe
+deb $NODEPOOL_UBUNTU_MIRROR $LSBDISTCODENAME-backports main universe
+deb $NODEPOOL_UBUNTU_MIRROR $LSBDISTCODENAME-security main universe
+deb http://ubuntu-cloud.archive.canonical.com/ubuntu ${LSBDISTCODENAME}-updates/mitaka main
+deb http://nyc2.mirrors.digitalocean.com/mariadb/repo/10.0/ubuntu ${LSBDISTCODENAME} main
+deb http://repo.percona.com/apt ${LSBDISTCODENAME} main
+deb ${NODEPOOL_CEPH_MIRROR} ${LSBDISTCODENAME} main
 deb http://packages.elastic.co/elasticsearch/2.x/debian stable main
 deb http://packages.elastic.co/kibana/4.4/debian stable main
 EOF
+    elif [[ "${DISTON}" == "CentOS" ]]; then
+        echo "RUN echo $(base64 -w0 /etc/yum.repos.d/CentOS-Base.repo) | base64 -d > /etc/yum.repos.d/CentOS-Base.repo" | sudo tee /etc/kolla/header
+
     fi
 }
 
@@ -120,6 +138,7 @@ function setup_logging {
     ln -s $(pwd)/logs /tmp/logs
     mkdir -p /tmp/logs/{ansible,build,kolla,kolla_configs,system_logs}
 }
+env
 
 setup_logging
 tools/dump_info.sh
