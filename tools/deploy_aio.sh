@@ -29,6 +29,7 @@ function sanity_check {
     # Wait for service ready
     sleep 15
     source /etc/kolla/admin-openrc.sh
+    openstack endpoint list
     nova --debug service-list
     neutron --debug agent-list
     tools/init-runonce
@@ -42,6 +43,7 @@ function check_failure {
     # Command failures after this point can be expected
     set +o errexit
 
+    docker images
     docker ps -a
     failed_containers=$(docker ps -a --format "{{.Names}}" --filter status=exited)
 
