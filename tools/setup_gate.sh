@@ -120,6 +120,9 @@ function setup_logging {
     ln -s $(pwd)/logs /tmp/logs
     mkdir -p /tmp/logs/{ansible,build,kolla,kolla_configs,system_logs}
 }
+env
+cat /etc/nodepool/*
+exit 1
 
 setup_logging
 tools/dump_info.sh
