@@ -6,6 +6,9 @@ require "ipaddr"
 class VagrantConfigMissing < StandardError
 end
 
+class KubernetesMultinodeNotSupported < StandardError
+end
+
 vagrant_dir = File.expand_path(File.dirname(__FILE__))
 
 # Vagrantfile.custom contains user customization for the Vagrantfile
@@ -27,6 +30,7 @@ GRAPHICSIP ||= "127.0.0.1"
 # Provisioning other boxes than the default ones may therefore
 # require changes to bootstrap.sh.
 PROVISION_SCRIPT ||= "bootstrap.sh"
+KUBERNETES_PROVISION_SCRIPT ||= "bootstrap-kubernetes.sh"
 
 PROVIDER_DEFAULTS ||= {
   libvirt: {
@@ -35,7 +39,8 @@ PROVIDER_DEFAULTS ||= {
       bridge_interface: "virbr0",
       vagrant_shared_folder: "/home/vagrant/sync",
       sync_method: "nfs",
-      kolla_path: "/home/vagrant/kolla"
+      kolla_path: "/home/vagrant/kolla",
+      kolla_kubernetes_path: "/home/vagrant/kolla-kubernetes"
     }
   },
   virtualbox: {
@@ -44,14 +49,16 @@ PROVIDER_DEFAULTS ||= {
       bridge_interface: "wlp3s0b1",
       vagrant_shared_folder: "/home/vagrant/sync",
       sync_method: "virtualbox",
-      kolla_path: "/home/vagrant/kolla"
+      kolla_path: "/home/vagrant/kolla",
+      kolla_kubernetes_path: "/home/vagrant/kolla-kubernetes"
     },
     ubuntu: {
       base_image: "ubuntu/wily64",
       bridge_interface: "wlp3s0b1",
       vagrant_shared_folder: "/home/vagrant/sync",
       sync_method: "virtualbox",
-      kolla_path: "/home/vagrant/kolla"
+      kolla_path: "/home/vagrant/kolla",
+      kolla_kubernetes_path: "/home/vagrant/kolla-kubernetes"
     }
   }
 }
@@ -64,6 +71,9 @@ WIFI = false unless self.class.const_defined?(:WIFI)
 
 # Whether to do Multi-node or All-in-One deployment
 MULTINODE = false unless self.class.const_defined?(:MULTINODE)
+
+# Whether to clone kolla-kubernetes and set up Kubernetes cluster
+KUBERNETES = false unless self.class.const_defined?(:KUBERNETES)
 
 # The following is only used when deploying in Multi-nodes
 NUMBER_OF_CONTROL_NODES ||= 3
@@ -151,6 +161,11 @@ def configure_wifi_if_enabled(vm)
   end
 end
 
+if MULTINODE and KUBERNETES
+  raise KubernetesMultinodeNotSupported,
+    "kolla-kubernetes doesn't support multinode deployment yet"
+end
+
 Vagrant.configure(2) do |config|
   config.vm.box = get_default(:base_image)
 
@@ -203,6 +218,7 @@ Vagrant.configure(2) do |config|
   config.vm.define "operator" do |admin|
     admin.vm.hostname = "operator.local"
     admin.vm.provision :shell, path: PROVISION_SCRIPT, args: "operator #{MULTINODE ? 'multinode' : 'aio'} #{get_default(:kolla_path)}"
+    admin.vm.provision :shell, path: KUBERNETES_PROVISION_SCRIPT, args: "#{get_default(:kolla_kubernetes_path)}"
     admin.vm.synced_folder File.join(vagrant_dir, '..', '..'), get_default(:kolla_path), create:"True", type: get_default(:sync_method)
     admin.vm.synced_folder File.join(vagrant_dir, 'storage', 'operator'), "/data/host", create:"True", type: get_default(:sync_method)
     admin.vm.synced_folder File.join(vagrant_dir, 'storage', 'shared'), "/data/shared", create:"True", type: get_default(:sync_method)
