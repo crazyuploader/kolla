@@ -474,16 +474,34 @@ class KollaWorker(object):
                 os.utime(os.path.join(root, dir_), (0, 0))
         LOG.debug('Set atime and mtime to 0 for all content in working dir')
 
+    def _get_dockerfile_name(self, base_distro_family, path):
+        # TODO(inc0): allow this file to be in /etc
+        custom_dockerfile = os.path.join(
+                path, "custom-dockerfile.j2")
+        if os.path.isfile(custom_dockerfile):
+            return "custom-dockerfile.j2"
+        distro_dockerfile = os.path.join(
+                path, base_distro_family + "-dockerfile.j2")
+        if os.path.isfile(distro_dockerfile):
+            return base_distro_family + "-dockerfile.j2"
+        else:
+            return "Dockerfile.j2"
+
     def create_dockerfiles(self):
         kolla_version = version.version_info.cached_version_string()
         supported_distro_release = common_config.DISTRO_RELEASE.get(
             self.base)
+        if self.base in ['fedora', 'centos', 'oraclelinux', 'rhel']:
+            base_distro_family = "redhat"
+        elif self.base in ['ubuntu', 'debian']:
+            base_distro_family = "debian"
         for path in self.docker_build_paths:
-            template_name = "Dockerfile.j2"
+            template_name = self._get_dockerfile_name(base_distro_family, path)
             env = jinja2.Environment(  # nosec: not used to render HTML
                 loader=jinja2.FileSystemLoader(path))
             template = env.get_template(template_name)
             values = {'base_distro': self.base,
+                      'base_distro_family': base_distro_family,
                       'base_image': self.conf.base_image,
                       'base_distro_tag': self.base_tag,
                       'supported_distro_release': supported_distro_release,
