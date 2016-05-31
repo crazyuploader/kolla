@@ -1,0 +1,10 @@
+# note, this is example of how custom dockerfile might look like
+{% extends parent_template %}
+
+# lets include our own custom sources.list
+{% block ubuntu_custom_sources_list  %}my_own.sources.list{% endblock %}
+
+# let's add custom apt key at the end of repo setup
+{% block ubuntu_post_repo_setup  %}
+RUN apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com:80 391A9AA2147192839E9DB0315EDB1B62EC4926EA
+{% endblock %}
