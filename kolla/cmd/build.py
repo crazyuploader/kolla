@@ -474,16 +474,26 @@ class KollaWorker(object):
                 os.utime(os.path.join(root, dir_), (0, 0))
         LOG.debug('Set atime and mtime to 0 for all content in working dir')
 
+    def _get_dockerfile_name(self, base_distro_family, path):
+        distro_dockerfile = os.path.join(
+            path, base_distro_family + "-dockerfile.j2")
+        if os.path.isfile(distro_dockerfile):
+            return base_distro_family + "-dockerfile.j2"
+        else:
+            return "Dockerfile.j2"
+
     def create_dockerfiles(self):
         kolla_version = version.version_info.cached_version_string()
         supported_distro_release = common_config.DISTRO_RELEASE.get(
             self.base)
+        if self.base in ['fedora', 'centos', 'oraclelinux', 'rhel']:
+            base_distro_family = "redhat"
+        elif self.base in ['ubuntu', 'debian']:
+            base_distro_family = "debian"
         for path in self.docker_build_paths:
-            template_name = "Dockerfile.j2"
-            env = jinja2.Environment(  # nosec: not used to render HTML
-                loader=jinja2.FileSystemLoader(path))
-            template = env.get_template(template_name)
+            template_name = self._get_dockerfile_name(base_distro_family, path)
             values = {'base_distro': self.base,
+                      'base_distro_family': base_distro_family,
                       'base_image': self.conf.base_image,
                       'base_distro_tag': self.base_tag,
                       'supported_distro_release': supported_distro_release,
@@ -495,6 +505,16 @@ class KollaWorker(object):
                       'maintainer': self.maintainer,
                       'kolla_version': kolla_version,
                       'rpm_setup': self.rpm_setup}
+            env = jinja2.Environment(  # nosec: not used to render HTML
+                loader=jinja2.FileSystemLoader(path))
+            template = env.get_template(template_name)
+            if self.conf.template_override:
+                template_path = os.path.dirname(self.conf.template_override)
+                template_name = os.path.basename(self.conf.template_override)
+                values['parent_template'] = template
+                env = jinja2.Environment(  # nosec: not used to render HTML
+                    loader=jinja2.FileSystemLoader(template_path))
+                template = env.get_template(template_name)
             if self.include_header:
                 with open(self.include_header, 'r') as f:
                     values['include_header'] = f.read()
