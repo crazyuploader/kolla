@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9abb7d3a_62f13201",
+        "filename": "specs/elemental.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-06-01T04:54:19Z",
+      "side": 1,
+      "message": "version control if done, is done on the elemental-merge.yml and elemental-override.yml files.",
+      "parentUuid": "9abb7d3a_53ea06ad",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 74
+      },
+      "revId": "79cc76a135f2ad5dc485c070a016b1e2cbb0cd59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abb7d3a_b3741268",
         "filename": "specs/elemental.rst",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9abb7d3a_22d28a5c",
+        "filename": "specs/elemental.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-06-01T04:54:19Z",
+      "side": 1,
+      "message": "I may remove this requirement since it is confusing.\n\nWhat I mean by it is I want to be able to use other programming languages and tools to manage the metadata, rather then trusty old vi.",
+      "parentUuid": "9abb7d3a_b3741268",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 19
+      },
+      "revId": "79cc76a135f2ad5dc485c070a016b1e2cbb0cd59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abb7d3a_d68b8466",
         "filename": "specs/elemental.rst",
         "patchSetId": 1
@@ -59,6 +107,24 @@
       "writtenOn": "2016-06-01T01:30:21Z",
       "side": 1,
       "message": "the build system could be extended to  accept a url, type (tar or git) and optionally reference to a tarball or repo with the following file structure in its root. \n\nrequired\netc/kolla\netc/kolla/elemental-merge.yml\netc/kolla/elemental-override.yml\n\n\noptional:\netc/kolla/config/*\netc/kolla/templates/*\netc/kolla/docker/*\netc/kolla/ansible/*\n\nthe build system would then curl or clone the target and unpack it into/tmp. if it container an etc/kolla directory it will move the contents to /etc/kolla/\n\nthe required section above details the file structure need to support the extensible build phase. \n\nthe optional section details additional directory that could be support automated deployment of customized config and deployment. this is outlined below but could be considered out of scope of this spec.  \n\netc/kolla/config/ will allow operators to package there customized external configs with there build customization.\n\netc/kolla/docker/*will allow operators to package external docker files templates to be build as part of the build systsem.\n\netc/kolla/templates/* will allow operators to package customised templates to replace the default templates used in the kolla playbooks. e.g. https://github.com/openstack/kolla/blob/master/ansible/roles/neutron/templates/neutron-server.json.j2\n\netc/kolla/ansible/* will allow operators to package customized role fragments.\n\nas a separate change to this spec the ansible deployment playbooks would be modified add entry points in the config boot strap and start tasks to include the ansible fragments if they exists.",
+      "revId": "79cc76a135f2ad5dc485c070a016b1e2cbb0cd59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_22072acb",
+        "filename": "specs/elemental.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-06-01T04:54:19Z",
+      "side": 1,
+      "message": "I think what your talking about above is completely orthogonal to this specification.  If I were to sum it up, its \"sharing custom configuration\".  We haven\u0027t got to the sharing part yet because we can\u0027t even customize (with exception of neutron-server, which while clever  if you have looked at the code, you will realize doesn\u0027t scale well).",
+      "parentUuid": "9abb7d3a_d68b8466",
       "revId": "79cc76a135f2ad5dc485c070a016b1e2cbb0cd59",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -99,6 +165,24 @@
       "writtenOn": "2016-06-01T01:15:16Z",
       "side": 1,
       "message": "U could also include something like the following instead of just \u0027centos\u0027 or \u0027rhel\u0027 but instead match to a regex instead so that duplicated operating system types can just share the same stuff.\n\nhttps://github.com/openstack/anvil/blob/master/conf/distros/redhat.yaml#L3",
+      "revId": "79cc76a135f2ad5dc485c070a016b1e2cbb0cd59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_222e0a43",
+        "filename": "specs/elemental.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-06-01T04:54:19Z",
+      "side": 1,
+      "message": "nice!",
+      "parentUuid": "9abb7d3a_5315e646",
       "revId": "79cc76a135f2ad5dc485c070a016b1e2cbb0cd59",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
