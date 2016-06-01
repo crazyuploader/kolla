@@ -2,6 +2,92 @@
   "comments": [
     {
       "key": {
+        "uuid": "9abb7d3a_53ea06ad",
+        "filename": "specs/elemental.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-06-01T01:30:21Z",
+      "side": 1,
+      "message": "this file should not have to reside within the kolla repos trees structure to allow operators to version control there modifications separately form kolla.\n\nsee comment on line 86 for mechanism to automate inclusion of this from an external repo/tar.",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 74
+      },
+      "revId": "79cc76a135f2ad5dc485c070a016b1e2cbb0cd59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_b3741268",
+        "filename": "specs/elemental.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-06-01T01:30:21Z",
+      "side": 1,
+      "message": "to satisfy this requirement the dsl would have to be richer then described in this spec.\n\nin particular we would need to support the following constructs:\nreusable user defined blocks (function/macro)\nuser defined variables\nconditional execution(if,else,elif,\u003c,\u003e...)\niterations (for/while,recursion)\ncollections (lists,tuples,maps,sets)\n\n\nwhether the dsl is imperative,declarative,procedural or functional in design is secondary if the above are supported.\n\nother constructs of a complete programming language such as user definable types and composition may be nice at a later date have but are not strictly required to support the other use cases.",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 19
+      },
+      "revId": "79cc76a135f2ad5dc485c070a016b1e2cbb0cd59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_d68b8466",
+        "filename": "specs/elemental.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-06-01T01:30:21Z",
+      "side": 1,
+      "message": "the build system could be extended to  accept a url, type (tar or git) and optionally reference to a tarball or repo with the following file structure in its root. \n\nrequired\netc/kolla\netc/kolla/elemental-merge.yml\netc/kolla/elemental-override.yml\n\n\noptional:\netc/kolla/config/*\netc/kolla/templates/*\netc/kolla/docker/*\netc/kolla/ansible/*\n\nthe build system would then curl or clone the target and unpack it into/tmp. if it container an etc/kolla directory it will move the contents to /etc/kolla/\n\nthe required section above details the file structure need to support the extensible build phase. \n\nthe optional section details additional directory that could be support automated deployment of customized config and deployment. this is outlined below but could be considered out of scope of this spec.  \n\netc/kolla/config/ will allow operators to package there customized external configs with there build customization.\n\netc/kolla/docker/*will allow operators to package external docker files templates to be build as part of the build systsem.\n\netc/kolla/templates/* will allow operators to package customised templates to replace the default templates used in the kolla playbooks. e.g. https://github.com/openstack/kolla/blob/master/ansible/roles/neutron/templates/neutron-server.json.j2\n\netc/kolla/ansible/* will allow operators to package customized role fragments.\n\nas a separate change to this spec the ansible deployment playbooks would be modified add entry points in the config boot strap and start tasks to include the ansible fragments if they exists.",
+      "revId": "79cc76a135f2ad5dc485c070a016b1e2cbb0cd59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_16f06cfd",
+        "filename": "specs/elemental.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-06-01T01:30:21Z",
+      "side": 1,
+      "message": "/etc/kolla\nsame for other instances below.",
+      "range": {
+        "startLine": 88,
+        "startChar": 12,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "79cc76a135f2ad5dc485c070a016b1e2cbb0cd59",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abb7d3a_5315e646",
         "filename": "specs/elemental.rst",
         "patchSetId": 1
