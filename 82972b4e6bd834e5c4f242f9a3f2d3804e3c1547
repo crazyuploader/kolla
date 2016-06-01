@@ -16,6 +16,24 @@
       "revId": "82972b4e6bd834e5c4f242f9a3f2d3804e3c1547",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_93762ed5",
+        "filename": "kolla/cmd/build.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1297
+      },
+      "writtenOn": "2016-06-01T01:11:08Z",
+      "side": 1,
+      "message": "Yup that\u0027s correct.\n\nOptions IMHO for making this better are the following.\n\n* Split up the build image task into smaller pieces (allowing for stopping in between those pieces); ie a big upfront task is the processing of the image pieces (that likely shouldn\u0027t all be combined together into the same task).\n\n* Add a way to stop the main blocking operation that I assume takes the longest, the call into the docker client \u0027build\u0027 api.\n\nDoes that client itself support some type of abort api, or async execution where u first request a build to start, then that start command returns some identifier that can be polled on (or aborted) at some point in the future.\n\nThen if ctrl-c is triggered, stop in between the tasks that are up to the build() call, and if the stop is \u0027to late\u0027 and the client is already building the image, figure out how to use that async api (assuming it exists) to tell the underlying docker service to abort the build.",
+      "parentUuid": "9abb7d3a_5af7c058",
+      "revId": "82972b4e6bd834e5c4f242f9a3f2d3804e3c1547",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
