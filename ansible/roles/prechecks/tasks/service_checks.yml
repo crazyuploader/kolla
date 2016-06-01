@@ -1,4 +1,11 @@
 ---
+- name: Checking that avahi-daemon is not running
+  shell: "service avahi-daemon status"
+  register: result
+  failed_when: >
+    result.rc == 0
+  when: inventory_hostname in groups['haproxy']
+
 - name: Checking that libvirt is not running
   stat: path=/var/run/libvirt/libvirt-sock
   register: result
