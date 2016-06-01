@@ -104,6 +104,24 @@
       "revId": "03e4a95e9c7f047ea04c942354088ef5bd5ebf4d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_b6a51b48",
+        "filename": "specs/elemental.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 14027
+      },
+      "writtenOn": "2016-06-01T05:58:28Z",
+      "side": 1,
+      "message": "Assuming that it would look like:\n\n    bin_packages_version:\n      - name: ceph-common\n        version: 0.94.5\n        \u003cdistro_name\u003e_version: 0.94.5-something-distro-specifig\n\nI think that DSL script should render the versionlock.list file from the template:\n\n    {% for bin_pkg_ver in bin_packages_version %}\n    1:{{ bin_pkg_ver.name }}-{{ get_version(bin_pkg_ver, base_distro) }}\n    {% endfor %}\n\nAnd get_version should be a jinja2 macro (or whatever is that called, I don\u0027t remember) which takes the distro and gets the appropriate item (so in case of centos - centos_version if it exists, else just the version). I think it should be done like this, because we cannot get items inside the template.",
+      "parentUuid": "9abb7d3a_f6e323d7",
+      "revId": "03e4a95e9c7f047ea04c942354088ef5bd5ebf4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
