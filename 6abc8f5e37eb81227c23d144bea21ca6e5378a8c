@@ -22,6 +22,30 @@
       "revId": "6abc8f5e37eb81227c23d144bea21ca6e5378a8c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_676b04f2",
+        "filename": "kolla/cmd/build.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1297
+      },
+      "writtenOn": "2016-06-01T04:32:52Z",
+      "side": 0,
+      "message": "What this is doing is installing a non-standard handler of that exception, instead of using the built-in way this is handled. \n\nhttps://docs.python.org/2/library/exceptions.html#exceptions.KeyboardInterrupt\n\nThis program also uses threads, so IMHO `sys.exit` is never really a good answer to much of anything in a program that is written to have concurrent things happening at the same time (because it does not allow for orderly shutdown and cleanup of resources those concurrent threads are working on).\n\nThis signal handler is basically duplicating something that the python runtime is already handling, and for no real good reason, so ya, shouldn\u0027t be needing to do this.\n\nProbably good to read over: http://snakesthatbite.blogspot.com/2010/09/cpython-threading-interrupting.html",
+      "parentUuid": "9abb7d3a_b697e046",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 42
+      },
+      "revId": "6abc8f5e37eb81227c23d144bea21ca6e5378a8c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
