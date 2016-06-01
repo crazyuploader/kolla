@@ -113,8 +113,8 @@ There are two methods to apply new configuration to cinder:
 
 Where:
 
-  - local_lvm_name is a name chosen by a user for a spefic LVM2 backend, multiple
-    LVM2 backend can be confiugred and each should have a unique name.
+  - local_lvm_name is a name chosen by a user for a specific LVM2 backend,
+    multiple LVM2 backend can be configured and each should have a unique name.
   - lvg_name is a name Logical Volume Group created for cinder to store volumes.
   - management_ip_address_of_server_hosting_LVG is IP address of an interface
     where cinder process is bound to. (Do not use VIP address here, LVG does not
