@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "9abb7d3a_978e9625",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 22143
+      },
+      "writtenOn": "2016-06-03T19:37:06Z",
+      "side": 1,
+      "message": "The Ceph data nodes and their OSD processes need dedicated I/O and should not be required to compete with any other pods from any other applications (as in a typical Kubernetes cluster which is a shared resource among applications). Ceph data nodes are usually setup with a private cluster network for data sync and replication, which avoids flooding the network that services other applications.  Thus, Ceph data nodes will probably run outside of Kubernetes.\n\nRunning the Ceph control plane (MONs) within Kubernetes is a possibility, but it may create a cyclical dependency between Ceph and Kubernetes, especially if the MON nodes need persistent storage.\n\nceph/ceph-ansible already has good support for creating and managing a standalone HA Ceph cluster.  It also has support for running ceph processes as docker containers.  It would be great effort to do better, on top of Kubernetes.",
+      "parentUuid": "9abb7d3a_a330c408",
+      "revId": "fee7f9ffec42906db53a34cf83b530cf5e196d4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abb7d3a_4648065c",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 15
@@ -204,6 +222,23 @@
       "writtenOn": "2016-06-02T22:11:38Z",
       "side": 1,
       "message": "Greg Herlein (gherlein)",
+      "revId": "fee7f9ffec42906db53a34cf83b530cf5e196d4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_7c7832f9",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 22143
+      },
+      "writtenOn": "2016-06-03T19:37:06Z",
+      "side": 1,
+      "message": "David Wang (dcwangmit01)",
       "revId": "fee7f9ffec42906db53a34cf83b530cf5e196d4d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
