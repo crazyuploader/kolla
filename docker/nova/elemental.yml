@@ -1,0 +1,230 @@
+nova-api:
+  all_common_commands:
+    - COPY extend_start.sh /usr/local/bin/kolla_nova_extend_start
+    - RUN chmod 755 /usr/local/bin/kolla_nova_extend_start
+    - USER nova
+  parent: nova-base
+  centos:
+    bin_packages:
+      - openstack-nova-api
+  debian:
+    bin_packages:
+      - nova-api
+      - python-memcache
+  fedora:
+    bin_packages:
+      - openstack-nova-api
+  oraclelinux:
+    bin_packages:
+      - openstack-nova-api
+  ubuntu:
+    bin_packages:
+      - nova-api
+      - python-memcache
+nova-base:
+  parent: openstack-base
+  all_common_commands:
+    - ADD nova-base-archive /nova-base-source
+    - RUN ln -s nova-base-source/* nova
+    - RUN useradd --user-group --create-home --home-dir /var/lib/nova nova
+    - RUN chmod 755 /var/lib/nova
+    - RUN /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /nova
+    - RUN mkdir -p /etc/nova /var/lib/nova
+    - RUN cp -r /nova/etc/nova/* /etc/nova/
+    - RUN chown -R nova: /etc/nova /var/lib/nova
+    - RUN sed -i 's|^exec_dirs.*|exec_dirs=/var/lib/kolla/venv/bin,/sbin,/usr/sbin,/bin,/usr/bin,/usr/local/bin,/usr/local/sbin|g' /etc/nova/rootwrap.conf
+    - COPY nova_sudoers /etc/sudoers.d/nova_sudoers
+    - RUN chmod 750 /etc/sudoers.d
+    - RUN chmod 440 /etc/sudoers.d/nova_sudoers
+    - COPY extend_start.sh /usr/local/bin/kolla_extend_start
+    - RUN touch /usr/local/bin/kolla_nova_extend_start
+    - RUN chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_nova_extend_start
+    - RUN usermod -a -G kolla nova
+  root: nova/nova-base
+  centos:
+    bin_packages:
+      - openstack-nova-common
+      - python-keystoneclient
+      - python-cinderclient
+      - bridge-utils
+      - openvswitch
+  debian:
+    bin_packages:
+  fedora:
+    bin_packages:
+  oraclelinux:
+    bin_packages:
+  ubuntu:
+    bin_packages:
+nova-compute:
+  parent: nova-base
+  all_common_commands:
+    - COPY extend_start.sh /usr/local/bin/kolla_nova_extend_start
+    - RUN chmod 755 /usr/local/bin/kolla_nova_extend_start
+    - RUN rm -f /etc/machine-id
+    - USER nova
+  centos:
+    bin_packages:
+      - openstack-nova-compute
+      - openvswitch
+      - sysfsutils
+      - ceph-common
+      - genisoimage
+      - iscsi-initiator-utils
+      - targetcli
+      - python-rtslib
+  debian:
+    bin_packages:
+  fedora:
+    bin_packages:
+  oraclelinux:
+    bin_packages:
+  ubuntu:
+    bin_packages:
+nova-compute-ironic:
+  parent: nova-base
+  all_common_commands:
+    - USER nova
+  centos:
+    bin_packages:
+      - openstack-nova-compute
+  debian:
+    bin_packages:
+  fedora:
+    bin_packages:
+  oraclelinux:
+    bin_packages:
+  ubuntu:
+    bin_packages:
+nova-conductor:
+  all_common_commands:
+    - USER nova
+  parent: nova-base
+  centos:
+    bin_packages:
+      - openstack-nova-conductor
+  debian:
+    bin_packages:
+  fedora:
+    bin_packages:
+  oraclelinux:
+    bin_packages:
+  ubuntu:
+    bin_packages:
+nova-consoleauth:
+  all_common_commands:
+    - USER nova
+  parent: nova-base
+  centos:
+    bin_packages:
+      - openstack-nova-console
+  debian:
+    bin_packages:
+  fedora:
+    bin_packages:
+  oraclelinux:
+    bin_packages:
+  ubuntu:
+    bin_packages:
+nova-libvirt:
+  all_common_commands:
+    - COPY extend_start.sh /usr/local/bin/kolla_extend_start
+    - RUN chmod 755 /usr/local/bin/kolla_extend_start
+  parent: nova-base
+  centos:
+    bin_packages:
+      - libvirt-daemon
+      - libguestfs
+      - qemu-system-x86
+      - libvirt-daemon-driver-nwfilter
+      - libvirt-daemon-config-nwfilter
+      - libvirt-daemon-driver-lxc
+      - ceph-common
+  debian:
+    bin_packages:
+  fedora:
+    bin_packages:
+  oraclelinux:
+    bin_packages:
+  ubuntu:
+    bin_packages:
+nova-network:
+  all_common_commands:
+    - USER nova
+  parent: nova-base
+  centos:
+    bin_packages:
+      - openstack-nova-network
+      - bridge-utils
+      - initscripts
+  debian:
+    bin_packages:
+  fedora:
+    bin_packages:
+  oraclelinux:
+    bin_packages:
+  ubuntu:
+    bin_packages:
+nova-novncproxy:
+  all_common_commands:
+    - USER nova
+  parent: nova-base
+  centos:
+    bin_packages:
+      - novnc
+      - openstack-nova-novncproxy
+  debian:
+    bin_packages:
+  fedora:
+    bin_packages:
+  oraclelinux:
+    bin_packages:
+  ubuntu:
+    bin_packages:
+nova-scheduler:
+  all_common_commands:
+    - USER nova
+  parent: nova-base
+  centos:
+    bin_packages:
+      - openstack-nova-scheduler
+  debian:
+    bin_packages:
+  fedora:
+    bin_packages:
+  oraclelinux:
+    bin_packages:
+  ubuntu:
+    bin_packages:
+nova-spicehtml5proxy:
+  all_common_commands:
+    - USER nova
+  parent: nova-base
+  centos:
+    bin_packages:
+      - openstack-nova-spicehtml5proxy
+      - spice-html5
+  debian:
+    bin_packages:
+  fedora:
+    bin_packages:
+  oraclelinux:
+    bin_packages:
+  ubuntu:
+    bin_packages:
+nova-ssh:
+  all_common_commands:
+    - COPY extend_start.sh /usr/local/bin/kolla_extend_start
+    - RUN chmod 755 /usr/local/bin/kolla_extend_start
+  parent: nova-base
+  centos:
+    bin_packages:
+      - openssh-server
+  debian:
+    bin_packages:
+  fedora:
+    bin_packages:
+  oraclelinux:
+    bin_packages:
+  ubuntu:
+    bin_packages:
