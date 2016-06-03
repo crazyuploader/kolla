@@ -108,6 +108,30 @@
     },
     {
       "key": {
+        "uuid": "9abb7d3a_fba87179",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-06-03T19:54:24Z",
+      "side": 1,
+      "message": "Yeah, simple upgrades (point releases) should just work with deployments. deployments/sidecars are not suitable for bootstrapping/major upgrades due to workflow/operator requirements. Jobs can be put into a proper workflow or manually be executed by an operator as needed for proper operation.\n\nSince we keep taking about that, I think we probably need to get this reasoning into the spec explicitly.",
+      "parentUuid": "bab6814e_ee2bc331",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 57
+      },
+      "revId": "fee7f9ffec42906db53a34cf83b530cf5e196d4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bab6814e_9167b6b6",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 15
@@ -177,6 +201,24 @@
     },
     {
       "key": {
+        "uuid": "9abb7d3a_1b6d7598",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-06-03T19:54:24Z",
+      "side": 1,
+      "message": "I\u0027d like to see it both ways. Batteries included would use k8s to deploy ceph as well. Between Node Labels and daemonsets, you should be able to land the containers where they need to be.\n\nContainers that use ceph volumes spell the config out inside the container itself, not in the k8s config, so there shouldn\u0027t be a dependency issue.\n\nAs an op that has existing cephs though, reusing those is a requirement.",
+      "parentUuid": "9abb7d3a_978e9625",
+      "revId": "fee7f9ffec42906db53a34cf83b530cf5e196d4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abb7d3a_4648065c",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 15
@@ -194,6 +236,24 @@
     },
     {
       "key": {
+        "uuid": "9abb7d3a_bbf429cf",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-06-03T19:54:24Z",
+      "side": 1,
+      "message": "elk?",
+      "parentUuid": "9abb7d3a_4648065c",
+      "revId": "fee7f9ffec42906db53a34cf83b530cf5e196d4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abb7d3a_86d4ae47",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 15
@@ -205,6 +265,24 @@
       "writtenOn": "2016-06-02T22:11:38Z",
       "side": 1,
       "message": "comment:   highly recommend we provide a recommended solution, such as using ELK.  If we are providing CEPH anyway we can put elastic search indexes on volumes backed by CEPH and the resulting solution is FAR more operable.",
+      "revId": "fee7f9ffec42906db53a34cf83b530cf5e196d4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_fbecf1f4",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-06-03T19:54:24Z",
+      "side": 1,
+      "message": "I think that\u0027s what\u0027s being implied here. logstash or something similar in a sidecar to fetch the logs, and push them somewhere more central.",
+      "parentUuid": "9abb7d3a_86d4ae47",
       "revId": "fee7f9ffec42906db53a34cf83b530cf5e196d4d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
