@@ -52,6 +52,10 @@ function check_failure {
     copy_logs
 }
 
+function install_kolla {
+    pip install .
+}
+
 function write_configs {
     mkdir -p /etc/kolla/config
 
@@ -104,17 +108,20 @@ write_configs
 # Create dummy interface for neutron
 ip l a fake_interface type dummy
 
+install_kolla
+
 # Actually do the deployment
-tools/kolla-ansible -vvv prechecks
-tools/kolla-ansible -vvv pull
-tools/kolla-ansible -vvv deploy
-tools/kolla-ansible -vvv post-deploy
+kolla-ansible -vvv prechecks
+kolla-ansible -vvv pull
+kolla-ansible -vvv deploy
+kolla-ansible -vvv post-deploy
 
 # Test OpenStack Environment
 sanity_check
 
 # TODO(jeffrey4l): make some configure file change and
 # trigger a real reconfigure
-tools/kolla-ansible -vvv reconfigure
+kolla-ansible -vvv reconfigure
+
 # TODO(jeffrey4l): need run a real upgrade
-tools/kolla-ansible -vvv upgrade
+kolla-ansible -vvv upgrade
