@@ -37,6 +37,7 @@ import jinja2
 from oslo_config import cfg
 from requests import exceptions as requests_exc
 import six
+from tqdm import tqdm
 
 PROJECT_ROOT = os.path.abspath(os.path.join(
     os.path.dirname(os.path.realpath(__file__)), '../..'))
@@ -432,12 +433,14 @@ class WorkerThread(threading.Thread):
     #: Object to be put on worker queues to get them to die.
     tombstone = object()
 
-    def __init__(self, conf, queue, logger, barrier=None):
+    def __init__(self, conf, queue, logger,
+                 barrier=None, on_task_done=None):
         super(WorkerThread, self).__init__()
         self.queue = queue
         self.conf = conf
         self.needs_to_stop = False
         self.barrier = barrier
+        self.on_task_done = on_task_done
         self.logger = logger
 
     def run(self):
@@ -472,6 +475,8 @@ class WorkerThread(threading.Thread):
                     "Failed successfully running task '%s'", task.name)
             if self.barrier is not None:
                 self.barrier.decrement()
+            if self.on_task_done is not None:
+                self.on_task_done(task)
             # We always need to add the followups (even when it fails)
             # so that the barrier and status of those tasks and images
             # gets correctly updated; this can be done better in the
@@ -914,36 +919,40 @@ def run_build():
 
     push_queue, build_queue, barrier = kolla.build()
     if barrier.value:
-        print("Waiting for %s builds to finish" % barrier.value)
-        workers = []
+        total_builds = barrier.value
+        LOG.info("Waiting for %s builds to finish", total_builds)
+        LOG.info("Please wait...")
+        with tqdm(total=total_builds) as pbar:
+            on_task_done = lambda build_task: \
+                pbar.update(total_builds - barrier.value)
+            workers = []
+            for x in six.moves.range(conf.threads):
+                worker = WorkerThread(
+                    conf, build_queue, kolla.logger,
+                    barrier=barrier, on_task_done=on_task_done)
+                worker.start()
+                workers.append(worker)
 
-        for x in six.moves.range(conf.threads):
-            worker = WorkerThread(
-                conf, build_queue, kolla.logger,
-                barrier=barrier)
-            worker.start()
-            workers.append(worker)
+            for x in six.moves.range(conf.push_threads):
+                worker = WorkerThread(conf, push_queue, kolla.logger)
+                worker.start()
+                workers.append(worker)
 
-        for x in six.moves.range(conf.push_threads):
-            worker = WorkerThread(conf, push_queue, kolla.logger)
-            worker.start()
-            workers.append(worker)
+            try:
+                barrier.wait()
+            except KeyboardInterrupt as e:
+                build_queue.put(WorkerThread.tombstone)
+                push_queue.put(WorkerThread.tombstone)
+                for worker in workers:
+                    worker.needs_to_stop = True
+                for worker in workers:
+                    worker.join()
+                raise e
 
-        try:
-            barrier.wait()
-        except KeyboardInterrupt as e:
             build_queue.put(WorkerThread.tombstone)
             push_queue.put(WorkerThread.tombstone)
             for worker in workers:
-                worker.needs_to_stop = True
-            for worker in workers:
                 worker.join()
-            raise e
-
-        build_queue.put(WorkerThread.tombstone)
-        push_queue.put(WorkerThread.tombstone)
-        for worker in workers:
-            worker.join()
 
     kolla.summary()
     kolla.cleanup()
