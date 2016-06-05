@@ -46,6 +46,30 @@
       "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_25e23204",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 16
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-06-05T15:35:52Z",
+      "side": 1,
+      "message": "Operators tend to prefer not to have lots of different ways of doing the same thing to have to learn to debug and monitor. OpenStack tends to already be kind of crazy that way all by itself. My preference would be to use k8s for ceph as well, if possible. Using ansible for generating the config\u0027s is ok as that\u0027s a separate activity but having two different deployment mechanisms seems needlessly complex. Its also more complicated to figure out what\u0027s not working for monitoring. You can\u0027t just ask k8s for everything. Unlike networking, the k8s system doesn\u0027t need to be configured to work with ceph, so there is no circular dependency. The config\u0027s are all per rc/deployment/pod level for rdb volumes. So something like: k8s is deployed on all nodes, labels are added to the nodes to keep them separate (or not for an all in one setup) and ceph is deployed on its labels, and service containers on the other labels. I think using a daemonset and net\u003dhost should work for ceph use case. Ceph will see the private and public networks, and ip/hostnames will always be consistent.\n\nThough, if the point here is to get something going quicker for a 1.0 kind of release, and then switch it over to k8s for ceph in a future version, that sounds like a reasonable path forward but should probably be called out explicitly here.",
+      "parentUuid": "7aa08908_7cc4db91",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 24
+      },
+      "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
