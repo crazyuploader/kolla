@@ -1,0 +1,8 @@
+---
+- include: "{{ action }}.yml"
+  when: not baremetal_run
+
+- name: Registering baremetal role has run
+  set_fact:
+    baremetal_run: True
+  when: not baremetal_run

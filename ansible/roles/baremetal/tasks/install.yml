@@ -1,0 +1,70 @@
+---
+-   name: install apt packages 
+    package: name={{item}} state=latest
+    become: True
+    with_items:
+    - apt-transport-https
+    - ca-certificates
+    when: ansible_os_family == 'Debian'
+-   name: install apt packages 
+    command: apt-get update
+    become: True
+    when: ansible_os_family == 'Debian'
+-   name: install apt packages 
+    package: name={{item}} state=latest
+    become: True
+    with_items:
+    - docker-engine
+    - git
+    - python-dev
+    - libssl-dev
+    - libffi-dev
+    - python-setuptools
+    - ntp
+    when: ansible_os_family == 'Debian'
+-   name: install wily kernel 
+    package: name=linux-generic-lts-wily state=latest
+    become: True
+    when: > 
+      {{ansible_distribution|lower == "ubuntu" | bool }}
+      and {{ansible_distribution_release|lower == "trusty" | bool }}
+-   name: install yum packages
+    package: name={{item}} state=latest
+    become: True
+    with_items:
+    - epel-release
+    - docker-engine
+    - git
+    - python-devel
+    - libssl-devel
+    - libffi-devel
+    - python-setuptools
+    - ntp
+    when: ansible_os_family == 'RedHat'
+-   name: Install Pypi
+    easy_install: name=pip
+    become: True
+-   name: Install docker-py
+    pip: name=docker-py state=latest
+    become: True
+-   name: Install ansible
+    pip: name=ansible state=latest
+    become: True
+-   name: clone kolla
+    git: 
+        repo={{kolla_repo_url}}
+        dest=/opt/stack/kolla
+        refspec={{kolla_branch}}
+        force=yes
+-   name: Install kolla requirements
+    pip: 
+        requirements=/opt/stack/kolla/requirements.txt 
+        state=latest
+    become: True
+-   name: remove packages
+    package: name={{item}} state=absent
+    become: True
+    with_items:
+    - lxd
+    - lxc
+    - libvirt
