@@ -2,6 +2,63 @@
   "comments": [
     {
       "key": {
+        "uuid": "7aa08908_e5baeabf",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 16
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-06-05T16:24:02Z",
+      "side": 1,
+      "message": "Kubernetes Job\u0027s instead of a job? It would give the operators a bit more flexibility on what to run and what to skip. Would be very useful when debugging a new system or migrating from non containers to containers. A single bootstrap command to run the bootstrap workflow and submit the K8s jobs serially could be used to make it simple to use for those just starting from scratch.",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 24
+      },
+      "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_45e77ee4",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-06-05T16:24:02Z",
+      "side": 1,
+      "message": "If bootstrapping was done as suggested above, deployments would be added in the appropriate step in the bootstrap workflow, skipping the need for pods to be aware of what\u0027s going on in the greater system. This, I think, is using k8s as intended. I\u0027m worried trying to make each container know part of the workflow is going to be very tricky to get to work right, have scalability issues, be difficult to debug, and a potential security risk if authentication/authorization isn\u0027t done right. Lets skip the api server and just do the logic outside where its easier.",
+      "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_85d166fe",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 16
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-06-05T16:24:02Z",
+      "side": 1,
+      "message": "Deployments is experimental in 1.2. Probably should specify \u003e\u003d 1.3",
+      "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_ba1c8678",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 16
@@ -67,6 +124,63 @@
         "endLine": 188,
         "endChar": 24
       },
+      "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_e52f8af4",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 16
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-06-05T16:24:02Z",
+      "side": 1,
+      "message": "What about making the labels configurable per controller deployment yaml. Then by default, it can be \"controller\", to land them on a pool of controller nodes. For all in 1, it can be set to \u0027compute\u0027 so that it lands with the compute nodes. and an Operator who wants to scale out particular services to different nodes for performance reasons (we have for ceilomteter/gnocchi) can label those differently to land it on a different pool.",
+      "range": {
+        "startLine": 201,
+        "startChar": 64,
+        "endLine": 201,
+        "endChar": 65
+      },
+      "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_85268614",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 16
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-06-05T16:24:02Z",
+      "side": 1,
+      "message": "Reevaluating net\u003dhost may be needed at the deployment stage? Otherwise, I don\u0027t think count !\u003d 1 will work?",
+      "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_e564aa4a",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 16
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-06-05T16:24:02Z",
+      "side": 1,
+      "message": "docs before centralized logging?",
       "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
