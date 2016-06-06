@@ -38,3 +38,18 @@
   retries: 10
   delay: 5
   run_once: True
+
+- name: Creating Magnum trustee domain and user
+  local_action: command {{ role_path }}/templates/create_magnum_domain_user.sh \
+                        {{ magnum_keystone_password }} {{ keystone_admin_password }} \
+                        "{{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}/v3" \
+                        {{ role_path }}
+  register: trustee_status
+  run_once: True
+  changed_when: "{{ (trustee_status.stdout | from_json).changed }}"
+  failed_when: "{{ (trustee_status.stdout | from_json).failed }}"
+
+- name: Setting trustee configuration variables
+  set_fact:
+    magnum_trustee_domain_id: "{{ (trustee_status.stdout | from_json).trustee_domain_id }}"
+    magnum_trustee_domain_admin_id: "{{ (trustee_status.stdout | from_json).trustee_domain_admin_id }}"
