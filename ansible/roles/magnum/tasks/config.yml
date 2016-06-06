@@ -16,12 +16,23 @@
     - "magnum-api"
     - "magnum-conductor"
 
+- name: Creating trustee domain and user for magnum and creating magnum_trustee.conf
+  local_action: command {{ role_path }}/templates/create_magnum_domain_user.sh \
+                        {{ magnum_keystone_password }} {{ keystone_admin_password }} \
+                        "{{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}/v3" \
+                        {{ role_path }}
+  register: status
+  run_once: true
+  changed_when: "{{ (status.stdout | from_json).changed }}"
+  failed_when: "{{ (status.stdout | from_json).failed }}"
+
 - name: Copying over magnum.conf
   merge_configs:
     vars:
       service_name: "magnum-api"
     sources:
       - "{{ role_path }}/templates/magnum.conf.j2"
+      - "{{ role_path }}/templates/magnum_trustee.conf"
       - "{{ node_custom_config }}/global.conf"
       - "{{ node_custom_config }}/database.conf"
       - "{{ node_custom_config }}/messaging.conf"
