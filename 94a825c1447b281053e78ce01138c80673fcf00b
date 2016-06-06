@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_edd48848",
+        "filename": "ansible/inventory/all-in-one",
+        "patchSetId": 14
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-06-06T07:55:18Z",
+      "side": 1,
+      "message": "As the ceilometer compute agent should always be deployed with the compute node, there seems no need for ceilometer-compute.",
+      "parentUuid": "dab17558_4c2393bd",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_b731acef",
         "filename": "ansible/roles/ceilometer/tasks/bootstrap.yml",
         "patchSetId": 14
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_b293fca2",
+        "filename": "ansible/roles/ceilometer/tasks/bootstrap_service.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-06-06T07:55:18Z",
+      "side": 1,
+      "message": "It seems that there is no nee certain services [1]. And I tested it works as expected.\n\n[1] https://github.com/openstack/kolla/blob/master/ansible/roles/glance/tasks/bootstrap_service.yml#L17",
+      "parentUuid": "dab17558_f79b34c7",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_774c6442",
         "filename": "ansible/roles/ceilometer/tasks/register.yml",
         "patchSetId": 14
@@ -64,6 +100,24 @@
       "writtenOn": "2016-05-16T15:13:19Z",
       "side": 1,
       "message": "I htink it is typical to create named volumes here.",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_f2ee24eb",
+        "filename": "ansible/roles/ceilometer/tasks/register.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-06-06T07:55:18Z",
+      "side": 1,
+      "message": "I checked the repo and find that some roles create named volumes in bootstrap_service.yml [1], some role does not create named volume like glance.\n\n[1] https://github.com/openstack/kolla/blob/master/ansible/roles/nova/tasks/bootstrap_service.yml#L22",
+      "parentUuid": "dab17558_774c6442",
       "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_72b514cc",
+        "filename": "ansible/roles/ceilometer/tasks/start.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-06-06T07:55:18Z",
+      "side": 1,
+      "message": "Ceilometer-agent needs to access libvirt.sock under /run, and libvirt.sock is from the nova-libvirt container. So I think it is mandatory.",
+      "parentUuid": "dab17558_d7a6f0bf",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_37adbc84",
         "filename": "ansible/roles/ceilometer/templates/ceilometer.conf.j2",
         "patchSetId": 14
@@ -98,6 +170,24 @@
       "writtenOn": "2016-05-16T15:13:19Z",
       "side": 1,
       "message": "isn\u0027t auth_url/auth_uri enough here?  Or is this service credentials thing needed?  This seems counter to how the rest of OpenStack operates.",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_f2c10430",
+        "filename": "ansible/roles/ceilometer/templates/ceilometer.conf.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-06-06T07:55:18Z",
+      "side": 1,
+      "message": "will fix",
+      "parentUuid": "dab17558_37adbc84",
       "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_5204587d",
+        "filename": "ansible/roles/glance/templates/glance-api.conf.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-06-06T07:55:18Z",
+      "side": 1,
+      "message": "will fix",
+      "parentUuid": "dab17558_3732dc5e",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_57d960f2",
         "filename": "ansible/roles/glance/templates/glance-api.conf.j2",
         "patchSetId": 14
@@ -132,6 +240,24 @@
       "writtenOn": "2016-05-16T15:13:19Z",
       "side": 1,
       "message": "any downside to just making messagingv2 the default, whatever messagingv2 is ? :)  I\u0027m thinking switching between them after a deployment will be a bear, so might as well bite the bullet and do it now.  Do you have more information available?",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_b2f5bc84",
+        "filename": "ansible/roles/glance/templates/glance-api.conf.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-06-06T07:55:18Z",
+      "side": 1,
+      "message": "Agree, will fix",
+      "parentUuid": "dab17558_57d960f2",
       "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_3230ac56",
+        "filename": "ansible/roles/glance/templates/glance-api.conf.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-06-06T07:55:18Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "dab17558_57004034",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab17558_5787a0b4",
         "filename": "ansible/roles/glance/templates/glance-registry.conf.j2",
         "patchSetId": 14
@@ -166,6 +310,24 @@
       "writtenOn": "2016-05-16T15:13:19Z",
       "side": 1,
       "message": "see last comment from glance-api.conf.j2",
+      "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_723a3438",
+        "filename": "ansible/roles/glance/templates/glance-registry.conf.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 16993
+      },
+      "writtenOn": "2016-06-06T07:55:18Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "dab17558_5787a0b4",
       "revId": "94a825c1447b281053e78ce01138c80673fcf00b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
