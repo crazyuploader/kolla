@@ -16,6 +16,15 @@
     - "magnum-api"
     - "magnum-conductor"
 
+- name: Creating trustee domain and user for magnum and updating magnum.conf.j2
+  local_action: command {{ role_path }}/templates/create_magnum_domain_user.sh \
+                        {{ magnum_keystone_password }} {{ keystone_admin_password }} \
+                        "{{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}/v3" \
+                        {{ role_path }}
+  register: status
+  changed_when: status.stdout.find('Trustee domain and user created for magnum') != -1
+  failed_when: status.stdout.find('Trustee domain and user created for magnum') == -1
+
 - name: Copying over magnum.conf
   merge_configs:
     vars:
