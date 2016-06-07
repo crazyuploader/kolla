@@ -105,8 +105,17 @@ write_configs
 ip l a fake_interface type dummy
 
 # Actually do the deployment
+tools/kolla-ansible -vvv prechecks
+tools/kolla-ansible -vvv pull
 tools/kolla-ansible -vvv deploy
 tools/kolla-ansible -vvv post-deploy
 
 # Test OpenStack Environment
 sanity_check
+
+tools/kolla-ansible -vvv reconfigure
+tools/kolla-ansible -vvv upgrade
+
+
+# clean the containers
+tools/kolla-ansible -vvv clean
