@@ -132,7 +132,16 @@ EOF
 }
 
 function setup_node {
-    ansible-playbook -i ${RAW_INVENTORY} tools/setup_nodes.yml
+    set +o errexit
+    sudo systemctl status dbus.service
+    sudo jounalctl -a --no-tail --no-pager -u dbus
+    ps auxf
+    systemctl status
+    sudo systemctl status
+    sudo journalctl -a --no-tail --no-pager
+    ansible-playbook -i ${RAW_INVENTORY} tools/setup_nodes.yml -vvvv
+    set -o errexit
+    exit 1
 }
 
 function setup_logging {
