@@ -1,8 +1,11 @@
 #!/bin/bash
 
 set -o xtrace
-set -o errexit
 
+systemctl status
+sudo systemctl status
+ps auxf
+exit 1
 # Enable unbuffered output for Ansible in Jenkins.
 export PYTHONUNBUFFERED=1
 
@@ -132,7 +135,15 @@ EOF
 }
 
 function setup_node {
-    ansible-playbook -i ${RAW_INVENTORY} tools/setup_nodes.yml
+    set +o errexit
+    ps auxf
+    systemctl status
+    sudo systemctl status
+    dpkg -l
+    sudo journalctl -a --no-tail --no-pager
+    ansible-playbook -i ${RAW_INVENTORY} tools/setup_nodes.yml -vvvv
+    set -o errexit
+    exit 1
 }
 
 function setup_logging {
