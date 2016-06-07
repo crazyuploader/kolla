@@ -132,7 +132,8 @@ EOF
 }
 
 function setup_node {
-    ansible-playbook -i ${RAW_INVENTORY} tools/setup_nodes.yml
+    systemctl status
+    ansible-playbook -i ${RAW_INVENTORY} tools/setup_nodes.yml -vvvv
 }
 
 function setup_logging {
