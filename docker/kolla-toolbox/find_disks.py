@@ -67,11 +67,41 @@ EXAMPLES = '''
 import json
 import pyudev
 import re
+import subprocess
+
+
+def get_id_part_entry_name(dev):
+    # NOTE(pbourke): Old versions of udev have trouble retrieving GPT partition
+    # labels. In this case shell out to sgdisk.
+    try:
+        udev_version = pyudev.udev_version()
+    except (ValueError, EnvironmentError, subprocess.CalledProcessError) as e:
+        udev_version = -1
+
+    if udev_version >= 180:
+        dev_name = dev.get('ID_PART_ENTRY_NAME', '')
+    else:
+        part = re.sub(r'.*[^\d]', '', dev.device_node)
+        parent = dev.find_parent('block').device_node
+        # NOTE(Mech422): Need to use -i as -p cuts off part of the partition name
+        cmd = "/usr/sbin/sgdisk -i {} {} | ".format(part, parent)
+        cmd = cmd + "grep '^Partition name:' "
+        tmp = subprocess.Popen(cmd,
+                               stdout=subprocess.PIPE,
+                               shell=True).communicate()
+        tmp = tmp[0]
+        if tmp.find(':') != -1:
+            tmp = tmp.split(':')[1]
+            dev_name = tmp.strip().replace("'", "")
+        else:
+            dev_name = tmp
+
+    return dev_name
 
 
 def is_dev_matched_by_name(dev, name, mode):
     if dev.get('DEVTYPE', '') == 'partition':
-        dev_name = dev.get('ID_PART_ENTRY_NAME', '')
+        dev_name = get_id_part_entry_name(dev)
     else:
         dev_name = dev.get('ID_FS_LABEL', '')
 
@@ -107,7 +137,7 @@ def extract_disk_info(ct, dev, name):
             kwargs['journal_num'] = 2
         else:
             kwargs['external_journal'] = True
-            journal_name = dev.get('ID_PART_ENTRY_NAME', '') + '_J'
+            journal_name = get_id_part_entry_name(dev) + '_J'
             for journal in find_disk(ct, journal_name, 'strict'):
                 kwargs['journal'] = journal.device_node
                 kwargs['journal_device'] = \
