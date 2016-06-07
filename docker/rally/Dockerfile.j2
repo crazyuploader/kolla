@@ -1,0 +1,27 @@
+FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if install_type == 'binary' %}
+    {% if base_distro in ['fedora', 'centos', 'oraclelinux', 'rhel'] %}
+
+RUN yum -y install \
+        openstack-rally \
+    && yum clean all
+
+    {% elif base_distro in ['ubuntu'] %}
+
+RUN apt-get -y install --no-install-recommends \
+        tempest rally \
+    && apt-get clean
+
+    {% endif %}
+{% elif install_type == 'source' %}
+
+ADD rally-archive /rally-source
+RUN ln -s rally-source/* rally \
+    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /rally \
+    && mkdir -p /etc/rally /var/log/rally
+
+{% endif %}
+
+{{ include_footer }}
