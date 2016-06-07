@@ -7,6 +7,7 @@ MAINTAINER {{ maintainer }}
 
 RUN yum -y install \
         gcc \
+        gptfdisk \
         git \
         libffi-devel \
         libxml2-devel \
@@ -23,6 +24,7 @@ RUN yum -y install \
 RUN apt-get -y --no-install-recommends install \
         build-essential \
         ca-certificates \
+        gdisk \
         git \
         libffi-dev \
         libmariadbclient-dev \
@@ -65,4 +67,4 @@ CMD ["/bin/sleep", "infinity"]
 
 {{ include_footer }}
 
-USER ansible
+#USER ansible
