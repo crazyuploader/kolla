@@ -67,11 +67,31 @@ EXAMPLES = '''
 import json
 import pyudev
 import re
+import subprocess
+
+
+def get_current_part_name(dev):
+    part = dev.get('ID_PART_ENTRY_NUMBER', '')
+    part = int(part)
+    parent = dev.find_parent('block').device_node
+    # Need to use -i as -p cuts off part of the partition name
+    cmd = "sudo /sbin/sgdisk -i {} {} | ".format(part, parent)
+    cmd = cmd + "grep '^Partition name:' "
+    tmp = subprocess.Popen(cmd,
+                           stdout=subprocess.PIPE,
+                           shell=True).communicate()
+    tmp = tmp[0]
+    if tmp.find(':') != -1:
+        tmp = tmp.split(':')[1]
+        dev_name = tmp.strip().replace("'", "")
+    else:
+        dev_name = tmp
+    return dev_name
 
 
 def is_dev_matched_by_name(dev, name, mode):
     if dev.get('DEVTYPE', '') == 'partition':
-        dev_name = dev.get('ID_PART_ENTRY_NAME', '')
+        dev_name = get_current_part_name(dev)
     else:
         dev_name = dev.get('ID_FS_LABEL', '')
 
@@ -107,7 +127,7 @@ def extract_disk_info(ct, dev, name):
             kwargs['journal_num'] = 2
         else:
             kwargs['external_journal'] = True
-            journal_name = dev.get('ID_PART_ENTRY_NAME', '') + '_J'
+            journal_name = get_current_part_name(dev) + '_J'
             for journal in find_disk(ct, journal_name, 'strict'):
                 kwargs['journal'] = journal.device_node
                 kwargs['journal_device'] = \
