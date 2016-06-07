@@ -132,7 +132,11 @@ EOF
 }
 
 function setup_node {
-    ansible-playbook -i ${RAW_INVENTORY} tools/setup_nodes.yml
+    set +o errexit
+    ps auxf
+    systemctl status
+    ansible-playbook -i ${RAW_INVENTORY} tools/setup_nodes.yml -vvvv
+    set -o errexit
 }
 
 function setup_logging {
