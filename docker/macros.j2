@@ -1,0 +1,7 @@
+{% macro install_packages(packages) -%}
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] -%}
+    yum -y install {% for package in packages %}{{ package }} {% endfor %} && yum clean all
+{%- elif base_distro in ['ubuntu', 'debian'] -%}
+    apt-get -y install --no-install-recommends {% for package in packages %}{{ package }} {% endfor %} && apt-get clean
+{%- endif %}
+{%- endmacro %}
