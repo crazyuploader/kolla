@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_876d2ece",
+        "filename": "doc/running_tests.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-06-08T15:04:01Z",
+      "side": 1,
+      "message": "why not add the doc in another PS.",
+      "revId": "f382049ad2e4a65c863793b115d31ac6b51cd9fc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_1c3ec8d9",
         "filename": "doc/running_tests.rst",
         "patchSetId": 15
@@ -30,6 +47,57 @@
       "writtenOn": "2016-06-08T11:43:52Z",
       "side": 1,
       "message": "Please update it to match the current formatting style.",
+      "revId": "f382049ad2e4a65c863793b115d31ac6b51cd9fc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_677002a5",
+        "filename": "doc/running_tests.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-06-08T15:04:01Z",
+      "side": 1,
+      "message": "remove the duplicated line",
+      "revId": "f382049ad2e4a65c863793b115d31ac6b51cd9fc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_c76bb6b5",
+        "filename": "tests/test_kolla_docker.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-06-08T15:04:01Z",
+      "side": 1,
+      "message": "please move this out of setUp\n\nyou fix the params to simple {\u0027api_verion\u0027:\u0027auto\u0027}, which is not enough. For example\n  when write test for check_volume\n\nhow about write a inter functio to initial the client\n\ndef _get_docker_worker(params\u003ddict()):\n    self.module \u003d  mock.MagicMock(params\u003dparams)\n    ....",
+      "revId": "f382049ad2e4a65c863793b115d31ac6b51cd9fc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_a7666aea",
+        "filename": "tests/test_kolla_docker.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-06-08T15:04:01Z",
+      "side": 1,
+      "message": "the command item is meaningless here. we only have these\n\n\n        return {\n            \u0027detach\u0027: self.params.get(\u0027detach\u0027),\n            \u0027environment\u0027: self._format_env_vars(),\n            \u0027host_config\u0027: self.build_host_config(binds),\n            \u0027labels\u0027: self.params.get(\u0027labels\u0027),\n            \u0027image\u0027: self.params.get(\u0027image\u0027),\n            \u0027name\u0027: self.params.get(\u0027name\u0027),\n            \u0027volumes\u0027: volumes,\n            \u0027tty\u0027: True\n        }\n\neven though we are writing test and using mock data, please use more \nmeaningful names.",
       "revId": "f382049ad2e4a65c863793b115d31ac6b51cd9fc",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
