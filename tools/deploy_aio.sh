@@ -28,6 +28,7 @@ function copy_logs {
 function sanity_check {
     # Wait for service ready
     sleep 15
+
     source /etc/kolla/admin-openrc.sh
     nova --debug service-list
     neutron --debug agent-list
