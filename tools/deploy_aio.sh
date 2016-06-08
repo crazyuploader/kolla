@@ -27,9 +27,12 @@ function copy_logs {
 
 function sanity_check {
     # Wait for service ready
+    docker exec mariadb bash -c "echo 'select * from endpoint;' | mysql -uroot -p$(cat /etc/kolla/passwords.yml  | grep ^database_password | cut -d ' ' -f 2)  keystone"
     sleep 15
+    docker exec mariadb bash -c "echo 'select * from endpoint;' | mysql -uroot -p$(cat /etc/kolla/passwords.yml  | grep ^database_password | cut -d ' ' -f 2)  keystone"
     source /etc/kolla/admin-openrc.sh
     nova --debug service-list
+    docker exec mariadb bash -c "echo 'select * from endpoint;' | mysql -uroot -p$(cat /etc/kolla/passwords.yml  | grep ^database_password | cut -d ' ' -f 2)  keystone"
     neutron --debug agent-list
     tools/init-runonce
     nova --debug boot --poll --image $(openstack image list | awk '/cirros/ {print $2}') --nic net-id=$(openstack network list | awk '/demo-net/ {print $2}') --flavor 1 kolla_boot_test
