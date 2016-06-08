@@ -27,9 +27,15 @@ function copy_logs {
 
 function sanity_check {
     # Wait for service ready
+    docker exec mariadb bash -c "echo 'select * from endpoint;' | mysql -uroot -p$(cat /etc/kolla/passwords.yml  | grep ^database_password | cut -d ' ' -f 2)  keystone"
     sleep 15
+    docker exec mariadb bash -c "echo 'select * from endpoint;' | mysql -uroot -p$(cat /etc/kolla/passwords.yml  | grep ^database_password | cut -d ' ' -f 2)  keystone"
     source /etc/kolla/admin-openrc.sh
+    docker exec memcached memcached-tool ${PRIVATE_ADDRESS}:11211 dump || true
+    nova --debug service-list || (docker restart keystone && docker restart memcached)
     nova --debug service-list
+    docker exec memcached memcached-tool ${PRIVATE_ADDRESS}:11211 dump || true
+    docker exec mariadb bash -c "echo 'select * from endpoint;' | mysql -uroot -p$(cat /etc/kolla/passwords.yml  | grep ^database_password | cut -d ' ' -f 2)  keystone"
     neutron --debug agent-list
     tools/init-runonce
     nova --debug boot --poll --image $(openstack image list | awk '/cirros/ {print $2}') --nic net-id=$(openstack network list | awk '/demo-net/ {print $2}') --flavor 1 kolla_boot_test
@@ -72,6 +78,10 @@ openstack_logging_debug: "True"
 EOF
 
     mkdir /etc/kolla/config/nova
+    cat << EOF > /etc/kolla/config/keystone.conf
+[cache]
+debug_cache_backend = True
+EOF
     cat << EOF > /etc/kolla/config/nova/nova-compute.conf
 [libvirt]
 virt_type=qemu
