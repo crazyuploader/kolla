@@ -1,5 +1,5 @@
 ---
-- name: Ensuring config directories exist
+- name: Ensuring fake neutron-openvswitch-agent config directories exist
   file:
     path: "{{ node_config_directory }}/neutron-openvswitch-agent-fake-{{ item }}"
     state: "directory"
@@ -7,10 +7,44 @@
   with_sequence: start=1 end={{ num_nova_fake_per_node }}
   when: inventory_hostname in groups['compute']
 
-- name: Copying over config.json files for services
+- name: Ensuring fake openvswitch-db config directories exist
+  file:
+    path: "{{ node_config_directory }}/openvswitch-db-server-fake-{{ item }}"
+    state: "directory"
+    recurse: yes
+  with_sequence: start=1 end={{ num_nova_fake_per_node }}
+  when: inventory_hostname in groups['compute']
+
+- name: Ensuring fake openvswitch-vswitchd config directories exist
+  file:
+    path: "{{ node_config_directory }}/openvswitch-vswitchd-fake-{{ item }}"
+    state: "directory"
+    recurse: yes
+  with_sequence: start=1 end={{ num_nova_fake_per_node }}
+  when: inventory_hostname in groups['compute']
+
+- name: Copying over config.json files for neutron-openvswitch-agent services
   template:
     src: "neutron-openvswitch-agent.json.j2"
     dest: "{{ node_config_directory }}/neutron-openvswitch-agent-fake-{{ item }}/config.json"
+  with_sequence: start=1 end={{ num_nova_fake_per_node }}
+  when:
+    - inventory_hostname in groups['compute']
+    - neutron_plugin_agent == "openvswitch"
+
+- name: Copying over config.json files for openvswitch-db-server services
+  template:
+    src: "openvswitch-db-server.json.j2"
+    dest: "{{ node_config_directory }}/openvswitch-db-server-fake-{{ item }}/config.json"
+  with_sequence: start=1 end={{ num_nova_fake_per_node }}
+  when:
+    - inventory_hostname in groups['compute']
+    - neutron_plugin_agent == "openvswitch"
+
+- name: Copying over config.json files for openvswitch-vswitchd services
+  template:
+    src: "openvswitch-vswitchd.json.j2"
+    dest: "{{ node_config_directory }}/openvswitch-vswitchd-fake-{{ item }}/config.json"
   with_sequence: start=1 end={{ num_nova_fake_per_node }}
   when:
     - inventory_hostname in groups['compute']

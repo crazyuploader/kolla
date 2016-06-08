@@ -13,7 +13,10 @@ exercise the control performance.
 Given the built-in feature of Docker container, Kolla enables standing up many
 many of nova-compute nodes with nova fake driver on a single host. For example,
 we can create 100 nova-compute containers on a real host to simulate the
-100-hypervisor workload to the nova-conductor and the messaging queue.
+100-hypervisor workload to the nova-conductor and the messaging queue. This
+emulation approached has been used to study the control plane scalability as
+presented in this `summit talk <https://www.openstack.org/videos/video/breaking-bad-configurations-how-to-explode-openstack-with-3-servers-and-will-power>`_.
+
 
 Use nova-fake driver
 ====================
@@ -32,6 +35,8 @@ command line options.
   enable_nova_fake: "yes"
   num_nova_fake_per_node: 5
 
-Each compute nodes will run 5 nova-compute containers and 5
-neutron-plugin-agent containers. When booting instance, there will be no real
+Each compute node will run 5 nova-compute containers to emulate a cloud with
+5 hypervisors. In addition, individual emulated nova-compute node will have
+corresponding neutron-plugin-agent, openvswitch-db-server, and
+openvswitch-vswitchd containers. When booting instance, there will be no real
 instances created. But *nova list* shows the fake instances.

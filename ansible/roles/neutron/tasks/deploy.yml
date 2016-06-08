@@ -30,3 +30,8 @@
         or inventory_hostname in groups['neutron-metadata-agent']
         or inventory_hostname in groups['neutron-server']
         or inventory_hostname in groups['neutron-lbaas-agent']
+
+- include: start-neutron-fake.yml
+  when:
+    - inventory_hostname in groups['compute']
+    - enable_nova_fake | bool
