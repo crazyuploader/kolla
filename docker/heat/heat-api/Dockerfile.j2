@@ -8,7 +8,7 @@ MAINTAINER {{ maintainer }}
         {% set heat_api_packages = ['heat-api'] %}
     {% endif %}
 {% block heat_api_packages scoped %}{% endblock %}
-RUN {{ macros.install_packages(heat_api_packages) }}
+RUN {{ macros.install_packages(heat_api_packages | customizable("packages")) }}
 
 COPY extend_start.sh /usr/local/bin/kolla_heat_extend_start
 RUN chmod 755 /usr/local/bin/kolla_heat_extend_start
