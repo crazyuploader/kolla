@@ -29,6 +29,8 @@ function sanity_check {
     # Wait for service ready
     sleep 15
     source /etc/kolla/admin-openrc.sh
+
+    nova --debug service-list || (docker restart keystone && docker restart memcached)
     nova --debug service-list
     neutron --debug agent-list
     tools/init-runonce
@@ -72,6 +74,10 @@ openstack_logging_debug: "True"
 EOF
 
     mkdir /etc/kolla/config/nova
+    cat << EOF > /etc/kolla/config/keystone.conf
+[cache]
+debug_cache_backend = True
+EOF
     cat << EOF > /etc/kolla/config/nova/nova-compute.conf
 [libvirt]
 virt_type=qemu
