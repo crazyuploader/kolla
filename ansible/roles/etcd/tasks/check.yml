@@ -1,0 +1,8 @@
+---
+- name: Waiting for etcd service to be ready through VIP
+  command: "docker exec etcd etcd -h {{ kolla_internal_fqdn }}'"
+  register: result
+  until: result | success
+  changed_when: False
+  retries: 6
+  delay: 10
