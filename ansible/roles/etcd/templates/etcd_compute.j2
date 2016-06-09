@@ -1,0 +1,12 @@
+ETCD_NAME={{ ansible_hostname }}
+ETCD_DATA_DIR=/var/lib/etcd/{{ ansible_hostname }}
+ETCD_ELECTION_TIMEOUT=1000
+ETCD_LISTEN_PEER_URLS=http://localhost:2380
+ETCD_LISTEN_CLIENT_URLS=http://{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}:2379,http://localhost:4001
+ETCD_MAX_SNAPSHOTS=5
+ETCD_MAX_WALS=5
+ETCD_PROXY=on
+ETCD_INITIAL_ADVERTISE_PEER_URLS=http://localhost:2380,http://localhost:7001
+ETCD_INITIAL_CLUSTER_STATE=existing
+ETCD_ADVERTISE_CLIENT_URLS=http://{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}:7001
+ETCD_INITIAL_CLUSTER={% if (groups['control'] | length) > 1 %}{% for host in groups['control'] %}{{ hostvars[host]['ansible_hostname'] }}=http://{{ hostvars[host]['ansible_' + hostvars[host]['api_interface']]['ipv4']['address'] }}:2380{% if not loop.last %},{% endif %}{% endfor %}{% endif %}
