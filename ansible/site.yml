@@ -52,6 +52,12 @@
         tags: mariadb,
         when: enable_mariadb | bool }
 
+- hosts: etcd
+  roles:
+    - { role: etcd,
+        tags: etcd,
+        when: enable_calico | bool }
+
 - hosts:
     - iscsid
     - tgtd
@@ -96,6 +102,13 @@
     - { role: glance,
         tags: glance,
         when: enable_glance | bool }
+
+- hosts:
+    - compute
+  roles:
+    - { role: felix,
+        tags: felix,
+        when: enable_calico | bool }
 
 - hosts:
     - ceph-mon
