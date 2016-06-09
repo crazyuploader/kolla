@@ -1,4 +1,10 @@
 ---
+- hosts: quagga
+  roles:
+    - { role: quagga,
+        tags: quagga,
+        when: enable_quagga | bool }
+
 - hosts:
     - ceph-mon
     - ceph-osd
@@ -52,6 +58,18 @@
         tags: mariadb,
         when: enable_mariadb | bool }
 
+- hosts: etcd
+  roles:
+    - { role: etcd,
+        tags: etcd,
+        when: enable_etcd | bool }
+
+- hosts: etcd_proxy
+  roles:
+    - { role: etcd,
+        tags: etcd,
+        when: enable_etcd_proxy | bool }
+
 - hosts:
     - iscsid
     - tgtd
@@ -96,6 +114,12 @@
     - { role: glance,
         tags: glance,
         when: enable_glance | bool }
+
+- hosts: felix
+  roles:
+    - { role: felix,
+        tags: felix,
+        when: enable_calico | bool }
 
 - hosts:
     - ceph-mon
