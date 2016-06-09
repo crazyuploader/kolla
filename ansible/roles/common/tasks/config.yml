@@ -70,3 +70,7 @@
     - "nova"
     - "rabbitmq"
     - "swift"
+
+- name: Getting interface addresses
+  set_fact:
+      api_interface_address:  "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
