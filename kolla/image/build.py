@@ -477,9 +477,9 @@ class KollaWorker(object):
         self.images_dir = self._get_images_dir()
         self.registry = conf.registry
         if self.registry:
-            self.namespace = self.registry + '/' + conf.namespace
+            self.namespace = self.registry + '/' + conf.docker_namespace
         else:
-            self.namespace = conf.namespace
+            self.namespace = conf.docker_namespace
         self.base = conf.base
         self.base_tag = conf.base_tag
         self.install_type = conf.install_type
