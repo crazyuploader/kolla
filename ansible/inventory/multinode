@@ -33,6 +33,12 @@ control
 [elasticsearch:children]
 control
 
+[etcd:children]
+control
+
+[etcd_proxy:children]
+compute
+
 [haproxy:children]
 network
 
@@ -237,3 +243,17 @@ mistral
 
 [mistral-engine:children]
 mistral
+
+# calico driver
+[felix:children]
+compute
+
+[calico-dhcp-agent:children]
+neutron
+
+#bgp/osfp client
+[quagga:children]
+control
+compute
+storage
+network
