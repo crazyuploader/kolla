@@ -55,6 +55,40 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_44f5c7c9",
+        "filename": "docker/plugins/neutron-server/networking-midonet.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 14352
+      },
+      "writtenOn": "2016-06-09T13:34:15Z",
+      "side": 1,
+      "message": "For ubuntu packages:\n\n    curl -L https://builds.midonet.org/midorepo.key | apt-key add -\n\n    #add the repos below to /etc/apt.sources.list.d/midonet.list\n        # MidoNet\n        deb http://builds.midonet.org/midonet-5 stable main\n\n        # MidoNet OpenStack Integration (replace liberty with mitaka once it is\n        # supported, or use the non-binary networking-midonet\n        deb http://builds.midonet.org/openstack-liberty stable main\n\n        # MidoNet 3rd Party Tools and Libraries\n        deb http://builds.midonet.org/misc stable main\n\n\n    #if you use networking-midonet from package\n    sudo apt-get install python-networking-midonet\n\n    # else\n    sudo apt-get install python-midonetclient\n\nFor el7 packages:\n\n    #repo config\n    yum install epel-release\n\n    #import https://builds.midonet.org/midorepo.key\n\n    # add the sources below to yum.repod.d\n        [midonet]\n        name\u003dMidoNet\n        baseurl\u003dhttp://builds.midonet.org/midonet-5/stable/el7/\n        enabled\u003d1\n        gpgcheck\u003d1\n        gpgkey\u003dhttps://builds.midonet.org/midorepo.key\n\n        [midonet-openstack-integration]\n        name\u003dMidoNet OpenStack Integration\n        baseurl\u003dhttp://builds.midonet.org/openstack-liberty/stable/el7/\n        enabled\u003d1\n        gpgcheck\u003d1\n        gpgkey\u003dhttps://builds.midonet.org/midorepo.key\n\n        [midonet-misc]\n        name\u003dMidoNet 3rd Party Tools and Libraries\n        baseurl\u003dhttp://builds.midonet.org/misc/stable/el7/\n        enabled\u003d1\n        gpgcheck\u003d1\n        gpgkey\u003dhttps://builds.midonet.org/midorepo.key\n\n\n\n    #if you use networking-midonet from package\n    yum install python-networking-midonet\n\n    # else\n    yum install python-midonetclient",
+      "revId": "62f5dc2137a3ee563208786338dd918e68f366f8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_0e82c0c8",
+        "filename": "docker/plugins/neutron-server/networking-midonet.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 14352
+      },
+      "writtenOn": "2016-06-09T13:34:15Z",
+      "side": 1,
+      "message": "networking-midonet depends on python-midonetclient. In order to get it,\n\n    \u0026\u0026 var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt -e \u0027git+https://github.com/midonet/midonet/#egg\u003dpython-midonetclient\u0026subdirectory\u003dpython-midonetclient\u0027",
+      "revId": "62f5dc2137a3ee563208786338dd918e68f366f8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bab6814e_de983f6d",
         "filename": "kolla/common/config.py",
         "patchSetId": 4
