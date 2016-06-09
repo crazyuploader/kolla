@@ -1,4 +1,8 @@
 ---
+- name: Getting interface addresses
+  set_fact:
+      api_interface_address:  "{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}"
+
 - name: Starting heka container
   kolla_docker:
     action: "start_container"
