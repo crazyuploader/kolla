@@ -3,7 +3,10 @@
 # Edit parameters below to specify the address and login to server.
 USER={{ database_user }}
 PSWD={{ database_password }}
-HOST={{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
+# HOST will break if api_interface_address is overridden to 0.0.0.0.
+# The only valid use case for this is kolla-kubernetes (Galera out of
+# scope), at which point it should point to a Kubernetes Service.
+HOST={{ api_interface_address }}
 PORT={{ mariadb_port }}
 LB_USER=haproxy
 
