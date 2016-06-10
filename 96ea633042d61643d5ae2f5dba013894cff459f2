@@ -22,6 +22,237 @@
       "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_ff2067b2",
+        "filename": "ansible/inventory/baremetal",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-06-10T23:22:45Z",
+      "side": 1,
+      "message": "Actions of kolla-ansible via site.yml (like upgrade, deploy, etc) and also individual playbooks (like mariadb_recovery) can both already use groups in the existing global inventory. In addition, the hosts in the existing inventory are the same hosts that need the baremetal prep run on them. So these things make me think using the existing inventory is a better option. We just need to add a few groups to it.",
+      "parentUuid": "7aa08908_ba992622",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 96
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_c73cbdc1",
+        "filename": "ansible/roles/baremetal/tasks/install.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-06-10T23:22:45Z",
+      "side": 1,
+      "message": "Using pip itself in Trusty before getting a newer version appears to break it (http://stackoverflow.com/questions/28917534/pip-broken-on-ubuntu-14-4-after-package-upgrade). This may work ok though, since you aren\u0027t actually using pip here until after easy_install updates it. I would leave this as-is for now since you use pip in the very next step and if it is a problem it will appear quickly in testing. As long as the docker-py install that follows is the first use of pip I think it will work.\n\nI really only mention this (when I\u0027m in favor of giving it a try) because it came up in IRC.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 26
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_275661d2",
+        "filename": "ansible/roles/baremetal/tasks/install.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-06-10T23:22:45Z",
+      "side": 1,
+      "message": "I don\u0027t think all of this is needed on the targeted nodes, most of it is only needed on the deployer node. If there are not already resources to set up kolla\u0027s deploy node, then IMHO that should be created separately.\n\nInstalling requirements may force us to keep some of it but you could also get this from the deploy node with a \"local_action:\" task that prints the requirements and registers the var, or perhaps even just use the copy module to put the local copy of requirements.txt onto the target nodes.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 16
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_aaca189f",
+        "filename": "ansible/roles/baremetal/tasks/main.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-06-10T23:22:45Z",
+      "side": 1,
+      "message": "This may not always persist between runs of kolla-ansible, even when considering Ansible fact caching.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_5eba6124",
+        "filename": "ansible/roles/baremetal/tasks/main.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-06-10T23:22:45Z",
+      "side": 1,
+      "message": "I think this goes away if baremetal is a separate action that site.yml does not include.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_6407ca1c",
+        "filename": "ansible/roles/baremetal/tasks/pre-install.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-06-10T23:22:45Z",
+      "side": 1,
+      "message": "Anyone using IP addresses in their inventory may have trouble here, and some dynamic inventories may set \"inventory_hostname\" and \"ansible_ssh_hostname\" differently (for example I do this in Rackspace but not in EC2). I think the operator should set up their inventory (whether dynamic or static) to follow the lead of the host\u0027s hostname prior to running kolla so that this task is not needed.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 14
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_c4479e75",
+        "filename": "ansible/roles/baremetal/tasks/pre-install.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-06-10T23:22:45Z",
+      "side": 1,
+      "message": "Doesn\u0027t the second task here remove the need for the first?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_aa5858fb",
+        "filename": "ansible/roles/baremetal/templates/docker_systemd_service.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-06-10T23:22:45Z",
+      "side": 1,
+      "message": "need insecure registry. and also the upstart version of that.",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_048526ac",
+        "filename": "ansible/roles/baremetal/templates/hosts.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-06-10T23:22:45Z",
+      "side": 1,
+      "message": "Some environments will already have DNS and will not want this. Perhaps we could detect whether inventory hostnames are already pingable, present an option for whether the hosts file is already correct or not (customize_hostsfile: True/False), or etc.\n\nI have a pattern that can customize hosts on a per-host basis but I find it hard to follow. It has been stable in other places I\u0027ve used it, but I don\u0027t think it\u0027s a fit unless people want this process to add kolla hosts in /etc/hosts AND still keep prior customizations to the file (like if they used a config drive that sets \u0027manage_hosts: True\u0027 via cloud-init). I ported it from a working playbook, but this version is not tested: (https://gist.github.com/mark-casey/fffa714b13bfaac19a73eb94377bfcb5).",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_e7f8d97e",
+        "filename": "ansible/site.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-06-10T23:22:45Z",
+      "side": 1,
+      "message": "I think this goes away if baremetal is a separate action that site.yml does not include.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 25
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
