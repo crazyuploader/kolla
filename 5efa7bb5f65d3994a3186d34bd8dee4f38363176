@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_52608235",
+        "filename": "tools/bootstrap_kolla.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1297
+      },
+      "writtenOn": "2016-06-11T18:13:17Z",
+      "side": 1,
+      "message": "Have you seen what yum does if it can\u0027t fail to find one of the packages?\n\n    [josh@localhost ~]$ sudo yum install blahblah gcc crapcrap -y\n    Loaded plugins: fastestmirror, langpacks\n    Loading mirror speeds from cached hostfile\n     * base: repos.lax.quadranet.com\n     * extras: mirror.keystealth.org\n     * updates: mirrors.sonic.net\n    No package blahblah available.\n    Package gcc-4.8.5-4.el7.x86_64 already installed and latest version\n    No package crapcrap available.\n    Nothing to do\n    [josh@localhost ~]$ echo $?\n    0\n\nI\u0027m pretty sure I don\u0027t want this script to continue if it can\u0027t find a package to install (because yum will return 0 saying everything was fine; which is a lie).\n\nInstead if I do this package by package the desired result is achieved.\n\n    [josh@localhost ~]$ sudo yum install blahblah -y\n    Loaded plugins: fastestmirror, langpacks\n    Loading mirror speeds from cached hostfile\n     * base: repos.lax.quadranet.com\n     * extras: mirror.keystealth.org\n     * updates: mirrors.sonic.net\n    No package blahblah available.\n    Error: Nothing to do\n    [josh@localhost ~]$ echo $?\n    1\n\nThat one errors out with 1 instead of the non-obvious zero of the first one.",
+      "parentUuid": "7aa08908_ecc39555",
+      "revId": "5efa7bb5f65d3994a3186d34bd8dee4f38363176",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_3ed66727",
         "filename": "tools/bootstrap_kolla.sh",
         "patchSetId": 5
