@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_d8045e7f",
+        "filename": "ansible/inventory/baremetal",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-06-13T20:01:08Z",
+      "side": 1,
+      "message": "yes actually i just added this as to keep things simple when debugging but you are right a separate inventory file is not needed. i will remove in v2",
+      "parentUuid": "7aa08908_ff2067b2",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 96
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_c73cbdc1",
         "filename": "ansible/roles/baremetal/tasks/install.yml",
         "patchSetId": 1
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_73662bbc",
+        "filename": "ansible/roles/baremetal/tasks/install.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-06-13T20:01:08Z",
+      "side": 1,
+      "message": "yes so i am explicitly not using pip until after i have installed a new version using easy_install.\n\ni was testing this on a minimal ubuntu trusty install that did not have pip installed form the package manager so in this case pip is not installed until after this runs.",
+      "parentUuid": "7aa08908_c73cbdc1",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 26
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_275661d2",
         "filename": "ansible/roles/baremetal/tasks/install.yml",
         "patchSetId": 1
@@ -83,6 +131,30 @@
       "writtenOn": "2016-06-10T23:22:45Z",
       "side": 1,
       "message": "I don\u0027t think all of this is needed on the targeted nodes, most of it is only needed on the deployer node. If there are not already resources to set up kolla\u0027s deploy node, then IMHO that should be created separately.\n\nInstalling requirements may force us to keep some of it but you could also get this from the deploy node with a \"local_action:\" task that prints the requirements and registers the var, or perhaps even just use the copy module to put the local copy of requirements.txt onto the target nodes.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 16
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_1332475e",
+        "filename": "ansible/roles/baremetal/tasks/install.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-06-13T20:01:08Z",
+      "side": 1,
+      "message": "based on irc feedback im going to refactor this change into a separate playbook.\n\nas part of that i will into separate the logic into two roles.\none to install the common dependencies for all nodes and a separate one for the build dependencies.",
+      "parentUuid": "7aa08908_275661d2",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -141,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_f384dbd3",
+        "filename": "ansible/roles/baremetal/tasks/main.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-06-13T20:01:08Z",
+      "side": 1,
+      "message": "actully i dont know if this is actully needed.\n\ni started this role by basing it on the common role so this might not be needed at all.",
+      "parentUuid": "7aa08908_5eba6124",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_6407ca1c",
         "filename": "ansible/roles/baremetal/tasks/pre-install.yml",
         "patchSetId": 1
@@ -152,6 +248,30 @@
       "writtenOn": "2016-06-10T23:22:45Z",
       "side": 1,
       "message": "Anyone using IP addresses in their inventory may have trouble here, and some dynamic inventories may set \"inventory_hostname\" and \"ansible_ssh_hostname\" differently (for example I do this in Rackspace but not in EC2). I think the operator should set up their inventory (whether dynamic or static) to follow the lead of the host\u0027s hostname prior to running kolla so that this task is not needed.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 14
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_136a47ed",
+        "filename": "ansible/roles/baremetal/tasks/pre-install.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-06-13T20:01:08Z",
+      "side": 1,
+      "message": "ok not sure i followed that entirely.\n\nwould it be better to make this conditional.\n\neither as a config option or by checking to see if the hostname matched?\n\ncan you point me to an example of what you suggest instead?",
+      "parentUuid": "7aa08908_6407ca1c",
       "range": {
         "startLine": 2,
         "startChar": 0,
@@ -187,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_33d943f4",
+        "filename": "ansible/roles/baremetal/tasks/pre-install.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-06-13T20:01:08Z",
+      "side": 1,
+      "message": "yes i was trying a few different ways of doing this the first task is not needed.",
+      "parentUuid": "7aa08908_c4479e75",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_aa5858fb",
         "filename": "ansible/roles/baremetal/templates/docker_systemd_service.j2",
         "patchSetId": 1
@@ -198,6 +342,30 @@
       "writtenOn": "2016-06-10T23:22:45Z",
       "side": 1,
       "message": "need insecure registry. and also the upstart version of that.",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_9355971f",
+        "filename": "ansible/roles/baremetal/templates/docker_systemd_service.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-06-13T20:01:08Z",
+      "side": 1,
+      "message": "ah yes thanks ill add both",
+      "parentUuid": "7aa08908_aa5858fb",
       "range": {
         "startLine": 1,
         "startChar": 1,
@@ -233,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_ce4db473",
+        "filename": "ansible/roles/baremetal/templates/hosts.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-06-13T20:01:08Z",
+      "side": 1,
+      "message": "yes i you are right this should be configurable.\n\nill take a look at https://gist.github.com/mark-casey/fffa714b13bfaac19a73eb94377bfcb5 too.",
+      "parentUuid": "7aa08908_048526ac",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_e7f8d97e",
         "filename": "ansible/site.yml",
         "patchSetId": 1
@@ -244,6 +436,30 @@
       "writtenOn": "2016-06-10T23:22:45Z",
       "side": 1,
       "message": "I think this goes away if baremetal is a separate action that site.yml does not include.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 25
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_ee6fd0c1",
+        "filename": "ansible/site.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-06-13T20:01:08Z",
+      "side": 1,
+      "message": "as i am making this a separate playbook this will go away.",
+      "parentUuid": "7aa08908_e7f8d97e",
       "range": {
         "startLine": 225,
         "startChar": 0,
