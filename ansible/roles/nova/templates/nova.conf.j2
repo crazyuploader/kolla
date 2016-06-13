@@ -56,7 +56,7 @@ compute_driver = libvirt.LibvirtDriver
 my_ip = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
 
 {% if nova_console == 'novnc' %}
-[vnc]
+vnc_enabled = true
 novncproxy_host = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
 novncproxy_port = {{ nova_novncproxy_port }}
 vncserver_listen = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
@@ -65,9 +65,8 @@ vncserver_proxyclient_address = {{ hostvars[inventory_hostname]['ansible_' + api
 novncproxy_base_url = {{ public_protocol }}://{{ kolla_external_fqdn }}:{{ nova_novncproxy_port }}/vnc_auto.html
 {% endif %}
 {% elif nova_console == 'spice' %}
-[vnc]
 # We have to turn off vnc to use spice
-enabled = false
+vnc_enabled = false
 [spice]
 enabled = true
 server_listen = {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}
