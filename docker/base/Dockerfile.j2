@@ -211,6 +211,7 @@ ENV DEBIAN_FRONTEND noninteractive
 
 # Reducing disk footprint
 COPY dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footprint
+COPY sources.list.{{ base_distro }}.base /etc/apt/sources.list
 
 # Need apt-transport-https BEFORE we replace sources.list or apt-get update wont work!
 RUN apt-get update && apt-get -y install --no-install-recommends apt-transport-https ca-certificates
