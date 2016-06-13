@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aa08908_93793e85",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 16
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-06-13T02:01:01Z",
+      "side": 1,
+      "message": "disable this in default please. Not all the env need ceilometer.",
+      "revId": "c0b0afee4466c839f2144396af82e4b163dc62d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_13b70e3b",
+        "filename": "ansible/roles/ceilometer/defaults/main.yml",
+        "patchSetId": 16
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-06-13T02:01:01Z",
+      "side": 1,
+      "message": "why there is a magic 0 here? how about using `inventory_hostname`? Or a\nvip address.",
+      "revId": "c0b0afee4466c839f2144396af82e4b163dc62d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_53835656",
+        "filename": "ansible/roles/glance/templates/glance-api.conf.j2",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-06-13T02:01:01Z",
+      "side": 1,
+      "message": "notification_driver is deprecated.\n\nhttps://github.com/openstack/oslo.messaging/blob/master/oslo_messaging/notify/notifier.py#L33",
+      "revId": "c0b0afee4466c839f2144396af82e4b163dc62d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_33884a71",
+        "filename": "ansible/roles/glance/templates/glance-api.conf.j2",
+        "patchSetId": 16
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-06-13T02:01:01Z",
+      "side": 1,
+      "message": "enable this when enable_ceilometer is yes.",
+      "revId": "c0b0afee4466c839f2144396af82e4b163dc62d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_d3b0e645",
+        "filename": "ansible/roles/glance/templates/glance-registry.conf.j2",
+        "patchSetId": 16
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-06-13T02:01:01Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "c0b0afee4466c839f2144396af82e4b163dc62d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_b3ad5aeb",
+        "filename": "ansible/roles/glance/templates/glance-registry.conf.j2",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-06-13T02:01:01Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "c0b0afee4466c839f2144396af82e4b163dc62d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_f3b3624b",
+        "filename": "docker/ceilometer/ceilometer-compute/Dockerfile.j2",
+        "patchSetId": 16
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-06-13T02:01:01Z",
+      "side": 1,
+      "message": "why the user ceilometer is removed? \ndoesn\u0027t the ceilometer-compute work on non-root permission?",
+      "revId": "c0b0afee4466c839f2144396af82e4b163dc62d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
