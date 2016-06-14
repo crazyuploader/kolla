@@ -24,7 +24,7 @@ DISTRO_RELEASE = {
     'redhat': '7',
     'oraclelinux': '7',
     'debian': '8',
-    'ubuntu': '14.04',
+    'ubuntu': '16.04',
 }
 RDO_MIRROR = "http://trunk.rdoproject.org/centos7"
 DELOREAN = "{}/current-passed-ci/delorean.repo".format(RDO_MIRROR)
