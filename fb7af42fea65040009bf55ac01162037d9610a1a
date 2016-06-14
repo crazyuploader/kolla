@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_0d05df12",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 16
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2016-06-14T14:19:34Z",
+      "side": 1,
+      "message": "Right now there is a job per service. With the CLI you can bootstrap a service\u0027s job or run all bootstrap jobs.",
+      "parentUuid": "7aa08908_e5baeabf",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 24
+      },
+      "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_45e77ee4",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 16
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_2e1c0e69",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2016-06-14T14:19:34Z",
+      "side": 1,
+      "message": "The only way I see for pods to not be cluster aware at this point is for an orchestration tool outside of it to be cluster aware for it.  The issue with that though is we won\u0027t get full use of the Kubernetes native tooling because the application won\u0027t be fully under Kubernetes control.\n\nThe means by which the community is making pods cluster aware is still evolving.  The next iteration may be readiness checks to the Kube api endpoint or something.\n\nAlso, it\u0027s debatable whether having pods being cluster aware is Kubernetes like or not because I don\u0027t think there has been an application as complicated as OpenStack that\u0027s been deployed by Kubernetes.  So I\u0027d say it\u0027s to be determined.\n\nKubernetes also provides a cert into each container it controls. So accessing this endpoint securely shouldn\u0027t be an issue.\n\nhttp://kubernetes.io/docs/user-guide/accessing-the-cluster/#accessing-the-api-from-a-pod\n\nI agree with your concerns about making the containers cluster aware is tricky.  I want to make sure we do an exhaustive search for how to do this with native Kubernetes before we look to outside tooling.  I think as the community learns more about Kubernetes, kolla-kubernetes will find a solution that fits what we\u0027re trying to accomplish whether it\u0027s native or not.",
+      "parentUuid": "7aa08908_45e77ee4",
+      "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_85d166fe",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 16
@@ -53,6 +95,24 @@
       "writtenOn": "2016-06-05T16:24:02Z",
       "side": 1,
       "message": "Deployments is experimental in 1.2. Probably should specify \u003e\u003d 1.3",
+      "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_840a4c77",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 16
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2016-06-14T14:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aa08908_85d166fe",
       "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -130,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_47018604",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 16
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2016-06-14T14:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aa08908_25e23204",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 24
+      },
+      "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_e52f8af4",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 16
@@ -141,6 +225,30 @@
       "writtenOn": "2016-06-05T16:24:02Z",
       "side": 1,
       "message": "What about making the labels configurable per controller deployment yaml. Then by default, it can be \"controller\", to land them on a pool of controller nodes. For all in 1, it can be set to \u0027compute\u0027 so that it lands with the compute nodes. and an Operator who wants to scale out particular services to different nodes for performance reasons (we have for ceilomteter/gnocchi) can label those differently to land it on a different pool.",
+      "range": {
+        "startLine": 201,
+        "startChar": 64,
+        "endLine": 201,
+        "endChar": 65
+      },
+      "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_8ab25504",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 16
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2016-06-14T14:19:34Z",
+      "side": 1,
+      "message": "I agree this would be nice.  I think the community needs to discuss further the means by which everything is orchestrated.  I\u0027ll add your comments to the spec.",
+      "parentUuid": "7aa08908_e52f8af4",
       "range": {
         "startLine": 201,
         "startChar": 64,
@@ -170,6 +278,24 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_ca561d5b",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 16
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2016-06-14T14:19:34Z",
+      "side": 1,
+      "message": "net\u003dhost will be enough for an AIO deployment.  Mutlinode is where net\u003dhost will need to change.\n\nRight now net\u003dhost is being evaluated.  I\u0027ll bump this up in the list to reflect this.",
+      "parentUuid": "7aa08908_85268614",
+      "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_e564aa4a",
         "filename": "specs/kubernetes-deployment.rst",
         "patchSetId": 16
@@ -181,6 +307,24 @@
       "writtenOn": "2016-06-05T16:24:02Z",
       "side": 1,
       "message": "docs before centralized logging?",
+      "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_4a7b4df5",
+        "filename": "specs/kubernetes-deployment.rst",
+        "patchSetId": 16
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2016-06-14T14:19:34Z",
+      "side": 1,
+      "message": "This order isn\u0027t super strict as anyone can work on anything they want, but I\u0027ll change it around to reflect your comment :).",
+      "parentUuid": "7aa08908_e564aa4a",
       "revId": "fb7af42fea65040009bf55ac01162037d9610a1a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
