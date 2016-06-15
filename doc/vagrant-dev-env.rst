@@ -26,7 +26,7 @@ with the following nodes by default:
 *  1 network node
 *  1 operator node
 
-The cluster node count can be changed by editing the Vagrantfile.
+The cluster node count can be changed by editing the Vagrant file.
 
 Kolla runs from the operator node to deploy OpenStack.
 
@@ -85,7 +85,7 @@ Find a location in the system's home directory and checkout the Kolla repo::
 
     git clone https://github.com/openstack/kolla.git
 
-Developers can now tweak the Vagrantfile or bring up the default **all-in-one**
+Developers can now tweak the Vagrant file or bring up the default **all-in-one**
 CentOS 7-based environment::
 
     cd kolla/dev/vagrant && vagrant up

@@ -242,7 +242,7 @@ To install Kolla tools and Python dependencies use:
 
 ::
 
-    pip install kolla/
+    pip install kolla
 
 Kolla holds configurations files in ``etc/kolla``. Copy the configuration files
 to ``/etc``:
