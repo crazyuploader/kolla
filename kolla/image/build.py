@@ -126,14 +126,21 @@ def join_many(threads):
             t.join()
 
 
-def docker_client():
-    try:
-        docker_kwargs = docker.utils.kwargs_from_env()
-        return docker.Client(version='auto', **docker_kwargs)
-    except docker.errors.DockerException:
-        LOG.exception('Can not communicate with docker service.'
-                      'Please check docker service is running without errors')
-        sys.exit(1)
+class DockerTask(task.Task):
+
+    docker_kwargs = docker.utils.kwargs_from_env()
+
+    def __init__(self):
+        super(DockerTask, self).__init__()
+        self._dc = None
+
+    @property
+    def dc(self):
+        if self._dc is not None:
+            return self._dc
+        docker_kwargs = self.docker_kwargs.copy()
+        self._dc = docker.Client(version='auto', **docker_kwargs)
+        return self._dc
 
 
 class Image(object):
@@ -176,12 +183,11 @@ class PushIntoQueueTask(task.Task):
         self.success = True
 
 
-class PushTask(task.Task):
+class PushTask(DockerTask):
     """Task that pushes a image to a docker repository."""
 
     def __init__(self, conf, image):
         super(PushTask, self).__init__()
-        self.dc = docker_client()
         self.conf = conf
         self.image = image
 
@@ -225,14 +231,13 @@ class PushTask(task.Task):
                 LOG.error(stream['errorDetail']['message'])
 
 
-class BuildTask(task.Task):
+class BuildTask(DockerTask):
     """Task that builds out an image."""
 
     def __init__(self, conf, image, push_queue):
         super(BuildTask, self).__init__()
         self.conf = conf
         self.image = image
-        self.dc = docker_client()
         self.push_queue = push_queue
         self.nocache = not conf.cache or conf.no_cache
         self.forcerm = not conf.keep
