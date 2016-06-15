@@ -126,14 +126,21 @@ def join_many(threads):
             t.join()
 
 
-def docker_client():
-    try:
-        docker_kwargs = docker.utils.kwargs_from_env()
-        return docker.Client(version='auto', **docker_kwargs)
-    except docker.errors.DockerException:
-        LOG.exception('Can not communicate with docker service.'
-                      'Please check docker service is running without errors')
-        sys.exit(1)
+class DockerTask(task.Task):
+
+    docker_kwargs = docker.utils.kwargs_from_env()
+
+    def __init__(self):
+        super(DockerTask, self).__init__()
+        self._dc = None
+
+    @property
+    def dc(self):
+        if self._dc is not None:
+            return self._dc
+        docker_kwargs = self.docker_kwargs.copy()
+        self._dc = docker.Client(version='auto', **docker_kwargs)
+        return self._dc
 
 
 class Image(object):
@@ -176,12 +183,11 @@ class PushIntoQueueTask(task.Task):
         self.success = True
 
 
-class PushTask(task.Task):
+class PushTask(DockerTask):
     """Task that pushes a image to a docker repository."""
 
     def __init__(self, conf, image):
         super(PushTask, self).__init__()
-        self.dc = docker_client()
         self.conf = conf
         self.image = image
 
@@ -225,14 +231,13 @@ class PushTask(task.Task):
                 LOG.error(stream['errorDetail']['message'])
 
 
-class BuildTask(task.Task):
+class BuildTask(DockerTask):
     """Task that builds out an image."""
 
     def __init__(self, conf, image, push_queue):
         super(BuildTask, self).__init__()
         self.conf = conf
         self.image = image
-        self.dc = docker_client()
         self.push_queue = push_queue
         self.nocache = not conf.cache or conf.no_cache
         self.forcerm = not conf.keep
@@ -398,33 +403,34 @@ class BuildTask(task.Task):
 
         image.logs.clear()
         buildargs = self.update_buildargs()
-        for response in self.dc.build(path=image.path,
-                                      tag=image.canonical_name,
-                                      nocache=not self.conf.cache,
-                                      rm=True,
-                                      pull=pull,
-                                      forcerm=self.forcerm,
-                                      buildargs=buildargs):
-            stream = json.loads(response.decode('utf-8'))
-
-            if 'stream' in stream:
-                image.logs.write(stream['stream'])
-                for line in stream['stream'].split('\n'):
-                    if line:
-                        LOG.info('%s:%s', image.name, line)
-
-            if 'errorDetail' in stream:
-                image.status = STATUS_ERROR
-                LOG.error('%s:Error\'d with the following message',
-                          image.name)
-                for line in stream['errorDetail']['message'].split('\n'):
-                    if line:
-                        LOG.error('%s:%s', image.name, line)
-                return
-
-        image.status = STATUS_BUILT
-
-        LOG.info('%s:Built', image.name)
+        try:
+            for response in self.dc.build(path=image.path,
+                                          tag=image.canonical_name,
+                                          nocache=not self.conf.cache,
+                                          rm=True,
+                                          pull=pull,
+                                          forcerm=self.forcerm,
+                                          buildargs=buildargs):
+                stream = json.loads(response.decode('utf-8'))
+                if 'stream' in stream:
+                    image.logs.write(stream['stream'])
+                    for line in stream['stream'].split('\n'):
+                        if line:
+                            LOG.info('%s:%s', image.name, line)
+                if 'errorDetail' in stream:
+                    image.status = STATUS_ERROR
+                    LOG.error('%s:Error\'d with the following message',
+                              image.name)
+                    for line in stream['errorDetail']['message'].split('\n'):
+                        if line:
+                            LOG.error('%s:%s', image.name, line)
+                    return
+        except Exception:
+            image.status = STATUS_ERROR
+            LOG.exception('%s:Unknown error when building', image.name)
+        else:
+            image.status = STATUS_BUILT
+            LOG.info('%s:Built', image.name)
 
 
 class WorkerThread(threading.Thread):
