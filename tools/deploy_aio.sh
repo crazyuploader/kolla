@@ -29,6 +29,11 @@ function sanity_check {
     # Wait for service ready
     sleep 15
     source /etc/kolla/admin-openrc.sh
+
+    openstack endpoint-list
+    openstack endpoint show nova
+    nova endpoints
+
     nova --debug service-list
     neutron --debug agent-list
     tools/init-runonce
