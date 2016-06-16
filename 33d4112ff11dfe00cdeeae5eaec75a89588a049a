@@ -228,6 +228,24 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_d06da0cd",
+        "filename": "specs/universal-containers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2016-06-16T17:52:58Z",
+      "side": 1,
+      "message": "So I played a bit with idea of bootstrap outside of containers, and there will be few things we need to consider:\n1. Deployment node might (and should from security standpoiunt) not have access to APIs themselves. We run docker exec on node to connect to mysql for example because of that. In our security arch mysql will only listen on IP of mgmt network, not 0.0.0.0, so if you use different network for ssh, this will lock out deployment from accessing mariadb\n2. We want to minimize footprint kolla leaves on nodes, therefore we dont want nodes to have mysql client installed. Hence docker exec to mariadb container\n3. Playing with entrypoints might be solution to this problem",
+      "parentUuid": "7aa08908_94195325",
+      "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_34c85f75",
         "filename": "specs/universal-containers.rst",
         "patchSetId": 1
