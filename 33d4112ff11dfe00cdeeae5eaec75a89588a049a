@@ -65,6 +65,47 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_51f7fd8b",
+        "filename": "specs/universal-containers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-06-16T16:09:15Z",
+      "side": 1,
+      "message": "Yeah, this was discussed at length at the summit.\n\nThe discussion was around:\n * does kolla have one repo or many?\n\nIt settled out into:\n * we don\u0027t know, lets wait a bit and see\n * we keep kolla-kubernetes separate until it stabilizes, and at that point one of:\n   * decide to move it into the main kolla repo\n   * decide to move the ansible stuff to a kolla-ansible repo\n\nAlso, we discussed that other non kolla projects might want to consume the containers. The general consensus was:\n * Sure, that\u0027s a great idea.\n * If we go with a unified kolla repo in the end, everyone\u0027s welcome there.\n * If you don\u0027t want to keep your code there, then you can just use the containers and ignore the ansible/k8s stuff.",
+      "parentUuid": "7aa08908_ee0d69e9",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 58
+      },
+      "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_b17aa1ee",
+        "filename": "specs/universal-containers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-06-16T16:09:15Z",
+      "side": 1,
+      "message": "This is a difference in management styles. It has its advantages and disadvantages. Its complicated enough that this may deserve its own spec.",
+      "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_e839e1f3",
         "filename": "specs/universal-containers.rst",
         "patchSetId": 1
@@ -76,6 +117,30 @@
       "writtenOn": "2016-06-16T15:18:17Z",
       "side": 1,
       "message": "This is something I\u0027ve been thinking about while working on kolla-kubernetes.  Kubernetes has clearly a different means of orchestration.  Bootstrapping is different per deployment tool and I think we should evaluate this further.  It was something I planned to bring up at the mid cycle.",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 34
+      },
+      "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_b14bc185",
+        "filename": "specs/universal-containers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-06-16T16:09:15Z",
+      "side": 1,
+      "message": "Yeah, this bit is tricky to me...\n\nI think the bootstrap scripts should be in a container, or be in a parallel container. Doing the bootstrap outside of a container requires you to then manage all the binaries outside of the containers and you loose a lot of stuff the containers bring to the table.\n\nNow, if this is about doing bootstrapping as part of the container bring up, I agree, that work flow really needs to be separate. that\u0027s why I\u0027ve been pushing k8s jobs, with something shepherding the process.",
+      "parentUuid": "7aa08908_e839e1f3",
       "range": {
         "startLine": 81,
         "startChar": 1,
