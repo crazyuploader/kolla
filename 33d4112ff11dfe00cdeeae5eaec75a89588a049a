@@ -141,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_809554e5",
+        "filename": "specs/universal-containers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 14985
+      },
+      "writtenOn": "2016-06-17T15:23:10Z",
+      "side": 1,
+      "message": "Bogdan provides some insight below, but in puppet-openstack we have this exact situation. So to handle this duplicate items, we\u0027ve improved and added additional modules like puppet-openstacklib, puppet-oslo and puppet-openstack_rspec_helper where we pull in these shared items so they can be managed individually. Additionally we manage the puppet-openstack-integration which is where all of our integration test cases can be managed in a single location.  We also use cookiecutter for new modules and modulesync to do batch operations across the projects.  This concept can be extended to kolla and would probably make it easier to manage in the longer term allowing individuals to specialize in specific containers or allowing new projects to help bootstrap their container process. Much like we\u0027ve seen with the recent addition of the vitrage, congress, barbican puppet modules.  There\u0027s some advantage to forcing this separation because it also makes people think how can things be reused where today it might get buried in a single repo and forces people to think about how they integration with the other pieces.  It also allows much simpler overriding of a single item. So if i want to use upstream for projects W,X,Y,Z today and then need to replace Y with my own custom one, I can simply use a different source repo and continue. Where as if you have a single repository you end up having to do some odd patching or hacks to try and provide this replacement.",
+      "parentUuid": "7aa08908_7f14779e",
+      "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_b17aa1ee",
         "filename": "specs/universal-containers.rst",
         "patchSetId": 1
