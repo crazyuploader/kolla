@@ -276,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_9ba02944",
+        "filename": "specs/universal-containers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-06-17T15:41:59Z",
+      "side": 1,
+      "message": "This needs clarification/rewording...\n\nThe workflow belongs outside of the containers, to be driven by the deployment tools. The containers themselves or parallel containers should contain the binaries/scripts required by the workflow that are software specific though. For example, for ceph, the ceph binary from the container should be used to manage the ceph cluster, otherwise there is a risk of the ceph in the container and ceph on the host being different/incompatible.\n\nso, for example, puppet could call something like:\ndocker run -it --rm kolla-ceph-image ceph auth add client.john mon \u0027allow r\u0027 osd \u0027allow rw pool\u003dliverpool\u0027\n\nif it needed a ceph user created.",
+      "parentUuid": "7aa08908_8420ddf9",
+      "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_03908e95",
         "filename": "specs/universal-containers.rst",
         "patchSetId": 1
