@@ -293,6 +293,24 @@
     },
     {
       "key": {
+        "uuid": "5a9d85d2_4ebca66c",
+        "filename": "specs/universal-containers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2016-06-20T16:49:44Z",
+      "side": 1,
+      "message": "So while we see need for customization, we have different strategy to get it. Namely jinja2. Problem with \"have your own repo\" is that it easily gets out of sync with trunk and provides world of pain to keep up. Don\u0027t forget that docker provides inheritance between images, and we use it. If you support your own container X that is based on our base image, which would be the way to do it, when we change our base image you might run into problems. Rather than that we provide integrated customization mechanism which should work for majority of use cases. If we separate containers per service tho, doing any change to base container will be super problematic. Imagine that we\u0027re doing breaking change in base container that will require change in every sub-containers. With single repo we can do this in one big patch, with multiple repo we\u0027ll end up in tons of cross-repo dependencies and potentially broken codebase between merge in base and merge in sub-containers.",
+      "parentUuid": "7aa08908_809554e5",
+      "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_b17aa1ee",
         "filename": "specs/universal-containers.rst",
         "patchSetId": 1
