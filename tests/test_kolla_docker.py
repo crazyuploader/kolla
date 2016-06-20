@@ -147,6 +147,18 @@ FAKE_DATA = {
          'Names': '/my_container'}
     ],
 
+    'container_inspect': {
+        'config': {
+            'Env': ['KOLLA_BASE_DISTRO=ubuntu',
+                    'KOLLA_INSTALL_TYPE=binary',
+                    'KOLLA_INSTALL_METATYPE=rdo'],
+            'Hostname': 'node2',
+            'Volumes': {'/var/lib/kolla/config_files/': {}}},
+        'Mounts': {},
+        'NetworkSettings': {},
+        'State': {}
+    }
+
 }
 
 
@@ -238,4 +250,48 @@ class TestContainer(base.BaseTestCase):
         self.dw.start_container()
         self.assertTrue(self.dw.changed)
         self.dw.dc.start.assert_called_once_with(
-            container=self.fake_data["params"].get('name'))
+            container=self.fake_data['params'].get('name'))
+
+    def test_stop_container(self):
+        self.fake_data['params'].update({'name': 'my_container'})
+        self.dw = get_DockerWorker(self.fake_data['params'])
+        self.dw.dc.containers = mock.MagicMock(
+            return_value=self.fake_data['containers'])
+        self.dw.dc.stop = mock.MagicMock()
+        self.dw.stop_container()
+        self.assertTrue(self.dw.changed)
+        self.dw.dc.containers.assert_called_once_with(all=True)
+        self.dw.dc.stop.assert_called_once_with(
+            self.fake_data['params'].get('name'))
+
+    def test_restart_container(self):
+        self.fake_data['params'].update({'name': 'my_container'})
+        self.dw = get_DockerWorker(self.fake_data['params'])
+        self.dw.dc.containers = mock.MagicMock(
+            return_value=self.fake_data['containers'])
+        self.fake_data['container_inspect'].update(
+            self.fake_data['containers'][0])
+        self.dw.dc.inspect_container = mock.MagicMock(
+            return_value=self.fake_data['container_inspect'])
+        self.dw.dc.restart = mock.MagicMock()
+        self.dw.restart_container()
+        self.assertTrue(self.dw.changed)
+        self.dw.dc.containers.assert_called_once_with(all=True)
+        self.dw.dc.inspect_container.assert_called_once_with(
+            self.fake_data['params'].get('name'))
+        self.dw.dc.restart.assert_called_once_with(
+            self.fake_data['params'].get('name'))
+
+    def test_restart_container_not_exists(self):
+        self.fake_data['params'].update({'name': 'non_exists'})
+        self.dw = get_DockerWorker(self.fake_data['params'])
+        self.dw.dc.containers = mock.MagicMock(
+            return_value=self.fake_data['containers'])
+        self.dw.module.fail_json = mock.MagicMock()
+        self.dw.restart_container()
+        self.assertFalse(self.dw.changed)
+        self.dw.dc.containers.assert_called_once_with(all=True)
+        self.dw.module.fail_json.assert_called_once_with(
+            msg="No such container: {}".format(
+                self.fake_data['params'].get('name'))
+        )
