@@ -14,6 +14,10 @@
   when: inventory_hostname in groups[item.group]
   with_items: "{{ glance_service_groups }}"
 
+- name: Setting default address for glance registry servers
+  set_fact:
+      glance_registry_host:  "{{ kolla_internal_fqdn }}"
+
 - name: Copying over glance-*.conf
   merge_configs:
     vars:
