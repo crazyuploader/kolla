@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a9d85d2_ddbf8ef9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-06-21T08:31:41Z",
+      "side": 1,
+      "message": "you are not implements this bp now.",
+      "revId": "a2b45ce474b62d50f5f717e6780bef17290a9b03",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a9d85d2_bdba8208",
+        "filename": "tests/test_kolla_docker.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-06-21T08:31:41Z",
+      "side": 1,
+      "message": "the DockerWorker need a ansible module param. But you fake_data is a dict that used\nby Docker-py.\n\nand here just need to run `stop_container` action. no need pass so many parameters.\n\n{ action: stop_container, name: my_container } is enough.",
+      "revId": "a2b45ce474b62d50f5f717e6780bef17290a9b03",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a9d85d2_1d38f69f",
+        "filename": "tests/test_kolla_docker.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-06-21T08:31:41Z",
+      "side": 1,
+      "message": "and you are using mock in a wrong way. no need to create so many MagicMock object.\nfollowing code works well.\n\n    def test_stop_container(self):\n        self.dw \u003d get_DockerWorker({\"name\": \"my_container\", \"action\": \"stop_container\"})\n        self.dw.dc.containers.return_value\u003dself.fake_data[\u0027containers\u0027]\n        self.dw.stop_container()\n\n        self.assertTrue(self.dw.changed)\n        self.dw.dc.containers.assert_called_once_with(all\u003dTrue)\n        self.dw.dc.stop.assert_called_once_with(\"my_container\")",
+      "revId": "a2b45ce474b62d50f5f717e6780bef17290a9b03",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
