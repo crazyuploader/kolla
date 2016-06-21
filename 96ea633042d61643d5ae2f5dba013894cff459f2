@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_cd3557f8",
+        "filename": "ansible/inventory/baremetal",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-06-21T23:28:55Z",
+      "side": 1,
+      "message": "Is the kolla-master the host running kolla-ansible? or just one of the deployees selected to have kolla available for use during the kolla-ansible run?",
+      "parentUuid": "5a9d85d2_3da33251",
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_c73cbdc1",
         "filename": "ansible/roles/baremetal/tasks/install.yml",
         "patchSetId": 1
@@ -184,6 +202,30 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_f8cf2fb1",
+        "filename": "ansible/roles/baremetal/tasks/install.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-06-21T23:28:55Z",
+      "side": 1,
+      "message": "Sure, though I\u0027m still not sure what ansible is needed for since at this point we\u0027re already in the middle of an ansible-playbook run.\n\nIs it that the baremetal process is intended to also set up the host that will run kolla-ansible?",
+      "parentUuid": "7aa08908_1332475e",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 16
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a9d85d2_fd988a1d",
         "filename": "ansible/roles/baremetal/tasks/install.yml",
         "patchSetId": 1
@@ -195,6 +237,24 @@
       "writtenOn": "2016-06-21T08:44:20Z",
       "side": 1,
       "message": "why the lxc and lxd need to remove?",
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_27aa3ad5",
+        "filename": "ansible/roles/baremetal/tasks/install.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-06-21T23:28:55Z",
+      "side": 1,
+      "message": "I\u0027ve put a link to the reason below, but @sean-k-mooney perhaps it would make more sense to have a task separate from the libvirt uninstall that targets just 16.04. I\u0027m not sure.\n\n---\nhttp://docs.openstack.org/developer/kolla/quickstart.html\n---\nNote: On ubuntu 16.04, please uninstall lxd and lxc packages. (issue with cgroup mounts, mounts exponentially increasing when restarting container).",
+      "parentUuid": "5a9d85d2_fd988a1d",
       "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -271,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_984b8bb0",
+        "filename": "ansible/roles/baremetal/tasks/main.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-06-21T23:28:55Z",
+      "side": 1,
+      "message": "I think everything but the \u0027- include: \"{{ action }}.yml\"\u0027 is intended to check whether baremetal has run previously so that it does not have to be run every single time (or, as you\u0027d said, so that whatever this was based on does not have to be run every time :).\n\nWith baremetal being a separate command/action to kolla-ansible the rest shouldn\u0027t be needed.",
+      "parentUuid": "7aa08908_f384dbd3",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_6407ca1c",
         "filename": "ansible/roles/baremetal/tasks/pre-install.yml",
         "patchSetId": 1
@@ -306,6 +390,30 @@
       "side": 1,
       "message": "ok not sure i followed that entirely.\n\nwould it be better to make this conditional.\n\neither as a config option or by checking to see if the hostname matched?\n\ncan you point me to an example of what you suggest instead?",
       "parentUuid": "7aa08908_6407ca1c",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 14
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_18179b52",
+        "filename": "ansible/roles/baremetal/tasks/pre-install.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-06-21T23:28:55Z",
+      "side": 1,
+      "message": "I have run out of time at the moment and am not sure how gerrit works with Drafts. :D  I\u0027ll make another pass for this topic a little later.",
+      "parentUuid": "7aa08908_136a47ed",
       "range": {
         "startLine": 2,
         "startChar": 0,
