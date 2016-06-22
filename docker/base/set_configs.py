@@ -190,11 +190,17 @@ def copy_config(config):
     else:
         LOG.debug('No files to copy found in config')
 
-    LOG.info('Writing out command to execute')
-    LOG.debug("Command is: %s", config['command'])
-    # The value from the 'command' key will be written to '/run_command'
-    with open('/run_command', 'w+') as f:
-        f.write(config['command'])
+
+def write_run_command(config):
+    if 'command' in config:
+        cmd = config['command']
+        LOG.info('Writing out command to execute')
+        LOG.debug("Command is: %s", cmd)
+        # The value from the 'command' key will be written to '/run_command'
+        with open('/run_command', 'w+') as f:
+            f.write(cmd)
+    else:
+        LOG.debug('No command to write found in config')
 
 
 def handle_permissions(config):
@@ -230,19 +236,25 @@ def handle_permissions(config):
 def execute_config_strategy():
     config_strategy = os.environ.get("KOLLA_CONFIG_STRATEGY")
     LOG.info("Kolla config strategy set to: %s", config_strategy)
-    config = load_config()
-
     if config_strategy == "COPY_ALWAYS":
+        config = load_config()
         copy_config(config)
+        write_run_command(config)
         handle_permissions(config)
     elif config_strategy == "COPY_ONCE":
         if os.path.exists('/configured'):
             LOG.info("The config strategy prevents copying new configs")
             sys.exit(0)
         else:
+            config = load_config()
             copy_config(config)
+            write_run_command(config)
             handle_permissions(config)
             os.mknod('/configured')
+    elif config_strategy == "EXTERNALLY_MANAGED":
+        config = load_config()
+        write_run_command(config)
+        handle_permissions(config)
     else:
         LOG.error('KOLLA_CONFIG_STRATEGY is not set properly')
         sys.exit(1)
