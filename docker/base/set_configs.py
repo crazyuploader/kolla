@@ -230,9 +230,9 @@ def handle_permissions(config):
 def execute_config_strategy():
     config_strategy = os.environ.get("KOLLA_CONFIG_STRATEGY")
     LOG.info("Kolla config strategy set to: %s", config_strategy)
-    config = load_config()
 
     if config_strategy == "COPY_ALWAYS":
+        config = load_config()
         copy_config(config)
         handle_permissions(config)
     elif config_strategy == "COPY_ONCE":
@@ -240,9 +240,12 @@ def execute_config_strategy():
             LOG.info("The config strategy prevents copying new configs")
             sys.exit(0)
         else:
+            config = load_config()
             copy_config(config)
             handle_permissions(config)
             os.mknod('/configured')
+    elif config_strategy == "EXTERNALLY_MANAGED":
+        os.mknod('/configured')
     else:
         LOG.error('KOLLA_CONFIG_STRATEGY is not set properly')
         sys.exit(1)
