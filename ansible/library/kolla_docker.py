@@ -603,9 +603,13 @@ class DockerWorker(object):
     def stop_container(self):
         name = self.params.get('name')
         container = self.check_container()
-        if not container['Status'].startswith('Exited '):
-            self.changed = True
-            self.dc.stop(name)
+        if not container:
+            self.module.fail_json(
+                msg="No such container: {} to stop".format(name))
+        else:
+            if not container['Status'].startswith('Exited '):
+                self.changed = True
+                self.dc.stop(name)
 
     def restart_container(self):
         name = self.params.get('name')
