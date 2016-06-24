@@ -71,6 +71,7 @@ Make sure the ``pip`` package manager is installed before proceeding:
 
     # Ubuntu 14.04 LTS
     apt-get -y install python-pip
+    pip install -U pip
 
 
 Since Docker is required to build images as well as be present on all deployed
