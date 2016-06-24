@@ -226,6 +226,30 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_6905850f",
+        "filename": "ansible/roles/baremetal/tasks/install.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-06-24T17:36:46Z",
+      "side": 1,
+      "message": "ya there is a bit of inception here but i original wanted this playbook to be able to setup the build host too.\n\nso you would do a fresh install of an os on one node.\nrun this playbook and it would allow you to build the image \nthen you would deploy bifrost and have it install the os on the rest of your nodes then run this playbook again to prep the deployment host and then run the kolla deploy to deploy openstack on the servers.\n\ni guess at a minium ansible would have to be installed for run this playbook in the first place :)",
+      "parentUuid": "3aaa91ec_f8cf2fb1",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 16
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a9d85d2_fd988a1d",
         "filename": "ansible/roles/baremetal/tasks/install.yml",
         "patchSetId": 1
@@ -255,6 +279,24 @@
       "side": 1,
       "message": "I\u0027ve put a link to the reason below, but @sean-k-mooney perhaps it would make more sense to have a task separate from the libvirt uninstall that targets just 16.04. I\u0027m not sure.\n\n---\nhttp://docs.openstack.org/developer/kolla/quickstart.html\n---\nNote: On ubuntu 16.04, please uninstall lxd and lxc packages. (issue with cgroup mounts, mounts exponentially increasing when restarting container).",
       "parentUuid": "5a9d85d2_fd988a1d",
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_49b9a92d",
+        "filename": "ansible/roles/baremetal/tasks/install.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-06-24T17:36:46Z",
+      "side": 1,
+      "message": "this could be a separate task but even if you were on centos or another os if lxc/lxd is deployed would it not have to be removed for the same reason as on ubuntu 16.04",
+      "parentUuid": "3aaa91ec_27aa3ad5",
       "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -343,6 +385,30 @@
       "side": 1,
       "message": "I think everything but the \u0027- include: \"{{ action }}.yml\"\u0027 is intended to check whether baremetal has run previously so that it does not have to be run every single time (or, as you\u0027d said, so that whatever this was based on does not have to be run every time :).\n\nWith baremetal being a separate command/action to kolla-ansible the rest shouldn\u0027t be needed.",
       "parentUuid": "7aa08908_f384dbd3",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_89d3915f",
+        "filename": "ansible/roles/baremetal/tasks/main.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-06-24T17:36:46Z",
+      "side": 1,
+      "message": "ah that makes sense yes ill remove this then.",
+      "parentUuid": "3aaa91ec_984b8bb0",
       "range": {
         "startLine": 3,
         "startChar": 0,
