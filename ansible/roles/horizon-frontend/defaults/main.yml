@@ -1,0 +1,13 @@
+---
+project_name: "horizon-frontend"
+
+
+####################
+# Docker
+####################
+horizon_frontend_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-haproxy"
+horizon_frontend_tag: "{{ openstack_release }}"
+horizon_frontend_image_full: "{{ haproxy_image }}:{{ haproxy_tag }}"
+
+horizon_versions: ["1"] 
+horizon_version_default: "1"

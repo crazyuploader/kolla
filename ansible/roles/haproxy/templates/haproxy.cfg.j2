@@ -1,40 +1,4 @@
-{% set tls_bind_info = 'ssl crt /etc/haproxy/haproxy.pem' if kolla_enable_tls_external | bool else '' %}
-global
-  chroot /var/lib/haproxy
-  user haproxy
-  group haproxy
-  daemon
-  log /var/lib/kolla/heka/log local0
-  maxconn 4000
-  stats socket /var/lib/kolla/haproxy/haproxy.sock
-{% if kolla_enable_tls_external | bool %}
-  ssl-default-bind-ciphers DEFAULT:!MEDIUM:!3DES
-  ssl-default-bind-options no-sslv3 no-tlsv10
-  tune.ssl.default-dh-param 4096
-{% endif %}
-
-defaults
-  log global
-  mode http
-  option redispatch
-  option httplog
-  option forwardfor
-  retries 3
-  timeout http-request 10s
-  timeout queue 1m
-  timeout connect 10s
-  timeout client 1m
-  timeout server 1m
-  timeout check 10s
-
-listen stats
-   bind {{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}:{{ haproxy_stats_port }}
-   mode http
-   stats enable
-   stats uri /
-   stats refresh 15s
-   stats realm Haproxy\ Stats
-   stats auth {{ haproxy_user }}:{{ haproxy_password }}
+{% include 'haproxy-base.cfg.j2' %}
 
 {% if enable_mariadb | bool %}
 listen mariadb
