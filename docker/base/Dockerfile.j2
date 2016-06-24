@@ -162,6 +162,7 @@ RUN yum -y install \
         lvm2 \
         scsi-target-utils \
         iscsi-initiator-utils \
+        psmisc \
     && yum clean all
 
     {% endif %}
@@ -178,6 +179,7 @@ RUN yum -y install \
         lvm2 \
         scsi-target-utils \
         iscsi-initiator-utils \
+        psmisc \
     && yum clean all
 
     {% endif %}
@@ -203,6 +205,7 @@ COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
    'lvm2',
    'open-iscsi',
    'python',
+   'psmisc',
    'tgt']
 %}
 

@@ -1,0 +1,28 @@
+{% set tls_bind_info = 'ssl crt /etc/haproxy/haproxy.pem' if kolla_enable_tls_external | bool else '' %}
+{% include 'roles/haproxy/templates/haproxy-base.cfg.j2' %}
+
+{% if kolla_enable_tls_external | bool %}
+
+frontend horizon_external
+  bind 0.0.0.0:443 {{ tls_bind_info }}
+  http-request del-header X-Forwarded-Proto
+  http-request set-header X-Forwarded-Proto https if { ssl_fc }
+  default_backend horizon
+
+frontend horizon_external_redirect
+   bind 0.0.0.0:80
+   redirect scheme https code 301 if !{ ssl_fc }
+{% else %}
+frontend horizon
+  bind 0.0.0.0:80
+  default_backend horizon
+{% endif %}
+
+backend horizon
+  balance roundrobin
+  cookie HORIZVER insert indirect nocache maxlife 8h
+  {% for version in horizon_versions %}
+server horizon-{{ version }} horizon-{{ version }}:80 check cookie {{ version }} {% if version != horizon_version_default %}backup{% endif %}
+
+  {% endfor %}
+
