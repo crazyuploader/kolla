@@ -186,10 +186,9 @@ RUN yum -y install \
 {% elif base_distro in ['ubuntu', 'debian'] %}
 
 RUN if [ $(awk -F '=' '/DISTRIB_RELEASE/{print $2}' /etc/lsb-release) != "{{ supported_distro_release }}" ]; then \
-        echo "Only supported {{ supported_distro_release }} release on {{ base_distro }}"; false; fi
-
-# Customize PS1 bash shell
-RUN cat /tmp/kolla_bashrc >> /etc/bash.bashrc
+        echo "Only supported {{ supported_distro_release }} release on {{ base_distro }}"; false; fi \
+    && echo "#!/bin/sh\nexit 0" > /usr/sbin/policy-rc.d \
+    && cat /tmp/kolla_bashrc >> /etc/bash.bashrc
 
 # This will prevent questions from being asked during the install
 ENV DEBIAN_FRONTEND noninteractive
