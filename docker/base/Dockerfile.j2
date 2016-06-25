@@ -194,6 +194,9 @@ RUN cat /tmp/kolla_bashrc >> /etc/bash.bashrc
 # This will prevent questions from being asked during the install
 ENV DEBIAN_FRONTEND noninteractive
 
+# Avoid "invoke-rc.d: policy-rc.d denied execution of start."
+RUN echo "#!/bin/sh\nexit 0" > /usr/sbin/policy-rc.d
+
 COPY sources.list.{{ base_distro }} /etc/apt/sources.list
 COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
 
