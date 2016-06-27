@@ -33,6 +33,7 @@ options:
     required: True
     type: str
     choices:
+openstack_version: "2.0.2"
       - compare_image
       - create_volume
       - get_container_env
@@ -553,7 +554,10 @@ class DockerWorker(object):
 
         container = self.check_container()
         if container and self.check_container_differs():
-            self.remove_container()
+            try:
+                self.remove_container()
+            except Exception:
+                pass
             container = self.check_container()
 
         if not container:
