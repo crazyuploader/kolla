@@ -194,13 +194,14 @@ def execute_config_strategy():
 
     if config_strategy == "COPY_ALWAYS":
         copy_config(config)
+        sys.exit(0)
     elif config_strategy == "COPY_ONCE":
         if os.path.exists('/configured'):
             LOG.info("The config strategy prevents copying new configs")
-            sys.exit(0)
         else:
             copy_config(config)
             os.mknod('/configured')
+        sys.exit(0)
     else:
         LOG.error('KOLLA_CONFIG_STRATEGY is not set properly')
         sys.exit(1)
@@ -208,6 +209,13 @@ def execute_config_strategy():
 
 def execute_config_check():
     config = load_config()
+    stats = {
+        'file_not_exist_but_optional': 0,
+        'file_not_exist': 0,
+        'different_content': 0,
+        'bad_perm': 0,
+        'bad_owner': 0,
+    }
     for config_file in config.get('config_files', {}):
         source = config_file.get('source')
         dest = config_file.get('dest')
@@ -218,30 +226,39 @@ def execute_config_check():
             if optional:
                 LOG.info('Dest file does not exist, but is optional: %s',
                          dest)
-                return
+                stats['file_not_exist_but_optional'] += 1
             else:
                 LOG.error('Dest file does not exist and is: %s', dest)
-                sys.exit(1)
-        # check content
-        with open(source) as fp1, open(dest) as fp2:
-            if fp1.read() != fp2.read():
-                LOG.error('The content of source file(%s) and'
-                          ' dest file(%s) are not equal.', source, dest)
-                sys.exit(1)
-        # check perm
-        file_stat = os.stat(dest)
-        actual_perm = oct(file_stat.st_mode)[-4:]
-        if perm != actual_perm:
-            LOG.error('Dest file does not have expected perm: %s, actual: %s',
-                      perm, actual_perm)
-            sys.exit(1)
-        # check owner
-        actual_user = pwd.getpwuid(file_stat.st_uid)
-        if actual_user.pw_name != owner:
-            LOG.error('Dest file does not have expected user: %s, actual: %s ',
-                      owner, actual_user.pw_name)
-            sys.exit(1)
-    LOG.info('The config files are in the expected state')
+                stats['file_not_exist'] += 1
+        else:
+            # check content
+            with open(source) as fp1, open(dest) as fp2:
+                if fp1.read() != fp2.read():
+                    LOG.error('The content of source file(%s) and'
+                              ' dest file(%s) are not equal.', source, dest)
+                    stats['different_content'] += 1
+                # check perm
+                file_stat = os.stat(dest)
+                actual_perm = oct(file_stat.st_mode)[-4:]
+                if perm != actual_perm:
+                    LOG.error('Dest file does not have expected'
+                              ' perm: %s, actual: %s', perm, actual_perm)
+                    stats['bad_perm'] += 1
+                # check owner
+                actual_user = pwd.getpwuid(file_stat.st_uid)
+                if actual_user.pw_name != owner:
+                    LOG.error('Dest file does not have expected'
+                              ' user: %s, actual: %s',
+                              owner, actual_user.pw_name)
+                    stats['bad_owner'] += 1
+    errors = sum(stats.values())
+    if not errors:
+        LOG.info('The config files are in the expected state')
+        sys.exit(0)
+    else:
+        LOG.error('The config files are not in the'
+                  ' expected state, %s errors were found', errors)
+        sys.exit(1)
 
 
 def main():
@@ -256,8 +273,7 @@ def main():
         execute_config_check()
     else:
         execute_config_strategy()
-    return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
