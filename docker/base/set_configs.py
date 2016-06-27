@@ -27,19 +27,24 @@ LOG = logging.getLogger(__name__)
 LOG.setLevel(logging.INFO)
 
 
+class ExitingException(Exception):
+    def __init__(self, message, exit_code):
+        super(ExitingException, self).__init__(message)
+        self.exit_code = exit_code
+
+
 def validate_config(config):
     required_keys = {'source', 'dest', 'owner', 'perm'}
 
     if 'command' not in config:
-        LOG.error('Config is missing required "command" key')
-        sys.exit(1)
+        raise ExitingException('Config is missing required "command" key', 1)
 
     # Validate config sections
     for data in config.get('config_files', list()):
         # Verify required keys exist.
         if not data.viewkeys() >= required_keys:
-            LOG.error("Config is missing required keys: %s", data)
-            sys.exit(1)
+            raise ExitingException(
+                "Config is missing required keys: %s" % data, 1)
 
 
 def validate_source(data):
@@ -52,8 +57,8 @@ def validate_source(data):
             LOG.info("%s does not exist, but is not required", source)
             return False
         else:
-            LOG.error("The source to copy does not exist: %s", source)
-            sys.exit(1)
+            raise ExitingException(
+                "The source to copy does not exist: %s" % source, 1)
 
     return True
 
@@ -104,9 +109,9 @@ def set_permissions(data):
             os.chown(file_, uid, gid)
             os.chmod(file_, perm)
         except OSError as e:
-            LOG.error("Error while setting permissions for %s: %r",
-                      file_, repr(e))
-            sys.exit(1)
+            raise ExitingException(
+                "Error while setting permissions"
+                " for %s: %r" % (file_, repr(e)), 1)
 
     dest = data.get('dest')
     owner = data.get('owner')
@@ -116,8 +121,8 @@ def set_permissions(data):
     try:
         user = pwd.getpwnam(owner)
     except KeyError:
-        LOG.error("The specified user does not exist: %s", owner)
-        sys.exit(1)
+        raise ExitingException(
+            "The specified user does not exist: %s" % owner, 1)
 
     uid = user.pw_uid
     gid = user.pw_gid
@@ -143,8 +148,7 @@ def load_config():
         try:
             return json.loads(config_raw)
         except ValueError:
-            LOG.error('Invalid json for Kolla config')
-            sys.exit(1)
+            raise ExitingException('Invalid json for Kolla config', 1)
 
     def load_from_file():
         config_file = '/var/lib/kolla/config_files/config.json'
@@ -155,11 +159,11 @@ def load_config():
             try:
                 return json.load(f)
             except ValueError:
-                LOG.error("Invalid json file found at %s", config_file)
-                sys.exit(1)
+                raise ExitingException(
+                    "Invalid json file found at %s" % config_file, 1)
             except IOError as e:
-                LOG.error("Could not read file %s: %r", config_file, e)
-                sys.exit(1)
+                raise ExitingException(
+                    "Could not read file %s: %r" % (config_file, e), 1)
 
     config = load_from_env()
     if config is None:
@@ -197,17 +201,22 @@ def execute_config_strategy():
     elif config_strategy == "COPY_ONCE":
         if os.path.exists('/configured'):
             LOG.info("The config strategy prevents copying new configs")
-            sys.exit(0)
         else:
             copy_config(config)
             os.mknod('/configured')
     else:
-        LOG.error('KOLLA_CONFIG_STRATEGY is not set properly')
-        sys.exit(1)
+        raise ExitingException('KOLLA_CONFIG_STRATEGY is not set properly', 1)
 
 
 def execute_config_check():
     config = load_config()
+    stats = {
+        'file_not_exist_but_optional': 0,
+        'file_not_exist': 0,
+        'different_content': 0,
+        'bad_perm': 0,
+        'bad_owner': 0,
+    }
     for config_file in config.get('config_files', {}):
         source = config_file.get('source')
         dest = config_file.get('dest')
@@ -218,30 +227,38 @@ def execute_config_check():
             if optional:
                 LOG.info('Dest file does not exist, but is optional: %s',
                          dest)
-                return
+                stats['file_not_exist_but_optional'] += 1
             else:
                 LOG.error('Dest file does not exist and is: %s', dest)
-                sys.exit(1)
-        # check content
-        with open(source) as fp1, open(dest) as fp2:
-            if fp1.read() != fp2.read():
-                LOG.error('The content of source file(%s) and'
-                          ' dest file(%s) are not equal.', source, dest)
-                sys.exit(1)
-        # check perm
-        file_stat = os.stat(dest)
-        actual_perm = oct(file_stat.st_mode)[-4:]
-        if perm != actual_perm:
-            LOG.error('Dest file does not have expected perm: %s, actual: %s',
-                      perm, actual_perm)
-            sys.exit(1)
-        # check owner
-        actual_user = pwd.getpwuid(file_stat.st_uid)
-        if actual_user.pw_name != owner:
-            LOG.error('Dest file does not have expected user: %s, actual: %s ',
-                      owner, actual_user.pw_name)
-            sys.exit(1)
-    LOG.info('The config files are in the expected state')
+                stats['file_not_exist'] += 1
+        else:
+            # check content
+            with open(source) as fp1, open(dest) as fp2:
+                if fp1.read() != fp2.read():
+                    LOG.error('The content of source file(%s) and'
+                              ' dest file(%s) are not equal.', source, dest)
+                    stats['different_content'] += 1
+                # check perm
+                file_stat = os.stat(dest)
+                actual_perm = oct(file_stat.st_mode)[-4:]
+                if perm != actual_perm:
+                    LOG.error('Dest file does not have expected'
+                              ' perm: %s, actual: %s', perm, actual_perm)
+                    stats['bad_perm'] += 1
+                # check owner
+                actual_user = pwd.getpwuid(file_stat.st_uid)
+                if actual_user.pw_name != owner:
+                    LOG.error('Dest file does not have expected'
+                              ' user: %s, actual: %s',
+                              owner, actual_user.pw_name)
+                    stats['bad_owner'] += 1
+    errors = sum(stats.values())
+    if not errors:
+        LOG.info('The config files are in the expected state')
+    else:
+        raise ExitingException(
+            'The config files are not in the'
+            ' expected state, %s issues were found' % errors, 1)
 
 
 def main():
@@ -256,8 +273,11 @@ def main():
         execute_config_check()
     else:
         execute_config_strategy()
-    return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        main()
+    except ExitingException as e:
+        LOG.error(str(e))
+        sys.exit(e.exit_code)
