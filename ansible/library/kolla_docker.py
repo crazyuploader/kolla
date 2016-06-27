@@ -518,7 +518,10 @@ class DockerWorker(object):
 
         container = self.check_container()
         if container and self.check_container_differs():
-            self.remove_container()
+            try:
+                self.remove_container()
+            except:
+                pass
             container = self.check_container()
 
         if not container:
