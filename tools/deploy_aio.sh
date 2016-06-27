@@ -63,6 +63,7 @@ network_interface: "${PRIVATE_INTERFACE}"
 neutron_external_interface: "fake_interface"
 enable_horizon: "no"
 enable_heat: "no"
+openstack_version: "2.0.2"
 EOF
 
     mkdir /etc/kolla/config/nova
