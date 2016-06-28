@@ -3,10 +3,10 @@
 # This script expects the following to be installed:
 # curl, libguestfs-tools-c
 
-IMAGE_URL=http://archive.fedoraproject.org/pub/fedora/linux/releases/21/Cloud/Images/x86_64
-IMAGE=Fedora-Cloud-Base-20141203-21.x86_64.qcow2
+IMAGE_URL=http://archive.fedoraproject.org/pub/fedora/linux/releases/22/Cloud/x86_64/Images/
+IMAGE=Fedora-Cloud-Base-22-20150521.x86_64.qcow2
 TARGET_DIR=/var/lib/libvirt/images
-TARGET=fedora-21-x86_64
+TARGET=fedora-22-x86_64
 export LIBGUESTFS_BACKEND=direct
 
 if ! [ -f "$IMAGE" ]; then
@@ -18,9 +18,9 @@ echo "Copying $IMAGE to $TARGET"
 cp "$IMAGE" $TARGET_DIR/$TARGET
 
 
-TMPFILE=$(mktemp /tmp/kolla-ifcfg-eth1.XXXXXXXXXX)
+TMPFILE=$(mktemp /tmp/kolla-ifcfg-eth0.XXXXXXXXXX)
 cat > $TMPFILE <<EOF
-DEVICE=eth1
+DEVICE=eth0
 BOOTPROTO=none
 ONBOOT=yes
 DEFROUTE=no
@@ -29,7 +29,7 @@ EOF
 
 virt-customize \
     --add $TARGET_DIR/$TARGET \
-    --upload $TMPFILE:/etc/sysconfig/network-scripts/ifcfg-eth1
+    --upload $TMPFILE:/etc/sysconfig/network-scripts/ifcfg-eth0
 
 # SELinux relabeling requires virt-customize to have networking disabled
 # https://bugzilla.redhat.com/show_bug.cgi?id=1122907
