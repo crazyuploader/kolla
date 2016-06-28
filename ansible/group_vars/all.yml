@@ -251,6 +251,12 @@ cinder_iscsi_protocol: "{{ 'iscsi' if enable_iscsi | bool else '' }}"
 ###################
 # Ceph options
 ###################
+# This is a list of block devices on each node to be used as backing disks for
+# Ceph. This is offered as an alternative to the GPT labeling method which can
+# be unreliable on some setups with older versions of udev.
+# Format is a list of devices on each node, comma separate e.g. "/dev/sdb,/dev/sdc"
+ceph_disks: ""
+
 # Ceph can be setup with a caching to improve performance. To use the cache you
 # must provide separate disks than those for the OSDs
 ceph_enable_cache: "no"
