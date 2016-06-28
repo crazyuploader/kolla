@@ -1,0 +1,43 @@
+---
+- name: Fetching UUIDs for ceph_disks
+  command: blkid -s UUID -o value "{{ item }}1"
+  register: disk_blkid
+  changed_when: False
+  with_items: "{{ ceph_disks.split(',') }}"
+
+- name: Mounting Ceph OSD volumes
+  mount:
+    src: "UUID={{ item.stdout }}"
+    fstype: "{{ ceph_osd_filesystem }}"
+    state: mounted
+    name: "/var/lib/ceph/osd/{{ item.stdout }}"
+    opts: "{{ ceph_osd_mount_options }}"
+  with_items: "{{ disk_blkid.results }}"
+
+- name: Gathering OSD IDs
+  command: "cat /var/lib/ceph/osd/{{ item.stdout }}/whoami "
+  register: id
+  changed_when: False
+  failed_when: id.rc != 0
+  with_items: "{{ disk_blkid.results }}"
+
+- name: Starting ceph-osd container using ceph_disks
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    environment:
+      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      OSD_ID: "{{ item.0.stdout }}"
+      JOURNAL_PARTITION: "{{ item.2 }}2"
+    image: "{{ ceph_osd_image_full }}"
+    name: "ceph_osd_{{ item.0.stdout }}"
+    pid_mode: "host"
+    privileged: True
+    volumes:
+      - "{{ node_config_directory }}/ceph-osd/:{{ container_config_directory }}/:ro"
+      - "/dev/:/dev/"
+      - "/var/lib/ceph/osd/{{ item.1.stdout }}/:/var/lib/ceph/osd/ceph-{{ item.0.stdout }}"
+  with_together:
+    - "{{ id.results }}"
+    - "{{ disk_blkid.results }}"
+    - "{{ ceph_disks.split(',') }}"
