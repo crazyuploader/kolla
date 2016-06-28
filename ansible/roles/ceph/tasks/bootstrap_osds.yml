@@ -6,10 +6,12 @@
   register: osd_lookup
   changed_when: "{{ osd_lookup.stdout.find('localhost | SUCCESS => ') != -1 and (osd_lookup.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed }}"
   failed_when: osd_lookup.stdout.split()[2] != 'SUCCESS'
+  when: "{{ ceph_disks | length == 0 }}"
 
 - name: Reading data from variable
   set_fact:
     osds_bootstrap: "{{ (osd_lookup.stdout.split('localhost | SUCCESS => ')[1]|from_json).disks|from_json }}"
+  when: "{{ ceph_disks | length == 0 }}"
 
 - name: Looking up disks to bootstrap for Ceph
   command: docker exec -t kolla_toolbox /usr/bin/ansible localhost
@@ -18,10 +20,24 @@
   register: osd_cache_lookup
   changed_when: "{{ osd_cache_lookup.stdout.find('localhost | SUCCESS => ') != -1 and (osd_cache_lookup.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed }}"
   failed_when: osd_cache_lookup.stdout.split()[2] != 'SUCCESS'
+  when: "{{ ceph_disks | length == 0 }}"
 
 - name: Reading data from variable
   set_fact:
     osds_cache_bootstrap: "{{ (osd_cache_lookup.stdout.split('localhost | SUCCESS => ')[1]|from_json).disks|from_json }}"
+  when: "{{ ceph_disks | length == 0 }}"
+
+- name: Fetching UUIDs for ceph_disks
+  command: blkid -s UUID -o value "{{ item }}1"
+  changed_when: False
+  register: disk_blkid
+  with_items: "{{ ceph_disks.split(',') }}"
+
+- name: Checking for already bootstrapped disks
+  stat: "path=/var/lib/ceph/osd/{{ item.stdout }}/whoami"
+  register: st
+  with_items: "{{ disk_blkid.results }}"
+  when: "{{ ceph_disks | length > 0 }}"
 
 - name: Bootstrapping Ceph OSDs
   kolla_docker:
@@ -53,6 +69,41 @@
       - "/dev/:/dev/"
       - "kolla_logs:/var/log/kolla/"
   with_indexed_items: "{{ osds_bootstrap|default([]) }}"
+  when: "{{ ceph_disks | length == 0 }}"
+
+- name: Bootstrapping Ceph OSDs using ceph_disks
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    detach: False
+    environment:
+      KOLLA_BOOTSTRAP: "True"
+      KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      OSD_DEV: "{{ item.1 }}"
+      OSD_PARTITION: "{{ item.1 }}1"
+      OSD_PARTITION_NUM: "1"
+      JOURNAL_DEV: "{{ item.1 }}"
+      JOURNAL_PARTITION: "{{ item.1 }}2"
+      JOURNAL_PARTITION_NUM: "2"
+      USE_EXTERNAL_JOURNAL: "False"
+      OSD_FILESYSTEM: "{{ ceph_osd_filesystem }}"
+      OSD_INITIAL_WEIGHT: "{{ osd_initial_weight }}"
+      HOSTNAME: "{{ hostvars[inventory_hostname]['ansible_' + storage_interface]['ipv4']['address'] }}"
+    image: "{{ ceph_osd_image_full }}"
+    labels:
+      BOOTSTRAP:
+    name: "bootstrap_osd_{{ item.1.split('/')[2] }}"
+    privileged: True
+    restart_policy: "never"
+    volumes:
+      - "{{ node_config_directory }}/ceph-osd/:{{ container_config_directory }}/:ro"
+      - "/etc/localtime:/etc/localtime:ro"
+      - "/dev/:/dev/"
+      - "kolla_logs:/var/log/kolla/"
+  with_together:
+    - "{{ st.results }}"
+    - "{{ ceph_disks.split(',') }}"
+  when: "{{ item.0.stat.exists == False and ceph_disks | length > 0 }}"
 
 - name: Bootstrapping Ceph Cache OSDs
   kolla_docker:
