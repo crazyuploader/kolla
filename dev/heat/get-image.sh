@@ -3,10 +3,10 @@
 # This script expects the following to be installed:
 # curl, libguestfs-tools-c
 
-IMAGE_URL=http://archive.fedoraproject.org/pub/fedora/linux/releases/21/Cloud/Images/x86_64
-IMAGE=Fedora-Cloud-Base-20141203-21.x86_64.qcow2
+IMAGE_URL=http://archive.fedoraproject.org/pub/fedora/linux/releases/22/Cloud/x86_64/Images/
+IMAGE=Fedora-Cloud-Base-22-20150521.x86_64.qcow2
 TARGET_DIR=/var/lib/libvirt/images
-TARGET=fedora-21-x86_64
+TARGET=fedora-22-x86_64
 export LIBGUESTFS_BACKEND=direct
 
 if ! [ -f "$IMAGE" ]; then
