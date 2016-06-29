@@ -89,6 +89,40 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_0bb7d93a",
+        "filename": "ansible/roles/common/tasks/start.yml",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2016-06-29T13:22:03Z",
+      "side": 1,
+      "message": "Yeah, that was my comment to put it in playbook. I don\u0027t think it\u0027s good idea to use hostvars/logic in all.yml. I\u0027d rather put logic in playbook",
+      "revId": "a5efedecb93cc8f7f30146d182f014164d9b67f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_abade5ea",
+        "filename": "ansible/roles/mariadb/templates/galera.cnf.j2",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 10787
+      },
+      "writtenOn": "2016-06-29T13:22:03Z",
+      "side": 1,
+      "message": "Soo...this is hacky as hell. We disable galera if bind address is 0.0.0.0...I\u0027d rather have variable that will define k8s or not k8s....also k8s has it\u0027s own repo for a reason, we shouldn\u0027t mix these two. If we split ansible out of main repo to kolla-ansible, this will remove requirement on kolla-ansible whatsoever in kolla-k8s. We shouldn\u0027t inject this dependency",
+      "revId": "a5efedecb93cc8f7f30146d182f014164d9b67f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_6f31660b",
         "filename": "etc/kolla/globals.yml",
         "patchSetId": 8
