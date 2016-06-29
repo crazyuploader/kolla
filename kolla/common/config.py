@@ -15,6 +15,8 @@ import itertools
 from oslo_config import cfg
 from oslo_config import types
 
+from six.moves import urllib as safe_urllib
+
 from kolla.version import version_info as version
 
 
@@ -161,116 +163,76 @@ _BASE_OPTS = [
 ]
 
 
+def _make_url_for_source(project, github=False, branch='master'):
+    if not branch:
+        branch = 'master'
+    branch = safe_urllib.parse.quote_plus(branch)
+    project = safe_urllib.parse.quote_plus(project)
+    if github:
+        return 'https://github.com/openstack/%s/tarball/%s' % (project,
+                                                               branch)
+    else:
+        return 'http://tarballs.openstack.org/%s/%s-%s.tar.gz' % (project,
+                                                                  project,
+                                                                  branch)
+
+
 SOURCES = {
     'openstack-base': {
         'type': 'url',
-        'location': ('https://github.com/openstack/requirements/tarball/'
-                     'master')},
-    'aodh-base': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/aodh/'
-                     'aodh-master.tar.gz')},
-    'ceilometer-base': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/ceilometer/'
-                     'ceilometer-master.tar.gz')},
-    'cinder-base': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/cinder/'
-                     'cinder-master.tar.gz')},
-    'designate-base': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/designate/'
-                     'designate-master.tar.gz')},
-    'glance-base': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/glance/'
-                     'glance-master.tar.gz')},
-    'gnocchi-base': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/gnocchi/'
-                     'gnocchi-master.tar.gz')},
-    'heat-base': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/heat/'
-                     'heat-master.tar.gz')},
-    'horizon': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/horizon/'
-                     'horizon-master.tar.gz')},
-    'ironic-base': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/ironic/'
-                     'ironic-master.tar.gz')},
-    'keystone': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/keystone/'
-                     'keystone-master.tar.gz')},
-    'kuryr': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/kuryr/'
-                     'kuryr-master.tar.gz')},
-    'magnum-base': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/magnum/'
-                     'magnum-master.tar.gz')},
-    'manila-base': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/manila/'
-                     'manila-master.tar.gz')},
-    'mistral-base': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/mistral/'
-                     'mistral-master.tar.gz')},
-    'murano-base': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/murano/'
-                     'murano-master.tar.gz')},
-    'neutron-base': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/neutron/'
-                     'neutron-master.tar.gz')},
+        'location': _make_url_for_source('requirements', github=True),
+    },
+    'aodh-base': {},
+    'ceilometer-base': {},
+    'cinder-base': {},
+    'designate-base': {},
+    'glance-base': {},
+    'gnocchi-base': {},
+    'heat-base': {},
+    'horizon': {},
+    'ironic-base': {},
+    'keystone': {},
+    'kuryr': {},
+    'magnum-base': {},
+    'manila-base': {},
+    'mistral-base': {},
+    'murano-base': {},
+    'neutron-base': {},
     'neutron-lbaas-agent': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/neutron-lbaas/'
-                     'neutron-lbaas-master.tar.gz')},
-    'nova-base': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/nova/'
-                     'nova-master.tar.gz')},
+                     'neutron-lbaas-master.tar.gz')
+    },
+    'nova-base': {},
     'nova-spicehtml5proxy': {
         'type': 'url',
         'location': ('http://github.com/SPICE/spice-html5/tarball/'
-                     'spice-html5-0.1.6')},
+                     'spice-html5-0.1.6')
+    },
     'nova-novncproxy': {
         'type': 'url',
         'location': ('http://github.com/kanaka/noVNC/tarball/'
-                     'v0.5.1')},
-    'rally': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/rally/'
-                     'rally-master.tar.gz')},
-    'sahara-base': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/sahara/'
-                     'sahara-master.tar.gz')},
-    'swift-base': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/swift/'
-                     'swift-master.tar.gz')},
-    'tempest': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/tempest/'
-                     'tempest-master.tar.gz')},
-    'trove-base': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/trove/'
-                     'trove-master.tar.gz')},
-    'zaqar': {
-        'type': 'url',
-        'location': ('http://tarballs.openstack.org/zaqar/'
-                     'zaqar-master.tar.gz')}
+                     'v0.5.1'),
+    },
+    'rally': {},
+    'sahara-base': {},
+    'swift-base': {},
+    'tempest': {},
+    'trove-base': {},
+    'zaqar': {},
 }
+
+# Dynamically compute the sources without locations and types...
+for name, source in SOURCES.items():
+    if 'type' not in source:
+        source['type'] = 'url'
+        if name.endswith('-base'):
+            name = name[0:-len('-base')]
+        source['location'] = _make_url_for_source(name)
+    del name
+    del source
+
+print SOURCES
 
 
 def get_source_opts(type_=None, location=None, reference=None):
