@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_92d4b5bd",
+        "filename": "ansible/roles/common/tasks/config.yml",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 22143
+      },
+      "writtenOn": "2016-06-29T02:34:38Z",
+      "side": 1,
+      "message": "Jeffrey,\n\nI acknowledge these 3 lines are redundant.  They follow a pattern that is very, very redundant... between the common role and mariadb role for example.  Look at \"Ensuring config directories exist\"... it is redundant with an equivalent task in mariadb.  There\u0027s way more like it in every role.\n\nIt\u0027d be great to remove the redundancy.  I\u0027m pretty new to Ansible so I don\u0027t want to make any structural changes.  We just need to get this patch through, even though these 3 lines are redundant.  However, to be practical there are a series of patches in both kolla and kolla-kube that are held up on this.\n\nI can promise a follow-on patch to fix these 3 lines.\n\n-dave",
+      "parentUuid": "3aaa91ec_af3b4eea",
+      "revId": "a5efedecb93cc8f7f30146d182f014164d9b67f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_4f346afa",
         "filename": "ansible/roles/common/tasks/start.yml",
         "patchSetId": 8
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_9238353f",
+        "filename": "ansible/roles/common/tasks/start.yml",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 22143
+      },
+      "writtenOn": "2016-06-29T02:34:38Z",
+      "side": 1,
+      "message": "Jeffrey,\n\nGiven some of the other comments, I don\u0027t think I should move it into group_vars/all.yaml.\n\n-dave",
+      "parentUuid": "3aaa91ec_4f346afa",
+      "revId": "a5efedecb93cc8f7f30146d182f014164d9b67f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_6f31660b",
         "filename": "etc/kolla/globals.yml",
         "patchSetId": 8
@@ -47,6 +83,24 @@
       "writtenOn": "2016-06-29T01:57:59Z",
       "side": 1,
       "message": "normally, we use the value as default. remove # char should be the same.",
+      "revId": "a5efedecb93cc8f7f30146d182f014164d9b67f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_d2cc7d63",
+        "filename": "etc/kolla/globals.yml",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 22143
+      },
+      "writtenOn": "2016-06-29T02:34:38Z",
+      "side": 1,
+      "message": "Jeffrey,\n\nI think if we set this by default it will mess things up for Kolla.  On the other hand it\u0027d be great for Kolla-kubernetes!  Kolla should never bind to 0.0.0.0... I believe.\n\n-dave",
+      "parentUuid": "3aaa91ec_6f31660b",
       "revId": "a5efedecb93cc8f7f30146d182f014164d9b67f3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
