@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_7e0592c0",
+        "filename": "ansible/roles/common/tasks/config.yml",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-06-29T04:51:39Z",
+      "side": 1,
+      "message": "this is the foundation PS to add this feature. Why not try to fix the redundant\nin this PS?",
+      "revId": "a5efedecb93cc8f7f30146d182f014164d9b67f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_4f346afa",
         "filename": "ansible/roles/common/tasks/start.yml",
         "patchSetId": 8
@@ -101,6 +118,23 @@
       "side": 1,
       "message": "Jeffrey,\n\nI think if we set this by default it will mess things up for Kolla.  On the other hand it\u0027d be great for Kolla-kubernetes!  Kolla should never bind to 0.0.0.0... I believe.\n\n-dave",
       "parentUuid": "3aaa91ec_6f31660b",
+      "revId": "a5efedecb93cc8f7f30146d182f014164d9b67f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_1e68ce86",
+        "filename": "etc/kolla/globals.yml",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-06-29T04:51:39Z",
+      "side": 1,
+      "message": "that\u0027s why i want to put the api_interface_address assign from the common role to here.\n\nideally, using follow pattern can sovle all the issue:\n\n\n# api_interface_address: \"{{ hostvars[inventory_hostname][\u0027ansible_\u0027 + api_interface][\u0027ipv4\u0027][\u0027address\u0027] }}\"",
       "revId": "a5efedecb93cc8f7f30146d182f014164d9b67f3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
