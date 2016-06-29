@@ -219,3 +219,19 @@
       - "kolla_logs:/var/log/kolla/"
   when:
     - inventory_hostname in groups['neutron-metadata-agent']
+
+- name: Starting neutron-vpnaas-agent container
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    image: "{{ neutron_vpnaas_agent_image_full }}"
+    name: "neutron_vpnaas_agent"
+    privileged: True
+    volumes:
+      - "{{ node_config_directory }}/neutron-vpnaas-agent/:{{ container_config_directory }}/:ro"
+      - "/run:/run"
+      - "/run/netns/:/run/netns/:shared"
+      - "kolla_logs:/var/log/kolla/"
+  when:
+    - enable_neutron_vpnaas | bool
+    - inventory_hostname in groups['neutron-vpnaas-agent']
