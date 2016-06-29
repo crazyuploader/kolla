@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_ed425a3d",
+        "filename": "specs/universal-containers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 6786
+      },
+      "writtenOn": "2016-06-29T15:40:54Z",
+      "side": 1,
+      "message": "From my point of view it\u0027s now mixed together with Ansible deployer - it\u0027s not bad or good, but it makes containers not deployment tool agnostic and it\u0027ll always require to develop both deployer and containers together.",
+      "parentUuid": "5a9d85d2_0a40e155",
+      "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a9d85d2_f35a7a82",
         "filename": "specs/universal-containers.rst",
         "patchSetId": 1
@@ -229,6 +247,24 @@
       "side": 1,
       "message": "IMO they are already separate.",
       "parentUuid": "5a9d85d2_4a22e9ba",
+      "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_2db7423b",
+        "filename": "specs/universal-containers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 6786
+      },
+      "writtenOn": "2016-06-29T15:40:54Z",
+      "side": 1,
+      "message": "From my point of view - no. They are in a single repository. Bootstraping implemented using Ansible.",
+      "parentUuid": "3aaa91ec_82b1ee03",
       "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -353,6 +389,23 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_4d0baed6",
+        "filename": "specs/universal-containers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 6786
+      },
+      "writtenOn": "2016-06-29T15:40:54Z",
+      "side": 1,
+      "message": "I think it could be moved to the separated spec as it seems to be the most arguable thing.",
+      "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_427a66f2",
         "filename": "specs/universal-containers.rst",
         "patchSetId": 1
@@ -370,6 +423,24 @@
         "endLine": 77,
         "endChar": 32
       },
+      "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_adf052fe",
+        "filename": "specs/universal-containers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 6786
+      },
+      "writtenOn": "2016-06-29T15:40:54Z",
+      "side": 1,
+      "message": "Thx, will fix in new patch set after some more discussion in comments. I just don\u0027t want to upload new patch set right now to avoid resetting comments.",
+      "parentUuid": "3aaa91ec_427a66f2",
       "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -518,6 +589,24 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_ad3e9288",
+        "filename": "specs/universal-containers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 6786
+      },
+      "writtenOn": "2016-06-29T15:40:54Z",
+      "side": 1,
+      "message": "Yeah, I agree that it should be moved to separated spec as it\u0027s one of the most arguable things.",
+      "parentUuid": "7aa08908_d4611b13",
+      "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_e839e1f3",
         "filename": "specs/universal-containers.rst",
         "patchSetId": 1
@@ -630,6 +719,24 @@
       "side": 1,
       "message": "This needs clarification/rewording...\n\nThe workflow belongs outside of the containers, to be driven by the deployment tools. The containers themselves or parallel containers should contain the binaries/scripts required by the workflow that are software specific though. For example, for ceph, the ceph binary from the container should be used to manage the ceph cluster, otherwise there is a risk of the ceph in the container and ceph on the host being different/incompatible.\n\nso, for example, puppet could call something like:\ndocker run -it --rm kolla-ceph-image ceph auth add client.john mon \u0027allow r\u0027 osd \u0027allow rw pool\u003dliverpool\u0027\n\nif it needed a ceph user created.",
       "parentUuid": "7aa08908_8420ddf9",
+      "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_0dbfe6aa",
+        "filename": "specs/universal-containers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 6786
+      },
+      "writtenOn": "2016-06-29T15:40:54Z",
+      "side": 1,
+      "message": "Kevin, I agree that all needed CLI, clients, tools, etc. should be in the docker containers to be used by command like you specified. Seems like I\u0027ve missed this part and this section sounds not clear.",
+      "parentUuid": "7aa08908_9ba02944",
       "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -797,6 +904,24 @@
       "writtenOn": "2016-06-16T20:03:08Z",
       "side": 1,
       "message": "securite -\u003e security",
+      "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_8d8596d0",
+        "filename": "specs/universal-containers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 6786
+      },
+      "writtenOn": "2016-06-29T15:40:54Z",
+      "side": 1,
+      "message": "Thx, I\u0027ll fix it in the new PS, I\u0027m just not doing it now to avoid resetting discussion in comments.",
+      "parentUuid": "7aa08908_ff67c74e",
       "revId": "33d4112ff11dfe00cdeeae5eaec75a89588a049a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
