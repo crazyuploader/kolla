@@ -10,7 +10,7 @@ pid=host, and --privileged features in docker.  Since then, it has developed
 these features [1].
 
 The objective is to manage the lifecycle of containerized OpenStack services by
-using Kubernetes container managment tools in order to obtain the self-healing
+using Kubernetes container management tools in order to obtain the self-healing
 and upgrade capabilities inherent in Kubernetes.
 
 Problem description
