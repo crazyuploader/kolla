@@ -65,13 +65,16 @@ class BuildTest(object):
 
 
 class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
-    excluded_images = ["kuryr",
-                       "neutron-networking-sfc-agent",
-                       "senlin-base",
-                       "vmtp",
-                       "watcher-base",
-                       "congress-base",
-                       "bifrost-base"]
+    excluded_images = [
+        "bifrost-base",
+        "congress-base",
+        "kuryr",
+        "neutron-networking-sfc-agent",
+        "neutron-vpnaas-agent",
+        "senlin-base",
+        "vmtp",
+        "watcher-base"
+    ]
 
     def setUp(self):
         super(BuildTestCentosBinary, self).setUp()
@@ -90,14 +93,14 @@ class BuildTestCentosSource(BuildTest, base.BaseTestCase):
 
 
 class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
-    excluded_images = ["kuryr",
-                       "neutron-networking-sfc-agent",
-                       "senlin-base",
-                       "vmtp",
-                       "zaqar",
-                       "watcher-base",
-                       "congress-base",
-                       "bifrost-base"]
+    excluded_images = [
+        "bifrost-base",
+        "congress-base",
+        "neutron-networking-sfc-agent",
+        "neutron-vpnaas-agent",
+        "vmtp",
+        "zaqar"
+    ]
 
     def setUp(self):
         super(BuildTestUbuntuBinary, self).setUp()
@@ -115,13 +118,16 @@ class BuildTestUbuntuSource(BuildTest, base.BaseTestCase):
 
 
 class BuildTestOracleLinuxBinary(BuildTest, base.BaseTestCase):
-    excluded_images = ["kuryr",
-                       "neutron-networking-sfc-agent",
-                       "senlin-base",
-                       "vmtp",
-                       "watcher-base",
-                       "congress-base",
-                       "bifrost-base"]
+    excluded_images = [
+        "bifrost-base",
+        "congress-base",
+        "kuryr",
+        "neutron-networking-sfc-agent",
+        "neutron-vpnaas-agent",
+        "senlin-base",
+        "vmtp",
+        "watcher-base"
+    ]
 
     def setUp(self):
         super(BuildTestOracleLinuxBinary, self).setUp()
