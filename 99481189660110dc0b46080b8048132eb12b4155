@@ -136,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_8cb887c9",
+        "filename": "docker/bifrost/bifrost-base/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-01T13:13:02Z",
+      "side": 1,
+      "message": "yep you are right.\nwhen i remove the install of nano this line will be empthy so i will just remove this branch of the if entirly.",
+      "parentUuid": "3aaa91ec_ac43df40",
+      "revId": "99481189660110dc0b46080b8048132eb12b4155",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_dbf54d51",
         "filename": "docker/bifrost/bifrost-base/Dockerfile.j2",
         "patchSetId": 2
@@ -200,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_4c9a1f70",
+        "filename": "docker/bifrost/bifrost-base/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-01T13:13:02Z",
+      "side": 1,
+      "message": "my sql is installed by the bifrost playbook but only on ubuntu\n\nmariadb is used by default on redhat based distros.\n\nas for the semicolon i know what the difference is between \u0026\u0026 and ; is in bash in terms of conditional execution what i don\u0027t understand is why it would better to use a \u0026\u0026 vs ; when you have a line continuation whcih is why Eduardo Gonxalez originally suggest the change.\n\nthe reason i am not useing \u0026\u0026 currently is that if bifrost every change the default on deabian based distros to use mariadb i dont want this code to fail hence why i am using ;\n\n\ni should however move the autoclean  and autoremove to the end so it removes the deb packages for mariadb also.",
+      "parentUuid": "3aaa91ec_8c3ee3b5",
+      "revId": "99481189660110dc0b46080b8048132eb12b4155",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_fb4c89c9",
         "filename": "docker/bifrost/bifrost-base/Dockerfile.j2",
         "patchSetId": 2
@@ -234,6 +270,24 @@
       "writtenOn": "2016-07-01T02:19:26Z",
       "side": 1,
       "message": "the kolla_bifrost_extend_start is empty, no need add this.",
+      "revId": "99481189660110dc0b46080b8048132eb12b4155",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_8cc9a728",
+        "filename": "docker/bifrost/bifrost-base/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-01T13:13:02Z",
+      "side": 1,
+      "message": "originally i was going to use this to do some bootstrapping but since i am starting /sbin/init this is not need so yes ill remove. thanks",
+      "parentUuid": "3aaa91ec_ec496761",
       "revId": "99481189660110dc0b46080b8048132eb12b4155",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
