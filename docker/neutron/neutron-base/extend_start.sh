@@ -7,4 +7,7 @@ if [[ $(stat -c %a /var/log/kolla/neutron) != "755" ]]; then
     chmod 755 /var/log/kolla/neutron
 fi
 
+ls -alh /etc/sudoers.d/
+cat /etc/sudoers.d/*
+
 source /usr/local/bin/kolla_neutron_extend_start
