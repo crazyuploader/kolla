@@ -44,6 +44,7 @@ function check_failure {
     for failed in ${failed_containers}; do
         docker logs --tail all ${failed}
     done
+    docker logs neutron_openvswitch_agent
 
     copy_logs
 }
@@ -55,6 +56,7 @@ function write_configs {
     PRIVATE_INTERFACE=$(ip -4 --oneline address | awk -v pattern=${PRIVATE_ADDRESS} '$0 ~ pattern {print $2}')
     cat << EOF > /etc/kolla/globals.yml
 ---
+openstack_logging_debug: "True"
 kolla_base_distro: "${KOLLA_BASE}"
 kolla_install_type: "${KOLLA_TYPE}"
 kolla_internal_vip_address: "169.254.169.10"
