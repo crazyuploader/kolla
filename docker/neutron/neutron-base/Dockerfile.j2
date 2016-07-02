@@ -59,10 +59,10 @@ RUN ln -s neutron-base-source/* neutron \
     && mv /etc/neutron/neutron/ /etc/neutron/plugins/ \
     && chown -R neutron: /etc/neutron /usr/share/neutron /var/lib/neutron /home/neutron \
     && sed -i 's|^exec_dirs.*|exec_dirs=/var/lib/kolla/venv/bin,/sbin,/usr/sbin,/bin,/usr/bin,/usr/local/bin,/usr/local/sbin|g' /etc/neutron/rootwrap.conf
+COPY neutron_sudoers /etc/sudoers.d/neutron_sudoers
 
 {% endif %}
 
-COPY neutron_sudoers /etc/sudoers.d/neutron_sudoers
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
 RUN usermod -a -G kolla neutron \
