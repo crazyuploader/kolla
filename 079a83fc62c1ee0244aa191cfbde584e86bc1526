@@ -22,6 +22,30 @@
       "revId": "079a83fc62c1ee0244aa191cfbde584e86bc1526",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_460f5c2e",
+        "filename": "docker/bifrost/bifrost-base/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-04T18:37:55Z",
+      "side": 1,
+      "message": "hi yes i was going to submit a patch to do something similar separately. i had been meaning to ask why mysql was used on ubuntu/debian instead of mariadb which is used on redhat et al.\n\ni did not want to make this depend on that patch to bifrost.\n\nthe reason i made this change by the way is i could not start the mysql server inside the container and i could not find any error in any log.\n\nusing maria db instead worked without any issues.\n\nthe if on line 21-26 would still be required if this change was made to bifrost unless we also modified bifrost to run autoremove/clean/yum clean all  or the downloaded binaries would be stored i the docker layer.",
+      "parentUuid": "3aaa91ec_5d23dcbe",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 86
+      },
+      "revId": "079a83fc62c1ee0244aa191cfbde584e86bc1526",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
