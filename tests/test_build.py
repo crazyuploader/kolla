@@ -67,7 +67,8 @@ class BuildTest(object):
 
 
 class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
-    excluded_images = ["kuryr"]
+    excluded_images = ["kuryr", "watcher-base", "watcher-api",
+                       "watcher-engine"]
 
     def setUp(self):
         super(BuildTestCentosBinary, self).setUp()
