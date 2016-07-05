@@ -32,6 +32,8 @@
       KOLLA_BOOTSTRAP:
       KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
       OSD_DEV: "{{ item.1.device }}"
+      OSD_DEV_NUM_PARTITIONS: "{{ ansible_devices[item.1.device.split('/')[2]].partitions|count }}"
+      OSD_FORCE_PARTITION: "{{ ceph_osd_wipe_disk }}"
       OSD_PARTITION: "{{ item.1.partition }}"
       OSD_PARTITION_NUM: "{{ item.1.partition_num }}"
       JOURNAL_DEV: "{{ item.1.journal_device }}"
@@ -64,6 +66,8 @@
       KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
       CEPH_CACHE:
       OSD_DEV: "{{ item.1.device }}"
+      OSD_DEV_NUM_PARTITIONS: "{{ ansible_devices[item.1.device.split('/')[2]].partitions|count }}"
+      OSD_FORCE_PARTITION: "{{ ceph_osd_wipe_disk }}"
       OSD_PARTITION: "{{ item.1.partition }}"
       OSD_PARTITION_NUM: "{{ item.1.partition_num }}"
       JOURNAL_DEV: "{{ item.1.journal_device }}"
