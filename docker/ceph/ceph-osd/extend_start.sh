@@ -18,13 +18,27 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     ceph quorum_status
 
     if [[ "${USE_EXTERNAL_JOURNAL}" == "False" ]]; then
+        if [[ "${OSD_DEV_NUM_PARTITIONS}" > "1" \
+                && "${OSD_FORCE_PARTITION}" != "yes-i-really-really-mean-it" ]]; then
+            cat << EOF
+STOP: ${OSD_DEV} is marked to be wiped and partitioned for Ceph data and a co-located journal, but
+appears to contain other existing partitions (>1).
+
+If you are sure you want this disk to be *wiped* for use with Ceph, set
+
+  OSD_FORCE_PARTITION=yes-i-really-really-mean-it
+
+or consult the documentation for more info.
+EOF
+            exit 1
+        fi
+
         # Formatting disk for ceph
         sgdisk --zap-all -- "${OSD_DEV}"
         sgdisk --new=2:1M:5G -- "${JOURNAL_DEV}"
         sgdisk --largest-new=1 -- "${OSD_DEV}"
         # NOTE(SamYaple): This command may throw errors that we can safely ignore
         partprobe || true
-
     fi
 
     OSD_ID=$(ceph osd create)
