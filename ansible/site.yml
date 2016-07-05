@@ -238,3 +238,14 @@
     - { role: ceilometer,
         tags: ceilometer,
         when: enable_ceilometer | bool }
+
+- hosts:
+    - watcher-api
+    - watcher-engine
+    - watcher-applier
+    - rabbitmq
+    - memcached
+  roles:
+    - { role: watcher,
+        tags: watcher,
+        when: enable_watcher | bool }
