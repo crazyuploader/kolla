@@ -18,8 +18,8 @@
     name: "ceph_mon_config"
   register: ceph_mon_config_volume
 
-- name: Writing hostname of host with existing cluster files to temp file
-  local_action: copy content={{ ansible_hostname }} dest=/tmp/kolla_ceph_cluster mode=0600
+- name: Writing address of host with existing cluster files to temp file
+  local_action: copy content="{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}" dest=/tmp/kolla_ceph_cluster mode=0600
   changed_when: False
   always_run: True
   when: not ceph_mon_config_volume.changed
