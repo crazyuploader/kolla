@@ -99,8 +99,10 @@ control
 [ceilometer:children]
 control
 
-# Tempest
 [tempest:children]
+control
+
+[watcher:children]
 control
 
 # Additional control implemented here. These groups allow you to control which
@@ -264,3 +266,13 @@ compute
 # Multipathd
 [multipathd:children]
 compute
+
+# Watcher
+[watcher-api:children]
+watcher
+
+[watcher-engine:children]
+watcher
+
+[watcher-applier:children]
+watcher
