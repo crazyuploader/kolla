@@ -98,6 +98,8 @@ between nova-compute process and the server hosting LVG.
 In order to use iSCSI as a Cinder's backend, these two parameters must be
 specified in ``globals.yml``. ::
 
+    enable_iscsi: "yes"
+
     cinder_iscsi_ip_address: "X.X.X.X"
     cinder_volume_group: << lvg_name >>
 
