@@ -25,14 +25,55 @@ function copy_logs {
     chmod -R 777 /tmp/logs/kolla /tmp/logs/kolla_configs /tmp/logs/system_logs
 }
 
+function wait_services {
+    readonly WAIT_TIMEOUT=120
+
+    services=( nova-consoleauth nova-scheduler nova-conductor nova-compute )
+    for service in ${services[@]}; do
+        x=0
+        while [[ "$x" -lt "${WAIT_TIMEOUT}" ]]; do
+            openstack compute service list -c State -f value --service ${service} | grep up &>/dev/null
+            if [[ $? == 0 ]]; then
+                echo Service ${service} is up.
+                break
+            fi
+            x=$((x+1))
+            sleep 1
+        done
+        if [[ "$x" -ge ${WAIT_TIMEOUT} ]]; then
+            echo Service ${service} is down or nonexistent.
+            openstack compute service list
+            false
+        fi
+    done
+
+    neutron_agents=( neutron-l3-agent neutron-dhcp-agent neutron-metadata-agent neutron-openvswitch-agent )
+    for agent in ${neutron_agents[@]}; do
+        x=0
+        while [[ "$x" -lt "${WAIT_TIMEOUT}" ]]; do
+            neutron  agent-list -f value -c binary -c alive | grep ${agent} | grep ":-)" &>/dev/null
+            if [[ $? == 0 ]]; then
+                echo Service ${agent} is up.
+                break
+            fi
+            x=$((x+1))
+            sleep 1
+        done
+        if [[ "$x" -ge ${WAIT_TIMEOUT} ]]; then
+            echo Service ${agent} is down or nonexistent.
+            neutron agent-list
+            false
+        fi
+    done
+}
+
 function sanity_check {
-    # Wait for service ready
-    sleep 15
     source /etc/kolla/admin-openrc.sh
     # TODO(Jeffrey4l): Restart the memcached container to cleanup all cache.
     # Remove this after this bug is fixed
     # https://bugs.launchpad.net/oslo.cache/+bug/1590779
     docker restart memcached
+    wait_services
     nova --debug service-list
     neutron --debug agent-list
     tools/init-runonce
