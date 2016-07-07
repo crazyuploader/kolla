@@ -30,6 +30,8 @@ function setup_config {
         # Optimize the repos to take advantage of the Infra provided mirrors for Ubuntu
         sed -i 's|^#apt_sources_list.*|apt_sources_list = /etc/kolla/sources.list|' /etc/kolla/kolla-build.conf
         sudo cp /etc/apt/sources.list /etc/kolla/sources.list
+        sudo cat /etc/kolla/sources.list
+        exit 1
         # Append non-infra provided repos to list
         cat << EOF | sudo tee -a /etc/kolla/sources.list
 deb http://ubuntu-cloud.archive.canonical.com/ubuntu trusty-updates/mitaka main
