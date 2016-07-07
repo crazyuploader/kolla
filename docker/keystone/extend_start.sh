@@ -35,6 +35,18 @@ if [[ $(stat -c %a ${KEYSTONE_LOG_DIR}) != "755" ]]; then
     chmod 755 ${KEYSTONE_LOG_DIR}
 fi
 
+# Create Keystone Domains folder incase it is needed
+KEYSTONE_DOMAINS_DIR="/etc/keystone/domains"
+if [[ ! -d "${KEYSTONE_DOMAINS_DIR}" ]]; then
+    mkdir -p ${KEYSTONE_DOMAINS_DIR}
+fi
+if [[ $(stat -c %U:%G ${KEYSTONE_DOMAINS_DIR}) != "keystone:kolla" ]]; then
+    chown keystone:kolla ${KEYSTONE_DOMAINS_DIR}
+fi
+if [[ $(stat -c %a ${KEYSTONE_DOMAINS_DIR}) != "755" ]]; then
+    chmod 755 ${KEYSTONE_DOMAINS_DIR}
+fi
+
 # Bootstrap and exit if KOLLA_BOOTSTRAP variable is set. This catches all cases
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
