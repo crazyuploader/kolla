@@ -32,7 +32,7 @@ function setup_config {
         sudo cp /etc/apt/sources.list /etc/kolla/sources.list
         # Append non-infra provided repos to list
         cat << EOF | sudo tee -a /etc/kolla/sources.list
-deb http://ubuntu-cloud.archive.canonical.com/ubuntu trusty-updates/mitaka main
+deb http://${NODEPOOL_MIRROR_HOST}/ubuntu-cloud-archive trusty-updates/mitaka main
 deb http://nyc2.mirrors.digitalocean.com/mariadb/repo/10.0/ubuntu trusty main
 deb http://repo.percona.com/apt trusty main
 deb http://download.ceph.com/debian-hammer/ trusty main
@@ -40,6 +40,9 @@ deb http://packages.elastic.co/elasticsearch/2.x/debian stable main
 deb http://packages.elastic.co/kibana/4.4/debian stable main
 EOF
     fi
+    sudo cat /etc/kolla/sources.list
+    sudo ls -l /etc/apt/sources.list.d
+    exit 1
 }
 
 function detect_distro {
