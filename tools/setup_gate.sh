@@ -30,9 +30,12 @@ function setup_config {
         # Optimize the repos to take advantage of the Infra provided mirrors for Ubuntu
         sed -i 's|^#apt_sources_list.*|apt_sources_list = /etc/kolla/sources.list|' /etc/kolla/kolla-build.conf
         sudo cp /etc/apt/sources.list /etc/kolla/sources.list
+        sudo "awk "/^deb .*ubuntu\/? trusty main/ {print \$2; exit}" /etc/apt/sources.list | sudo tee -a /etc/apt/nodepool
+        sudo sed -i 's|/ubuntu$||' /etc/apt/nodepool
+        NODEPOOL_MIRROR=`sudo cat /etc/apt/nodepool`
         # Append non-infra provided repos to list
         cat << EOF | sudo tee -a /etc/kolla/sources.list
-deb http://ubuntu-cloud.archive.canonical.com/ubuntu trusty-updates/mitaka main
+deb http://${NODEPOOL_MIRROR}/ubuntu-cloud-archive trusty-updates/mitaka main
 deb http://nyc2.mirrors.digitalocean.com/mariadb/repo/10.0/ubuntu trusty main
 deb http://repo.percona.com/apt trusty main
 deb http://download.ceph.com/debian-hammer/ trusty main
@@ -40,6 +43,9 @@ deb http://packages.elastic.co/elasticsearch/2.x/debian stable main
 deb http://packages.elastic.co/kibana/4.4/debian stable main
 EOF
     fi
+    sudo cat /etc/kolla/sources.list
+    sudo cat /etc/apt/sources.list
+    exit 1
 }
 
 function detect_distro {
