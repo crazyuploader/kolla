@@ -4,6 +4,10 @@
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     sudo chown -R rabbitmq: /var/lib/rabbitmq
+    if [ -e "/var/lib/rabbitmq/.erlang.cookie" ]
+    then
+       rm -rf /var/lib/rabbitmq/.erlang.cookie
+    fi
     echo "${RABBITMQ_CLUSTER_COOKIE}" > /var/lib/rabbitmq/.erlang.cookie
     chmod 400 /var/lib/rabbitmq/.erlang.cookie
     exit 0
