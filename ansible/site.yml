@@ -245,3 +245,13 @@
     - { role: tempest,
         tags: tempest,
         when: enable_tempest | bool }
+
+- hosts:
+    - senlin-api
+    - senlin-engine
+    - rabbitmq
+    - memcached
+  roles:
+    - { role: senlin,
+        tags: senlin,
+        when: enable_senlin | bool }

@@ -89,6 +89,8 @@ control
 
 # Tempest
 [tempest:children]
+
+[senlin:children]
 control
 
 # Additional control implemented here. These groups allow you to control which
@@ -252,3 +254,10 @@ compute
 # Multipathd
 [multipathd:children]
 compute
+
+# Senlin
+[senlin-api:children]
+senlin
+
+[senlin-engine:children]
+senlin
