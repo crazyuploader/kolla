@@ -87,6 +87,9 @@ control
 [ceilometer:children]
 control
 
+[senlin:children]
+control
+
 # Additional control implemented here. These groups allow you to control which
 # services run on which hosts at a per-service level.
 #
@@ -248,3 +251,10 @@ compute
 # Multipathd
 [multipathd:children]
 compute
+
+# Senlin
+[senlin-api:children]
+senlin
+
+[senlin-engine:children]
+senlin

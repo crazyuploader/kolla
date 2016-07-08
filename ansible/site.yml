@@ -238,3 +238,13 @@
     - { role: ceilometer,
         tags: ceilometer,
         when: enable_ceilometer | bool }
+
+- hosts:
+    - senlin-api
+    - senlin-engine
+    - rabbitmq
+    - memcached
+  roles:
+    - { role: senlin,
+        tags: senlin,
+        when: enable_senlin | bool }
