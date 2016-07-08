@@ -256,3 +256,13 @@
     - { role: watcher,
         tags: watcher,
         when: enable_watcher | bool }
+
+- hosts:
+    - senlin-api
+    - senlin-engine
+    - rabbitmq
+    - memcached
+  roles:
+    - { role: senlin,
+        tags: senlin,
+        when: enable_senlin | bool }
