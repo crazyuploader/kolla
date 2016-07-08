@@ -101,6 +101,8 @@ control
 
 # Tempest
 [tempest:children]
+
+[senlin:children]
 control
 
 [watcher:children]
@@ -277,3 +279,10 @@ watcher
 
 [watcher-applier:children]
 watcher
+
+# Senlin
+[senlin-api:children]
+senlin
+
+[senlin-engine:children]
+senlin
