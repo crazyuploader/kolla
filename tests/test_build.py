@@ -76,7 +76,8 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
                        "congress-base",
                        "bifrost-base",
                        "cloudkitty-base",
-                       "freezer-base"]
+                       "freezer-base",
+                       "ovsdpdk"]
 
     def setUp(self):
         super(BuildTestCentosBinary, self).setUp()
@@ -85,7 +86,8 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
 
 
 class BuildTestCentosSource(BuildTest, base.BaseTestCase):
-    excluded_images = ["mistral-base"]
+    excluded_images = ["mistral-base",
+                       "ovsdpdk"]
 
     def setUp(self):
         super(BuildTestCentosSource, self).setUp()
