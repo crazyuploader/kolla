@@ -48,6 +48,9 @@ openvswitch_vswitchd_image: "{{ docker_registry ~ '/' if docker_registry else ''
 openvswitch_vswitchd_tag: "{{ openstack_release }}"
 openvswitch_vswitchd_image_full: "{{ openvswitch_vswitchd_image }}:{{ openvswitch_vswitchd_tag }}"
 
+openvswitch_vswitchd_dpdk_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-openvswitch-vswitchd-dpdk"
+openvswitch_vswitchd_dpdk_tag: "{{ openstack_release }}"
+openvswitch_vswitchd_dpdk_image_full: "{{ openvswitch_vswitchd_dpdk_image }}:{{ openvswitch_vswitchd_dpdk_tag }}"
 
 ####################
 # OpenStack
@@ -61,3 +64,5 @@ neutron_logging_debug: "{{ openstack_logging_debug }}"
 neutron_bridge_name: "br-ex"
 
 openstack_neutron_auth: "{'auth_url':'{{ openstack_auth.auth_url }}','username':'{{ openstack_auth.username }}','password':'{{ openstack_auth.password }}','project_name':'{{ openstack_auth.project_name }}'}"
+
+ovs_datapath: "system"
