@@ -32,9 +32,12 @@ class SanityChecks(object):
     def keystone(cloud):
         [tenant for tenant in cloud.keystone_client.tenants.list()]
 
-    @staticmethod
+  @staticmethod
     def glance(cloud):
-        [image for image in cloud.glance_client.images.list()]
+        open("/tmp/blank.qcow2", 'a').close()
+        cloud.create_image("test", filename="/tmp/blank.qcow2",
+                           disk_format="qcow2", container_format="bare")
+        open("/tmp/blank.qcow2", 'a').close()
 
     @staticmethod
     def cinder(cloud):
