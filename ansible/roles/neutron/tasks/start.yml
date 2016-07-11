@@ -35,7 +35,7 @@
     - neutron_plugin_agent == "openvswitch"
 
 - name: Ensuring OVS bridge is properly setup
-  command: docker exec openvswitch_db /usr/local/bin/kolla_ensure_openvswitch_configured {{ neutron_bridge_name }} {{ neutron_external_interface }}
+  command: docker exec openvswitch_db /usr/local/bin/kolla_ensure_openvswitch_configured {{ neutron_bridge_name }} {{ neutron_external_interface }} {{ ovs_datapath }}
   register: status
   changed_when: status.stdout.find('changed') != -1
   when:
@@ -66,6 +66,29 @@
        or inventory_hostname in groups['neutron-l3-agent']
        or inventory_hostname in groups['neutron-metadata-agent'])
     - neutron_plugin_agent == "openvswitch"
+    - ovs_datapath == "system"
+
+- name: Starting openvswitch-vswitchd-dpdk container
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    image: "{{ openvswitch_vswitchd_dpdk_image_full }}"
+    name: "openvswitch_vswitchd"
+    privileged: True
+    volumes:
+      - "{{ node_config_directory }}/openvswitch-vswitchd/:{{ container_config_directory }}/:ro"
+      - "/etc/localtime:/etc/localtime:ro"
+      - "/lib/modules:/lib/modules:ro"
+      - "/var/run:/var/run"
+      - "kolla_logs:/var/log/kolla/"
+  when:
+    - (inventory_hostname in groups['compute']
+       or (enable_manila | bool and inventory_hostname in groups['manila-share'])
+       or inventory_hostname in groups['neutron-dhcp-agent']
+       or inventory_hostname in groups['neutron-l3-agent']
+       or inventory_hostname in groups['neutron-metadata-agent'])
+    - neutron_plugin_agent == "openvswitch"
+    - ovs_datapath == "netdev"
 
 - name: Starting neutron-server container
   kolla_docker:
@@ -90,7 +113,7 @@
       - "{{ node_config_directory }}/neutron-openvswitch-agent/:{{ container_config_directory }}/:ro"
       - "/etc/localtime:/etc/localtime:ro"
       - "/lib/modules:/lib/modules:ro"
-      - "/run:/run"
+      - {% if ovs_datapath == "system" %}"/run:/run"{% else %}"/var/run:/var/run"{% endif %}
       - "kolla_logs:/var/log/kolla/"
   when:
     - (
@@ -120,7 +143,7 @@
       - "{{ node_config_directory }}/neutron-openvswitch-agent-fake-{{ item }}/:{{ container_config_directory }}/:ro"
       - "/etc/localtime:/etc/localtime:ro"
       - "/lib/modules:/lib/modules:ro"
-      - "/run:/run"
+      - {% if ovs_datapath == "system" %}"/run:/run"{% else %}"/var/run:/var/run"{% endif %}
       - "kolla_logs:/var/log/kolla/"
   with_sequence: start=1 end={{ num_nova_fake_per_node }}
   when:
