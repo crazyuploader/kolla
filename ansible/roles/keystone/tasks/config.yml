@@ -33,3 +33,8 @@
   template:
     src: "wsgi-keystone.conf.j2"
     dest: "{{ node_config_directory }}/keystone/wsgi-keystone.conf"
+
+- name: Copy domain specific configuration
+  copy:
+    src: "{{ node_custom_config }}/keystone/domains"
+    dest: "{{ node_config_directory }}/keystone/"
