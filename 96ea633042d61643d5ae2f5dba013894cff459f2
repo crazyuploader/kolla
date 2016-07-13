@@ -250,6 +250,30 @@
     },
     {
       "key": {
+        "uuid": "1aa78d24_5584dc5c",
+        "filename": "ansible/roles/baremetal/tasks/install.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-07-13T17:59:54Z",
+      "side": 1,
+      "message": "Having also looked at your deployment steps breakdown on the ML, if installing Ansible on the build host/deployer does get moved to a pre-step such as \"kolla-host build-host-deploy\", and if one of the few remaining differences between bootstrapping that host and the rest of the nodes is this pip install of kolla\u0027s requirements, then your inception/playbook reuse may be totally doable.\n\nAfter \"kolla-host build-host-deploy\" you could run \"kolla-ansible bootstrap-node -i \u0027localhost,\u0027\" and pass a tag/flag to the effect of \u0027with_deployer_deps\u0027. Then re-run the same play later without that tag/flag.\n\nOne thing I\u0027d be careful of though is instead using \u0027local_action:\u0027 to do some things on the local deployer host at the same time you\u0027re bootstrapping the nodes. It is better to make a separate ansible-playbook run targeting localhost because we won\u0027t always have the users, rights, or sudo config identical on the deployer and the nodes. This allows you to have different settings for each run. The mixed/local_action pattern is IMHO why a lot of new users have issues with kolla-ansible precheck.",
+      "parentUuid": "3aaa91ec_6905850f",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 16
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a9d85d2_fd988a1d",
         "filename": "ansible/roles/baremetal/tasks/install.yml",
         "patchSetId": 1
@@ -297,6 +321,24 @@
       "side": 1,
       "message": "this could be a separate task but even if you were on centos or another os if lxc/lxd is deployed would it not have to be removed for the same reason as on ubuntu 16.04",
       "parentUuid": "3aaa91ec_27aa3ad5",
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_0a7453fb",
+        "filename": "ansible/roles/baremetal/tasks/install.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-07-13T17:59:54Z",
+      "side": 1,
+      "message": "As far as I know there are no lxd packages for CentOS or for Ubuntu 14.04 (unless the trusty-backports repo is enabled). At some point in the future, a package that needs to be removed may also have a different name for CentOS than for Ubuntu (like if we had to start removing any default apache2/httpd from the bare metal hosts).\n\nI would say just set this task as \u0027ignore_errors: True\u0027 and combine the lists from different distros, but I just tried to run apt-get purge on some packages that were not installed as well as some made up random names, and apt refused to act at all if there were unknown packages in the list.\n\nWhat about passing a \u0027pkg_removals\u0027 variable to this task that is set from a per-distro value (i.e.: vars like \u0027ubuntu14_pkg_removals\u0027 and \u0027cent7_pks_removals\u0027)?",
+      "parentUuid": "3aaa91ec_49b9a92d",
       "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -480,6 +522,30 @@
       "side": 1,
       "message": "I have run out of time at the moment and am not sure how gerrit works with Drafts. :D  I\u0027ll make another pass for this topic a little later.",
       "parentUuid": "7aa08908_136a47ed",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 14
+      },
+      "revId": "96ea633042d61643d5ae2f5dba013894cff459f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_90a93293",
+        "filename": "ansible/roles/baremetal/tasks/pre-install.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-07-13T17:59:54Z",
+      "side": 1,
+      "message": "I don\u0027t think this task is safe. Is there a scenario that is anticipated which will require it? I will try to describe why it worries me, and why I think operators should have hostnames set before running any Ansible portion of the baremetal process.\n\n(Note that some of the connection vars changed names in Ansible 2.0, mostly to drop the middle \u0027_ssh\u0027. So ansible_ssh_hostname is now ansible_hostname.)\n\nI\u0027d argue that it is a valid use-case to have inventory_hostname not be the node\u0027s hostname, and that changing a hostname mid-run that we\u0027ve just told Ansible to target could render some hosts unreachable.\n\nSee these two quotes on this page [1]:\n\n\u003e In the above example, trying to ansible against the host alias “jumper” (which may not even be a real hostname)\n\n\u003e ansible_host\n\u003e    The name of the host to connect to, if different from the alias you wish to give to it.\n\nSo inventory_hostname is just the alias we give the host in Ansible\u0027s inventory and ansible_hostname is how Ansible actually reaches the host. These can be set statically in an inventory file, and (either value) may or may not be specified by a dynamic inventory. ansible_hostname is assumed to be \u003d\u003d inventory_hostname if not otherwise specified before Ansible attempts to contact the host.\n\nSo if a node is added to inventory that is inventory_hostname\u003d\u0027192.168.29.6\u0027 and ansible_hostname\u003d\u0027node01.domainname.com\u0027, this task would attempt to set the linux hostname to an IP address, which isn\u0027t valid.\n\nLikewise, if a dynamic inventory sets inventory_hostname to an alias and ansible_hostname to the actual fqdn, anything else (server monitoring, etc.) that expects the host to have the actual fqdn will be unhappy (possibly including the host itself) after the hostname has changed.\n\nFinally, we can\u0027t be sure which hostname Ansible is setting with the hostname module on each distro, as recent platforms and tooling deal with several hostnames, such as with systemd\u0027s hostnamectl - \"This tool distinguishes three different hostnames\" [2].\n\nAll that being said, if this HAS to be done in some cases there is probably a way. Perhaps a single-task play that just sets the hostname and exits, and then the operator updates their inventory before going to the next step.\n\n\n[1] - http://docs.ansible.com/ansible/intro_inventory.html#hosts-and-groups\n[2] - https://www.freedesktop.org/software/systemd/man/hostnamectl.html",
+      "parentUuid": "3aaa91ec_18179b52",
       "range": {
         "startLine": 2,
         "startChar": 0,
