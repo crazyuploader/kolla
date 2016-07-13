@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1aa78d24_49592d5b",
+        "filename": "specs/generic-config.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-07-13T01:13:58Z",
+      "side": 1,
+      "message": "I always feel obliged to say the single-node model gives me worries on scalability. (I\u0027m not at this scale personally but) I\u0027ve heard repeatedly that messaging and DB are already the two components that will break down first under increased load. So I worry what it will do to both remove clustering and add the overhead of distributed storage.",
+      "range": {
+        "startLine": 30,
+        "startChar": 29,
+        "endLine": 33,
+        "endChar": 11
+      },
+      "revId": "bce6ca95e39ffaefe705bec0e7d9abe95e13d0ca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_25383d3d",
         "filename": "specs/generic-config.rst",
         "patchSetId": 2
@@ -18,6 +41,76 @@
         "startChar": 3,
         "endLine": 47,
         "endChar": 58
+      },
+      "revId": "bce6ca95e39ffaefe705bec0e7d9abe95e13d0ca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_bbd257fe",
+        "filename": "specs/generic-config.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-07-13T01:13:58Z",
+      "side": 1,
+      "message": "I think the third option will be highly desirable later and is definitely possible. There are already two Galera examples in repos in the K8s GitHub Org/account and they don\u0027t even take advantage of the last few K8s releases yet.\n\nRemember MariaDB+Galera itself does not handle HA in kolla-ansible anyway, haproxy does. Even though the db nodes(/containers) replicate our MySQL statements between themselves via Galera, if it weren\u0027t for keepalived and haproxy we\u0027d still use non-HA addresses. If the db node we were sending statements to went down then the whole database would be effectively down until we manually switch to using another healthy node. That\u0027s not very HA. So in this sense, K8s\u0027 service discovery and health checking replace haproxy (not Galera), and provide a great overlay for finding the next healthy db node. The service discovery also makes it easier and more dynamic for the nodes to find one another with DNS than in kolla-ansible where we hardcode IPs.\n\nFor storage, consider in kolla-ansible what would happen if you add one physical host to the \u0027control\u0027 group and take another out. You just run reconfigure and it doesn\u0027t care about the previous hardware node\u0027s db container. IMHO k8s would be no different if we set the db pods to emtpyDir persistence. In both cases if all nodes/pods are removed, you have to restore from backup. If kolla-k8s truly requires shared storage to cluster the db, it makes me wonder if the ability to replace hardware in kolla-ansible is broken (without backing up and restoring storage from the old/failed hardware).",
+      "parentUuid": "1aa78d24_25383d3d",
+      "range": {
+        "startLine": 47,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 58
+      },
+      "revId": "bce6ca95e39ffaefe705bec0e7d9abe95e13d0ca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_e88cc5d8",
+        "filename": "specs/generic-config.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-07-13T01:13:58Z",
+      "side": 1,
+      "message": "This may restrict ordering a bit by not being able to use a var until you\u0027ve reached its role in the deploy, but it isn\u0027t necessarily unworkable. Probably depends on how Ansible currently is handling access to inventory-sourced hostvars of hosts that have not yet been targeted in a play.\n\nCompletely hypothetically... if today the common role was what told physical hosts where to find centralized logging using a var from inventory, and the role that configures centralize logging was right after common, you would have to switch these roles so that the set_fact tasks added to centralized logging role will have already run and be available to hosts applying the common role.\n\nIf there is a situation like this and you move the role before common and it also needs something that\u0027s done in common then it becomes a kind of chicken and egg thing to solve.\n\nWith some caution Ansible\u0027s fact caching may allow you to set some things up in a pre-run.",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 64
+      },
+      "revId": "bce6ca95e39ffaefe705bec0e7d9abe95e13d0ca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_49e2cd02",
+        "filename": "specs/generic-config.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-07-13T01:13:58Z",
+      "side": 1,
+      "message": "For the DB could we do a dynamic default based on the length of the Ansible group for the database (still able to be overridden)? Something like:\n\n\u003e set_fact: db_cluster\u003dtrue\n\u003e when: dbgroup|length \u003e 1 and db_cluster not defined\n\u003e  \n\u003e set_fact: db_cluster\u003dfalse\n\u003e when: dbgroup|length \u003d\u003d 1 and db_cluster not defined\n\nAlso, note this from MariaDB 10.1.1 release notes here[1]:\n\n\u003e Unlike older MariaDB versions, the wsrep patch is now part of regular (vanilla) MariaDB 10.1 server, that is, with 10.1.1 there would be no separate vanilla and Galera server versions. As a result, same 10.1 packages (binary tarballs, deb, rpm, etc.) can now be used to run MariaDB server as standalone server or a node in MariaDB Galera cluster.\n\nThe thing is we don\u0027t really have a non-clustered (db) mode right now to enable based on this option. Kolla\u0027s mariadb containers use packages for version 10.0 with the Galera patch always on, and kolla-ansible passes the --wsrep-new-cluster flag (even in AIO) at container bootstrap, when starting the first node during a deploy, and also during lights-out recovery. AFAIK kolla-k8s only passes the flag at bootstrap (or sort of inherits it), but if K8s has to restart the db pod it will run auto-recovery of the cluster every time.\n\nSo solutions... Truly disabling the clustering is a combination of adding code-paths in bootstrap and deploy to not pass the --wsrep-new-cluster flag (with minor other tweaks like making lights-out refuse to work on AIO), and then either change to installing different 10.0 packages for clustered and non-clustered container images, or upgrading to 10.1 to get the universal galera/vanilla packages.\n\nIf we do chose to upgrade to 10.1 to get the universal packages, we need to either get the upgrade to work in a rolling fashion or handle that \u0027kolla-ansible upgrade\u0027 currently (apparently) cannot handle full cluster stop during upgrade (see commit message here [2]).\n\n[1] - https://mariadb.org/mariadb-10-1-1-galera-support/\n[2] - https://review.openstack.org/#/c/293162/",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 61
       },
       "revId": "bce6ca95e39ffaefe705bec0e7d9abe95e13d0ca",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
