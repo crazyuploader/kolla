@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1aa78d24_57a629ab",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 17938
+      },
+      "writtenOn": "2016-07-13T17:16:10Z",
+      "side": 1,
+      "message": "Hi Steven, I believe we need this as as common deployment architecture includes local storage for Nova instead of Ceph (latency, boot storms, decentralization, many more reasons) while Cinder volumes and Glance images go on Ceph. Also Glance may use some S3 compatible method. You see the combinations that make sense are numerous :)",
+      "parentUuid": "1aa78d24_b79cadc0",
+      "revId": "860bdae8f81625b0fa95291475ebc1347416d24a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_9def1de8",
         "filename": "ansible/roles/glance/templates/glance-api.json.j2",
         "patchSetId": 5
@@ -101,6 +119,24 @@
       "writtenOn": "2016-07-13T17:08:57Z",
       "side": 1,
       "message": "would you mind explaning this assertion more in the review.  I don\u0027t understand why we can\u0027t just have enable_ceph for all of OpenStack independent and orthogonally to whether which services are enabled.  IMO we want all or nothing for CEPH.\n\nAlso we are not super keen on adding config options (which is why I raise this question).",
+      "revId": "860bdae8f81625b0fa95291475ebc1347416d24a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_f7411564",
+        "filename": "etc/kolla/globals.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 17938
+      },
+      "writtenOn": "2016-07-13T17:16:10Z",
+      "side": 1,
+      "message": "pretty much the same answer I gave to you question about group_vars/all.yaml applies here too :) The all or nothing on Ceph approach doesn\u0027t cut it for many deployments. Personally, I\u0027ve seen two major installation with local storage vor Nova. \n\nI totally understand that more options are bad, which is why I decided not to proceed with the previous patch that addressed this blueprint. I believe this path represents the minimum necessary for the reason above.",
+      "parentUuid": "1aa78d24_1748212c",
       "revId": "860bdae8f81625b0fa95291475ebc1347416d24a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
