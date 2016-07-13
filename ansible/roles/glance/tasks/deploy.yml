@@ -1,9 +1,19 @@
 ---
+
+- debug: msg="enable_ceph {{ enable_ceph | bool}}"
+- debug: msg="glance_enable_ceph {{ glance_enable_ceph | bool}}"
+
 - include: ceph.yml
   when:
-    - enable_ceph | bool
+    - (enable_ceph | bool) and (glance_enable_ceph | bool)
     - inventory_hostname in groups['ceph-mon'] or
         inventory_hostname in groups['glance-api'] or
+        inventory_hostname in groups['glance-registry']
+
+- include: external_ceph.yml
+  when:
+    - (enable_ceph | bool == False) and (glance_enable_ceph | bool)
+    - inventory_hostname in groups['glance-api'] or
         inventory_hostname in groups['glance-registry']
 
 - include: register.yml
