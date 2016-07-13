@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1aa78d24_b79cadc0",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-07-13T17:08:57Z",
+      "side": 1,
+      "message": "not saying no, but curious why we would need to enable per service.  Wouldn\u0027t the ability to enable once be preferred?",
+      "revId": "860bdae8f81625b0fa95291475ebc1347416d24a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_9def1de8",
         "filename": "ansible/roles/glance/templates/glance-api.json.j2",
         "patchSetId": 5
@@ -43,6 +60,47 @@
         "endLine": 14,
         "endChar": 25
       },
+      "revId": "860bdae8f81625b0fa95291475ebc1347416d24a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_57162949",
+        "filename": "ansible/roles/glance/templates/glance-api.json.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-07-13T17:08:57Z",
+      "side": 1,
+      "message": "Mathais,\n\nI think Alicja didnt\u0027 understand the /etc/ceph was a directory and needs 700 to execute into the directory via ls/cd/etc.",
+      "parentUuid": "1aa78d24_83b22047",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "860bdae8f81625b0fa95291475ebc1347416d24a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_1748212c",
+        "filename": "etc/kolla/globals.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-07-13T17:08:57Z",
+      "side": 1,
+      "message": "would you mind explaning this assertion more in the review.  I don\u0027t understand why we can\u0027t just have enable_ceph for all of OpenStack independent and orthogonally to whether which services are enabled.  IMO we want all or nothing for CEPH.\n\nAlso we are not super keen on adding config options (which is why I raise this question).",
       "revId": "860bdae8f81625b0fa95291475ebc1347416d24a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
