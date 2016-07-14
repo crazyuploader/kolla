@@ -24,7 +24,7 @@
       service_name: "{{ item }}"
     sources:
       - "{{ role_path }}/templates/ceph.conf.j2"
-      - "{{ node_custom_config }}/ceph.conf"
+      - "{{ node_custom_config }}/ceph/ceph.conf"
       - "{{ node_custom_config }}/ceph/{{ inventory_hostname }}/ceph.conf"
     dest: "{{ node_config_directory }}/{{ item }}/ceph.conf"
   with_items:
