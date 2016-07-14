@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa78d24_7050580b",
+        "filename": "ansible/roles/ceph/tasks/config.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-07-14T15:08:34Z",
+      "side": 1,
+      "message": "no. the originall line is correct.\n\nKolla will look for a file in /etc/kolla/config/\u003c\u003c sevice name \u003e\u003e/\u003c\u003c config file \u003e\u003e. So here we should add such a such line:\n\n- \"{{ node_custome_config }}/ceph/{{ item }}.conf\"\n\n[0] https://github.com/openstack/kolla/blob/master/ansible/roles/nova/tasks/config.yml#L55\n[1] http://docs.openstack.org/developer/kolla/advanced-configuration.html#openstack-service-configuration-in-kolla",
+      "revId": "9da796a6b59869b33bc820611540d07a3e705bda",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
