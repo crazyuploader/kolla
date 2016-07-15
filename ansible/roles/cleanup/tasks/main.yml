@@ -3,4 +3,8 @@
 
 - include: cleanup_containers.yml
 
+- include: cleanup_images.yml
+  when:
+    - include_images | bool
+
 - include: cleanup_host.yml
