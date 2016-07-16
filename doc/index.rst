@@ -38,7 +38,7 @@ Kolla Overview
 
    deployment-philosophy/deployment-philosophy
    host-setup/host-setup
-   quickstart
+   quickstart/quickstart
    multinode
    image-building
    advanced-configuration
