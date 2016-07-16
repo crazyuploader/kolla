@@ -37,11 +37,14 @@ Kolla Overview
    :maxdepth: 1
 
    deployment-philosophy
-   quickstart
+   host-setup/host-setup
+   quickstart/quickstart
    multinode
+   troubleshooting
    image-building
    advanced-configuration
    architecture-guide
+   useful-tools
    operating-kolla
    security
 
