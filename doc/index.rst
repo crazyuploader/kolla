@@ -37,6 +37,7 @@ Kolla Overview
    :maxdepth: 2
 
    deployment-philosophy/deployment-philosophy
+   host-setup/host-setup
    quickstart
    multinode
    image-building
