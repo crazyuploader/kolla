@@ -37,6 +37,8 @@ Kolla Overview
    :maxdepth: 1
 
    deployment-philosophy
+   setup-centos-host
+   setup-ubuntu-host
    quickstart
    multinode
    image-building
