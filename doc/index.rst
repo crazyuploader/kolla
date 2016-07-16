@@ -39,7 +39,8 @@ Kolla Overview
    deployment-philosophy
    setup-centos-host
    setup-ubuntu-host
-   quickstart
+   quickstart-developers
+   quickstart-operators
    multinode
    image-building
    advanced-configuration
