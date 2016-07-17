@@ -12,6 +12,7 @@ RUN sed -i '1 i include /var/lib/cinder/volumes/*' /etc/tgt/tgtd.conf
 {% elif base_distro in ['ubuntu', 'debian'] %}
 
 RUN apt-get -y install --no-install-recommends \
+        cinder-volume \
         tgt \
     && apt-get clean
 
