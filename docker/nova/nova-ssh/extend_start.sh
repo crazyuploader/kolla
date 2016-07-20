@@ -15,6 +15,12 @@ done
 
 mkdir -p /var/lib/nova/.ssh
 
+#When file /run/nologin exists, the pam_nologin will block ssh access
+#and vm migration will be impossible
+if [[ -e /run/nologin ]]; then
+    rm -f /run/nologin
+fi
+
 if [[ $(stat -c %U:%G /var/lib/nova/.ssh) != "nova:nova" ]]; then
     chown nova: /var/lib/nova/.ssh
 fi
