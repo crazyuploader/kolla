@@ -1,8 +1,15 @@
 #!/bin/bash
-if [[ $(pgrep qemu) ]]; then
-    echo "Some qemu processes were detected."
+#if [[ $(pgrep qemu) ]]; then
+#    echo "Some qemu processes were detected."
+#    echo "Docker will not be able to stop the nova_libvirt container with those running."
+#    echo "Please clean them up before rerunning this script."
+#    exit 1
+#fi
+qemu_container=($docker ps |grep -E "libvirt" |awk '{print $1}')
+if [qemu_Container "$1" ]; then
+    echo "Some qemu containers were detected."
     echo "Docker will not be able to stop the nova_libvirt container with those running."
-    echo "Please clean them up before rerunning this script."
+    echo "Please clan them up before rerunning this script."
     exit 1
 fi
 
