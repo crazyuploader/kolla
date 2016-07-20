@@ -204,6 +204,23 @@
     - enable_neutron_lbaas | bool
     - inventory_hostname in groups['neutron-lbaas-agent']
 
+- name: Starting neutron-networking-sfc-agent container
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    image: "{{ neutron_networking_sfc_agent_image_full }}"
+    name: "neutron_networking_sfc_agent"
+    privileged: True
+    volumes:
+      - "{{ node_config_directory }}/neutron-networking-sfc-agent/:{{ container_config_directory }}/:ro"
+      - "/run:/run"
+      - "/run/netns/:/run/netns/:shared"
+      - "neutron_metadata_socket:/var/lib/neutron/kolla/"
+      - "kolla_logs:/var/log/kolla/"
+  when:
+    - enable_neutron_networking_sfc | bool
+    - inventory_hostname in groups['neutron-networking-sfc-agent']
+
 - name: Starting neutron-metadata-agent container
   kolla_docker:
     action: "start_container"
