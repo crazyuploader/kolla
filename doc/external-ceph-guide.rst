@@ -14,7 +14,7 @@ Requirements
 * An existing installation of Ceph
 * Existing Ceph storage pools
 * Existing credentials in Ceph for OpenStack services to connect to Ceph
-(Glance, Cinder)
+(Glance, Cinder, Nova)
 
 Enabling External Ceph
 ======================
@@ -151,3 +151,39 @@ cinder-volume and cinder-backup directories:
           key = AQAg5YRXpChaGRAAlTSCleesthCRmCYrfQVX1w==
 
 It is important that the files are named ceph.client*.
+
+Nova
+------
+
+In /etc/kolla/global.yml set
+
+::
+
+  nova_backend_ceph: "yes"
+
+Put ceph.conf and keyring file into /etc/kolla/config/nova:
+
+::
+
+  $ ls /etc/kolla/config/nova
+  ceph.client.cinder.keyring  ceph.conf
+
+Configure nova-compute to use Ceph as the ephemeral backend by creating /etc/kolla/config/nova/nova-compute.conf and adding the following contents:
+
+::
+
+  [libvirt]
+  inject_partition=-2
+  inject_password=False
+  disk_cachemodes=network=writeback
+  cpu_mode=host-model
+  live_migration_flag=VIR_MIGRATE_UNDEFINE_SOURCE
+  virt_type=kvm
+  inject_key=False
+  images_rbd_pool=vms
+  images_type=rbd
+  images_rbd_ceph_conf=/etc/ceph/ceph.conf
+  hw_disk_discard=unmap
+  rbd_user=cinder
+
+NOTE: rbd_user might vary depending on your environment.
