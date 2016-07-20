@@ -24,6 +24,7 @@
     - "openvswitch-db-server"
     - "openvswitch-vswitchd"
     - "neutron-lbaas-agent"
+    - "neutron-networking-sfc-agent"
 
 - name: Copying over config.json files for services
   template:
@@ -39,6 +40,7 @@
     - "openvswitch-db-server"
     - "openvswitch-vswitchd"
     - "neutron-lbaas-agent"
+    - "neutron-networking-sfc-agent"
 
 - name: Copying over neutron.conf
   merge_configs:
@@ -61,6 +63,7 @@
     - "neutron-openvswitch-agent"
     - "neutron-server"
     - "neutron-lbaas-agent"
+    - "neutron-networking-sfc-agent"
 
 - name: Copying over ml2_conf.ini
   merge_configs:
@@ -78,6 +81,7 @@
     - "neutron-metadata-agent"
     - "neutron-openvswitch-agent"
     - "neutron-server"
+    - "neutron-networking-sfc-agent"
 
 - name: Copying over dhcp_agent.ini
   merge_configs:
