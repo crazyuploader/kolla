@@ -1,0 +1,23 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN curl https://grafanarel.s3.amazonaws.com/builds/grafana_3.1.0-1468321182_amd64.deb > /tmp/grafana.deb\
+    && apt-get -y install adduser libfontconfig \
+    && dpkg -i /tmp/grafana.deb \ 
+    && rm /tmp/grafana.deb
+
+{% endif %}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start
+
+COPY run.sh /run.sh
+RUN chmod 755 /run.sh
+
+{{ include_footer }}
+
+USER root

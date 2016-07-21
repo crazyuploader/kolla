@@ -1,0 +1,17 @@
+{
+    "command": "influxd -config /etc/influxdb/influxdb.conf  >>/dev/null 2>>/var/log/influxdb/influxd.log",
+    "config_files": [
+        {
+            "source": "{{ container_config_directory }}/influxdb.conf",
+            "dest": "/etc/influxdb/influxdb.conf",
+            "owner": "influxdb",
+            "perm": "0644"
+        },
+        {
+            "source": "{{ container_config_directory }}/types.db",
+            "dest": "/opt/collectd/share/collectd/types.db",
+            "owner": "influxdb",
+            "perm": "0644"
+        }
+    ]
+}

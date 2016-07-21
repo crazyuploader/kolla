@@ -1,0 +1,24 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN curl https://dl.influxdata.com/influxdb/releases/influxdb_0.13.0_amd64.deb > /tmp/influxdb_amd64.deb \
+    && dpkg -i /tmp/influxdb_amd64.deb \
+    && rm /tmp/influxdb_amd64.deb
+
+{% endif %}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+RUN usermod -a -G kolla influxdb \
+    && chmod 755 /usr/local/bin/kolla_extend_start
+
+{{ include_footer }}
+
+USER influxdb

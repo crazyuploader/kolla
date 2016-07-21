@@ -210,6 +210,8 @@ enable_murano: "no"
 enable_neutron_lbaas: "no"
 enable_neutron_qos: "no"
 enable_swift: "no"
+enable_performance_monitoring: "no"
+enable_kibana: "no"
 
 ironic_keystone_user: "ironic"
 neutron_keystone_user: "neutron"
@@ -221,6 +223,13 @@ num_nova_fake_per_node: 5
 
 # Control usage of ceph per service
 glance_enable_ceph: "{{ enable_ceph }}"
+
+#####################################
+# Collectd, InfluxDB, Grafana options
+#####################################
+enable_collectd: "{{ enable_performance_monitoring }}"
+enable_influxdb: "{{ enable_performance_monitoring }}"
+enable_grafana: "no"
 
 ####################
 # RabbitMQ options

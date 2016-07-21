@@ -1,0 +1,25 @@
+---
+- name: Ensuring config directories exist
+  file:
+    path: "{{ node_config_directory }}/influxdb"
+    state: "directory"
+    recurse: yes
+  when: inventory_hostname in groups['influxdb']
+
+- name: Copying over config.json files 
+  template:
+    src: "influxdb.json.j2"
+    dest: "{{ node_config_directory }}/influxdb/config.json"
+  when: inventory_hostname in groups['influxdb']
+
+- name: Copying over influxdb config file 
+  template:
+    src: "{{ role_path }}/templates/influxdb.conf"
+    dest: "{{ node_config_directory }}/influxdb/influxdb.conf"
+  when: inventory_hostname in groups['influxdb']
+
+- name: Copying over types.db for influxdb 
+  template:
+    src: "{{ role_path }}/templates/types.db"
+    dest: "{{ node_config_directory }}/influxdb/types.db"
+  when: inventory_hostname in groups['influxdb']
