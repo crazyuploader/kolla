@@ -1,0 +1,23 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN wget https://dl.influxdata.com/telegraf/releases/telegraf-0.13.1.x86_64.rpm > /tmp/telegraf.rpm \
+    && rpm -Uvh /tmp/telegraf.rpm \
+    && rm /tmp/telegraf.rpm
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN curl https://dl.influxdata.com/telegraf/releases/telegraf_0.13.1_amd64.deb > /tmp/telegraf.deb \
+    && dpkg -i /tmp/telegraf.deb \
+    && rm /tmp/telegraf.deb
+
+{% endif %}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start
+
+{{ include_footer }}
+
+USER telegraf
