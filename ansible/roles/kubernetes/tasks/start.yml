@@ -1,0 +1,23 @@
+---
+- name: Starting kubernetes container
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    name: "kublet"
+    image: "gcr.io/google_containers/hyperkube-amd64:v1.3.2"
+    pid_mode: "host"
+    privileged: True
+    command: "/hyperkube kublet
+        --containerized
+        --hostname-override=127.0.0.1
+        --api-servers=http://localhost:8080
+        --config=/etc/kubernetes/manifests
+        --cluster-dns=10.0.0.10
+        --cluster-domain=cluster.local
+        --allow-privileged --v=2"
+    volumes:
+        - "/:/rootfs:ro"
+        - "/sys:/sys:rw"
+        - "/var/lib/docker:/var/lib/docker:rw"
+        - "/var/lib/kublet:/var/lib/kublet:rw"
+        - "/var/run:/var/run"

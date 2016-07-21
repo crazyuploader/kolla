@@ -90,6 +90,11 @@ options:
       - Name of the docker image
     required: False
     type: str
+  command:
+    description:
+      - Command to be run in container
+    required: False
+    type: str
   ipc_mode:
     description:
       - Set docker ipc namespace
@@ -538,6 +543,7 @@ class DockerWorker(object):
             'host_config': self.build_host_config(binds),
             'labels': self.params.get('labels'),
             'image': self.params.get('image'),
+            'command': self.params.get('command'),
             'name': self.params.get('name'),
             'volumes': volumes,
             'tty': True
@@ -663,6 +669,7 @@ def generate_module():
         detach=dict(required=False, type='bool', default=True),
         labels=dict(required=False, type='dict', default=dict()),
         name=dict(required=False, type='str'),
+        command=dict(required=False, type='str'),
         environment=dict(required=False, type='dict'),
         image=dict(required=False, type='str'),
         ipc_mode=dict(required=False, type='str', choices=['host']),
