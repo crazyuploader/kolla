@@ -201,6 +201,7 @@ enable_heat: "yes"
 enable_horizon: "yes"
 enable_ironic: "no"
 enable_iscsi: "no"
+enable_kibana: "no"
 enable_magnum: "no"
 enable_manila: "no"
 enable_mistral: "no"
@@ -209,6 +210,7 @@ enable_multipathd: "no"
 enable_murano: "no"
 enable_neutron_lbaas: "no"
 enable_neutron_qos: "no"
+enable_performance_monitoring: "no"
 enable_swift: "no"
 enable_tempest: "no"
 
@@ -222,6 +224,13 @@ num_nova_fake_per_node: 5
 
 # Control usage of ceph per service
 glance_enable_ceph: "{{ enable_ceph }}"
+
+#####################################
+# Collectd, InfluxDB, Grafana options
+#####################################
+enable_collectd: "{{ enable_performance_monitoring }}"
+enable_influxdb: "{{ enable_performance_monitoring }}"
+enable_grafana: "no"
 
 ####################
 # RabbitMQ options
