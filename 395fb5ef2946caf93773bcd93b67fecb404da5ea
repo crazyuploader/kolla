@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dada55a8_13400aa5",
+        "filename": "ansible/roles/mariadb/templates/galera.cnf.j2",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-07-21T05:53:28Z",
+      "side": 1,
+      "message": "imho this is the best plan but I think we should keep aware of future options so we don\u0027t back into a corner too far, as this is still a hack that we should work towards removing one day.\n\nWhat I mean by that is the Galera patch in MariaDB 10.0 is something like 16,000 additions across 300 files. Setting wsrep_provider to \u0027none\u0027 just hacks-off almost all of what is a huge patchset, puts us into much less traveled code-paths with potentially unheard of bugs, and doesn\u0027t perfectly disable wsrep anyway. You get some odd lines in logs (like \"WSREP: Read nil XID from storage engines, skipping position init\") and there are gems like this in the code (comment on the 5th line):\n\n\u003e    if (strcasecmp(wsrep_provider, WSREP_NONE))\n\u003e    {\n\u003e      WSREP_ERROR(\"wsrep_load(%s) failed: %s (%d). Reverting to no provider.\",\n\u003e                  wsrep_provider, strerror(rcode), rcode);\n\u003e      strcpy((char*)wsrep_provider, WSREP_NONE); // damn it\u0027s a dirty hack\n\u003e      (void) wsrep_init();\n\u003e      return rcode;\n\u003e    }\n\nAll that said, this use case is described in their docs exactly as we are using it, it has definitely been done before (at least outside of OpenStack), and it is *infinitely* better than treating a single-node cluster as if it isn\u0027t running wsrep at all. (For that reason and for project consistency, kolla-ansible could [should?] also do this when there is only one member in Ansible\u0027s host group for database [AIO]).\n\nAs far as the future goes, when Kolla upgrades to MariaDB 10.1 this will not be needed. After 10.1 there aren\u0027t separate packages for Galera/non anymore. Instead, Galera is a plugin you can optionally enable in any MariaDB package. So in single-node you just don\u0027t enable the Galera code at all (and don\u0027t set ANY wsrep_* options), and you get true standalone MariaDB. However going to 10.1 will be a lot of work and trying that upgrade now would probably grind this effort to a halt.",
+      "range": {
+        "startLine": 5,
+        "startChar": 4,
+        "endLine": 5,
+        "endChar": 29
+      },
+      "revId": "395fb5ef2946caf93773bcd93b67fecb404da5ea",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_bdaf4ee2",
+        "filename": "ansible/roles/mariadb/templates/galera.cnf.j2",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-07-21T05:53:28Z",
+      "side": 1,
+      "message": "For kolla-ansible, \u0027wsrep_notify_cmd\u0027 is only for haproxy in multinode, because haproxy needs help to detect when a DB node(/container) may be readonly while acting as a state donor to a recovering or new DB node. For this it renames the haproxy MySQL user (on that donor node) so that the haproxy service check fails and the node won\u0027t get SQL traffic until state is normal again and that user rename is reverted.\n\nFor kolla-k8s with a single DB node, the wsrep_local_status will never go to Donor so we never need to rename to block load balancer health checks. Also, with \"wsrep_provider \u003d \u0027none\u0027\", I\u0027m not even sure the variables involved will exist or be sane. Unless wsrep_local_status is always hard-set to \"Synced\" in this configuration, you could get unforeseen bad behaviors having this script in play, especially if kolla-k8s also recycles the existing haproxy MySQL user for K8s health checks.\n\nIf it is reasonable from an orchestration perspective, I think in kolla-k8s you could simply comment this line out of the config, not have Ansible render the template for this script into the mariadb image at all (but might as well keep the var change to HOST in the script\u0027s template)... and I\u0027m pretty sure it would be correct.\n\nFor the \"someday\" kolla-k8s with PetSet Galera that three or four people seem interested in... if k8s\u0027 health checks are sophisticated enough to check wsrep_local_status then this script still would not be needed in kolla-k8s because it would know if a Pod is not useable because it is a readonly donor. Hopefully a K8s community example exists or will exist that handles this specific issue, and in a way that isn\u0027t too at odds with any of our special needs like around bootstrapping. However if that K8s health check is limited to a mysql port/simple user-bind check, this script would then be needed again to get the Service to temporarily exclude Pods acting as donors if they go read only. In that case, we would either want to have k8s use the existing haproxy user for this, or if it\u0027s a different user in k8s then parameterize the LB_USER variable in the script template in addition to the HOST variable to work with both kolla-ansible and kolla-k8s.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "395fb5ef2946caf93773bcd93b67fecb404da5ea",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
