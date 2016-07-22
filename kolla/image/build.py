@@ -846,7 +846,7 @@ class KollaWorker(object):
             return
 
         def list_children(images, ancestry):
-            children = ancestry.values()[0]
+            children = list(ancestry.values())[0]
             for image in images:
                 if image.status not in [STATUS_MATCHED]:
                     continue
