@@ -22,9 +22,8 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
         sgdisk --zap-all -- "${OSD_DEV}"
         sgdisk --new=2:1M:5G -- "${JOURNAL_DEV}"
         sgdisk --largest-new=1 -- "${OSD_DEV}"
-        # NOTE(SamYaple): This command may throw errors that we can safely ignore
-        partprobe || true
-
+        # NOTE(shindle): Reload udev if possible, ignore errors
+        /sbin/udevadm trigger || true
     fi
 
     OSD_ID=$(ceph osd create)
@@ -65,7 +64,8 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     # Setting partition name based on ${OSD_ID}
     sgdisk "--change-name=${OSD_PARTITION_NUM}:KOLLA_CEPH_DATA_${OSD_ID}" "--typecode=${OSD_PARTITION_NUM}:${CEPH_OSD_TYPE_CODE}" -- "${OSD_DEV}"
     sgdisk "--change-name=${JOURNAL_PARTITION_NUM}:KOLLA_CEPH_DATA_${OSD_ID}_J" "--typecode=${JOURNAL_PARTITION_NUM}:${CEPH_JOURNAL_TYPE_CODE}" -- "${JOURNAL_DEV}"
-
+    # NOTE(shindle): Reload udev if possible, ignore errors
+    /sbin/udevadm trigger || true
     exit 0
 fi
 

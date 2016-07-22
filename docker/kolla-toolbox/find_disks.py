@@ -84,7 +84,8 @@ def get_id_part_entry_name(dev):
         part = re.sub(r'.*[^\d]', '', dev.device_node)
         parent = dev.find_parent('block').device_node
         # NOTE(Mech422): Need to use -i as -p truncates the partition name
-        out = subprocess.Popen(['/usr/sbin/sgdisk', '-i', part, parent],
+        out = subprocess.Popen("sgdisk -i {} {}".format(part, parent),
+                               shell=True,
                                stdout=subprocess.PIPE).communicate()
         match = re.search(r'Partition name: \'(\w+)\'', out[0])
         if match:
