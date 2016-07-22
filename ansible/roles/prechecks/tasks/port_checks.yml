@@ -464,3 +464,7 @@
 - name: Checking the network_interface ip address configuration
   fail: "msg='Please check the network_interface settings - interface {{ network_interface }} ip address problem'"
   when: hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] is not defined
+
+- name: Checking ceilometer database type configuration
+  fail: "msg='Please check the ceilometer_database_type settings - {{ ceilometer_database_type }} is not enabled'"
+  when: enable_ceilometer | bool and ceilometer_database_type == 'mongodb' and not enable_mongodb | bool
