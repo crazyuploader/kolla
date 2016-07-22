@@ -4,20 +4,18 @@ MAINTAINER {{ maintainer }}
 RUN useradd -r -m --user-group kibana \
     && usermod -a -G kolla kibana
 
+{% import "macros.j2" as macros with context %}
+
 {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
-
-RUN yum -y install \
-        kibana \
-    && yum clean all
-
+    {% set kibana_packages = ['kibana'] %}
 {% elif base_distro in ['ubuntu', 'debian'] %}
-
-RUN apt-get -y install --no-install-recommends \
-        kibana \
-    && apt-get clean
-
+    {% set kibana_packages = ['kibana'] %}
 {% endif %}
 
+RUN {{ macros.install_packages(kibana_packages | customizable("packages"))  }}
+
+{% block kibana_footer %}{% endblock %}
+{% block footer %}{% endblock %}
 {{ include_footer }}
 
 USER kibana
