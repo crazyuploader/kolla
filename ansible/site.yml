@@ -237,7 +237,7 @@
   roles:
     - { role: ceilometer,
         tags: ceilometer,
-        when: enable_ceilometer | bool }
+        when: enable_mongodb | bool and enable_ceilometer | bool }
 
 - hosts:
     - tempest

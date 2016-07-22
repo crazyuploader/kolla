@@ -397,7 +397,7 @@ listen elasticsearch
 {% endfor %}
 {% endif %}
 
-{% if enable_ceilometer | bool %}
+{% if enable_mongodb | bool and enable_ceilometer | bool %}
 listen ceilometer_api
   bind {{ kolla_internal_vip_address }}:{{ ceilometer_api_port }}
 {% for host in groups['ceilometer-api'] %}
