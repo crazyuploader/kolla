@@ -44,7 +44,7 @@ listen rabbitmq_management
 {% endfor %}
 {% endif %}
 
-{% if enable_mongodb | bool %}
+{% if (enable_mongodb | bool) or (enable_ceilometer | bool and ceilometer_database_type == 'mongodb') %}
 listen mongodb
   bind {{ kolla_internal_vip_address }}:{{ mongodb_port }}
 {% for host in groups['mongodb'] %}

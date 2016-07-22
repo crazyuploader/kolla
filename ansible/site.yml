@@ -217,7 +217,8 @@
   roles:
     - { role: mongodb,
         tags: mongodb,
-        when: enable_mongodb | bool }
+        when: (enable_mongodb | bool) or
+              (enable_ceilometer | bool and ceilometer_database_type == 'mongodb') }
 
 - hosts:
     - manila-api
