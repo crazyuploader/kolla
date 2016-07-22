@@ -19,25 +19,25 @@ shared by the internal and admin URLs.
 
 The configuration parameters related to these options are:
   - kolla_internal_vip_address
-  - network_interface
+  - default_network_interface
   - kolla_external_vip_address
-  - kolla_external_vip_interface
+  - default_kolla_external_vip_interface
 
 For the combined option, set the two variables below, while allowing the
 other two to accept their default values.  In this configuration all REST
 API requests, internal and external, will flow over the same network. ::
 
     kolla_internal_vip_address: "10.10.10.254"
-    network_interface: "eth0"
+    default_network_interface: "eth0"
 
 For the separate option, set these four variables.  In this configuration
 the internal and external REST API requests can flow over separate
 networks. ::
 
     kolla_internal_vip_address: "10.10.10.254"
-    network_interface: "eth0"
+    default_network_interface: "eth0"
     kolla_external_vip_address: "10.10.20.254"
-    kolla_external_vip_interface: "eth1"
+    default_kolla_external_vip_interface: "eth1"
 
 Fully Qualified Domain Name Configuration
 =========================================

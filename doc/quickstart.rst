@@ -414,23 +414,23 @@ sure ``globals.yml`` has the following entries:
 
 Please specify an unused IP address in the network to act as a VIP for
 ``kolla_internal_vip_address``. The VIP will be used with keepalived and added
-to the ``api_interface`` as specified in the ``globals.yml`` ::
+to the ``default_api_interface`` as specified in the ``globals.yml`` ::
 
     kolla_internal_vip_address: "10.10.10.254"
 
-The ``network_interface`` variable is the interface to which Kolla binds API
-services. For example, when starting up Mariadb it will bind to the IP on the
-interface list in the ``network_interface`` variable. ::
+The ``default_network_interface`` variable is the interface to which Kolla
+binds API services. For example, when starting up Mariadb it will bind to the
+IP on the interface list in the ``default_network_interface`` variable. ::
 
-    network_interface: "eth0"
+    default_network_interface: "eth0"
 
-The ``neutron_external_interface`` variable is the interface that will be used
-for the external bridge in Neutron. Without this bridge the deployment instance
-traffic will be unable to access the rest of the Internet. In the case of a
-single interface on a machine, a veth pair may be used where one end of the
-veth pair is listed here and the other end is in a bridge on the system. ::
+The ``default_neutron_external_interface`` variable is the interface that will
+be used for the external bridge in Neutron. Without this bridge the deployment
+instance traffic will be unable to access the rest of the Internet. In the case
+of a single interface on a machine, a veth pair may be used where one end of
+the veth pair is listed here and the other end is in a bridge on the system. ::
 
-    neutron_external_interface: "eth1"
+    default_neutron_external_interface: "eth1"
 
 If using a local docker registry, set the ``docker_registry`` information where
 the local registry is operating on IP address 192.168.1.100 and the port 4000.

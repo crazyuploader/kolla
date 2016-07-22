@@ -83,11 +83,13 @@ keepalived_virtual_router_id: "51"
 ####################
 # Networking options
 ####################
-kolla_external_vip_interface: "{{ network_interface }}"
-api_interface: "{{ network_interface }}"
-storage_interface: "{{ network_interface }}"
-cluster_interface: "{{ network_interface }}"
-tunnel_interface: "{{ network_interface }}"
+network_interface: "{{ default_network_interface }}"
+kolla_external_vip_interface: "{{ default_kolla_external_vip_interface | default( network_interface ) }}"
+api_interface: "{{ default_api_interface | default( network_interface ) }}"
+storage_interface: "{{ default_storage_interface | default( network_interface ) }}"
+cluster_interface: "{{ default_cluster_interface | default( network_interface ) }}"
+tunnel_interface: "{{ default_tunnel_interface |  default( network_interface ) }}"
+neutron_external_interface: "{{ default_neutron_external_interface }}"
 
 # Valid options are [ openvswitch, linuxbridge ]
 neutron_plugin_agent: "openvswitch"
