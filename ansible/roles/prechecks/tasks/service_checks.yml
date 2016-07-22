@@ -42,3 +42,9 @@
   register: result
   changed_when: false
   failed_when: result.stdout | regex_replace('(.*ssh_key.*)', '') | search(":")
+
+- name: Checking backend for ceilometer
+  fail: msg="No backend specified for ceilometer"
+  run_once: True
+  when: enable_ceilometer | bool and not enable_mongodb | bool
+  delegate_to: "{{ groups['ceilometer-api'][0] }}"
