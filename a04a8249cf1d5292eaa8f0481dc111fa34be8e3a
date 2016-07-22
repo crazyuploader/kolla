@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dada55a8_6798a56b",
+        "filename": "docker/ceph/ceph-osd/extend_start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-07-22T20:19:32Z",
+      "side": 1,
+      "message": "paul - I have no idea if this is right or wrong - so not voting +2 on this patch as a result.",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "a04a8249cf1d5292eaa8f0481dc111fa34be8e3a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_87f4b987",
+        "filename": "docker/kolla-toolbox/find_disks.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-07-22T20:19:32Z",
+      "side": 1,
+      "message": "shell\u003dTrue is a security problem and in this case I have real concerns about it turning into a OSSA down the road, especially since ceph runs as root, which could lead to a rooted datacenter.  We are in the process of removing all shell\u003dtrue operations, and replacing them with alternatives.\n\nIn this case, i\u0027d use os.environ to read the PATH, then use os.walk to find the sgdisk tool.  I know, kind of hacky, but much more secure.",
+      "revId": "a04a8249cf1d5292eaa8f0481dc111fa34be8e3a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
