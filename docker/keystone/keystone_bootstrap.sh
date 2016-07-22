@@ -49,7 +49,9 @@ if [[ $? != 0 ]]; then
     fail_json "${keystone_bootstrap}"
 fi
 
-changed=$(echo "${keystone_bootstrap}" | awk '
+role_user_create=$(openstack --os-username "${USERNAME}" --os-password "${PASSWORD}"  --os-tenant-name "${PROJECT}" --os-auth-url "${ADMIN_URL}" --os-identity-api-version 3 role create user 2>&1)
+
+changed=$(echo "${keystone_bootstrap}" "${role_user_create}" | awk '
     /Domain default already exists, skipping creation./ ||
     /Project '"${PROJECT}"' already exists, skipping creation./ ||
     /User '"${USERNAME}"' already exists, skipping creation./ ||
@@ -58,9 +60,10 @@ changed=$(echo "${keystone_bootstrap}" | awk '
     /Region '"${REGION}"' exists, skipping creation./ ||
     /Skipping admin endpoint as already created/ ||
     /Skipping internal endpoint as already created/ ||
-    /Skipping public endpoint as already created/ {count++}
+    /Skipping public endpoint as already created/ ||
+    /Conflict occurred attempting to store role - Duplicate Entry/ {count++}
     END {
-        if (count == 9) changed="false"; else changed="true"
+        if (count == 10) changed="false"; else changed="true"
         print changed
     }'
 )
