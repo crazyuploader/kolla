@@ -87,7 +87,7 @@ Please modify accordingly if your setup is different.
     docker run \
       -v /etc/kolla/config/swift/:/etc/kolla/config/swift/ \
       kolla/${KOLLA_BASE_DISTRO}-${KOLLA_INSTALL_TYPE}-swift-base swift-ring-builder \
-      /etc/kolla/config/swift/object.builder add r1z1-${KOLLA_INTERNAL_ADDRESS}:6000/d${i} 1;
+      /etc/kolla/config/swift/object.builder add r1z1-${KOLLA_INTERNAL_ADDRESS}:6000/d${i} 1 100;
   done
 
   # Account ring
@@ -100,7 +100,7 @@ Please modify accordingly if your setup is different.
     docker run \
       -v /etc/kolla/config/swift/:/etc/kolla/config/swift/ \
       kolla/${KOLLA_BASE_DISTRO}-${KOLLA_INSTALL_TYPE}-swift-base swift-ring-builder \
-      /etc/kolla/config/swift/account.builder add r1z1-${KOLLA_INTERNAL_ADDRESS}:6001/d${i} 1;
+      /etc/kolla/config/swift/account.builder add r1z1-${KOLLA_INTERNAL_ADDRESS}:6001/d${i} 1 100;
   done
 
   # Container ring
@@ -113,7 +113,7 @@ Please modify accordingly if your setup is different.
     docker run \
       -v /etc/kolla/config/swift/:/etc/kolla/config/swift/ \
       kolla/${KOLLA_BASE_DISTRO}-${KOLLA_INSTALL_TYPE}-swift-base swift-ring-builder \
-      /etc/kolla/config/swift/container.builder add r1z1-${KOLLA_INTERNAL_ADDRESS}:6002/d${i} 1;
+      /etc/kolla/config/swift/container.builder add r1z1-${KOLLA_INTERNAL_ADDRESS}:6002/d${i} 1 100;
   done
 
   for ring in object account container; do
