@@ -20,6 +20,13 @@
         tags: influxdb,
         when: enable_influxdb | bool }
 
+- hosts:
+    - telegraf
+  roles:
+    - { role: telegraf,
+        tags: telegraf,
+        when: enable_telegraf | bool }
+
 - hosts: haproxy
   roles:
     - { role: haproxy,
