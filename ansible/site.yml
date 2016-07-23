@@ -1,4 +1,9 @@
 ---
+- hosts: influxdb
+  roles:
+    - { role: influxdb,
+        tags: ['perfmon', 'influxdb'] }
+
 - hosts:
     - ceph-mon
     - ceph-osd
@@ -251,6 +256,7 @@
         when: enable_aodh | bool }
 
 - hosts:
+<<<<<<< HEAD
     - congress-api
     - congress-policy-engine
     - congress-datasource
@@ -260,6 +266,13 @@
     - { role: congress,
         tags: congress,
         when: enable_congress | bool }
+=======
+    - telegraf
+  roles:
+    - { role: telegraf,
+        tags: telegraf,
+        when: enable_telegraf | bool }
+>>>>>>> bf40e9b... Added telegraf role
 
 - hosts:
     - tempest
