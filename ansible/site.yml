@@ -2,8 +2,7 @@
 - hosts: influxdb
   roles:
     - { role: influxdb,
-        tags: ['perfmon', 'influxdb'],
-        when: enable_performance_monitoring | bool }
+        tags: ['perfmon', 'influxdb'] }
 
 - hosts:
     - ceph-mon
@@ -270,3 +269,10 @@
     - { role: watcher,
         tags: watcher,
         when: enable_watcher | bool }
+
+- hosts: all
+  roles:
+    - { role: telegraf,
+        tags: ['perfmon', 'telegraf'],
+        when: enable_performance_monitoring | bool }
+
