@@ -1,0 +1,31 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+RUN curl https://grafanarel.s3.amazonaws.com/builds/grafana-3.1.0-1468321182.x86_64.rpm > /tmp/grafana.rpm \
+    && rpm -Uvh /tmp/grafana.rpm \
+    && rm /tmp/grafana.rpm
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN curl https://grafanarel.s3.amazonaws.com/builds/grafana_3.1.0-1468321182_amd64.deb > /tmp/grafana.deb\
+    && apt-get -y install adduser libfontconfig \
+    && dpkg -i /tmp/grafana.deb \
+    && rm /tmp/grafana.deb
+
+{% endif %}
+
+RUN grafana-cli plugins install grafana-piechart-panel \
+    && grafana-cli plugins install grafana-clock-panel \
+    && grafana-cli plugins install grafana-worldmap-panel
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start
+
+COPY run.sh /run.sh
+RUN chmod 755 /run.sh
+
+{{ include_footer }}
+
+USER root
