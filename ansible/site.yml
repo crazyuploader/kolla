@@ -1,4 +1,10 @@
 ---
+- hosts: all
+  roles:
+    - { role: telegraf,
+        tags: ['perfmon', 'telegraf'],
+        when: enable_performance_monitoring | bool }
+
 - hosts:
     - ceph-mon
     - ceph-osd
