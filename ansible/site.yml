@@ -256,3 +256,9 @@
     - { role: watcher,
         tags: watcher,
         when: enable_watcher | bool }
+
+- hosts: all
+  roles:
+    - { role: telegraf,
+        tags: ['perfmon', 'telegraf'],
+        when: enable_performance_monitoring | bool }
