@@ -24,9 +24,15 @@ compute01
 [storage]
 storage01
 
+# Monitoring nodes will run all components necessary to monitor performance of the environment.
+[monitoring]
+mon01
 
 # You can explicitly specify which hosts run each project by updating the
 # groups in the sections below. Common services are grouped together.
+[influxdb:children]
+monitoring
+
 [kibana:children]
 control
 
