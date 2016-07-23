@@ -1,0 +1,31 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+{% import "macros.j2" as macros with context %}
+
+{% if install_type == 'binary' %}
+    {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+       {% set telegraf_packages = [] %}
+
+RUN wget https://dl.influxdata.com/telegraf/releases/telegraf-0.13.1.x86_64.rpm > /tmp/telegraf.rpm \
+    && rpm -Uvh /tmp/telegraf.rpm \
+    && rm /tmp/telegraf.rpm
+
+    {% elif base_distro in ['ubuntu'] %}
+        {% set telegraf_packages = [] %}
+
+RUN curl https://dl.influxdata.com/telegraf/releases/telegraf_0.13.1_amd64.deb > /tmp/telegraf.deb \
+    && dpkg -i /tmp/telegraf.deb \
+    && rm /tmp/telegraf.deb
+
+    {% endif %}
+RUN {{ macros.install_packages(telegraf_packages | customizable("packages")) }}
+{% endif %}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start
+
+{% block telegraf_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+{{ include_footer }}
+
+USER telegraf
