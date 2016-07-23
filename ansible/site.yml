@@ -1,4 +1,9 @@
 ---
+- hosts: influxdb
+  roles:
+    - { role: influxdb,
+        tags: ['perfmon', 'influxdb'] }
+
 - hosts:
     - ceph-mon
     - ceph-osd
@@ -260,6 +265,13 @@
     - { role: congress,
         tags: congress,
         when: enable_congress | bool }
+
+- hosts:
+    - telegraf
+  roles:
+    - { role: telegraf,
+        tags: telegraf,
+        when: enable_telegraf | bool }
 
 - hosts:
     - tempest
