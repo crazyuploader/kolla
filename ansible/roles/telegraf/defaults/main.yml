@@ -1,0 +1,19 @@
+---
+project_name: "telegraf"
+
+
+####################
+# Docker
+####################
+telegraf_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-telegraf"
+telegraf_tag: "{{ openstack_release }}"
+telegraf_image_full: "{{ telegraf_image }}:{{ telegraf_tag }}"
+
+
+####################
+# Protocols
+####################
+elasticsearch_proto: "{{ internal_procotol }}"
+haproxy_proto: "{{ internal_protocol }}"
+influxdb_proto: "{{ internal_protocol }}"
+rabbitmq_management_proto: "{{ internal_protocol }}"
