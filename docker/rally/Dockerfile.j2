@@ -1,21 +1,18 @@
 FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
 MAINTAINER {{ maintainer }}
 
+{% import "macros.j2" as macros with context %}
+
 {% if install_type == 'binary' %}
-    {% if base_distro in ['fedora', 'centos', 'oraclelinux', 'rhel'] %}
 
-RUN yum -y install \
-        openstack-rally \
-    && yum clean all \
-    && useradd --user-group rally
+{% if base_distro in ['fedora', 'centos', 'oraclelinux', 'rhel'] %}
+    {% set rally_base_packages = ['openstack-rally'] %}
+{% elif base_distro in ['ubuntu'] %}
+    {% set rally_base_packages = ['rally'] %}
 
-    {% elif base_distro in ['ubuntu'] %}
+{% endif %}
+RUN {{ macros.install_packages(rally_base_packages | customizable("packages")) }}
 
-RUN apt-get -y install --no-install-recommends \
-        rally \
-    && apt-get clean
-
-    {% endif %}
 {% elif install_type == 'source' %}
 
 ADD rally-archive /rally-source
