@@ -73,7 +73,8 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
                        "congress-base",
                        "bifrost-base",
                        "influxdb",
-                       "telegraf"]
+                       "telegraf",
+                       "grafana"]
 
     def setUp(self):
         super(BuildTestCentosBinary, self).setUp()
