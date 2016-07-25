@@ -1,21 +1,15 @@
 FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
 MAINTAINER {{ maintainer }}
+{% import "macros.j2" as macros with context %}
 
 {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
-
-RUN yum -y install \
-        https://github.com/mozilla-services/heka/releases/download/v0.10.0/heka-0_10_0-linux-amd64.rpm \
-    && yum clean all \
-    && useradd --user-group heka \
-    && mkdir /etc/heka
+    {% set heka_packages = ['https://github.com/mozilla-services/heka/releases/download/v0.10.0/heka-0_10_0-linux-amd64.rpm']
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
-
-RUN curl --location https://github.com/mozilla-services/heka/releases/download/v0.10.0/heka_0.10.0_amd64.deb -o heka_0.10.0_amd64.deb \
-    && dpkg -i heka_0.10.0_amd64.deb \
-    && rm -f heka_0.10.0_amd64.deb
-
+    {% set heka_packages = ['https://github.com/mozilla-services/heka/releases/download/v0.10.0/heka_0.10.0_amd64.deb']
 {% endif %}
+
+RUN {{ macros.install_packages(heat_engine_packages | customizable("packages")) }}
 
 COPY plugins/modules /usr/share/heka/lua_modules/
 COPY plugins/decoders /usr/share/heka/lua_decoders/
