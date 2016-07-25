@@ -1,0 +1,32 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+{% import "macros.j2" as macros with context %}
+
+{% if install_type == 'binary' %}
+    {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+       {% set grafana_packages = ['grafana'] %}
+    {% elif base_distro in ['ubuntu'] %}
+        {% set grafana_packages = ['grafana'] %}
+    {% endif %}
+RUN {{ macros.install_packages(grafana_packages | customizable("packages")) }}
+{% endif %}
+
+RUN curl -L https://github.com/tianon/gosu/releases/download/1.7/gosu-amd64 > /usr/sbin/gosu \
+    && chmod +x /usr/sbin/gosu
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+COPY run.sh /run.sh
+COPY grafana_sudoers /etc/sudoers.d/kolla_grafana_sudoers
+
+RUN chmod 755 /usr/local/bin/kolla_extend_start \
+    && chmod 750 /etc/sudoers.d \
+    && chmod 440 /etc/sudoers.d/kolla_grafana_sudoers \
+    && chown grafana:grafana /run.sh \
+    && chmod 540 /run.sh \
+    && usermod -a -G kolla grafana
+
+{% block grafana_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+{{ include_footer }}
+
+USER grafana
