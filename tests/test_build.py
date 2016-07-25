@@ -72,7 +72,8 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
                        "watcher-base",
                        "congress-base",
                        "bifrost-base",
-                       "cloudkitty-base"]
+                       "cloudkitty-base",
+                       "grafana"]
 
     def setUp(self):
         super(BuildTestCentosBinary, self).setUp()
@@ -123,7 +124,8 @@ class BuildTestOracleLinuxBinary(BuildTest, base.BaseTestCase):
                        "watcher-base",
                        "congress-base",
                        "bifrost-base",
-                       "cloudkitty-base"]
+                       "cloudkitty-base",
+                       "grafana"]
 
     def setUp(self):
         super(BuildTestOracleLinuxBinary, self).setUp()
