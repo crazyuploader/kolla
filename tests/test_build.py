@@ -73,6 +73,7 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
                        "congress-base",
                        "bifrost-base",
                        "cloudkitty-base"]
+                       "grafana"]
 
     def setUp(self):
         super(BuildTestCentosBinary, self).setUp()
@@ -123,7 +124,11 @@ class BuildTestOracleLinuxBinary(BuildTest, base.BaseTestCase):
                        "watcher-base",
                        "congress-base",
                        "bifrost-base",
+<<<<<<< HEAD
                        "cloudkitty-base"]
+=======
+                       "grafana"]
+>>>>>>> aa3a98a... Added grafana container
 
     def setUp(self):
         super(BuildTestOracleLinuxBinary, self).setUp()
