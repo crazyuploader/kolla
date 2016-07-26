@@ -46,7 +46,7 @@ and OverlayFS. In order to update kernel in Ubuntu 14.04 LTS to 4.2, run:
 
 ::
 
-    apt-get -y install linux-image-generic-lts-wily
+    apt-get install linux-image-generic-lts-wily
 
 .. NOTE:: Install is *very* sensitive about version of components. Please
   review carefully because default Operating System repos are likely out of
@@ -66,11 +66,11 @@ Make sure the ``pip`` package manager is installed and upgraded to latest before
 ::
 
     # CentOS 7
-    yum -y install epel-release
-    yum -y install python-pip
+    yum install epel-release
+    yum install python-pip
 
     # Ubuntu 14.04 LTS
-    apt-get -y install python-pip
+    apt-get install python-pip
 
     # Upgrade pip and check version
     pip install -U pip
@@ -114,9 +114,18 @@ the drop-in unit file as follows, reload and restart the docker service:
     MountFlags=shared
     EOF
 
+Restart docker by executing the following commands:
+
+::
+
+    # CentOS
     # Run these commands to reload the daemon
     systemctl daemon-reload
     systemctl restart docker
+
+    # Ubuntu
+    service docker restart
+
 
 For Ubuntu 14.04 which uses upstart instead of systemd, run the following:
 
@@ -128,7 +137,7 @@ For Ubuntu 14.04 which uses upstart instead of systemd, run the following:
   host, the backend storage driver must not be AUFS (see the known issues in
   :doc:`image-building`).
 
-.. NOTE:: On ubuntu 16.04, please uninstall ``lxd`` and ``lxc`` packages. (issue
+.. NOTE:: On Ubuntu 16.04, please uninstall ``lxd`` and ``lxc`` packages. (issue
   with cgroup mounts, mounts exponentially increasing when restarting container).
 
 On the target hosts you also need an updated version of the Docker python
@@ -138,7 +147,7 @@ libraries:
 
 ::
 
-    yum install -y python-docker-py
+    yum install python-docker-py
 
 
 Or using ``pip`` to install a latest version:
@@ -198,7 +207,7 @@ libvirt profile.
 
 ::
 
-   sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.libvirtd
+   apparmor_parser -R /etc/apparmor.d/usr.sbin.libvirtd
 
 
 Kolla deploys OpenStack using `Ansible <http://www.ansible.com>`__. Install
@@ -216,7 +225,7 @@ On CentOS or RHEL systems, this can be done using:
 
 ::
 
-    yum -y install ansible
+    yum install ansible
 
 Many DEB based systems do not meet Kolla's Ansible version requirements. It is
 recommended to use pip to install Ansible >2.0. Finally Ansible >2.0  may be
@@ -269,17 +278,17 @@ client code:
 ::
 
    # Ubuntu
-   apt-get install -y python-dev libffi-dev libssl-dev gcc
+   apt-get install python-dev libffi-dev libssl-dev gcc
 
    # CentOS 7
-   yum -y install python-devel libffi-devel openssl-devel gcc
+   yum install python-devel libffi-devel openssl-devel gcc
 
 
 To install the clients use:
 
 ::
 
-    yum install -y python-openstackclient python-neutronclient
+    yum install python-openstackclient python-neutronclient
 
 
 Or using ``pip`` to install:
@@ -527,7 +536,7 @@ environment with a glance image and neutron networks:
 
 ::
 
-    source /etc/kolla/admin-openrc.sh
+    . /etc/kolla/admin-openrc.sh
     kolla/tools/init-runonce
 
 Failures
