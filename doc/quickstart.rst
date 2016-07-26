@@ -70,10 +70,10 @@ Make sure the ``pip`` package manager is installed and upgraded to latest before
     yum -y install python-pip
 
     # Ubuntu 14.04 LTS
-    apt-get -y install python-pip
+    sudo apt-get -y install python-pip
 
     # Upgrade pip and check version
-    pip install -U pip
+    sudo pip install -U pip
     pip -V
 
 
@@ -114,9 +114,18 @@ the drop-in unit file as follows, reload and restart the docker service:
     MountFlags=shared
     EOF
 
+Restart docker by executing the following commands:
+
+::
+
+    # CentOS
     # Run these commands to reload the daemon
     systemctl daemon-reload
     systemctl restart docker
+
+    # Ubuntu
+    sudo service docker restart
+
 
 For Ubuntu 14.04 which uses upstart instead of systemd, run the following:
 
@@ -128,7 +137,7 @@ For Ubuntu 14.04 which uses upstart instead of systemd, run the following:
   host, the backend storage driver must not be AUFS (see the known issues in
   :doc:`image-building`).
 
-.. NOTE:: On ubuntu 16.04, please uninstall ``lxd`` and ``lxc`` packages. (issue
+.. NOTE:: On Ubuntu 16.04, please uninstall ``lxd`` and ``lxc`` packages. (issue
   with cgroup mounts, mounts exponentially increasing when restarting container).
 
 On the target hosts you also need an updated version of the Docker python
@@ -145,7 +154,7 @@ Or using ``pip`` to install a latest version:
 
 ::
 
-    pip install -U docker-py
+    sudo pip install -U docker-py
 
 
 OpenStack, RabbitMQ, and Ceph require all hosts to have matching times to
@@ -171,7 +180,7 @@ To install and start on Debian based systems execute the following:
 
 ::
 
-    apt-get install ntp
+    sudo apt-get install ntp
 
 Libvirt is started by default on many operating systems. Please disable
 ``libvirt`` on any machines that will be deployment targets. Only one copy of
@@ -184,7 +193,7 @@ libvirt may be running at a time.
     systemctl disable libvirtd.service
 
     # Ubuntu
-    service libvirt-bin stop
+    sudo service libvirt-bin stop
     update-rc.d libvirt-bin disable
 
 On Ubuntu, apparmor will sometimes prevent libvirt from working.
@@ -224,14 +233,14 @@ installed using:
 
 ::
 
-    pip install -U ansible
+    sudo pip install -U ansible
 
 If DEB based systems include a version of Ansible that meets Kolla's version
 requirements it can be installed by:
 
 ::
 
-    apt-get install ansible
+    sudo apt-get install ansible
 
 
 Install Kolla
@@ -247,7 +256,7 @@ To install Kolla tools and Python dependencies use:
 
 ::
 
-    pip install kolla/
+    sudo pip install kolla/
 
 Kolla holds configurations files in ``etc/kolla``. Copy the configuration files
 to ``/etc``:
@@ -269,7 +278,7 @@ client code:
 ::
 
    # Ubuntu
-   apt-get install -y python-dev libffi-dev libssl-dev gcc
+   sudo apt-get install -y python-dev libffi-dev libssl-dev gcc
 
    # CentOS 7
    yum -y install python-devel libffi-devel openssl-devel gcc
@@ -286,7 +295,7 @@ Or using ``pip`` to install:
 
 ::
 
-    pip install -U python-openstackclient python-neutronclient
+    sudo pip install -U python-openstackclient python-neutronclient
 
 Local Registry
 ==============
