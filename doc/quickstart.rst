@@ -116,9 +116,18 @@ the drop-in unit file as follows, reload and restart the docker service:
     MountFlags=shared
     EOF
 
+Restart docker by executing the following commands:
+
+::
+
+    # CentOS
     # Run these commands to reload the daemon
     systemctl daemon-reload
     systemctl restart docker
+
+    # Ubuntu
+    service docker restart
+
 
 For Ubuntu 14.04 which uses upstart instead of systemd, run the following:
 
@@ -130,7 +139,7 @@ For Ubuntu 14.04 which uses upstart instead of systemd, run the following:
   host, the backend storage driver must not be AUFS (see the known issues in
   :doc:`image-building`).
 
-.. note:: On ubuntu 16.04, please uninstall ``lxd`` and ``lxc`` packages. (issue
+.. note:: On Ubuntu 16.04, please uninstall ``lxd`` and ``lxc`` packages. (issue
   with cgroup mounts, mounts exponentially increasing when restarting container).
 
 On the target hosts you also need an updated version of the Docker python
@@ -186,7 +195,7 @@ libvirt may be running at a time.
     systemctl disable libvirtd.service
 
     # Ubuntu
-    service libvirt-bin stop
+    sudo service libvirt-bin stop
     update-rc.d libvirt-bin disable
 
 On Ubuntu, apparmor will sometimes prevent libvirt from working.
