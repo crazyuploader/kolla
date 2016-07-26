@@ -48,6 +48,12 @@ class SanityChecks(object):
     def swift(cloud):
         [container for container in cloud.swift_client.list()]
 
+    @staticmethod
+    def nova(cloud):
+        cloud.create_flavor("test", 1, 1, 1, 1)
+        cloud.nova_client.flavors.delete(1)
+
+
 
 def main():
     module = AnsibleModule(
