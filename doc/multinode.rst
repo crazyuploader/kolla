@@ -52,7 +52,7 @@ Edit ``/etc/default/docker`` and add:
     # Ubuntu
     DOCKER_OPTS="--insecure-registry 192.168.1.100:4000"
 
-If ubuntu is using systemd, additional settings needs to be configured. 
+If ubuntu is using systemd, additional settings needs to be configured.
 Copy docker's systemd unit file to ``/etc/systemd/system/`` directory:
 
 ::
@@ -60,7 +60,7 @@ Copy docker's systemd unit file to ``/etc/systemd/system/`` directory:
     # cp /lib/systemd/system/docker.service /etc/systemd/system/docker.service
 
 Next, modify ``/etc/systemd/system/docker.service``, add ``environmentFile``
-variable and add ``$DOCKER_OPTS`` to the end of ExecStart in ``[Service]`` 
+variable and add ``$DOCKER_OPTS`` to the end of ExecStart in ``[Service]``
 section:
 
 ::
@@ -74,12 +74,12 @@ Restart docker by executing the following commands:
 
 ::
 
-    # CentOS or Ubuntu with systemd
+    # CentOS
     systemctl daemon-reload
     systemctl stop docker
     systemctl start docker
 
-    # Ubuntu with upstart or sysvinit
+    # Ubuntu
     sudo service docker restart
 
 Edit the Inventory File
