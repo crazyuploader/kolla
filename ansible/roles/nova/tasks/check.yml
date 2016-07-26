@@ -1,0 +1,19 @@
+---
+- name: Nova sanity checks
+  command: docker exec -t kolla_toolbox /usr/bin/ansible localhost
+    -m kolla_sanity
+    -a "service=nova
+        project=service
+        user=admin
+        password={{ nova_keystone_password }}
+        role=admin
+        region_name={{ openstack_region_name }}
+        auth={{ '{{ openstack_nova_auth }}' }}"
+    -e "{'openstack_nova_auth':{{ openstack_nova_auth }}}"
+  register: nova_sanity
+  changed_when: "{{ nova_sanity.stdout.find('localhost | SUCCESS => ') != -1 and (nova_sanity.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed }}"
+  until: nova_sanity.stdout.split()[2] == 'SUCCESS'
+  retries: 1
+  delay: 5
+  run_once: True
+  when: kolla_enable_sanity_nova | bool
