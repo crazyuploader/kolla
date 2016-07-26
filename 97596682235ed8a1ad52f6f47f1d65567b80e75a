@@ -1,0 +1,331 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dada55a8_fdcc9d36",
+        "filename": "ansible/inventory/all-in-one",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-26T21:49:16Z",
+      "side": 1,
+      "message": "i don\u0027t think this should be needed as the networking-sfc-agent is a replacement for the normal neutron ovs agent so when you change the image name it will be deployed wherever the neutron ovs agent would have been deployed.\n\ncreating a separate group would allow the deployer to create an invalid configuration where you have a mix of some host using the sfc agent and some using the standard agent.\n\nif a vm is added to a chain but scheduled to a node with the standard agent the service chain config will never be applied on that node and the chain will be broken.\n\nthis would be a silent failure as the standard agent will never pull the rpc message from the message bus.\n\nthis could technically be worked around by creating a host aggregate for sfc capable hosts and a host aggregate for normal host but that relies entirely on the operator doing the right thing and is not discoverable by the tenant from the api. so i would stronly discourage allow the operator this flexablity in this case.",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 7
+      },
+      "revId": "97596682235ed8a1ad52f6f47f1d65567b80e75a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_dde2799f",
+        "filename": "ansible/inventory/multinode",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-26T21:49:16Z",
+      "side": 1,
+      "message": "see comment in all-in-one inventroy",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 7
+      },
+      "revId": "97596682235ed8a1ad52f6f47f1d65567b80e75a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_98976f8f",
+        "filename": "ansible/roles/neutron/defaults/main.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-26T21:49:16Z",
+      "side": 1,
+      "message": "when not enable_neutron_networking_sfc\nneutron_openvswitch_agent_image_full: \"{{ neutron_networking_sfc_agent_image_full }}\"\nwhen enable_neutron_networking_sfc\n\nnot sure if that systax is vaild\nbut basically you chould cange the image name if \nenable_neutron_networking_sfc is true.",
+      "revId": "97596682235ed8a1ad52f6f47f1d65567b80e75a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_1d325110",
+        "filename": "ansible/roles/neutron/tasks/bootstrap_service.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-26T21:49:16Z",
+      "side": 1,
+      "message": "this is not needed if you change then name of the \nneutron_server_image_full to be  neutron_networking_sfc_agent_image_full\nif enable_neutron_networking_sfc is yes.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 64
+      },
+      "revId": "97596682235ed8a1ad52f6f47f1d65567b80e75a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_586a17ee",
+        "filename": "ansible/roles/neutron/tasks/deploy.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-26T21:49:16Z",
+      "side": 1,
+      "message": "new group is not need",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 71
+      },
+      "revId": "97596682235ed8a1ad52f6f47f1d65567b80e75a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_d87e07ae",
+        "filename": "ansible/roles/neutron/tasks/deploy.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-26T21:49:16Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 71
+      },
+      "revId": "97596682235ed8a1ad52f6f47f1d65567b80e75a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_f8366b01",
+        "filename": "ansible/roles/neutron/tasks/do_reconfigure.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-26T21:49:16Z",
+      "side": 1,
+      "message": "new group is not need",
+      "range": {
+        "startLine": 17,
+        "startChar": 44,
+        "endLine": 17,
+        "endChar": 79
+      },
+      "revId": "97596682235ed8a1ad52f6f47f1d65567b80e75a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_383da3dd",
+        "filename": "ansible/roles/neutron/tasks/do_reconfigure.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-26T21:49:16Z",
+      "side": 1,
+      "message": "new group is not need",
+      "range": {
+        "startLine": 34,
+        "startChar": 10,
+        "endLine": 34,
+        "endChar": 73
+      },
+      "revId": "97596682235ed8a1ad52f6f47f1d65567b80e75a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_78239bbd",
+        "filename": "ansible/roles/neutron/tasks/do_reconfigure.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-26T21:49:16Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 73
+      },
+      "revId": "97596682235ed8a1ad52f6f47f1d65567b80e75a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_980daf40",
+        "filename": "ansible/roles/neutron/tasks/do_reconfigure.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-26T21:49:16Z",
+      "side": 1,
+      "message": "new group is not need\nsame for other instances below",
+      "range": {
+        "startLine": 77,
+        "startChar": 44,
+        "endLine": 77,
+        "endChar": 79
+      },
+      "revId": "97596682235ed8a1ad52f6f47f1d65567b80e75a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_b8c23351",
+        "filename": "ansible/roles/neutron/tasks/reconfigure.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-26T21:49:16Z",
+      "side": 1,
+      "message": "again a new group is not a good idea here.",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 82
+      },
+      "revId": "97596682235ed8a1ad52f6f47f1d65567b80e75a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_ec522c12",
+        "filename": "ansible/roles/neutron/tasks/start.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-26T21:49:16Z",
+      "side": 1,
+      "message": "this is not need as the the sfc agent will be lauched inplace of the standard agent above.\n\nalso as written this would result in to copies fo the ovs neutron agent running on the plathform. the standard version and the sfc version.",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 66
+      },
+      "revId": "97596682235ed8a1ad52f6f47f1d65567b80e75a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_0c006000",
+        "filename": "ansible/roles/neutron/tasks/start.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-26T21:49:16Z",
+      "side": 1,
+      "message": "new group is not need",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 66
+      },
+      "revId": "97596682235ed8a1ad52f6f47f1d65567b80e75a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_4c5418fd",
+        "filename": "ansible/roles/neutron/tasks/upgrade.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-26T21:49:16Z",
+      "side": 1,
+      "message": "new group is not need",
+      "revId": "97596682235ed8a1ad52f6f47f1d65567b80e75a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_6c663cee",
+        "filename": "ansible/roles/neutron/templates/neutron.conf.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-07-26T21:49:16Z",
+      "side": 1,
+      "message": "nit: it might better to generate this with a macros but its fine as it is for now.",
+      "revId": "97596682235ed8a1ad52f6f47f1d65567b80e75a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
