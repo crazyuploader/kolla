@@ -74,12 +74,12 @@ Restart docker by executing the following commands:
 
 ::
 
-    # CentOS or Ubuntu with systemd
+    # CentOS
     systemctl daemon-reload
     systemctl stop docker
     systemctl start docker
 
-    # Ubuntu with upstart or sysvinit
+    # Ubuntu
     sudo service docker restart
 
 Edit the Inventory File
