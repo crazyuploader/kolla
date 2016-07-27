@@ -11,6 +11,12 @@
         tags: ['perfmon', 'influxdb'],
         when: enable_performance_monitoring | bool }
 
+- hosts: grafana
+  roles:
+    - { role: grafana,
+        tags: ['perfmon', 'grafana'],
+        when: enable_performance_monitoring | bool }
+
 - hosts:
     - ceph-mon
     - ceph-osd
