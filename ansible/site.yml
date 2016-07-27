@@ -1,4 +1,10 @@
 ---
+- hosts: grafana
+  roles:
+    - { role: grafana,
+        tags: grafana,
+        when: enable_grafana | bool }
+
 - hosts:
     - ceph-mon
     - ceph-osd
