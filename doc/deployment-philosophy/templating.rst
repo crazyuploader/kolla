@@ -1,4 +1,4 @@
-.. _deployment-philosophy:
+.. _templating:
 
 =============================
 Kolla's Deployment Philosophy
