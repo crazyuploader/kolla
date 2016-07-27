@@ -71,7 +71,7 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
                        "vmtp",
                        "watcher-base",
                        "congress-base",
-                       "bifrost-base"]
+                       "bifrost-base",]
 
     def setUp(self):
         super(BuildTestCentosBinary, self).setUp()

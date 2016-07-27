@@ -14,7 +14,27 @@
         tags: elasticsearch,
         when: enable_elasticsearch | bool }
 
-- hosts: haproxy
+- hosts: influxdb
+  roles:
+    - { role: influxdb,
+        tags: influxdb,
+        when: enable_influxdb | bool }
+
+- hosts:
+    - cinder-api
+    - glance-api
+    - haproxy
+    - keystone
+    - mariadb
+    - iscsid
+    - tgtd
+    - multipathd
+    - murano-api
+    - neutron-server
+    - nova-api
+    - rabbitmq
+    - swift-proxy-server
+    - heat-api
   roles:
     - { role: haproxy,
         tags: haproxy,
