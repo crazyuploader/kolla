@@ -1,4 +1,18 @@
 ---
+<<<<<<< HEAD
+=======
+- hosts: influxdb
+  roles:
+    - { role: influxdb,
+        tags: ['perfmon', 'influxdb'] }
+
+- hosts: grafana
+  roles:
+    - { role: grafana,
+        tags: ['perfmon', 'grafana'],
+        when: enable_performance_monitoring | bool }
+
+>>>>>>> Added grafana role
 - hosts:
     - ceph-mon
     - ceph-osd
