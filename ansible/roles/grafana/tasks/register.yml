@@ -1,0 +1,14 @@
+---
+- name: Waiting for Grafana to become ready
+  wait_for: host="{{ hostvars[groups['influxdb'][0]]['ansible_' + hostvars[groups['influxdb'][0]]['api_interface']]['ipv4']['address'] }}" port=3000 delay=10 state=drained
+
+- name: Creating Grafana data source
+  command: docker exec -t kolla_toolbox /usr/bin/ansible localhost
+    -m kolla_grafana_datasource
+    -a "influxdb_host={{ hostvars[groups['influxdb'][0]]['ansible_' + hostvars[groups['influxdb'][0]]['api_interface']]['ipv4']['address'] }}"
+  register: grafana_datasource
+  changed_when: "{{ grafana_datasource.stdout.find('localhost | SUCCESS => ') != -1 and (grafana_datasource.stdout.split('localhost | SUCCESS => ')[1]|from_json).changed }}"
+  until: grafana_datasource.stdout.split()[2] == 'SUCCESS'
+  retries: 10
+  delay: 10
+  run_once: True
