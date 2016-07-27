@@ -1,4 +1,10 @@
 ---
+- hosts: influxdb
+  roles:
+    - { role: influxdb,
+        tags: ['perfmon', 'influxdb'],
+        when: enable_performance_monitoring | bool }
+
 - hosts:
     - ceph-mon
     - ceph-osd
