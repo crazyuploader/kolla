@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bacf61ea_ecd10afd",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-07-28T13:42:28Z",
+      "side": 1,
+      "message": "Like this solution.",
+      "revId": "09113f5c8dca139fab442e1591f07a50f4fabcd9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_ecf8ea7e",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-07-28T13:42:28Z",
+      "side": 1,
+      "message": "add the explanation here: why the k8s need use api_interface_address to `0.0.0.0`.",
+      "revId": "09113f5c8dca139fab442e1591f07a50f4fabcd9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_4ce2d6d6",
+        "filename": "ansible/roles/mariadb/templates/galera.cnf.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-07-28T13:42:28Z",
+      "side": 1,
+      "message": "will this be better?\n\n{% if orchestration_engine \u003d\u003d \u0027KUBERNETES\u0027 %}\n{% set wsrep_driver\u003d\u0027none\u0027 %}\n{% else %}\n{% set wsrep_driver \u003d \u0027/usr/lib/galera/libgalera_smm.so\u0027 if kolla_base_distro \u003d\u003d \u0027ubuntu\u0027 else \u0027/usr/lib64/galera/libgalera_smm.so\u0027 %}\n\notherwise, when if see \n\n{%- set wsrep_driver \u003d \u0027none\u0027 if orchestration_engine \u003d\u003d \u0027KUBERNETES\u0027 else wsrep_driver %}\n\nit takes me several seconds to find what\u0027s the original wsrep_driver is.",
+      "revId": "09113f5c8dca139fab442e1591f07a50f4fabcd9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_ec20ea4b",
+        "filename": "ansible/roles/mariadb/templates/galera.cnf.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-07-28T13:42:28Z",
+      "side": 1,
+      "message": "should this remove? \n\nwe can move this to the group_vars/all.yml file rather then explain everywhere when use api_interface_address.",
+      "revId": "09113f5c8dca139fab442e1591f07a50f4fabcd9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_8ceccec8",
+        "filename": "ansible/roles/mariadb/templates/wsrep-notify.sh.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-07-28T13:42:28Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "09113f5c8dca139fab442e1591f07a50f4fabcd9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
