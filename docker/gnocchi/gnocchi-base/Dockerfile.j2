@@ -3,23 +3,48 @@ MAINTAINER {{ maintainer }}
 
 {% if install_type == 'binary' %}
     {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
-
 RUN yum -y install \
         openstack-gnocchi-common \
+        python-gnocchiclinet \
+        httpd \
+        mod_wsgi \
+        python-ldappool \
     && yum clean all
+
+RUN mkdir -p /var/www/cgi-bin/gnocchi \
+    && sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
 
     {% elif base_distro in ['ubuntu'] %}
 
 RUN apt-get -y install --no-install-recommends \
         gnocchi-common \
+        apache2 \
+        libapache2-mod-wsgi \
+        python-ldappool \
     && apt-get clean
 
+RUN mkdir -p /var/www/cgi-bin/gnocchi \
+    && echo > /etc/apache2/ports.conf
     {% endif %}
+
 {% elif install_type == 'source' %}
-    {% if base_distro in ['ubuntu', 'debian'] %}
+    {% if base_distro in ['fedora', 'centos', 'oraclelinux', 'rhel'] %}
+
+RUN yum -y install \
+        httpd \
+        mod_wsgi \
+        python-ldappool \
+    && yum clean all \
+    && sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
+
+    {% elif base_distro in ['ubuntu', 'debian'] %}
 
 RUN apt-get -y install --no-install-recommends \
         libpq-dev \
+        apache2 \
+        libapache2-mod-wsgi \
+        python-ldappool \
+    && echo > /etc/apache2/ports.conf \
     && apt-get clean
 
     {% endif %}
@@ -27,11 +52,17 @@ RUN apt-get -y install --no-install-recommends \
 ADD gnocchi-base-archive /gnocchi-base-source
 RUN ln -s gnocchi-base-source/* gnocchi \
     && useradd --user-group gnocchi \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt tooz /gnocchi \
-    && mkdir -p /etc/gnocchi /var/log/gnocchi /home/gnocchi \
-    && cp -r /gnocchi/etc/* /etc/gnocchi/ \
-    && chown -R gnocchi: /etc/gnocchi /var/log/gnocchi /home/gnocchi
+    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt tooz  lz4 sqlalchemy_utils gnocchiclient /gnocchi \
+    && mkdir -p /etc/gnocchi /var/log/kolla/gnocchi /home/gnocchi /var/www/cgi-bin/gnocchi \
+    && cp -r /gnocchi/etc/gnocchi/* /etc/gnocchi/  \
+    && chown -R gnocchi: /etc/gnocchi /var/log/kolla/gnocchi /var/www/cgi-bin/gnocchi
 
 {% endif %}
 
-RUN usermod -a -G kolla gnocchi
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+COPY app /var/www/cgi-bin/gnocchi/app
+
+RUN usermod -a -G kolla gnocchi \
+    && chmod 755 /var/www/cgi-bin/gnocchi \
+    && touch /usr/local/bin/kolla_gnocchi_extend_start \
+    && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_gnocchi_extend_start 
