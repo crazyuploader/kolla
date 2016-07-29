@@ -43,7 +43,6 @@ kolla_enable_sanity_glance: "{{ kolla_enable_sanity_checks }}"
 kolla_enable_sanity_cinder: "{{ kolla_enable_sanity_checks }}"
 kolla_enable_sanity_swift: "{{ kolla_enable_sanity_checks }}"
 
-
 ####################
 # kolla-kubernetes
 ####################
@@ -203,6 +202,8 @@ openstack_auth:
     username: "admin"
     password: "{{ keystone_admin_password }}"
     project_name: "admin"
+
+enable_cadf_notifications: "no"
 
 # These roles are required for Kolla to be operation, however a savvy deployer
 # could disable some of these required roles and run their own services.
