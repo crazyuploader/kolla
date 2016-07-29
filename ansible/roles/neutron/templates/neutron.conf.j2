@@ -35,7 +35,7 @@ host = {{ ansible_hostname }}_{{ item }}
 
 allow_overlapping_ips = true
 core_plugin = ml2
-service_plugins = router{% if enable_neutron_lbaas | bool %},neutron_lbaas.services.loadbalancer.plugin.LoadBalancerPluginv2{% endif %}{% if enable_neutron_qos | bool %},qos{% endif %}
+service_plugins = router{% if enable_neutron_lbaas | bool %},lbaas{% endif %}{% if enable_neutron_qos | bool %},qos{% endif %}{% if enable_neutron_networking_sfc | bool %},flow_classifier,sfc{% endif %}
 
 {% if enable_neutron_lbaas | bool %}
 [service_providers]
@@ -90,4 +90,10 @@ driver = messagingv2
 topics = notifications
 {% else %}
 driver = noop
+{% endif %}
+
+{% if enable_neutron_networking_sfc | bool %}
+[sfc]
+drivers = ovs
+[flowclassifier]
 {% endif %}
