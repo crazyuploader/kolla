@@ -71,8 +71,10 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
                        "neutron-networking-sfc-agent",
                        "senlin-base",
                        "vmtp",
-                       "watcher-base"
-                       ]
+                       "watcher-base",
+                       "cloudkitty-api",
+                       "cloudkitty-base",
+                       "cloudkitty-processor"]
 
     def setUp(self):
         super(BuildTestCentosBinary, self).setUp()
