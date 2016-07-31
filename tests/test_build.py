@@ -72,7 +72,10 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
                        "senlin-base",
                        "vmtp",
                        "watcher-base",
-                       "congress-base"]
+                       "congress-base",
+                       "cloudkitty-api",
+                       "cloudkitty-base",
+                       "cloudkitty-processor"]
 
     def setUp(self):
         super(BuildTestCentosBinary, self).setUp()
