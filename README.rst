@@ -31,6 +31,7 @@ Kolla provides images to deploy the following OpenStack projects:
 - `Aodh <http://docs.openstack.org/developer/aodh/>`__
 - `Ceilometer <http://docs.openstack.org/developer/ceilometer/>`__
 - `Cinder <http://docs.openstack.org/developer/cinder/>`__
+- `CloudKitty <http://docs.openstack.org/developer/cloudkitty/>`__
 - `Congress <http://docs.openstack.org/developer/congress/>`__
 - `Designate <http://docs.openstack.org/developer/designate/>`__
 - `Glance <http://docs.openstack.org/developer/glance/>`__
@@ -43,8 +44,8 @@ Kolla provides images to deploy the following OpenStack projects:
 - `Manila <http://docs.openstack.org/developer/manila/>`__
 - `Mistral <http://docs.openstack.org/developer/mistral/>`__
 - `Murano <http://docs.openstack.org/developer/murano/>`__
-- `Nova <http://docs.openstack.org/developer/nova/>`__
 - `Neutron <http://docs.openstack.org/developer/neutron/>`__
+- `Nova <http://docs.openstack.org/developer/nova/>`__
 - `Swift <http://docs.openstack.org/developer/swift/>`__
 - `Tempest <http://docs.openstack.org/developer/tempest/>`__
 - `Trove <http://docs.openstack.org/developer/trove/>`__
