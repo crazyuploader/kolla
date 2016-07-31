@@ -46,7 +46,7 @@ _PROFILE_OPTS = [
     cfg.ListOpt('aux',
                 default=['aodh', 'designate', 'gnocchi', 'ironic',
                          'magnum', 'mistral', 'trove,' 'zaqar',
-                         'congress'],
+                         'congress', 'cloudkitty'],
                 help='Aux Images'),
     cfg.ListOpt('default',
                 default=['cron', 'kolla-toolbox', 'glance', 'haproxy',
@@ -183,6 +183,10 @@ SOURCES = {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/congress/'
                      'congress-master.tar.gz')},
+    'cloudkitty-base': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/cloudkitty/'
+                     'cloudkitty-master.tar.gz')},
     'designate-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/designate/'
