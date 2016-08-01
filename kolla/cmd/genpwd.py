@@ -40,7 +40,7 @@ def main():
     passwords_file = os.path.expanduser(args.passwords)
 
     # These keys should be random uuids
-    uuid_keys = ['ceph_cluster_fsid', 'rbd_secret_uuid']
+    uuid_keys = ['ceph_cluster_fsid', 'rbd_secret_uuid', 'project_id', 'resource_id', 'user_id']
 
     # SSH key pair
     ssh_keys = ['kolla_ssh_key', 'nova_ssh_key',
