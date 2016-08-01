@@ -88,6 +88,17 @@ RUN ln -s horizon-source/* horizon \
 
 {% endif %}
 
+RUN git clone https://git.openstack.org/openstack/neutron-lbaas-dashboard /tmp/neutron-lbaas-dashboard \
+    && cd /tmp/neutron-lbaas-dashboard \
+    && git checkout stable/mitaka \
+    && python setup.py install \
+    && chown horizon:horizon build/lib/neutron_lbaas_dashboard/enabled/_1481_project_ng_loadbalancersv2_panel.py \
+    && cp build/lib/neutron_lbaas_dashboard/enabled/_1481_project_ng_loadbalancersv2_panel.py /usr/share/openstack-dashboard/openstack_dashboard/local/enable
+    && rm -rf /tmp/neutron-lbaas-dashboard \
+    && cd /usr/share/openstack-dashboard \
+    && ./manage.py collectstatic --noinput \
+    && ./manage.py compress
+
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
 
