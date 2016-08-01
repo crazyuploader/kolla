@@ -217,6 +217,14 @@
         when: enable_manila | bool }
 
 - hosts:
+    - gnocchi
+    - memcached
+  roles:
+    - { role: gnocchi,
+        tags: gnocchi,
+        when: enable_gnocchi | bool }
+
+- hosts:
     - ceilometer
     - compute
   roles:
