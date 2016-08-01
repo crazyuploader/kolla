@@ -256,3 +256,13 @@
     - { role: watcher,
         tags: watcher,
         when: enable_watcher | bool }
+
+- hosts:
+    - cloudkitty-api
+    - cloudkitty-processor
+    - rabbitmq
+    - memcached
+  roles:
+    - { role: cloudkitty,
+        tags: cloudkitty,
+        when: enable_cloudkitty | bool }
