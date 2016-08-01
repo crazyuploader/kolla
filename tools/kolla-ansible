@@ -143,6 +143,11 @@ case "$1" in
         ACTION="Cleanup containers, volumes and host"
         PLAYBOOK="${BASEDIR}/ansible/cleanup.yml"
         ;;
+(bifrost-deploy)
+        ACTION="Deploying Bifrost"
+        PLAYBOOK="${BASEDIR}/ansible/bifrost.yml"
+        EXTRA_OPTS="$EXTRA_OPTS -e action=deploy"
+        ;;
 (deploy)
         ACTION="Deploying Playbooks"
         EXTRA_OPTS="$EXTRA_OPTS -e action=deploy"
