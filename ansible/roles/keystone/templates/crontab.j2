@@ -1,0 +1,19 @@
+{% set total_rotation_mins = (rotate_fernet_tokens | int) // 60 %}
+{% set rotation_frequency = total_rotation_mins // (groups['keystone'] | length) %}
+{% set cron_min = rotation_frequency * groups['keystone'].index(inventory_hostname)
+{% set min = '*' %}
+{% set hour = '*' %}
+{% set day = '*' %}
+
+{% if total_rotation_mins == 10080 %}
+	{% set day = cron_min // 1440 %}
+	{% set hour = (cron_min % 1440) // 60 %}
+	{% set min = cron_min % 60 %}
+{% elif total_rotation_mins == 1440 %}
+	{% set hour = cron_min // 60 %}
+	{% set min = cron_min % 60 %}
+{% elif total_rotation_mins == 60 %}
+	{% set min = cron_min %}
+{% endif %}
+
+{{ min }} {{ hour }} * * {{ day }} /usr/bin/fernet-rotate.sh
