@@ -242,9 +242,10 @@ class DockerWorker(object):
     def check_image(self):
         find_image = ':'.join(self.parse_image())
         for image in self.dc.images():
-            for image_name in image['RepoTags']:
-                if image_name == find_image:
-                    return image
+            if image['RepoTags']:
+                for image_name in image['RepoTags']:
+                    if image_name == find_image:
+                        return image
 
     def check_volume(self):
         for vol in self.dc.volumes()['Volumes'] or list():
