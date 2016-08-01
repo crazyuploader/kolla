@@ -1,0 +1,12 @@
+---
+- include: register.yml
+  when: inventory_hostname in groups['gnocchi']
+
+- include: config.yml
+  when: inventory_hostname in groups['gnocchi']
+
+- include: bootstrap.yml
+  when: inventory_hostname in groups['gnocchi']
+
+- include: start.yml
+  when: inventory_hostname in groups['gnocchi'] 
