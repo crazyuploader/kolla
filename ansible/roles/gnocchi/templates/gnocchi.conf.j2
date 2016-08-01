@@ -1,0 +1,66 @@
+[DEFAULT]
+debug = {{ gnocchi_logging_debug }}
+
+log_dir = /var/log/kolla/gnocchi
+
+
+[api]
+port = {{ gnocchi_api_port }}
+host = 0.0.0.0
+middlewares = keystonemiddleware.auth_token.AuthProtocol
+
+
+[database]
+connection = mysql+pymysql://{{ gnocchi_database_user }}:{{ gnocchi_database_password }}@{{ gnocchi_database_address }}/{{ gnocchi_database_name }}
+max_pool_size = 50
+max_overflow = 1000
+max_retries = -1
+
+[statsd]
+
+#
+# From gnocchi
+#
+
+# Resource UUID to use to identify statsd in Gnocchi (string value)
+#resource_id = <None>
+resource_id = 5e3fcbe2-7aab-475d-b42c-a440aa42e5ad
+
+# User UUID to use to identify statsd in Gnocchi (string value)
+#user_id = <None>
+user_id = e0ca4711-1128-422c-abd6-62db246c32e7
+
+# Project UUID to use to identify statsd in Gnocchi (string value)
+#project_id = <None>
+project_id = af0c88e8-90d8-4795-9efe-57f965e67318
+
+# Archive policy name to use when creating metrics (string value)
+#archive_policy_name = <None>
+
+archive_policy_name = low
+
+flush_delay=10
+
+
+[indexer]
+url = mysql+pymysql://{{ gnocchi_database_user }}:{{ gnocchi_database_password }}@{{ gnocchi_database_address }}/{{ gnocchi_database_name }}
+
+
+[keystone_authtoken]
+memcached_servers = {{ kolla_internal_fqdn }}:{{ memcached_port }}
+auth_uri = {{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_public_port }}/v3
+project_domain_id = default
+project_name = service
+user_domain_id = default
+username = {{ gnocchi_keystone_user }}
+password = {{ gnocchi_keystone_password }}
+auth_url = {{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}
+auth_type = password
+
+
+[storage]
+driver = file
+file_basepath = /var/lib/gnocchi
+
+
+
