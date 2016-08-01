@@ -10,11 +10,35 @@ keystone_database_address: "{{ kolla_internal_fqdn }}:{{ database_port }}"
 
 
 ####################
+# Fernet
+####################
+keystone_username: "keystone"
+keystone_groupname: "keystone"
+keystone_fernet_keys_repository: "{{ node_config_directory }}/keystone/fernet-keys"
+keystone_fernet_keys_max_active: "{{ groups['keystone'] | length }}"
+keystone_fernet_token_expiration: 
+keystone_rotation_frequency: "{{ (60 // (groups['keystone'] | length) }}"
+keystone_fernet_keys_cron_frequency: "{{ (keystone_rotation_frequency * (groups['keystone'].index(inventory_hostname) + 1)) - 1 }}"
+
+keystone_fernet_cron_jobs: 
+  - rule: "* {{ keystone_fernet_keys_cron_frequency }} * * *"
+    command: /usr/bin/fernet-rotate.sh
+
+
+####################
 # Docker
 ####################
 keystone_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-keystone"
 keystone_tag: "{{ openstack_release }}"
 keystone_image_full: "{{ keystone_image }}:{{ keystone_tag }}"
+
+keystone_fernet_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-keystone-fernet"
+keystone_fernet_tag: "{{ openstack_release }}"
+keystone_fernet_image_full: "{{ keystone_fernet_image }}:{{ keystone_fernet_tag }}"
+
+keystone_ssh_image: "{{ docker_registry ~ '/' if docker_registry else '' }}{{ docker_namespace }}/{{ kolla_base_distro }}-{{ kolla_install_type }}-keystone-ssh"
+keystone_ssh_tag: "{{ openstack_release }}"
+keystone_ssh_image_full: "{{ keystone_ssh_image }}:{{ keystone_ssh_tag }}"
 
 
 ####################
@@ -27,3 +51,5 @@ keystone_public_url: "{{ public_protocol }}://{{ kolla_external_fqdn }}:{{ keyst
 keystone_logging_debug: "{{ openstack_logging_debug }}"
 
 openstack_keystone_auth: "{'auth_url':'{{ openstack_auth.auth_url }}','username':'{{ openstack_auth.username }}','password':'{{ openstack_auth.password }}','project_name':'{{ openstack_auth.project_name }}','domain_name':'default'}"
+
+keystone_ssh_port: "8023"
