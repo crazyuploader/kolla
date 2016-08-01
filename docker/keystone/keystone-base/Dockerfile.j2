@@ -52,8 +52,8 @@ RUN apt-get -y install --no-install-recommends \
 
     {% endif %}
 
-ADD keystone-archive /keystone-source
-RUN ln -s keystone-source/* keystone \
+ADD keystone-base-archive /keystone-base-source
+RUN ln -s keystone-base-source/* keystone \
     && useradd --user-group keystone \
     && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /keystone \
     && mkdir -p /etc/keystone /var/www/cgi-bin/keystone /var/log/apache2 /home/keystone \
