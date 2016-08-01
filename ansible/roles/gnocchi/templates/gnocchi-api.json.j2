@@ -1,0 +1,11 @@
+{
+    "command": "gnocchi-api --port {{ gnocchi_api_port }}",
+    "config_files": [
+        {
+            "source": "{{ container_config_directory }}/gnocchi.conf",
+            "dest": "/etc/gnocchi/gnocchi.conf",
+            "owner": "gnocchi",
+            "perm": "0600"
+        }
+    ]
+}
