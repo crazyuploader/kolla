@@ -99,6 +99,9 @@ control
 [ceilometer:children]
 control
 
+[gnocchi:children]
+control
+
 # Tempest
 [tempest:children]
 control
@@ -260,6 +263,16 @@ ceilometer
 
 [ceilometer-compute:children]
 compute
+
+# Gnocchi
+[gnocchi-api:children]
+gnocchi
+
+[gnocchi-statsd:children]
+gnocchi
+
+[gnocchi-metricd:children]
+gnocchi
 
 # Multipathd
 [multipathd:children]
