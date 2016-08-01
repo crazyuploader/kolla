@@ -16,6 +16,14 @@ domain_specific_drivers_enabled = true
 domain_config_dir = /etc/keystone/domains
 {% endif %}
 
+{% if keystone_token_provider == 'fernet' %}
+[token]
+provider = {{ keystone_token_provider }}
+
+[fernet_tokens]
+max_active_keys = {{ keystone_fernet_keys_max_active }}
+{% endif %}
+
 [cache]
 backend = oslo_cache.memcache_pool
 enabled = True
