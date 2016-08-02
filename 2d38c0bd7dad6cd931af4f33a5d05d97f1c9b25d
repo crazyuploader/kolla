@@ -2,6 +2,108 @@
   "comments": [
     {
       "key": {
+        "uuid": "bacf61ea_6b1c1d6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-08-02T12:42:50Z",
+      "side": 1,
+      "message": "the content here should be wrapped at 71 characters or less.",
+      "revId": "2d38c0bd7dad6cd931af4f33a5d05d97f1c9b25d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_2b3985d9",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 15
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-08-02T12:42:50Z",
+      "side": 1,
+      "message": "not really knowing how fernet works (but REALLY wanting fernet implemented) is uuid correct here?",
+      "revId": "2d38c0bd7dad6cd931af4f33a5d05d97f1c9b25d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_4b8cb97f",
+        "filename": "ansible/roles/keystone/defaults/main.yml",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-08-02T12:42:50Z",
+      "side": 1,
+      "message": "seems a little strange to put the cron job operations in main.yml.  These are probably something we don\u0027t really want to configure, and if we did there are better (easier) ways to configure them.  ALso IMO command should be hardcoded rather then configurable.",
+      "revId": "2d38c0bd7dad6cd931af4f33a5d05d97f1c9b25d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_6bc7fd64",
+        "filename": "ansible/roles/keystone/tasks/pull.yml",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-08-02T12:42:50Z",
+      "side": 1,
+      "message": "are these two docker containers in the repo already?  If not, could you provide links to them so they can be reviewed.  The reviewers are struggling with the sheer volume of input into Kolla and reviewing the docker images would be helpful.",
+      "revId": "2d38c0bd7dad6cd931af4f33a5d05d97f1c9b25d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_eb33ed60",
+        "filename": "ansible/roles/keystone/templates/crontab.j2",
+        "patchSetId": 15
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-08-02T12:42:50Z",
+      "side": 1,
+      "message": "I guess  this could make sense as an implementation, but I think making it configurable is not totally ideal - atleast using this mechanism.  A better way would be  to make it configurable on a time interval and have the ansible code figure out what the cron config looks like.\n\ne.g.\n\n\"rotate_fernet_tokens: 86400\" in globals.yml where 86400 is seconds.",
+      "revId": "2d38c0bd7dad6cd931af4f33a5d05d97f1c9b25d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_2e123359",
+        "filename": "docker/keystone/keystone-fernet/Dockerfile.j2",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-08-02T12:42:50Z",
+      "side": 1,
+      "message": "ignore previous comments about docker file links.  We have a experimental policy of merging docker containers separately from their ansible counterparties.  Can you split the docker files into separate commits?\n\nThe reason is backports - although this work wont be backported because it would violate stable:follows-policy - I think its helpful for the CR team to paint this with a broad brush.  We are considering splitting the repos for docker files and ansible code in the next cycle (after m3 branches).\n\nThe experimental policy is just to see how well this works out in reality before we make an irreversible change.",
+      "revId": "2d38c0bd7dad6cd931af4f33a5d05d97f1c9b25d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bacf61ea_8b3a3197",
         "filename": "docker/keystone/keystone-ssh/Dockerfile.j2",
         "patchSetId": 15
@@ -13,6 +115,30 @@
       "writtenOn": "2016-08-02T12:30:14Z",
       "side": 1,
       "message": "Can you include the new jinja2 model for you dockerfile.  Kolla is changing to a more templated Dockerfile to allow for customizations. \n\nFor example:\nhttps://github.com/openstack/kolla/blob/master/docker/heat/heat-api/Dockerfile.j2#L7",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "2d38c0bd7dad6cd931af4f33a5d05d97f1c9b25d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_2e719378",
+        "filename": "docker/keystone/keystone-ssh/Dockerfile.j2",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-08-02T12:42:50Z",
+      "side": 1,
+      "message": "note if you dont wan tto do that in this patch, please change this to \"Partially-Implements so we know the work isn\u0027t complete.",
+      "parentUuid": "bacf61ea_8b3a3197",
       "range": {
         "startLine": 7,
         "startChar": 8,
@@ -42,6 +168,81 @@
         "endLine": 19,
         "endChar": 10
       },
+      "revId": "2d38c0bd7dad6cd931af4f33a5d05d97f1c9b25d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_0ee3ef06",
+        "filename": "docker/keystone/keystone-ssh/extend_start.sh",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-08-02T12:42:50Z",
+      "side": 1,
+      "message": "I am pretty sure a sudo will be needed here, and in that case you will need a sudoers file.  Check other docker files out for formatting.",
+      "parentUuid": "bacf61ea_cb5b89f5",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "2d38c0bd7dad6cd931af4f33a5d05d97f1c9b25d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_ae862314",
+        "filename": "etc/kolla/globals.yml",
+        "patchSetId": 15
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-08-02T12:42:50Z",
+      "side": 1,
+      "message": "ignore previous comment on uuid - i hadn\u0027t read full patch when I made that comment.",
+      "revId": "2d38c0bd7dad6cd931af4f33a5d05d97f1c9b25d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_6e754b31",
+        "filename": "etc/kolla/passwords.yml",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-08-02T12:42:50Z",
+      "side": 1,
+      "message": "I think genpwd will need some work here too.",
+      "revId": "2d38c0bd7dad6cd931af4f33a5d05d97f1c9b25d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_ee977b38",
+        "filename": "kolla/cmd/genpwd.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-08-02T12:42:50Z",
+      "side": 1,
+      "message": "ignore last comment on genpwd. :)",
       "revId": "2d38c0bd7dad6cd931af4f33a5d05d97f1c9b25d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
