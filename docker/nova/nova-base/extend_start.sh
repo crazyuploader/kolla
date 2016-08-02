@@ -7,4 +7,11 @@ if [[ $(stat -c %a /var/log/kolla/nova) != "755" ]]; then
     chmod 755 /var/log/kolla/nova
 fi
 
+python -c 'import libvirt;print(libvirt);'
+if [[ -f /usr/lib/python2.7/site-packages/libvirt.py ]]; then
+    cat /usr/lib/python2.7/site-packages/libvirt.py
+else
+    echo 'do not found the libvirt file'
+fi
+
 source /usr/local/bin/kolla_nova_extend_start
