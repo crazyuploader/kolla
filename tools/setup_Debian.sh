@@ -48,6 +48,8 @@ function setup_disk {
     sudo mount -o noatime,subvol=docker ${DEV} /var/lib/docker
 }
 
+sudo apt-get purge libvirt-bin
+
 # (SamYaple)TODO: Remove the path overriding
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
