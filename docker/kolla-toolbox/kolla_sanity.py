@@ -53,6 +53,10 @@ class SanityChecks(object):
         cloud.create_flavor("test", 1, 1, 1, 9023455)
         cloud.nova_client.flavors.delete(9023455)
 
+    @staticmethod
+    def heat(cloud):
+        [stack for stack in cloud.heat_client.stacks.list()]
+
 
 def main():
     module = AnsibleModule(
