@@ -34,7 +34,7 @@ platforms and bare metal deployment targets.
 
 Fedora: Kolla will not run on Fedora 22 and later as a bare metal deployment
 target. These distributions compress kernel modules with the .xz compressed
-format. The guestfs system in the CentOS family of containers cannot read
+format. The guests system in the CentOS family of containers cannot read
 these images because a dependent package supermin in CentOS needs to be updated
 to add .xz compressed format support.
 
