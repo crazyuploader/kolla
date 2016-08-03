@@ -1,0 +1,19 @@
+FROM {{ namespace }}/{{ image_prefix }}solum-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% import "macros.j2" as macros with context %}
+
+{% if install_type == 'binary' %}
+    {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+       {% set solum_deployer_packages = ['openstack-solum-deployer'] %}
+    {% elif base_distro in ['ubuntu'] %}
+       {% set solum_deployer_packages = ['solum-deployer'] %}
+    {% endif %}
+RUN {{ macros.install_packages(solum_deployer_packages | customizable("packages")) }}
+{% endif %}
+
+{% block solum_deployer_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+{{ include_footer }}
+
+USER solum
