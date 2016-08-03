@@ -6,26 +6,71 @@ MAINTAINER {{ maintainer }}
 
 RUN yum -y install \
         openstack-aodh-common \
+        python-aodhclient \
+        httpd \
+        mod_wsgi \
+        python-ldappool \
     && yum clean all
 
     {% elif base_distro in ['ubuntu'] %}
 
+RUN mkdir -p /var/www/cgi-bin/aodh \
+    && sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
+
+    {% elif base_distro in ['ubuntu'] %}
+
 RUN apt-get -y install --no-install-recommends \
-        aodh-common \
+       aodh-common \
+       apache2 \
+       libapache2-mod-wsgi \
+       python-ldappool
     && apt-get clean
 
+RUN mkdir -p /var/www/cgi-bin/gnocchi \
+    && echo > /etc/apache2/ports.conf
     {% endif %}
 
 {% elif install_type == 'source' %}
+    {% if base_distro in ['fedora', 'centos', 'oraclelinux', 'rhel'] %}
+
+RUN yum -y install \
+        httpd \
+        mod_wsgi \
+        python-ldappool \
+        python-aodhclient \
+    && yum clean all \
+    && sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
+
+    {% elif base_distro in ['ubuntu', 'debian'] %}
+
+RUN apt-get -y install --no-install-recommends \
+        libpq-dev \
+        apache2 \
+        libapache2-mod-wsgi \
+        python-ldappool \
+    && echo > /etc/apache2/ports.conf \
+    && apt-get clean
+ 
+    {% endif %}
 
 ADD aodh-base-archive /aodh-base-source
 RUN ln -s aodh-base-source/* aodh \
     && useradd --user-group aodh \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /aodh \
-    && mkdir -p /etc/aodh /var/log/aodh /home/aodh \
+    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt pymongo /aodh \
+    && mkdir -p /etc/aodh /var/lib/aodh /home/aodh /var/www/cgi-bin/aodh \
     && cp -r /aodh/etc/* /etc/aodh/ \
-    && chown -R aodh: /etc/aodh /var/log/aodh /home/aodh
+    && chown -R aodh: /etc/aodh /var/lib/aodh /home/aodh /var/www/cgi-bin/aodh 
 
 {% endif %}
 
-RUN usermod -a -G kolla aodh
+COPY aodh_sudoers /etc/sudoers.d/kolla_aodh_sudoers
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+COPY app /var/www/cgi-bin/aodh/app
+
+
+RUN usermod -a -G kolla aodh \
+    && chmod 750 /etc/sudoers.d \
+    && chmod 440 /etc/sudoers.d/kolla_aodh_sudoers \
+    && chmod 755 /var/www/cgi-bin/aodh \
+    && touch /usr/local/bin/kolla_aodh_extend_start \
+    && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_aodh_extend_start
