@@ -87,6 +87,9 @@ control
 [ceilometer:children]
 control
 
+[congress:children]
+control
+
 # Tempest
 [tempest:children]
 control
@@ -248,6 +251,16 @@ ceilometer
 
 [ceilometer-compute:children]
 compute
+
+# Congress
+[congress-api:children]
+congress
+
+[congress-datasource]
+congress
+
+[congress-policy-engine]
+congress
 
 # Multipathd
 [multipathd:children]
