@@ -258,6 +258,10 @@ SOURCES = {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/senlin/'
                      'senlin-master.tar.gz')},
+    'solum-base': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/solum/'
+                     'solum-master.tar.gz')},
     'swift-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/swift/'
