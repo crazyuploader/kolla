@@ -1,0 +1,88 @@
+[DEFAULT]
+auth_strategy = keystone
+log_dir = /var/log/kolla/aodh
+debug = {{ aodh_logging_debug }}
+rpc_backend = rabbit
+notification_topics = notifications
+
+[alarm]
+
+#
+# From aodh
+#
+
+# SSL Client certificate for REST notifier. (string value)
+#rest_notifier_certificate_file =
+
+# SSL Client private key for REST notifier. (string value)
+#rest_notifier_certificate_key =
+
+# Whether to verify the SSL Server certificate when calling alarm
+# action. (boolean value)
+#rest_notifier_ssl_verify = true
+
+# Number of retries for REST notifier (integer value)
+#rest_notifier_max_retries = 0
+
+# Period of evaluation cycle, should be >= than configured pipeline
+# interval for collection of underlying meters. (integer value)
+# Deprecated group/name - [alarm]/threshold_evaluation_interval
+#evaluation_interval = 60
+
+# The topic that aodh uses for alarm notifier messages. (string value)
+#notifier_rpc_topic = alarm_notifier
+
+# URL to Gnocchi. (string value)
+#gnocchi_url = http://localhost:8041
+
+# Record alarm change events. (boolean value)
+#record_history = true
+
+# Maximum number of alarms defined for a user. (integer value)
+#user_alarm_quota = <None>
+
+# Maximum number of alarms defined for a project. (integer value)
+#project_alarm_quota = <None>
+
+# Maximum count of actions for each state of an alarm, non-positive
+# number means no limit. (integer value)
+#alarm_max_actions = -1
+
+
+[oslo_messaging_rabbit]
+rabbit_userid = {{ rabbitmq_user }}
+rabbit_password = {{ rabbitmq_password }}
+rabbit_ha_queues = true
+rabbit_hosts = {% for host in groups['rabbitmq'] %}{{ hostvars[host]['ansible_' + hostvars[host]['api_interface']]['ipv4']['address'] }}:{{ rabbitmq_port }}{% if not loop.last %},{% endif %}{% endfor %}
+
+
+[api]
+port = {{ aodh_api_port }}
+host = 0.0.0.0
+
+[database]
+connection = mongodb://{{ aodh_database_user }}:{{ aodh_database_password }}@{{ aodh_database_address }}:{{ mongodb_port }}/{{ aodh_database_name }}
+
+
+[keystone_authtoken]
+memcached_servers = {{ kolla_internal_fqdn }}:{{ memcached_port }}
+auth_uri = {{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_public_port }}
+project_domain_name = default
+project_name = service
+user_domain_name = default
+username = {{ aodh_keystone_user }}
+password = {{ aodh_keystone_password }}
+auth_url = {{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}/v3
+auth_type = password
+
+
+[service_credentials]
+auth_url = {{ internal_protocol  }}://{{ kolla_internal_fqdn }}:{{ keystone_public_port }}/v3
+region_name = {{ openstack_region_name }}
+password = {{ aodh_keystone_password }}
+username = {{ aodh_keystone_user }}
+project_name = service
+project_domain_id = default
+user_domain_id = default
+auth_type = password
+
