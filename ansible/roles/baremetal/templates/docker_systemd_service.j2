@@ -1,0 +1,7 @@
+[Service]
+MountFlags=shared
+{% if docker_registry and  ansible_os_family == "RedHat" %}
+INSECURE_REGISTRY="--insecure-registry  {{ docker_registry }}"
+{% elif docker_registry and  ansible_os_family == "Debian" %}
+DOCKER_OPTS="--insecure-registry {{ docker_registry }}"
+{% endif %}
