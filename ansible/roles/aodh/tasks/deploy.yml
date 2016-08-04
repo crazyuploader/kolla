@@ -1,0 +1,12 @@
+---
+- include: register.yml
+  when: inventory_hostname in groups['aodh']
+
+- include: config.yml
+  when: inventory_hostname in groups['aodh']
+
+- include: bootstrap.yml
+  when: inventory_hostname in groups['aodh']
+
+- include: start.yml
+  when: inventory_hostname in groups['aodh']
