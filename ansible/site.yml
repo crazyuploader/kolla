@@ -240,6 +240,14 @@
         when: enable_ceilometer | bool }
 
 - hosts:
+    - sahara-api
+    - sahara-engine
+  roles:
+    - { role: sahara,
+        tags: sahara,
+        when: enable_sahara | bool }
+
+- hosts:
     - tempest
   roles:
     - { role: tempest,
