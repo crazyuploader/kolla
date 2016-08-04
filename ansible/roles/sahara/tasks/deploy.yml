@@ -1,0 +1,12 @@
+---
+- include: register.yml
+  when: inventory_hostname in groups['sahara']
+
+- include: config.yml
+  when: inventory_hostname in groups['sahara']
+
+- include: bootstrap.yml
+  when: inventory_hostname in groups['sahara']
+
+- include: start.yml
+  when: inventory_hostname in groups['sahara']
