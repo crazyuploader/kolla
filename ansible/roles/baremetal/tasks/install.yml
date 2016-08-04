@@ -1,0 +1,60 @@
+---
+-   name: install apt packages
+    command: apt-get update
+    become: True
+    when: ansible_os_family == 'Debian'
+
+-   name: install apt packages
+    package: name={{item}} state=latest
+    become: True
+    with_items:
+    - docker-engine
+    - git
+    - python-dev
+    - libssl-dev
+    - libffi-dev
+    - python-setuptools
+    - ntp
+    when: ansible_os_family == 'Debian'
+
+-   name: install wily kernel
+    package: name=linux-generic-lts-wily state=latest
+    register: reboot_required=true
+    become: True
+    when:
+     - ansible_distribution|lower == "ubuntu" | bool
+     - ansible_distribution_release|lower == "trusty" | bool
+
+-   name: install yum packages
+    package: name={{item}} state=latest
+    become: True
+    with_items:
+    - epel-release
+    - docker-engine
+    - git
+    - python-devel
+    - libssl-devel
+    - libffi-devel
+    - python-setuptools
+    - ntp
+    when: ansible_os_family == 'RedHat'
+
+-   name: Install Pypi
+    easy_install: name=pip
+    become: True
+
+-   name: Install docker-py
+    pip: name=docker-py state=latest
+    become: True
+
+-   name: remove packages
+    package: name={{item}} state=absent
+    with_items: "{{ ubuntu_pkg_removals }}"
+    become: True
+    when: ansible_distribution|lower == "ubuntu" | bool
+
+-   name: remove packages
+    package: name={{item}} state=absent
+    with_items: "{{ redhat_pkg_removals }}"
+    become: True
+    when: ansible_os_family == 'RedHat'

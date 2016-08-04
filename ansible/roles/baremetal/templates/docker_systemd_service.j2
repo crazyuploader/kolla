@@ -1,0 +1,8 @@
+[Service]
+MountFlags=shared
+ExecStart=
+ExecStart=/usr/bin/docker daemon -H fd:// \
+{% if docker_registry %}
+--insecure-registry  {{ docker_registry }} \
+{% endif %}
+--storage-driver={{ docker_storage_driver }}
