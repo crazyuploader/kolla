@@ -1,0 +1,13 @@
+---
+- name: Creating aodh database
+  command: docker exec -t mongodb mongo --host {{ aodh_database_address }} --eval 'db = db.getSiblingDB("{{ aodh_database_name }}"); db.addUser({user':' "{{ aodh_database_user }}", pwd':' "{{ aodh_database_password}}", roles':' [ "readWrite", "dbAdmin" ]})'
+  register: database
+  run_once: true
+  failed_when:
+    - "'already' not in database.stdout"
+    - database.stdout.split()[4] != 'connecting'
+  delegate_to: "{{ groups['mongodb'][0] }}"
+
+- include: bootstrap_service.yml
+
+
