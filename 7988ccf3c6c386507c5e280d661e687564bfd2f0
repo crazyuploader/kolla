@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "bacf61ea_fb115e53",
+        "filename": "ansible/roles/baremetal/defaults/main.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-08-04T23:27:01Z",
+      "side": 1,
+      "message": "As best I can tell everything in this review that used kolla_branch and kolla_repo_url has been moved elsewhere and these could be removed.\n\nAs for wherever they end up... If the git checkout on the target hosts is only needed for two or three files (I think one was requirements.txt) it may be cleaner to have kolla-ansible run a few extra tasks copy them over from the host it\u0027s running on. Though, that might require sorting out relative paths from that role\u0027s $PWD to avoid having to figure out which kolla tree is the right one (like if there is a git one and a pip-installed one).",
+      "parentUuid": "bacf61ea_113ed927",
+      "revId": "7988ccf3c6c386507c5e280d661e687564bfd2f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bacf61ea_71f0f591",
         "filename": "ansible/roles/baremetal/defaults/main.yml",
         "patchSetId": 4
@@ -82,6 +100,29 @@
     },
     {
       "key": {
+        "uuid": "bacf61ea_b6cc1bbc",
+        "filename": "ansible/roles/baremetal/tasks/post-install.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-08-04T23:27:01Z",
+      "side": 1,
+      "message": "--insecure-registry is in here but this doesn\u0027t render on Trusty. IIRC on Trusty, this is still set in /etc/default/docker so may need a task here for that. \n\nThis page mentions it and just says it applies to \"Ubuntu LTS\" but I think it means Trusty: http://docs.openstack.org/developer/kolla/deploy-all-in-one-node.html",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 77
+      },
+      "revId": "7988ccf3c6c386507c5e280d661e687564bfd2f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bacf61ea_71fab544",
         "filename": "ansible/roles/baremetal/tasks/post-install.yml",
         "patchSetId": 4
@@ -116,6 +157,30 @@
       "writtenOn": "2016-08-04T20:16:33Z",
       "side": 1,
       "message": "Hmm, this probably needs to be configurable.  I\u0027d expect most deployments to have DNS resolution and not need this?",
+      "range": {
+        "startLine": 26,
+        "startChar": 23,
+        "endLine": 26,
+        "endChar": 41
+      },
+      "revId": "7988ccf3c6c386507c5e280d661e687564bfd2f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_3ba5b646",
+        "filename": "ansible/roles/baremetal/tasks/pre-install.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-08-04T23:27:01Z",
+      "side": 1,
+      "message": "I\u0027m torn here because each host is simply recording another name for itself and not for other hosts (unless this is supposed to have a \u0027with_items:\u0027), but I could still imagine some problematic corner cases - primarily if the actual DNS names are being used in Ansible\u0027s inventory and this value somehow disagrees with DNS (perhaps if a DNS change is still propagating).\n\nIs there a specific goal in mind for this or just wanting the host to also know itself by the inventory name?",
+      "parentUuid": "bacf61ea_d4226fa2",
       "range": {
         "startLine": 26,
         "startChar": 23,
