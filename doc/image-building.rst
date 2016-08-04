@@ -138,54 +138,152 @@ Then build RHEL containers::
 
     kolla-build -b rhel -i ./rhel-include
 
-Custom Repos
-============
+Dockerfile Customisation
+========================
 
-The build method allows the operator to build containers from custom repos.
-The repos are accepted as a list of comma separated values and can be in
-the form of ``.repo``, ``.rpm,`` or a URL. See examples below.
+As of the Newton release, the ``kolla-build`` tool provides a Jinja2 based
+mechanism which allows operators to customise the Dockerfiles used to generate
+the Kolla images.
 
-Update ``rpm_setup_config`` in ``/etc/kolla/kolla-build.conf``::
+This offers a lot of flexibility on how you build your images, e.g. installing
+extra packages as part of the build, tweaking settings, installing plugins, etc.
+Some of these examples are described in more detail below.
 
-    rpm_setup_config = http://trunk.rdoproject.org/centos7/currrent/delorean.repo,http://trunk.rdoproject.org/centos7/delorean-deps.repo
+Generic Customisation
+---------------------
 
-If specifying a ``.repo`` file, each ``.repo`` file will need to exist in the
-same directory as the base Dockerfile (kolla/docker/base)::
+Anywhere the line ``{% block ... %}`` appears may be modified. The Kolla
+community have added blocks throughout the Dockerfiles where we think they will
+be useful, however, users are free to submit more if the ones provided are
+inadequate.
 
-    rpm_setup_config = epel.repo,delorean.repo,delorean-deps.repo
+Suppose as part of the Horizon setup, an operator wants to create a new user
+``myuser``. The following is an example of how an operator might modify the setup
+steps within the Horizon Dockerfile.
 
-Plugin Functionality
-====================
+First, create a file to contain the customisations, e.g.
+``template-overrides.j2``. In this place the following::
+
+    {% extends parent_template %}
+
+    # Horizon
+    {% block horizon_redhat_binary_setup %}
+    RUN useradd --user-group myuser
+    {% endblock %}
+
+Then rebuild the horizon image, passing the ``--template-override`` argument::
+
+    kolla-build --template-override template-overrides.j2 horizon
 
 .. note::
 
-  The following functionality currently exists only for Neutron. Other
-  services will be made pluggable in Kolla in the near future.
+    The above example will replace all contents from the original block. Hence
+    in many cases you may want to copy the original contents of the block before
+    making changes.
 
-  Plugin functionality is available for the source build type only.
+    More specific functionality such as removing/appending entries is available
+    for packages, described in the next section.
 
-Certain OpenStack services support third party plugins, e.g. Neutron's
-pluggable L2 drivers_.
+Package Customisation
+---------------------
 
-Kolla supports downloading pip installable archives as part of the build, which
-will then be picked up and installed in the relevant image.
+Packages installed as part of a container build can be overridden, appended to,
+and deleted. Taking the Horizon example, the following packages are installed as
+part of a binary install type build:
 
-To instruct Kolla to use these, add a section to
-``/etc/kolla/kolla-build.conf`` in the following format::
+* ``openstack-dashboard``
+* ``httpd``
+* ``mod_wsgi``
+* ``gettext``
+
+To add a package to this list, say, 'iproute', first create a file, e.g.
+``template-overrides.j2``. In this place the following::
+
+    {% extends parent_template %}
+
+    # Horizon
+    {% set horizon_base_packages_append = ['iproute'] %}
+
+Then rebuild the horizon image, passing the ``--template-override`` argument:
+
+    kolla-build --template-override template-overrides.j2 horizon
+
+The ``append`` suffix in the above example carries special significance. It
+indicates the operation you wish to take on the package list. The following is a
+complete list of operations available:
+
+* ``override``
+* ``append``
+* ``remove``
+
+Plugin Functionality
+--------------------
+
+The Dockerfile customisation mechanism is also useful for adding/installing
+plugins to services. An example of this is Neutron's third party L2 drivers_.
+
+The bottom of each Dockerfile contains two blocks, ``image_name_footer``, and
+``footer``. The former is intended for image specific modifications, while the
+latter can be used to apply a common set of modifications to every Dockerfile.
+
+Suppose you want to install one of the aforementioned Neutron drivers, for
+example the ``networking-cisco`` plugin. To do this, add something like the
+following to your ``template-override`` file::
+
+    {% block neutron_server_footer %}
+    RUN git clone https://github.com/openstack/networking-cisco \
+        && pip --no-cache-dir install networking-cisco
+    {% endblock %}
+
+Acute readers may notice there is one problem with this however. Assuming
+nothing else in the Dockerfile changes for a period of time, the above ``RUN``
+statement will be cached by Docker, meaning new commits added to the Git
+repository may be missed on subsequent builds. To solve this the Kolla build
+tool also supports cloning additional repositories at build time, which will be
+automatically made available to the build, under the name ``plugins-archive``.
+
+.. note::
+
+    The following is available for source build types only.
+
+To use this, add a section to ``/etc/kolla/kolla-build.conf`` in the following
+format::
 
     [<image>-plugin-<plugin-name>]
 
 Where ``<image>`` is the image that the plugin should be installed into, and
 ``<plugin-name>`` is the chosen plugin identifier.
 
-For example, to install the Cisco L2 plugin for Neutron into the neutron-server
-image, the operator would add the following block to
+For our above example, one would add the following to
 ``/etc/kolla/kolla-build.conf``::
 
     [neutron-server-plugin-networking-cisco]
     type = git
     location = https://github.com/openstack/networking-cisco
     reference = master
+
+Our template now becomes::
+
+    {% block neutron_server_footer %}
+    ADD plugins-archive /
+    pip --no-cache-dir install /plugins
+    {% endblock %}
+
+Custom Repos
+------------
+
+The build method allows the operator to build containers from custom repos.
+The repos are accepted as a list of comma separated values and can be in
+the form of .repo, .rpm, or a url. See examples below.
+
+Update rpm_setup_config in ``/etc/kolla/kolla-build.conf``::
+
+    rpm_setup_config = http://trunk.rdoproject.org/centos7/currrent/delorean.repo,http://trunk.rdoproject.org/centos7/delorean-deps.repo
+
+If specifying a .repo file, each .repo file will need to exist in the
+same directory as the base Dockerfile (kolla/docker/base)::
+
+    rpm_setup_config = epel.repo,delorean.repo,delorean-deps.repo
 
 Known issues
 ============
