@@ -12,7 +12,7 @@
   roles:
     - { role: elasticsearch,
         tags: elasticsearch,
-        when: enable_elasticsearch | bool }
+        when: enable_central_logging | bool }
 
 - hosts:
     - cinder-api
@@ -39,7 +39,7 @@
   roles:
     - { role: kibana,
         tags: kibana,
-        when: enable_kibana | bool }
+        when: enable_central_logging | bool }
 
 - hosts: memcached
   roles:
