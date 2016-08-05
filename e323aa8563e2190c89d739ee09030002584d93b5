@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "bacf61ea_db0a6c1f",
+        "filename": "ansible/roles/baremetal/defaults/main.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 979
+      },
+      "writtenOn": "2016-08-05T17:05:12Z",
+      "side": 1,
+      "message": "Centos and friends tend to deploy the root filesystem on lvm.. \n\nStarting to get into local specifics... but doing something like this:\nlvcreate -l 100%FREE -n docker centos\nmkfs.btrfs /dev/centos/docker\nrm -rf /var/lib/docker/*\nmount /dev/centos/docker /var/lib/docker/\n\n(but adding to fstab), would work quite nicely on centos, if there is enough lvm free space.",
+      "parentUuid": "bacf61ea_544ad455",
+      "revId": "e323aa8563e2190c89d739ee09030002584d93b5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bacf61ea_86bee662",
         "filename": "ansible/roles/baremetal/tasks/pre-install.yml",
         "patchSetId": 5
