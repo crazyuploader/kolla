@@ -1,0 +1,27 @@
+FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% import "macros.j2" as macros with context %}
+
+{% if install_type == 'binary' %}
+    {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+       {% set barbican_keystone_listener_packages = ['openstack-barbican-keystone-listener'] %}
+    {% elif base_distro in ['ubuntu'] %}
+       {% set barbican_keystone_listener_packages = ['barbican-keystone-listener'] %}
+    {% endif %}
+
+RUN {{ macros.install_packages(barbican-keystone-listener_packages | customizable("packages")) }}
+
+{% endif %}
+
+COPY extend_start.sh /usr/local/bin/kolla_barbican_extend_start
+
+RUN chmod 755 /usr/local/bin/kolla_barbican_extend_start
+
+{% block barbican_keystone_listener_footer %}{% endblock %} 
+{% block footer %}{% endblock %} 
+
+
+{{ include_footer }}
+
+USER barbican
