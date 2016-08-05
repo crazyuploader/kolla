@@ -177,6 +177,10 @@ SOURCES = {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/bifrost/'
                      'bifrost-master.tar.gz')},
+    'barbican-base': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/barbican/'
+                     'barbican-master.tar.gz')},
     'ceilometer-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/ceilometer/'
