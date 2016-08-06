@@ -45,6 +45,40 @@
       "revId": "e0165502f16c6c701e5793bfa3b1b88eb9725e63",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_8b924d55",
+        "filename": "docker/openvswitch/openvswitch-db-server/start_ovsdb_server.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-08-06T16:02:34Z",
+      "side": 1,
+      "message": "please do not use such a magic number.",
+      "revId": "e0165502f16c6c701e5793bfa3b1b88eb9725e63",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_eb9dc966",
+        "filename": "docker/openvswitch/openvswitch-db-server/start_ovsdb_server.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-08-06T16:02:34Z",
+      "side": 1,
+      "message": "the remote\u003dptcp:6640:xxx should be require in the k8s case.\n\nnormally, the ovsdb-server only start the 6640 in the 127.0.0.1 address. when containerized it, bind to localhost address is not enough. at laest, it should bing to 0.0.0.0",
+      "revId": "e0165502f16c6c701e5793bfa3b1b88eb9725e63",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
