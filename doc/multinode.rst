@@ -80,7 +80,7 @@ Restart docker by executing the following commands:
     systemctl start docker
 
     # Ubuntu with upstart or sysvinit
-    sudo service docker restart
+    service docker restart
 
 Edit the Inventory File
 =======================

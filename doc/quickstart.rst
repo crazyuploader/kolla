@@ -200,7 +200,7 @@ libvirt profile.
 
 ::
 
-   sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.libvirtd
+   apparmor_parser -R /etc/apparmor.d/usr.sbin.libvirtd
 
 
 Kolla deploys OpenStack using `Ansible <http://www.ansible.com>`__. Install
