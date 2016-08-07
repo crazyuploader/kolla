@@ -1,0 +1,1851 @@
+[
+    {
+        "full_duration": 624.7556159496307, 
+        "key": {
+            "kw": {
+                "args": {
+                    "force": false
+                }, 
+                "context": {
+                    "quotas": {
+                        "cinder": {
+                            "gigabytes": -1, 
+                            "snapshots": -1, 
+                            "volumes": -1
+                        }
+                    }, 
+                    "users": {
+                        "project_domain": "default", 
+                        "resource_management_workers": 20, 
+                        "tenants": 2, 
+                        "user_choice_method": "random", 
+                        "user_domain": "default", 
+                        "users_per_tenant": 2
+                    }, 
+                    "volumes": {
+                        "size": 1, 
+                        "volumes_per_tenant": 1
+                    }
+                }, 
+                "runner": {
+                    "concurrency": 48, 
+                    "times": 128, 
+                    "type": "constant"
+                }
+            }, 
+            "name": "CinderVolumes.create_and_delete_snapshot", 
+            "pos": 0
+        }, 
+        "load_duration": 605.0892300605774, 
+        "result": [
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 52.05537295341492, 
+                    "cinder.delete_snapshot": 51.16333508491516
+                }, 
+                "duration": 103.2190170288086, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.329218
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 54.63075494766235, 
+                    "cinder.delete_snapshot": 36.99636483192444
+                }, 
+                "duration": 91.62737607955933, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.331105
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.1795699596405, 
+                    "cinder.delete_snapshot": 55.18726396560669
+                }, 
+                "duration": 110.36704897880554, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.334901
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 54.91675686836243, 
+                    "cinder.delete_snapshot": 57.290945053100586
+                }, 
+                "duration": 112.20786786079407, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.337908
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 604.8224489688873
+                }, 
+                "duration": 604.8225870132446, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_5410ebb6_O568wfpi:13adc142-f1c9-4d7e-ab4d-bf15764af374 to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 270, in create_and_delete_snapshot\n    snapshot = self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_5410ebb6_O568wfpi:13adc142-f1c9-4d7e-ab4d-bf15764af374 to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.339623
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 11.355788946151733, 
+                    "cinder.delete_snapshot": 92.12516403198242
+                }, 
+                "duration": 103.48109912872314, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.341029
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.55701804161072, 
+                    "cinder.delete_snapshot": 53.339964866638184
+                }, 
+                "duration": 108.89715504646301, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.349743
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 56.5932240486145, 
+                    "cinder.delete_snapshot": 53.171650886535645
+                }, 
+                "duration": 109.76503705978394, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.350679
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 54.665480852127075, 
+                    "cinder.delete_snapshot": 36.896860122680664
+                }, 
+                "duration": 91.56249499320984, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.353855
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.183424949645996, 
+                    "cinder.delete_snapshot": 53.2927770614624
+                }, 
+                "duration": 108.47637581825256, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.353979
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.47555088996887, 
+                    "cinder.delete_snapshot": 57.27392792701721
+                }, 
+                "duration": 112.74963307380676, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.363093
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 54.921425104141235, 
+                    "cinder.delete_snapshot": 57.37114500999451
+                }, 
+                "duration": 112.29270505905151, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.363095
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 57.62577199935913, 
+                    "cinder.delete_snapshot": 55.47093200683594
+                }, 
+                "duration": 113.09684491157532, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.365066
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 605.0518860816956
+                }, 
+                "duration": 605.0520179271698, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_5410ebb6_H6MiGm6E:af17b370-6fa3-4a61-846a-a791e1520323 to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 270, in create_and_delete_snapshot\n    snapshot = self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_5410ebb6_H6MiGm6E:af17b370-6fa3-4a61-846a-a791e1520323 to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.36643
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 54.85687494277954, 
+                    "cinder.delete_snapshot": 55.37091898918152
+                }, 
+                "duration": 110.22977995872498, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.369477
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 57.55142903327942, 
+                    "cinder.delete_snapshot": 55.46393895149231
+                }, 
+                "duration": 113.01549887657166, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.375483
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 54.61984610557556, 
+                    "cinder.delete_snapshot": 36.88995289802551
+                }, 
+                "duration": 91.5101158618927, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.376737
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 54.77502083778381, 
+                    "cinder.delete_snapshot": 36.881529808044434
+                }, 
+                "duration": 91.65705990791321, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.378423
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.34965801239014, 
+                    "cinder.delete_snapshot": 57.289337158203125
+                }, 
+                "duration": 112.6393461227417, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.386092
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 54.24300694465637, 
+                    "cinder.delete_snapshot": 51.34512996673584
+                }, 
+                "duration": 105.58849906921387, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.387645
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.2671959400177, 
+                    "cinder.delete_snapshot": 57.62309789657593
+                }, 
+                "duration": 112.8904390335083, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.390995
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 57.72215008735657, 
+                    "cinder.delete_snapshot": 55.46087193489075
+                }, 
+                "duration": 113.18526196479797, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.395838
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.37391519546509, 
+                    "cinder.delete_snapshot": 53.19941282272339
+                }, 
+                "duration": 108.57355809211731, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.398316
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 57.768662214279175, 
+                    "cinder.delete_snapshot": 55.25930309295654
+                }, 
+                "duration": 113.0281310081482, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.399604
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 57.58922982215881, 
+                    "cinder.delete_snapshot": 55.254441022872925
+                }, 
+                "duration": 112.8438069820404, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.403368
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.84208607673645, 
+                    "cinder.delete_snapshot": 51.2730929851532
+                }, 
+                "duration": 107.11532497406006, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.403374
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 57.44067907333374, 
+                    "cinder.delete_snapshot": 55.2258141040802
+                }, 
+                "duration": 112.66663789749146, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.406481
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.25680708885193, 
+                    "cinder.delete_snapshot": 57.38806891441345
+                }, 
+                "duration": 112.64514017105103, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.40757
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 57.60528612136841, 
+                    "cinder.delete_snapshot": 55.331501960754395
+                }, 
+                "duration": 112.93696904182434, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.414909
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.77641701698303, 
+                    "cinder.delete_snapshot": 51.50456786155701
+                }, 
+                "duration": 107.28172206878662, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.421933
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.49337387084961, 
+                    "cinder.delete_snapshot": 53.215713024139404
+                }, 
+                "duration": 108.70923399925232, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.423913
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.50731897354126, 
+                    "cinder.delete_snapshot": 53.23332190513611
+                }, 
+                "duration": 108.74081015586853, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.425444
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.57222104072571, 
+                    "cinder.delete_snapshot": 53.28667378425598
+                }, 
+                "duration": 108.85903000831604, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.427062
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.76364278793335, 
+                    "cinder.delete_snapshot": 53.18061304092407
+                }, 
+                "duration": 108.94447803497314, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.435
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.742006063461304, 
+                    "cinder.delete_snapshot": 53.21395993232727
+                }, 
+                "duration": 108.95610499382019, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.436737
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 54.58121204376221, 
+                    "cinder.delete_snapshot": 51.23595213890076
+                }, 
+                "duration": 105.81733798980713, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.43827
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 57.64340615272522, 
+                    "cinder.delete_snapshot": 55.44754195213318
+                }, 
+                "duration": 113.09108901023865, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.439301
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 56.48330783843994, 
+                    "cinder.delete_snapshot": 55.39092183113098
+                }, 
+                "duration": 111.87451505661011, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.446331
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 57.65578818321228, 
+                    "cinder.delete_snapshot": 55.32394599914551
+                }, 
+                "duration": 112.97993493080139, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.44748
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.6967248916626, 
+                    "cinder.delete_snapshot": 51.22981095314026
+                }, 
+                "duration": 106.92738389968872, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.448985
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 57.49937891960144, 
+                    "cinder.delete_snapshot": 55.428794145584106
+                }, 
+                "duration": 112.92837309837341, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.450405
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 57.83766293525696, 
+                    "cinder.delete_snapshot": 55.329023122787476
+                }, 
+                "duration": 113.16684699058533, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.45161
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 57.72500991821289, 
+                    "cinder.delete_snapshot": 55.423129081726074
+                }, 
+                "duration": 113.14828705787659, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.458361
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.25724005699158, 
+                    "cinder.delete_snapshot": 53.1576828956604
+                }, 
+                "duration": 108.4150779247284, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.45986
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 57.536335945129395, 
+                    "cinder.delete_snapshot": 55.27056312561035
+                }, 
+                "duration": 112.80712485313416, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.462603
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 53.72598600387573, 
+                    "cinder.delete_snapshot": 51.30201601982117
+                }, 
+                "duration": 105.02821016311646, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.462781
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 57.57113695144653, 
+                    "cinder.delete_snapshot": 55.50184893608093
+                }, 
+                "duration": 113.0731589794159, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.469938
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 57.57101607322693, 
+                    "cinder.delete_snapshot": 55.396770000457764
+                }, 
+                "duration": 112.96807098388672, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173654.471224
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 16.614245891571045, 
+                    "cinder.delete_snapshot": 6.239850044250488
+                }, 
+                "duration": 22.85421395301819, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173745.891772
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 16.617936849594116, 
+                    "cinder.delete_snapshot": 10.452760934829712
+                }, 
+                "duration": 27.070921182632446, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173745.92058
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 12.986685037612915, 
+                    "cinder.delete_snapshot": 8.282707214355469
+                }, 
+                "duration": 21.269613027572632, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173745.964345
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 16.474699020385742, 
+                    "cinder.delete_snapshot": 8.307232141494751
+                }, 
+                "duration": 24.78206706047058, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173746.042482
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 52.70528197288513, 
+                    "cinder.delete_snapshot": 40.9689998626709
+                }, 
+                "duration": 93.67447996139526, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173757.554786
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 10.642367124557495, 
+                    "cinder.delete_snapshot": 28.81685781478882
+                }, 
+                "duration": 39.459336042404175, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173757.829037
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 12.14873480796814, 
+                    "cinder.delete_snapshot": 37.09158420562744
+                }, 
+                "duration": 49.24049496650696, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173759.498523
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 11.710528135299683, 
+                    "cinder.delete_snapshot": 32.77331614494324
+                }, 
+                "duration": 44.483973026275635, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173759.981774
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 56.22409415245056, 
+                    "cinder.delete_snapshot": 55.53325414657593
+                }, 
+                "duration": 111.7583589553833, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173760.259705
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.10014200210571, 
+                    "cinder.delete_snapshot": 36.89791488647461
+                }, 
+                "duration": 91.99817895889282, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173761.381156
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.00646209716797, 
+                    "cinder.delete_snapshot": 36.88777494430542
+                }, 
+                "duration": 91.89464092254639, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173761.523833
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 10.057056188583374, 
+                    "cinder.delete_snapshot": 36.947330951690674
+                }, 
+                "duration": 47.00447082519531, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173761.709541
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.79050588607788, 
+                    "cinder.delete_snapshot": 59.28526210784912
+                }, 
+                "duration": 115.07585096359253, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173762.834668
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 15.915626049041748, 
+                    "cinder.delete_snapshot": 30.857728004455566
+                }, 
+                "duration": 46.77345514297485, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173762.87935
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 24.11340308189392, 
+                    "cinder.delete_snapshot": 22.624375104904175
+                }, 
+                "duration": 46.73792886734009, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173762.976653
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 19.85793900489807, 
+                    "cinder.delete_snapshot": 26.60822606086731
+                }, 
+                "duration": 46.46625280380249, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173763.138374
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 23.91297698020935, 
+                    "cinder.delete_snapshot": 40.945045948028564
+                }, 
+                "duration": 64.85821080207825, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173763.170813
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 23.877467155456543, 
+                    "cinder.delete_snapshot": 30.88381600379944
+                }, 
+                "duration": 54.76142501831055, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173763.252699
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.33793497085571, 
+                    "cinder.delete_snapshot": 59.282366037368774
+                }, 
+                "duration": 114.62038898468018, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173763.290546
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 55.24471616744995, 
+                    "cinder.delete_snapshot": 59.317301988601685
+                }, 
+                "duration": 114.5622489452362, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173763.384674
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 23.720721006393433, 
+                    "cinder.delete_snapshot": 30.8594069480896
+                }, 
+                "duration": 54.5802800655365, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173763.397629
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 54.55628299713135, 
+                    "cinder.delete_snapshot": 59.283506870269775
+                }, 
+                "duration": 113.83993697166443, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173764.120726
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 54.063223123550415, 
+                    "cinder.delete_snapshot": 59.325199127197266
+                }, 
+                "duration": 113.3885440826416, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173764.605129
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 26.86077880859375, 
+                    "cinder.delete_snapshot": 59.523934841156006
+                }, 
+                "duration": 86.38487982749939, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173764.706648
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 27.256903886795044, 
+                    "cinder.delete_snapshot": 85.82480812072754
+                }, 
+                "duration": 113.08197712898254, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173766.326424
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 27.23267102241516, 
+                    "cinder.delete_snapshot": 85.77192306518555
+                }, 
+                "duration": 113.004812002182, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173766.555619
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 83.64817309379578, 
+                    "cinder.delete_snapshot": 28.69328808784485
+                }, 
+                "duration": 112.34169912338257, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173766.661155
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 83.256826877594, 
+                    "cinder.delete_snapshot": 28.929707050323486
+                }, 
+                "duration": 112.18671703338623, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.030624
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 26.67929697036743, 
+                    "cinder.delete_snapshot": 57.295254945755005
+                }, 
+                "duration": 83.97477912902832, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.058162
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 26.588978052139282, 
+                    "cinder.delete_snapshot": 81.7727370262146
+                }, 
+                "duration": 108.3619179725647, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.078303
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 83.1930799484253, 
+                    "cinder.delete_snapshot": 29.172089099884033
+                }, 
+                "duration": 112.36537194252014, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.117204
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 30.572442054748535, 
+                    "cinder.delete_snapshot": 80.00606608390808
+                }, 
+                "duration": 110.57860589027405, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.237998
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 83.11756706237793, 
+                    "cinder.delete_snapshot": 28.70271110534668
+                }, 
+                "duration": 111.82035899162292, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.251718
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 83.10590696334839, 
+                    "cinder.delete_snapshot": 28.716142892837524
+                }, 
+                "duration": 111.82271099090576, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.275388
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 83.22987198829651, 
+                    "cinder.delete_snapshot": 28.73908495903015
+                }, 
+                "duration": 111.96909308433533, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.285807
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 26.37506604194641, 
+                    "cinder.delete_snapshot": 83.78841400146484
+                }, 
+                "duration": 110.16418695449829, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.356939
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 83.12911295890808, 
+                    "cinder.delete_snapshot": 43.10561919212341
+                }, 
+                "duration": 126.23487496376038, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.382935
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 26.366102933883667, 
+                    "cinder.delete_snapshot": 59.33278298377991
+                }, 
+                "duration": 85.69903898239136, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.395156
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 30.557007789611816, 
+                    "cinder.delete_snapshot": 81.69643092155457
+                }, 
+                "duration": 112.253653049469, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.433101
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 83.08805513381958, 
+                    "cinder.delete_snapshot": 39.087565898895264
+                }, 
+                "duration": 122.17574000358582, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.433944
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 83.09086394309998, 
+                    "cinder.delete_snapshot": 36.90426802635193
+                }, 
+                "duration": 119.99537110328674, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.445786
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 83.12807512283325, 
+                    "cinder.delete_snapshot": 39.180505990982056
+                }, 
+                "duration": 122.30873990058899, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.466325
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 82.920086145401, 
+                    "cinder.delete_snapshot": 28.829570055007935
+                }, 
+                "duration": 111.74976801872253, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.534994
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 82.90451407432556, 
+                    "cinder.delete_snapshot": 29.019311904907227
+                }, 
+                "duration": 111.92395210266113, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.549146
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 82.82922983169556, 
+                    "cinder.delete_snapshot": 38.970296144485474
+                }, 
+                "duration": 121.79965090751648, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.585355
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 82.85070896148682, 
+                    "cinder.delete_snapshot": 28.770182132720947
+                }, 
+                "duration": 111.621013879776, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.616434
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 82.75288605690002, 
+                    "cinder.delete_snapshot": 28.676380157470703
+                }, 
+                "duration": 111.42933988571167, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173767.629089
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 25.12411594390869, 
+                    "cinder.delete_snapshot": 59.47978210449219
+                }, 
+                "duration": 84.60416007041931, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173768.750591
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 79.74511909484863, 
+                    "cinder.delete_snapshot": 28.729140996932983
+                }, 
+                "duration": 108.4743390083313, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173770.829365
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 77.62702679634094, 
+                    "cinder.delete_snapshot": 36.84864401817322
+                }, 
+                "duration": 114.47578001022339, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173772.994808
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 53.28343200683594, 
+                    "cinder.delete_snapshot": 36.91019296646118
+                }, 
+                "duration": 90.19375395774841, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173797.293416
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 60.19303607940674
+                }, 
+                "duration": 60.19327688217163, 
+                "error": [
+                    "ClientException", 
+                    "Gateway Time-out (HTTP 504)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 270, in create_and_delete_snapshot\n    snapshot = self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 267, in _create_snapshot\n    snapshot = client.create_snapshot(volume_id, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/wrappers/cinder.py\", line 83, in create_snapshot\n    snapshot = self.client.volume_snapshots.create(volume_id, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/cinderclient/v3/volume_snapshots.py\", line 99, in create\n    return self._create('/snapshots', body, 'snapshot')\n  File \"/usr/local/lib/python2.7/dist-packages/cinderclient/base.py\", line 312, in _create\n    resp, body = self.api.client.post(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/cinderclient/client.py\", line 343, in post\n    return self._cs_request(url, 'POST', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/cinderclient/client.py\", line 303, in _cs_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/cinderclient/client.py\", line 285, in request\n    raise exceptions.from_response(resp, body)\nClientException: Gateway Time-out (HTTP 504)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173804.473948
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 60.183769941329956
+                }, 
+                "duration": 60.18385100364685, 
+                "error": [
+                    "ClientException", 
+                    "Gateway Time-out (HTTP 504)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 270, in create_and_delete_snapshot\n    snapshot = self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 267, in _create_snapshot\n    snapshot = client.create_snapshot(volume_id, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/wrappers/cinder.py\", line 83, in create_snapshot\n    snapshot = self.client.volume_snapshots.create(volume_id, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/cinderclient/v3/volume_snapshots.py\", line 99, in create\n    return self._create('/snapshots', body, 'snapshot')\n  File \"/usr/local/lib/python2.7/dist-packages/cinderclient/base.py\", line 312, in _create\n    resp, body = self.api.client.post(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/cinderclient/client.py\", line 343, in post\n    return self._cs_request(url, 'POST', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/cinderclient/client.py\", line 303, in _cs_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/cinderclient/client.py\", line 285, in request\n    raise exceptions.from_response(resp, body)\nClientException: Gateway Time-out (HTTP 504)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173808.718054
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 60.142956018447876
+                }, 
+                "duration": 60.14304304122925, 
+                "error": [
+                    "ClientException", 
+                    "Gateway Time-out (HTTP 504)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 270, in create_and_delete_snapshot\n    snapshot = self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 267, in _create_snapshot\n    snapshot = client.create_snapshot(volume_id, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/wrappers/cinder.py\", line 83, in create_snapshot\n    snapshot = self.client.volume_snapshots.create(volume_id, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/cinderclient/v3/volume_snapshots.py\", line 99, in create\n    return self._create('/snapshots', body, 'snapshot')\n  File \"/usr/local/lib/python2.7/dist-packages/cinderclient/base.py\", line 312, in _create\n    resp, body = self.api.client.post(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/cinderclient/client.py\", line 343, in post\n    return self._cs_request(url, 'POST', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/cinderclient/client.py\", line 303, in _cs_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/cinderclient/client.py\", line 285, in request\n    raise exceptions.from_response(resp, body)\nClientException: Gateway Time-out (HTTP 504)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173808.743133
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 41.024672985076904, 
+                    "cinder.delete_snapshot": 36.88852000236511
+                }, 
+                "duration": 77.91354012489319, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173809.607915
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 41.03525185585022, 
+                    "cinder.delete_snapshot": 28.679259061813354
+                }, 
+                "duration": 69.71492195129395, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173809.657238
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 40.992348194122314, 
+                    "cinder.delete_snapshot": 28.678542137145996
+                }, 
+                "duration": 69.67127203941345, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173809.721181
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 33.252466917037964, 
+                    "cinder.delete_snapshot": 47.06262803077698
+                }, 
+                "duration": 80.31521201133728, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173817.982398
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 70.13232803344727, 
+                    "cinder.delete_snapshot": 24.612640142440796
+                }, 
+                "duration": 94.74557304382324, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173818.023323
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 27.847719192504883, 
+                    "cinder.delete_snapshot": 47.18207001686096
+                }, 
+                "duration": 75.03000211715698, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173828.034428
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 60.1088171005249, 
+                    "cinder.delete_snapshot": 8.300770998001099
+                }, 
+                "duration": 68.40977597236633, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173851.040165
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 62.102394104003906, 
+                    "cinder.delete_snapshot": 6.247664213180542
+                }, 
+                "duration": 68.35033297538757, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173851.095467
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 36.82424807548523, 
+                    "cinder.delete_snapshot": 24.734538793563843
+                }, 
+                "duration": 61.55886483192444, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173851.232727
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 58.090210914611816, 
+                    "cinder.delete_snapshot": 8.315215110778809
+                }, 
+                "duration": 66.40558409690857, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173853.098898
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 34.721242904663086, 
+                    "cinder.delete_snapshot": 18.55027198791504
+                }, 
+                "duration": 53.27203893661499, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173853.362734
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 57.7967689037323, 
+                    "cinder.delete_snapshot": 8.324097156524658
+                }, 
+                "duration": 66.12104511260986, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173853.389207
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 59.842270851135254, 
+                    "cinder.delete_snapshot": 6.247220993041992
+                }, 
+                "duration": 66.08971190452576, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173853.421905
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 23.43631100654602, 
+                    "cinder.delete_snapshot": 18.487730979919434
+                }, 
+                "duration": 41.92416501045227, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173864.675294
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 19.283413887023926, 
+                    "cinder.delete_snapshot": 24.568018198013306
+                }, 
+                "duration": 43.8517689704895, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173868.893376
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 19.297585010528564, 
+                    "cinder.delete_snapshot": 24.768928050994873
+                }, 
+                "duration": 44.066895961761475, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173868.90735
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 39.21266984939575, 
+                    "cinder.delete_snapshot": 6.270887851715088
+                }, 
+                "duration": 45.4836950302124, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173872.022463
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 13.698071002960205, 
+                    "cinder.delete_snapshot": 22.548362016677856
+                }, 
+                "duration": 36.24651908874512, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173875.443558
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 44.11987495422363, 
+                    "cinder.delete_snapshot": 4.194025993347168
+                }, 
+                "duration": 48.31403398513794, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173877.524591
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 19.94751811027527, 
+                    "cinder.delete_snapshot": 20.534790992736816
+                }, 
+                "duration": 40.482398986816406, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173877.821073
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 15.833613872528076, 
+                    "cinder.delete_snapshot": 22.57119107246399
+                }, 
+                "duration": 38.404985189437866, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173877.913432
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 20.165446043014526, 
+                    "cinder.delete_snapshot": 20.55233383178711
+                }, 
+                "duration": 40.71796202659607, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173877.9135
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 15.754909038543701, 
+                    "cinder.delete_snapshot": 18.482576847076416
+                }, 
+                "duration": 34.23760104179382, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173877.951462
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 43.68637704849243, 
+                    "cinder.delete_snapshot": 4.206768035888672
+                }, 
+                "duration": 47.89322805404663, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173877.966429
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 19.84519600868225, 
+                    "cinder.delete_snapshot": 18.493139028549194
+                }, 
+                "duration": 38.338428020477295, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173877.997797
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 42.776395082473755, 
+                    "cinder.delete_snapshot": 4.338130950927734
+                }, 
+                "duration": 47.114636182785034, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472173879.00659
+            }
+        ], 
+        "sla": []
+    }
+]

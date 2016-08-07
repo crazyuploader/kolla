@@ -1,0 +1,1822 @@
+[
+    {
+        "full_duration": 5.795938014984131, 
+        "key": {
+            "kw": {
+                "args": {
+                    "description": "test_description", 
+                    "service_type": "Rally_test_type"
+                }, 
+                "runner": {
+                    "concurrency": 96, 
+                    "times": 128, 
+                    "type": "constant"
+                }
+            }, 
+            "name": "KeystoneBasic.create_and_delete_service", 
+            "pos": 0
+        }, 
+        "load_duration": 3.156996965408325, 
+        "result": [
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.5903129577636719, 
+                    "keystone.delete_service": 0.4795341491699219
+                }, 
+                "duration": 1.0699260234832764, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.051696
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.8642380237579346, 
+                    "keystone.delete_service": 0.5507769584655762
+                }, 
+                "duration": 1.4150888919830322, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.054682
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.35791802406311035, 
+                    "keystone.delete_service": 0.48072195053100586
+                }, 
+                "duration": 0.8387279510498047, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.055939
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.6725621223449707, 
+                    "keystone.delete_service": 0.5537068843841553
+                }, 
+                "duration": 1.226313829421997, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.056256
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.858893871307373, 
+                    "keystone.delete_service": 0.5045850276947021
+                }, 
+                "duration": 1.3635680675506592, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.057998
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.4257240295410156, 
+                    "keystone.delete_service": 0.5508811473846436
+                }, 
+                "duration": 0.9766819477081299, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.058396
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.5120670795440674, 
+                    "keystone.delete_service": 0.44312095642089844
+                }, 
+                "duration": 0.955265998840332, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.058421
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.3581430912017822
+                }, 
+                "duration": 0.3581719398498535, 
+                "error": [
+                    "ConnectFailure", 
+                    "Unable to establish connection to http://172.21.8.200:35357/v3/services", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 266, in wrapper\n    result = f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/keystone/basic.py\", line 193, in create_and_delete_service\n    service = self._service_create(service_type, description)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/keystone/utils.py\", line 81, in _service_create\n    service_type, description=description)\n  File \"/usr/local/lib/python2.7/dist-packages/positional/__init__.py\", line 101, in inner\n    return wrapped(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneclient/v3/services.py\", line 65, in create\n    **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneclient/base.py\", line 74, in func\n    return f(*args, **new_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneclient/base.py\", line 342, in create\n    self.key)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneclient/base.py\", line 173, in _post\n    resp, body = self.client.post(url, body=body, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneauth1/adapter.py\", line 193, in post\n    return self.request(url, 'POST', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneauth1/adapter.py\", line 344, in request\n    resp = super(LegacyJsonAdapter, self).request(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneauth1/adapter.py\", line 112, in request\n    return self.session.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/positional/__init__.py\", line 101, in inner\n    return wrapped(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneauth1/session.py\", line 555, in request\n    resp = send(**kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneauth1/session.py\", line 599, in _send_request\n    raise exceptions.ConnectFailure(msg)\nConnectFailure: Unable to establish connection to http://172.21.8.200:35357/v3/services\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.059076
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.6667070388793945, 
+                    "keystone.delete_service": 0.5891299247741699
+                }, 
+                "duration": 1.2558839321136475, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.059109
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.7238461971282959, 
+                    "keystone.delete_service": 0.5749897956848145
+                }, 
+                "duration": 1.2989249229431152, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.062448
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.8540589809417725, 
+                    "keystone.delete_service": 0.4254910945892334
+                }, 
+                "duration": 1.2796108722686768, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.064062
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.7932329177856445, 
+                    "keystone.delete_service": 0.5444860458374023
+                }, 
+                "duration": 1.3377799987792969, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.064637
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.9835031032562256, 
+                    "keystone.delete_service": 0.4579288959503174
+                }, 
+                "duration": 1.4414870738983154, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.064931
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.1218059062957764, 
+                    "keystone.delete_service": 0.5323290824890137
+                }, 
+                "duration": 1.6542258262634277, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.065071
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.7796671390533447, 
+                    "keystone.delete_service": 0.4531881809234619
+                }, 
+                "duration": 1.2329440116882324, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.065677
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.7835907936096191, 
+                    "keystone.delete_service": 0.5772650241851807
+                }, 
+                "duration": 1.360896110534668, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.066005
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.8997540473937988, 
+                    "keystone.delete_service": 0.5564448833465576
+                }, 
+                "duration": 1.4564659595489502, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.067163
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.19104599952697754
+                }, 
+                "duration": 0.191087007522583, 
+                "error": [
+                    "ConnectFailure", 
+                    "Unable to establish connection to http://172.21.8.200:35357/v3/auth/tokens", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 266, in wrapper\n    result = f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/keystone/basic.py\", line 193, in create_and_delete_service\n    service = self._service_create(service_type, description)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/keystone/utils.py\", line 79, in _service_create\n    return self.admin_clients(\"keystone\").services.create(\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenario.py\", line 83, in admin_clients\n    return client(version) if version is not None else client()\n  File \"/usr/local/lib/python2.7/dist-packages/rally/osclients.py\", line 239, in __call__\n    self.cache[key] = self.create_client(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/osclients.py\", line 297, in create_client\n    auth_ref = plugin.get_access(sess)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneclient/auth/identity/base.py\", line 254, in get_access\n    self.auth_ref = self.get_auth_ref(session)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneclient/auth/identity/generic/base.py\", line 186, in get_auth_ref\n    return self._plugin.get_auth_ref(session, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneclient/auth/identity/v3/base.py\", line 191, in get_auth_ref\n    authenticated=False, log=False, **rkwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneauth1/session.py\", line 675, in post\n    return self.request(url, 'POST', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/positional/__init__.py\", line 101, in inner\n    return wrapped(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneauth1/session.py\", line 555, in request\n    resp = send(**kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneauth1/session.py\", line 599, in _send_request\n    raise exceptions.ConnectFailure(msg)\nConnectFailure: Unable to establish connection to http://172.21.8.200:35357/v3/auth/tokens\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.068414
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.9106640815734863, 
+                    "keystone.delete_service": 0.42696285247802734
+                }, 
+                "duration": 1.3376760482788086, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.068618
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.0811469554901123, 
+                    "keystone.delete_service": 0.4631471633911133
+                }, 
+                "duration": 1.5444021224975586, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.070339
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.5203790664672852, 
+                    "keystone.delete_service": 0.4771759510040283
+                }, 
+                "duration": 1.9976401329040527, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.070699
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.2098839282989502, 
+                    "keystone.delete_service": 0.5016310214996338
+                }, 
+                "duration": 1.7115769386291504, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.071116
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.3036789894104004, 
+                    "keystone.delete_service": 0.5377039909362793
+                }, 
+                "duration": 1.8414831161499023, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.071275
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.405411958694458, 
+                    "keystone.delete_service": 0.5117700099945068
+                }, 
+                "duration": 1.917266845703125, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.077233
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.113328218460083, 
+                    "keystone.delete_service": 0.48000407218933105
+                }, 
+                "duration": 1.5933771133422852, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.077636
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.8324229717254639, 
+                    "keystone.delete_service": 0.5108859539031982
+                }, 
+                "duration": 1.3433849811553955, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.07824
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.2641429901123047, 
+                    "keystone.delete_service": 0.519636869430542
+                }, 
+                "duration": 1.7838258743286133, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.078849
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.4977178573608398, 
+                    "keystone.delete_service": 0.5295169353485107
+                }, 
+                "duration": 2.0272819995880127, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.079299
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.4437618255615234, 
+                    "keystone.delete_service": 0.40617990493774414
+                }, 
+                "duration": 1.8500220775604248, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.079313
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.2569890022277832, 
+                    "keystone.delete_service": 0.5011100769042969
+                }, 
+                "duration": 1.7581610679626465, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.081312
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.8793771266937256, 
+                    "keystone.delete_service": 0.5573358535766602
+                }, 
+                "duration": 1.4367530345916748, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.08234
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.2248289585113525, 
+                    "keystone.delete_service": 0.4514908790588379
+                }, 
+                "duration": 1.6764180660247803, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.082607
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 0.9969758987426758, 
+                    "keystone.delete_service": 0.4384641647338867
+                }, 
+                "duration": 1.4355189800262451, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.08267
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.374006986618042, 
+                    "keystone.delete_service": 0.49204516410827637
+                }, 
+                "duration": 1.8668131828308105, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.082764
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.7223520278930664, 
+                    "keystone.delete_service": 0.503122091293335
+                }, 
+                "duration": 2.2255380153656006, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.083483
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.2468550205230713, 
+                    "keystone.delete_service": 0.5157999992370605
+                }, 
+                "duration": 1.762706995010376, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.089956
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.7399909496307373, 
+                    "keystone.delete_service": 0.42192912101745605
+                }, 
+                "duration": 2.1619880199432373, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.090136
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.5467228889465332, 
+                    "keystone.delete_service": 0.5638809204101562
+                }, 
+                "duration": 2.1106719970703125, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.091457
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.1792340278625488, 
+                    "keystone.delete_service": 0.4857950210571289
+                }, 
+                "duration": 1.6650869846343994, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.091703
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.632565975189209, 
+                    "keystone.delete_service": 0.5708298683166504
+                }, 
+                "duration": 2.2034599781036377, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.092221
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.465575933456421, 
+                    "keystone.delete_service": 0.46401500701904297
+                }, 
+                "duration": 1.9296410083770752, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.092962
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.84586501121521, 
+                    "keystone.delete_service": 0.39759087562561035
+                }, 
+                "duration": 2.243499994277954, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.094229
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.4478120803833008, 
+                    "keystone.delete_service": 0.4922919273376465
+                }, 
+                "duration": 1.9401910305023193, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.095206
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.1516458988189697, 
+                    "keystone.delete_service": 0.4991908073425293
+                }, 
+                "duration": 1.6509208679199219, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.09534
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.5351669788360596, 
+                    "keystone.delete_service": 0.4966609477996826
+                }, 
+                "duration": 2.0319249629974365, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.10164
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.8934228420257568, 
+                    "keystone.delete_service": 0.3630959987640381
+                }, 
+                "duration": 2.2566120624542236, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.101831
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.5335378646850586, 
+                    "keystone.delete_service": 0.5407378673553467
+                }, 
+                "duration": 2.0743210315704346, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.103368
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.7253081798553467, 
+                    "keystone.delete_service": 0.4082789421081543
+                }, 
+                "duration": 2.133661985397339, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.103692
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.4494528770446777, 
+                    "keystone.delete_service": 0.5273561477661133
+                }, 
+                "duration": 1.9768579006195068, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.105247
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.729006052017212, 
+                    "keystone.delete_service": 0.4836909770965576
+                }, 
+                "duration": 2.2127418518066406, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.105992
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.8109028339385986, 
+                    "keystone.delete_service": 0.5049819946289062
+                }, 
+                "duration": 2.3219058513641357, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.107469
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.4941589832305908, 
+                    "keystone.delete_service": 0.5249061584472656
+                }, 
+                "duration": 2.0191471576690674, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.107519
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.6925430297851562, 
+                    "keystone.delete_service": 0.4475429058074951
+                }, 
+                "duration": 2.140136957168579, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.113702
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.2876501083374023, 
+                    "keystone.delete_service": 0.5338418483734131
+                }, 
+                "duration": 1.8215749263763428, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.115693
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.473879098892212, 
+                    "keystone.delete_service": 0.5359799861907959
+                }, 
+                "duration": 2.0099449157714844, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.116663
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.4782710075378418, 
+                    "keystone.delete_service": 0.4419212341308594
+                }, 
+                "duration": 1.9202821254730225, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.117112
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.485400915145874, 
+                    "keystone.delete_service": 0.4333810806274414
+                }, 
+                "duration": 1.9188671112060547, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.117723
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.7887780666351318, 
+                    "keystone.delete_service": 0.40848588943481445
+                }, 
+                "duration": 2.1973109245300293, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.118228
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.8762991428375244, 
+                    "keystone.delete_service": 0.5555329322814941
+                }, 
+                "duration": 2.4318740367889404, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.118301
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.5158560276031494, 
+                    "keystone.delete_service": 0.4024529457092285
+                }, 
+                "duration": 1.9183940887451172, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.118631
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.6037569046020508, 
+                    "keystone.delete_service": 0.5036461353302002
+                }, 
+                "duration": 2.107445001602173, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.118746
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.9910540580749512, 
+                    "keystone.delete_service": 0.436614990234375
+                }, 
+                "duration": 2.4277141094207764, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.119674
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.818023920059204, 
+                    "keystone.delete_service": 0.4331390857696533
+                }, 
+                "duration": 2.2512388229370117, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.119784
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.834841012954712, 
+                    "keystone.delete_service": 0.37164902687072754
+                }, 
+                "duration": 2.206533908843994, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.12709
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.5273830890655518, 
+                    "keystone.delete_service": 0.4359619617462158
+                }, 
+                "duration": 1.9633848667144775, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.127922
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.4256260395050049, 
+                    "keystone.delete_service": 0.48803186416625977
+                }, 
+                "duration": 1.9137568473815918, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.128833
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.752441167831421, 
+                    "keystone.delete_service": 0.5460619926452637
+                }, 
+                "duration": 2.298543930053711, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.129039
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.6283631324768066, 
+                    "keystone.delete_service": 0.4413149356842041
+                }, 
+                "duration": 2.069766044616699, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.130843
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.9002962112426758, 
+                    "keystone.delete_service": 0.42217397689819336
+                }, 
+                "duration": 2.322544813156128, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.131091
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.350977897644043, 
+                    "keystone.delete_service": 0.4420170783996582
+                }, 
+                "duration": 1.793076992034912, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.131273
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.6190528869628906, 
+                    "keystone.delete_service": 0.49651098251342773
+                }, 
+                "duration": 2.1156301498413086, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.138624
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.5842649936676025, 
+                    "keystone.delete_service": 0.5151381492614746
+                }, 
+                "duration": 2.0994391441345215, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.138655
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.8212499618530273, 
+                    "keystone.delete_service": 0.4283020496368408
+                }, 
+                "duration": 2.249591112136841, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.139808
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 2.0499191284179688, 
+                    "keystone.delete_service": 0.4805769920349121
+                }, 
+                "duration": 2.5305490493774414, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.14013
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.7383930683135986, 
+                    "keystone.delete_service": 0.46903514862060547
+                }, 
+                "duration": 2.207509994506836, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.140136
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.6419508457183838, 
+                    "keystone.delete_service": 0.524677038192749
+                }, 
+                "duration": 2.1667168140411377, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.140999
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.628999948501587, 
+                    "keystone.delete_service": 0.46720385551452637
+                }, 
+                "duration": 2.096275806427002, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.141199
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.5322539806365967, 
+                    "keystone.delete_service": 0.4692990779876709
+                }, 
+                "duration": 2.0015928745269775, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.141621
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.999157190322876, 
+                    "keystone.delete_service": 0.43068385124206543
+                }, 
+                "duration": 2.429932117462158, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.143152
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.5308220386505127, 
+                    "keystone.delete_service": 0.4558990001678467
+                }, 
+                "duration": 1.986764907836914, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.143703
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.5891618728637695, 
+                    "keystone.delete_service": 0.4062018394470215
+                }, 
+                "duration": 1.9954519271850586, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.143723
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.4283490180969238, 
+                    "keystone.delete_service": 0.4639241695404053
+                }, 
+                "duration": 1.8923330307006836, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.150229
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.6842880249023438, 
+                    "keystone.delete_service": 0.6298179626464844
+                }, 
+                "duration": 2.3141748905181885, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.151055
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.8335280418395996, 
+                    "keystone.delete_service": 0.5621261596679688
+                }, 
+                "duration": 2.395711898803711, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.151904
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.6046628952026367, 
+                    "keystone.delete_service": 0.3878638744354248
+                }, 
+                "duration": 1.9925639629364014, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.152098
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.676995038986206, 
+                    "keystone.delete_service": 0.4817378520965576
+                }, 
+                "duration": 2.1588079929351807, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.152223
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.5001189708709717, 
+                    "keystone.delete_service": 0.4876420497894287
+                }, 
+                "duration": 1.987799882888794, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.152939
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.289952039718628, 
+                    "keystone.delete_service": 0.45900893211364746
+                }, 
+                "duration": 1.749039888381958, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.153582
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.5970208644866943, 
+                    "keystone.delete_service": 0.4905250072479248
+                }, 
+                "duration": 2.0876200199127197, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.154541
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.6870439052581787, 
+                    "keystone.delete_service": 0.5749008655548096
+                }, 
+                "duration": 2.261981964111328, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.155024
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.9124250411987305, 
+                    "keystone.delete_service": 0.4872128963470459
+                }, 
+                "duration": 2.3997161388397217, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.162437
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.847661018371582, 
+                    "keystone.delete_service": 0.4546959400177002
+                }, 
+                "duration": 2.3023970127105713, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.162921
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.66743803024292, 
+                    "keystone.delete_service": 0.4242727756500244
+                }, 
+                "duration": 2.091744899749756, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.162955
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.5110728740692139, 
+                    "keystone.delete_service": 0.538405179977417
+                }, 
+                "duration": 2.0495591163635254, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.163564
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.7498219013214111, 
+                    "keystone.delete_service": 0.5232000350952148
+                }, 
+                "duration": 2.2730600833892822, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.165679
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.3268330097198486, 
+                    "keystone.delete_service": 0.44422006607055664
+                }, 
+                "duration": 1.7710959911346436, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.165758
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.8880419731140137, 
+                    "keystone.delete_service": 0.43280601501464844
+                }, 
+                "duration": 2.320894956588745, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.265304
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 2.1193511486053467, 
+                    "keystone.delete_service": 0.25034117698669434
+                }, 
+                "duration": 2.369729995727539, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.423201
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.7577431201934814, 
+                    "keystone.delete_service": 0.16770505905151367
+                }, 
+                "duration": 1.925497055053711, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161179.897439
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.7844648361206055, 
+                    "keystone.delete_service": 0.16952776908874512
+                }, 
+                "duration": 1.9540331363677979, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.016785
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.7513542175292969, 
+                    "keystone.delete_service": 0.13689398765563965
+                }, 
+                "duration": 1.8882911205291748, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.037854
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.7019879817962646, 
+                    "keystone.delete_service": 0.14649295806884766
+                }, 
+                "duration": 1.8485150337219238, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.124629
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.4807500839233398, 
+                    "keystone.delete_service": 0.1804969310760498
+                }, 
+                "duration": 1.661280870437622, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.285772
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.5611858367919922, 
+                    "keystone.delete_service": 0.2046520709991455
+                }, 
+                "duration": 1.765885829925537, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.30113
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.607003927230835, 
+                    "keystone.delete_service": 0.21370983123779297
+                }, 
+                "duration": 1.8207499980926514, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.317766
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.5717530250549316, 
+                    "keystone.delete_service": 0.15885519981384277
+                }, 
+                "duration": 1.7306420803070068, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.347133
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.4822628498077393, 
+                    "keystone.delete_service": 0.1851038932800293
+                }, 
+                "duration": 1.6674139499664307, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.365228
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.35040283203125, 
+                    "keystone.delete_service": 0.1619279384613037
+                }, 
+                "duration": 1.5123732089996338, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.406355
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.4158389568328857, 
+                    "keystone.delete_service": 0.20756196975708008
+                }, 
+                "duration": 1.6234421730041504, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.410066
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.411881923675537, 
+                    "keystone.delete_service": 0.20375895500183105
+                }, 
+                "duration": 1.6156818866729736, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.424545
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.4228150844573975, 
+                    "keystone.delete_service": 0.14678287506103516
+                }, 
+                "duration": 1.5696380138397217, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.424546
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.4787797927856445, 
+                    "keystone.delete_service": 0.21123409271240234
+                }, 
+                "duration": 1.6900579929351807, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.434264
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.4257469177246094, 
+                    "keystone.delete_service": 0.21272921562194824
+                }, 
+                "duration": 1.6385159492492676, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.472453
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.3223109245300293, 
+                    "keystone.delete_service": 0.14405202865600586
+                }, 
+                "duration": 1.4663949012756348, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.509115
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.389009952545166, 
+                    "keystone.delete_service": 0.17962312698364258
+                }, 
+                "duration": 1.5686728954315186, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.521306
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.3888921737670898, 
+                    "keystone.delete_service": 0.15655899047851562
+                }, 
+                "duration": 1.5454809665679932, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.521389
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.4654099941253662, 
+                    "keystone.delete_service": 0.17568707466125488
+                }, 
+                "duration": 1.6411421298980713, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.52771
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.365875005722046, 
+                    "keystone.delete_service": 0.14332795143127441
+                }, 
+                "duration": 1.509239912033081, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.617494
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.3062708377838135, 
+                    "keystone.delete_service": 0.1889181137084961
+                }, 
+                "duration": 1.495244026184082, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.673549
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.2007310390472412, 
+                    "keystone.delete_service": 0.14188003540039062
+                }, 
+                "duration": 1.3426518440246582, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.721954
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.1845459938049316, 
+                    "keystone.delete_service": 0.17710185050964355
+                }, 
+                "duration": 1.3616878986358643, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.749149
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.235008955001831, 
+                    "keystone.delete_service": 0.0882267951965332
+                }, 
+                "duration": 1.323272943496704, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.759273
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.3155848979949951, 
+                    "keystone.delete_service": 0.10553693771362305
+                }, 
+                "duration": 1.4211561679840088, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.76168
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.255856990814209, 
+                    "keystone.delete_service": 0.1383662223815918
+                }, 
+                "duration": 1.3942599296569824, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.784622
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.1684598922729492, 
+                    "keystone.delete_service": 0.19104313850402832
+                }, 
+                "duration": 1.3595380783081055, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.842012
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.0760319232940674, 
+                    "keystone.delete_service": 0.1661219596862793
+                }, 
+                "duration": 1.2421908378601074, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.855097
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.116114854812622, 
+                    "keystone.delete_service": 0.11362385749816895
+                }, 
+                "duration": 1.229773998260498, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.865416
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_service": 1.1964690685272217, 
+                    "keystone.delete_service": 0.10659098625183105
+                }, 
+                "duration": 1.3030951023101807, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161180.905598
+            }
+        ], 
+        "sla": []
+    }
+]

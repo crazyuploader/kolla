@@ -1,0 +1,1833 @@
+[
+    {
+        "full_duration": 24.223414182662964, 
+        "key": {
+            "kw": {
+                "args": {
+                    "network_create_args": {}
+                }, 
+                "context": {
+                    "quotas": {
+                        "neutron": {
+                            "network": -1
+                        }
+                    }, 
+                    "users": {
+                        "project_domain": "default", 
+                        "resource_management_workers": 20, 
+                        "tenants": 3, 
+                        "user_choice_method": "random", 
+                        "user_domain": "default", 
+                        "users_per_tenant": 3
+                    }
+                }, 
+                "runner": {
+                    "concurrency": 96, 
+                    "times": 128, 
+                    "type": "constant"
+                }
+            }, 
+            "name": "NeutronNetworks.create_and_list_networks", 
+            "pos": 0
+        }, 
+        "load_duration": 4.507629156112671, 
+        "result": [
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.6820640563964844, 
+                    "neutron.list_networks": 0.13072705268859863
+                }, 
+                "duration": 1.8129119873046875, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.822908
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.4047391414642334, 
+                    "neutron.list_networks": 0.15343308448791504
+                }, 
+                "duration": 1.5584440231323242, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.823064
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 0.35953807830810547
+                }, 
+                "duration": 0.3595609664916992, 
+                "error": [
+                    "ConnectFailure", 
+                    "Unable to establish connection to http://172.21.8.200:5000/v3", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/neutron/network.py\", line 41, in create_and_list_networks\n    self._create_network(network_create_args or {})\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/neutron/utils.py\", line 63, in _create_network\n    return self.clients(\"neutron\").create_network(\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenario.py\", line 71, in clients\n    return client(version) if version is not None else client()\n  File \"/usr/local/lib/python2.7/dist-packages/rally/osclients.py\", line 239, in __call__\n    self.cache[key] = self.create_client(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/osclients.py\", line 339, in create_client\n    kc = self.keystone()\n  File \"/usr/local/lib/python2.7/dist-packages/rally/osclients.py\", line 149, in keystone\n    return keystone(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/osclients.py\", line 239, in __call__\n    self.cache[key] = self.create_client(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/osclients.py\", line 299, in create_client\n    timeout=CONF.openstack_client_http_timeout)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneclient/client.py\", line 62, in Client\n    d = discover.Discover(session=session, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/positional/__init__.py\", line 101, in inner\n    return wrapped(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneclient/discover.py\", line 185, in __init__\n    authenticated=authenticated)\n  File \"/usr/local/lib/python2.7/dist-packages/positional/__init__.py\", line 101, in inner\n    return wrapped(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneclient/_discover.py\", line 147, in __init__\n    authenticated=authenticated)\n  File \"/usr/local/lib/python2.7/dist-packages/positional/__init__.py\", line 101, in inner\n    return wrapped(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneclient/_discover.py\", line 41, in get_version_data\n    resp = session.get(url, headers=headers, authenticated=authenticated)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneauth1/session.py\", line 667, in get\n    return self.request(url, 'GET', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/positional/__init__.py\", line 101, in inner\n    return wrapped(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneauth1/session.py\", line 555, in request\n    resp = send(**kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneauth1/session.py\", line 599, in _send_request\n    raise exceptions.ConnectFailure(msg)\nConnectFailure: Unable to establish connection to http://172.21.8.200:5000/v3\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.82607
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.3990888595581055, 
+                    "neutron.list_networks": 0.11016392707824707
+                }, 
+                "duration": 1.5093250274658203, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.827275
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.3259108066558838, 
+                    "neutron.list_networks": 0.12116289138793945
+                }, 
+                "duration": 1.4471571445465088, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.830371
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 0.8230409622192383, 
+                    "neutron.list_networks": 0.12870478630065918
+                }, 
+                "duration": 0.9518401622772217, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.834998
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 0.9802820682525635, 
+                    "neutron.list_networks": 0.1560511589050293
+                }, 
+                "duration": 1.1364250183105469, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.837518
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.5671570301055908, 
+                    "neutron.list_networks": 0.15771198272705078
+                }, 
+                "duration": 1.7249460220336914, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.838538
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.0395410060882568, 
+                    "neutron.list_networks": 0.07164812088012695
+                }, 
+                "duration": 1.1112830638885498, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.838583
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.3120191097259521, 
+                    "neutron.list_networks": 0.10653209686279297
+                }, 
+                "duration": 1.4186549186706543, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.844114
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.5254671573638916, 
+                    "neutron.list_networks": 0.1797780990600586
+                }, 
+                "duration": 1.7052979469299316, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.844337
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.054058074951172, 
+                    "neutron.list_networks": 0.22720694541931152
+                }, 
+                "duration": 2.2813808917999268, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.845242
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.5340759754180908, 
+                    "neutron.list_networks": 0.11950516700744629
+                }, 
+                "duration": 1.6536378860473633, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.848364
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.6725850105285645, 
+                    "neutron.list_networks": 0.1376030445098877
+                }, 
+                "duration": 1.8102591037750244, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.849969
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.3224351406097412, 
+                    "neutron.list_networks": 0.18956208229064941
+                }, 
+                "duration": 1.5120899677276611, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.855248
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.3926489353179932, 
+                    "neutron.list_networks": 0.13262414932250977
+                }, 
+                "duration": 1.525367021560669, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.857059
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.3906071186065674, 
+                    "neutron.list_networks": 0.13248085975646973
+                }, 
+                "duration": 1.5231449604034424, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.859416
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.6453781127929688, 
+                    "neutron.list_networks": 0.1819009780883789
+                }, 
+                "duration": 1.8273890018463135, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.859599
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.204648971557617, 
+                    "neutron.list_networks": 0.10877704620361328
+                }, 
+                "duration": 2.3135249614715576, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.860653
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.592663049697876, 
+                    "neutron.list_networks": 0.3260319232940674
+                }, 
+                "duration": 1.9187538623809814, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.860795
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.6682159900665283, 
+                    "neutron.list_networks": 0.11482381820678711
+                }, 
+                "duration": 1.7831001281738281, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.863143
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.0708670616149902, 
+                    "neutron.list_networks": 0.2122490406036377
+                }, 
+                "duration": 2.284285068511963, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.866519
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.077950954437256, 
+                    "neutron.list_networks": 0.1557319164276123
+                }, 
+                "duration": 2.233808994293213, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.868818
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.0392208099365234, 
+                    "neutron.list_networks": 0.23070192337036133
+                }, 
+                "duration": 2.270050048828125, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.870542
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.5508320331573486, 
+                    "neutron.list_networks": 0.14266490936279297
+                }, 
+                "duration": 1.6936001777648926, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.872778
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.169240951538086, 
+                    "neutron.list_networks": 0.13046693801879883
+                }, 
+                "duration": 2.2998461723327637, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.872913
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.375863790512085, 
+                    "neutron.list_networks": 0.4084758758544922
+                }, 
+                "duration": 1.784404993057251, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.873922
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.8501009941101074, 
+                    "neutron.list_networks": 0.1658461093902588
+                }, 
+                "duration": 2.0160109996795654, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.880899
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.50050687789917, 
+                    "neutron.list_networks": 0.14848017692565918
+                }, 
+                "duration": 1.6490960121154785, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.881349
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.5358550548553467, 
+                    "neutron.list_networks": 0.2728559970855713
+                }, 
+                "duration": 2.808820962905884, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.881439
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.351513147354126, 
+                    "neutron.list_networks": 0.24167799949645996
+                }, 
+                "duration": 2.5933499336242676, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.881995
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.159899950027466, 
+                    "neutron.list_networks": 0.1371469497680664
+                }, 
+                "duration": 2.2971320152282715, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.882001
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.675413131713867, 
+                    "neutron.list_networks": 0.14537596702575684
+                }, 
+                "duration": 2.8209080696105957, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.882042
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.9970481395721436, 
+                    "neutron.list_networks": 0.21922898292541504
+                }, 
+                "duration": 3.216413974761963, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.884685
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.7000138759613037, 
+                    "neutron.list_networks": 0.15269899368286133
+                }, 
+                "duration": 1.8528048992156982, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.885849
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.0135438442230225, 
+                    "neutron.list_networks": 0.21495604515075684
+                }, 
+                "duration": 2.2286019325256348, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.885868
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.1793789863586426, 
+                    "neutron.list_networks": 0.28943705558776855
+                }, 
+                "duration": 2.4689178466796875, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.886125
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.9238409996032715, 
+                    "neutron.list_networks": 0.2173900604248047
+                }, 
+                "duration": 3.1417219638824463, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.886463
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.5203609466552734, 
+                    "neutron.list_networks": 0.15616607666015625
+                }, 
+                "duration": 2.6766440868377686, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.893383
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.2020490169525146, 
+                    "neutron.list_networks": 0.16299200057983398
+                }, 
+                "duration": 2.3651459217071533, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.893712
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.579602003097534, 
+                    "neutron.list_networks": 0.14365506172180176
+                }, 
+                "duration": 2.7233920097351074, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.895012
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.5705540180206299, 
+                    "neutron.list_networks": 0.1322929859161377
+                }, 
+                "duration": 1.7029290199279785, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.895016
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.3975419998168945, 
+                    "neutron.list_networks": 0.1430981159210205
+                }, 
+                "duration": 2.540726900100708, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.897799
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.4196829795837402, 
+                    "neutron.list_networks": 0.2500600814819336
+                }, 
+                "duration": 2.669889211654663, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.898975
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.010684013366699, 
+                    "neutron.list_networks": 0.13303303718566895
+                }, 
+                "duration": 2.1438100337982178, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.899174
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.53875994682312, 
+                    "neutron.list_networks": 0.2994551658630371
+                }, 
+                "duration": 2.8383398056030273, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.901467
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.3201770782470703, 
+                    "neutron.list_networks": 0.15760302543640137
+                }, 
+                "duration": 2.477933168411255, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.902484
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.926056146621704, 
+                    "neutron.list_networks": 0.18363714218139648
+                }, 
+                "duration": 3.109813928604126, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.909662
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 3.510776996612549, 
+                    "neutron.list_networks": 0.2785680294036865
+                }, 
+                "duration": 3.789506196975708, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.910097
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.3233320713043213, 
+                    "neutron.list_networks": 0.13547301292419434
+                }, 
+                "duration": 2.458937883377075, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.910231
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.647084951400757, 
+                    "neutron.list_networks": 0.2912168502807617
+                }, 
+                "duration": 2.9384639263153076, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.910653
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.658982992172241, 
+                    "neutron.list_networks": 0.4078528881072998
+                }, 
+                "duration": 3.066987991333008, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.911506
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.4861388206481934, 
+                    "neutron.list_networks": 0.11986804008483887
+                }, 
+                "duration": 1.606109857559204, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.920375
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.913585901260376, 
+                    "neutron.list_networks": 0.19230890274047852
+                }, 
+                "duration": 3.106029987335205, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.920466
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.979038953781128, 
+                    "neutron.list_networks": 0.1300959587097168
+                }, 
+                "duration": 2.1092278957366943, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.920643
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.0376198291778564, 
+                    "neutron.list_networks": 0.20426487922668457
+                }, 
+                "duration": 2.241986036300659, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.922922
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 3.3066561222076416, 
+                    "neutron.list_networks": 0.18381309509277344
+                }, 
+                "duration": 3.4905850887298584, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.9236
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.4927978515625, 
+                    "neutron.list_networks": 0.12353920936584473
+                }, 
+                "duration": 2.616441011428833, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.9329
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.973026990890503, 
+                    "neutron.list_networks": 0.7089071273803711
+                }, 
+                "duration": 3.6820709705352783, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.932974
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.192448139190674, 
+                    "neutron.list_networks": 0.18267488479614258
+                }, 
+                "duration": 2.375239133834839, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.93376
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.981942892074585, 
+                    "neutron.list_networks": 0.1585681438446045
+                }, 
+                "duration": 3.140657901763916, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.935744
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.9627869129180908, 
+                    "neutron.list_networks": 0.22987008094787598
+                }, 
+                "duration": 2.1975560188293457, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.935804
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.8809800148010254, 
+                    "neutron.list_networks": 0.36355090141296387
+                }, 
+                "duration": 3.244647979736328, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.941931
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.7357518672943115, 
+                    "neutron.list_networks": 0.16193485260009766
+                }, 
+                "duration": 2.897806167602539, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.943024
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.242025136947632, 
+                    "neutron.list_networks": 0.16875100135803223
+                }, 
+                "duration": 2.410888910293579, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.94415
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.3185930252075195, 
+                    "neutron.list_networks": 0.12366890907287598
+                }, 
+                "duration": 1.4423620700836182, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.944233
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 3.03316593170166, 
+                    "neutron.list_networks": 0.6375291347503662
+                }, 
+                "duration": 3.6708569526672363, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.944379
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.8333289623260498, 
+                    "neutron.list_networks": 0.180894136428833
+                }, 
+                "duration": 2.014335870742798, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.944643
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.5816750526428223, 
+                    "neutron.list_networks": 0.2608950138092041
+                }, 
+                "duration": 2.8426618576049805, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.944761
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 3.2222230434417725, 
+                    "neutron.list_networks": 0.2798159122467041
+                }, 
+                "duration": 3.502174139022827, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.946864
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 3.3199610710144043, 
+                    "neutron.list_networks": 0.23417901992797852
+                }, 
+                "duration": 3.554286003112793, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.947138
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.1555049419403076, 
+                    "neutron.list_networks": 0.13170289993286133
+                }, 
+                "duration": 2.2873270511627197, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.947166
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 3.160335063934326, 
+                    "neutron.list_networks": 0.43847203254699707
+                }, 
+                "duration": 3.5989341735839844, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.947471
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.6345560550689697, 
+                    "neutron.list_networks": 0.26502013206481934
+                }, 
+                "duration": 2.8996899127960205, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.947729
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.7126500606536865, 
+                    "neutron.list_networks": 0.14465117454528809
+                }, 
+                "duration": 2.8574180603027344, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.953472
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.7477569580078125, 
+                    "neutron.list_networks": 0.15683197975158691
+                }, 
+                "duration": 2.904710054397583, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.953956
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.150157928466797, 
+                    "neutron.list_networks": 0.14323997497558594
+                }, 
+                "duration": 2.2934980392456055, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.953984
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.7466530799865723, 
+                    "neutron.list_networks": 0.14818406105041504
+                }, 
+                "duration": 1.8949499130249023, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.955135
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.9897551536560059, 
+                    "neutron.list_networks": 0.3506498336791992
+                }, 
+                "duration": 2.3405110836029053, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.956537
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.9969849586486816, 
+                    "neutron.list_networks": 0.14406681060791016
+                }, 
+                "duration": 3.1411960124969482, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.957453
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.5284368991851807, 
+                    "neutron.list_networks": 0.13724398612976074
+                }, 
+                "duration": 2.6657960414886475, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.957795
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.8688859939575195, 
+                    "neutron.list_networks": 0.32371997833251953
+                }, 
+                "duration": 2.192692995071411, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.95796
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.5378448963165283, 
+                    "neutron.list_networks": 0.158095121383667
+                }, 
+                "duration": 2.6960690021514893, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.958923
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.9346251487731934, 
+                    "neutron.list_networks": 0.384929895401001
+                }, 
+                "duration": 3.3196678161621094, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.959536
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 3.419527053833008, 
+                    "neutron.list_networks": 0.34765100479125977
+                }, 
+                "duration": 3.7674691677093506, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.965818
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.5835249423980713, 
+                    "neutron.list_networks": 0.29082298278808594
+                }, 
+                "duration": 2.8744800090789795, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.966413
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 3.4319870471954346, 
+                    "neutron.list_networks": 0.1839141845703125
+                }, 
+                "duration": 3.616032123565674, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.96646
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 3.130898952484131, 
+                    "neutron.list_networks": 0.44543004035949707
+                }, 
+                "duration": 3.576488971710205, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.96697
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.8661630153656006, 
+                    "neutron.list_networks": 0.2072460651397705
+                }, 
+                "duration": 3.0735559463500977, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.968086
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 3.466287851333618, 
+                    "neutron.list_networks": 0.20706796646118164
+                }, 
+                "duration": 3.6734941005706787, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.968791
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.518659830093384, 
+                    "neutron.list_networks": 0.4067509174346924
+                }, 
+                "duration": 2.9255049228668213, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.969695
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 3.81317400932312, 
+                    "neutron.list_networks": 0.19265103340148926
+                }, 
+                "duration": 4.00598406791687, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.969929
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.6861000061035156, 
+                    "neutron.list_networks": 0.14696288108825684
+                }, 
+                "duration": 1.8331480026245117, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.971536
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.4725589752197266, 
+                    "neutron.list_networks": 0.18091297149658203
+                }, 
+                "duration": 2.6535730361938477, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.9779
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 3.0941810607910156, 
+                    "neutron.list_networks": 0.15847110748291016
+                }, 
+                "duration": 3.252760887145996, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.978666
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 3.190138101577759, 
+                    "neutron.list_networks": 0.24181914329528809
+                }, 
+                "duration": 3.432088851928711, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397543.979263
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 3.4983880519866943, 
+                    "neutron.list_networks": 0.19189906120300293
+                }, 
+                "duration": 3.690430164337158, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397544.190446
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.972513198852539, 
+                    "neutron.list_networks": 0.24031996726989746
+                }, 
+                "duration": 2.2129719257354736, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397544.790061
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.1562061309814453, 
+                    "neutron.list_networks": 0.20587491989135742
+                }, 
+                "duration": 2.3622031211853027, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397544.952962
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.323914051055908, 
+                    "neutron.list_networks": 0.24181103706359863
+                }, 
+                "duration": 2.5658750534057617, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397544.977547
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.711562156677246, 
+                    "neutron.list_networks": 0.1944139003753662
+                }, 
+                "duration": 1.9061431884765625, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.266667
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.5563170909881592, 
+                    "neutron.list_networks": 0.2239069938659668
+                }, 
+                "duration": 1.7803120613098145, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.281257
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.093406915664673, 
+                    "neutron.list_networks": 0.275238037109375
+                }, 
+                "duration": 2.368781089782715, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.340611
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.404244899749756, 
+                    "neutron.list_networks": 0.175523042678833
+                }, 
+                "duration": 2.579914093017578, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.371497
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.4860711097717285, 
+                    "neutron.list_networks": 0.25551819801330566
+                }, 
+                "duration": 2.741727113723755, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.383658
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.4169089794158936, 
+                    "neutron.list_networks": 0.23432183265686035
+                }, 
+                "duration": 2.651352882385254, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.385323
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.4236810207366943, 
+                    "neutron.list_networks": 0.40517711639404297
+                }, 
+                "duration": 2.829008102416992, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.386287
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.2432310581207275, 
+                    "neutron.list_networks": 0.24357104301452637
+                }, 
+                "duration": 2.486955165863037, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.392413
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.0123801231384277, 
+                    "neutron.list_networks": 0.19683599472045898
+                }, 
+                "duration": 2.209346055984497, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.505419
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.7484469413757324, 
+                    "neutron.list_networks": 0.25218987464904785
+                }, 
+                "duration": 2.0007848739624023, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.529987
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.7553880214691162, 
+                    "neutron.list_networks": 0.207122802734375
+                }, 
+                "duration": 1.962630033493042, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.535248
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.5899510383605957, 
+                    "neutron.list_networks": 0.2314920425415039
+                }, 
+                "duration": 1.82157301902771, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.553609
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.9276378154754639, 
+                    "neutron.list_networks": 0.1948680877685547
+                }, 
+                "duration": 2.1226389408111572, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.566736
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.9968409538269043, 
+                    "neutron.list_networks": 0.20812582969665527
+                }, 
+                "duration": 2.205092191696167, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.570165
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.7604000568389893, 
+                    "neutron.list_networks": 0.28022003173828125
+                }, 
+                "duration": 2.04076886177063, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.601212
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.051771879196167, 
+                    "neutron.list_networks": 0.25127482414245605
+                }, 
+                "duration": 2.3031680583953857, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.638906
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.9857468605041504, 
+                    "neutron.list_networks": 0.2993910312652588
+                }, 
+                "duration": 2.285271167755127, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.64969
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.2666709423065186, 
+                    "neutron.list_networks": 0.20389890670776367
+                }, 
+                "duration": 2.4707109928131104, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.662065
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.496791124343872, 
+                    "neutron.list_networks": 0.21790385246276855
+                }, 
+                "duration": 1.7148420810699463, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.663595
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.8993890285491943, 
+                    "neutron.list_networks": 0.21520495414733887
+                }, 
+                "duration": 2.1147301197052, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.690863
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.061556100845337, 
+                    "neutron.list_networks": 0.17630600929260254
+                }, 
+                "duration": 2.2388811111450195, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.74192
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.3390281200408936, 
+                    "neutron.list_networks": 0.20876598358154297
+                }, 
+                "duration": 2.547934055328369, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.782603
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.8781778812408447, 
+                    "neutron.list_networks": 0.4100468158721924
+                }, 
+                "duration": 2.2883589267730713, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.808815
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.0623879432678223, 
+                    "neutron.list_networks": 0.14163494110107422
+                }, 
+                "duration": 2.2041561603546143, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.854173
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.8643479347229004, 
+                    "neutron.list_networks": 0.4531280994415283
+                }, 
+                "duration": 2.317613124847412, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.900436
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.9968171119689941, 
+                    "neutron.list_networks": 0.15584301948547363
+                }, 
+                "duration": 2.1528007984161377, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397545.962304
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 1.4365990161895752, 
+                    "neutron.list_networks": 0.24436593055725098
+                }, 
+                "duration": 1.6810951232910156, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397546.033382
+            }, 
+            {
+                "atomic_actions": {
+                    "neutron.create_network": 2.0146031379699707, 
+                    "neutron.list_networks": 0.16381597518920898
+                }, 
+                "duration": 2.1785597801208496, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472397546.046291
+            }
+        ], 
+        "sla": []
+    }
+]

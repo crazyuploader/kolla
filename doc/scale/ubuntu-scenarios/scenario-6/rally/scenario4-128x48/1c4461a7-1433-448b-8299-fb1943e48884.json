@@ -1,0 +1,41 @@
+[
+    {
+        "full_duration": 4.9441869258880615, 
+        "key": {
+            "kw": {
+                "context": {
+                    "images": {
+                        "image_container": "bare", 
+                        "image_type": "qcow2", 
+                        "image_url": "http://download.cirros-cloud.net/0.3.4/cirros-0.3.4-x86_64-disk.img", 
+                        "images_per_tenant": 4
+                    }, 
+                    "users": {
+                        "project_domain": "default", 
+                        "resource_management_workers": 20, 
+                        "tenants": 2, 
+                        "user_choice_method": "random", 
+                        "user_domain": "default", 
+                        "users_per_tenant": 2
+                    }
+                }, 
+                "runner": {
+                    "concurrency": 48, 
+                    "times": 128, 
+                    "type": "constant"
+                }
+            }, 
+            "name": "GlanceImages.list_images", 
+            "pos": 0
+        }, 
+        "load_duration": 0, 
+        "result": [], 
+        "sla": [
+            {
+                "criterion": "something_went_wrong", 
+                "detail": "Unexpected error: 400 Bad Request: External sources are not supported: 'http://download.cirros-cloud.net/0.3.4/cirros-0.3.4-x86_64-disk.img' (HTTP 400)", 
+                "success": false
+            }
+        ]
+    }
+]

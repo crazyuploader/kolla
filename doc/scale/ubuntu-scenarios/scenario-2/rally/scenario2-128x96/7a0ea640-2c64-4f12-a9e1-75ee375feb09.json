@@ -1,0 +1,1815 @@
+[
+    {
+        "full_duration": 9.326797008514404, 
+        "key": {
+            "kw": {
+                "runner": {
+                    "concurrency": 96, 
+                    "times": 128, 
+                    "type": "constant"
+                }
+            }, 
+            "name": "KeystoneBasic.create_and_delete_role", 
+            "pos": 0
+        }, 
+        "load_duration": 5.650338172912598, 
+        "result": [
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 0.6447799205780029, 
+                    "keystone.delete_role": 1.0463359355926514
+                }, 
+                "duration": 1.691202163696289, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.08261
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 0.8476810455322266, 
+                    "keystone.delete_role": 1.2203049659729004
+                }, 
+                "duration": 2.0680510997772217, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.083086
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.0619800090789795, 
+                    "keystone.delete_role": 0.9422290325164795
+                }, 
+                "duration": 2.0042941570281982, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.086675
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 0.5940349102020264, 
+                    "keystone.delete_role": 0.8157451152801514
+                }, 
+                "duration": 1.4098279476165771, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.08721
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.0470099449157715, 
+                    "keystone.delete_role": 1.3645801544189453
+                }, 
+                "duration": 2.411655902862549, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.087754
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 0.9643721580505371, 
+                    "keystone.delete_role": 1.5004558563232422
+                }, 
+                "duration": 2.4648900032043457, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.088596
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.0730299949645996, 
+                    "keystone.delete_role": 1.1914548873901367
+                }, 
+                "duration": 2.264530897140503, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.089353
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 0.8684000968933105, 
+                    "keystone.delete_role": 1.2938978672027588
+                }, 
+                "duration": 2.1623737812042236, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.090778
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 0.4802548885345459
+                }, 
+                "duration": 0.48029208183288574, 
+                "error": [
+                    "ConnectFailure", 
+                    "Unable to establish connection to http://172.21.8.200:35357/v3/roles", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/keystone/basic.py\", line 139, in create_and_delete_role\n    role = self._role_create()\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/keystone/utils.py\", line 104, in _role_create\n    self.generate_random_name())\n  File \"/usr/local/lib/python2.7/dist-packages/positional/__init__.py\", line 101, in inner\n    return wrapped(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneclient/v3/roles.py\", line 106, in create\n    **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneclient/base.py\", line 74, in func\n    return f(*args, **new_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneclient/base.py\", line 342, in create\n    self.key)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneclient/base.py\", line 173, in _post\n    resp, body = self.client.post(url, body=body, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneauth1/adapter.py\", line 193, in post\n    return self.request(url, 'POST', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneauth1/adapter.py\", line 344, in request\n    resp = super(LegacyJsonAdapter, self).request(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneauth1/adapter.py\", line 112, in request\n    return self.session.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/positional/__init__.py\", line 101, in inner\n    return wrapped(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneauth1/session.py\", line 555, in request\n    resp = send(**kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/keystoneauth1/session.py\", line 599, in _send_request\n    raise exceptions.ConnectFailure(msg)\nConnectFailure: Unable to establish connection to http://172.21.8.200:35357/v3/roles\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.091279
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 0.9023709297180176, 
+                    "keystone.delete_role": 1.0958499908447266
+                }, 
+                "duration": 1.9983010292053223, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.091449
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.04237699508667, 
+                    "keystone.delete_role": 1.2032017707824707
+                }, 
+                "duration": 2.245626926422119, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.091625
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 0.9366641044616699, 
+                    "keystone.delete_role": 1.0070488452911377
+                }, 
+                "duration": 1.9437777996063232, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.094705
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 0.6454410552978516, 
+                    "keystone.delete_role": 1.0179741382598877
+                }, 
+                "duration": 1.6634931564331055, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.095224
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 0.5589780807495117, 
+                    "keystone.delete_role": 1.2276780605316162
+                }, 
+                "duration": 1.7867469787597656, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.096608
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.125277042388916, 
+                    "keystone.delete_role": 1.2717130184173584
+                }, 
+                "duration": 2.3970370292663574, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.096946
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.2126529216766357, 
+                    "keystone.delete_role": 1.0800490379333496
+                }, 
+                "duration": 2.292785882949829, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.098793
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 0.9989140033721924, 
+                    "keystone.delete_role": 0.8262040615081787
+                }, 
+                "duration": 1.82517409324646, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.103252
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.2502667903900146, 
+                    "keystone.delete_role": 1.0735599994659424
+                }, 
+                "duration": 2.3238718509674072, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.10329
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.1165931224822998, 
+                    "keystone.delete_role": 1.2526719570159912
+                }, 
+                "duration": 2.3693220615386963, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.10473
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.5016300678253174, 
+                    "keystone.delete_role": 1.8104431629180908
+                }, 
+                "duration": 3.312150001525879, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.105538
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 0.8832259178161621, 
+                    "keystone.delete_role": 0.855463981628418
+                }, 
+                "duration": 1.7387678623199463, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.105864
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.4753010272979736, 
+                    "keystone.delete_role": 1.4888501167297363
+                }, 
+                "duration": 2.9642250537872314, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.105958
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.2930629253387451, 
+                    "keystone.delete_role": 1.2896950244903564
+                }, 
+                "duration": 2.582827091217041, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.107704
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.3526771068572998, 
+                    "keystone.delete_role": 1.2108550071716309
+                }, 
+                "duration": 2.56359601020813, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.109619
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.1395270824432373, 
+                    "keystone.delete_role": 1.3029088973999023
+                }, 
+                "duration": 2.4424889087677, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.110418
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.2965319156646729, 
+                    "keystone.delete_role": 1.380323886871338
+                }, 
+                "duration": 2.676905870437622, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.110496
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.126147985458374, 
+                    "keystone.delete_role": 1.4352030754089355
+                }, 
+                "duration": 2.5614190101623535, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.110913
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.231292963027954, 
+                    "keystone.delete_role": 1.4430570602416992
+                }, 
+                "duration": 2.674422025680542, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.111378
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.051995038986206, 
+                    "keystone.delete_role": 1.239452838897705
+                }, 
+                "duration": 2.291504144668579, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.11795
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.774946928024292, 
+                    "keystone.delete_role": 1.824172019958496
+                }, 
+                "duration": 3.599198818206787, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.118302
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.2038171291351318, 
+                    "keystone.delete_role": 1.5329430103302002
+                }, 
+                "duration": 2.7368009090423584, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.118382
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.5936470031738281, 
+                    "keystone.delete_role": 1.718451976776123
+                }, 
+                "duration": 3.3121981620788574, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.11862
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.5504698753356934, 
+                    "keystone.delete_role": 1.7095739841461182
+                }, 
+                "duration": 3.260128974914551, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.119478
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.2673568725585938, 
+                    "keystone.delete_role": 1.6093838214874268
+                }, 
+                "duration": 2.8768110275268555, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.121491
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.9203770160675049, 
+                    "keystone.delete_role": 1.9741990566253662
+                }, 
+                "duration": 3.894623041152954, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.122765
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.671586036682129, 
+                    "keystone.delete_role": 1.9402358531951904
+                }, 
+                "duration": 3.6118710041046143, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.122934
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.4220409393310547, 
+                    "keystone.delete_role": 1.4520349502563477
+                }, 
+                "duration": 2.8741631507873535, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.12374
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.2027761936187744, 
+                    "keystone.delete_role": 1.861536979675293
+                }, 
+                "duration": 4.064389944076538, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.132193
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.809682846069336, 
+                    "keystone.delete_role": 1.557102918624878
+                }, 
+                "duration": 3.3668270111083984, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.132246
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.628514051437378, 
+                    "keystone.delete_role": 1.6847009658813477
+                }, 
+                "duration": 3.3132739067077637, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.132293
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.6273150444030762, 
+                    "keystone.delete_role": 1.5631508827209473
+                }, 
+                "duration": 3.1905500888824463, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.13238
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.807586908340454, 
+                    "keystone.delete_role": 1.7336571216583252
+                }, 
+                "duration": 3.541285991668701, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.132723
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.3621699810028076, 
+                    "keystone.delete_role": 1.4400339126586914
+                }, 
+                "duration": 2.802284002304077, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.134795
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.3759641647338867, 
+                    "keystone.delete_role": 1.6011428833007812
+                }, 
+                "duration": 2.9771499633789062, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.135468
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.702759027481079, 
+                    "keystone.delete_role": 1.5965330600738525
+                }, 
+                "duration": 3.2993578910827637, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.142471
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.8825478553771973, 
+                    "keystone.delete_role": 1.7665929794311523
+                }, 
+                "duration": 3.6491808891296387, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.143098
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.990900993347168, 
+                    "keystone.delete_role": 1.654407024383545
+                }, 
+                "duration": 3.645364999771118, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.143378
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.6535909175872803, 
+                    "keystone.delete_role": 1.7406971454620361
+                }, 
+                "duration": 3.3943300247192383, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.143464
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.3984720706939697, 
+                    "keystone.delete_role": 1.5028281211853027
+                }, 
+                "duration": 2.9013679027557373, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.144817
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.5589599609375, 
+                    "keystone.delete_role": 1.4237511157989502
+                }, 
+                "duration": 2.9827680587768555, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.146085
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.472830057144165, 
+                    "keystone.delete_role": 1.579571008682251
+                }, 
+                "duration": 3.052485942840576, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.146375
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.0753591060638428, 
+                    "keystone.delete_role": 1.2361369132995605
+                }, 
+                "duration": 2.311561107635498, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.146431
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.7936899662017822, 
+                    "keystone.delete_role": 1.6614651679992676
+                }, 
+                "duration": 3.4552080631256104, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.147435
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.7991478443145752, 
+                    "keystone.delete_role": 1.7149131298065186
+                }, 
+                "duration": 3.5146219730377197, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.154255
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.278599977493286, 
+                    "keystone.delete_role": 2.0812509059906006
+                }, 
+                "duration": 4.359900951385498, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.155314
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.2927348613739014, 
+                    "keystone.delete_role": 1.8561158180236816
+                }, 
+                "duration": 4.14893913269043, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.156689
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.7618050575256348, 
+                    "keystone.delete_role": 1.2836360931396484
+                }, 
+                "duration": 3.0454859733581543, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.156974
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.2235569953918457, 
+                    "keystone.delete_role": 1.781055212020874
+                }, 
+                "duration": 4.004671812057495, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.15789
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.6204431056976318, 
+                    "keystone.delete_role": 1.6119358539581299
+                }, 
+                "duration": 3.2324600219726562, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.158593
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.9267220497131348, 
+                    "keystone.delete_role": 1.8345041275024414
+                }, 
+                "duration": 3.7612900733947754, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.159684
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.0923879146575928, 
+                    "keystone.delete_role": 1.3485198020935059
+                }, 
+                "duration": 2.44096302986145, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.166734
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.662714958190918, 
+                    "keystone.delete_role": 1.7193858623504639
+                }, 
+                "duration": 4.382158041000366, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.166872
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.123512029647827, 
+                    "keystone.delete_role": 1.9063549041748047
+                }, 
+                "duration": 4.029909133911133, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.167419
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.1343297958374023, 
+                    "keystone.delete_role": 1.6722688674926758
+                }, 
+                "duration": 3.8066320419311523, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.168153
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.0941522121429443, 
+                    "keystone.delete_role": 2.1375210285186768
+                }, 
+                "duration": 4.231717824935913, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.16915
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.4097528457641602, 
+                    "keystone.delete_role": 1.7230710983276367
+                }, 
+                "duration": 3.1329100131988525, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.169187
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.8197870254516602, 
+                    "keystone.delete_role": 1.5495140552520752
+                }, 
+                "duration": 3.36934494972229, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.169244
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.9624099731445312, 
+                    "keystone.delete_role": 1.6909241676330566
+                }, 
+                "duration": 3.653393030166626, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.170853
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.076457977294922, 
+                    "keystone.delete_role": 1.7340419292449951
+                }, 
+                "duration": 3.81056809425354, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.170961
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.095716953277588, 
+                    "keystone.delete_role": 1.8239428997039795
+                }, 
+                "duration": 3.9196979999542236, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.1712
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.6811637878417969, 
+                    "keystone.delete_role": 1.8795371055603027
+                }, 
+                "duration": 3.5669400691986084, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.171824
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.4739060401916504, 
+                    "keystone.delete_role": 1.5203309059143066
+                }, 
+                "duration": 2.9943008422851562, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.179583
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.48543381690979, 
+                    "keystone.delete_role": 1.4092340469360352
+                }, 
+                "duration": 2.894723892211914, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.180231
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.8877041339874268, 
+                    "keystone.delete_role": 2.062551975250244
+                }, 
+                "duration": 3.9503018856048584, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.180547
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.6779651641845703, 
+                    "keystone.delete_role": 1.678934097290039
+                }, 
+                "duration": 3.356966018676758, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.181233
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.2763710021972656, 
+                    "keystone.delete_role": 1.7794480323791504
+                }, 
+                "duration": 4.05585503578186, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.181469
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.3146429061889648, 
+                    "keystone.delete_role": 1.5517570972442627
+                }, 
+                "duration": 2.8664588928222656, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.182312
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.7936160564422607, 
+                    "keystone.delete_role": 1.7400388717651367
+                }, 
+                "duration": 3.53369402885437, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.18277
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.1941649913787842, 
+                    "keystone.delete_role": 1.4258930683135986
+                }, 
+                "duration": 2.620123863220215, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.183109
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.074651002883911, 
+                    "keystone.delete_role": 1.8484728336334229
+                }, 
+                "duration": 3.9231741428375244, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.190405
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.9905431270599365, 
+                    "keystone.delete_role": 1.642035961151123
+                }, 
+                "duration": 3.632617950439453, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.190764
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.3786160945892334, 
+                    "keystone.delete_role": 1.4407989978790283
+                }, 
+                "duration": 2.819459915161133, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.191545
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.4997239112854004, 
+                    "keystone.delete_role": 1.6030220985412598
+                }, 
+                "duration": 3.102809190750122, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.191779
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.9872949123382568, 
+                    "keystone.delete_role": 1.7100000381469727
+                }, 
+                "duration": 3.6973471641540527, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.19321
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.2054429054260254, 
+                    "keystone.delete_role": 1.9294700622558594
+                }, 
+                "duration": 4.134967088699341, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.193516
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.8528151512145996, 
+                    "keystone.delete_role": 1.903573989868164
+                }, 
+                "duration": 3.7564380168914795, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.19429
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.0116639137268066, 
+                    "keystone.delete_role": 1.7690179347991943
+                }, 
+                "duration": 3.7807469367980957, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.194713
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.410640001296997, 
+                    "keystone.delete_role": 1.4400441646575928
+                }, 
+                "duration": 2.850749969482422, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.195058
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.9261980056762695, 
+                    "keystone.delete_role": 1.8179528713226318
+                }, 
+                "duration": 3.744188070297241, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.195262
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.7341961860656738, 
+                    "keystone.delete_role": 1.62931489944458
+                }, 
+                "duration": 3.363564968109131, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.196827
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.8456180095672607, 
+                    "keystone.delete_role": 1.7319138050079346
+                }, 
+                "duration": 3.5775978565216064, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.1979
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.428652048110962, 
+                    "keystone.delete_role": 1.534635066986084
+                }, 
+                "duration": 3.963320016860962, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.198221
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.77754807472229, 
+                    "keystone.delete_role": 2.0166170597076416
+                }, 
+                "duration": 3.794224977493286, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.199595
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.8892450332641602, 
+                    "keystone.delete_role": 2.0996739864349365
+                }, 
+                "duration": 3.9889748096466064, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.205907
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.0008602142333984, 
+                    "keystone.delete_role": 2.074751853942871
+                }, 
+                "duration": 4.075663089752197, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.205988
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.571394920349121, 
+                    "keystone.delete_role": 1.9556450843811035
+                }, 
+                "duration": 3.5270800590515137, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.213337
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.8775551319122314, 
+                    "keystone.delete_role": 1.277588129043579
+                }, 
+                "duration": 4.1551878452301025, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161238.575345
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 3.2007129192352295, 
+                    "keystone.delete_role": 0.5321178436279297
+                }, 
+                "duration": 3.73287296295166, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161239.500005
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.7002360820770264, 
+                    "keystone.delete_role": 0.6460251808166504
+                }, 
+                "duration": 3.346299886703491, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161239.76145
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.8426342010498047, 
+                    "keystone.delete_role": 0.39078807830810547
+                }, 
+                "duration": 3.2334580421447754, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161239.776779
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 3.00941801071167, 
+                    "keystone.delete_role": 0.1790449619293213
+                }, 
+                "duration": 3.1885039806365967, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161239.846821
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.7929959297180176, 
+                    "keystone.delete_role": 0.3672499656677246
+                }, 
+                "duration": 3.1602838039398193, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161239.886161
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.523360013961792, 
+                    "keystone.delete_role": 0.6080019474029541
+                }, 
+                "duration": 3.1313998699188232, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161239.930906
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.6591649055480957, 
+                    "keystone.delete_role": 0.3653090000152588
+                }, 
+                "duration": 3.024502992630005, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.041773
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.546415090560913, 
+                    "keystone.delete_role": 0.3846769332885742
+                }, 
+                "duration": 2.9311370849609375, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.092553
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.5852959156036377, 
+                    "keystone.delete_role": 0.37984704971313477
+                }, 
+                "duration": 2.965177059173584, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.093716
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.727151870727539, 
+                    "keystone.delete_role": 0.17412686347961426
+                }, 
+                "duration": 2.901311159133911, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.153895
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.541200876235962, 
+                    "keystone.delete_role": 0.5699770450592041
+                }, 
+                "duration": 3.111215114593506, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.256166
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.4932022094726562, 
+                    "keystone.delete_role": 0.5093650817871094
+                }, 
+                "duration": 3.0026040077209473, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.340647
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.5291881561279297, 
+                    "keystone.delete_role": 0.7881820201873779
+                }, 
+                "duration": 3.3174080848693848, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.357074
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.2950170040130615, 
+                    "keystone.delete_role": 0.5144679546356201
+                }, 
+                "duration": 2.809520959854126, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.394128
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.4096789360046387, 
+                    "keystone.delete_role": 0.7168819904327393
+                }, 
+                "duration": 3.126600980758667, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.41242
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.5127739906311035, 
+                    "keystone.delete_role": 0.5499770641326904
+                }, 
+                "duration": 3.0627830028533936, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.429878
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.2089920043945312, 
+                    "keystone.delete_role": 0.3316969871520996
+                }, 
+                "duration": 2.5407259464263916, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.46075
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.407986879348755, 
+                    "keystone.delete_role": 0.4986739158630371
+                }, 
+                "duration": 2.906693935394287, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.476418
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.4089419841766357, 
+                    "keystone.delete_role": 0.7528278827667236
+                }, 
+                "duration": 3.1618001461029053, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.496564
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.4457709789276123, 
+                    "keystone.delete_role": 0.5251989364624023
+                }, 
+                "duration": 2.9710090160369873, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.501551
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.44396710395813, 
+                    "keystone.delete_role": 0.44591498374938965
+                }, 
+                "duration": 2.889932155609131, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.555687
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.1147449016571045, 
+                    "keystone.delete_role": 0.70023512840271
+                }, 
+                "duration": 2.815013885498047, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.556179
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.2477591037750244, 
+                    "keystone.delete_role": 0.5083870887756348
+                }, 
+                "duration": 2.756190061569214, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.61028
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.6377620697021484, 
+                    "keystone.delete_role": 0.32869791984558105
+                }, 
+                "duration": 2.966499090194702, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.674876
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.1982548236846924, 
+                    "keystone.delete_role": 0.5832078456878662
+                }, 
+                "duration": 2.781511068344116, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.675593
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.137988805770874, 
+                    "keystone.delete_role": 0.3148629665374756
+                }, 
+                "duration": 2.452888011932373, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.693454
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.1303720474243164, 
+                    "keystone.delete_role": 0.5599620342254639
+                }, 
+                "duration": 2.690376043319702, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.788931
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.236236810684204, 
+                    "keystone.delete_role": 0.4240281581878662
+                }, 
+                "duration": 2.6603009700775146, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.790602
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 2.0866899490356445, 
+                    "keystone.delete_role": 0.6325111389160156
+                }, 
+                "duration": 2.7192370891571045, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.807533
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.977504014968872, 
+                    "keystone.delete_role": 0.897758960723877
+                }, 
+                "duration": 2.875300168991089, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.857648
+            }, 
+            {
+                "atomic_actions": {
+                    "keystone.create_role": 1.8815219402313232, 
+                    "keystone.delete_role": 0.6047592163085938
+                }, 
+                "duration": 2.486318826675415, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472161240.940288
+            }
+        ], 
+        "sla": []
+    }
+]

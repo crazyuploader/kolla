@@ -1,0 +1,122 @@
+fio: (g=0): rw=randwrite, bs=4K-4K/4K-4K/4K-4K, ioengine=libaio, iodepth=64
+...
+fio: (g=0): rw=randwrite, bs=4K-4K/4K-4K/4K-4K, ioengine=libaio, iodepth=64
+fio-2.1.3
+Starting 4 threads
+
+fio: (groupid=0, jobs=4): err= 0: pid=7585: Mon Aug 29 12:44:51 2016
+  write: io=11850MB, bw=202232KB/s, iops=50558, runt= 60004msec
+    slat (usec): min=1, max=10487, avg=78.43, stdev=425.36
+    clat (usec): min=251, max=13221, avg=4984.51, stdev=535.07
+     lat (usec): min=257, max=13223, avg=5063.01, stdev=331.35
+    clat percentiles (usec):
+     |  1.00th=[ 2576],  5.00th=[ 4704], 10.00th=[ 4960], 20.00th=[ 4960],
+     | 30.00th=[ 4960], 40.00th=[ 4960], 50.00th=[ 5024], 60.00th=[ 5024],
+     | 70.00th=[ 5024], 80.00th=[ 5152], 90.00th=[ 5280], 95.00th=[ 5344],
+     | 99.00th=[ 6240], 99.50th=[ 6752], 99.90th=[ 9664], 99.95th=[10304],
+     | 99.99th=[12224]
+    bw (KB  /s): min=47104, max=51712, per=25.02%, avg=50596.97, stdev=1093.05
+    lat (usec) : 500=0.01%
+    lat (msec) : 4=3.87%, 10=96.06%, 20=0.07%
+  cpu          : usr=0.72%, sys=2.61%, ctx=98803, majf=0, minf=2920
+  IO depths    : 1=0.1%, 2=0.1%, 4=0.1%, 8=0.1%, 16=0.1%, 32=0.1%, >=64=100.0%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.1%, >=64=0.0%
+     issued    : total=r=0/w=3033688/d=0, short=r=0/w=0/d=0
+
+Run status group 0 (all jobs):
+  WRITE: io=11850MB, aggrb=202232KB/s, minb=202232KB/s, maxb=202232KB/s, mint=60004msec, maxt=60004msec
+
+Disk stats (read/write):
+  sdk: ios=68/3029782, merge=0/0, ticks=8/8492624, in_queue=8492768, util=99.92%
+fio: (g=0): rw=randread, bs=4K-4K/4K-4K/4K-4K, ioengine=libaio, iodepth=64
+...
+fio: (g=0): rw=randread, bs=4K-4K/4K-4K/4K-4K, ioengine=libaio, iodepth=64
+fio-2.1.3
+Starting 4 threads
+
+fio: (groupid=0, jobs=4): err= 0: pid=7594: Mon Aug 29 12:45:51 2016
+  read : io=16345MB, bw=278948KB/s, iops=69737, runt= 60003msec
+    slat (usec): min=1, max=2754, avg=54.97, stdev=286.54
+    clat (usec): min=439, max=7377, avg=3615.44, stdev=542.26
+     lat (usec): min=443, max=7948, avg=3670.49, stdev=530.66
+    clat percentiles (usec):
+     |  1.00th=[ 1880],  5.00th=[ 2608], 10.00th=[ 3088], 20.00th=[ 3280],
+     | 30.00th=[ 3504], 40.00th=[ 3600], 50.00th=[ 3664], 60.00th=[ 3728],
+     | 70.00th=[ 3760], 80.00th=[ 3920], 90.00th=[ 4192], 95.00th=[ 4448],
+     | 99.00th=[ 5088], 99.50th=[ 5216], 99.90th=[ 5728], 99.95th=[ 5984],
+     | 99.99th=[ 6496]
+    bw (KB  /s): min=67328, max=73304, per=25.01%, avg=69778.48, stdev=1509.82
+    lat (usec) : 500=0.01%, 750=0.01%
+    lat (msec) : 2=2.14%, 4=80.37%, 10=17.49%
+  cpu          : usr=1.05%, sys=5.13%, ctx=173346, majf=0, minf=3515
+  IO depths    : 1=0.1%, 2=0.1%, 4=0.1%, 8=0.1%, 16=0.1%, 32=0.1%, >=64=100.0%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.1%, >=64=0.0%
+     issued    : total=r=4184434/w=0/d=0, short=r=0/w=0/d=0
+
+Run status group 0 (all jobs):
+   READ: io=16345MB, aggrb=278948KB/s, minb=278948KB/s, maxb=278948KB/s, mint=60003msec, maxt=60003msec
+
+Disk stats (read/write):
+  sdk: ios=4177988/0, merge=0/0, ticks=8739340/0, in_queue=8740184, util=99.89%
+fio: (g=0): rw=randwrite, bs=4M-4M/4M-4M/4M-4M, ioengine=libaio, iodepth=64
+...
+fio: (g=0): rw=randwrite, bs=4M-4M/4M-4M/4M-4M, ioengine=libaio, iodepth=64
+fio-2.1.3
+Starting 4 threads
+
+fio: (groupid=0, jobs=4): err= 0: pid=7648: Mon Aug 29 12:46:53 2016
+  write: io=26176MB, bw=434823KB/s, iops=106, runt= 61644msec
+    slat (usec): min=295, max=1373.2K, avg=36771.89, stdev=190685.07
+    clat (msec): min=554, max=5112, avg=2361.36, stdev=547.80
+     lat (msec): min=554, max=5113, avg=2398.13, stdev=566.38
+    clat percentiles (msec):
+     |  1.00th=[ 1303],  5.00th=[ 1926], 10.00th=[ 1942], 20.00th=[ 1958],
+     | 30.00th=[ 1975], 40.00th=[ 2008], 50.00th=[ 2147], 60.00th=[ 2212],
+     | 70.00th=[ 2606], 80.00th=[ 2900], 90.00th=[ 3163], 95.00th=[ 3294],
+     | 99.00th=[ 3949], 99.50th=[ 4113], 99.90th=[ 4817], 99.95th=[ 5080],
+     | 99.99th=[ 5145]
+    bw (KB  /s): min= 2303, max=177845, per=24.49%, avg=106490.23, stdev=22304.19
+    lat (msec) : 750=0.34%, 2000=39.38%, >=2000=60.28%
+  cpu          : usr=0.87%, sys=0.83%, ctx=927, majf=0, minf=5296
+  IO depths    : 1=0.1%, 2=0.1%, 4=0.2%, 8=0.5%, 16=1.0%, 32=2.0%, >=64=96.1%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=99.9%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.1%, >=64=0.0%
+     issued    : total=r=0/w=6544/d=0, short=r=0/w=0/d=0
+
+Run status group 0 (all jobs):
+  WRITE: io=26176MB, aggrb=434822KB/s, minb=434822KB/s, maxb=434822KB/s, mint=61644msec, maxt=61644msec
+
+Disk stats (read/write):
+  sdk: ios=67/6537, merge=0/19632, ticks=4/8548548, in_queue=8559368, util=99.75%
+fio: (g=0): rw=randread, bs=4M-4M/4M-4M/4M-4M, ioengine=libaio, iodepth=64
+...
+fio: (g=0): rw=randread, bs=4M-4M/4M-4M/4M-4M, ioengine=libaio, iodepth=64
+fio-2.1.3
+Starting 4 threads
+
+fio: (groupid=0, jobs=4): err= 0: pid=7657: Mon Aug 29 12:47:55 2016
+  read : io=28148MB, bw=469462KB/s, iops=114, runt= 61397msec
+    slat (usec): min=239, max=1204.2K, avg=34221.26, stdev=188946.10
+    clat (msec): min=755, max=3551, avg=2187.91, stdev=269.40
+     lat (msec): min=757, max=3551, avg=2222.13, stdev=195.67
+    clat percentiles (msec):
+     |  1.00th=[ 1123],  5.00th=[ 1663], 10.00th=[ 2212], 20.00th=[ 2212],
+     | 30.00th=[ 2212], 40.00th=[ 2212], 50.00th=[ 2212], 60.00th=[ 2212],
+     | 70.00th=[ 2212], 80.00th=[ 2245], 90.00th=[ 2278], 95.00th=[ 2311],
+     | 99.00th=[ 2999], 99.50th=[ 3294], 99.90th=[ 3556], 99.95th=[ 3556],
+     | 99.99th=[ 3556]
+    bw (KB  /s): min= 1898, max=212434, per=24.22%, avg=113703.09, stdev=22352.02
+    lat (msec) : 1000=0.34%, 2000=6.27%, >=2000=93.39%
+  cpu          : usr=0.01%, sys=0.97%, ctx=706, majf=0, minf=1033
+  IO depths    : 1=0.1%, 2=0.1%, 4=0.2%, 8=0.5%, 16=0.9%, 32=1.8%, >=64=96.4%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=99.9%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.1%, >=64=0.0%
+     issued    : total=r=7037/w=0/d=0, short=r=0/w=0/d=0
+
+Run status group 0 (all jobs):
+   READ: io=28148MB, aggrb=469461KB/s, minb=469461KB/s, maxb=469461KB/s, mint=61397msec, maxt=61397msec
+
+Disk stats (read/write):
+  sdk: ios=7013/0, merge=21111/0, ticks=8637016/0, in_queue=8666636, util=99.90%
