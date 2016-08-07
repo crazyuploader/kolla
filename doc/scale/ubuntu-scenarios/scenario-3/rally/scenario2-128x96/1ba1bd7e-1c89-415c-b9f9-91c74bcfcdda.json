@@ -1,0 +1,1915 @@
+[
+    {
+        "full_duration": 19.190114974975586, 
+        "key": {
+            "kw": {
+                "args": {
+                    "max_quota": 1024
+                }, 
+                "context": {
+                    "users": {
+                        "project_domain": "default", 
+                        "resource_management_workers": 20, 
+                        "tenants": 3, 
+                        "user_choice_method": "random", 
+                        "user_domain": "default", 
+                        "users_per_tenant": 2
+                    }
+                }, 
+                "runner": {
+                    "concurrency": 96, 
+                    "times": 128, 
+                    "type": "constant"
+                }
+            }, 
+            "name": "Quotas.nova_update_and_delete", 
+            "pos": 0
+        }, 
+        "load_duration": 8.018388032913208, 
+        "result": [
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.034134864807128906, 
+                    "quotas.update_quotas": 1.8753929138183594
+                }, 
+                "duration": 1.909761905670166, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.338242
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.08397507667541504, 
+                    "quotas.update_quotas": 3.2637040615081787
+                }, 
+                "duration": 3.3477489948272705, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.340847
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03218793869018555, 
+                    "quotas.update_quotas": 2.7638211250305176
+                }, 
+                "duration": 2.7960779666900635, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.341126
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.029916048049926758, 
+                    "quotas.update_quotas": 2.501405954360962
+                }, 
+                "duration": 2.531404972076416, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.341167
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 4.056625127792358
+                }, 
+                "duration": 4.056680917739868, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-df039057-f860-4af4-8dd4-8bde14155f2b)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-df039057-f860-4af4-8dd4-8bde14155f2b)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.341195
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.05376601219177246, 
+                    "quotas.update_quotas": 2.188730001449585
+                }, 
+                "duration": 2.2425448894500732, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.34289
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.07491016387939453, 
+                    "quotas.update_quotas": 3.24641489982605
+                }, 
+                "duration": 3.3215911388397217, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.343804
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.04780697822570801, 
+                    "quotas.update_quotas": 2.9492568969726562
+                }, 
+                "duration": 2.997169017791748, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.344205
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 1.912904977798462
+                }, 
+                "duration": 1.9129340648651123, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-aa80f1db-a686-450c-bd32-4b768d8993df)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-aa80f1db-a686-450c-bd32-4b768d8993df)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.344828
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.06377291679382324, 
+                    "quotas.update_quotas": 3.044250011444092
+                }, 
+                "duration": 3.108157157897949, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.344858
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.04895305633544922, 
+                    "quotas.update_quotas": 3.726309061050415
+                }, 
+                "duration": 3.7755229473114014, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.345022
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.029358863830566406, 
+                    "quotas.update_quotas": 2.382301092147827
+                }, 
+                "duration": 2.411700963973999, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.347455
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.045686960220336914, 
+                    "quotas.update_quotas": 2.4220070838928223
+                }, 
+                "duration": 2.467737913131714, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.351078
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.034307003021240234, 
+                    "quotas.update_quotas": 1.9652149677276611
+                }, 
+                "duration": 1.999567985534668, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.354486
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.02760601043701172, 
+                    "quotas.update_quotas": 4.123422145843506
+                }, 
+                "duration": 4.151087045669556, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.354656
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03147006034851074, 
+                    "quotas.update_quotas": 3.4535319805145264
+                }, 
+                "duration": 3.485058069229126, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.3557
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03668785095214844, 
+                    "quotas.update_quotas": 3.1497249603271484
+                }, 
+                "duration": 3.186455011367798, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.356531
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.033082008361816406, 
+                    "quotas.update_quotas": 2.059924840927124
+                }, 
+                "duration": 2.0930991172790527, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.357106
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 2.4652960300445557
+                }, 
+                "duration": 2.465325117111206, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-52819a6b-30be-4dd6-a387-d8eec84714e5)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-52819a6b-30be-4dd6-a387-d8eec84714e5)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.358224
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.04111289978027344, 
+                    "quotas.update_quotas": 2.5018749237060547
+                }, 
+                "duration": 2.5430850982666016, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.365635
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.06363296508789062, 
+                    "quotas.update_quotas": 3.7794339656829834
+                }, 
+                "duration": 3.843144178390503, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.366001
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 3.3286640644073486
+                }, 
+                "duration": 3.3287301063537598, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-d6a28337-246b-45f6-8d30-9cc0ccf5bcef)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-d6a28337-246b-45f6-8d30-9cc0ccf5bcef)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.366534
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03240680694580078, 
+                    "quotas.update_quotas": 4.478003025054932
+                }, 
+                "duration": 4.510501146316528, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.366586
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.04323720932006836, 
+                    "quotas.update_quotas": 3.587009906768799
+                }, 
+                "duration": 3.6303131580352783, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.366648
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.04391813278198242, 
+                    "quotas.update_quotas": 4.039740085601807
+                }, 
+                "duration": 4.083728075027466, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.366957
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.031491994857788086, 
+                    "quotas.update_quotas": 4.7181830406188965
+                }, 
+                "duration": 4.749717950820923, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.367765
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.0345301628112793, 
+                    "quotas.update_quotas": 3.582592010498047
+                }, 
+                "duration": 3.61719012260437, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.368851
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.028373003005981445, 
+                    "quotas.update_quotas": 4.827692985534668
+                }, 
+                "duration": 4.856104850769043, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.369121
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.02847003936767578, 
+                    "quotas.update_quotas": 2.571989059448242
+                }, 
+                "duration": 2.60054087638855, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.369183
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.057882070541381836, 
+                    "quotas.update_quotas": 3.7638959884643555
+                }, 
+                "duration": 3.8218209743499756, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.369445
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.08263707160949707, 
+                    "quotas.update_quotas": 3.9669549465179443
+                }, 
+                "duration": 4.049655914306641, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.369617
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.052947998046875, 
+                    "quotas.update_quotas": 3.0801010131835938
+                }, 
+                "duration": 3.1331310272216797, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.369752
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03753495216369629, 
+                    "quotas.update_quotas": 4.084559917449951
+                }, 
+                "duration": 4.12214994430542, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.370326
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03653287887573242, 
+                    "quotas.update_quotas": 3.9354100227355957
+                }, 
+                "duration": 3.971998929977417, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.377968
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 4.37733793258667
+                }, 
+                "duration": 4.377364158630371, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'oslo_db.exception.DBDeadlock'> (HTTP 500) (Request-ID: req-d35567da-1c62-4652-9069-1f0ea2925d9f)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'oslo_db.exception.DBDeadlock'> (HTTP 500) (Request-ID: req-d35567da-1c62-4652-9069-1f0ea2925d9f)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.378192
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03156685829162598, 
+                    "quotas.update_quotas": 2.978508949279785
+                }, 
+                "duration": 3.010126829147339, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.379522
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.047618865966796875, 
+                    "quotas.update_quotas": 4.279796123504639
+                }, 
+                "duration": 4.327493190765381, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.38091
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.030666828155517578, 
+                    "quotas.update_quotas": 3.3736140727996826
+                }, 
+                "duration": 3.4043428897857666, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.381356
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.04106402397155762, 
+                    "quotas.update_quotas": 3.409903049468994
+                }, 
+                "duration": 3.451030969619751, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.381561
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.04399991035461426, 
+                    "quotas.update_quotas": 5.383507966995239
+                }, 
+                "duration": 5.4275548458099365, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.381705
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 5.677946090698242
+                }, 
+                "duration": 5.678030967712402, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-ffa37361-ceb0-43c0-97b0-8c0c301b6a86)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-ffa37361-ceb0-43c0-97b0-8c0c301b6a86)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.383171
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.026295900344848633, 
+                    "quotas.update_quotas": 2.6552767753601074
+                }, 
+                "duration": 2.681658983230591, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.391505
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03582310676574707, 
+                    "quotas.update_quotas": 3.667224884033203
+                }, 
+                "duration": 3.7031209468841553, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.39218
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 3.1204841136932373
+                }, 
+                "duration": 3.120512008666992, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-a5ecf76b-5ce3-4c0b-aaa3-02cc5df2d8ef)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-a5ecf76b-5ce3-4c0b-aaa3-02cc5df2d8ef)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.392262
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 5.212608098983765
+                }, 
+                "duration": 5.2126569747924805, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-545a1bf0-2e18-4e5f-87c5-9070e05507e7)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-545a1bf0-2e18-4e5f-87c5-9070e05507e7)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.39244
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.06504011154174805, 
+                    "quotas.update_quotas": 4.125679969787598
+                }, 
+                "duration": 4.190774917602539, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.392513
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.0318448543548584, 
+                    "quotas.update_quotas": 4.6690099239349365
+                }, 
+                "duration": 4.700899839401245, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.392852
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.08878493309020996, 
+                    "quotas.update_quotas": 3.9084489345550537
+                }, 
+                "duration": 3.997274875640869, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.393212
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03162097930908203, 
+                    "quotas.update_quotas": 4.964161157608032
+                }, 
+                "duration": 4.995818853378296, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.393577
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.04529285430908203, 
+                    "quotas.update_quotas": 6.0066821575164795
+                }, 
+                "duration": 6.0520570278167725, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.394046
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.046627044677734375, 
+                    "quotas.update_quotas": 4.987733840942383
+                }, 
+                "duration": 5.034434795379639, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.394601
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.0357968807220459, 
+                    "quotas.update_quotas": 3.3901848793029785
+                }, 
+                "duration": 3.4260289669036865, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.395212
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 3.2931721210479736
+                }, 
+                "duration": 3.2932040691375732, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-62a61cce-55e4-4b77-9259-a9e840a49660)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-62a61cce-55e4-4b77-9259-a9e840a49660)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.395411
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03518486022949219, 
+                    "quotas.update_quotas": 4.672057867050171
+                }, 
+                "duration": 4.707306861877441, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.402312
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.04073905944824219, 
+                    "quotas.update_quotas": 4.323621988296509
+                }, 
+                "duration": 4.364409923553467, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.402646
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.07751893997192383, 
+                    "quotas.update_quotas": 5.780982971191406
+                }, 
+                "duration": 5.85856819152832, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.404713
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 5.920724868774414
+                }, 
+                "duration": 5.920778036117554, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-cb4b4039-89c1-4de1-b74d-213e1316ba75)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-cb4b4039-89c1-4de1-b74d-213e1316ba75)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.404788
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.026020050048828125, 
+                    "quotas.update_quotas": 4.590161085128784
+                }, 
+                "duration": 4.616230010986328, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.404831
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 5.4998791217803955
+                }, 
+                "duration": 5.499904155731201, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-f333d6dc-c697-4a58-a3ec-9fe69e80436e)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-f333d6dc-c697-4a58-a3ec-9fe69e80436e)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.405134
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.05111813545227051, 
+                    "quotas.update_quotas": 5.36755108833313
+                }, 
+                "duration": 5.418711185455322, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.405742
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 4.4436399936676025
+                }, 
+                "duration": 4.443684101104736, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-edf0a88a-15b0-4e94-9637-1d16893b0e4f)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-edf0a88a-15b0-4e94-9637-1d16893b0e4f)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.407017
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.0609431266784668, 
+                    "quotas.update_quotas": 5.464272975921631
+                }, 
+                "duration": 5.525285005569458, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.415496
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 3.7657268047332764
+                }, 
+                "duration": 3.765778064727783, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'oslo_db.exception.DBDeadlock'> (HTTP 500) (Request-ID: req-5733c30e-9955-4af6-86aa-22cc361df0ef)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'oslo_db.exception.DBDeadlock'> (HTTP 500) (Request-ID: req-5733c30e-9955-4af6-86aa-22cc361df0ef)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.415499
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.029290199279785156, 
+                    "quotas.update_quotas": 6.079563856124878
+                }, 
+                "duration": 6.108933925628662, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.417699
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 5.84581995010376
+                }, 
+                "duration": 5.845853805541992, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'oslo_db.exception.DBDeadlock'> (HTTP 500) (Request-ID: req-a0ab58ce-9efd-4801-b71b-f3b3090f2c48)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'oslo_db.exception.DBDeadlock'> (HTTP 500) (Request-ID: req-a0ab58ce-9efd-4801-b71b-f3b3090f2c48)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.417833
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 4.972884178161621
+                }, 
+                "duration": 4.972915887832642, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-baa69c35-637d-49a9-be65-173616f9f28f)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-baa69c35-637d-49a9-be65-173616f9f28f)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.418791
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03723001480102539, 
+                    "quotas.update_quotas": 5.575285196304321
+                }, 
+                "duration": 5.61257791519165, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.420897
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 4.724631071090698
+                }, 
+                "duration": 4.724698066711426, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-81fa7613-a958-46fa-814c-780923c398a7)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-81fa7613-a958-46fa-814c-780923c398a7)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.421299
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.0730440616607666, 
+                    "quotas.update_quotas": 5.978034019470215
+                }, 
+                "duration": 6.051135063171387, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.421586
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.04114890098571777, 
+                    "quotas.update_quotas": 4.863039016723633
+                }, 
+                "duration": 4.904443025588989, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.42246
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 4.292633056640625
+                }, 
+                "duration": 4.292674779891968, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-59141b9c-bc0c-4fd5-80af-da8b33b92003)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-59141b9c-bc0c-4fd5-80af-da8b33b92003)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.422768
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.036585092544555664, 
+                    "quotas.update_quotas": 4.205379009246826
+                }, 
+                "duration": 4.242011070251465, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.430254
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03443408012390137, 
+                    "quotas.update_quotas": 5.429971933364868
+                }, 
+                "duration": 5.464448928833008, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.431368
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.024420976638793945, 
+                    "quotas.update_quotas": 4.390989065170288
+                }, 
+                "duration": 4.415460109710693, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.431664
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.04505109786987305, 
+                    "quotas.update_quotas": 5.430469036102295
+                }, 
+                "duration": 5.475561141967773, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.431728
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.031906843185424805, 
+                    "quotas.update_quotas": 5.127300024032593
+                }, 
+                "duration": 5.159281015396118, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.438423
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.027856111526489258, 
+                    "quotas.update_quotas": 5.323511123657227
+                }, 
+                "duration": 5.351441144943237, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.438469
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03085184097290039, 
+                    "quotas.update_quotas": 6.320590972900391
+                }, 
+                "duration": 6.351510047912598, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.440067
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.06141209602355957, 
+                    "quotas.update_quotas": 4.956860065460205
+                }, 
+                "duration": 5.0183141231536865, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.44094
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.033560991287231445, 
+                    "quotas.update_quotas": 4.2807698249816895
+                }, 
+                "duration": 4.3143980503082275, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.441165
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 5.353686809539795
+                }, 
+                "duration": 5.353734970092773, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-055be6f9-02cb-420d-8458-33cc95a6cb9e)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-055be6f9-02cb-420d-8458-33cc95a6cb9e)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.441597
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 5.875046014785767
+                }, 
+                "duration": 5.875070095062256, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-a6ccb6ca-5b6e-4bf6-91b7-8d9695765c4c)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-a6ccb6ca-5b6e-4bf6-91b7-8d9695765c4c)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.441747
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.036015987396240234, 
+                    "quotas.update_quotas": 5.57467794418335
+                }, 
+                "duration": 5.61073899269104, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.443004
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.06123995780944824, 
+                    "quotas.update_quotas": 4.832792043685913
+                }, 
+                "duration": 4.894099950790405, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.451309
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.04684281349182129, 
+                    "quotas.update_quotas": 5.278342008590698
+                }, 
+                "duration": 5.325248956680298, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.451454
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.027163982391357422, 
+                    "quotas.update_quotas": 6.096663951873779
+                }, 
+                "duration": 6.123875856399536, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.453205
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.036084890365600586, 
+                    "quotas.update_quotas": 5.750905990600586
+                }, 
+                "duration": 5.787067890167236, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.45352
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 4.691312789916992
+                }, 
+                "duration": 4.691343069076538, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-27bfac76-82c9-4288-a8dd-fb34540ecfe6)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-27bfac76-82c9-4288-a8dd-fb34540ecfe6)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.453636
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03587508201599121, 
+                    "quotas.update_quotas": 5.151081800460815
+                }, 
+                "duration": 5.1870200634002686, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.454099
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.030367136001586914, 
+                    "quotas.update_quotas": 5.001967906951904
+                }, 
+                "duration": 5.032376050949097, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.455004
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 3.896672010421753
+                }, 
+                "duration": 3.896713972091675, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'oslo_db.exception.DBDeadlock'> (HTTP 500) (Request-ID: req-56a8debd-933a-46a3-a462-b79ed4cb0ecd)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'oslo_db.exception.DBDeadlock'> (HTTP 500) (Request-ID: req-56a8debd-933a-46a3-a462-b79ed4cb0ecd)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.462006
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.04920506477355957, 
+                    "quotas.update_quotas": 5.805118083953857
+                }, 
+                "duration": 5.85438084602356, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.462243
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 3.963732957839966
+                }, 
+                "duration": 3.963757038116455, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-881f807d-ec6d-45ed-b425-9f8f105dbb6d)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-881f807d-ec6d-45ed-b425-9f8f105dbb6d)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.463527
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03241395950317383, 
+                    "quotas.update_quotas": 4.327993869781494
+                }, 
+                "duration": 4.360458135604858, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.464079
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.036093950271606445, 
+                    "quotas.update_quotas": 6.055383920669556
+                }, 
+                "duration": 6.091515064239502, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.464284
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.05137300491333008, 
+                    "quotas.update_quotas": 5.043601036071777
+                }, 
+                "duration": 5.095016956329346, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221074.466216
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.024831056594848633, 
+                    "quotas.update_quotas": 5.222003936767578
+                }, 
+                "duration": 5.246889114379883, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221076.252203
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.039906978607177734, 
+                    "quotas.update_quotas": 5.466324806213379
+                }, 
+                "duration": 5.50628399848938, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221076.261226
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.041586875915527344, 
+                    "quotas.update_quotas": 5.283421039581299
+                }, 
+                "duration": 5.3250648975372314, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221076.357424
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.0427091121673584, 
+                    "quotas.update_quotas": 5.152649879455566
+                }, 
+                "duration": 5.195405006408691, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221076.454012
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.028397798538208008, 
+                    "quotas.update_quotas": 5.129870891571045
+                }, 
+                "duration": 5.158305883407593, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221076.58744
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 5.138996124267578
+                }, 
+                "duration": 5.139019012451172, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-897bb75e-2f52-498c-9a96-613ff2560d59)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-897bb75e-2f52-498c-9a96-613ff2560d59)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221076.762445
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.027745962142944336, 
+                    "quotas.update_quotas": 4.1514811515808105
+                }, 
+                "duration": 4.179267168045044, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221076.822038
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 4.9817728996276855
+                }, 
+                "duration": 4.981796979904175, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-005fad33-b39a-4ab8-815d-b7ab33f51109)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-005fad33-b39a-4ab8-815d-b7ab33f51109)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221076.827481
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 5.233649015426636
+                }, 
+                "duration": 5.233691930770874, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-b88de999-fd36-4def-8bc9-b0357fe60091)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-b88de999-fd36-4def-8bc9-b0357fe60091)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221076.875643
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.027930021286010742, 
+                    "quotas.update_quotas": 5.05743408203125
+                }, 
+                "duration": 5.085420846939087, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221076.912142
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03859090805053711, 
+                    "quotas.update_quotas": 4.193886995315552
+                }, 
+                "duration": 4.232518911361694, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221076.973032
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 4.5720391273498535
+                }, 
+                "duration": 4.572535991668701, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-5b38f77f-a7ad-428f-91d0-51fc65dea8b8)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-5b38f77f-a7ad-428f-91d0-51fc65dea8b8)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.075836
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.05266594886779785, 
+                    "quotas.update_quotas": 4.3293750286102295
+                }, 
+                "duration": 4.382098913192749, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.139374
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.037207841873168945, 
+                    "quotas.update_quotas": 4.674437999725342
+                }, 
+                "duration": 4.711693048477173, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.345026
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 4.615808963775635
+                }, 
+                "duration": 4.615844011306763, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-8c9bb696-22ba-4cfa-917b-e9a6c8deca86)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-8c9bb696-22ba-4cfa-917b-e9a6c8deca86)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.392828
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.030439138412475586, 
+                    "quotas.update_quotas": 4.864074945449829
+                }, 
+                "duration": 4.894556999206543, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.456543
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03995108604431152, 
+                    "quotas.update_quotas": 4.658825874328613
+                }, 
+                "duration": 4.698825836181641, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.505881
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03291487693786621, 
+                    "quotas.update_quotas": 4.5561628341674805
+                }, 
+                "duration": 4.589117050170898, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.516746
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03438591957092285, 
+                    "quotas.update_quotas": 4.2954840660095215
+                }, 
+                "duration": 4.329911947250366, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.545331
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 4.238521099090576
+                }, 
+                "duration": 4.238553047180176, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-4b403c88-9a10-4fec-bb3f-5c661fc7e084)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-4b403c88-9a10-4fec-bb3f-5c661fc7e084)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.66801
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.02971816062927246, 
+                    "quotas.update_quotas": 4.431993007659912
+                }, 
+                "duration": 4.461758852005005, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.691554
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.05113697052001953, 
+                    "quotas.update_quotas": 4.038114070892334
+                }, 
+                "duration": 4.089289903640747, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.692374
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.059229135513305664, 
+                    "quotas.update_quotas": 4.138843774795532
+                }, 
+                "duration": 4.198115110397339, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.699725
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03477907180786133, 
+                    "quotas.update_quotas": 4.210216045379639
+                }, 
+                "duration": 4.245042085647583, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.787612
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 3.8681399822235107
+                }, 
+                "duration": 3.8681628704071045, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-f8f914b4-873e-45b6-89fb-ffccff2db81e)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-f8f914b4-873e-45b6-89fb-ffccff2db81e)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.824664
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.update_quotas": 3.9662909507751465
+                }, 
+                "duration": 3.966309070587158, 
+                "error": [
+                    "ClientException", 
+                    "Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-48004639-ba6c-4b6e-ba5a-7a467a885537)", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/quotas.py\", line 46, in nova_update_and_delete\n    max_quota)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/quotas/utils.py\", line 43, in _update_quotas\n    return self.admin_clients(component).quotas.update(tenant_id, **quotas)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/v2/quotas.py\", line 63, in update\n    return self._update(url, body, 'quota_set')\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/base.py\", line 354, in _update\n    resp, body = self.api.client.put(url, body=body)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 487, in put\n    return self._cs_request(url, 'PUT', **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 459, in _cs_request\n    resp, body = self._time_request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 432, in _time_request\n    resp, body = self.request(url, method, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/novaclient/client.py\", line 426, in request\n    raise exceptions.from_response(resp, body, url, method)\nClientException: Unexpected API Error. Please report this at http://bugs.launchpad.net/nova/ and attach the Nova API log if possible.\n<class 'nova.exception.ProjectQuotaNotFound'> (HTTP 500) (Request-ID: req-48004639-ba6c-4b6e-ba5a-7a467a885537)\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.834969
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.034219980239868164, 
+                    "quotas.update_quotas": 3.712066888809204
+                }, 
+                "duration": 3.7463390827178955, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.843168
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.029072999954223633, 
+                    "quotas.update_quotas": 4.242786884307861
+                }, 
+                "duration": 4.272594928741455, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.989036
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.026333093643188477, 
+                    "quotas.update_quotas": 4.330687999725342
+                }, 
+                "duration": 4.357071161270142, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221077.999559
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.04381299018859863, 
+                    "quotas.update_quotas": 3.250213146209717
+                }, 
+                "duration": 3.294074058532715, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221078.098362
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.026501893997192383, 
+                    "quotas.update_quotas": 4.099000930786133
+                }, 
+                "duration": 4.125546216964722, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221078.123206
+            }, 
+            {
+                "atomic_actions": {
+                    "quotas.delete_quotas": 0.03478384017944336, 
+                    "quotas.update_quotas": 3.1897919178009033
+                }, 
+                "duration": 3.22462797164917, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472221078.184261
+            }
+        ], 
+        "sla": []
+    }
+]

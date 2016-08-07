@@ -1,0 +1,48 @@
+[
+    {
+        "full_duration": 3.337812900543213, 
+        "key": {
+            "kw": {
+                "args": {
+                    "detailed": true
+                }, 
+                "context": {
+                    "servers": {
+                        "auto_assign_nic": false, 
+                        "flavor": {
+                            "name": "m1.tiny"
+                        }, 
+                        "image": {
+                            "name": "^cirros.*uec$"
+                        }, 
+                        "servers_per_tenant": 2
+                    }, 
+                    "users": {
+                        "project_domain": "default", 
+                        "resource_management_workers": 20, 
+                        "tenants": 1, 
+                        "user_choice_method": "random", 
+                        "user_domain": "default", 
+                        "users_per_tenant": 1
+                    }
+                }, 
+                "runner": {
+                    "concurrency": 96, 
+                    "times": 128, 
+                    "type": "constant"
+                }
+            }, 
+            "name": "NovaServers.list_servers", 
+            "pos": 0
+        }, 
+        "load_duration": 0, 
+        "result": [], 
+        "sla": [
+            {
+                "criterion": "something_went_wrong", 
+                "detail": "Unexpected error: Invalid scenario argument: 'Image with pattern '^cirros.*uec$' not found'", 
+                "success": false
+            }
+        ]
+    }
+]
