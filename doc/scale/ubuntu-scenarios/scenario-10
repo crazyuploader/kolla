@@ -1,0 +1,162 @@
+Script started on Sun 28 Aug 2016 07:14:39 PM CDT
+root@729494-comp-s3500-002:~/rally.git# /usr/local/bin/kolla-ansible upgrade[1@t[1@i[1@m[1@e[1@ 
+Upgrading OpenStack Environment : ansible-playbook -i /usr/local/share/kolla/ansible/inventory/all-in-one -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml -e CONFIG_DIR=/etc/kolla  -e action=upgrade /usr/local/share/kolla/ansible/site.yml 
+
+PLAY [ceph-mon,ceph-osd,ceph-rgw] **********************************************
+
+TASK [setup] *******************************************************************
+[0;32mok: [localhost][0m
+
+TASK [common : include] ********************************************************
+[0;36mincluded: /usr/local/share/kolla/ansible/roles/common/tasks/upgrade.yml for localhost[0m
+
+TASK [common : Starting heka container] ****************************************
+[0;33mchanged: [localhost][0m
+
+TASK [common : Starting kolla-toolbox container] *******************************
+[0;33mchanged: [localhost][0m
+
+TASK [common : Starting cron container] ****************************************
+[0;33mchanged: [localhost][0m
+
+TASK [common : Registering common role has run] ********************************
+[0;32mok: [localhost][0m
+
+TASK [ceph : include] **********************************************************
+[0;35m[DEPRECATION WARNING]: Specifying include variables at the top-level of the task is deprecated. Please see:
+
+http://docs.ansible.com/ansible/playbooks_roles.html#task-include-files-and-encouraging-reuse
+
+ for currently 
+supported syntax regarding included files and variables.
+This feature will be removed in a future release. 
+Deprecation warnings can be disabled by setting deprecation_warnings=False in ansible.cfg.[0m
+[0;36mincluded: /usr/local/share/kolla/ansible/roles/ceph/tasks/upgrade.yml for localhost[0m
+
+TASK [ceph : Ensuring config directories exist] ********************************
+[0;33mchanged: [localhost] => (item=ceph-mon)[0m
+[0;33mchanged: [localhost] => (item=ceph-osd)[0m
+[0;33mchanged: [localhost] => (item=ceph-rgw)[0m
+
+TASK [ceph : Copying over config.json files for services] **********************
+[0;31mfailed: [localhost] (item=ceph-mon) => {"failed": true, "item": "ceph-mon", "msg": "AnsibleUndefinedVariable: 'dict object' has no attribute u'ansible_bond0.731'"}[0m
+[0;31mfailed: [localhost] (item=ceph-osd) => {"failed": true, "item": "ceph-osd", "msg": "AnsibleUndefinedVariable: 'dict object' has no attribute u'ansible_bond0.731'"}[0m
+[0;33mchanged: [localhost] => (item=ceph-rgw)[0m
+
+NO MORE HOSTS LEFT *************************************************************
+	to retry, use: --limit @/usr/local/share/kolla/ansible/site.retry
+
+PLAY RECAP *********************************************************************
+[0;31mlocalhost[0m                  : [0;32mok[0m[0;32m=[0m[0;32m8[0m    [0;33mchanged[0m[0;33m=[0m[0;33m4[0m    unreachable=0    [0;31mfailed[0m[0;31m=[0m[0;31m1[0m   
+
+Command failed ansible-playbook -i /usr/local/share/kolla/ansible/inventory/all-in-one -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml -e CONFIG_DIR=/etc/kolla  -e action=upgrade /usr/local/share/kolla/ansible/site.yml 
+
+real	0m17.766s
+user	0m3.948s
+sys	0m0.736s
+root@729494-comp-s3500-002:~/rally.git# pip show ansible
+---
+Metadata-Version: 2.0
+Name: ansible
+Version: 2.1.1.0
+Summary: Radically simple IT automation
+Home-page: http://ansible.com/
+Author: Ansible, Inc.
+Author-email: support@ansible.com
+Installer: pip
+License: GPLv3
+Location: /usr/local/lib/python2.7/dist-packages
+Requires: jinja2, PyYAML, setuptools, paramiko, pycrypto
+Classifiers:
+  Development Status :: 5 - Production/Stable
+  Environment :: Console
+  Intended Audience :: Developers
+  Intended Audience :: Information Technology
+  Intended Audience :: System Administrators
+  License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)
+  Natural Language :: English
+  Operating System :: POSIX
+  Programming Language :: Python :: 2.6
+  Programming Language :: Python :: 2.7
+  Topic :: System :: Installation/Setup
+  Topic :: System :: Systems Administration
+  Topic :: Utilities
+root@729494-comp-s3500-002:~/rally.git# pip show ansible | more
+---
+Metadata-Version: 2.0
+Name: ansible
+Version: 2.1.1.0
+Summary: Radically simple IT automation
+Home-page: http://ansible.com/
+Author: Ansible, Inc.
+Author-email: support@ansible.com
+Installer: pip
+License: GPLv3
+Location: /usr/local/lib/python2.7/dist-packages
+Requires: jinja2, PyYAML, setuptools, paramiko, pycrypto
+Classifiers:
+  Development Status :: 5 - Production/Stable
+  Environment :: Console
+  Intended Audience :: Developers
+  Intended Audience :: Information Technology
+  Intended Audience :: System Administrators
+  License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)
+  Natural Language :: English
+  Operating System :: POSIX
+  Programming Language :: Python :: 2.6
+[3m--More--[23m[Kroot@729494-comp-s3500-002:~/rally.git# pip show ansible | more[Ktime /usr/local/bin/kolla-ansible upgrade
+Upgrading OpenStack Environment : ansible-playbook -i /usr/local/share/kolla/ansible/inventory/all-in-one -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml -e CONFIG_DIR=/etc/kolla  -e action=upgrade /usr/local/share/kolla/ansible/site.yml 
+
+PLAY [ceph-mon,ceph-osd,ceph-rgw] **********************************************
+
+TASK [common : include] ********************************************************
+[0;36mincluded: /usr/local/share/kolla/ansible/roles/common/tasks/upgrade.yml for localhost[0m
+
+TASK [common : Starting heka container] ****************************************
+[0;33mchanged: [localhost][0m
+
+TASK [common : Starting kolla-toolbox container] *******************************
+[0;32mok: [localhost][0m
+
+TASK [common : Starting cron container] ****************************************
+[0;32mok: [localhost][0m
+
+TASK [common : Registering common role has run] ********************************
+[0;32mok: [localhost][0m
+
+TASK [ceph : include] **********************************************************
+[0;35m[DEPRECATION WARNING]: Specifying include variables at the top-level of the task is deprecated. Please see:
+
+http://docs.ansible.com/ansible/playbooks_roles.html#task-include-files-and-encouraging-reuse
+
+ for currently 
+supported syntax regarding included files and variables.
+This feature will be removed in a future release. 
+Deprecation warnings can be disabled by setting deprecation_warnings=False in ansible.cfg.[0m
+[0;36mincluded: /usr/local/share/kolla/ansible/roles/ceph/tasks/upgrade.yml for localhost[0m
+
+TASK [ceph : Ensuring config directories exist] ********************************
+[0;32mok: [localhost] => (item=ceph-mon)[0m
+[0;32mok: [localhost] => (item=ceph-osd)[0m
+[0;32mok: [localhost] => (item=ceph-rgw)[0m
+
+TASK [ceph : Copying over config.json files for services] **********************
+[0;31mfailed: [localhost] (item=ceph-mon) => {"failed": true, "item": "ceph-mon", "msg": "AnsibleUndefinedVariable: 'dict object' has no attribute u'ansible_bond0.731'"}[0m
+[0;31mfailed: [localhost] (item=ceph-osd) => {"failed": true, "item": "ceph-osd", "msg": "AnsibleUndefinedVariable: 'dict object' has no attribute u'ansible_bond0.731'"}[0m
+[0;32mok: [localhost] => (item=ceph-rgw)[0m
+
+NO MORE HOSTS LEFT *************************************************************
+	to retry, use: --limit @/usr/local/share/kolla/ansible/site.retry
+
+PLAY RECAP *********************************************************************
+[0;31mlocalhost[0m                  : [0;32mok[0m[0;32m=[0m[0;32m7[0m    [0;33mchanged[0m[0;33m=[0m[0;33m1[0m    unreachable=0    [0;31mfailed[0m[0;31m=[0m[0;31m1[0m   
+
+Command failed ansible-playbook -i /usr/local/share/kolla/ansible/inventory/all-in-one -e @/etc/kolla/globals.yml -e @/etc/kolla/passwords.yml -e CONFIG_DIR=/etc/kolla  -e action=upgrade /usr/local/share/kolla/ansible/site.yml 
+
+real	0m7.328s
+user	0m2.872s
+sys	0m0.376s
+root@729494-comp-s3500-002:~/rally.git# exit
+exit
+
+Script done on Sun 28 Aug 2016 07:23:54 PM CDT

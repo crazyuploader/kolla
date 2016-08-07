@@ -1,0 +1,1897 @@
+[
+    {
+        "full_duration": 742.5327141284943, 
+        "key": {
+            "kw": {
+                "args": {
+                    "detailed": true, 
+                    "force": false
+                }, 
+                "context": {
+                    "quotas": {
+                        "cinder": {
+                            "gigabytes": -1, 
+                            "snapshots": -1, 
+                            "volumes": -1
+                        }
+                    }, 
+                    "users": {
+                        "project_domain": "default", 
+                        "resource_management_workers": 20, 
+                        "tenants": 1, 
+                        "user_choice_method": "random", 
+                        "user_domain": "default", 
+                        "users_per_tenant": 1
+                    }, 
+                    "volumes": {
+                        "size": 1, 
+                        "volumes_per_tenant": 1
+                    }
+                }, 
+                "runner": {
+                    "concurrency": 96, 
+                    "times": 128, 
+                    "type": "constant"
+                }
+            }, 
+            "name": "CinderVolumes.create_and_list_snapshots", 
+            "pos": 0
+        }, 
+        "load_duration": 609.2509260177612, 
+        "result": [
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 67.56455111503601, 
+                    "cinder.list_snapshots": 0.07832002639770508
+                }, 
+                "duration": 67.64331293106079, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.608468
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 67.6295850276947, 
+                    "cinder.list_snapshots": 0.07149195671081543
+                }, 
+                "duration": 67.70130920410156, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.60894
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 13.822896957397461, 
+                    "cinder.list_snapshots": 0.061575889587402344
+                }, 
+                "duration": 13.884584903717041, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.61051
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 13.738171100616455, 
+                    "cinder.list_snapshots": 0.06405401229858398
+                }, 
+                "duration": 13.802341938018799, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.610944
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 68.35417890548706, 
+                    "cinder.list_snapshots": 0.07938218116760254
+                }, 
+                "duration": 68.43379521369934, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.613232
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 34.6798620223999, 
+                    "cinder.list_snapshots": 0.06751894950866699
+                }, 
+                "duration": 34.74761915206909, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.613535
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 605.6999900341034
+                }, 
+                "duration": 605.7000560760498, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_ievaTLLr:5c9f4735-efb5-44d7-817d-cae93ec0a9e2 to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_ievaTLLr:5c9f4735-efb5-44d7-817d-cae93ec0a9e2 to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.614706
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 9.61677598953247, 
+                    "cinder.list_snapshots": 0.06272292137145996
+                }, 
+                "duration": 9.679650068283081, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.615226
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 67.91354203224182, 
+                    "cinder.list_snapshots": 0.2457590103149414
+                }, 
+                "duration": 68.15949010848999, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.61974
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 9.525552034378052, 
+                    "cinder.list_snapshots": 0.05253195762634277
+                }, 
+                "duration": 9.578260898590088, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.621622
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 74.49367690086365, 
+                    "cinder.list_snapshots": 0.06161212921142578
+                }, 
+                "duration": 74.55548906326294, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.62163
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 605.9162678718567
+                }, 
+                "duration": 605.91632604599, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_34VoepwT:47c2cd3c-01f9-4903-9b84-68708bd82188 to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_34VoepwT:47c2cd3c-01f9-4903-9b84-68708bd82188 to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.621762
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 605.7863509654999
+                }, 
+                "duration": 605.7864310741425, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_vosGTxzS:822a1992-6628-4299-bb50-170af669dcc8 to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_vosGTxzS:822a1992-6628-4299-bb50-170af669dcc8 to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.623462
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 605.6954338550568
+                }, 
+                "duration": 605.695513010025, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_F6imHazD:77a0ae73-895f-4acf-ba0e-a4b9601544e7 to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_F6imHazD:77a0ae73-895f-4acf-ba0e-a4b9601544e7 to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.624583
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 68.62763595581055, 
+                    "cinder.list_snapshots": 0.07126998901367188
+                }, 
+                "duration": 68.69913697242737, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.626205
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 70.2451548576355, 
+                    "cinder.list_snapshots": 0.05976080894470215
+                }, 
+                "duration": 70.30506181716919, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.626588
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 75.21845483779907, 
+                    "cinder.list_snapshots": 0.07451987266540527
+                }, 
+                "duration": 75.29316782951355, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.633829
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 605.8047070503235
+                }, 
+                "duration": 605.804780960083, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_xE1cvD3h:ff648667-f12d-4f13-aff0-d4354eb449b6 to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_xE1cvD3h:ff648667-f12d-4f13-aff0-d4354eb449b6 to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.634119
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 77.15004110336304, 
+                    "cinder.list_snapshots": 0.07777690887451172
+                }, 
+                "duration": 77.22799301147461, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.634909
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 605.137815952301
+                }, 
+                "duration": 605.1379249095917, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_XPEk1w0s:aa2ff85e-f0a3-41d8-8d16-d6679666ede0 to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_XPEk1w0s:aa2ff85e-f0a3-41d8-8d16-d6679666ede0 to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.635386
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 13.749513864517212, 
+                    "cinder.list_snapshots": 0.07651209831237793
+                }, 
+                "duration": 13.826153039932251, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.635419
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 67.33283185958862, 
+                    "cinder.list_snapshots": 0.0623321533203125
+                }, 
+                "duration": 67.39536190032959, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.635602
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 606.1339380741119
+                }, 
+                "duration": 606.1339719295502, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_PQHU8Up2:dc8fc71e-b70b-43b3-911c-2d00b92805c0 to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_PQHU8Up2:dc8fc71e-b70b-43b3-911c-2d00b92805c0 to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.637113
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.05592703819275, 
+                    "cinder.list_snapshots": 0.08595800399780273
+                }, 
+                "duration": 76.14206004142761, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.638385
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 75.47567796707153, 
+                    "cinder.list_snapshots": 0.07606887817382812
+                }, 
+                "duration": 75.55190896987915, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.638907
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.09917688369751, 
+                    "cinder.list_snapshots": 0.09274506568908691
+                }, 
+                "duration": 76.19205594062805, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.646567
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 607.8935089111328
+                }, 
+                "duration": 607.8936259746552, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_lOOqh2Hn:a5b0b711-3050-4130-9f57-f4bc0cf5187b to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_lOOqh2Hn:a5b0b711-3050-4130-9f57-f4bc0cf5187b to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.647838
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 95.73562788963318, 
+                    "cinder.list_snapshots": 0.06334304809570312
+                }, 
+                "duration": 95.79943680763245, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.648116
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 75.83071804046631, 
+                    "cinder.list_snapshots": 0.09042787551879883
+                }, 
+                "duration": 75.9213080406189, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.649795
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 606.4227550029755
+                }, 
+                "duration": 606.422835111618, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_1hvhOhEX:fc014359-e80b-48b0-8688-304f971197c9 to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_1hvhOhEX:fc014359-e80b-48b0-8688-304f971197c9 to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.651152
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 609.0541369915009
+                }, 
+                "duration": 609.0542149543762, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_4xOesJiT:247ba84c-5114-405a-844b-efafe7ab8e4a to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_4xOesJiT:247ba84c-5114-405a-844b-efafe7ab8e4a to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.651281
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 606.072685956955
+                }, 
+                "duration": 606.0727300643921, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_lcd79JBt:3ff24662-dcdf-4692-bbf3-c69af377685c to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_lcd79JBt:3ff24662-dcdf-4692-bbf3-c69af377685c to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.651535
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.56226706504822, 
+                    "cinder.list_snapshots": 0.09091711044311523
+                }, 
+                "duration": 76.65332984924316, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.658862
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 75.67500710487366, 
+                    "cinder.list_snapshots": 0.07616114616394043
+                }, 
+                "duration": 75.75132894515991, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.658889
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.97713899612427, 
+                    "cinder.list_snapshots": 0.06996583938598633
+                }, 
+                "duration": 77.047767162323, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.659814
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.6897189617157, 
+                    "cinder.list_snapshots": 0.09629988670349121
+                }, 
+                "duration": 76.7862639427185, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.662328
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 75.34212589263916, 
+                    "cinder.list_snapshots": 0.06675982475280762
+                }, 
+                "duration": 75.40907096862793, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.662519
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 607.5055220127106
+                }, 
+                "duration": 607.5056009292603, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_eEeMBKYq:f7d6a1dc-15ea-4969-818b-35b430bbb22d to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_eEeMBKYq:f7d6a1dc-15ea-4969-818b-35b430bbb22d to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.662902
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 608.9642140865326
+                }, 
+                "duration": 608.9642860889435, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_V2jkWDuh:ed0442a4-e47b-40df-bb8a-300ac6358cd2 to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_V2jkWDuh:ed0442a4-e47b-40df-bb8a-300ac6358cd2 to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.670513
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 77.2960729598999, 
+                    "cinder.list_snapshots": 0.0723121166229248
+                }, 
+                "duration": 77.36853003501892, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.670759
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.58013200759888, 
+                    "cinder.list_snapshots": 0.1186530590057373
+                }, 
+                "duration": 76.69896101951599, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.671083
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 74.98851490020752, 
+                    "cinder.list_snapshots": 0.06378483772277832
+                }, 
+                "duration": 75.05248785018921, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.671219
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.92798018455505, 
+                    "cinder.list_snapshots": 0.09670615196228027
+                }, 
+                "duration": 77.02482581138611, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.672897
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 104.13645100593567, 
+                    "cinder.list_snapshots": 0.06676697731018066
+                }, 
+                "duration": 104.203458070755, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.673467
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.27140808105469, 
+                    "cinder.list_snapshots": 0.09656500816345215
+                }, 
+                "duration": 76.36825203895569, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.673703
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 608.9380478858948
+                }, 
+                "duration": 608.9381320476532, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_ltDE5FU5:586f5419-40c3-4e5f-aa60-032cff6fa805 to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_ltDE5FU5:586f5419-40c3-4e5f-aa60-032cff6fa805 to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.673794
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 77.07827806472778, 
+                    "cinder.list_snapshots": 0.07021093368530273
+                }, 
+                "duration": 77.14887499809265, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.675248
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 75.92193007469177, 
+                    "cinder.list_snapshots": 0.06533479690551758
+                }, 
+                "duration": 75.98742294311523, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.683147
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 75.12076115608215, 
+                    "cinder.list_snapshots": 0.07923197746276855
+                }, 
+                "duration": 75.20017099380493, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.683257
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 93.68964719772339, 
+                    "cinder.list_snapshots": 0.06890201568603516
+                }, 
+                "duration": 93.75882196426392, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.683441
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 75.36142611503601, 
+                    "cinder.list_snapshots": 0.059474945068359375
+                }, 
+                "duration": 75.4210410118103, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.685243
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.40482997894287, 
+                    "cinder.list_snapshots": 0.07226705551147461
+                }, 
+                "duration": 76.47728204727173, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.685596
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 124.91564178466797, 
+                    "cinder.list_snapshots": 0.06756305694580078
+                }, 
+                "duration": 124.98339200019836, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.686605
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 77.14805793762207, 
+                    "cinder.list_snapshots": 0.0842130184173584
+                }, 
+                "duration": 77.23243308067322, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.686766
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 96.2618899345398, 
+                    "cinder.list_snapshots": 0.08006787300109863
+                }, 
+                "duration": 96.34211206436157, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.686962
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 75.01440596580505, 
+                    "cinder.list_snapshots": 0.054395198822021484
+                }, 
+                "duration": 75.0689308643341, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.694466
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 75.99755716323853, 
+                    "cinder.list_snapshots": 0.0839989185333252
+                }, 
+                "duration": 76.08172106742859, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.695209
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.08412098884583, 
+                    "cinder.list_snapshots": 0.07613301277160645
+                }, 
+                "duration": 76.1604311466217, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.696148
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 124.90088105201721, 
+                    "cinder.list_snapshots": 0.11121511459350586
+                }, 
+                "duration": 125.01230502128601, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.696368
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.78048610687256, 
+                    "cinder.list_snapshots": 0.22905802726745605
+                }, 
+                "duration": 77.00967597961426, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.696922
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 609.1615030765533
+                }, 
+                "duration": 609.161535024643, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_EU8XDVmh:87d6beff-6b31-4968-ad9c-3b239596b058 to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_EU8XDVmh:87d6beff-6b31-4968-ad9c-3b239596b058 to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.697859
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 69.5952091217041, 
+                    "cinder.list_snapshots": 0.08224797248840332
+                }, 
+                "duration": 69.67770099639893, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.698963
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 124.71196603775024, 
+                    "cinder.list_snapshots": 0.07691693305969238
+                }, 
+                "duration": 124.78909301757812, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.699678
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.84980010986328, 
+                    "cinder.list_snapshots": 0.07050204277038574
+                }, 
+                "duration": 76.92043089866638, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.706906
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 609.013190984726
+                }, 
+                "duration": 609.0132410526276, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_OalM5mpu:96d50377-25ce-4dc7-ba22-ea9613723670 to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_OalM5mpu:96d50377-25ce-4dc7-ba22-ea9613723670 to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.706974
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 81.19790601730347, 
+                    "cinder.list_snapshots": 0.19086694717407227
+                }, 
+                "duration": 81.38898301124573, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.707457
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 96.39004898071289, 
+                    "cinder.list_snapshots": 0.06507301330566406
+                }, 
+                "duration": 96.45529699325562, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.707733
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 77.43661999702454, 
+                    "cinder.list_snapshots": 0.07831406593322754
+                }, 
+                "duration": 77.51509213447571, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.708397
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 608.431902885437
+                }, 
+                "duration": 608.4319469928741, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_kcGnbDBX:bd98d9c5-5bba-47e2-bba0-84259e3803ca to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_kcGnbDBX:bd98d9c5-5bba-47e2-bba0-84259e3803ca to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.708595
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.9427399635315, 
+                    "cinder.list_snapshots": 0.07171297073364258
+                }, 
+                "duration": 77.01487183570862, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.709011
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 91.88880515098572, 
+                    "cinder.list_snapshots": 0.0763099193572998
+                }, 
+                "duration": 91.96527290344238, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.710526
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 73.23548793792725, 
+                    "cinder.list_snapshots": 0.08148813247680664
+                }, 
+                "duration": 73.31750702857971, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.711689
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 75.14277482032776, 
+                    "cinder.list_snapshots": 0.06575679779052734
+                }, 
+                "duration": 75.20868706703186, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.718607
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 120.71778392791748, 
+                    "cinder.list_snapshots": 0.07661199569702148
+                }, 
+                "duration": 120.79458904266357, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.719218
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.87765192985535, 
+                    "cinder.list_snapshots": 0.06373405456542969
+                }, 
+                "duration": 76.94150400161743, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.719571
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 104.34123206138611, 
+                    "cinder.list_snapshots": 0.21953701972961426
+                }, 
+                "duration": 104.56103110313416, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.720635
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 124.81058382987976, 
+                    "cinder.list_snapshots": 0.07256102561950684
+                }, 
+                "duration": 124.88335704803467, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.721258
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.99303889274597, 
+                    "cinder.list_snapshots": 0.08369278907775879
+                }, 
+                "duration": 77.0769739151001, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.722099
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 95.7986090183258, 
+                    "cinder.list_snapshots": 0.06949281692504883
+                }, 
+                "duration": 95.86837697029114, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.722532
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 104.25260186195374, 
+                    "cinder.list_snapshots": 0.08209919929504395
+                }, 
+                "duration": 104.33493399620056, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.722546
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 94.30206513404846, 
+                    "cinder.list_snapshots": 0.06251811981201172
+                }, 
+                "duration": 94.36477303504944, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.723446
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.36909413337708, 
+                    "cinder.list_snapshots": 0.07350587844848633
+                }, 
+                "duration": 76.44279313087463, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.731588
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 81.33794403076172, 
+                    "cinder.list_snapshots": 0.07481694221496582
+                }, 
+                "duration": 81.41297388076782, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.732625
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 124.90024614334106, 
+                    "cinder.list_snapshots": 0.08179116249084473
+                }, 
+                "duration": 124.98217487335205, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.733051
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 104.43720579147339, 
+                    "cinder.list_snapshots": 0.07842206954956055
+                }, 
+                "duration": 104.51578998565674, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.733652
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 607.8776240348816
+                }, 
+                "duration": 607.87766289711, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_Gc8sPvzR:f5434f7a-b8f6-4550-8c5f-01471e3dc566 to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_Gc8sPvzR:f5434f7a-b8f6-4550-8c5f-01471e3dc566 to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.733957
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 608.7605130672455
+                }, 
+                "duration": 608.7606108188629, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_iXnkpABt:3ab07f53-0962-4f6f-b08d-13fd6634c20f to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_iXnkpABt:3ab07f53-0962-4f6f-b08d-13fd6634c20f to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.734718
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.77477192878723, 
+                    "cinder.list_snapshots": 0.07952308654785156
+                }, 
+                "duration": 76.8544909954071, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.735125
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.40320014953613, 
+                    "cinder.list_snapshots": 0.08218502998352051
+                }, 
+                "duration": 76.48553800582886, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.735652
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 609.0646660327911
+                }, 
+                "duration": 609.0646901130676, 
+                "error": [
+                    "TimeoutException", 
+                    "Rally tired waiting for Snapshot s_rally_01a08efd_qmOCwOvr:89969d6f-b726-42d8-a027-7a61c264508a to become ('AVAILABLE') current status CREATING", 
+                    "Traceback (most recent call last):\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/runner.py\", line 67, in _run_scenario_once\n    getattr(scenario_inst, method_name)(**scenario_kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/volumes.py\", line 444, in create_and_list_snapshots\n    self._create_snapshot(volume[\"id\"], force=force, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/atomic.py\", line 84, in func_atomic_actions\n    f = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/plugins/openstack/scenarios/cinder/utils.py\", line 275, in _create_snapshot\n    check_interval=CONF.benchmark.cinder_volume_create_poll_interval\n  File \"/usr/local/lib/python2.7/dist-packages/rally/common/logging.py\", line 236, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 148, in wait_for\n    id_attr=id_attr)\n  File \"/usr/local/lib/python2.7/dist-packages/rally/task/utils.py\", line 251, in wait_for_status\n    resource_status=get_status(resource))\nTimeoutException: Rally tired waiting for Snapshot s_rally_01a08efd_qmOCwOvr:89969d6f-b726-42d8-a027-7a61c264508a to become ('AVAILABLE') current status CREATING\n"
+                ], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.742452
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 124.82556104660034, 
+                    "cinder.list_snapshots": 0.08670210838317871
+                }, 
+                "duration": 124.91245007514954, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.742759
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 125.0859649181366, 
+                    "cinder.list_snapshots": 0.06934189796447754
+                }, 
+                "duration": 125.15548396110535, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.744167
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 76.55380082130432, 
+                    "cinder.list_snapshots": 0.09087395668029785
+                }, 
+                "duration": 76.64484906196594, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.744222
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 98.32074189186096, 
+                    "cinder.list_snapshots": 0.07988905906677246
+                }, 
+                "duration": 98.40121793746948, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.745366
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 75.98315405845642, 
+                    "cinder.list_snapshots": 0.08338594436645508
+                }, 
+                "duration": 76.06670308113098, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.745699
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 77.17739295959473, 
+                    "cinder.list_snapshots": 0.0816650390625
+                }, 
+                "duration": 77.25919079780579, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164883.747028
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 115.66957902908325, 
+                    "cinder.list_snapshots": 0.07428812980651855
+                }, 
+                "duration": 115.74407386779785, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164893.203191
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 117.22560787200928, 
+                    "cinder.list_snapshots": 0.0671989917755127
+                }, 
+                "duration": 117.2929470539093, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164893.298195
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 113.34031200408936, 
+                    "cinder.list_snapshots": 0.07355499267578125
+                }, 
+                "duration": 113.41406798362732, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164897.417401
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 113.2277569770813, 
+                    "cinder.list_snapshots": 0.07441210746765137
+                }, 
+                "duration": 113.30234384536743, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164897.464893
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 113.35931897163391, 
+                    "cinder.list_snapshots": 0.06353020668029785
+                }, 
+                "duration": 113.42303895950317, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164897.498456
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 90.66565012931824, 
+                    "cinder.list_snapshots": 0.08114790916442871
+                }, 
+                "duration": 90.74794793128967, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164918.364922
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 58.101446866989136, 
+                    "cinder.list_snapshots": 0.0779118537902832
+                }, 
+                "duration": 58.17963695526123, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164951.037969
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 58.400819063186646, 
+                    "cinder.list_snapshots": 0.07033801078796387
+                }, 
+                "duration": 58.47140884399414, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164951.257116
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 58.22413897514343, 
+                    "cinder.list_snapshots": 0.07985901832580566
+                }, 
+                "duration": 58.30419707298279, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164951.315614
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 58.082245111465454, 
+                    "cinder.list_snapshots": 0.07110786437988281
+                }, 
+                "duration": 58.153559923172, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164951.783621
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 58.16387414932251, 
+                    "cinder.list_snapshots": 0.07167387008666992
+                }, 
+                "duration": 58.23572611808777, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164952.050778
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 58.09456014633179, 
+                    "cinder.list_snapshots": 0.06833100318908691
+                }, 
+                "duration": 58.16305088996887, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164952.331067
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 58.07668495178223, 
+                    "cinder.list_snapshots": 0.06957888603210449
+                }, 
+                "duration": 58.1464638710022, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164953.380345
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 56.3008930683136, 
+                    "cinder.list_snapshots": 0.07966804504394531
+                }, 
+                "duration": 56.38073801994324, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164953.935179
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 54.002241134643555, 
+                    "cinder.list_snapshots": 0.06739687919616699
+                }, 
+                "duration": 54.069812059402466, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164957.038621
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 51.80237889289856, 
+                    "cinder.list_snapshots": 0.06441903114318848
+                }, 
+                "duration": 51.866986989974976, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164958.180576
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 52.135536909103394, 
+                    "cinder.list_snapshots": 0.19373607635498047
+                }, 
+                "duration": 52.3294141292572, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164958.727634
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 51.95010209083557, 
+                    "cinder.list_snapshots": 0.07161784172058105
+                }, 
+                "duration": 52.0218620300293, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164958.766847
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 51.899144887924194, 
+                    "cinder.list_snapshots": 0.06618309020996094
+                }, 
+                "duration": 51.965598821640015, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164958.88805
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 52.03030204772949, 
+                    "cinder.list_snapshots": 0.08389711380004883
+                }, 
+                "duration": 52.11438608169556, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164958.931052
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 52.08157706260681, 
+                    "cinder.list_snapshots": 0.065277099609375
+                }, 
+                "duration": 52.14705991744995, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164958.931251
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 51.986005783081055, 
+                    "cinder.list_snapshots": 0.07078385353088379
+                }, 
+                "duration": 52.056931018829346, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164959.075794
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 52.05515193939209, 
+                    "cinder.list_snapshots": 0.06764698028564453
+                }, 
+                "duration": 52.12296915054321, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164959.110709
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 52.2091920375824, 
+                    "cinder.list_snapshots": 0.07854390144348145
+                }, 
+                "duration": 52.287883043289185, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164959.199358
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 51.81735587120056, 
+                    "cinder.list_snapshots": 0.07145404815673828
+                }, 
+                "duration": 51.88902187347412, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164959.413732
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 51.83810305595398, 
+                    "cinder.list_snapshots": 0.070220947265625
+                }, 
+                "duration": 51.90849804878235, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164959.57457
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 50.51646900177002, 
+                    "cinder.list_snapshots": 0.07495903968811035
+                }, 
+                "duration": 50.59159994125366, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164959.674614
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 50.31086802482605, 
+                    "cinder.list_snapshots": 0.07362604141235352
+                }, 
+                "duration": 50.38466286659241, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164959.78091
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 49.89771485328674, 
+                    "cinder.list_snapshots": 0.0660409927368164
+                }, 
+                "duration": 49.96400189399719, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164959.784739
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 49.962255001068115, 
+                    "cinder.list_snapshots": 0.05987811088562012
+                }, 
+                "duration": 50.02228403091431, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164959.818403
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 50.06864380836487, 
+                    "cinder.list_snapshots": 0.0647881031036377
+                }, 
+                "duration": 50.133562088012695, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164959.841949
+            }, 
+            {
+                "atomic_actions": {
+                    "cinder.create_snapshot": 49.95353078842163, 
+                    "cinder.list_snapshots": 0.06955313682556152
+                }, 
+                "duration": 50.02322697639465, 
+                "error": [], 
+                "idle_duration": 0.0, 
+                "output": {
+                    "additive": [], 
+                    "complete": []
+                }, 
+                "timestamp": 1472164959.860563
+            }
+        ], 
+        "sla": []
+    }
+]
