@@ -37,6 +37,17 @@ allow_overlapping_ips = true
 core_plugin = ml2
 service_plugins = router{% if enable_neutron_lbaas | bool %},neutron_lbaas.services.loadbalancer.plugin.LoadBalancerPluginv2{% endif %}{% if enable_neutron_qos | bool %},qos{% endif %}
 
+{% if enable_neutron_agent_ha | bool %}
+allow_automatic_dhcp_failover = true
+{% if groups["neutron-dhcp-agent"] | length >= 2 %}
+dhcp_agents_per_network = 3
+{% endif %}
+allow_automatic_l3agent_failover = true
+{% if groups["neutron-l3-agent"] | length >=2 %}
+l3_ha = true
+{% endif %}
+{% endif %}
+
 {% if enable_neutron_lbaas | bool %}
 [service_providers]
 service_provider = LOADBALANCERV2:Haproxy:neutron_lbaas.drivers.haproxy.plugin_driver.HaproxyOnHostPluginDriver:default
