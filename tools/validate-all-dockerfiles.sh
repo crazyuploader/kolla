@@ -9,3 +9,5 @@ find docker -name Dockerfile.j2 -print0 |
 find docker -name Dockerfile.j2 -print0 |
     xargs -0 tools/validate-install-command.sh || exit 1
 
+find docker -name Dockerfile.j2 -print0 |
+    xargs -0 tools/validate-jinja2-template.py --template-file || exit 1
