@@ -240,6 +240,15 @@
         when: enable_ceilometer | bool }
 
 - hosts:
+    - barbican-api
+    - barbican-keystone-listener
+    - barbican-worker
+  roles:
+    - { role: barbican,
+        tags: barbican,
+        when: enable_barbican | bool } 
+
+- hosts:
     - tempest
   roles:
     - { role: tempest,
