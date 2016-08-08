@@ -87,6 +87,9 @@ control
 [ceilometer:children]
 control
 
+[barbican:children]
+control
+
 [tempest:children]
 control
 
@@ -234,6 +237,16 @@ mistral
 
 [mistral-engine:children]
 mistral
+
+# Barbican
+[barbican-api:children]
+barbican
+
+[barbican-keystone-listener:children]
+barbican
+
+[barbican-worker:children]
+barbican
 
 # Ceilometer
 [ceilometer-api:children]
