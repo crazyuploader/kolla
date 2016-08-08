@@ -42,6 +42,7 @@ RUN apt-get -y install --no-install-recommends \
     && apt-get clean \
     && mkdir -p /etc/ceph \
     && rm -f /etc/libvirt/qemu/networks/default.xml /etc/libvirt/qemu/networks/autostart/default.xml \
+    && sed -i 's/^\(KVM_HUGEPAGES=\).*/\11/' /etc/default/qemu-kvm \
     && usermod -a -G {{ libvirt_group }} nova
 
 {% endif %}
