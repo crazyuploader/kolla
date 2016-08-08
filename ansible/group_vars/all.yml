@@ -230,6 +230,7 @@ enable_multipathd: "no"
 enable_murano: "no"
 enable_neutron_lbaas: "no"
 enable_neutron_qos: "no"
+enable_neutron_agent_ha: "no"
 enable_swift: "no"
 enable_tempest: "no"
 enable_watcher: "no"
@@ -301,6 +302,11 @@ cinder_backend_ceph: "{{ enable_ceph }}"
 #######################
 nova_backend_ceph: "{{ enable_ceph }}"
 nova_backend: "{{ 'rbd' if nova_backend_ceph | bool else 'default' }}"
+
+#######################
+# Neutron options
+#######################
+dhcp_agents_per_network: 2
 
 ###################
 # Ceph options

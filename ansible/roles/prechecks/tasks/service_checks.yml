@@ -42,3 +42,11 @@
   register: result
   changed_when: false
   failed_when: result.stdout | regex_replace('(.*ssh_key.*)', '') | search(":")
+
+- name: Checking if number of network agents are less than two when enabling agent ha
+  command: echo {{ groups['neutron-dhcp-agent'] | length < 2 or
+                   groups['neutron-l3-agent'] | length < 2 }}
+  register: result
+  changed_when: false
+  failed_when: result.stdout | bool
+  when: enable_neutron_agent_ha is defined and enable_neutron_agent_ha | bool
