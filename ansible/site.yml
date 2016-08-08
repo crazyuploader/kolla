@@ -239,6 +239,7 @@
         when: enable_ceilometer | bool }
 
 - hosts:
+<<<<<<< HEAD
     - aodh
     - rabbitmq
     - memcached
@@ -246,6 +247,17 @@
     - { role: aodh,
         tags: aodh,
         when: enable_aodh | bool }
+=======
+    - barbican-api
+    - barbican-keystone-listener
+    - barbican-worker
+    - rabbitmq
+    - memcached
+  roles:
+    - { role: barbican,
+        tags: barbican,
+        when: enable_barbican | bool }
+>>>>>>> c337030... Add Barbican ansible role
 
 - hosts:
     - tempest
