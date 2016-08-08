@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ad45d7e_1c096132",
+        "filename": "doc/ceph-guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2016-08-08T11:20:04Z",
+      "side": 1,
+      "message": "Ok, I now understand more what is happening here. It is not that these labels are \u0027not working\u0027, it is that they are not intended for this scenario.\n\nThe KOLLA_CEPH_OSD_BOOTSTRAP label is intended for using an entire disk for both the OSD and a co-located journal. If one wants to use separate external journals, _1 suffix is used to map journals to OSDs. Also, it is worth noting that integers are not required - any unique suffix can be used, e.g. KOLLA_CEPH_OSD_BOOTSTRAP_A / KOLLA_CEPH_OSD_BOOTSTRAP_A_J\n\nThe same mechanism applies for caching OSDs. The entire label mechanism is powerful but also subtle, so I just want to be sure we\u0027re clear and accurate in how we document it.",
+      "range": {
+        "startLine": 84,
+        "startChar": 3,
+        "endLine": 84,
+        "endChar": 23
+      },
+      "revId": "761ec43f280793bb49776cbdfa2608b66baa5739",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
