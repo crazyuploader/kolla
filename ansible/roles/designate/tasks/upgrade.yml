@@ -1,0 +1,18 @@
+---
+- include: config.yml
+  when: inventory_hostname in groups['designate-central']
+        or inventory_hostname in groups['designate-api']
+        or inventory_hostname in groups['designate-mdns']
+        or inventory_hostname in groups['designate-pool-manager']
+        or inventory_hostname in groups['designate-sink']
+
+- include: bootstrap_service.yml
+  when: inventory_hostname in groups['designate-central']
+
+- include: start.yml
+  serial: "%30"
+  when: inventory_hostname in groups['designate-central']
+        or inventory_hostname in groups['designate-api']
+        or inventory_hostname in groups['designate-mdns']
+        or inventory_hostname in groups['designate-pool-manager']
+        or inventory_hostname in groups['designate-sink']
