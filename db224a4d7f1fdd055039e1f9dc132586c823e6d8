@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ad45d7e_9c53f5e1",
+        "filename": "ansible/roles/designate/defaults/main.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-10T21:21:27Z",
+      "side": 1,
+      "message": "I think its common practice to have two blank lines here.",
+      "revId": "db224a4d7f1fdd055039e1f9dc132586c823e6d8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_7c50c1d4",
+        "filename": "ansible/roles/designate/defaults/main.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-10T21:21:27Z",
+      "side": 1,
+      "message": "And here",
+      "revId": "db224a4d7f1fdd055039e1f9dc132586c823e6d8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_67df8e69",
+        "filename": "ansible/roles/designate/tasks/do_reconfigure.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-10T21:21:27Z",
+      "side": 1,
+      "message": "If bind9 is not yet assigned to a host in the inventory file, should it be in the do_reconfigure?\n\nI would imagine this would fail as the container was never deployed.\n\nThis wouldn\u0027t be an issue with the start and upgrade as it won\u0027t match the when condition so it wont be deployed.",
+      "revId": "db224a4d7f1fdd055039e1f9dc132586c823e6d8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_82c39056",
+        "filename": "ansible/roles/designate/templates/designate.conf.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-10T21:21:27Z",
+      "side": 1,
+      "message": "From what I can see in other project config files, any commented out/default config options are omitted from the config. You may have to remove any parts which are not ini file headers \"[some_header]\" or variables being set.",
+      "revId": "db224a4d7f1fdd055039e1f9dc132586c823e6d8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_42f878c3",
+        "filename": "ansible/roles/designate/templates/designate.conf.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-10T21:21:27Z",
+      "side": 1,
+      "message": "Is this correct? From \nhttps://github.com/openstack/designate/blob/master/etc/designate/designate.conf.sample \nand \nhttp://docs.openstack.org/developer/designate/getting-started.html#configuring-designate,\nit refers to it as \"logdir\".",
+      "revId": "db224a4d7f1fdd055039e1f9dc132586c823e6d8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
