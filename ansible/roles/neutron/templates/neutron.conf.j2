@@ -96,9 +96,9 @@ memcached_servers = {% for host in groups['memcached'] %}{% if orchestration_eng
 {% endif %}
 
 [oslo_messaging_notifications]
-{% if enable_ceilometer | bool %}
+{% if enable_ceilometer | bool or enable_designate | bool %}
 driver = messagingv2
-topics = notifications
+topics = notifications{% if enable_designate | bool %},notifications_designate{% endif %}
 {% else %}
 driver = noop
 {% endif %}

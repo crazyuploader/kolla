@@ -311,6 +311,19 @@
         when: enable_congress | bool }
 
 - hosts:
+    - designate-api
+    - designate-base
+    - designate-central
+    - designate-mdns
+    - designate-pool-manager
+    - designate-sink
+ serial: '{{ "30%" if action == "upgrade" else "0" }}' 
+  roles:
+    - { role: designate,
+        tags: designate,
+        when: enable_designate | bool }
+
+- hosts:
     - tempest
   serial: '{{ "30%" if action == "upgrade" else "0" }}'
   roles:
