@@ -20,6 +20,10 @@ MAINTAINER {{ maintainer }}
 {% endif %}
 
 RUN {{ macros.install_packages(iscsid_packages | customizable("packages"))  }}
+RUN rm /etc/iscsi/initiatorname.iscsi
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start
 
 {% block iscsid_footer %}{% endblock %}
 {% block footer %}{% endblock %}
