@@ -30,6 +30,7 @@
     - swift-proxy-server
     - heat-api
     - murano-api
+    - designate-api
   roles:
     - { role: haproxy,
         tags: haproxy,
@@ -256,3 +257,17 @@
     - { role: watcher,
         tags: watcher,
         when: enable_watcher | bool }
+
+- hosts:
+    - designate-api
+    - designate-backend-bind9
+    - designate-central
+    - designate-mdns
+    - designate-pool-manager
+    - designate-sink
+    - rabbitmq
+    - memcached
+  roles:
+    - { role: designate,
+        tags: designate,
+        when: enable_designate | bool }
