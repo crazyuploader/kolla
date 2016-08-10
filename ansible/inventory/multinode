@@ -117,6 +117,9 @@ control
 [watcher:children]
 control
 
+[designate:children]
+control
+
 # Additional control implemented here. These groups allow you to control which
 # services run on which hosts at a per-service level.
 #
@@ -312,3 +315,19 @@ watcher
 
 [watcher-applier:children]
 watcher
+
+# Designate
+[designate-api:children]
+designate
+
+[designate-central:children]
+designate
+
+[designate-mdns:children]
+designate
+
+[designate-pool-manager:children]
+designate
+
+[designate-sink:children]
+designate

@@ -245,6 +245,20 @@
         when: enable_congress | bool }
 
 - hosts:
+    - designate-api
+    - designate-base
+    - designate-central
+    - designate-mdns
+    - designate-pool-manager
+    - designate-sink
+    - rabbitmq
+    - memcached
+  roles:
+    - { role: designate,
+        tags: designate,
+        when: enable_designate | bool }
+
+- hosts:
     - tempest
   roles:
     - { role: tempest,
