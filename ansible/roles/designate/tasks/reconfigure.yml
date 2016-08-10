@@ -1,0 +1,8 @@
+---
+- include: do_reconfigure.yml
+  serial: "30%"
+  when: inventory_hostname in groups['designate-central']
+        or inventory_hostname in groups['designate-api']
+        or inventory_hostname in groups['designate-mdns']
+        or inventory_hostname in groups['designate-pool-manager']
+        or inventory_hostname in groups['designate-sink']
