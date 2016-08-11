@@ -23,7 +23,8 @@ from Crypto.PublicKey import RSA
 
 
 def generate_RSA(bits=2048):
-    new_key = RSA.generate(bits, os.urandom)
+    # NOTE(pbourke): default is recommended 2048 (false positive) [0]
+    new_key = RSA.generate(bits, os.urandom)  # nosec: [0]
     private_key = new_key.exportKey("PEM")
     public_key = new_key.publickey().exportKey("OpenSSH")
     return private_key, public_key
@@ -52,7 +53,7 @@ def main():
     length = 40
 
     with open(passwords_file, 'r') as f:
-        passwords = yaml.load(f.read())
+        passwords = yaml.safe_load(f.read())
 
     for k, v in passwords.items():
         if (k in ssh_keys and
