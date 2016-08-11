@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "9ad45d7e_5004b948",
+        "filename": "ansible/roles/designate/tasks/do_reconfigure.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17372
+      },
+      "writtenOn": "2016-08-11T00:47:17Z",
+      "side": 1,
+      "message": "It will not fail as long as the designate-backend-bind9 group is left blank in the inventory file.\n\nThe main reason I\u0027ve left it here is that I have already written most of the ansible code to support the lifecycle of designate-backend-bind9 other than the container\u0027s deployment and configuration.",
+      "parentUuid": "9ad45d7e_67df8e69",
+      "revId": "db224a4d7f1fdd055039e1f9dc132586c823e6d8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ad45d7e_82c39056",
         "filename": "ansible/roles/designate/templates/designate.conf.j2",
         "patchSetId": 5
@@ -81,6 +99,24 @@
       "writtenOn": "2016-08-10T21:21:27Z",
       "side": 1,
       "message": "Is this correct? From \nhttps://github.com/openstack/designate/blob/master/etc/designate/designate.conf.sample \nand \nhttp://docs.openstack.org/developer/designate/getting-started.html#configuring-designate,\nit refers to it as \"logdir\".",
+      "revId": "db224a4d7f1fdd055039e1f9dc132586c823e6d8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_307665d7",
+        "filename": "ansible/roles/designate/templates/designate.conf.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 17372
+      },
+      "writtenOn": "2016-08-11T00:47:17Z",
+      "side": 1,
+      "message": "Originally I used the sample, but when running designate there were warnings that logdir is deprecated and log-dir should be used.",
+      "parentUuid": "9ad45d7e_42f878c3",
       "revId": "db224a4d7f1fdd055039e1f9dc132586c823e6d8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
