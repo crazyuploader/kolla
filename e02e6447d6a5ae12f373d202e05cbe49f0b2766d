@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ad45d7e_d1bc2108",
+        "filename": "docker/neutron/neutron-base/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-11T08:24:07Z",
+      "side": 1,
+      "message": "Because you are symlinking below to neutron files, you need to install the packages first. \n\nThe following needs to be at line 16 (for binary rhel install), and line 26 (for binary ubuntu install), and line 60 (for source install).\n\nRUN {{ macros.install_packages(neutron_base_packages | customizable(\"packages\")) }}\n\nYou can also remove it from the bottom of the file.",
+      "revId": "e02e6447d6a5ae12f373d202e05cbe49f0b2766d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_f1d96558",
+        "filename": "docker/neutron/neutron-dhcp-agent/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-11T08:24:07Z",
+      "side": 1,
+      "message": "As binary install is the only one defining packages, I would imagine you should put this within the logical scope of where the packages are defined at line 12.",
+      "revId": "e02e6447d6a5ae12f373d202e05cbe49f0b2766d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_31eaddac",
+        "filename": "docker/neutron/neutron-lbaas-agent/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-11T08:24:07Z",
+      "side": 1,
+      "message": "There are other base_distro options than the ones specified in the original (such as Debian). Should you not still keep the logic for whether the distro is rhel based or debian based?",
+      "revId": "e02e6447d6a5ae12f373d202e05cbe49f0b2766d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_d14701ba",
+        "filename": "docker/neutron/neutron-linuxbridge-agent/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-11T08:24:07Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "e02e6447d6a5ae12f373d202e05cbe49f0b2766d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_d191c1f2",
+        "filename": "docker/neutron/neutron-openvswitch-agent/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-11T08:24:07Z",
+      "side": 1,
+      "message": "This should be neutron_openvswitch_agent_footer",
+      "revId": "e02e6447d6a5ae12f373d202e05cbe49f0b2766d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
