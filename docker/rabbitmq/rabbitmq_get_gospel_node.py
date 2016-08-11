@@ -13,7 +13,7 @@
 # limitations under the License.
 
 import json
-import subprocess
+import subprocess  # nosec
 import traceback
 
 
@@ -24,8 +24,8 @@ def extract_gospel_node(term):
 def main():
     try:
         raw_status = subprocess.check_output(
-            "rabbitmqctl eval 'rabbit_clusterer:status().'",
-            shell=True, stderr=subprocess.STDOUT
+            "/usr/sbin/rabbitmqctl eval 'rabbit_clusterer:status().'",
+            shell=True, stderr=subprocess.STDOUT  # nosec
         )
         if "Rabbit is running in cluster configuration" not in raw_status:
             raise AttributeError
