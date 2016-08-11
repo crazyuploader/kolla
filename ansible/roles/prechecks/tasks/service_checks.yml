@@ -61,3 +61,13 @@
   local_action: fail msg="No backend enabled for ceilometer. Mongodb is the only supported one for now"
   changed_when: false
   when: enable_ceilometer | bool and not enable_mongodb | bool
+
+- name: Checking LVM volume group exists for Cinder
+  command: "vgs {{ cinder_volume_group }}"
+  register: result
+  changed_when: false
+  failed_when: result | failed
+  when:
+    - inventory_hostname in groups['cinder-volume']
+    - enable_cinder | bool
+    - enable_cinder_backend_lvm | bool
