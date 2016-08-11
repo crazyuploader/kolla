@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ad45d7e_b9a18748",
+        "filename": "docker/aodh/aodh-api/Dockerfile.j2",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-11T12:18:28Z",
+      "side": 1,
+      "message": "This is across 3 lines whereas the ubuntu version of aodh_api_packages is across 1. They should follow the same pattern.",
+      "revId": "8a828bbd40ba864137f32288b4be52446098e443",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_391bd7cb",
+        "filename": "docker/aodh/aodh-api/extend_start.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-11T12:18:28Z",
+      "side": 1,
+      "message": "You may need to set the permissions of /var/lib/aodh.\n\nEg.\nsudo chown -R aodh: /var/lib/aodh/",
+      "revId": "8a828bbd40ba864137f32288b4be52446098e443",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_34675eb8",
+        "filename": "docker/aodh/aodh-base/Dockerfile.j2",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-11T12:18:28Z",
+      "side": 1,
+      "message": "This should be called aodh_base_packages",
+      "range": {
+        "startLine": 51,
+        "startChar": 31,
+        "endLine": 51,
+        "endChar": 44
+      },
+      "revId": "8a828bbd40ba864137f32288b4be52446098e443",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_34b91e16",
+        "filename": "docker/aodh/aodh-base/Dockerfile.j2",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-11T12:18:28Z",
+      "side": 1,
+      "message": "Shown /home/aodh not be in here as well?",
+      "revId": "8a828bbd40ba864137f32288b4be52446098e443",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_747a7689",
+        "filename": "docker/aodh/aodh-base/Dockerfile.j2",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-11T12:18:28Z",
+      "side": 1,
+      "message": "This is not required.",
+      "revId": "8a828bbd40ba864137f32288b4be52446098e443",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_34463e4f",
+        "filename": "docker/aodh/aodh-base/Dockerfile.j2",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-11T12:18:28Z",
+      "side": 1,
+      "message": "The footers should be at the bottom of this file.",
+      "revId": "8a828bbd40ba864137f32288b4be52446098e443",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_399ab76e",
+        "filename": "docker/aodh/aodh-base/aodh_sudoers",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-11T12:18:28Z",
+      "side": 1,
+      "message": "There should be restrictions on what can be done under NOPASSWD reflected on what operations aodh needs to perform as a privileged user.\n\nAs an example:\n\n%kolla ALL\u003d(root) NOPASSWD: /usr/bin/chown -R aodh\\: /var/lib/aodh/, /bin/chown -R aodh\\: /var/lib/aodh/\n\nThat should handle the requirements of aodh.",
+      "revId": "8a828bbd40ba864137f32288b4be52446098e443",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_d9255b5c",
+        "filename": "docker/aodh/aodh-base/app",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-11T12:18:28Z",
+      "side": 1,
+      "message": "This is not required. The application has its own wsgi file eg. https://github.com/openstack/aodh/blob/master/aodh/api/app.wsgi.\n\nThe httpd config to connect to this is given at https://github.com/openstack/aodh/blob/master/etc/apache2/aodh.",
+      "revId": "8a828bbd40ba864137f32288b4be52446098e443",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
