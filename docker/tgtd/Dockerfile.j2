@@ -1,22 +1,22 @@
 FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
 MAINTAINER {{ maintainer }}
 
-{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+{% import "macros.j2" as macros with context %}
 
-RUN yum -y install \
-        scsi-target-utils \
-    && yum clean all
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+	{% set tgtd_packages = ['scsi-target-utils'] %}
 
 RUN sed -i '1 i include /var/lib/cinder/volumes/*' /etc/tgt/tgtd.conf
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
-
-RUN apt-get -y install --no-install-recommends \
-        tgt \
-    && apt-get clean
+	{% set tgtd_packages = ['tgt'] %}
 
 RUN sed -i '1 i include /var/lib/cinder/volumes/*' /etc/tgt/targets.conf
 
 {% endif %}
 
+RUN {{ macros.install_packages(tgtd_packages | customizable("packages")) }}
+
+{% block tgtd_footer %}{% endblock %}
+{% block footer %}{% endblock %}
 {{ include_footer }}
