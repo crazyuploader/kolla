@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ac969e8_09adad31",
+        "filename": "docker/aodh/aodh-base/Dockerfile.j2",
+        "patchSetId": 15
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-12T21:40:48Z",
+      "side": 1,
+      "message": "This line should be removed. Aodh has its own wsgi file that you can use.",
+      "revId": "18e1fee92616df3c0aec759083a2bb6cab50c931",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ac969e8_c95ef575",
+        "filename": "docker/aodh/aodh-base/app",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-12T21:40:48Z",
+      "side": 1,
+      "message": "This is not required. Aodh has its own wsgi handler in the app and the httpd config will be copied into the container on deploy.",
+      "revId": "18e1fee92616df3c0aec759083a2bb6cab50c931",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ac969e8_e9d011cc",
+        "filename": "docker/aodh/aodh-base/extend_start.sh",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-12T21:40:48Z",
+      "side": 1,
+      "message": "This should all be in aodh-api/extended_start.sh. There is no use in running this on all aodh containers. Only the API has apache.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 2
+      },
+      "revId": "18e1fee92616df3c0aec759083a2bb6cab50c931",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
