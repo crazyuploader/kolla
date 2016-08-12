@@ -1,4 +1,4 @@
-# These initial groups are the only groups required to be modified. The
+#These initial groups are the only groups required to be modified. The
 # additional groups are for more control of the environment.
 [control]
 localhost       ansible_connection=local
@@ -91,6 +91,9 @@ control
 control
 
 [tempest:children]
+control
+
+[trove:children]
 control
 
 [watcher:children]
@@ -190,6 +193,16 @@ storage
 
 [swift-object-server:children]
 storage
+
+# Trvoe
+[trove-api:children]
+trove
+
+[trove-conductor:children]
+trove
+
+[trove-taskmanager:children]
+trove
 
 # Heat
 [heat-api:children]
