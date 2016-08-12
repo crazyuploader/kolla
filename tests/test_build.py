@@ -69,6 +69,7 @@ class BuildTest(object):
 class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
     excluded_images = ["kuryr",
                        "senlin-base",
+                       "vmtp",
                        "watcher-base"]
 
     def setUp(self):
@@ -88,7 +89,8 @@ class BuildTestCentosSource(BuildTest, base.BaseTestCase):
 
 
 class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
-    excluded_images = ["zaqar"]
+    excluded_images = ["vmtp",
+                       "zaqar"]
 
     def setUp(self):
         super(BuildTestUbuntuBinary, self).setUp()
@@ -108,6 +110,7 @@ class BuildTestUbuntuSource(BuildTest, base.BaseTestCase):
 class BuildTestOracleLinuxBinary(BuildTest, base.BaseTestCase):
     excluded_images = ["kuryr",
                        "senlin-base",
+                       "vmtp",
                        "watcher-base"]
 
     def setUp(self):
