@@ -3,6 +3,7 @@
 set -o xtrace
 set -o errexit
 
+
 function add_key {
     local counter=0
 
