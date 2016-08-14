@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ac371cc_731a4a19",
+        "filename": "docker/aodh/aodh-api/extend_start.sh",
+        "patchSetId": 16
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-14T05:36:23Z",
+      "side": 1,
+      "message": "The code that you removed from the aodh-base/extended_start.sh should be here. I can see that you deleted it from aodh-base but did not move it to here.\n\nif [[ \"${KOLLA_BASE_DISTRO}\" \u003d~ debian|ubuntu ]]; then\n    # Loading Apache2 ENV variables\n    source /etc/apache2/envvars\n    rm -rf /var/run/apache2/*\n    APACHE_DIR\u003d\"apache2\"\nelse\n    rm -rf /var/run/httpd/* /run/httpd/* /tmp/httpd*\n    APACHE_DIR\u003d\"httpd\"\nfi",
+      "revId": "308abfc83b4cfea659717d8b30dfca00ad4f66b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
