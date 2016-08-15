@@ -15,6 +15,7 @@ import itertools
 from oslo_config import cfg
 from oslo_config import types
 
+from kolla._i18n import _
 from kolla.version import version_info as version
 
 
@@ -38,129 +39,127 @@ _PROFILE_OPTS = [
                          'heka', 'keepalived', 'kibana', 'kolla-toolbox',
                          'mariadb', 'memcached', 'mongodb', 'openvswitch',
                          'rabbitmq', 'tgtd'],
-                help='Infra images'),
+                help=_('Infra images')),
     cfg.ListOpt('main',
                 default=['cinder', 'ceilometer', 'glance', 'heat',
                          'horizon', 'iscsi', 'keystone', 'neutron', 'nova',
                          'swift'],
-                help='Main images'),
+                help=_('Main images')),
     cfg.ListOpt('aux',
                 default=['aodh', 'congress', 'designate', 'gnocchi',
                          'influxdb', 'ironic', 'kuryr', 'magnum', 'manila',
                          'mistral', 'murano', 'rally', 'sahara', 'senlin',
                          'telegraf', 'trove', 'zaqar'],
-                help='Aux Images'),
+                help=_('Aux Images')),
     cfg.ListOpt('default',
                 default=['cron', 'kolla-toolbox', 'glance', 'haproxy',
                          'heat', 'horizon', 'keepalived', 'keystone',
                          'memcached', 'mariadb', 'neutron', 'nova',
                          'openvswitch', 'rabbitmq', 'heka'],
-                help='Default images'),
+                help=_('Default images')),
     cfg.ListOpt('gate',
                 default=['cron', 'glance', 'haproxy', 'keepalived', 'keystone',
                          'kolla-toolbox', 'mariadb', 'memcached', 'neutron',
                          'nova', 'openvswitch', 'rabbitmq', 'heka'],
-                help='Gate images')
+                help=_('Gate images'))
 ]
 
 _CLI_OPTS = [
     cfg.StrOpt('base', short='b', default='centos',
                choices=BASE_OS_DISTRO,
                deprecated_group='kolla-build',
-               help='The distro type of the base image'),
+               help=_('The distro type of the base image')),
     cfg.StrOpt('base-tag', default='latest',
                deprecated_group='kolla-build',
-               help='The base distro image tag'),
+               help=_('The base distro image tag')),
     cfg.StrOpt('base-image', default=None,
-               help='The base image name. Default is the same with base'),
+               help=_('The base image name. Default is the same with base')),
     cfg.BoolOpt('debug', short='d', default=False,
                 deprecated_group='kolla-build',
-                help='Turn on debugging log level'),
+                help=_('Turn on debugging log level')),
     cfg.DictOpt('build-args',
-                help='Set docker build time variables'),
+                help=_('Set docker build time variables')),
     cfg.StrOpt('include-header', short='i',
                deprecated_group='kolla-build',
-               help=('Path to custom file to be added at '
-                     'beginning of base Dockerfile')),
+               help=_('Path to custom file to be added at '
+                      'beginning of base Dockerfile')),
     cfg.StrOpt('include-footer', short='I',
                deprecated_group='kolla-build',
-               help=('Path to custom file to be added at '
-                     'end of Dockerfiles for final images')),
+               help=_('Path to custom file to be added at '
+                      'end of Dockerfiles for final images')),
     cfg.BoolOpt('keep', default=False,
                 deprecated_group='kolla-build',
-                help='Keep failed intermediate containers'),
+                help=_('Keep failed intermediate containers')),
     cfg.BoolOpt('list-dependencies', short='l',
-                help='Show image dependencies (filtering supported)'),
+                help=_('Show image dependencies (filtering supported)')),
     cfg.BoolOpt('list-images',
-                help='Show all available images'),
+                help=_('Show all available images')),
     cfg.StrOpt('namespace', short='n', default='kolla',
                deprecated_group='kolla-build',
-               help='The Docker namespace name'),
+               help=_('The Docker namespace name')),
     cfg.BoolOpt('cache', default=True,
-                help='Use the Docker cache when building',
-                ),
+                help=_('Use the Docker cache when building')),
     cfg.BoolOpt('no-cache', default=False,
-                help='Do not use the Docker cache when building',
+                help=_('Do not use the Docker cache when building'),
                 deprecated_for_removal=True),
     cfg.MultiOpt('profile', types.String(), short='p',
                  deprecated_group='kolla-build',
-                 help=('Build a pre-defined set of images, see [profiles]'
-                       ' section in config. The default profiles are:'
-                       ' {}'.format(', '.join(
-                           [opt.name for opt in _PROFILE_OPTS])
-                       ))),
+                 help=_('Build a pre-defined set of images, see [profiles]'
+                        ' section in config. The default profiles are:%s'
+                        ) % ' {}'.format(', '.join(
+                            [opt.name for opt in _PROFILE_OPTS]))),
     cfg.BoolOpt('push', default=False,
                 deprecated_group='kolla-build',
-                help='Push images after building'),
+                help=_('Push images after building')),
     cfg.IntOpt('push-threads', default=1, min=1,
                deprecated_group='kolla-build',
-               help=('The number of threads to user while pushing'
-                     ' Images. Note: Docker can not handle threading'
-                     ' push properly.')),
+               help=_('The number of threads to user while pushing'
+                      ' Images. Note: Docker can not handle threading'
+                      ' push properly.')),
     cfg.IntOpt('retries', short='r', default=3, min=0,
                deprecated_group='kolla-build',
-               help='The number of times to retry while building'),
+               help=_('The number of times to retry while building')),
     cfg.MultiOpt('regex', types.String(), positional=True,
-                 help=('Build only images matching regex and its'
-                       ' dependencies')),
+                 help=_('Build only images matching regex and its'
+                        ' dependencies')),
     cfg.StrOpt('registry', deprecated_group='kolla-build',
-               help=('The docker registry host. The default registry host'
-                     ' is Docker Hub')),
+               help=_('The docker registry host. The default registry host'
+                      ' is Docker Hub')),
     cfg.StrOpt('save-dependency',
-               help=('Path to the file to store the docker image'
-                     ' dependency in Graphviz dot format')),
+               help=_('Path to the file to store the docker image'
+                      ' dependency in Graphviz dot format')),
     cfg.StrOpt('type', short='t', default='binary',
                choices=INSTALL_TYPE_CHOICES,
                dest='install_type',
-               help=('The method of the OpenStack install')),
+               help=_('The method of the OpenStack install')),
     cfg.IntOpt('threads', short='T', default=8, min=1,
                deprecated_group='kolla-build',
-               help=('The number of threads to use while building.'
-                     ' (Note: setting to one will allow real time'
-                     ' logging.)')),
+               help=_('The number of threads to use while building.'
+                      ' (Note: setting to one will allow real time'
+                      ' logging.)')),
     cfg.StrOpt('tag', default=version.cached_version_string(),
                deprecated_group='kolla-build',
-               help='The Docker tag'),
+               help=_('The Docker tag')),
     cfg.BoolOpt('template-only', default=False,
                 deprecated_group='kolla-build',
-                help=("Don't build images. Generate Dockerfile only")),
+                help=_("Don't build images. Generate Dockerfile only")),
     cfg.IntOpt('timeout', default=120,
-               help='Time in seconds after which any operation times out'),
+               help=_('Time in seconds after which any operation times out')),
     cfg.StrOpt('template-override',
-               help='Path to template override file'),
-    cfg.StrOpt('logs-dir', help='Path to logs directory'),
+               help=_('Path to template override file')),
+    cfg.StrOpt('logs-dir', help=_('Path to logs directory')),
 ]
 
 _BASE_OPTS = [
     cfg.StrOpt('maintainer', deprecated_group='kolla-build',
                default='Kolla Project (https://launchpad.net/kolla)',
-               help='The MAINTAINER field'),
+               help=_('The MAINTAINER field')),
     cfg.ListOpt('rpm_setup_config', default=[DELOREAN, DELOREAN_DEPS],
                 deprecated_group='kolla-build',
-                help=('Comma separated list of .rpm or .repo file(s) '
-                      'or URL(s) to install before building containers')),
-    cfg.StrOpt('apt_sources_list', help=('Path to custom sources.list')),
-    cfg.StrOpt('apt_preferences', help=('Path to custom apt/preferences'))
+                help=_('Comma separated list of .rpm or .repo file(s) '
+                       'or URL(s) to install before building containers')),
+    cfg.StrOpt('apt_sources_list', help=_('Path to custom sources.list')),
+    cfg.StrOpt('apt_preferences', help=_('Path to custom apt/preferences'))
 ]
 
 
@@ -295,12 +294,12 @@ SOURCES = {
 def get_source_opts(type_=None, location=None, reference=None):
     return [cfg.StrOpt('type', choices=['local', 'git', 'url'],
                        default=type_,
-                       help='Source location type'),
+                       help=_('Source location type')),
             cfg.StrOpt('location', default=location,
-                       help='The location for source install'),
+                       help=_('The location for source install')),
             cfg.StrOpt('reference', default=reference,
-                       help=('Git reference to pull, commit sha, tag '
-                             'or branch name'))]
+                       help=_('Git reference to pull, commit sha, tag '
+                              'or branch name'))]
 
 
 def gen_all_source_opts():
