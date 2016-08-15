@@ -35,6 +35,8 @@ import xml.etree.ElementTree as etree
 
 import libvirt
 
+from kolla.common.i18n import _
+
 
 class NoPrivateDHCPInterfaceException(Exception):
     pass
@@ -117,7 +119,7 @@ def get_dnsmasq_dhcp_lease(conn, vm_name):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('vm_name', help='Name of the virtual machine')
+    parser.add_argument('vm_name', help=_('Name of the virtual machine'))
 
     args = parser.parse_args()
     vm_name = args.vm_name
