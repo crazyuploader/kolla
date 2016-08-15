@@ -19,6 +19,7 @@ This script is a simple wrapper used to create and rebalance Swift ring files.
 """
 
 import argparse
+from oslo_i18n import _
 import subprocess  # nosec
 import sys
 
@@ -27,28 +28,28 @@ def setup_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("-f", "--ring-file",
                         required=True,
-                        help="Path to ring file")
+                        help=_("Path to ring file"))
     parser.add_argument("-p", "--part-power",
                         required=True,
-                        help="Part power")
+                        help=_("Part power"))
     parser.add_argument("-r", "--num-replicas",
                         required=True,
-                        help="Number of replicas")
+                        help=_("Number of replicas"))
     parser.add_argument("-m", "--min-part-hours",
                         required=True,
-                        help="Min part hours")
+                        help=_("Min part hours"))
     parser.add_argument("-H", "--hosts",
                         required=True,
-                        help="Hosts in the ring, comma delimited")
+                        help=_("Hosts in the ring, comma delimited"))
     parser.add_argument("-w", "--weights",
                         required=True,
-                        help="Weight of each host, comma delimited")
+                        help=_("Weight of each host, comma delimited"))
     parser.add_argument("-d", "--devices",
                         required=True,
-                        help="Device on each host, comma delimited")
+                        help=_("Device on each host, comma delimited"))
     parser.add_argument("-z", "--zones",
                         required=True,
-                        help="Zone of each host, comma delimited")
+                        help=_("Zone of each host, comma delimited"))
     return parser.parse_args()
 
 

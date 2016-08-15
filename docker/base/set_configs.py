@@ -17,6 +17,7 @@ import glob
 import json
 import logging
 import os
+from oslo_i18n import _
 import pwd
 import shutil
 import sys
@@ -251,7 +252,7 @@ def main():
     parser.add_argument('--check',
                         action='store_true',
                         required=False,
-                        help='Check whether the configs changed')
+                        help=_('Check whether the configs changed'))
     conf = parser.parse_args()
 
     if conf.check:
