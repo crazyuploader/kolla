@@ -22,6 +22,9 @@ import testtools
 
 sys.path.append(
     os.path.abspath(os.path.join(os.path.dirname(__file__), '../tools')))
+from kolla._i18n import _LC
+from kolla._i18n import _LI
+from kolla._i18n import _LW
 from kolla.image import build
 
 LOG = logging.getLogger(__name__)
@@ -40,7 +43,7 @@ class BuildTest(object):
                           'Skip the docker build test')
     def runTest(self):
         with patch.object(sys, 'argv', self.build_args):
-            LOG.info("Running with args %s", self.build_args)
+            LOG.info(_LI("Running with args %s"), self.build_args)
             bad_results, good_results, unmatched_results = build.run_build()
 
         failures = 0
@@ -49,17 +52,19 @@ class BuildTest(object):
                 if result is 'error':
                     continue
                 failures = failures + 1
-                LOG.warning(">>> Expected image '%s' to fail, please update"
-                            " the excluded_images in source file above if the"
-                            " image build has been fixed.", image)
+                LOG.warning(_LW(">>> Expected image '%s' to fail, please "
+                                "update the excluded_images in source file "
+                                "above if the image build has been fixed."),
+                            image)
             else:
                 if result is not 'error':
                     continue
                 failures = failures + 1
-                LOG.critical(">>> Expected image '%s' to succeed!", image)
+                LOG.critical(_LC(">>> Expected image '%s' to succeed!"),
+                             image)
 
         for image in unmatched_results.keys():
-            LOG.warning(">>> Image '%s' was not matched", image)
+            LOG.warning(_LW(">>> Image '%s' was not matched"), image)
 
         self.assertEqual(failures, 0, "%d failure(s) occurred" % failures)
 
