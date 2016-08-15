@@ -24,6 +24,8 @@ import json
 import os
 import sys
 
+from kolla._i18n import _
+
 TOKEN_PATH = '/etc/keystone/fernet-keys'
 
 
@@ -64,13 +66,13 @@ def main():
     parser = argparse.ArgumentParser(description='''Checks to see if a fernet
         token no older than a desired time.''')
     parser.add_argument('-t', '--time',
-                        help='Time in seconds for a token rotation',
+                        help=_('Time in seconds for a token rotation'),
                         required=True)
     parser.add_argument('-f', '--filename',
-                        help='Filename of token to check',
+                        help=_('Filename of token to check'),
                         default='0')
     parser.add_argument('-n', '--number',
-                        help='Number of tokens that should exist',
+                        help=_('Number of tokens that should exist'),
                         required=True)
     args = parser.parse_args()
 

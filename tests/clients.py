@@ -12,6 +12,8 @@
 
 
 from keystoneclient.v2_0 import client as ksclient
+from kolla._i18n import _LI
+from kolla._i18n import _LW
 import logging
 
 logging.basicConfig(level=logging.WARNING)
@@ -37,7 +39,7 @@ class OpenStackClients(object):
             return connected_client
 
         except StopIteration:
-            LOG.warning("Requested client %s not found", name)
+            LOG.warning(_LW("Requested client %s not found"), name)
             raise
 
     def create(self):
@@ -64,6 +66,6 @@ if __name__ == '__main__':
     # TODO(Jeff Peeler): mox this
     client_mgr = OpenStackClients()
     ks = client_mgr.get_client('KeystoneClient')
-    LOG.info(ks)
+    LOG.info(_LI('%s'), ks)
     ks2 = client_mgr.get_client('KeystoneClient')
-    LOG.info(ks2)
+    LOG.info(_LI('%s'), ks2)
