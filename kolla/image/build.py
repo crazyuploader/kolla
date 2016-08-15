@@ -38,6 +38,8 @@ from oslo_config import cfg
 from requests import exceptions as requests_exc
 import six
 
+from kolla._i18n import _LE
+from kolla._i18n import _LI
 
 PROJECT_ROOT = os.path.abspath(os.path.join(
     os.path.dirname(os.path.realpath(__file__)), '../..'))
@@ -463,23 +465,24 @@ class WorkerThread(threading.Thread):
                     if self.should_stop:
                         break
                     if attempt > 0:
-                        LOG.info("Attempting to run task %s for the %s time",
-                                 task.name, attempt + 1)
+                        LOG.info(_LI("Attempting to run task %(name)s for the"
+                                 " %(attempt)s time"),
+                                 {'name': task.name, 'attempt': attempt + 1})
                     else:
-                        LOG.info("Attempting to run task %s for the first"
-                                 " time", task.name)
+                        LOG.info(_LI("Attempting to run task %s for the"
+                                 " first time"), task.name)
                     try:
                         task.run()
                         if task.success:
                             break
                     except Exception:
-                        LOG.exception('Unhandled error when running %s',
+                        LOG.exception(_LE('Unhandled error when running %s'),
                                       task.name)
                     # try again...
                     task.reset()
                 if task.success and not self.should_stop:
                     for next_task in task.followups:
-                        LOG.info('Added next task %s to queue',
+                        LOG.info(_LI('Added next task %s to queue'),
                                  next_task.name)
                         self.queue.put(next_task)
             finally:
@@ -552,7 +555,8 @@ class KollaWorker(object):
             #                 this is the correct path
             # TODO(SamYaple): Improve this to make this safer
             if os.path.exists(os.path.join(image_path, 'base')):
-                LOG.info('Found the docker image folder at %s', image_path)
+                LOG.info(_LI('Found the docker image folder at %s'),
+                         image_path)
                 return image_path
         else:
             raise KollaDirNotFoundException('Image dir can not be found')
@@ -609,7 +613,7 @@ class KollaWorker(object):
         self.working_dir = os.path.join(self.temp_dir, 'docker')
         shutil.copytree(self.images_dir, self.working_dir)
         self.copy_apt_files()
-        LOG.debug('Created working dir: %s', self.working_dir)
+        LOG.debug(_LI('Created working dir: %s'), self.working_dir)
 
     def set_time(self):
         for root, dirs, files in os.walk(self.working_dir):
@@ -617,7 +621,8 @@ class KollaWorker(object):
                 os.utime(os.path.join(root, file_), (0, 0))
             for dir_ in dirs:
                 os.utime(os.path.join(root, dir_), (0, 0))
-        LOG.debug('Set atime and mtime to 0 for all content in working dir')
+        LOG.debug(_LI('Set atime and mtime to 0 for all content'
+                  ' in working dir'))
 
     def _get_filters(self):
         filters = {
@@ -692,9 +697,9 @@ class KollaWorker(object):
         for root, dirs, names in os.walk(path):
             if filename in names:
                 self.docker_build_paths.append(root)
-                LOG.debug('Found %s', root.split(self.working_dir)[1])
+                LOG.debug(_LI('Found %s'), root.split(self.working_dir)[1])
 
-        LOG.debug('Found %d Dockerfiles', len(self.docker_build_paths))
+        LOG.debug(_LI('Found %d Dockerfiles'), len(self.docker_build_paths))
 
     def cleanup(self):
         """Remove temp files"""
@@ -729,7 +734,7 @@ class KollaWorker(object):
                            image.parent.status != STATUS_MATCHED):
                         image = image.parent
                         image.status = STATUS_MATCHED
-                        LOG.debug('Image %s matched regex', image.name)
+                        LOG.debug(_LI('Image %s matched regex'), image.name)
                 else:
                     image.status = STATUS_UNMATCHED
         else:
@@ -742,30 +747,31 @@ class KollaWorker(object):
         # help us debug and it will be extra helpful in the gate.
         for image in self.images:
             if image.status in STATUS_ERRORS:
-                LOG.debug("Image %s failed", image.name)
+                LOG.debug(_LI("Image %s failed"), image.name)
 
         self.get_image_statuses()
 
         if self.image_statuses_good:
-            LOG.info("=========================")
-            LOG.info("Successfully built images")
-            LOG.info("=========================")
+            LOG.info(_LI("========================="))
+            LOG.info(_LI("Successfully built images"))
+            LOG.info(_LI("========================="))
             for name in self.image_statuses_good.keys():
-                LOG.info(name)
+                LOG.info(_LI('%s'), name)
 
         if self.image_statuses_bad:
-            LOG.info("===========================")
-            LOG.info("Images that failed to build")
-            LOG.info("===========================")
+            LOG.info(_LI("==========================="))
+            LOG.info(_LI("Images that failed to build"))
+            LOG.info(_LI("==========================="))
             for name, status in self.image_statuses_bad.items():
-                LOG.error('%s Failed with status: %s', name, status)
+                LOG.error(_LE('%(name)s Failed with status: %(status)s'),
+                          {'name': name, 'status': status})
 
         if self.image_statuses_unmatched:
-            LOG.debug("=====================================")
-            LOG.debug("Images not matched for build by regex")
-            LOG.debug("=====================================")
+            LOG.debug(_LI("====================================="))
+            LOG.debug(_LI("Images not matched for build by regex"))
+            LOG.debug(_LI("====================================="))
             for name in self.image_statuses_unmatched.keys():
-                LOG.debug(name)
+                LOG.debug(_LI('%s'), name)
 
     def get_image_statuses(self):
         if any([self.image_statuses_bad,
@@ -791,7 +797,7 @@ class KollaWorker(object):
             # NOTE(jeffrey4l): source is not needed when the type is None
             if self.conf._get('type', self.conf._get_group(section)) is None:
                 if image.parent_name is None:
-                    LOG.debug('No source location found in section %s',
+                    LOG.debug(_LI('No source location found in section %s'),
                               section)
             else:
                 installation['type'] = self.conf[section]['type']
@@ -909,7 +915,7 @@ class KollaWorker(object):
         for image in self.images:
             if image.parent is None:
                 queue.put(BuildTask(self.conf, image, push_queue))
-                LOG.info('Added image %s to queue', image.name)
+                LOG.info(_LI('Added image %s to queue'), image.name)
 
         return queue
 
@@ -932,7 +938,7 @@ def run_build():
     kolla.create_dockerfiles()
 
     if conf.template_only:
-        LOG.info('Dockerfiles are generated in %s', kolla.working_dir)
+        LOG.info(_LI('Dockerfiles are generated in %s'), kolla.working_dir)
         return
 
     # We set the atime and mtime to 0 epoch to preserve allow the Docker cache
@@ -943,7 +949,7 @@ def run_build():
         kolla.build_image_list()
         kolla.find_parents()
         kolla.save_dependency(conf.save_dependency)
-        LOG.info('Docker images dependency are saved in %s',
+        LOG.info(_LI('Docker images dependency are saved in %s'),
                  conf.save_dependency)
         return
     if conf.list_images:
