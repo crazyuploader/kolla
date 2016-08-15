@@ -30,6 +30,8 @@ PROJECT_ROOT = os.path.abspath(os.path.join(
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
+from kolla.common.i18n import _
+
 
 def generate_RSA(bits=4096):
     new_key = RSA.generate(bits, os.urandom)
@@ -43,7 +45,7 @@ def main():
     parser.add_argument(
         '-p', '--passwords', type=str,
         default=os.path.abspath('/etc/kolla/passwords.yml'),
-        help=('Path to the passwords yml file'))
+        help=_('Path to the passwords yml file'))
 
     args = parser.parse_args()
     passwords_file = os.path.expanduser(args.passwords)

@@ -21,6 +21,8 @@ import pwd
 import shutil
 import sys
 
+from kolla.common.i18n import _
+
 
 # TODO(rhallisey): add docstring.
 logging.basicConfig()
@@ -251,7 +253,7 @@ def main():
     parser.add_argument('--check',
                         action='store_true',
                         required=False,
-                        help='Check whether the configs changed')
+                        help=_('Check whether the configs changed'))
     conf = parser.parse_args()
 
     if conf.check:
