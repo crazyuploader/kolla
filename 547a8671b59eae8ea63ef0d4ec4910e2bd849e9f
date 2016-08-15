@@ -94,6 +94,30 @@
       "revId": "547a8671b59eae8ea63ef0d4ec4910e2bd849e9f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ac371cc_0c3f3fd7",
+        "filename": "docker/keystone/keystone-fernet/extend_start.sh",
+        "patchSetId": 17
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-15T22:39:45Z",
+      "side": 1,
+      "message": "This is run whenever the container starts. It is a handler for failed nodes/nodes joining/rejoining a pre-existing cluster to ensure they are in sync with the existing fernet keys when starting. \n\nThis container only starts with the fernet-node-sync in place (https://review.openstack.org/#/c/349366/44/ansible/roles/keystone/templates/keystone-fernet.json.j2) so it will be there on start and runs after the configs have been copied in place in the container.\n\nAnsible does not run this script, the cron in the keystone-fernet container handles all the fernet rotation logic. The only task that Ansible runs is an initialisation command (keystone_boostrap.sh) to ensure fernet is setup correctly however that task cannot run like the normal bootstrap of other applications as it relies of a functioning keystone to work. So the boostrap is a bit misleading in that it cannot initialise fernet unless everything is operational.\n\nI did miss mounting the config folder for keystone-fernet in the accompanying pull request but I have fixed that as per your comments.",
+      "parentUuid": "3ac371cc_b13c9e30",
+      "range": {
+        "startLine": 3,
+        "startChar": 21,
+        "endLine": 3,
+        "endChar": 40
+      },
+      "revId": "547a8671b59eae8ea63ef0d4ec4910e2bd849e9f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
