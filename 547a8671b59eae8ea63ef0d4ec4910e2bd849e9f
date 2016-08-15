@@ -70,6 +70,30 @@
       "revId": "547a8671b59eae8ea63ef0d4ec4910e2bd849e9f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ac371cc_b13c9e30",
+        "filename": "docker/keystone/keystone-fernet/extend_start.sh",
+        "patchSetId": 17
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 10419
+      },
+      "writtenOn": "2016-08-15T14:11:00Z",
+      "side": 1,
+      "message": "Ok, I see what your doing here.  The extend_start.sh will be executed when the container first runs.  This script, fernet-node-sync.sh, never exists in the container so it will never get executed.\n\nIs the container suppose to execute this first via extend_start or should this be executed with ansible?",
+      "parentUuid": "7ac969e8_ac874711",
+      "range": {
+        "startLine": 3,
+        "startChar": 21,
+        "endLine": 3,
+        "endChar": 40
+      },
+      "revId": "547a8671b59eae8ea63ef0d4ec4910e2bd849e9f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
