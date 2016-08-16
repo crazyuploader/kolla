@@ -15,21 +15,29 @@
         when: enable_elasticsearch | bool }
 
 - hosts:
+    - ceilometer-api
+    - ceph-rgw
     - cinder-api
+    - elasticsearch
     - glance-api
     - haproxy
-    - keystone
-    - mariadb
+    - heat-api
+    - horizon
+    - ironic-api
     - iscsid
-    - tgtd
+    - keystone
+    - kibana
+    - magnum-api
+    - mariadb
+    - mongodb
     - multipathd
     - murano-api
     - neutron-server
     - nova-api
     - rabbitmq
     - swift-proxy-server
-    - heat-api
-    - murano-api
+    - tgtd
+    - watcher-api
   roles:
     - { role: haproxy,
         tags: haproxy,
