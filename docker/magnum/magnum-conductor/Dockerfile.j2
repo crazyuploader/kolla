@@ -10,7 +10,7 @@ MAINTAINER {{ maintainer }}
          ] %}
 
     {% elif base_distro in ['ubuntu'] %}
-        {% set magnum_conductor_packages = ['magnum-conductor'] %}
+        {% set magnum_conductor_packages = ['magnum-conductor', 'tar'] %}
     {% endif %}
 RUN {{ macros.install_packages(magnum_conductor_packages | customizable("packages")) }}
 
