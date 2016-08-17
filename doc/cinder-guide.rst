@@ -93,11 +93,17 @@ As of Newton-1 milestone, Kolla supports LVM2 as cinder backend. It is
 accomplished by introducing two new containers ``tgtd`` and ``iscsid``.
 tgtd container serves as a bridge between cinder-volume process and a server
 hosting Logical Volume Groups (LVG). ``iscsid`` container serves as a bridge
-between nova-compute process and the server hosting LVG.
+between nova-compute process and the server hosting LVG. To run iSCSI daemons
+one needs to set the following parameter in ``globals.yml``. ::
+
+    enable_iscsid: "yes"
+
+This parameter allows to configure all backends that use iSCSI protocol, e.g.
+to connect to various external storage systems.
 
 In order to use Cinder's LVM backend, a LVG named ``cinder-volumes`` should
-exist on the server and following parameter must be specified in
-``globals.yml``. ::
+exist on the server and following parameter must be specified additionally to
+``enable_iscsid`` in ``globals.yml``. ::
 
     enable_cinder_backend_lvm: "yes"
 
