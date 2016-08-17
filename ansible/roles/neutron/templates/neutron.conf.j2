@@ -42,6 +42,9 @@ dhcp_agents_per_network = {{ dhcp_agents_per_network }}
 l3_ha = true
 max_l3_agents_per_router = {{ max_l3_agents_per_router }}
 min_l3_agents_per_router = {{ min_l3_agents_per_router }}
+
+{% if enable_neutron_dvr | bool %}
+router_distributed = True
 {% endif %}
 
 {% if enable_neutron_lbaas | bool %}
