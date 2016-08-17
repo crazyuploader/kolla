@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3ac371cc_7de61bb1",
+        "filename": "ansible/roles/influxdb/tasks/config.yml",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 16482
+      },
+      "writtenOn": "2016-08-17T00:53:27Z",
+      "side": 1,
+      "message": "You could refactor it to look like so. This will allow for potentially adding other items to the \"with_items\" list.\n- name: Copying over config.json files\n  template:\n    src: \"{{ item  }}.json.j2\"\n    dest: \"{{ node_config_directory }}/{{ item  }}/config.json\"\n  with_items:\n    - influxdb",
+      "revId": "c87bd13bf8c198da26fd4d7d3c44b2542f203c43",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ac371cc_fd75ebf9",
         "filename": "ansible/roles/influxdb/tasks/config.yml",
         "patchSetId": 14
