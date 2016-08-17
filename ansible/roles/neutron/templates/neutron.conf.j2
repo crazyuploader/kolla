@@ -44,6 +44,10 @@ max_l3_agents_per_router = {{ max_l3_agents_per_router }}
 min_l3_agents_per_router = {{ min_l3_agents_per_router }}
 {% endif %}
 
+{% if enable_neutron_dvr | bool %}
+router_distributed = True
+{% endif %}
+
 {% if enable_neutron_lbaas | bool %}
 [service_providers]
 service_provider = LOADBALANCERV2:Haproxy:neutron_lbaas.drivers.haproxy.plugin_driver.HaproxyOnHostPluginDriver:default
