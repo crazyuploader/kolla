@@ -49,9 +49,27 @@ and OverlayFS. In order to update kernel in Ubuntu 14.04 LTS to 4.2, run:
 
     apt-get install linux-image-generic-lts-wily
 
+.. note:: Operators performing an evaluation or deployment should use a
+  stable branch.  Operators performing development or developers should use
+  master.
+
 .. note:: Install is *very* sensitive about version of components. Please
   review carefully because default Operating System repos are likely out of
   date.
+
+Dependencies for the stable branch are:
+
+=====================   ===========  ===========  =========================
+Component               Min Version  Max Version  Comment
+=====================   ===========  ===========  =========================
+Ansible                 1.9.4        2.0.0        On deployment host
+Docker                  1.10.0       none         On target nodes
+Docker Python           1.6.0        none         On target nodes
+Python Jinja2           2.7.2        none         On deployment host
+=====================   ===========  ===========  =========================
+
+
+Dependencies for the master branch are:
 
 =====================   ===========  ===========  =========================
 Component               Min Version  Max Version  Comment
@@ -235,9 +253,36 @@ requirements it can be installed by:
 
     apt-get install ansible
 
+..note:: If Kolla is pip installed then Kolla reads its Kolla runtime content
+    from the installed location. If Kolla is operated from a git repository,
+    the git repositories content will not be used. To use the git repository 
+    content Kolla must be pip uninstalled.
 
-Install Kolla
--------------
+ 
+Install Kolla for evaluation or deployment
+------------------------------------------
+
+To clone the Kolla repo:
+
+::
+
+    pip install kolla==2.0.2
+
+Kolla holds configurations files in ``etc/kolla``. Copy the configuration files
+to ``/etc``:
+
+::
+
+    cd kolla
+    cp -r etc/kolla /etc/
+
+
+..note:: This does not actually install Kolla.  Many commands in this documentation are named
+    differently in the tools directory.  
+
+
+Install Kolla for development
+-----------------------------
 
 To clone the Kolla repo:
 
@@ -249,7 +294,8 @@ To install Kolla tools and Python dependencies use:
 
 ::
 
-    pip install kolla/
+    pip install -r kolla/requirements.txt kolla/test-requirements.txt
+
 
 Kolla holds configurations files in ``etc/kolla``. Copy the configuration files
 to ``/etc``:
