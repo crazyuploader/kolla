@@ -20,6 +20,9 @@ RUN apt-get -y install --no-install-recommends \
     {% endif %}
 {% endif %}
 
+COPY start_neutron_ovs_agent.sh /usr/local/bin/start-neutron-ovs-agent
+RUN chmod 755 /usr/local/bin/start-neutron-ovs-agent
+
 {{ include_footer }}
 
 USER neutron

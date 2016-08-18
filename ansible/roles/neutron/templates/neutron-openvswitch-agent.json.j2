@@ -1,5 +1,5 @@
 {
-    "command": "neutron-openvswitch-agent --config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugins/ml2/ml2_conf.ini",
+    "command": "start-neutron-ovs-agent {% if orchestration_engine == 'KUBERNETES' %} kubernetes {% endif %}",
     "config_files": [
         {
             "source": "{{ container_config_directory }}/neutron.conf",
