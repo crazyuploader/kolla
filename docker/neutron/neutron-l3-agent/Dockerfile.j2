@@ -27,4 +27,6 @@ RUN apt-get -y install --no-install-recommends \
 
 {{ include_footer }}
 
+{% if orchestration_engine == 'ANSIBLE' %}
 USER neutron
+{% endif %}
