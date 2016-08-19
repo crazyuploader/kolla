@@ -34,6 +34,24 @@
       "revId": "14ae73a2e910cea8a076ef5eaffe91d70fbdf59b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ac371cc_8a7dfdb3",
+        "filename": "kolla/cmd/genpwd.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 979
+      },
+      "writtenOn": "2016-08-19T00:17:21Z",
+      "side": 1,
+      "message": "It is the _minimum_ that both the OSSP and US NIST recommends (see SP 800-131A), but does currently consider it safe until at least 2030.  For GPG Debian recommends 4096, but at least Ubuntu and CentOS/RH 7 does default to 2048 with ssh-keygen.\n\nThe OSSP via bandit raises this as Medium issue, rather than a High issue (that 1024 would have)\n\nWho recommends 2048?  I timed the creation locally, and we are talking 0.5s vs 0.005s.. which doesn\u0027t seem like a noticeable difference.\n\nWhy not just jump to 4096 and make this issue go away?",
+      "parentUuid": "3ac371cc_5f15f0e2",
+      "revId": "14ae73a2e910cea8a076ef5eaffe91d70fbdf59b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
