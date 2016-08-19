@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ac06dbe_c43b6a9b",
+        "filename": "ansible/roles/iscsi/tasks/start.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-08-19T14:53:33Z",
+      "side": 1,
+      "message": "when using multi and condition, following is better.\n\nwhen:\n  - condition 1\n  - condition 2",
+      "revId": "3a32caf47e0ccf0fe2eadb365f48e1308dc19492",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ac06dbe_e43666b3",
+        "filename": "ansible/site.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-08-19T14:53:33Z",
+      "side": 1,
+      "message": "this seems not right.\n\nThe when condition should be:\n\nwhen:\n  - enabled_iscsid | bool\n  - enable_cinder_backend_lvm | bool",
+      "revId": "3a32caf47e0ccf0fe2eadb365f48e1308dc19492",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
