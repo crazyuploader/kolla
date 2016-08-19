@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ac371cc_d36b2984",
+        "filename": "docker/neutron/neutron-openvswitch-agent/start_neutron_ovs_agent.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-08-19T03:13:45Z",
+      "side": 1,
+      "message": "please use the specific condition. i.e.\n\nif [[ $orchestration \u003d\u003d kubernetes ]]; then",
+      "revId": "4dde6d12b58ee6463abbaaf3f8413bf809f3e694",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ac371cc_b3edcdf1",
+        "filename": "docker/neutron/neutron-openvswitch-agent/start_neutron_ovs_agent.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-08-19T03:13:45Z",
+      "side": 1,
+      "message": "no idea how the kolla-kube generate the config files. isn\u0027t it can generate the config differently on each node/PetSet? Or share the same configuration file in all nodes?\n\nbeside, there are more work to do. the neutron-server and neutron-dhcp-agent also need change the ovsdb_connection and local_ip, because that need connect with ovs, too.",
+      "revId": "4dde6d12b58ee6463abbaaf3f8413bf809f3e694",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ac371cc_f392a54a",
+        "filename": "docker/openvswitch/openvswitch-db-server/start_ovsdb_server.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-08-19T03:13:45Z",
+      "side": 1,
+      "message": "even though this is not related, but could we use the coincident test for which orchestration we are in. \n\nlike:\n\nif [[ $orchestration \u003d\u003d \u0027kubernets\u0027 ]]; then\n\nelif [[ $orchestration \u003d\u003d \u0027ansible\u0027 ]]; then\n\nelse\n\nexit 1\n\nfi",
+      "revId": "4dde6d12b58ee6463abbaaf3f8413bf809f3e694",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
