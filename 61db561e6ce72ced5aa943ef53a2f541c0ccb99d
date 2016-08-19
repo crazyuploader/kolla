@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "3ac371cc_933ed127",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-08-19T03:18:34Z",
+      "side": 1,
+      "message": "Yes we can.\n\nBut \n\n1. there is no pip in base image. it is installed in the openstack-base\n2. the pip is installed in the source install only.\n3. different distro has different pip version when install through system package management\n\nAnd\n\n1. we install heka and rabbitmq from github directly, too.\n\nSo, do u still insist on doing this?\n\nthe alternatives seems the same, i choose the one(dumb-init) with most starts :)",
+      "revId": "61db561e6ce72ced5aa943ef53a2f541c0ccb99d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ac371cc_00d72924",
         "filename": "docker/base/start.sh",
         "patchSetId": 2
@@ -36,6 +53,23 @@
       "writtenOn": "2016-08-19T02:30:05Z",
       "side": 1,
       "message": "I was never really keen on having the python runtime run as PID1.  Can we find a C solution?\n\nThanks\n-steve",
+      "revId": "61db561e6ce72ced5aa943ef53a2f541c0ccb99d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ac371cc_733b5539",
+        "filename": "docker/base/start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-08-19T03:18:34Z",
+      "side": 1,
+      "message": "dumb-init is a C program. Even though it can be installed through pip\n\n[0] https://github.com/Yelp/dumb-init/blob/master/dumb-init.c",
       "revId": "61db561e6ce72ced5aa943ef53a2f541c0ccb99d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
