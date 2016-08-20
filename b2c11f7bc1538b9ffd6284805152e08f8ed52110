@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1ac06dbe_e809f932",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 167
+      },
+      "writtenOn": "2016-08-20T07:07:39Z",
+      "side": 1,
+      "message": "I would add enable_neutron_dvr here.",
+      "revId": "b2c11f7bc1538b9ffd6284805152e08f8ed52110",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ac06dbe_6dd51b42",
         "filename": "ansible/roles/neutron/templates/l3_agent.ini.j2",
         "patchSetId": 2
@@ -19,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "1ac06dbe_7304da14",
+        "filename": "ansible/roles/neutron/templates/ml2_conf.ini.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 167
+      },
+      "writtenOn": "2016-08-20T07:07:39Z",
+      "side": 1,
+      "message": "Line 55 \u0026 56 is a duplicate of 50 \u0026 51.",
+      "revId": "b2c11f7bc1538b9ffd6284805152e08f8ed52110",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ac371cc_98c01e52",
         "filename": "ansible/roles/neutron/templates/neutron.conf.j2",
         "patchSetId": 2
@@ -30,6 +64,30 @@
       "writtenOn": "2016-08-17T15:27:30Z",
       "side": 1,
       "message": "Paul, this will not work if we have non-l3-ha neutron. I would rather introduce two flags - for l3-ha and for dvr. Both can work independently. For l3-ha we need 2+ controllers, for dvr we need external nic on compute nodes",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "b2c11f7bc1538b9ffd6284805152e08f8ed52110",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ac06dbe_9326b6b8",
+        "filename": "ansible/roles/neutron/templates/neutron.conf.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 167
+      },
+      "writtenOn": "2016-08-20T07:07:39Z",
+      "side": 1,
+      "message": "Makes sense to me. I should be possible to use L3 HA without enabling DVR.",
+      "parentUuid": "3ac371cc_98c01e52",
       "range": {
         "startLine": 40,
         "startChar": 0,
