@@ -49,7 +49,7 @@ and OverlayFS. In order to update kernel in Ubuntu 14.04 LTS to 4.2, run:
 
     apt-get install linux-image-generic-lts-wily
 
-.. attention:: Operators performing an evaluation or deployment should use a
+.. WARNING:: Operators performing an evaluation or deployment should use a
   stable branch.  Operators performing development (or developers) should use
   master.
 
@@ -262,14 +262,15 @@ requirements it can be installed by:
 
     apt-get install ansible
 
-.. attention:: Kolla uses PBR in its implementation. PBR provides version 
-    information to Kolla about the package in use. This information is later 
-    used when building images to specify the Docker tag used in the image built.  
-    When installing the Kolla package via pip, PBR will always use the PBR version 
-    information. When obtaining a copy of the software via git, PBR will use the 
-    git version information, but **ONLY** if Kolla has not been pip installed via 
-    the pip package manager. This is why there is an operator workflow and a 
-    developer workflow.
+.. WARNING::
+   Kolla uses PBR in its implementation. PBR provides version information
+   to Kolla about the package in use. This information is later used when
+   building images to specify the Docker tag used in the image built.  When
+   installing the Kolla package via pip, PBR will always use the PBR version
+   information. When obtaining a copy of the software via git, PBR will use
+   the git version information, but **ONLY** if Kolla has not been pip
+   installed via the pip package manager. This is why there is an operator
+   workflow and a developer workflow.
 
 Installing Kolla for evaluation or deployment
 ---------------------------------------------
