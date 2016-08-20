@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "1ac06dbe_f1727d7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 979
+      },
+      "writtenOn": "2016-08-20T16:34:13Z",
+      "side": 1,
+      "message": "Please add SecurityImpact tag",
+      "revId": "14ae73a2e910cea8a076ef5eaffe91d70fbdf59b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ac371cc_9d95428a",
         "filename": "docker/rabbitmq/rabbitmq_get_gospel_node.py",
         "patchSetId": 5
@@ -36,6 +53,24 @@
       "writtenOn": "2016-08-19T01:54:29Z",
       "side": 1,
       "message": "I still think this is dangerous and deserves a special tag such as WARNING(pbourke)",
+      "revId": "14ae73a2e910cea8a076ef5eaffe91d70fbdf59b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ac06dbe_1153d9e2",
+        "filename": "docker/rabbitmq/rabbitmq_get_gospel_node.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 979
+      },
+      "writtenOn": "2016-08-20T16:34:13Z",
+      "side": 1,
+      "message": "I\u0027m not convinced this needs a WARNING.  We are not executing on a shell with any user controlled variables, so there is no need for the command to be sanitized.\n\nWe are executing RabbitMQ from the full path, without wildcarded paths, which reduces the risk.\n\nRabbitMQ is a reasonably trusted binary installed from a reliable source, so the risk of it abusing environment variables is low.",
+      "parentUuid": "3ac371cc_9d95428a",
       "revId": "14ae73a2e910cea8a076ef5eaffe91d70fbdf59b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
