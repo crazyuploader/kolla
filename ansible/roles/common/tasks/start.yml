@@ -31,6 +31,14 @@
       - "/run/:/run/"
       - "kolla_logs:/var/log/kolla/"
 
+- name: Testing python-mysqldb
+  command: docker exec kolla_toolbox python -c 'import MySQLdb;print(MySQLdb)'
+
+- name: Testing python-mysqldb
+  command: docker exec kolla_toolbox python -c 'import sys;print(sys.path)'
+
+- fail:
+
 - name: Starting cron container
   kolla_docker:
     action: "start_container"
