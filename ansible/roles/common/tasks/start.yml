@@ -31,6 +31,21 @@
       - "/run/:/run/"
       - "kolla_logs:/var/log/kolla/"
 
+- name: Testing python-mysqldb
+  command: docker exec kolla_toolbox python -c 'import sys;print(sys.path)'
+
+- shell: "docker exec kolla_toolbox ldd /usr/lib/python2.7/dist-packages/_mysql.so"
+
+- shell: "docker exec kolla_toolbox dpkg -l | grep -i mysql"
+- shell: "docker exec kolla_toolbox dpkg -l | grep -i mariadb"
+- shell: "docker exec kolla_toolbox dpkg -L libmariadbclient18"
+
+- name: Testing python-mysqldb
+  command: docker exec kolla_toolbox python -c 'import MySQLdb;print(MySQLdb)'
+
+
+- fail:
+
 - name: Starting cron container
   kolla_docker:
     action: "start_container"
