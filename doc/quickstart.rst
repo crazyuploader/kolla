@@ -116,9 +116,18 @@ the drop-in unit file as follows, reload and restart the docker service:
     MountFlags=shared
     EOF
 
+Restart docker by executing the following commands:
+
+::
+
+    # CentOS
     # Run these commands to reload the daemon
     systemctl daemon-reload
     systemctl restart docker
+
+    # Ubuntu
+    service docker restart
+
 
 For Ubuntu 14.04 which uses upstart and other non-systemd distros,
 run the following:
