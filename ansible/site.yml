@@ -246,6 +246,13 @@
         when: enable_tempest | bool }
 
 - hosts:
+    - vmtp
+  roles:
+    - { role: vmtp,
+        tags: vmtp,
+        when: enable_vmtp | bool }
+
+- hosts:
     - watcher-api
     - watcher-engine
     - watcher-applier
