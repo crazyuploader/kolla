@@ -1,0 +1,13 @@
+---
+- name: Ensuring config directories exist
+  file:
+    path: "{{ node_config_directory }}/vmtp"
+    state: "directory"
+    recurse: yes
+
+- name: Copying over configuration file for vmtp
+  template:
+    src: "{{ item }}.j2"
+    dest: " {{ node_config_directory }}/vmtp/{{ item }}"
+  with_items:
+    - "cfg.default.yaml"
