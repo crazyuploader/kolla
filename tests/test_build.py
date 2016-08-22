@@ -70,6 +70,7 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
     excluded_images = ["kuryr",
                        "neutron-networking-sfc-agent",
                        "senlin-base",
+                       "solum-base",
                        "vmtp",
                        "watcher-base",
                        "congress-base"]
@@ -115,6 +116,7 @@ class BuildTestOracleLinuxBinary(BuildTest, base.BaseTestCase):
     excluded_images = ["kuryr",
                        "neutron-networking-sfc-agent",
                        "senlin-base",
+                       "solum-base",
                        "vmtp",
                        "watcher-base",
                        "congress-base"]
