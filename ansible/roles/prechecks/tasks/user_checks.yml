@@ -1,0 +1,16 @@
+---
+- name: Get user groups
+  shell: groups
+  register: user_groups
+
+- name: Get docker sock stat
+  stat: path=/var/run/docker.sock
+  register: docker_sock
+
+# (duonghq) # Cannot add user to docker group in bootstrap task
+# because of the check docker's version task will fail
+# docker can set socker owner group to another name
+# this test does not cover custom socket but Kolla does not support it too
+- fail: msg="User is not root or in docker socket owner group"
+  when: not (("{{ docker_sock.stat.gr_name }}" in user_groups.stdout.split(' '))
+      or ("{{ ansible_user_id }}" == "root"))
