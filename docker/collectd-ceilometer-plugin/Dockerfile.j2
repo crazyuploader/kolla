@@ -1,0 +1,33 @@
+FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+RUN useradd -r -m --user-group collectd \
+    && usermod -a -G kolla collectd
+
+{% import "macros.j2" as macros with context %}
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+  {% set collectd_base_packages = ['collectd'] %}
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+  {% set collectd_base_packages = ['collectd'] %}
+{% endif %}
+
+RUN {{ macros.install_packages(collectd_base_packages | customizable("packages")) }}
+
+
+ADD collectd-ceilometer-plugin-archive /collectd-ceilometer-plugin-source
+RUN ln -s collectd-ceilometer-plugin-source/* collectd-ceilometer-plugin
+COPY collectd_sudoers /etc/sudoers.d/kolla_collectd_sudoers
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start \
+    && chmod 750 /etc/sudoers.d \
+    && chmod 440 /etc/sudoers.d/kolla_collectd_sudoers \
+    && usermod -a -G kolla collectd
+
+{% block collectd_ceilometer_plugin_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{{ include_footer }}
+
+USER collectd
