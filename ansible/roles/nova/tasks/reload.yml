@@ -16,6 +16,18 @@
   command: docker exec -t nova_scheduler kill -1 1
   when: inventory_hostname in groups['nova-scheduler']
 
+- name: Sighup nova-serialproxy
+  command: docker exec -t nova_serialproxy kill -1 1
+  when:
+    - inventory_hostname in groups['nova-serialproxy']
+    - nova_serial_console | bool
+
+- name: Sighup nova-spicehtml5proxy
+  command: docker exec -t nova_spicehtml5proxy kill -1 1
+  when:
+    - inventory_hostname in groups['nova-spicehtml5proxy']
+    - nova_console == 'spice'
+
 - name: Sighup nova-compute
   command: docker exec -t nova_compute kill -1 1
   when: inventory_hostname in groups['compute']
