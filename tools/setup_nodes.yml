@@ -21,6 +21,10 @@
       dest: /tmp/setup.sh
       mode: 0755
 
+  # duonghq: remove after bugs/1621312 is resolved
+  - name: Add kolla user and group
+    user: name=kolla
+
 - hosts: all
   tasks:
   - name: Create log directory for node
