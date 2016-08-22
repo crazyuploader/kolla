@@ -556,6 +556,31 @@ available by entering IP address or hostname from ``kolla_external_fqdn``, or
 ``kolla_internal_fqdn``. If these variables were not set during deploy they
 default to ``kolla_internal_vip_address``.
 
+Ansible become feature
+----------------------
+In general, user should use some privilege escalation method instead of
+**root** account for remote connection and operations due to security issues.
+Ansible provides `become <http://docs.ansible.com/ansible/become.html>`_
+feature as wrapper over existing privilege escalation tools.
+
+User need to provide at least **become pass** for Ansible.
+It can be achieved using
+`connection variables <http://docs.ansible.com/ansible/become.html#connection-variables>`_
+or
+`command line options <http://docs.ansible.com/ansible/become.html#connection-variables>`_.
+The **become pass** should be passed in command options
+(:option:`--ask-become-pass`, `-K`)
+
+Example:
+
+- Connection variables in inventory file:
+
+::
+
+  webserver ansible_user=manager ansible_become_pass=foo
+
+
+
 Useful tools
 ------------
 After successful deployment of OpenStack, run the following command can create
