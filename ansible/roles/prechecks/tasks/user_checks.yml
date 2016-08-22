@@ -1,0 +1,11 @@
+---
+- name: Get user groups
+  shell: groups
+  register: user_groups
+
+# (duonghq) group_names is not stable here so I need workaround
+# Cannot add user to docker group in bootstrap task because of
+# the check docker's version task will fail
+- fail: msg="User is not in docker group"
+  when: ("docker" not in user_groups.stdout.split(' '))
+      and ("{{ ansible_user }}" != "root")
