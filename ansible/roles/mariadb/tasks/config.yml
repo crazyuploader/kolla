@@ -1,13 +1,18 @@
 ---
 - name: Ensuring config directories exist
+  become: true
   file:
     path: "{{ node_config_directory }}/{{ item }}"
     state: "directory"
     recurse: yes
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rwx,g=rwx,o="
   with_items:
     - "mariadb"
 
 - name: Copying over config.json files for services
+  become: true
   template:
     src: "{{ item }}.json.j2"
     dest: "{{ node_config_directory }}/{{ item }}/config.json"
@@ -15,6 +20,7 @@
     - "mariadb"
 
 - name: Copying over galera.cnf
+  become: true
   merge_configs:
     vars:
       service_name: "{{ item }}"
@@ -23,12 +29,19 @@
       - "{{ node_custom_config }}/galera.cnf"
       - "{{ node_custom_config }}/mariadb/{{ inventory_hostname }}/galera.cnf"
     dest: "{{ node_config_directory }}/{{ item }}/galera.cnf"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rwx,g=rwx,o="
   with_items:
     - "mariadb"
 
 - name: Copying over wsrep-notify.sh
+  become: true
   template:
     src: "{{ role_path }}/templates/wsrep-notify.sh.j2"
     dest: "{{ node_config_directory }}/{{ item }}/wsrep-notify.sh"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rwx,g=rwx,o="
   with_items:
     - "mariadb"
