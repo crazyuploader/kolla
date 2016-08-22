@@ -1,5 +1,6 @@
 ---
 - name: Setting sysctl values
+  become: true
   sysctl: name={{ item.name }} value={{ item.value }} sysctl_set=yes
   with_items:
     - { name: "net.ipv4.ip_nonlocal_bind", value: 1}
@@ -7,40 +8,55 @@
   when: set_sysctl | bool
 
 - name: Ensuring config directories exist
+  become: true
   file:
     path: "{{ node_config_directory }}/{{ item }}"
     state: "directory"
     recurse: yes
+    group: "{{ config_owner_group }}"
+    mode: "u=rwx,g=rwx,o="
   with_items:
     - "keepalived"
     - "haproxy"
 
 - name: Copying over config.json files for services
+  become: true
   template:
     src: "{{ item }}.json.j2"
     dest: "{{ node_config_directory }}/{{ item }}/config.json"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "keepalived"
     - "haproxy"
 
 - name: Copying over haproxy.cfg
+  become: true
   template:
     src: "{{ item }}.cfg.j2"
     dest: "{{ node_config_directory }}/{{ item }}/{{ item }}.cfg"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "haproxy"
 
 - name: Copying over keepalived.conf
+  become: true
   template:
     src: "{{ item }}.conf.j2"
     dest: "{{ node_config_directory }}/{{ item }}/{{ item }}.conf"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "keepalived"
 
 - name: Copying over haproxy.pem
+  become: true
   copy:
     src: "{{ kolla_external_fqdn_cert }}"
     dest: "{{ node_config_directory }}/haproxy/{{ item }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "haproxy.pem"
   when: kolla_enable_tls_external | bool
