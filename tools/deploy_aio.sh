@@ -110,6 +110,7 @@ write_configs
 # Create dummy interface for neutron
 ip l a fake_interface type dummy
 
+tools/kolla-ansible -vvv bootstrap-servers
 # Actually do the deployment
 tools/kolla-ansible -vvv prechecks
 # TODO(jeffrey4l): add pull action when we have a local registry
