@@ -1,14 +1,20 @@
 ---
 - name: Ensuring config directory exists
+  become: true
   file:
     path: "{{ node_config_directory }}/glance-api"
     state: "directory"
+    group: "{{ config_owner_group }}"
+    mode: "u=rwx,g=rwx,o="
   when: inventory_hostname in groups['glance-api']
 
 - name: Copying over config(s)
+  become: true
   template:
     src: roles/ceph/templates/ceph.conf.j2
     dest: "{{ node_config_directory }}/glance-api/ceph.conf"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   when: inventory_hostname in groups['glance-api']
 
 - include: ../../ceph_pools.yml
@@ -26,6 +32,7 @@
   run_once: True
 
 - name: Pushing cephx keyring
+  become: true
   copy:
     content: "{{ cephx_key.stdout }}\n\r"
     dest: "{{ node_config_directory }}/glance-api/ceph.client.glance.keyring"
