@@ -16,6 +16,9 @@ else
         egrep -v '(^\s*$)' | sort | uniq)
 fi
 
+echo "Removing ovs bridge..."
+(docker exec -u root neutron_openvswitch_agent neutron-ovs-cleanup --ovs_all_ports 2>&1) >/dev/null
+
 echo "Stopping containers..."
 (docker stop -t 2 ${containers_to_kill} 2>&1) > /dev/null
 
