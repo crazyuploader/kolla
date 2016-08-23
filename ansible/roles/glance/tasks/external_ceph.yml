@@ -1,13 +1,21 @@
 ---
 - name: Ensuring config directory exists
+  become: true
   file:
     path: "{{ node_config_directory }}/glance-api"
     state: "directory"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rwx,g=rwx,o="
   when: inventory_hostname in groups['glance-api']
 
 - name: Copy over ceph files
+  become: true
   copy:
     src: "{{ item }}"
     dest: "{{ node_config_directory }}/glance-api/"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_fileglob:
     - "{{ node_custom_config }}/glance/ceph*"

@@ -1,31 +1,44 @@
 ---
 - name: Ensuring config directories exist
+  become: true
   file:
     path: "{{ node_config_directory }}/{{ item }}"
     state: "directory"
     recurse: yes
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rwx,g=rwx,o="
   with_items:
     - "heat-api"
     - "heat-api-cfn"
     - "heat-engine"
 
 - name: Copying over config.json files for services
+  become: true
   template:
     src: "{{ item }}.json.j2"
     dest: "{{ node_config_directory }}/{{ item }}/config.json"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "heat-api"
     - "heat-api-cfn"
     - "heat-engine"
 
 - name: Copying over the heat-engine environment file
+  become: true
   template:
     src: "_deprecated.yaml"
     dest: "{{ node_config_directory }}/{{ item }}/_deprecated.yaml"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "heat-engine"
 
 - name: Copying over heat.conf
+  become: true
   merge_configs:
     vars:
       service_name: "{{ item }}"
@@ -38,6 +51,9 @@
       - "{{ node_custom_config }}/heat/{{ item }}.conf"
       - "{{ node_custom_config }}/heat/{{ inventory_hostname }}/heat.conf"
     dest: "{{ node_config_directory }}/{{ item }}/heat.conf"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "heat-api"
     - "heat-api-cfn"

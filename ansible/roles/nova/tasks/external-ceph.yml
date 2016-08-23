@@ -1,8 +1,12 @@
 ---
 - name: Ensuring config directory exists
+  become: true
   file:
     path: "{{ node_config_directory }}/{{ item }}"
     state: "directory"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rwx,g=rwx,o="
   with_items:
     - "nova-compute"
     - "nova-libvirt/secrets"
@@ -13,24 +17,33 @@
   register: cephx_keyring_files
 
 - name: Copy over ceph keyring file
+  become: true
   copy:
     src: "{{ cephx_keyring_files.files[0].path }}"
     dest: "{{ node_config_directory }}/{{item}}/"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - nova-compute
     - nova-libvirt
   when: inventory_hostname in groups['compute']
 
 - name: Copy over ceph.conf
+  become: true
   copy:
     src: "{{ node_custom_config }}/nova/ceph.conf"
     dest: "{{ node_config_directory }}/{{ item }}/"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - nova-compute
     - nova-libvirt
   when: inventory_hostname in groups['compute']
 
 - name: Pushing secrets xml for libvirt
+  become: true
   template:
     src: "secret.xml.j2"
     dest: "{{ node_config_directory }}/nova-libvirt/secrets/{{ rbd_secret_uuid }}.xml"
@@ -42,6 +55,7 @@
   register: cephx_raw_key
 
 - name: Pushing secrets key for libvirt
+  become: true
   copy:
     content: "{{ cephx_raw_key.stdout }}"
     dest: "{{ node_config_directory }}/nova-libvirt/secrets/{{ rbd_secret_uuid }}.base64"
