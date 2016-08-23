@@ -1,4 +1,7 @@
 ---
+- name: Initializing toolbox container using normal user
+  command: docker exec -t kolla_toolbox /usr/bin/ansible localhost --version
+
 - name: Looking up disks to bootstrap for Ceph OSDs
   command: docker exec -t kolla_toolbox sudo -E /usr/bin/ansible localhost
     -m find_disks
