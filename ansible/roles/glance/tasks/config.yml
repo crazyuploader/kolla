@@ -1,20 +1,27 @@
 ---
 - name: Ensuring config directories exist
+  become: true
   file:
     path: "{{ node_config_directory }}/{{ item.service }}"
     state: "directory"
     recurse: yes
+    group: "{{ config_owner_group }}"
+    mode: "u=rwx,g=rwx,o="
   when: inventory_hostname in groups[item.group]
   with_items: "{{ glance_service_groups }}"
 
 - name: Copying over config.json files for services
+  become: true
   template:
     src: "{{ item.service }}.json.j2"
     dest: "{{ node_config_directory }}/{{ item.service }}/config.json"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   when: inventory_hostname in groups[item.group]
   with_items: "{{ glance_service_groups }}"
 
 - name: Copying over glance-*.conf
+  become: true
   merge_configs:
     vars:
       service_name: "{{ item.service }}"
@@ -27,5 +34,7 @@
       - "{{ node_custom_config }}/glance/{{ item.service }}.conf"
       - "{{ node_custom_config }}/glance/{{ inventory_hostname }}/{{ item.service }}.conf"
     dest: "{{ node_config_directory }}/{{ item.service }}/{{ item.service }}.conf"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   when: inventory_hostname in groups[item.group]
   with_items: "{{ glance_service_groups }}"
