@@ -1,8 +1,11 @@
 ---
 - name: Ensuring config directory exists
+  become: true
   file:
     path: "{{ node_config_directory }}/cinder-{{ item }}"
     state: "directory"
+    group: "{{ config_owner_group }}"
+    mode: "u=rwx,g=rwx,o="
   when: inventory_hostname in groups['cinder-volume'] or
         inventory_hostname in groups['cinder-backup']
   with_items:
@@ -10,6 +13,7 @@
     - backup
 
 - name: Copying over ceph.conf for Cinder
+  become: true
   merge_configs:
     vars:
       service_name: "{{ item }}"
@@ -17,20 +21,28 @@
       - "{{ node_custom_config }}/cinder/ceph.conf"
       - "{{ node_custom_config }}/cinder/{{ item }}/ceph.conf"
     dest: "{{ node_config_directory }}/{{ item }}/ceph.conf"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "cinder-backup"
     - "cinder-volume"
 
 - name: Copy over Ceph keyring files for cinder-volume
+  become: true
   copy:
     src: "{{ item }}"
     dest: "{{ node_config_directory }}/cinder-volume/"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_fileglob:
     - "{{ node_custom_config }}/cinder/cinder-volume/ceph.client*"
 
 - name: Copy over Ceph keyring files for cinder-backup
+  become: true
   copy:
     src: "{{ item }}"
     dest: "{{ node_config_directory }}/cinder-backup/"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_fileglob:
     - "{{ node_custom_config }}/cinder/cinder-volume/ceph.client*"

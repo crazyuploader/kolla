@@ -1,22 +1,29 @@
 ---
 - name: Ensuring config directories exist
+  become: true
   file:
     path: "{{ node_config_directory }}/{{ item }}"
     state: "directory"
     recurse: yes
+    group: "{{ config_owner_group }}"
+    mode: "u=rwx,g=rwx,o="
   with_items:
     - "murano-api"
     - "murano-engine"
 
 - name: Copying over config.json files for services
+  become: true
   template:
     src: "{{ item }}.json.j2"
     dest: "{{ node_config_directory }}/{{ item }}/config.json"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "murano-api"
     - "murano-engine"
 
 - name: Copying over murano.conf
+  become: true
   merge_configs:
     vars:
       service_name: "{{ item }}"
@@ -29,6 +36,8 @@
       - "{{ node_config_directory }}/config/murano/{{ item }}.conf"
       - "{{ node_config_directory }}/config/murano/{{ inventory_hostname }}/murano.conf"
     dest: "{{ node_config_directory }}/{{ item }}/murano.conf"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "murano-api"
     - "murano-engine"
