@@ -1,9 +1,12 @@
 ---
 - name: Ensuring config directories exist
+  become: true
   file:
     path: "{{ node_config_directory }}/{{ item }}"
     state: "directory"
     recurse: yes
+    group: "{{ config_owner_group }}"
+    mode: "u=rwx,g=rwx,o="
   with_items:
     - "cinder-api"
     - "cinder-backup"
@@ -11,9 +14,12 @@
     - "cinder-volume"
 
 - name: Copying over config.json files for services
+  become: true
   template:
     src: "{{ item }}.json.j2"
     dest: "{{ node_config_directory }}/{{ item }}/config.json"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "cinder-api"
     - "cinder-backup"
@@ -21,6 +27,7 @@
     - "cinder-volume"
 
 - name: Copying over cinder.conf
+  become: true
   merge_configs:
     vars:
       service_name: "{{ item }}"
@@ -33,6 +40,8 @@
       - "{{ node_custom_config }}/cinder/{{ item }}.conf"
       - "{{ node_custom_config }}/cinder/{{ inventory_hostname }}/cinder.conf"
     dest: "{{ node_config_directory }}/{{ item }}/cinder.conf"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "cinder-api"
     - "cinder-backup"
