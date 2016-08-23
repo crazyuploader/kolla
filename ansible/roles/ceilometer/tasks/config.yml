@@ -1,8 +1,12 @@
 - name: Ensuring config directories exist
+  become: true
   file:
     path: "{{ node_config_directory }}/{{ item }}"
     state: "directory"
     recurse: yes
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rwx,g=rwx,o="
   with_items:
     - "ceilometer-notification"
     - "ceilometer-collector"
@@ -11,9 +15,13 @@
     - "ceilometer-compute"
 
 - name: Copying over config.json files for services
+  become: true
   template:
     src: "{{ item }}.json.j2"
     dest: "{{ node_config_directory }}/{{ item }}/config.json"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "ceilometer-notification"
     - "ceilometer-collector"
@@ -22,6 +30,7 @@
     - "ceilometer-compute"
 
 - name: Copying over ceilometer.conf
+  become: true
   merge_configs:
     vars:
       service_name: "{{ item }}"
@@ -35,6 +44,9 @@
       - "{{ node_custom_config }}/ceilometer/{{ item }}.conf"
       - "{{ node_custom_config }}/ceilometer/{{ inventory_hostname }}/ceilometer.conf"
     dest: "{{ node_config_directory }}/{{ item }}/ceilometer.conf"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "ceilometer-notification"
     - "ceilometer-collector"
@@ -43,9 +55,13 @@
     - "ceilometer-compute"
 
 - name: Copying over event and pipeline yaml for notification service
+  become: true
   template:
     src: "{{ item }}.j2"
     dest: "{{ node_config_directory }}/ceilometer-notification/{{ item }}"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "event_definitions.yaml"
     - "event_pipeline.yaml"

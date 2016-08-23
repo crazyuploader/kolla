@@ -1,22 +1,31 @@
 ---
 - name: Ensuring config directories exist
+  become: true
   file:
     path: "{{ node_config_directory }}/{{ item }}"
     state: "directory"
     recurse: yes
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rwx,g=rwx,o="
   with_items:
     - "magnum-api"
     - "magnum-conductor"
 
 - name: Copying over config.json files for services
+  become: true
   template:
     src: "{{ item }}.json.j2"
     dest: "{{ node_config_directory }}/{{ item }}/config.json"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "magnum-api"
     - "magnum-conductor"
 
 - name: Copying over magnum.conf
+  become: true
   merge_configs:
     vars:
       service_name: "magnum-api"
@@ -29,6 +38,9 @@
       - "{{ node_custom_config }}/magnum/{{ item }}.conf"
       - "{{ node_custom_config }}/magnum/{{ inventory_hostname }}/magnum.conf"
     dest: "{{ node_config_directory }}/{{ item }}/magnum.conf"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "magnum-api"
     - "magnum-conductor"

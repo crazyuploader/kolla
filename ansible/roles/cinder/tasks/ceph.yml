@@ -1,17 +1,25 @@
 ---
 - name: Ensuring config directory exists
+  become: true
   file:
     path: "{{ node_config_directory }}/{{ item }}"
     state: "directory"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rwx,g=rwx,o="
   with_items:
     - "cinder-volume"
     - "cinder-backup"
   when: inventory_hostname in groups['cinder-volume']
 
 - name: Copying over config(s)
+  become: true
   template:
     src: roles/ceph/templates/ceph.conf.j2
     dest: "{{ node_config_directory }}/{{ item }}/ceph.conf"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "cinder-volume"
     - "cinder-backup"
@@ -46,6 +54,7 @@
   run_once: True
 
 - name: Pushing cephx keyring
+  become: true
   copy:
     content: "{{ item.content }}\n\r"
     dest: "{{ node_config_directory }}/{{ item.service_name }}/ceph.client.{{ item.key_name }}.keyring"

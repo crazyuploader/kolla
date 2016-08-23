@@ -1,9 +1,13 @@
 ---
 - name: Ensuring config directories exist
+  become: true
   file:
     path: "{{ node_config_directory }}/{{ item }}"
     state: "directory"
     recurse: yes
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rwx,g=rwx,o="
   with_items:
     - "swift"
     - "swift-account-auditor"
@@ -23,9 +27,13 @@
     - "swift-rsyncd"
 
 - name: Copying over config.json files for services
+  become: true
   template:
     src: "{{ item }}.json.j2"
     dest: "{{ node_config_directory }}/{{ item }}/config.json"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "swift-account-auditor"
     - "swift-account-reaper"
@@ -44,6 +52,7 @@
     - "swift-rsyncd"
 
 - name: Copying over swift.conf
+  become: true
   merge_configs:
     vars:
       service_name: "swift-{{ item }}"
@@ -54,6 +63,9 @@
       - "{{ node_custom_config }}/swift/{{ item }}.conf"
       - "{{ node_custom_config }}/swift/{{ inventory_hostname }}/{{ item }}.conf"
     dest: "{{ node_config_directory }}/swift-{{ item }}/swift.conf"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "account-auditor"
     - "account-reaper"
@@ -71,6 +83,7 @@
     - "proxy-server"
 
 - name: Copying over account-*.conf
+  become: true
   merge_configs:
     vars:
       service_name: "swift-{{ item }}"
@@ -81,6 +94,9 @@
       - "{{ node_custom_config }}/swift/{{ item }}.conf"
       - "{{ node_custom_config }}/swift/{{ inventory_hostname }}/{{ item }}.conf"
     dest: "{{ node_config_directory }}/swift-{{ item }}/{{ item }}.conf"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "account-auditor"
     - "account-reaper"
@@ -88,6 +104,7 @@
     - "account-server"
 
 - name: Copying over container-*.conf
+  become: true
   merge_configs:
     vars:
       service_name: "swift-{{ item }}"
@@ -98,6 +115,9 @@
       - "{{ node_custom_config }}/swift/{{ item }}.conf"
       - "{{ node_custom_config }}/swift/{{ inventory_hostname }}/{{ item }}.conf"
     dest: "{{ node_config_directory }}/swift-{{ item }}/{{ item }}.conf"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "container-auditor"
     - "container-replicator"
@@ -105,6 +125,7 @@
     - "container-updater"
 
 - name: Copying over object-*.conf
+  become: true
   merge_configs:
     vars:
       service_name: "swift-{{ item }}"
@@ -115,6 +136,9 @@
       - "{{ node_custom_config }}/swift/{{ item }}.conf"
       - "{{ node_custom_config }}/swift/{{ inventory_hostname }}/{{ item }}.conf"
     dest: "{{ node_config_directory }}/swift-{{ item }}/{{ item }}.conf"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "object-auditor"
     - "object-expirer"
@@ -123,6 +147,7 @@
     - "object-updater"
 
 - name: Copying over proxy-server.conf
+  become: true
   merge_configs:
     vars:
       service_name: "swift-{{ item }}"
@@ -132,19 +157,30 @@
       - "{{ node_custom_config }}/swift/{{ item }}.conf"
       - "{{ node_custom_config }}/swift/{{ inventory_hostname }}/{{ item }}.conf"
     dest: "{{ node_config_directory }}/swift-{{ item }}/{{ item }}.conf"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "proxy-server"
 
 - name: Copying over rsyncd.conf
+  become: true
   template:
     src: "rsyncd.conf.j2"
     dest: "{{ node_config_directory }}/swift-rsyncd/rsyncd.conf"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
 
 - name: Copying over Swift ring files
+  become: true
   copy:
     src: "{{ node_custom_config }}/swift/{{ item }}"
     dest: "{{ node_config_directory }}/swift/{{ item }}"
     backup: yes
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_items:
     - "account.builder"
     - "account.ring.gz"
