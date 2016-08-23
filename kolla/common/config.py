@@ -57,7 +57,7 @@ _PROFILE_OPTS = [
     cfg.ListOpt('gate',
                 default=['cron', 'glance', 'haproxy', 'keepalived', 'keystone',
                          'kolla-toolbox', 'mariadb', 'memcached', 'neutron',
-                         'nova', 'openvswitch', 'rabbitmq', 'heka'],
+                         'nova', 'openvswitch', 'rabbitmq', 'heka', 'horizon'],
                 help='Gate images')
 ]
 

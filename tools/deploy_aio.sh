@@ -70,9 +70,8 @@ keepalived_virtual_router_id: "${KEEPALIVED_VIRTUAL_ROUTER_ID}"
 docker_restart_policy: "never"
 network_interface: "${PRIVATE_INTERFACE}"
 neutron_external_interface: "fake_interface"
-enable_horizon: "no"
-enable_heat: "no"
 openstack_logging_debug: "True"
+enable_heat: "no"
 EOF
 
     mkdir /etc/kolla/config/nova
