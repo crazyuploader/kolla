@@ -1,5 +1,6 @@
 ---
 - name: Ensuring config directories exist
+  become: true
   file:
     path: "{{ node_config_directory }}/nova-compute-fake-{{ item }}"
     state: "directory"
@@ -7,12 +8,17 @@
   with_sequence: start=1 end={{ num_nova_fake_per_node }}
 
 - name: Copying over config.json files for services
+  become: true
   template:
     src: "nova-compute.json.j2"
     dest: "{{ node_config_directory }}/nova-compute-fake-{{ item }}/config.json"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_sequence: start=1 end={{ num_nova_fake_per_node }}
 
 - name: Copying over nova.conf
+  become: true
   merge_configs:
     vars:
       service_name: "{{ item }}"
@@ -25,4 +31,7 @@
       - "{{ node_config_directory }}/config/nova/{{ item }}.conf"
       - "{{ node_config_directory }}/config/nova/{{ inventory_hostname }}/nova.conf"
     dest: "{{ node_config_directory }}/nova-compute-fake-{{ item }}/nova.conf"
+    owner: "{{ config_owner_user }}"
+    group: "{{ config_owner_group }}"
+    mode: "u=rw,g=rw,o="
   with_sequence: start=1 end={{ num_nova_fake_per_node }}
