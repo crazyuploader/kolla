@@ -242,10 +242,7 @@ class DockerWorker(object):
     def check_image(self):
         find_image = ':'.join(self.parse_image())
         for image in self.dc.images():
-            repo_tags = image.get('RepoTags')
-            if not repo_tags:
-                continue
-            for image_name in repo_tags:
+            for image_name in image.get('RepoTags', []):
                 if image_name == find_image:
                     return image
 
