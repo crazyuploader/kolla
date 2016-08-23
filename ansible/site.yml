@@ -180,6 +180,18 @@
         when: enable_murano | bool }
 
 - hosts:
+    - solum-api
+    - solum-worker
+    - solum-deployer
+    - solum-conductor
+    - rabbitmq
+    - memcached
+  roles:
+    - { role: murano,
+        tags: murano,
+        when: enable_murano | bool }
+
+- hosts:
     - ironic-api
     - ironic-conductor
     - ironic-inspector
