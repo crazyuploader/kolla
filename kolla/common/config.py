@@ -45,7 +45,7 @@ _PROFILE_OPTS = [
                 help='Main images'),
     cfg.ListOpt('aux',
                 default=['aodh', 'designate', 'gnocchi', 'ironic',
-                         'magnum', 'mistral', 'trove,' 'zaqar',
+                         'magnum', 'mistral', 'solum', 'trove,' 'zaqar',
                          'congress'],
                 help='Aux Images'),
     cfg.ListOpt('default',
@@ -267,6 +267,10 @@ SOURCES = {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/senlin/'
                      'senlin-master.tar.gz')},
+    'solum-base': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/solum/'
+                     'solum-master.tar.gz')},
     'swift-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/swift/'
