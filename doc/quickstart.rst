@@ -33,12 +33,6 @@ Install Dependencies
 Kolla is tested on CentOS, Oracle Linux, RHEL and Ubuntu as both container OS
 platforms and bare metal deployment targets.
 
-Fedora: Kolla will not run on Fedora 22 and later as a bare metal deployment
-target. These distributions compress kernel modules with the .xz compressed
-format. The guestfs system in the CentOS family of containers cannot read
-these images because a dependent package supermin in CentOS needs to be updated
-to add .xz compressed format support.
-
 Ubuntu: For Ubuntu based systems where Docker is used it is recommended to use
 the latest available LTS kernel. The latest LTS kernel available is the wily
 kernel (version 4.2). While all kernels should work for Docker, some older
@@ -158,7 +152,7 @@ For mounting ``/run`` as shared upon startup, add that command to
     # Edit /etc/rc.local to add:
     mount --make-shared /run
 
-.. note:: If centos/fedora/oraclelinux container images are built on an Ubuntu
+.. note:: If centos/oraclelinux container images are built on an Ubuntu
   host, the backend storage driver must not be AUFS (see the known issues in
   :doc:`image-building`).
 
@@ -390,7 +384,7 @@ behavior, please use the following parameters with ``kolla-build``:
 
 ::
 
---base [ubuntu|centos|fedora|oraclelinux]
+--base [ubuntu|centos|oraclelinux]
 --type [binary|source]
 
 If pushing to a local registry (recommended) use the flags:
