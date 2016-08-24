@@ -18,6 +18,15 @@
   failed_when: osd_lookup.stdout.split()[2] != 'SUCCESS'
   when: inventory_hostname in groups['ceph-osd']
 
+- name: Fixing permissions on /home/ansible/.ansible
+  command: docker exec -t kolla_toolbox sudo -E chown -R ansible:ansible /home/ansible/.ansible
+
+- name: Fixing permissions on /home/ansible/.ansible.cfg
+  command: docker exec -t kolla_toolbox sudo -E chown ansible:ansible /home/ansible/.ansible.cfg
+
+- name: Fixing permissions on /var/log/kolla/ansible.log
+  command: docker exec -t kolla_toolbox sudo -E chown ansible:ansible /var/log/kolla/ansible.log
+
 - name: Reading data from variable
   set_fact:
     osds: "{{ (osd_lookup.stdout.split('localhost | SUCCESS => ')[1]|from_json).disks|from_json }}"
