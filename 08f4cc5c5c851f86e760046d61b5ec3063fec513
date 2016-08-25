@@ -16,6 +16,24 @@
       "revId": "08f4cc5c5c851f86e760046d61b5ec3063fec513",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ac06dbe_7d93edfa",
+        "filename": "ansible/roles/prechecks/tasks/service_checks.yml",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 4428
+      },
+      "writtenOn": "2016-08-25T11:34:33Z",
+      "side": 1,
+      "message": "An action is always needed for failed_when. I changed this to:\n\n- name: Checking if number of network agents are less than two when enabling agent ha\n  fail: msg\u003d\"Network agents are less than two\"\n  when: enable_neutron_agent_ha | bool and\n        (groups[\u0027neutron-dhcp-agent\u0027] | length \u003c 2 or groups[\u0027neutron-l3-agent\u0027] | length \u003c 2)",
+      "parentUuid": "1ac06dbe_9e20644b",
+      "revId": "08f4cc5c5c851f86e760046d61b5ec3063fec513",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
