@@ -1,10 +1,23 @@
 #!/bin/bash
+set -o xtrace
 
 function bootstrap_db {
     mysqld_safe --wsrep-new-cluster &
     # Wait for the mariadb server to be "Ready" before starting the security reset with a max timeout
     TIMEOUT=${DB_MAX_TIMEOUT:-60}
-    while [[ ! -f /var/lib/mysql/mariadb.pid ]]; do
+    while [[ ! -S /var/lib/mysql/mysql.sock ]]; do
+        if [[ ${TIMEOUT} -gt 0 ]]; then
+            let TIMEOUT-=1
+            ls /var/
+            ls /var/lib/mysql
+            sleep 1
+        else
+            exit 1
+        fi
+    done
+    sleep 2
+    cluster_ready=$(mysql -u root --exec="SHOW STATUS LIKE 'wsrep_cluster_status'" | grep Primary)
+    while [[ ! -f /var/lib/mysql/mariadb.pid ]] || [ -z "${cluster_ready}" ]; do
         if [[ ${TIMEOUT} -gt 0 ]]; then
             let TIMEOUT-=1
             sleep 1
