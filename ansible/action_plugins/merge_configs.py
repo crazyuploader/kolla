@@ -15,7 +15,7 @@
 # limitations under the License.
 
 from ConfigParser import ConfigParser
-from cStringIO import StringIO
+from six import StringIO
 import inspect
 import os
 
