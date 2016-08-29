@@ -18,3 +18,7 @@ mkdir -p /var/lib/nova/.ssh
 if [[ $(stat -c %U:%G /var/lib/nova/.ssh) != "nova:nova" ]]; then
     chown nova: /var/lib/nova/.ssh
 fi
+
+if [[ $(grep -c -E "^nova:*.*nologin" /etc/passwd) -eq "1" ]]; then
+    chsh -s /bin/bash nova
+fi
