@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa7ab95a_cab4c283",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 11869
+      },
+      "writtenOn": "2016-08-29T16:07:57Z",
+      "side": 1,
+      "message": "good idea,I will download the test, if there is a need to be able to contact me in the IRC, we will discuss",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 58
+      },
+      "revId": "f812eff50a7b4c4335fc6313af08efded27ed398",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa7ab95a_277c871e",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 22
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 11869
+      },
+      "writtenOn": "2016-08-29T16:07:57Z",
+      "side": 1,
+      "message": "I think it should enable_infuxdb: \"no\"",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 35
+      },
+      "revId": "f812eff50a7b4c4335fc6313af08efded27ed398",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa7ab95a_8a7b9af4",
+        "filename": "ansible/roles/influxdb/templates/influxdb.json.j2",
+        "patchSetId": 22
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 11869
+      },
+      "writtenOn": "2016-08-29T16:07:57Z",
+      "side": 1,
+      "message": "I think it would be better to set the log directory(/var/log/kolla/infuxd.lo) in the infuxdb.conf file.",
+      "range": {
+        "startLine": 2,
+        "startChar": 76,
+        "endLine": 2,
+        "endChar": 111
+      },
+      "revId": "f812eff50a7b4c4335fc6313af08efded27ed398",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa7ab95a_2a960e93",
+        "filename": "ansible/site.yml",
+        "patchSetId": 22
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 11869
+      },
+      "writtenOn": "2016-08-29T16:07:57Z",
+      "side": 1,
+      "message": "this should is \n\n-hosts: infuxdb\n  roles:\n     - {role: infuxdb,\n         tages: infuxdb\n         when: enable_infuxdb | bool }\n\nbecause I think it should be just deploy infuxdb，you can refer to the other components of the code",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 52
+      },
+      "revId": "f812eff50a7b4c4335fc6313af08efded27ed398",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa7ab95a_87bc73dd",
+        "filename": "etc/kolla/globals.yml",
+        "patchSetId": 22
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 11869
+      },
+      "writtenOn": "2016-08-29T16:07:57Z",
+      "side": 1,
+      "message": "i think it should enable_infuxdb: no\" I think the 2 services (telegraf infuxdb) coupling is too strong",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 36
+      },
+      "revId": "f812eff50a7b4c4335fc6313af08efded27ed398",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
