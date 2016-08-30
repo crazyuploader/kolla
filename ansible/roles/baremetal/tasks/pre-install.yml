@@ -1,11 +1,24 @@
 ---
-
-- name: "install python2 and python-simplejson"
-  become: true
-  raw: "yum install -y python python-simplejson || apt-get install -y python2.7 python-simplejson"
-
 - name: gather facts
   setup:
+
+- set_fact: python2_package="python"
+  when: ansible_os_family == "RedHat"
+
+- set_fact: python2_package="python2.7"
+  when: ansible_os_family == "Debian"
+
+- name: "Update apt cache (apt-based distro)"
+  become: true
+  apt: update_cache="yes"
+  when: ansible_os_family == "Debian"
+
+- name: "Install python2 and python-simplejson"
+  become: true
+  package: name={{ item }} state="present"
+  with_items:
+    - "{{ python2_package }}"
+    - "python-simplejson"
 
 - name: get node hostname
   shell: echo $(hostname)
