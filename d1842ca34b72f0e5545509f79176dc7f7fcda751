@@ -69,6 +69,24 @@
       "revId": "d1842ca34b72f0e5545509f79176dc7f7fcda751",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa7ab95a_f4705d0d",
+        "filename": "ansible/roles/prechecks/tasks/service_checks.yml",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 13671
+      },
+      "writtenOn": "2016-08-30T09:24:42Z",
+      "side": 1,
+      "message": "- name: Checking number of network agents\n  local_action: fail msg\u003d\"Number of network agents are less than two when enabling agent ha\"\n  changed_when: false\n  when:\n    - enable_neutron_agent_ha | bool\n    - groups[\u0027neutron-dhcp-agent\u0027] | length \u003c 2\n      or groups[\u0027neutron-l3-agent\u0027] | length \u003c 2",
+      "parentUuid": "fa7ab95a_7450cd0b",
+      "revId": "d1842ca34b72f0e5545509f79176dc7f7fcda751",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
