@@ -1,8 +1,16 @@
 ---
+- set-fact: python2_package="python"
+  when: ansible_os_family == "RedHat"
 
-- name: "install python2 and python-simplejson"
+- set-fact: python2_package="python2.7"
+  when: ansible_os_family == "Debian"
+
+- name: "Install python2 and python-simplejson"
   become: true
-  raw: "yum install -y python python-simplejson || apt-get install -y python2.7 python-simplejson"
+  package: name={{ python2_package }} state="present"
+  with_items:
+    - "{{ python2_package }}"
+    - "python-simplejson"
 
 - name: gather facts
   setup:
