@@ -1,6 +1,6 @@
 ---
 - name: Destroying Kolla host configuration
-  command: /tmp/kolla-cleanup/tools/cleanup-host
+  command: env CONFIG_DIR={{ CONFIG_DIR }} /tmp/kolla-cleanup/tools/cleanup-host
 
 - name: Destroying kolla-cleanup folder
   file:
