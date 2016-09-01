@@ -27,6 +27,15 @@ ip -o link show | awk -F': ' '/vxlan/{print $2}' | while read -r ifname ; do
     ip link delete $ifname type vxlan
 done
 
+# Keepalived leaves VIP on the host in case of accidental removal.
+# This snippet removes VIPs.
+ip -o addr show | awk -F' ' '/eth/{print $2,$4}' | while read -r ifname_addr ; do
+    if echo "$ifname_addr" | grep "/32" > /dev/null; then
+      echo "Removing VIP $ifname_addr on the host"
+      ip addr delete dev $ifname_addr
+    fi
+done
+
 echo "Creating a fstab backup..."
 sudo cp /etc/fstab /etc/fstab_backup
 
