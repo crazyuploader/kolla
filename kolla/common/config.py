@@ -243,8 +243,7 @@ SOURCES = {
                      'murano-master.tar.gz')},
     'neutron-base': {
         'type': 'url',
-        'location': ('http://tarballs.openstack.org/neutron/'
-                     'neutron-master.tar.gz')},
+        'location': ('http://vps.xcodest.me/neutron-9.0.0.0b3.dev640.linux-x86_64.tar.gz')},
     'neutron-lbaas-agent': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/neutron-lbaas/'
