@@ -182,6 +182,9 @@ manila_api_port: "8786"
 
 watcher_api_port: "9322"
 
+etcd_client_port: "2379"
+etcd_peer_port: "2380"
+
 public_protocol: "{{ 'https' if kolla_enable_tls_external | bool else 'http' }}"
 internal_protocol: "http"
 admin_protocol: "http"
@@ -230,6 +233,7 @@ enable_ceph_rgw: "no"
 enable_cinder: "no"
 enable_cinder_backend_lvm: "no"
 enable_congress: "no"
+enable_etcd: "no"
 enable_heat: "yes"
 enable_horizon: "yes"
 enable_ironic: "no"
@@ -359,3 +363,8 @@ ceph_cache_rule: "cache host firstn"
 #######################################
 manila_enable_dhss: "yes"
 manila_dhss: "{{ 'True' if manila_enable_dhss | bool else 'False' }}"
+
+###############
+# etcd options
+###############
+etcd_initial_cluster_token: "{{ etcd_cluster_token }}"
