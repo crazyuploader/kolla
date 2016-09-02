@@ -48,7 +48,7 @@ _PROFILE_OPTS = [
                 default=['aodh', 'congress', 'designate', 'gnocchi',
                          'influxdb', 'ironic', 'kuryr', 'magnum', 'manila',
                          'mistral', 'murano', 'rally', 'sahara', 'senlin',
-                         'telegraf', 'trove', 'zaqar'],
+                         'solum', 'telegraf', 'trove', 'zaqar'],
                 help='Aux Images'),
     cfg.ListOpt('default',
                 default=['cron', 'kolla-toolbox', 'glance', 'haproxy',
@@ -277,6 +277,10 @@ SOURCES = {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/senlin/'
                      'senlin-master.tar.gz')},
+    'solum-base': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/solum/'
+                     'solum-master.tar.gz')},
     'swift-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/swift/'
