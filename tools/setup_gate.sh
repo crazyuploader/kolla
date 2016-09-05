@@ -28,36 +28,73 @@ function setup_config {
     # Use Infra provided pypi.
     # Wheel package mirror may be not compatible. So do not enable it.
     PIP_CONF=$(mktemp)
-    cat > ${PIP_CONF} <<EOF
+    cat > "${PIP_CONF}" <<EOF
 [global]
 timeout = 60
 index-url = $NODEPOOL_PYPI_MIRROR
 trusted-host = $NODEPOOL_MIRROR_HOST
 EOF
-    echo "RUN echo $(base64 -w0 ${PIP_CONF}) | base64 -d > /etc/pip.conf" | sudo tee /etc/kolla/header
-    rm ${PIP_CONF}
-    sed -i 's|^#include_header.*|include_header = /etc/kolla/header|' /etc/kolla/kolla-build.conf
+    CENTOS_CEPH_REPO=$(mktemp)
+    cat > "${CENTOS_CEPH_REPO}" <<EOF
+[centos-ceph-hammer]
+name=CentOS-\$releasever - Ceph Hammer
+baseurl=http://$NODEPOOL_MIRROR_HOST/centos/\$releasever/storage/\$basearch/ceph-hammer/
+gpgcheck=1
+enabled=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Storage
+EOF
 
-    # NOTE(Jeffrey4l): use different a docker namespace name in case it pull image from hub.docker.io when deplying
-    sed -i 's|^#namespace.*|namespace = lokolla|' /etc/kolla/kolla-build.conf
+    ORACLELINUX_EXTRAS_REPO=$(mktemp)
+    cat > "${ORACLELINUX_EXTRAS_REPO}" <<EOF
+[extras]
+name=CentOS-\$releasever - Extras
+baseurl=http://$NODEPOOL_MIRROR_HOST/centos/7/extras/\$basearch/
+gpgcheck=1
+gpgkey=http://mirror.centos.org/centos/RPM-GPG-KEY-CentOS-7
+EOF
 
-    if [[ "${DISTRO}" == "Debian" ]]; then
-        # Infra does not sign thier mirrors so we ignore gpg signing in the gate
-        echo "RUN echo 'APT::Get::AllowUnauthenticated \"true\";' > /etc/apt/apt.conf" | sudo tee -a /etc/kolla/header
-
-        # Optimize the repos to take advantage of the Infra provided mirrors for Ubuntu
-        sed -i 's|^#apt_sources_list.*|apt_sources_list = /etc/kolla/sources.list|' /etc/kolla/kolla-build.conf
-        sudo cp /etc/apt/sources.list /etc/kolla/sources.list
-        sudo cat /etc/apt/sources.list.available.d/ceph-deb-hammer.list | sudo tee -a /etc/kolla/sources.list
-        sudo cat /etc/apt/sources.list.available.d/ubuntu-cloud-archive.list | sudo tee -a /etc/kolla/sources.list
-        # Append non-infra provided repos to list
-        cat << EOF | sudo tee -a /etc/kolla/sources.list
-deb http://nyc2.mirrors.digitalocean.com/mariadb/repo/10.0/ubuntu trusty main
-deb http://repo.percona.com/apt trusty main
+    UBUNTU_SOURCES_LIST=$(mktemp)
+    cat > "${UBUNTU_SOURCES_LIST}" <<EOF
+deb http://nyc2.mirrors.digitalocean.com/mariadb/repo/10.0/ubuntu xenial main
+deb http://repo.percona.com/apt xenial main
 deb http://packages.elastic.co/elasticsearch/2.x/debian stable main
 deb http://packages.elastic.co/kibana/4.4/debian stable main
+deb http://apt.dockerproject.org/repo ubuntu-xenial main
+deb https://repos.influxdata.com/ubuntu xenial stable
 EOF
-    fi
+    cat /etc/apt/sources.list >> "${UBUNTU_SOURCES_LIST}"
+    cat /etc/apt/sources.list.available.d/ceph-deb-hammer.list >> "${UBUNTU_SOURCES_LIST}"
+    cat /etc/apt/sources.list.available.d/ubuntu-cloud-archive.list >> "${UBUNTU_SOURCES_LIST}"
+
+    TEMPLATE_OVERRIDES="/etc/kolla/template-overrides.j2"
+    # NOTE(Jeffrey4l): use different a docker namespace name in case it pull image from hub.docker.io when deplying
+    sed -i -e "s|^#namespace.*|namespace = lokolla|" \
+        -e "s|^#template_override.*|template_override = $TEMPLATE_OVERRIDES|" \
+        /etc/kolla/kolla-build.conf
+
+    cat > "${TEMPLATE_OVERRIDES}" <<EOF
+{% extends parent_template %}
+
+{% block base_header %}
+RUN echo $(base64 -w0 "${PIP_CONF}") | base64 -d > /etc/pip.conf
+{% endblock %}
+
+{% block base_footer %}
+{% if base_distro == 'centos' %}
+RUN echo $(base64 -w0 "/etc/yum.repos.d/CentOS-Base.repo") | base64 -d > /etc/yum.repos.d/CentOS-Base.repo \
+    && echo $(base64 -w0 "/etc/yum.repos.d/epel.repo") | base64 -d > /etc/yum.repos.d/epel.repo \
+    && echo $(base64 -w0 "${CENTOS_CEPH_REPO}") | base64 -d > /etc/yum.repos.d/CentOS-Ceph-Hammer.repo
+{% elif base_distro == 'oraclelinux' %}
+RUN echo $(base64 -w0 "${ORACLELINUX_EXTRAS_REPO}") | base64 -d > /etc/yum.repos.d/oraclelinux-extra.repo
+    && echo $(base64 -w0 "/etc/yum.repos.d/epel.repo") | base64 -d > /etc/yum.repos.d/epel.repo
+    && echo $(base64 -w0 "${CENTOS_CEPH_REPO}") | base64 -d > /etc/yum.repos.d/CentOS-Ceph-Hammer.repo
+{% elif base_distro == 'ubuntu' %}
+RUN echo $(base64 -w0 "${UBUNTU_SOURCES_LIST}") | base64 -d > /etc/apt/sources.list
+{% endif %}
+{% endblock %}
+EOF
+
+    rm "${PIP_CONF}"
 }
 
 function detect_distro {
