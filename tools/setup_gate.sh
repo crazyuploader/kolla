@@ -28,36 +28,54 @@ function setup_config {
     # Use Infra provided pypi.
     # Wheel package mirror may be not compatible. So do not enable it.
     PIP_CONF=$(mktemp)
-    cat > ${PIP_CONF} <<EOF
+    cat > "${PIP_CONF}" <<EOF
 [global]
 timeout = 60
 index-url = $NODEPOOL_PYPI_MIRROR
 trusted-host = $NODEPOOL_MIRROR_HOST
 EOF
-    echo "RUN echo $(base64 -w0 ${PIP_CONF}) | base64 -d > /etc/pip.conf" | sudo tee /etc/kolla/header
-    rm ${PIP_CONF}
-    sed -i 's|^#include_header.*|include_header = /etc/kolla/header|' /etc/kolla/kolla-build.conf
-
+    TEMPLATE_OVERRIDES="/etc/kolla/template-overrides.j2"
     # NOTE(Jeffrey4l): use different a docker namespace name in case it pull image from hub.docker.io when deplying
-    sed -i 's|^#namespace.*|namespace = lokolla|' /etc/kolla/kolla-build.conf
+    sed -i -e "s|^#namespace.*|namespace = lokolla|" \
+        -e "s|^#template_override.*|template_override = $TEMPLATE_OVERRIDES|" \
+        /etc/kolla/kolla-build.conf
 
-    if [[ "${DISTRO}" == "Debian" ]]; then
-        # Infra does not sign thier mirrors so we ignore gpg signing in the gate
-        echo "RUN echo 'APT::Get::AllowUnauthenticated \"true\";' > /etc/apt/apt.conf" | sudo tee -a /etc/kolla/header
+    cat > "${TEMPLATE_OVERRIDES}" <<EOF
+{% extends parent_template %}
 
-        # Optimize the repos to take advantage of the Infra provided mirrors for Ubuntu
-        sed -i 's|^#apt_sources_list.*|apt_sources_list = /etc/kolla/sources.list|' /etc/kolla/kolla-build.conf
-        sudo cp /etc/apt/sources.list /etc/kolla/sources.list
-        sudo cat /etc/apt/sources.list.available.d/ceph-deb-hammer.list | sudo tee -a /etc/kolla/sources.list
-        sudo cat /etc/apt/sources.list.available.d/ubuntu-cloud-archive.list | sudo tee -a /etc/kolla/sources.list
-        # Append non-infra provided repos to list
-        cat << EOF | sudo tee -a /etc/kolla/sources.list
-deb http://nyc2.mirrors.digitalocean.com/mariadb/repo/10.0/ubuntu trusty main
-deb http://repo.percona.com/apt trusty main
-deb http://packages.elastic.co/elasticsearch/2.x/debian stable main
-deb http://packages.elastic.co/kibana/4.4/debian stable main
+{% block base_header %}
+RUN echo $(base64 -w0 "${PIP_CONF}") | base64 -d > /etc/pip.conf
+{% endblock %}
+
+{% block base_footer %}
+{% if base_distro == 'centos' %}
+RUN sed -i -e 's|^\(mirrorlist.*\)|#\1|' \
+        -e 's|^#baseurl=http:\/\/mirror.centos.org|baseurl=http:\/\/$NODEPOOL_MIRROR_HOST|' \
+        /etc/yum.repos.d/CentOS-Base.repo \
+    && sed -i -e 's|^\(mirrorlist.*\)|#\1|' \
+        -e 's|^#baseurl=http:\/\/download.fedoraproject.org\/pub|baseurl=http:\/\/$NODEPOOL_MIRROR_HOST|' \
+        /etc/yum.repos.d/epel.repo \
+    && sed -i -e 's|^baseurl=http:\/\/mirror.centos.org|baseurl=http:\/\/$NODEPOOL_MIRROR_HOST|' \
+        /etc/yum.repos.d/CentOS-Ceph-Hammer.repo
+{% elif base_distro == 'oracle' %}
+RUN sed -i -e 's|^\(mirrorlist.*\)|#\1|' \
+        -e 's|^#baseurl=http:\/\/mirror.centos.org|baseurl=http:\/\/$NODEPOOL_MIRROR_HOST|' \
+        /etc/yum.repos.d/oraclelinux-extras.repo \
+    && sed -i -e 's|^\(mirrorlist.*\)|#\1|' \
+        -e 's|^#baseurl=http:\/\/download.fedoraproject.org\/pub|baseurl=http:\/\/$NODEPOOL_MIRROR_HOST|' \
+        /etc/yum.repos.d/epel.repo \
+    && sed -i -e 's|^baseurl=http:\/\/mirror.centos.org|baseurl=http:\/\/$NODEPOOL_MIRROR_HOST|' \
+        /etc/yum.repos.d/CentOS-Ceph-Hammer.repo
+{% elif base_distro == 'ubuntu' %}
+RUN sed -i -e 's|^http:\/\/archive.ubuntu.com|http:\/\/$NODEPOOL_MIRROR_HOST|' \
+        -e 's|^http:\/\/ubuntu-cloud-archive.canonical.com\/ubuntu|http:\/\/$NODEPOOL_MIRROR_HOST\/ubuntu-cloud-archive|' \
+        -e 's|^http:\/\/download.ceph.com\/debian-hammer|http:\/\/$NODEPOOL_MIRROR_HOST\/ceph-deb-hammer|' \
+        /etc/apt/sources.list
+{% endif %}
+{% endblock %}
 EOF
-    fi
+
+    rm "${PIP_CONF}"
 }
 
 function detect_distro {
