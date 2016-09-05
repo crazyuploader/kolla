@@ -68,6 +68,7 @@ def make_a_logger(conf=None, image_name=None):
             handler = logging.FileHandler(filename, delay=True)
         handler.setFormatter(logging.Formatter(logging.BASIC_FORMAT))
         log.addHandler(handler)
+        log.propagate = False
     if conf is not None and conf.debug:
         log.setLevel(logging.DEBUG)
     else:
