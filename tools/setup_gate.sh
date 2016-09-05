@@ -11,6 +11,7 @@ source /etc/nodepool/provider
 NODEPOOL_MIRROR_HOST=${NODEPOOL_MIRROR_HOST:-mirror.$NODEPOOL_REGION.$NODEPOOL_CLOUD.openstack.org}
 NODEPOOL_MIRROR_HOST=$(echo $NODEPOOL_MIRROR_HOST|tr '[:upper:]' '[:lower:]')
 NODEPOOL_PYPI_MIRROR=${NODEPOOL_PYPI_MIRROR:-http://$NODEPOOL_MIRROR_HOST/pypi/simple}
+NODEPOOL_CENTOS_MIRROR=${NODEPOOL_CENTOS_MIRROR:-http://$NODEPOOL_MIRROR_HOST/centos}
 
 # Just for mandre :)
 if [[ ! -f /etc/sudoers.d/jenkins ]]; then
@@ -33,6 +34,25 @@ function setup_config {
 timeout = 60
 index-url = $NODEPOOL_PYPI_MIRROR
 trusted-host = $NODEPOOL_MIRROR_HOST
+EOF
+
+    TEMPLATE_OVERRIDES="/etc/kolla/template-overrides.j2"
+    cat > "${TEMPLATE_OVERRIDES}" <<EOF
+{% extends parent_template %}
+
+{% block base_footer %}
+{% if base_distro == 'centos' %}
+RUN sed -i -e 's/^\(mirrorlist.*\)/#\1/g' -e 's/^#baseurl=http:\/\/mirror.centos.org/baseurl=http:\/\/$NODEPOOL_MIRROR_HOST/etc/yum.repos.d/CentOS-Base.repo \
+        && sed -i -e 's/^\(mirrorlist.*\)/#\1/g' -e 's/^#baseurl=http:\/\/download.fedoraproject.org\/pub/baseurl=http:\/\/$NODEPOOL_MIRROR_HOST/' /etc/yum.repos.d/epel.repo \
+        && sed -i -e 's/^baseurl=http:\/\/mirror.centos.org/baseurl=http:\/\/$NODEPOOL_MIRROR_HOST/' /etc/yum.repos.d/CentOS-Ceph-Hammer.repo \
+        && sed -i -e 's/^baseurl=http:\/\/mirror.centos.org/baseurl=http:\/\/$NODEPOOL_MIRROR_HOST/' /etc/yum.repos.d/CentOS-QEMU-EV.repo
+{% endif %}
+{% if base_distro == 'oracle' %}
+RUN sed -i -e 's/^\(mirrorlist.*\)/#\1/g' -e 's/^#baseurl=http:\/\/download.fedoraproject.org\/pub/baseurl=http:\/\/$NODEPOOL_MIRROR_HOST/' /etc/yum.repos.d/epel.repo \
+        && sed -i -e 's/^baseurl=http:\/\/mirror.centos.org/baseurl=http:\/\/$NODEPOOL_MIRROR_HOST/' /etc/yum.repos.d/CentOS-Ceph-Hammer.repo \
+        && sed -i -e 's/^baseurl=http:\/\/mirror.centos.org/baseurl=http:\/\/$NODEPOOL_MIRROR_HOST/' /etc/yum.repos.d/CentOS-QEMU-EV.repo
+{% endif %}
+{% endblock %}
 EOF
     echo "RUN echo $(base64 -w0 ${PIP_CONF}) | base64 -d > /etc/pip.conf" | sudo tee /etc/kolla/header
     rm ${PIP_CONF}
