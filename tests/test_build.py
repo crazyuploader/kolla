@@ -35,6 +35,8 @@ class BuildTest(object):
         self.useFixture(log_fixture.SetLogLevel([__name__],
                                                 logging.logging.INFO))
         self.build_args = [__name__, "--debug", '--threads', '4']
+        if os.path.exists('/etc/kolla/template-overrides.j2'):
+            self.build_args.extend(['--template-override', '/etc/kolla/template-overrides.j2'])
 
     @testtools.skipUnless(os.environ.get('DOCKER_BUILD_TEST'),
                           'Skip the docker build test')
