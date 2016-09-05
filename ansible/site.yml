@@ -61,7 +61,6 @@
 
 - hosts:
     - keystone
-    - memcached
   roles:
     - { role: keystone,
         tags: keystone,
@@ -72,8 +71,6 @@
     - swift-container-server
     - swift-object-server
     - swift-proxy-server
-    - rabbitmq
-    - memcached
   roles:
     - { role: swift,
         tags: swift,
@@ -83,8 +80,6 @@
     - ceph-mon
     - glance-api
     - glance-registry
-    - rabbitmq
-    - memcached
   roles:
     - { role: glance,
         tags: glance,
@@ -93,14 +88,11 @@
 - hosts:
     - ceph-mon
     - compute
-    - glance-api
     - nova-api
     - nova-conductor
     - nova-consoleauth
     - nova-novncproxy
     - nova-scheduler
-    - rabbitmq
-    - memcached
   roles:
     - { role: nova,
         tags: nova,
@@ -116,8 +108,6 @@
     - neutron-metadata-agent
     - compute
     - manila-share
-    - rabbitmq
-    - memcached
   roles:
     - { role: neutron,
         tags: neutron,
@@ -129,8 +119,6 @@
     - cinder-backup
     - cinder-scheduler
     - cinder-volume
-    - rabbitmq
-    - memcached
   roles:
     - { role: cinder,
         tags: cinder,
@@ -140,8 +128,6 @@
     - heat-api
     - heat-api-cfn
     - heat-engine
-    - rabbitmq
-    - memcached
   roles:
     - { role: heat,
         tags: heat,
@@ -149,7 +135,6 @@
 
 - hosts:
     - horizon
-    - memcached
   roles:
     - { role: horizon,
         tags: horizon,
@@ -158,8 +143,6 @@
 - hosts:
     - murano-api
     - murano-engine
-    - rabbitmq
-    - memcached
   roles:
     - { role: murano,
         tags: murano,
@@ -170,8 +153,6 @@
     - ironic-conductor
     - ironic-inspector
     - ironic-pxe
-    - rabbitmq
-    - memcached
   roles:
     - { role: ironic,
         tags: ironic,
@@ -180,8 +161,6 @@
 - hosts:
     - magnum-api
     - magnum-conductor
-    - rabbitmq
-    - memcached
   roles:
     - { role: magnum,
         tags: magnum,
@@ -191,8 +170,6 @@
     - mistral-api
     - mistral-engine
     - mistral-executor
-    - rabbitmq
-    - memcached
   roles:
     - { role: mistral,
         tags: mistral,
@@ -209,8 +186,6 @@
     - manila-api
     - manila-share
     - manila-scheduler
-    - rabbitmq
-    - memcached
   roles:
     - { role: manila,
         tags: manila,
@@ -226,8 +201,6 @@
 
 - hosts:
     - aodh
-    - rabbitmq
-    - memcached
   roles:
     - { role: aodh,
         tags: aodh,
@@ -237,8 +210,6 @@
     - congress-api
     - congress-policy-engine
     - congress-datasource
-    - rabbitmq
-    - memcached
   roles:
     - { role: congress,
         tags: congress,
@@ -255,8 +226,6 @@
     - watcher-api
     - watcher-engine
     - watcher-applier
-    - rabbitmq
-    - memcached
   roles:
     - { role: watcher,
         tags: watcher,
