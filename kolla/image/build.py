@@ -55,19 +55,26 @@ from kolla.template import methods as jinja_methods
 from kolla import version
 
 
+ROOT_LOGGER = None
+
+
 def make_a_logger(conf=None, image_name=None):
-    if image_name:
-        log = logging.getLogger(".".join([__name__, image_name]))
+    global ROOT_LOGGER
+    log = None
+    formatter = logging.Formatter(logging.BASIC_FORMAT)
+    if conf is None or not conf.logs_dir or not image_name:
+        if not ROOT_LOGGER:
+            ROOT_LOGGER = logging.getLogger(__name__)
+            stream_handler = logging.StreamHandler(sys.stdout)
+            stream_handler.setFormatter(formatter)
+            ROOT_LOGGER.addHandler(stream_handler)
+        log = ROOT_LOGGER
     else:
-        log = logging.getLogger(__name__)
-    if not log.handlers:
-        if conf is None or not conf.logs_dir or not image_name:
-            handler = logging.StreamHandler(sys.stdout)
-        else:
-            filename = os.path.join(conf.logs_dir, "%s.log" % image_name)
-            handler = logging.FileHandler(filename, delay=True)
-        handler.setFormatter(logging.Formatter(logging.BASIC_FORMAT))
-        log.addHandler(handler)
+        log = logging.getLogger('.'.join([__name__, image_name]))
+        filename = os.path.join(conf.logs_dir, '{}.log'.format(image_name))
+        file_handler = logging.FileHandler(filename, delay=True)
+        file_handler.setFormatter(formatter)
+        log.addHandler(file_handler)
     if conf is not None and conf.debug:
         log.setLevel(logging.DEBUG)
     else:
@@ -672,6 +679,7 @@ class KollaWorker(object):
                 env = jinja2.Environment(  # nosec: not used to render HTML
                     loader=jinja2.FileSystemLoader(template_path))
                 env.filters.update(self._get_filters())
+                env.globals.update(self._get_methods())
                 template = env.get_template(template_name)
             if self.include_header:
                 with open(self.include_header, 'r') as f:
