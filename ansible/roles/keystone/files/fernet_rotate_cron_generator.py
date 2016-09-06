@@ -20,6 +20,8 @@ import argparse
 import json
 import sys
 
+from kolla._i18n import _
+
 MINUTE_SPAN = 1
 HOUR_SPAN = 60
 DAY_SPAN = 24 * HOUR_SPAN
@@ -88,15 +90,15 @@ def main():
         intervals for a node in a group of nodes to ensure each node runs
         a cron in round robbin style.''')
     parser.add_argument('-t', '--time',
-                        help='Time in seconds for a token rotation cycle',
+                        help=_('Time in seconds for a token rotation cycle'),
                         required=True,
                         type=int)
     parser.add_argument('-i', '--index',
-                        help='Index of host starting from 0',
+                        help=_('Index of host starting from 0'),
                         required=True,
                         type=int)
     parser.add_argument('-n', '--number',
-                        help='Number of tokens that should exist',
+                        help=_('Number of tokens that should exist'),
                         required=True,
                         type=int)
     args = parser.parse_args()
