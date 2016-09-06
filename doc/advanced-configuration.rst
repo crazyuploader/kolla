@@ -208,3 +208,16 @@ first disable the deployment of the central logging.
 
 Now you can use the parameter ``elasticsearch_address`` to configure the
 address of the external Elasticsearch environment.
+
+Non-default database port
+=========================
+
+For environments that have default database port already used by other
+database server or otherwise it is required Kolla sets up a different
+port database server will listen on. To do this set the below variable
+to a non-default port number. For example:
+
+::
+
+    database_port: 3307
+
