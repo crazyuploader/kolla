@@ -18,7 +18,8 @@ from oslo_config import types
 from kolla.version import version_info as version
 
 
-BASE_OS_DISTRO = ['centos', 'ubuntu', 'oraclelinux', 'debian']
+BASE_OS_DISTRO = ['centos', 'ubuntu', 'oraclelinux', 'debian', 'fedora',
+                  'rhel']
 DISTRO_RELEASE = {
     'centos': '7',
     'redhat': '7',
