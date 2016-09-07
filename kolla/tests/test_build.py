@@ -68,7 +68,7 @@ class TasksTest(base.TestCase):
             'HTTP_PROXY': 'http://localhost:8080',
             'NO_PROXY': '127.0.0.1'
         }
-        self.conf.set_override('build_args', build_args)
+        self.conf.set_override('build_args', build_args, enforce_type=True)
         push_queue = mock.Mock()
         builder = build.BuildTask(self.conf, self.image, push_queue)
         builder.run()
@@ -105,7 +105,7 @@ class TasksTest(base.TestCase):
         build_args = {
             'http_proxy': 'http://localhost:8080',
         }
-        self.conf.set_override('build_args', build_args)
+        self.conf.set_override('build_args', build_args, enforce_type=True)
 
         push_queue = mock.Mock()
         builder = build.BuildTask(self.conf, self.image, push_queue)
@@ -152,7 +152,7 @@ class KollaWorkerTest(base.TestCase):
         self.images = [image, image_child]
 
     def test_supported_base_type(self):
-        rh_base = ['fedora', 'centos', 'oraclelinux', 'rhel']
+        rh_base = ['centos', 'oraclelinux', 'rhel']
         rh_type = ['source', 'binary', 'rdo', 'rhos']
         deb_base = ['ubuntu', 'debian']
         deb_type = ['source', 'binary']
@@ -160,22 +160,24 @@ class KollaWorkerTest(base.TestCase):
         for base_distro, install_type in itertools.chain(
                 itertools.product(rh_base, rh_type),
                 itertools.product(deb_base, deb_type)):
-            self.conf.set_override('base', base_distro)
-            self.conf.set_override('install_type', install_type)
+            self.conf.set_override('base', base_distro, enforce_type=True)
+            self.conf.set_override('install_type', install_type,
+                                   enforce_type=True)
             # should no exception raised
             build.KollaWorker(self.conf)
 
     def test_unsupported_base_type(self):
         for base_distro, install_type in itertools.product(
                 ['ubuntu', 'debian'], ['rdo', 'rhos']):
-            self.conf.set_override('base', base_distro)
-            self.conf.set_override('install_type', install_type)
+            self.conf.set_override('base', base_distro, enforce_type=True)
+            self.conf.set_override('install_type', install_type,
+                                   enforce_type=True)
             self.assertRaises(build.KollaMismatchBaseTypeException,
                               build.KollaWorker, self.conf)
 
     def test_build_image_list_adds_plugins(self):
 
-        self.conf.set_override('install_type', 'source')
+        self.conf.set_override('install_type', 'source', enforce_type=True)
 
         kolla = build.KollaWorker(self.conf)
         kolla.setup_working_dir()
@@ -208,7 +210,7 @@ class KollaWorkerTest(base.TestCase):
 
     def test_pre_defined_exist_profile(self):
         # default profile include the fake image: image-base
-        self.conf.set_override('profile', ['default'])
+        self.conf.set_override('profile', ['default'], enforce_type=True)
         kolla = build.KollaWorker(self.conf)
         kolla.images = self.images
         kolla.filter_images()
@@ -217,7 +219,7 @@ class KollaWorkerTest(base.TestCase):
 
     def test_pre_defined_exist_profile_not_include(self):
         # infra profile do not include the fake image: image-base
-        self.conf.set_override('profile', ['infra'])
+        self.conf.set_override('profile', ['infra'], enforce_type=True)
         kolla = build.KollaWorker(self.conf)
         kolla.images = self.images
         kolla.filter_images()
@@ -226,7 +228,7 @@ class KollaWorkerTest(base.TestCase):
 
     def test_pre_defined_not_exist_profile(self):
         # NOTE(jeffrey4l): not exist profile will raise ValueError
-        self.conf.set_override('profile', ['not_exist'])
+        self.conf.set_override('profile', ['not_exist'], enforce_type=True)
         kolla = build.KollaWorker(self.conf)
         kolla.images = self.images
         self.assertRaises(ValueError,
