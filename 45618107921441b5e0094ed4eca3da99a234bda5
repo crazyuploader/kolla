@@ -2,6 +2,63 @@
   "comments": [
     {
       "key": {
+        "uuid": "9a89bdaa_5bc204ea",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 167
+      },
+      "writtenOn": "2016-09-08T10:23:38Z",
+      "side": 1,
+      "message": "Not sure here. Should we introduce a new section \"Monitoring\" or something like this? Collected is not a feature/service of OpenStack.",
+      "revId": "45618107921441b5e0094ed4eca3da99a234bda5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_b644074a",
+        "filename": "ansible/inventory/all-in-one",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 167
+      },
+      "writtenOn": "2016-09-08T10:23:38Z",
+      "side": 1,
+      "message": "Is this correct? I think the service has to be started on the compute nodes and not on the control nodes?",
+      "revId": "45618107921441b5e0094ed4eca3da99a234bda5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_367717a1",
+        "filename": "ansible/roles/collectd/tasks/config.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 167
+      },
+      "writtenOn": "2016-09-08T10:23:38Z",
+      "side": 1,
+      "message": "According to https://collectd.org the name of the project is collectd and not CollectD.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "45618107921441b5e0094ed4eca3da99a234bda5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a89bdaa_9b3d6cdf",
         "filename": "ansible/roles/collectd/tasks/start.yml",
         "patchSetId": 4
@@ -13,6 +70,23 @@
       "writtenOn": "2016-09-08T10:20:32Z",
       "side": 1,
       "message": "how this works? how the collectd know he need read the proc info from /hostproc?",
+      "revId": "45618107921441b5e0094ed4eca3da99a234bda5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_967e2368",
+        "filename": "ansible/roles/collectd/templates/collectd.json.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 167
+      },
+      "writtenOn": "2016-09-08T10:23:38Z",
+      "side": 1,
+      "message": "I am missing a plugin specific configuration file. https://github.com/openstack/collectd-ceilometer-plugin/blob/master/collectd_ceilometer/settings.py#L52-L59 required URL and credentials for Ceilometer.",
       "revId": "45618107921441b5e0094ed4eca3da99a234bda5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
