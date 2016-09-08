@@ -34,6 +34,23 @@
       "revId": "dab13c4442efdff6c19423fed27a7239b53c3055",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_74c25b54",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-09-08T17:51:12Z",
+      "side": 1,
+      "message": "how the end-user know the valid value?\nwhat\u0027s the possible value? why not use boolean value?\n\n{% if manila_dhss \u003d\u003d \"True\" %}\ndriver_handles_share_servers \u003d True\n{% elif manila_dhss \u003d\u003d \"False\" %}\ndriver_handles_share_servers \u003d False\n{% endif %}\n\n\nthis is redundancy.\n\nwhy not try to use \n\ndriver_handles_share_servers \u003d {% \u0027True\u0027 if xxx|bool elese \u0027False %}",
+      "revId": "dab13c4442efdff6c19423fed27a7239b53c3055",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
