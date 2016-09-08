@@ -6,6 +6,7 @@ MAINTAINER {{ maintainer }}
 {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
     {% set rabbitmq_packages = [
         'hostname',
+        'erlang-hipe',
         'https://github.com/rabbitmq/rabbitmq-server/releases/download/rabbitmq_v3_5_7/rabbitmq-server-3.5.7-1.noarch.rpm'
     ] %}
 
@@ -13,6 +14,7 @@ MAINTAINER {{ maintainer }}
 
 {% elif base_distro == 'ubuntu' %}
     {% set rabbitmq_packages = [
+        'erlang-base-hipe',
         'rabbitmq-server'
     ] %}
 
@@ -20,6 +22,7 @@ MAINTAINER {{ maintainer }}
 
 {% elif base_distro == 'debian' %}
     {% set rabbitmq_packages = [
+        'erlang-base-hipe',
         'erlang-nox',
         'http://www.rabbitmq.com/releases/rabbitmq-server/v3.5.7/rabbitmq-server_3.5.7-1_all.deb'
     ] %}
