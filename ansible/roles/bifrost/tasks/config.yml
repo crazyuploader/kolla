@@ -1,4 +1,14 @@
 ---
+- name: Ensuring id_rsa.pub exist
+  file:
+    path: "/root/.ssh/id_rsa.pub"
+  register: result
+  ignore_errors: True
+
+- name: If id_rsa.pub is not exist, generate ssh pubkey
+  shell: ssh-keygen -t rsa -f /root/.ssh/id_rsa -N ""
+  when: result|failed
+
 - name: Ensuring config directories exist
   file:
     path: "{{ node_config_directory }}/{{ item }}"

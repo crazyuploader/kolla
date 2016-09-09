@@ -7,6 +7,11 @@
 - name: gather facts
   setup:
 
+- name: add public key to root user authorized keys
+  authorized_key:
+    user: "{{ansible_user}}"
+    key: "{{ lookup('file', '/root/.ssh/id_rsa.pub') }}"
+
 - name: get node hostname
   shell: echo $(hostname)
   register: node_hostname
