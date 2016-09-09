@@ -1,0 +1,38 @@
+---
+- hosts: localhost
+  vars:
+    keyend: $(`whoami`@`hostname`)
+    cmd: $(sed '/{{keyend}}$/d'  -i ~/.ssh/authorized_keys)
+    tmpfile: /tmp/`hostname`.key.pub
+  vars_files:
+    - ./ip_passwd.yml
+
+  tasks:
+  - name: Check whether the sshpass is installed
+    shell: rpm -qi sshpass >/dev/null
+  - name: Ensuring id_rsa.pub exist
+    file:
+      path: "/root/.ssh/id_rsa.pub"
+    register: result
+    ignore_errors: True
+  - name: If id_rsa.pub is not exist, generate ssh pubkey
+    shell: ssh-keygen -t rsa -f /root/.ssh/id_rsa -N ""
+    when: result|failed
+  - name: delete pub key of host from known_hosts
+    shell: ssh-keygen -f "/root/.ssh/known_hosts" -R {{item.value.ip}}
+    with_dict: "{{ip_passwd}}"
+  - name: create file authorized_keys
+    shell: sshpass -p {{item.value.passwd}} ssh -o StrictHostKeyChecking=no {{item.value.ip}} "mkdir -p ~/.ssh && touch ~/.ssh/authorized_keys"
+    with_dict: "{{ip_passwd}}"
+  - name: edit authorized_keys
+    shell: sshpass -p {{item.value.passwd}} ssh -o StrictHostKeyChecking=no {{item.value.ip}} {{cmd}}
+    with_dict: "{{ip_passwd}}"
+  - name: scp file to host
+    shell: sshpass -p {{item.value.passwd}} scp -o StrictHostKeyChecking=no ~/.ssh/id_rsa.pub  {{item.value.ip}}":"{{tmpfile}}
+    with_dict: "{{ip_passwd}}"
+  - name: add public key for authorized_keys
+    shell: sshpass -p {{item.value.passwd}} ssh -o StrictHostKeyChecking=no {{item.value.ip}} "cat {{tmpfile}} >> ~/.ssh/authorized_keys"
+    with_dict: "{{ip_passwd}}"
+  - name: del tmpfile
+    shell: sshpass -p {{item.value.passwd}} ssh -o StrictHostKeyChecking=no {{item.value.ip}} "rm {{tmpfile}}"
+    with_dict: "{{ip_passwd}}"
