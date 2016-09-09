@@ -31,6 +31,13 @@
   group: name=sudo state=present
   become: True
 
+- name: add public key to default_ssh_user authorized keys
+  authorized_key:
+    user: "{{default_ssh_user}}"
+    key: "{{ kolla_ssh_key.public_key }}"
+  become: True
+  when: create_kolla_user | bool == False
+
 - name: Ensure kolla group is present
   group: name=kolla state=present
   become: True
