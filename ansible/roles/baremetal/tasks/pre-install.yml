@@ -30,6 +30,13 @@
           {% endfor %}
   when: customize_etc_hosts | bool
 
+- name: add public key to ansible_user authorized keys
+  authorized_key:
+    user: "{{ansible_user}}"
+    key: "{{ kolla_ssh_key.public_key }}"
+  become: True
+  when: create_kolla_user | bool == False
+
 - name: ensure sudo group is present
   group: name=sudo state=present
   become: True
