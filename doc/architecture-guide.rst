@@ -74,7 +74,7 @@ several Docker configuration details relevant to Kolla operators.
 Storage driver
 **************
 
-In certain distributions Docker storage driver defaults to devicemapper, which
+In certain distributions Docker storage driver defaults to device mapper, which
 can heavily hit performance of builds and deploys. We suggest to use btrfs or
 aufs as driver. More details on which storage driver to use in
 `Docker documentation <https://docs.docker.com/engine/userguide/storagedriver/selectadriver/>`_.
