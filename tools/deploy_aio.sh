@@ -122,6 +122,6 @@ sanity_check
 
 # TODO(jeffrey4l): make some configure file change and
 # trigger a real reconfigure
-tools/kolla-ansible -vvv reconfigure
+#tools/kolla-ansible -vvv reconfigure
 # TODO(jeffrey4l): need run a real upgrade
-tools/kolla-ansible -vvv upgrade
+#tools/kolla-ansible -vvv upgrade
