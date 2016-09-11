@@ -1,4 +1,4 @@
 {
-    "command": "tgtd -d 1 -f --iscsi portal={{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}:{{ iscsi_port }}",
+    "command": "tgtd -d 1 -f --iscsi portal={% if orchestration_engine == 'KUBERNETES' %}{{ api_interface_address }}{% else %}{{ hostvars[inventory_hostname]['ansible_' + network_interface]['ipv4']['address'] }}{% endif %}:{{ iscsi_port }}",
     "config_files": []
 }
