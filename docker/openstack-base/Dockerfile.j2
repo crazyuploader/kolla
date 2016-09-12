@@ -237,6 +237,7 @@ RUN ln -s openstack-base-source/* /requirements \
     && pip --no-cache-dir install -U virtualenv \
     && virtualenv --system-site-packages /var/lib/kolla/venv \
     && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt \
+{% block openstack_base_pip_packages %}
         Babel \
         Mako \
         MarkupSafe \
@@ -336,6 +337,7 @@ RUN ln -s openstack-base-source/* /requirements \
         unicodecsv \
         warlock \
         wrapt
+{% endblock %}
 
 ENV PATH /var/lib/kolla/venv/bin:$PATH
 
