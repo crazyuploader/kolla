@@ -22,6 +22,30 @@
       "revId": "4bdf43c34d9e0e82817f9633b11ae93b3b74d7e0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_b96e33c7",
+        "filename": "ansible/roles/neutron/templates/neutron.conf.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2016-09-12T05:31:08Z",
+      "side": 1,
+      "message": "When building the template, if enable_neutron_lbaas is True, [service_providers] section is inserted in the config file. \ntransport_url should be at [default], but if lbaas is enabled it will be inside [service_providers], which is wrong. Moving before that section ensure that always will be inside [default]",
+      "parentUuid": "9a89bdaa_73d04c54",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 256
+      },
+      "revId": "4bdf43c34d9e0e82817f9633b11ae93b3b74d7e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
