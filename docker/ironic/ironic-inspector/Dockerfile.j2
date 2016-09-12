@@ -7,9 +7,11 @@ MAINTAINER {{ maintainer }}
     {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
         {% set ironic_inspector_packages = ['openstack-ironic-inspector'] %}
     {% endif %}
-
 {{ macros.install_packages(ironic_inspector_packages | customizable("packages")) }}
 
+{% elif install_type == 'source' %}
+    RUN /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt \
+    ironic-inspector
 {% endif %}
 
 {% block ironic_inspector_footer %}{% endblock %}
