@@ -19,7 +19,7 @@ connection = mysql+pymysql://{{ ceilometer_database_user }}:{{ ceilometer_databa
 {% endif %}
 
 [keystone_authtoken]
-memcached_servers = {{ kolla_internal_fqdn }}:{{ memcached_port }}
+memcached_servers = {{ memcache_servers }}
 auth_uri = {{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_public_port }}
 project_domain_name = Default
 project_name = service
