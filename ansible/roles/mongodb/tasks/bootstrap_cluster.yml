@@ -1,7 +1,6 @@
 ---
 - name: Copying the mongodb replication set bootstrap script
-  template: src=bootstrap_cluster.js.j2 dest=/tmp/mongodb_bootstrap_replication_set.js
-  delegate_to: "{{ groups['mongodb'][0] }}"
+  local_action: template src=bootstrap_cluster.js.j2 dest=/tmp/mongodb_bootstrap_replication_set.js
   run_once: True
 
 - name: Bootstraping the mongodb replication set
