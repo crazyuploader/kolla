@@ -379,3 +379,28 @@ ceph_cache_rule: "cache host firstn"
 # Manila - Shared File Systems Options
 #######################################
 driver_handles_share_servers: "True"
+
+#################################
+# Common Options
+#################################
+
+_transport_url_ansible: "rabbit://{% for host in groups['rabbitmq'] %}{{ rabbitmq_user }}:{{ rabbitmq_password }}@{{ hostvars[host]['ansible_' + hostvars[host]['api_interface']]['ipv4']['address'] }}:{{ rabbitmq_port }}{% if not loop.last %},{% endif %}{% endfor %}"
+_transport_url_k8s: "rabbit://{{ rabbitmq_user }}:{{ rabbitmq_password }}@rabbitmq:{{ rabbitmq_port }}"
+transport_url: "{{ _transport_url_ansible if orchestration_engine == 'ANSIBLE' else _transport_url_k8s }}"
+
+_auth_uri_ansible: "{{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_public_port }}"
+_auth_uri_k8s: "{{ keystone_internal_url }}"
+auth_uri: "{{ _auth_uri_ansible if orchestration_engine == 'ANSIBLE' else _auth_uri_k8s }}"
+
+_auth_url_ansible: "{{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}"
+_auth_url_k8s: "{{ keystone_admin_url }}"
+auth_url: "{{ _auth_url_ansible if orchestration_engine == 'ANSIBLE' else _auth_url_k8s }}"
+
+_memcached_servers_ansible: "{% for host in groups['memcached'] %}{{ hostvars[host]['ansible_' + hostvars[host]['api_interface']]['ipv4']['address'] }}:{{ memcached_port }}{% if not loop.last %},{% endif %}{% endfor %}"
+_memcache_servers_k8s: "memcached"
+memcache_servers: "{{ _memcached_servers_ansible if orchestration_engine == 'ANSIBLE' else _memcache_servers_k8s }}"
+
+_database_address_port_ansible: "{{ kolla_internal_fqdn }}:{{ database_port }}"
+_database_address_port_k8s: "mariadb:{{ database_port }}"
+database_address_port: "{{ _database_address_port_ansible if orchestration_engine == 'ANSIBLE' else _database_address_port_k8s }}"
+
