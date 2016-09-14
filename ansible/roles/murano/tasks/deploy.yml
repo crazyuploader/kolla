@@ -7,7 +7,6 @@
         inventory_hostname in groups['murano-engine']
 
 - include: bootstrap.yml
-  when: inventory_hostname in groups['murano-api']
 
 - include: start.yml
   when: inventory_hostname in groups['murano-api'] or

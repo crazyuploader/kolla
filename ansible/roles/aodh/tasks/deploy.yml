@@ -9,7 +9,6 @@
         inventory_hostname in groups['aodh-notifier']
 
 - include: bootstrap.yml
-  when: inventory_hostname in groups['aodh-api']
 
 - include: start.yml
   when: inventory_hostname in groups['aodh-api'] or

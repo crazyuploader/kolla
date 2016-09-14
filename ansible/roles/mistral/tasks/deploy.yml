@@ -8,7 +8,6 @@
         inventory_hostname in groups['mistral-executor']
 
 - include: bootstrap.yml
-  when: inventory_hostname in groups['mistral-api']
 
 - include: start.yml
   when: inventory_hostname in groups['mistral-api'] or

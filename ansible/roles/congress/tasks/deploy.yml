@@ -8,7 +8,6 @@
         inventory_hostname in groups['congress-datasource']
 
 - include: bootstrap.yml
-  when: inventory_hostname in groups['congress-api']
 
 - include: start.yml
   when: inventory_hostname in groups['congress-api'] or

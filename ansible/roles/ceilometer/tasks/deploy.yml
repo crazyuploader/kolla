@@ -7,7 +7,6 @@
         inventory_hostname in groups['compute']
 
 - include: bootstrap.yml
-  when: inventory_hostname in groups['ceilometer']
 
 - include: start.yml
   when: inventory_hostname in groups['ceilometer'] or

@@ -8,7 +8,6 @@
         inventory_hostname in groups['manila-scheduler']
 
 - include: bootstrap.yml
-  when: inventory_hostname in groups['manila-api']
 
 - include: start.yml
   when: inventory_hostname in groups['manila-api'] or

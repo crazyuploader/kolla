@@ -8,7 +8,6 @@
         inventory_hostname in groups['barbican-keystone-listener']
 
 - include: bootstrap.yml
-  when: inventory_hostname in groups['barbican-api']
 
 - include: start.yml
   when: inventory_hostname in groups['barbican-api'] or

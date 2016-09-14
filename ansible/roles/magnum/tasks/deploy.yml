@@ -7,7 +7,6 @@
         inventory_hostname in groups['magnum-conductor']
 
 - include: bootstrap.yml
-  when: inventory_hostname in groups['magnum-api']
 
 - include: start.yml
   when: inventory_hostname in groups['magnum-api'] or
