@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a8ec9b2_c9b9b430",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-14T07:10:56Z",
+      "side": 1,
+      "message": "For the same rationale as flexibility for overridding multiple databases, we want the same flexibility for overridding multiple transports.  I understand the objective, but it doesn\u0027t fit in with our scalability plans.",
+      "revId": "9f21a23da38e3a9ded9b49896236e1fee7feea66",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_c96294d8",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-14T07:10:56Z",
+      "side": 1,
+      "message": "I\u0027ll have to think more deeply about this one.  We may need per service auth overrides, or we may not.  Paul, any feedback?\n\nMy main concern is the elimination of the option for achieving multi-region.  I know authentication is involved there in a special way and I\u0027m just not sure either way if a global would eliminate the ability to execute multi-region.",
+      "revId": "9f21a23da38e3a9ded9b49896236e1fee7feea66",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_a9c1c882",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-14T07:10:56Z",
+      "side": 1,
+      "message": "this part seems like a no-brainer to accept to me.  Paul thoughts?\n\nAlso we need to abstract this nonsense:\nhostvars[host][\u0027ansible_\u0027 + hostvars[host][\u0027api_interface\u0027]][\u0027ipv4\u0027][\u0027address\u0027] to enable IPV6.  That is probably orthogonal to what your after with getting kubernetes going in your environment, but it needs to be done and would get my +2.",
+      "revId": "9f21a23da38e3a9ded9b49896236e1fee7feea66",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_c990d498",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-14T07:10:56Z",
+      "side": 1,
+      "message": "see note on database overrides in different part of the review.",
+      "revId": "9f21a23da38e3a9ded9b49896236e1fee7feea66",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_c91d3468",
+        "filename": "ansible/roles/horizon/templates/local_settings.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-14T07:10:56Z",
+      "side": 1,
+      "message": "I like the concept of a memcache_servers global rather then copying it all over the codebase as we do today",
+      "revId": "9f21a23da38e3a9ded9b49896236e1fee7feea66",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_f67e4fad",
+        "filename": "ansible/roles/neutron/templates/neutron.conf.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-14T07:10:56Z",
+      "side": 1,
+      "message": "we want to keep the flexibility to enable per-service databases, and this particular change eliminates that flexibility by changing neutron_database_address to database_address_port.  This locks us into one database server, which is not suitable for our future roadmap.",
+      "revId": "9f21a23da38e3a9ded9b49896236e1fee7feea66",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_76d6bfc6",
+        "filename": "ansible/roles/neutron/templates/neutron.conf.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-14T07:10:56Z",
+      "side": 1,
+      "message": "memcache servers seems like something that can be global and doesn\u0027t need specific overriding",
+      "revId": "9f21a23da38e3a9ded9b49896236e1fee7feea66",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
