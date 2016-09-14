@@ -1,6 +1,5 @@
 ---
 - include: register.yml
-  when: inventory_hostname in groups['gnocchi-api']
 
 - include: config.yml
   when: inventory_hostname in groups['gnocchi-statsd'] or
@@ -8,7 +7,6 @@
         inventory_hostname in groups['gnocchi-metricd']
 
 - include: bootstrap.yml
-  when: inventory_hostname in groups['gnocchi-api']
 
 - include: start.yml
   when: inventory_hostname in groups['gnocchi-statsd'] or
