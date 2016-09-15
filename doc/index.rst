@@ -59,6 +59,7 @@ Kolla Services
    swift-guide
    kibana-guide
    bifrost
+   networking-guide
 
 Developer Docs
 ==============
