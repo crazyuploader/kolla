@@ -16,16 +16,30 @@ function bootstrap_db {
             exit 1
         fi
     done
-    CLUSTER_READY=$(mysql -u root --exec="SHOW STATUS LIKE 'wsrep_cluster_status'" | grep Primary)
-    TIMEOUT=${DB_MAX_TIMEOUT:-60}
-    while [[ -z "${CLUSTER_READY}" ]]; do
-        if [[ ${TIMEOUT} -gt 0 ]]; then
-            let TIMEOUT-=1
-            sleep 1
-        else
-            exit 1
-        fi
-    done
+    if [[ ! "${!KOLLA_KUBERNETES[@]}" ]]; then
+        CLUSTER_READY=$(mysql -u root --exec="SHOW STATUS LIKE 'wsrep_cluster_status'" | grep Primary)
+        TIMEOUT=${DB_MAX_TIMEOUT:-60}
+        while [[ -z "${CLUSTER_READY}" ]]; do
+            if [[ ${TIMEOUT} -gt 0 ]]; then
+                let TIMEOUT-=1
+                sleep 1
+            else
+                exit 1
+            fi
+        done
+    else
+        # KOLLA_KUBERNETES: Wait for the mariadb server to become ready.
+        TIMEOUT=${DB_MAX_TIMEOUT:-60}
+        while ! lsof | grep -sq /var/lib/mysql/mysql.sock &&
+              ! lsof | grep -sq /var/run/mysqld/mysqld.sock ; do
+            if [[ ${TIMEOUT} -gt 0 ]]; then
+                let TIMEOUT-=1
+                sleep 1
+            else
+                exit 1
+            fi
+        done
+    fi
 
     sudo -E kolla_security_reset
     mysql -u root --password="${DB_ROOT_PASSWORD}" -e "GRANT ALL PRIVILEGES ON *.* TO 'root'@'localhost' IDENTIFIED BY '${DB_ROOT_PASSWORD}' WITH GRANT OPTION;"
