@@ -286,13 +286,6 @@ Install Kolla and its dependencies:
 
     pip install kolla
 
-Kolla holds configurations files in ``/usr/share/kolla/etc_examples/kolla/``.
-Copy the configuration files to ``/etc``:
-
-::
-
-    cp -r /usr/share/kolla/etc_examples/kolla /etc/
-
 Installing Kolla and dependencies for development
 -------------------------------------------------
 
