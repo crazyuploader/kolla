@@ -2,6 +2,188 @@
   "comments": [
     {
       "key": {
+        "uuid": "7a8ec9b2_3f33b815",
+        "filename": "ansible/roles/kuryr/defaults/main.yml",
+        "patchSetId": 22
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-15T20:51:45Z",
+      "side": 1,
+      "message": "No private endpoint or admin endpoint?  Even if lacking from kuryr, i\u0027d recommend following standard best practices here of (what is not a best practice cargo copy cult).",
+      "revId": "e1ba7e075e3df60d81b3f35e992a898bf6e71927",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_badfd667",
+        "filename": "ansible/roles/kuryr/tasks/bootstrap.yml",
+        "patchSetId": 22
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-15T20:51:45Z",
+      "side": 1,
+      "message": "this is a strange bindmount.  It is probably implementation specific.  #NOTE would help here explain it as to not cause confusion during later maintenance.  Docker is changing how it operates and /usr/lib/docker might not be a viable solution long term.",
+      "revId": "e1ba7e075e3df60d81b3f35e992a898bf6e71927",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_bac6f697",
+        "filename": "ansible/roles/kuryr/tasks/register.yml",
+        "patchSetId": 22
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-15T20:51:45Z",
+      "side": 1,
+      "message": "what about private urls for intercluster communication?",
+      "revId": "e1ba7e075e3df60d81b3f35e992a898bf6e71927",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_3a6026a5",
+        "filename": "ansible/roles/kuryr/tasks/start.yml",
+        "patchSetId": 22
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-15T20:51:45Z",
+      "side": 1,
+      "message": "note here might hep - or something in the commit message about the bindmount for /usr/lib/docker",
+      "revId": "e1ba7e075e3df60d81b3f35e992a898bf6e71927",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_daf822c6",
+        "filename": "ansible/roles/kuryr/templates/kuryr.conf.j2",
+        "patchSetId": 22
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-15T20:51:45Z",
+      "side": 1,
+      "message": "can this just be kuryr_port or is listen required?",
+      "range": {
+        "startLine": 2,
+        "startChar": 110,
+        "endLine": 2,
+        "endChar": 116
+      },
+      "revId": "e1ba7e075e3df60d81b3f35e992a898bf6e71927",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_1a160af1",
+        "filename": "ansible/roles/kuryr/templates/kuryr.conf.j2",
+        "patchSetId": 22
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-15T20:51:45Z",
+      "side": 1,
+      "message": "ya i am pretty sure somewhere in here we need an external keystone endpoint for usage of kolla_extrenal_fqdn",
+      "revId": "e1ba7e075e3df60d81b3f35e992a898bf6e71927",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_9ab77af4",
+        "filename": "doc/index.rst",
+        "patchSetId": 22
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-15T20:51:45Z",
+      "side": 1,
+      "message": "delete line 62 - we dont need a new section",
+      "revId": "e1ba7e075e3df60d81b3f35e992a898bf6e71927",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_9a85ba08",
+        "filename": "doc/kuryr-guide.rst",
+        "patchSetId": 22
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-15T20:51:45Z",
+      "side": 1,
+      "message": "explain what the IP address is as well as the port",
+      "revId": "e1ba7e075e3df60d81b3f35e992a898bf6e71927",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_1aa9aa7b",
+        "filename": "doc/kuryr-guide.rst",
+        "patchSetId": 22
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-15T20:51:45Z",
+      "side": 1,
+      "message": "change , to :",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 28
+      },
+      "revId": "e1ba7e075e3df60d81b3f35e992a898bf6e71927",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_5abdf2b5",
+        "filename": "doc/kuryr-guide.rst",
+        "patchSetId": 22
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-15T20:51:45Z",
+      "side": 1,
+      "message": "add :",
+      "revId": "e1ba7e075e3df60d81b3f35e992a898bf6e71927",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8ec9b2_7fb46081",
         "filename": "etc/kolla/globals.yml",
         "patchSetId": 22
@@ -37,6 +219,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "7a8ec9b2_7fb46081",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 19
+      },
+      "revId": "e1ba7e075e3df60d81b3f35e992a898bf6e71927",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_1ad7eaed",
+        "filename": "etc/kolla/globals.yml",
+        "patchSetId": 22
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2016-09-15T20:51:45Z",
+      "side": 1,
+      "message": "we definately need an enable_iscsi, but I\u0027m not sure why its in this patch and appears misssing from the code base.  Something we can sort out in rc2.  for now remove it and speak with sbezverk about it if possible.",
+      "parentUuid": "7a8ec9b2_1a68ca86",
       "range": {
         "startLine": 129,
         "startChar": 0,
