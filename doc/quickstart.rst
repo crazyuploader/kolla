@@ -27,6 +27,27 @@ started with deploying OpenStack on bare metal or a virtual machine with Kolla.
 There are other deployment environments referenced below in
 `Additional Environments`_.
 
+Automatic host bootstrap
+========================
+
+.. note:: New in Newton
+
+To quickly prepare hosts for Kolla, you can use our ``bootstrap-servers``
+playbook. This is ansible playbook working on ubuntu 14.04, 16.04 and centos 7
+hosts to install and prepare cluster for Kolla installation.
+
+.. note:: Installation of dependencies for deployment node and configuration
+   of Kolla interfaces is still required prior to running this command
+
+Command to run the playbook:
+
+::
+
+    kolla-ansible -i <<inventory file>> bootstrap-servers
+
+To learn more about inventory file, follow :ref:`edit-inventory`.
+
+
 Install Dependencies
 ====================
 
