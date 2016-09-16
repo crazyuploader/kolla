@@ -27,10 +27,15 @@ cd "$(dirname "$REAL_PATH")/.."
 
 NETWORK_MANAGER="neutron"
 
-# Test for credentials set
+# Test for credentials set, if no Keystone credentials specified. source it.
 if [[ "${OS_USERNAME}" == "" ]]; then
-    echo "No Keystone credentials specified.  Try running source openrc"
-    exit
+    echo "No Keystone credentials specified. running source openrc now"
+    if [ ! -f "/etc/kolla/admin-openrc.sh" ];then
+        echo "Admin openrc file does not exist, creating it automatically"
+        kolla-ansible post-deploy
+    fi
+    . /etc/kolla/admin-openrc.sh
+    echo "Source openrc complete"
 fi
 
 # Test to ensure configure script is run only once
