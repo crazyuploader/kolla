@@ -34,6 +34,9 @@ MAINTAINER {{ maintainer }}
 
 {{ macros.install_packages(ironic_conductor_packages | customizable("packages")) }}
 
+RUN mkdir -p /var/lib/ironic \
+    && chown -R ironic: /var/lib/ironic
+
 {% block ironic_conductor_footer %}{% endblock %}
 {{ include_footer }}
 
