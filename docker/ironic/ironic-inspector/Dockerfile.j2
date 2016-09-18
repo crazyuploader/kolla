@@ -15,8 +15,10 @@ MAINTAINER {{ maintainer }}
 {{ macros.install_packages(ironic_inspector_packages | customizable("packages")) }}
 
 {% elif install_type == 'source' %}
-RUN /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt \
-    ironic-inspector
+
+    {% set ironic_inspector_pip_packages = ['ironic-inspector'] %}
+    {{ macros.install_pip(ironic_inspector_pip_packages | customizable("pip_packages")) }}
+
 {% endif %}
 
 COPY ironic_sudoers /etc/sudoers.d/ironic_sudoers
