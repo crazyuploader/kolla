@@ -31,6 +31,7 @@
       - "{{ node_config_directory }}/ironic-conductor/:{{ container_config_directory }}/:ro"
       - "/etc/localtime:/etc/localtime:ro"
       - "ironic_pxe:/tftpboot/"
+      - "/dev:/dev:rw"
   when: inventory_hostname in groups['ironic-conductor']
 
 - name: Starting ironic-inspector container
