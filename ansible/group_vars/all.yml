@@ -149,6 +149,7 @@ keystone_ssh_port: "8023"
 
 glance_api_port: "9292"
 glance_registry_port: "9191"
+glance_registry_host: "glance-registry"
 
 nova_api_port: "8774"
 nova_metadata_port: "8775"
@@ -160,6 +161,7 @@ neutron_server_port: "9696"
 cinder_api_port: "8776"
 
 memcached_port: "11211"
+memcached_servers: "memcached"
 
 swift_proxy_server_port: "8080"
 swift_object_server_port: "6000"
@@ -327,9 +329,9 @@ kibana_user: "kibana"
 ####################
 # Keystone options
 ####################
-keystone_admin_url: "{{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}/v3"
-keystone_internal_url: "{{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_public_port }}/v3"
-keystone_public_url: "{{ public_protocol }}://{{ kolla_external_fqdn }}:{{ keystone_public_port }}/v3"
+keystone_admin_url: "{{ admin_protocol }}://{{ kolla_internal_fqdn if orchestration_engine == 'ANSIBLE' else 'keystone-admin' }}:{{ keystone_admin_port }}/v3"
+keystone_internal_url: "{{ internal_protocol }}://{{ kolla_internal_fqdn if orchestration_engine == 'ANSIBLE' else 'keystone-public' }}:{{ keystone_public_port }}/v3"
+keystone_public_url: "{{ public_protocol }}://{{ kolla_external_fqdn if orchestration_engine == 'ANSIBLE' else 'keystone-public' }}:{{ keystone_public_port }}/v3"
 
 keystone_token_provider: "uuid"
 fernet_token_expiry: 86400
