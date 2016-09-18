@@ -37,6 +37,8 @@ MAINTAINER {{ maintainer }}
 RUN mkdir -p /var/lib/ironic \
     && chown -R ironic: /var/lib/ironic
 
+COPY ironic_sudoers /etc/sudoers.d/ironic_sudoers
+
 {% block ironic_conductor_footer %}{% endblock %}
 {{ include_footer }}
 
