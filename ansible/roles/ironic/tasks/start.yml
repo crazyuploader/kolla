@@ -32,6 +32,7 @@
       - "/etc/localtime:/etc/localtime:ro"
       - "ironic_pxe:/tftpboot/"
       - "ironic_conductor:/var/lib/ironic/"
+      - "/dev:/dev:rw"
   when: inventory_hostname in groups['ironic-conductor']
 
 - name: Starting ironic-inspector container
