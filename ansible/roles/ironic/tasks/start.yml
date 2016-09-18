@@ -39,6 +39,7 @@
       - "kolla_logs:/var/log/kolla"
       - "ironic:/var/lib/ironic"
       - "ironic_pxe:/tftpboot/"
+      - "ironic_conductor:/var/lib/ironic/"
   when: inventory_hostname in groups['ironic-conductor']
 
 - name: Starting ironic-inspector container
