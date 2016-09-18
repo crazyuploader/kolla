@@ -10,7 +10,7 @@ bind_port = {{ glance_api_port }}
 workers = {{ openstack_service_workers }}
 
 {% if orchestration_engine == 'KUBERNETES' %}
-registry_host = {{ glance_registry_host }}
+registry_host = glance-registry
 {% else %}
 registry_host = {{ kolla_internal_fqdn }}
 {% endif %}
@@ -50,7 +50,7 @@ variable in globals.yml to set it to the Kubernetes service for memcached. #}
 memcache_security_strategy = ENCRYPT
 memcache_secret_key = {{ memcache_secret_key }}
 {% if orchestration_engine == 'KUBERNETES' %}
-memcache_servers = {{ memcached_servers }}
+memcached_servers = memcached
 {% else %}
 memcached_servers = {% for host in groups['memcached'] %}{{ hostvars[host]['ansible_' + hostvars[host]['api_interface']]['ipv4']['address'] }}:{{ memcached_port }}{% if not loop.last %},{% endif %}{% endfor %}
 {%- endif %}

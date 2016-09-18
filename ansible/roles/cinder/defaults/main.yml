@@ -24,7 +24,7 @@ cinder_backup_cache_mode: "{{ ceph_cinder_backup_cache_mode }}"
 ####################
 cinder_database_name: "cinder"
 cinder_database_user: "cinder"
-cinder_database_address: "{{ kolla_internal_fqdn }}:{{ database_port }}"
+cinder_database_address: "{% if orchestration_engine == 'ANSIBLE' %}{{ kolla_internal_fqdn }}{% else %}mariadb{% endif %}:{{ database_port }}"
 
 
 ####################

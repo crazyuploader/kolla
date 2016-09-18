@@ -39,7 +39,7 @@ For Kolla-Kubernetes,  it is necessary to define the memcached_servers
 variable in globals.yml to set it to the Kubernetes service for memcached. #}
 
 {% if orchestration_engine == 'KUBERNETES' %}
-memcache_servers = {{ memcached_servers }}
+memcache_servers = memcached
 {% else %}
 memcache_servers = {% for host in groups['memcached'] %}{{ hostvars[host]['ansible_' + hostvars[host]['api_interface']]['ipv4']['address'] }}:{{ memcached_port }}{% if not loop.last %},{% endif %}{% endfor %}
 {%- endif %}

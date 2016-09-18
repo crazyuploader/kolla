@@ -19,11 +19,11 @@ nova_cache_mode: "{{ ceph_nova_cache_mode }}"
 ####################
 nova_database_name: "nova"
 nova_database_user: "nova"
-nova_database_address: "{{ kolla_internal_fqdn }}:{{ database_port }}"
+nova_database_address: "{% if orchestration_engine == 'ANSIBLE' %}{{ kolla_internal_fqdn }}{% else %}mariadb{% endif %}:{{ database_port }}"
 
 nova_api_database_name: "nova_api"
 nova_api_database_user: "nova_api"
-nova_api_database_address: "{{ kolla_internal_fqdn }}:{{ database_port }}"
+nova_api_database_address: "{% if orchestration_engine == 'ANSIBLE' %}{{ kolla_internal_fqdn }}{% else %}mariadb{% endif %}:{{ database_port }}"
 
 ####################
 # Docker
