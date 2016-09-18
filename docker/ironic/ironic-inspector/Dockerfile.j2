@@ -19,6 +19,8 @@ RUN /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements
     ironic-inspector
 {% endif %}
 
+COPY ironic_sudoers /etc/sudoers.d/ironic_sudoers
+
 {% block ironic_inspector_footer %}{% endblock %}
 {{ include_footer }}
 
