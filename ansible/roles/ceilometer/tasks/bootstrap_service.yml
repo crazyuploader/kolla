@@ -7,6 +7,7 @@
     environment:
       KOLLA_BOOTSTRAP:
       KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+      CEILOMETER_DATABASE_TYPE: "{{ ceilometer_database_type }}"
     image: "{{ ceilometer_api_image_full }}"
     labels:
       BOOTSTRAP:
@@ -14,6 +15,7 @@
     restart_policy: "never"
     volumes:
       - "{{ node_config_directory }}/ceilometer-api/:{{ container_config_directory }}/:ro"
+      - "/etc/localtime:/etc/localtime:ro"
       - "ceilometer:/var/lib/ceilometer/"
       - "kolla_logs:/var/log/kolla/"
   run_once: True

@@ -74,6 +74,8 @@ COPY extend_start.sh /usr/local/bin/kolla_extend_start
 COPY gnocchi_sudoers /etc/sudoers.d/kolla_gnocchi_sudoers
 
 RUN usermod -a -G kolla gnocchi \
+    && mkdir -p /var/lib/gnocchi \
+    && chown -R gnocchi: /var/lib/gnocchi \
     && chmod 750 /etc/sudoers.d \
     && chmod 640 /etc/sudoers.d/kolla_gnocchi_sudoers \
     && chmod 755 /var/www/cgi-bin/gnocchi \
