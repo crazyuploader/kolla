@@ -38,6 +38,7 @@
     - ansible_distribution == 'Ubuntu' and ansible_distribution_version == '14.04'
 
 - name: Checking empty passwords in passwords.yml. Run kolla-genpwd if this task fails
+  run_once: True
   local_action: command grep '^[^#].*:\s*$' "{{ CONFIG_DIR }}/passwords.yml"
   register: result
   changed_when: false
