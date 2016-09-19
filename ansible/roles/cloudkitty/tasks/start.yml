@@ -20,5 +20,6 @@
     volumes:
       - "{{ node_config_directory }}/cloudkitty-api/:{{ container_config_directory }}/:ro"
       - "/etc/localtime:/etc/localtime:ro"
+      - "{{ cloudkitty_states_path }}:/var/lib/cloudkitty/states"
       - "kolla_logs:/var/log/kolla/"
   when: inventory_hostname in groups['cloudkitty-api']
