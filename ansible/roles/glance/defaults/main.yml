@@ -50,3 +50,8 @@ glance_logging_debug: "{{ openstack_logging_debug }}"
 glance_keystone_user: "glance"
 
 openstack_glance_auth: "{'auth_url':'{{ openstack_auth.auth_url }}','username':'{{ openstack_auth.username }}','password':'{{ openstack_auth.password }}','project_name':'{{ openstack_auth.project_name }}','domain_name':'default'}"
+
+# When using shared file system(such as NFS), to store glance image disk and other
+# state, first mount the NFS to local path, and then set the local path here.
+# overide it with new value in global.yml
+glance_base_path: "glance"

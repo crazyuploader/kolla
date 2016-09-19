@@ -72,6 +72,7 @@ Kolla Services
    bifrost
    networking-guide
    kuryr-guide
+   glance-image-path-customization
 
 Developer Docs
 ==============
