@@ -34,6 +34,8 @@ MAINTAINER {{ maintainer }}
 
 {{ macros.install_packages(ironic_conductor_packages | customizable("packages")) }}
 
+COPY ironic_sudoers /etc/sudoers.d/ironic_sudoers
+
 {% block ironic_conductor_footer %}{% endblock %}
 {{ include_footer }}
 
