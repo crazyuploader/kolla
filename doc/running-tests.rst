@@ -86,3 +86,21 @@ the ``kolla/tests/test_kolla_docker.py``` file:
 .. rubric:: Footnotes
 
 .. [#f1] See http://docs.openstack.org/infra/system-config/jenkins.html
+
+Debugging unit tests
+------------------------
+
+In order to break into the debugger from a unit test we need to insert
+a breaking point to the code:
+
+.. code-block:: python
+
+  import pdb; pdb.set_trace()
+
+Then run ``tox`` with the debug environment as one of the following::
+
+  tox -e debug
+  tox -e debug test_file_name.TestClass.test_name
+
+For more information see the `oslotest documentation
+<http://docs.openstack.org/developer/oslotest/features.html#debugging-with-oslo-debug-helper>`_.
