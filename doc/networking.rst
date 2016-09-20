@@ -1,8 +1,8 @@
 .. _networking-guide:
 
-============================
-Enabling Neutron Extensions
-============================
+==========
+Networking
+==========
 
 Overview
 ========

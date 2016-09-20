@@ -1,7 +1,7 @@
 .. nova-fake-driver:
 
 ================
-Nova Fake Driver
+Nova fake driver
 ================
 
 One common question from OpenStack operators is that "how does the control

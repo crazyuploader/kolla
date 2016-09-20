@@ -1,8 +1,8 @@
 .. quickstart:
 
-===========
-Quick Start
-===========
+==========
+Quickstart
+==========
 
 This guide provides a step by step of how to deploy Kolla on bare metal or a
 virtual machine.

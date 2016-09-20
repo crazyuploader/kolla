@@ -1,8 +1,8 @@
 .. _multinode:
 
-=============================
-Multinode Deployment of Kolla
-=============================
+====================
+Multinode Deployment
+====================
 
 Deploy a registry (required for multinode)
 ==========================================
