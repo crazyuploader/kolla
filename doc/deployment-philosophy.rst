@@ -1,8 +1,8 @@
 .. _deployment-philosophy:
 
-=============================
-Kolla's Deployment Philosophy
-=============================
+=====================
+Deployment philosophy
+=====================
 
 Overview
 ========

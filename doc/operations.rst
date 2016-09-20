@@ -1,8 +1,8 @@
 .. _operating-kolla:
 
-===============
-Operating Kolla
-===============
+==========
+Operations
+==========
 
 Upgrading
 =========

@@ -1,7 +1,7 @@
 .. _CONTRIBUTING:
 
 =================
-How To Contribute
+How to contribute
 =================
 
 Basics

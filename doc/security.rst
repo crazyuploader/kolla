@@ -1,8 +1,8 @@
 .. _security:
 
-==============
-Kolla Security
-==============
+========
+Security
+========
 
 Non Root containers
 ===================

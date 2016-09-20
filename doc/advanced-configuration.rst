@@ -1,7 +1,7 @@
 .. _advanced-configuration:
 
 ======================
-Advanced Configuration
+Advanced configuration
 ======================
 
 Endpoint Network Configuration
