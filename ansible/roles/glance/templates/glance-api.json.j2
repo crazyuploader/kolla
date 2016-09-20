@@ -8,11 +8,17 @@
             "perm": "0600"
         }{% if glance_backend_ceph | bool %},
         {
-            "source": "{{ container_config_directory }}/ceph.*",
-            "dest": "/etc/ceph/",
+            "source": "{{ container_config_directory }}/ceph.conf",
+            "dest": "/etc/ceph/ceph.conf",
+            "owner": "glance",
+            "perm": "0600"
+        },
+        {
+            "source": "{{ container_config_directory }}/{{ glance_ceph_keyring }}",
+            "dest": "/etc/ceph/{{ glance_ceph_keyring }}",
             "owner": "glance",
             "perm": "0700"
-        }
-        {% endif %}
+
+        }{% endif %}
     ]
 }
