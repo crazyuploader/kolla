@@ -159,6 +159,10 @@ that Kolla uses throughout that should be followed.
   - For OpenStack services there should be a entry in the ``services`` list
     in the ``cron.json.j2`` template file in ``ansible/roles/common/templates``.
 
+* Syntax
+
+  - All YAML data files should start with three dashes (``---``).
+
 Other than the above, most roles follow the following pattern:
 
   -  ``Register``: Involves registering the service with Keystone, creating endpoints, roles,
