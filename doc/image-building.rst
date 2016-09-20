@@ -1,8 +1,8 @@
 .. _image-building:
 
-=========================
-Building Container Images
-=========================
+===============
+Building images
+===============
 
 The ``kolla-build`` command is responsible for building docker images.
 

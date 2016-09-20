@@ -1,5 +1,6 @@
-Kuryr in Kolla
-==============
+=====
+Kuryr
+=====
 
 "Kuryr is a Docker network plugin that uses Neutron to provide networking
 services to Docker containers. It provides containerized images for the common
@@ -7,12 +8,12 @@ Neutron plugins" [1]. Kuryr requires at least Keystone and neutron. Kolla makes
 kuryr deployment faster and accessible.
 
 Requirements
-------------
+============
 
 * A minimum of 3 hosts for a vanilla deploy
 
 Preparation and Deployment
---------------------------
+==========================
 
 To allow docker daemon connect to the etcd, add the following in the docker.server
 file.
@@ -41,7 +42,7 @@ Deploy the OpenStack cloud and kuryr network plugin
   kolla-ansible deploy
 
 Create a Virtual Network
---------------------------------
+========================
 
 ::
 

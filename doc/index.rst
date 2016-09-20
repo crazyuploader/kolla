@@ -18,56 +18,56 @@
 Welcome to Kolla's documentation!
 =================================
 
-Kolla's Mission
-===============
+Mission
+=======
 
-Kolla provides Docker containers and Ansible playbooks to meet Kolla's mission.
 Kolla's mission is to provide production-ready containers and deployment tools
-for operating OpenStack clouds.
+for operating OpenStack clouds. Kolla provides Docker containers and Ansible
+playbooks to meet this mission.
 
 Kolla is highly opinionated out of the box, but allows for complete
 customization. This permits operators with minimal experience to deploy
 OpenStack quickly and as experience grows modify the OpenStack configuration to
 suit the operator's exact requirements.
 
-Kolla Overview
-==============
+Overview
+========
 
 .. toctree::
    :maxdepth: 1
 
    deployment-philosophy
    quickstart
-   multinode
    image-building
+   multinode
    advanced-configuration
-   architecture-guide
-   operating-kolla
+   architecture
+   operations
    security
 
-Kolla Services
-==============
+Services
+========
 
 .. toctree::
    :maxdepth: 1
 
-   ceph-guide
-   external-ceph-guide
-   cinder-guide
-   ironic-guide
-   manila-guide
-   swift-guide
-   kibana-guide
    bifrost
-   networking-guide
-   kuryr-guide
+   ceph
+   ceph-external
+   cinder
+   ironic
+   kibana
+   kuryr
+   manila
+   networking
+   swift
 
-Developer Docs
-==============
+Development
+===========
 
 .. toctree::
    :maxdepth: 1
 
    CONTRIBUTING
-   vagrant-dev-env
+   development-environment
    running-tests
