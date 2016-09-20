@@ -76,9 +76,13 @@ _CLI_OPTS = [
     cfg.DictOpt('build-args',
                 help='Set docker build time variables'),
     cfg.StrOpt('include-header', short='i',
+               deprecated_for_removal=True,
+               deprecated_reason='Replaced by customization header block',
                help=('Path to custom file to be added at '
                      'beginning of base Dockerfile')),
     cfg.StrOpt('include-footer', short='I',
+               deprecated_for_removal=True,
+               deprecated_reason='Replaced by customization footer block',
                help=('Path to custom file to be added at '
                      'end of Dockerfiles for final images')),
     cfg.BoolOpt('keep', default=False,
