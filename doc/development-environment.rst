@@ -1,10 +1,10 @@
 .. vagrant-dev-env:
 
-====================================
-Development Environment with Vagrant
-====================================
+=======================
+Development Environment
+=======================
 
-This guide describes how to use `Vagrant <http://vagrantup.com>`__ to assist in
+This chapter describes how to use `Vagrant <http://vagrantup.com>`__ to assist in
 developing for Kolla.
 
 Vagrant is a tool to assist in scripted creation of virtual machines. Vagrant

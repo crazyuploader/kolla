@@ -1,8 +1,8 @@
 .. _ceph-guide:
 
-=============
-Ceph in Kolla
-=============
+===============
+Integrated Ceph
+===============
 
 The out-of-the-box Ceph deployment requires 3 hosts with at least one block
 device on each host that can be dedicated for sole use by Ceph. However, with

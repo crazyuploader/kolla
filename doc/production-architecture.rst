@@ -1,8 +1,8 @@
 .. architecture-guide:
 
-=============================
-Production architecture guide
-=============================
+=======================
+Production architecture
+=======================
 
 This guide will help with configuring Kolla to suit production needs. It is
 meant to answer some questions regarding basic configuration options that Kolla
