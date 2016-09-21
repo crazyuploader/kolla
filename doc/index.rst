@@ -37,6 +37,7 @@ Kolla Overview
    :maxdepth: 1
 
    deployment-philosophy
+   architecture-guide
    quickstart
    multinode
    image-building
