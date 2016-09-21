@@ -53,3 +53,9 @@ files = ["/var/log/kolla/**.log"]
   username = "{{ rabbitmq_user }}"
   password = "{{ rabbitmq_password }}"
 {% endif %}
+{% if inventory_hostname in groups['external-rabbitmq'] %}
+[[inputs.rabbitmq]]
+  url = "{{ external_rabbitmq_proto }}://{{ hostvars[inventory_hostname]['ansible_' + api_interface]['ipv4']['address'] }}:{{ external_rabbitmq_management_port }}"
+  username = "{{ external_rabbitmq_user }}"
+  password = "{{ external_rabbitmq_password }}"
+{% endif %}
