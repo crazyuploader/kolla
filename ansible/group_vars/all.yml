@@ -138,6 +138,11 @@ rabbitmq_management_port: "15672"
 rabbitmq_cluster_port: "25672"
 rabbitmq_epmd_port: "4369"
 
+external_rabbitmq_port: "5674"
+external_rabbitmq_management_port: "15674"
+external_rabbitmq_cluster_port: "25674"
+external_rabbitmq_epmd_port: "4371"
+
 mongodb_port: "27017"
 mongodb_web_port: "28017"
 
@@ -281,6 +286,9 @@ enable_tempest: "no"
 enable_vmtp: "no"
 enable_watcher: "no"
 
+# Additional external rabbitmq for OpenStack services that need vms <-> services communication
+enable_external_rabbitmq: "{{ enable_murano | bool }}"
+
 ironic_keystone_user: "ironic"
 neutron_keystone_user: "neutron"
 nova_keystone_user: "nova"
@@ -307,6 +315,12 @@ enable_kibana: "{{ 'yes' if enable_central_logging | bool else 'no' }}"
 ####################
 rabbitmq_user: "openstack"
 rabbitmq_version: "rabbitmq_server-3.6/plugins/rabbitmq_clusterer-3.6.x.ez/rabbitmq_clusterer-3.6.x-667f92b0/ebin"
+
+####################
+# External RabbitMQ options
+####################
+external_rabbitmq_user: "openstack"
+external_rabbitmq_version: "{{ rabbitmq_version }}"
 
 ####################
 # HAProxy options

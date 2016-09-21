@@ -1,24 +1,28 @@
 #!/bin/bash
 
+# Define variables for repeating paths
+LOG_DIR="/var/log/kolla/${RABBITMQ_LOGGING_DIR}"
+LIB_DIR="/var/lib/rabbitmq"
+
 # Bootstrap and exit if KOLLA_BOOTSTRAP variable is set. This catches all cases
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
-    sudo chown -R rabbitmq: /var/lib/rabbitmq
+    sudo chown -R rabbitmq: ${LIB_DIR}
 
 # NOTE(sbezverk): In kubernetes environment, if this file exists from previous
 # bootstrap, the system does not allow to overwrite it (it bootstrap files with
 # permission denied error) but it allows to delete it and then recreate it.
-    if [[ -e "/var/lib/rabbitmq/.erlang.cookie" ]]; then
-        rm -f /var/lib/rabbitmq/.erlang.cookie
+    if [[ -e "${LIB_DIR}/.erlang.cookie" ]]; then
+        rm -f ${LIB_DIR}/.erlang.cookie
     fi
-    echo "${RABBITMQ_CLUSTER_COOKIE}" > /var/lib/rabbitmq/.erlang.cookie
-    chmod 400 /var/lib/rabbitmq/.erlang.cookie
+    echo "${RABBITMQ_CLUSTER_COOKIE}" > ${LIB_DIR}/.erlang.cookie
+    chmod 400 ${LIB_DIR}/.erlang.cookie
     exit 0
 fi
 
-if [[ ! -d "/var/log/kolla/rabbitmq" ]]; then
-    mkdir -p /var/log/kolla/rabbitmq
+if [[ ! -d "${LOG_DIR}" ]]; then
+    mkdir -p ${LOG_DIR}
 fi
-if [[ $(stat -c %a /var/log/kolla/rabbitmq) != "755" ]]; then
-    chmod 755 /var/log/kolla/rabbitmq
+if [[ $(stat -c %a ${LOG_DIR}) != "755" ]]; then
+    chmod 755 ${LOG_DIR}
 fi

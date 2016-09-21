@@ -100,6 +100,17 @@
 - hosts: rabbitmq
   roles:
     - { role: rabbitmq,
+        project_name: "rabbitmq",
+        role_rabbitmq_directory: "rabbitmq",
+        role_rabbitmq_group: "rabbitmq",
+        role_rabbitmq_user: "{{ rabbitmq_user }}",
+        role_rabbitmq_password: "{{ rabbitmq_password }}",
+        role_rabbitmq_version: "{{ rabbitmq_version }}",
+        role_rabbitmq_cluster_cookie: "{{ rabbitmq_cluster_cookie }}",
+        role_rabbitmq_port: "{{ rabbitmq_port }}",
+        role_rabbitmq_cluster_port: "{{ rabbitmq_cluster_port }}",
+        role_rabbitmq_management_port: "{{ rabbitmq_management_port }}",
+        role_rabbitmq_epmd_port: "{{ rabbitmq_epmd_port }}",
         tags: rabbitmq,
         when: enable_rabbitmq | bool }
 
@@ -215,6 +226,24 @@
     - { role: murano,
         tags: murano,
         when: enable_murano | bool }
+
+- hosts: external-rabbitmq
+  serial: '{{ serial|default("0") }}'
+  roles:
+    - { role: rabbitmq,
+        project_name: "external_rabbitmq",
+        role_rabbitmq_directory: "external-rabbitmq",
+        role_rabbitmq_group: "external-rabbitmq",
+        role_rabbitmq_user: "{{ external_rabbitmq_user }}",
+        role_rabbitmq_password: "{{ external_rabbitmq_password }}",
+        role_rabbitmq_version: "{{ external_rabbitmq_version }}",
+        role_rabbitmq_cluster_cookie: "{{ external_rabbitmq_cluster_cookie }}",
+        role_rabbitmq_port: "{{ external_rabbitmq_port }}",
+        role_rabbitmq_cluster_port: "{{ external_rabbitmq_cluster_port }}",
+        role_rabbitmq_management_port: "{{ external_rabbitmq_management_port }}",
+        role_rabbitmq_epmd_port: "{{ external_rabbitmq_epmd_port }}",
+        tags: external-rabbitmq,
+        when: enable_external_rabbitmq | bool }
 
 - hosts:
     - ironic-api
