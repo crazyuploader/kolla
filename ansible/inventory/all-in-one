@@ -15,6 +15,14 @@ localhost       ansible_connection=local
 [monitoring]
 localhost       ansible_connection=local
 
+# meta group containing major groups
+[kolla:children]
+control
+newtork
+compute
+storage
+monitoring
+
 # You can explicitly specify which hosts run each project by updating the
 # groups in the sections below. Common services are grouped together.
 [collectd:children]
