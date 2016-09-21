@@ -16,9 +16,9 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     exit 0
 fi
 
-if [[ ! -d "/var/log/kolla/rabbitmq" ]]; then
-    mkdir -p /var/log/kolla/rabbitmq
+if [[ ! -d "/var/log/kolla/${RABBITMQ_LOGGING_DIR}" ]]; then
+    mkdir -p /var/log/kolla/${RABBITMQ_LOGGING_DIR}
 fi
-if [[ $(stat -c %a /var/log/kolla/rabbitmq) != "755" ]]; then
-    chmod 755 /var/log/kolla/rabbitmq
+if [[ $(stat -c %a /var/log/kolla/${RABBITMQ_LOGGING_DIR}) != "755" ]]; then
+    chmod 755 /var/log/kolla/${RABBITMQ_LOGGING_DIR}
 fi
