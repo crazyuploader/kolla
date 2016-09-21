@@ -1,5 +1,5 @@
 ---
-- hosts: all
+- hosts: kolla
   sudo: yes
   tasks:
   - name: Setup /etc/hosts
@@ -21,7 +21,7 @@
       dest: /tmp/setup.sh
       mode: 0755
 
-- hosts: all
+- hosts: kolla
   tasks:
   - name: Create log directory for node
     file:
