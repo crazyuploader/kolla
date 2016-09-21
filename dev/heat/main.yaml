@@ -1,0 +1,152 @@
+---
+heat_template_version: 2016-04-08
+
+description: >
+  Template to deploy a Kolla multi node environment
+
+parameters:
+
+  count_compute:
+    type: number
+    label: Instance count compute
+    description: Number of compute instances
+    default: 1
+
+  count_control:
+    type: number
+    label: Instance count control
+    description: Number of control instances
+    default: 1
+
+  count_network:
+    type: number
+    label: Instance count network
+    description: Number of network instances
+    default: 1
+
+  count_storage:
+    type: number
+    label: Instance count storage
+    description: Number of storage instances
+    default: 1
+
+  key_name:
+    type: string
+    label: Key Name
+    description: Key-pair to be used for compute instance
+    constraints:
+      - custom_constraint: nova.keypair
+
+  image:
+    type: string
+    label: Image name
+    description: Image to be used for compute instance
+    constraints:
+      - custom_constraint: glance.image
+
+  instance_type:
+    type: string
+    label: Instance type
+    description: Type of instance to be used
+    constraints:
+      - custom_constraint: nova.flavor
+
+  public_net:
+    type: string
+    label: Public network
+    description: Public network
+    constraints:
+      - custom_constraint: neutron.network
+
+  router:
+    type: string
+    label: Public router
+    description: Router attached to public network
+    constraints:
+      - custom_constraint: neutron.router
+
+resources:
+
+  networks:
+    type: Networks
+    properties:
+      router: { get_param: router }
+
+  master:
+    type: Master
+    properties:
+      access_net: { get_attr: [networks, access_net] }
+      access_secgroup: { get_attr: [networks, access_secgroup] }
+      image: { get_param: image }
+      instance_type: { get_param: instance_type }
+      key_name: { get_param: key_name }
+      name: master
+      public_net: { get_param: public_net }
+
+  control:
+    type: OS::Heat::ResourceGroup
+    properties:
+      count: { get_param: count_control }
+      resource_def:
+        type: Control
+        properties:
+          access_net: { get_attr: [networks, access_net] }
+          access_secgroup: { get_attr: [networks, access_secgroup] }
+          image: { get_param: image }
+          instance_type: { get_param: instance_type }
+          internal_net: { get_attr: [networks, internal_net] }
+          internal_secgroup: { get_attr: [networks, internal_secgroup] }
+          key_name: { get_param: key_name }
+          name: control_%index%
+
+  network:
+    type: OS::Heat::ResourceGroup
+    properties:
+      count: { get_param: count_network }
+      resource_def:
+        type: Network
+        properties:
+          access_net: { get_attr: [networks, access_net] }
+          access_secgroup: { get_attr: [networks, access_secgroup] }
+          external_net: { get_attr: [networks, external_net] }
+          external_secgroup: { get_attr: [networks, external_secgroup] }
+          image: { get_param: image }
+          instance_type: { get_param: instance_type }
+          internal_net: { get_attr: [networks, internal_net] }
+          internal_secgroup: { get_attr: [networks, internal_secgroup] }
+          key_name: { get_param: key_name }
+          name: network_%index%
+
+  compute:
+    type: OS::Heat::ResourceGroup
+    properties:
+      count: { get_param: count_compute }
+      resource_def:
+        type: Compute
+        properties:
+          access_net: { get_attr: [networks, access_net] }
+          access_secgroup: { get_attr: [networks, access_secgroup] }
+          external_net: { get_attr: [networks, external_net] }
+          external_secgroup: { get_attr: [networks, external_secgroup] }
+          image: { get_param: image }
+          instance_type: { get_param: instance_type }
+          internal_net: { get_attr: [networks, internal_net] }
+          internal_secgroup: { get_attr: [networks, internal_secgroup] }
+          key_name: { get_param: key_name }
+          name: compute_%index%
+
+  storage:
+    type: OS::Heat::ResourceGroup
+    properties:
+      count: { get_param: count_storage }
+      resource_def:
+        type: Storage
+        properties:
+          access_net: { get_attr: [networks, access_net] }
+          access_secgroup: { get_attr: [networks, access_secgroup] }
+          image: { get_param: image }
+          instance_type: { get_param: instance_type }
+          internal_net: { get_attr: [networks, internal_net] }
+          internal_secgroup: { get_attr: [networks, internal_secgroup] }
+          key_name: { get_param: key_name }
+          name: storage_%index%

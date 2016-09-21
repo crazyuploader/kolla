@@ -1,0 +1,115 @@
+---
+heat_template_version: 2016-04-08
+
+parameters:
+
+  router:
+    type: string
+    constraints:
+      - custom_constraint: neutron.router
+
+resources:
+
+  access_secgroup:
+    type: OS::Neutron::SecurityGroup
+    properties:
+      name: kolla-secgroup-access
+      rules:
+        - protocol: tcp
+          remote_ip_prefix: 0.0.0.0/0
+          port_range_min: 22
+          port_range_max: 22
+
+  internal_secgroup:
+    type: OS::Neutron::SecurityGroup
+    properties:
+      name: kolla-secgroup-internal
+      rules:
+        - protocol: tcp
+          remote_ip_prefix: 0.0.0.0/0
+        - protocol: udp
+          remote_ip_prefix: 0.0.0.0/0
+        - protocol: icmp
+          remote_ip_prefix: 0.0.0.0/0
+
+  external_secgroup:
+    type: OS::Neutron::SecurityGroup
+    properties:
+      name: kolla-secgroup-external
+      rules:
+        - protocol: tcp
+          remote_ip_prefix: 0.0.0.0/0
+        - protocol: udp
+          remote_ip_prefix: 0.0.0.0/0
+        - protocol: icmp
+          remote_ip_prefix: 0.0.0.0/0
+
+  access_net:
+    type: OS::Neutron::Net
+    properties:
+      name: kolla-net-access
+
+  access_subnet:
+    type: OS::Neutron::Subnet
+    properties:
+      name: kolla-subnet-access
+      network_id: { get_resource: access_net }
+      cidr: 192.168.10.0/24
+      dns_nameservers:
+        - 8.8.8.8
+        - 8.8.4.4
+
+  external_net:
+    type: OS::Neutron::Net
+    properties:
+      name: kolla-net-external
+
+  external_subnet:
+    type: OS::Neutron::Subnet
+    properties:
+      name: kolla-subnet-external
+      network_id: { get_resource: external_net }
+      cidr: 192.168.20.0/24
+
+  internal_net:
+    type: OS::Neutron::Net
+    properties:
+      name: kolla-net-internal
+
+  internal_subnet:
+    type: OS::Neutron::Subnet
+    properties:
+      name: kolla-subnet-internal
+      network_id: { get_resource: internal_net }
+      cidr: 192.168.30.0/24
+
+  attach_access_subnet_to_router:
+    type: OS::Neutron::RouterInterface
+    properties:
+      router: { get_param: router }
+      subnet: { get_resource: access_subnet }
+
+outputs:
+  access_net:
+    description: ID of access network
+    value: { get_resource: access_net }
+
+  external_net:
+    description: ID of external network
+    value: { get_resource: external_net }
+
+  internal_net:
+    description: ID of internal network
+    value: { get_resource: internal_net }
+
+  access_secgroup:
+    description: ID of access security group
+    value: { get_resource: access_secgroup }
+
+  external_secgroup:
+    description: ID of external security group
+    value: { get_resource: external_secgroup }
+
+  internal_secgroup:
+    description: ID of internal security group
+    value: { get_resource: internal_secgroup }
