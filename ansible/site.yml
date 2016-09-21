@@ -1,6 +1,10 @@
 ---
 - hosts:
-    - all
+    - compute
+    - control
+    - monitoring
+    - network
+    - storage
   serial: '{{ serial|default("0") }}'
   roles:
     - { role: common,
