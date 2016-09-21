@@ -40,3 +40,13 @@ url = {{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ murano_api_port }}
 
 [oslo_messaging_notifications]
 driver = messagingv2
+
+[rabbitmq]
+host = {{ kolla_external_fqdn }}
+port = {{ external_rabbitmq_port }}
+login = {{ external_rabbitmq_user }}
+password = {{ external_rabbitmq_password }}
+{% if kolla_enable_tls_external | bool %}
+ssl = true
+ca_certs = /etc/murano/haproxy-ca.crt
+{% endif %}

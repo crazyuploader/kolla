@@ -32,3 +32,11 @@
   with_items:
     - "murano-api"
     - "murano-engine"
+
+- name: Copying over haproxy-ca.crt
+  copy:
+    src: "{{ kolla_external_fqdn_ca_cert }}"
+    dest: "{{ node_config_directory }}/murano-engine/{{ item }}"
+  with_items:
+    - "haproxy-ca.crt"
+  when: kolla_enable_tls_external | bool
