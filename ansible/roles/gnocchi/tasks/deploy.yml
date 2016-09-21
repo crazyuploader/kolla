@@ -1,4 +1,16 @@
 ---
+- include: ceph.yml
+  when:
+    - enable_ceph|bool
+    - gnocchi_backend_storage == 'ceph'
+    - inventory_hostname in groups['gnocchi-metricd']
+
+- include: external_ceph.yml
+  when:
+    - enable_ceph|bool == False
+    - gnocchi_backend_storage == 'ceph'
+    - inventory_hostname in groups['gnocchi-metricd']
+
 - include: register.yml
   when: inventory_hostname in groups['gnocchi-api']
 
