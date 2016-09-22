@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a8bc5a2_dd9eeb06",
+        "filename": "ansible/roles/magnum/templates/create_magnum_domain_user.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 21061
+      },
+      "writtenOn": "2016-09-22T04:45:20Z",
+      "side": 1,
+      "message": "Open point - Should the \u0027kolla_keystone_user\u0027 module from the toolbox be used instead? In other roles it\u0027s usually used for creating user/role, but there are 2 things different in case of trustees for magnum:\n\n1. a new domain needs to be created for magnum. kolla_keystone_user does not have such option/parameter yet, then this should probably be added then into kolla_keystone_user module \n\n2. user id and domain id needs to be fetched for magnum trustee configuration. Using kolla_keystone_user it is not possible to get such info back (?) and thus openstack queries should be executed anyway for getting the ids as part of this script.\n\nEspecially considering (2.) it\u0027s perhaps also ok to leave current domain/user/role insertion as part of this bash script (?)",
+      "revId": "c54185ffd6ae323497c67eee1e9691927e28e9cb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
