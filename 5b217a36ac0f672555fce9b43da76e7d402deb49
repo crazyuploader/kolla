@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5a8bc5a2_40401a57",
+        "filename": "ansible/roles/ceilometer/templates/ceilometer-api.json.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-09-22T12:52:09Z",
+      "side": 1,
+      "message": "600 is wrong. apache user will read this file. If we use 600, apache user will have permission for this file.",
+      "parentUuid": "5a8bc5a2_fde1e7ff",
+      "range": {
+        "startLine": 17,
+        "startChar": 22,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "5b217a36ac0f672555fce9b43da76e7d402deb49",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a8bc5a2_7dbb170f",
         "filename": "docker/ceilometer/ceilometer-api/Dockerfile.j2",
         "patchSetId": 5
@@ -36,6 +60,24 @@
       "writtenOn": "2016-09-22T04:01:07Z",
       "side": 1,
       "message": "Will you add a NOTE or tech-debt for not using ceilometer user? - Hui",
+      "revId": "5b217a36ac0f672555fce9b43da76e7d402deb49",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a8bc5a2_142657ba",
+        "filename": "docker/ceilometer/ceilometer-api/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-09-22T12:52:09Z",
+      "side": 1,
+      "message": "Now, ceilometer-api is ran by apache with wsgi. apache will keep the running user in its configuration.[0]\n\n[0]https://review.openstack.org/#/c/372161/5/ansible/roles/ceilometer/templates/wsgi-ceilometer-api.conf.j2",
+      "parentUuid": "5a8bc5a2_7dbb170f",
       "revId": "5b217a36ac0f672555fce9b43da76e7d402deb49",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
