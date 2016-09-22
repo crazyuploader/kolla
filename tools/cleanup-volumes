@@ -1,0 +1,7 @@
+#!/bin/bash
+volumes_to_remove=$(docker volume ls -qf dangling=true)
+
+echo "Removing unused volumes ..."
+(docker volume rm ${volumes_to_remove} 2>&1) > /dev/null
+
+echo "Volumes cleaned up!"
