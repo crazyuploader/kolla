@@ -7,9 +7,9 @@ Contents
 .. toctree::
    :maxdepth: 2
 
+   unreleased
    liberty
    mitaka
-   unreleased
 
 
 Indices and tables
