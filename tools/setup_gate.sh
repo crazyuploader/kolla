@@ -114,6 +114,10 @@ function setup_ansible {
     RAW_INVENTORY=/tmp/kolla/raw_inventory
     mkdir /tmp/kolla
 
+    if [[ "${DISTRO}" == "RedHat" ]]; then
+        yum install -y openssl-devel
+    fi
+
     # TODO(SamYaple): Move to virtualenv
     sudo -H pip install -U "ansible>=2" "docker-py>=1.6.0" "python-openstackclient" "python-neutronclient"
     detect_distro
