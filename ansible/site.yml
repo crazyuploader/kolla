@@ -37,6 +37,13 @@
         tags: elasticsearch,
         when: enable_elasticsearch | bool }
 
+- hosts: fluentd
+  serial: '{{ serial|default("0") }}'
+  roles:
+    - { role: fluentd,
+        tags: fluentd,
+        when: enable_kube_logger | bool }
+
 - hosts: influxdb
   serial: '{{ serial|default("0") }}'
   roles:
