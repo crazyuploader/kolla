@@ -7,6 +7,15 @@
         tags: common }
 
 - hosts:
+    - chrony-server
+    - chrony-client
+  serial: '{{ serial|default("0") }}'
+  roles:
+    - { role: chrony,
+        tags: chrony,
+        when: enable_chrony | bool }
+
+- hosts:
     - ceph-mon
     - ceph-osd
     - ceph-rgw
