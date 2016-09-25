@@ -2,9 +2,9 @@
 - name: Creating the Glance service and endpoint
   command: docker exec -t kolla_toolbox /usr/bin/ansible localhost
     -m kolla_keystone_service
-    -a "service_name=glance
-        service_type=image
-        description='Openstack Image'
+    -a "service_name={{ item.name }}
+        service_type={{ item.service_type }}
+        description='{{ item.description }}'
         endpoint_region={{ openstack_region_name }}
         url='{{ item.url }}'
         interface='{{ item.interface }}'
@@ -18,9 +18,9 @@
   delay: 5
   run_once: True
   with_items:
-    - {'interface': 'admin', 'url': '{{ glance_admin_endpoint }}'}
-    - {'interface': 'internal', 'url': '{{ glance_internal_endpoint }}'}
-    - {'interface': 'public', 'url': '{{ glance_public_endpoint }}'}
+    - {'name': 'glance', 'service_type': 'image', 'interface': 'admin', 'url': '{{ glance_admin_endpoint }}', 'description': 'Openstack Image'}
+    - {'name': 'glance', 'service_type': 'image', 'interface': 'internal', 'url': '{{ glance_internal_endpoint }}', 'description': 'Openstack Image'}
+    - {'name': 'glance', 'service_type': 'image', 'interface': 'public', 'url': '{{ glance_public_endpoint }}', 'description': 'Openstack Image'}
 
 - name: Creating the Glance project, user, and role
   command: docker exec -t kolla_toolbox /usr/bin/ansible localhost
