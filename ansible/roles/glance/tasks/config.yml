@@ -11,8 +11,11 @@
   template:
     src: "{{ item.service }}.json.j2"
     dest: "{{ node_config_directory }}/{{ item.service }}/config.json"
+  register: glance_config_json
   when: inventory_hostname in groups[item.group]
   with_items: "{{ glance_service_groups }}"
+  notify:
+    - Restart containers {{ config_strategy }}
 
 - name: Copying over glance-*.conf
   merge_configs:
@@ -27,5 +30,10 @@
       - "{{ node_custom_config }}/glance/{{ item.service }}.conf"
       - "{{ node_custom_config }}/glance/{{ inventory_hostname }}/{{ item.service }}.conf"
     dest: "{{ node_config_directory }}/{{ item.service }}/{{ item.service }}.conf"
+  register: glance_conf
   when: inventory_hostname in groups[item.group]
   with_items: "{{ glance_service_groups }}"
+  notify:
+    - Restart containers {{ config_strategy }}
+
+- meta: flush_handlers
