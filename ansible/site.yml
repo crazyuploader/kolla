@@ -1,10 +1,9 @@
 ---
-- hosts:
-    - all
-  serial: '{{ serial|default("0") }}'
-  roles:
-    - { role: common,
-        tags: common }
+- hosts: all
+  gather_facts: false
+  tasks:
+    - setup:
+  tags: always
 
 - hosts:
     - ceph-mon
@@ -45,7 +44,8 @@
         tags: telegraf,
         when: enable_telegraf | bool }
 
-- hosts: haproxy
+- hosts:
+    - haproxy
   roles:
     - { role: haproxy,
         tags: haproxy,
