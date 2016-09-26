@@ -1,12 +1,5 @@
 ---
 - hosts:
-    - all
-  serial: '{{ serial|default("0") }}'
-  roles:
-    - { role: common,
-        tags: common }
-
-- hosts:
     - ceph-mon
     - ceph-osd
     - ceph-rgw
@@ -45,7 +38,41 @@
         tags: telegraf,
         when: enable_telegraf | bool }
 
-- hosts: haproxy
+# Many of the hosts below are included merely so
+# that facts are gathered about them which allows
+# for the haproxy configuration file to be built.
+- hosts:
+    - aodh-api
+    - barbican-api
+    - ceilometer-api
+    - ceph-rgw
+    - cinder-api
+    - cloudkitty-api
+    - elasticsearch
+    - glance-registry
+    - glance-api
+    - gnocchi-api
+    - haproxy
+    - heat-api
+    - heat-api-cfn
+    - horizon
+    - ironic-api
+    - keystone
+    - kibana
+    - magnum-api
+    - manila-api
+    - mariadb
+    - mongodb
+    - murano-api
+    - neutron-server
+    - nova-api
+    - nova-novncproxy
+    - nova-spicehtml5proxy
+    - sahara-api
+    - senlin-api
+    - swift-proxy-server
+    - rabbitmq
+    - watcher-api
   roles:
     - { role: haproxy,
         tags: haproxy,
