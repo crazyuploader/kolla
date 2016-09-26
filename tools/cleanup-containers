@@ -1,4 +1,20 @@
 #!/bin/bash
+
+# default behavior is to delete data and kill containers if they don't stop promptly
+PRESERVE_DATA=false
+KILL_TIMEOUT=2
+while getopts "pk:" arg; do
+    case $arg in
+        p)
+            PRESERVE_DATA=true
+            ;;
+        k)
+            KILL_TIMEOUT=${OPTARG}
+            ;;
+    esac
+done
+shift $((OPTIND-1))
+
 if [[ $(pgrep qemu) ]]; then
     echo "Some qemu processes were detected."
     echo "Docker will not be able to stop the nova_libvirt container with those running."
@@ -17,12 +33,14 @@ else
 fi
 
 echo "Stopping containers..."
-(docker stop -t 2 ${containers_to_kill} 2>&1) > /dev/null
+(docker stop -t ${KILL_TIMEOUT} ${containers_to_kill} 2>&1) > /dev/null
 
 echo "Removing containers..."
 (docker rm -v -f ${containers_to_kill} 2>&1) > /dev/null
 
-echo "Removing volumes..."
-(docker volume rm ${volumes_to_remove} 2>&1) > /dev/null
+if [ "$PRESERVE_DATA" = false ]; then
+    echo "Removing volumes..."
+    (docker volume rm ${volumes_to_remove} 2>&1) > /dev/null
+fi
 
 echo "All cleaned up!"
