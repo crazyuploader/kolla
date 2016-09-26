@@ -6,27 +6,27 @@
         {
             "source": "{{ container_config_directory }}/keystone.conf",
             "dest": "/etc/keystone/keystone.conf",
-            "owner": "keystone",
-            "perm": "0600"
+            "owner": "root",
+            "perm": "0644"
         },
         {
             "source": "{{ container_config_directory }}/domains",
             "dest": "/etc/keystone/domains",
-            "owner": "keystone",
-            "perm": "0700",
+            "owner": "root",
+            "perm": "0755",
             "optional": true
         },
         {
             "source": "{{ container_config_directory }}/policy.json",
             "dest": "/etc/keystone/policy.json",
-            "owner": "keystone",
-            "perm": "0600",
+            "owner": "root",
+            "perm": "0644",
             "optional": true
         },
         {
             "source": "{{ container_config_directory }}/wsgi-keystone.conf",
             "dest": "/etc/{{ keystone_dir }}/wsgi-keystone.conf",
-            "owner": "keystone",
+            "owner": "root",
             "perm": "0644"
         }
     ]
