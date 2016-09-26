@@ -1,5 +1,16 @@
 #!/bin/bash
 
+# default behavior is to delete configuration files
+PRESERVE_CONFIG=false
+while getopts "p" arg; do
+    case $arg in
+        c)
+            PRESERVE_CONFIG=true
+            ;;
+    esac
+done
+shift $((OPTIND-1))
+
 # Move to top level directory
 REAL_PATH=$(python -c "import os,sys;print os.path.realpath('$0')")
 cd "$(dirname "$REAL_PATH")/.."
@@ -44,22 +55,25 @@ if [[ "$enable_haproxy" == "yes" ]]; then
   done
 fi
 
-echo "Creating a fstab backup..."
-sudo cp /etc/fstab /etc/fstab_backup
+if [ "$PRESERVE_CONFIG" = false ]; then
+    echo "Deleting configuration data..."
 
-echo "Removing ceph references from fstab..."
-sudo sed -i '/\/var\/lib\/ceph\/osd\//d' /etc/fstab
+    echo "Creating a fstab backup..."
+    sudo cp /etc/fstab /etc/fstab_backup
 
-echo "Getting folders name..."
-FOLDER_PATH="/etc/kolla/"
-for dir in $FOLDER_PATH*; do
-    if [ "$dir" == "$FOLDER_PATH""passwords.yml" ] || \
-       [ "$dir" == "$FOLDER_PATH""globals.yml" ] || \
-       [ "$dir" == "$FOLDER_PATH""kolla-build.conf" ] || \
-       [ "$dir" == "$FOLDER_PATH""config" ]; then
-        echo "Skipping:" $dir
-    else
-        rm -rfv $dir
-    fi
-done
+    echo "Removing ceph references from fstab..."
+    sudo sed -i '/\/var\/lib\/ceph\/osd\//d' /etc/fstab
 
+    echo "Getting folders name..."
+    FOLDER_PATH="/etc/kolla/"
+    for dir in $FOLDER_PATH*; do
+        if [ "$dir" == "$FOLDER_PATH""passwords.yml" ] || \
+           [ "$dir" == "$FOLDER_PATH""globals.yml" ] || \
+           [ "$dir" == "$FOLDER_PATH""kolla-build.conf" ] || \
+           [ "$dir" == "$FOLDER_PATH""config" ]; then
+            echo "Skipping:" $dir
+        else
+            rm -rfv $dir
+        fi
+    done
+fi
