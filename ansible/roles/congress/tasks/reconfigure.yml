@@ -1,0 +1,5 @@
+---
+- include: do_reconfigure.yml
+  when: inventory_hostname in groups['congress-api']
+        or inventory_hostname in groups['congress-datasource']
+        or inventory_hostname in groups['congress-policy-engine']
