@@ -5,6 +5,12 @@
   failed_when: result.stat.exists
   when: inventory_hostname in groups['compute']
 
+- name: checking hardware acceleration support
+  shell: egrep -c '(vmx|svm)' /proc/cpuinfo
+  register: result
+  failed_when: result | failed
+  when: inventory_hostname in groups['compute']
+
 - name: Checking Docker version
   command: docker version
   register: result
