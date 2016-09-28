@@ -10,6 +10,11 @@
     - set_sysctl | bool
     - inventory_hostname in groups['compute']
 
+- name: check support hardware acceleration
+  shell: if [ `egrep -c '(vmx|svm)' /proc/cpuinfo` = 0 ] ; then echo "not_support" ; fi
+  register: hardware_acceleration
+  when: inventory_hostname in groups['compute']
+
 - name: Ensuring config directories exist
   file:
     path: "{{ node_config_directory }}/{{ item }}"
