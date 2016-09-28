@@ -17,6 +17,7 @@
     common_options: "{{ docker_common_options }}"
     image: "{{ magnum_conductor_image_full }}"
     name: "magnum_conductor"
+    environment: "{{ container_proxy }}"
     volumes:
       - "{{ node_config_directory }}/magnum-conductor/:{{ container_config_directory }}/:ro"
       - "/etc/localtime:/etc/localtime:ro"
