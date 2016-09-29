@@ -1,0 +1,37 @@
+[DEFAULT]
+debug = false
+rootwrap_config = /etc/ironic-inspector/rootwrap.conf
+
+[database]
+connection = mysql+pymysql://root:<PASSWORD>@127.0.0.1/ironic_inspector?charset=utf8
+
+[firewall]
+dnsmasq_interface = br-ctlplane
+
+[ironic]
+os_region = RegionOne
+project_name = service
+password = <PASSWORD>
+username = ironic-inspector
+auth_url = http://127.0.0.1/identity
+auth_type = password
+
+[keystone_authtoken]
+auth_uri = http://127.0.0.1/identity
+project_name = service
+password = <PASSWORD>
+username = ironic-inspector
+auth_url = http://127.0.0.1/identity_v2_admin
+auth_type = password
+
+[processing]
+ramdisk_logs_dir = /var/log/ironic-inspector/ramdisk
+store_data = swift
+
+[swift]
+os_region = RegionOne
+project_name = service
+password = <PASSWORD>
+username = ironic-inspector
+auth_url = http://127.0.0.1/identity
+auth_type = password
