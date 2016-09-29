@@ -70,7 +70,7 @@ and OverlayFS. In order to update kernel in Ubuntu 14.04 LTS to 4.2, run:
 
 ::
 
-    apt-get install linux-image-generic-lts-wily
+    apt install linux-image-generic-lts-wily
 
 .. WARNING::
    Operators performing an evaluation or deployment should use a stable
@@ -114,12 +114,22 @@ before proceeding:
     yum install python-pip
 
     # Ubuntu 14.04 LTS
-    apt-get install python-pip
+    apt install python-pip
 
     # Upgrade pip and check version
     pip install -U pip
     pip -V
 
+
+Install dependencies needed to build the code with ``pip`` package manager.
+
+::
+
+    # Ubuntu
+    apt install python-dev libffi-dev gcc
+
+    # CentOS 7
+    yum install python-devel libffi-devel gcc
 
 Since Docker is required to build images as well as be present on all deployed
 targets, the Kolla community recommends installing the official Docker, Inc.
@@ -228,7 +238,7 @@ To install and start on Debian based systems execute the following:
 
 ::
 
-    apt-get install ntp
+    apt install ntp
 
 Libvirt is started by default on many operating systems. Please disable
 ``libvirt`` on any machines that will be deployment targets. Only one copy of
@@ -276,8 +286,7 @@ On CentOS or RHEL systems, this can be done using:
     yum install ansible
 
 Many DEB based systems do not meet Kolla's Ansible version requirements. It is
-recommended to use pip to install Ansible >2.0. Finally Ansible >2.0 may be
-installed using:
+recommended to use pip to install Ansible >2.0. Finally Ansible >2.0 may be installed using:
 
 ::
 
@@ -288,7 +297,7 @@ requirements it can be installed by:
 
 ::
 
-    apt-get install ansible
+    apt install ansible
 
 .. WARNING::
    Kolla uses PBR in its implementation. PBR provides version information
@@ -312,7 +321,7 @@ Install Kolla and its dependencies:
 Copy the Kolla configuration files to ``/etc``:
 
 ::
-    
+
     # CentOS 7
     cp -r /usr/share/kolla/etc_examples/kolla /etc/
 
@@ -351,17 +360,8 @@ Install Python Clients
 On the system where the OpenStack CLI/Python code is run, the Kolla community
 recommends installing the OpenStack python clients if they are not installed.
 This could be a completely different machine then the deployment host or
-deployment targets. The following requirements are needed to build the
-client code:
-
-::
-
-   # Ubuntu
-   apt-get install python-dev libffi-dev libssl-dev gcc
-
-   # CentOS 7
-   yum install python-devel libffi-devel openssl-devel gcc
-
+deployment targets. Install dependencies needed to build the code with ``pip``
+package manager as explained earlier.
 
 To install the clients use:
 
