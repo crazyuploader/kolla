@@ -70,7 +70,7 @@ and OverlayFS. In order to update kernel in Ubuntu 14.04 LTS to 4.2, run:
 
 ::
 
-    apt-get install linux-image-generic-lts-wily
+    apt install linux-image-generic-lts-wily
 
 .. WARNING::
    Operators performing an evaluation or deployment should use a stable
@@ -114,7 +114,7 @@ before proceeding:
     yum install python-pip
 
     # Ubuntu 14.04 LTS
-    apt-get install python-pip
+    apt install python-pip
 
     # Upgrade pip and check version
     pip install -U pip
@@ -228,7 +228,7 @@ To install and start on Debian based systems execute the following:
 
 ::
 
-    apt-get install ntp
+    apt install ntp
 
 Libvirt is started by default on many operating systems. Please disable
 ``libvirt`` on any machines that will be deployment targets. Only one copy of
@@ -288,7 +288,7 @@ requirements it can be installed by:
 
 ::
 
-    apt-get install ansible
+    apt install ansible
 
 .. WARNING::
    Kolla uses PBR in its implementation. PBR provides version information
@@ -357,7 +357,7 @@ client code:
 ::
 
    # Ubuntu
-   apt-get install python-dev libffi-dev libssl-dev gcc
+   apt install python-dev libffi-dev libssl-dev gcc
 
    # CentOS 7
    yum install python-devel libffi-devel openssl-devel gcc
