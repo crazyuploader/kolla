@@ -29,7 +29,7 @@ RUN yum -y install \
 
     {% elif base_distro in ['ubuntu', 'debian'] %}
 
-RUN apt-get -y install --no-install-recommends \
+RUN apt -y install --no-install-recommends \
         libvirt-dev \
     && apt-get clean
 
