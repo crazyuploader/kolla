@@ -6,11 +6,14 @@ set -o errexit
 # Enable unbuffered output for Ansible in Jenkins.
 export PYTHONUNBUFFERED=1
 
-source /etc/nodepool/provider
+if [[ -f /etc/nodepool/provider ]]; then
+    source /etc/nodepool/provider
 
-NODEPOOL_MIRROR_HOST=${NODEPOOL_MIRROR_HOST:-mirror.$NODEPOOL_REGION.$NODEPOOL_CLOUD.openstack.org}
-NODEPOOL_MIRROR_HOST=$(echo $NODEPOOL_MIRROR_HOST|tr '[:upper:]' '[:lower:]')
-NODEPOOL_PYPI_MIRROR=${NODEPOOL_PYPI_MIRROR:-http://$NODEPOOL_MIRROR_HOST/pypi/simple}
+    NODEPOOL=1
+    NODEPOOL_MIRROR_HOST=${NODEPOOL_MIRROR_HOST:-mirror.$NODEPOOL_REGION.$NODEPOOL_CLOUD.openstack.org}
+    NODEPOOL_MIRROR_HOST=$(echo $NODEPOOL_MIRROR_HOST|tr '[:upper:]' '[:lower:]')
+    NODEPOOL_PYPI_MIRROR=${NODEPOOL_PYPI_MIRROR:-http://$NODEPOOL_MIRROR_HOST/pypi/simple}
+fi
 
 # Just for mandre :)
 if [[ ! -f /etc/sudoers.d/jenkins ]]; then
@@ -25,37 +28,41 @@ function setup_config {
     # Generate passwords
     sudo tools/generate_passwords.py
 
-    # Use Infra provided pypi.
-    # Wheel package mirror may be not compatible. So do not enable it.
-    PIP_CONF=$(mktemp)
-    cat > ${PIP_CONF} <<EOF
+    if [[ -n $NODEPOOL ]]; then
+        # Use Infra provided pypi.
+        # Wheel package mirror may be not compatible. So do not enable it.
+        PIP_CONF=$(mktemp)
+        cat > ${PIP_CONF} <<EOF
 [global]
 timeout = 60
 index-url = $NODEPOOL_PYPI_MIRROR
 trusted-host = $NODEPOOL_MIRROR_HOST
 EOF
-    echo "RUN echo $(base64 -w0 ${PIP_CONF}) | base64 -d > /etc/pip.conf" | sudo tee /etc/kolla/header
-    rm ${PIP_CONF}
-    sed -i 's|^#include_header.*|include_header = /etc/kolla/header|' /etc/kolla/kolla-build.conf
+        echo "RUN echo $(base64 -w0 ${PIP_CONF}) | base64 -d > /etc/pip.conf" | sudo tee /etc/kolla/header
+        rm ${PIP_CONF}
 
-    # NOTE(Jeffrey4l): use different a docker namespace name in case it pull image from hub.docker.io when deplying
-    sed -i 's|^#namespace.*|namespace = lokolla|' /etc/kolla/kolla-build.conf
+        sed -i 's|^#include_header.*|include_header = /etc/kolla/header|' /etc/kolla/kolla-build.conf
 
-    if [[ "${DISTRO}" == "Debian" ]]; then
-        # Infra does not sign thier mirrors so we ignore gpg signing in the gate
-        echo "RUN echo 'APT::Get::AllowUnauthenticated \"true\";' > /etc/apt/apt.conf" | sudo tee -a /etc/kolla/header
+        # NOTE(Jeffrey4l): use different a docker namespace name in case it pull image from hub.docker.io when deploying
+        sed -i 's|^#namespace.*|namespace = lokolla|' /etc/kolla/kolla-build.conf
 
-        # Optimize the repos to take advantage of the Infra provided mirrors for Ubuntu
-        sed -i 's|^#apt_sources_list.*|apt_sources_list = /etc/kolla/sources.list|' /etc/kolla/kolla-build.conf
-        sudo cp /etc/apt/sources.list /etc/kolla/sources.list
-        sudo cat /etc/apt/sources.list.available.d/ubuntu-cloud-archive.list | sudo tee -a /etc/kolla/sources.list
-        # Append non-infra provided repos to list
-        cat << EOF | sudo tee -a /etc/kolla/sources.list
+        if [[ "${DISTRO}" == "Debian" ]]; then
+            # Infra does not sign their mirrors so we ignore gpg signing in the gate
+            echo "RUN echo 'APT::Get::AllowUnauthenticated \"true\";' > /etc/apt/apt.conf" | sudo tee -a /etc/kolla/header
+
+            # Optimize the repos to take advantage of the Infra provided mirrors for Ubuntu
+            sed -i 's|^#apt_sources_list.*|apt_sources_list = /etc/kolla/sources.list|' /etc/kolla/kolla-build.conf
+            sudo cp /etc/apt/sources.list /etc/kolla/sources.list
+            sudo cat /etc/apt/sources.list.available.d/ubuntu-cloud-archive.list | sudo tee -a /etc/kolla/sources.list
+
+            # Append non-infra provided repos to list
+            cat << EOF | sudo tee -a /etc/kolla/sources.list
 deb http://nyc2.mirrors.digitalocean.com/mariadb/repo/10.0/ubuntu trusty main
 deb http://repo.percona.com/apt trusty main
 deb http://packages.elastic.co/elasticsearch/2.x/debian stable main
 deb http://packages.elastic.co/kibana/4.4/debian stable main
 EOF
+        fi
     fi
 }
 
@@ -63,10 +70,9 @@ function detect_distro {
     DISTRO=$(ansible all -i "localhost," -msetup -clocal | awk -F\" '/ansible_os_family/ {print $4}')
 }
 
-# NOTE(sdake): This works around broken nodepool on systems with only one
-#              private interface
-#              The big regex checks for IP addresses in the file
 function setup_workaround_broken_nodepool {
+    # NOTE(sdake): This works around broken nodepool on systems with only one private interface
+    #              The big regex checks for IP addresses in the file
     if [[ `grep -E -o "(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)" /etc/nodepool/node_private | wc -l` -eq 0 ]]; then
         cp /etc/nodepool/node /etc/nodepool/node_private
         cp /etc/nodepool/sub_nodes /etc/nodepool/sub_nodes_private
@@ -94,16 +100,19 @@ function setup_inventory {
     local counter=0
 
     echo -e "127.0.0.1\tlocalhost" > /tmp/hosts
-    for ip in $(cat /etc/nodepool/{node_private,sub_nodes_private}); do
-        : $((counter++))
-        # FIXME(jeffrey4l): do not set two hostnames in oneline. this is a
-        # wordround fix for the rabbitmq failed when deploy on CentOS in the CI
-        # gate. the ideal fix should set the hostname in setup_gate.sh script.
-        # But it do not work as expect with unknown reason
-        echo -e "${ip}\tnode${counter}" >> /tmp/hosts
-        echo -e "${ip}\t$(ssh ${ip} hostname)" >> /tmp/hosts
-        echo "node${counter}" >> ${RAW_INVENTORY}
-    done
+
+    if [[ -n $NODEPOOL ]]; then
+        for ip in $(cat /etc/nodepool/{node_private,sub_nodes_private}); do
+            : $((counter++))
+            # FIXME(jeffrey4l): do not set two hostnames in oneline. this is a
+            # wordround fix for the rabbitmq failed when deploy on CentOS in the CI
+            # gate. the ideal fix should set the hostname in setup_gate.sh script.
+            # But it do not work as expect with unknown reason
+            echo -e "${ip}\tnode${counter}" >> /tmp/hosts
+            echo -e "${ip}\t$(ssh ${ip} hostname)" >> /tmp/hosts
+            echo "node${counter}" >> ${RAW_INVENTORY}
+        done
+    fi
 
     sudo chown root: /tmp/hosts
     sudo chmod 644 /tmp/hosts
@@ -147,8 +156,10 @@ function setup_logging {
 
 setup_logging
 tools/dump_info.sh
-setup_workaround_broken_nodepool
-setup_ssh
+if [[ -n $NODEPOOL ]]; then
+    setup_workaround_broken_nodepool
+    setup_ssh
+fi
 setup_ansible
 setup_node
 setup_config
