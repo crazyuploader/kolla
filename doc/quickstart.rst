@@ -312,7 +312,7 @@ Install Kolla and its dependencies:
 Copy the Kolla configuration files to ``/etc``:
 
 ::
-    
+
     # CentOS 7
     cp -r /usr/share/kolla/etc_examples/kolla /etc/
 
