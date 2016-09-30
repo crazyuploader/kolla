@@ -9,6 +9,10 @@ export KOLLA_BASE=$1
 export KOLLA_TYPE=$2
 export KEEPALIVED_VIRTUAL_ROUTER_ID=$(shuf -i 1-255 -n 1)
 
+if [[ -f /etc/nodepool/provider ]]; then
+    NODEPOOL=1
+fi
+
 function copy_logs {
     cp -rnL /var/lib/docker/volumes/kolla_logs/_data/* /tmp/logs/kolla/
     cp -rnL /etc/kolla/* /tmp/logs/kolla_configs/
@@ -60,8 +64,10 @@ function check_failure {
 function write_configs {
     mkdir -p /etc/kolla/config
 
-    PRIVATE_ADDRESS=$(cat /etc/nodepool/node_private)
-    PRIVATE_INTERFACE=$(ip -4 --oneline address | awk -v pattern=${PRIVATE_ADDRESS} '$0 ~ pattern {print $2}')
+    if [[ -n $NODEPOOL ]]; then
+        PRIVATE_ADDRESS=$(cat /etc/nodepool/node_private)
+        PRIVATE_INTERFACE=$(ip -4 --oneline address | awk -v pattern=${PRIVATE_ADDRESS} '$0 ~ pattern {print $2}')
+    fi
     cat << EOF > /etc/kolla/globals.yml
 ---
 kolla_base_distro: "${KOLLA_BASE}"
