@@ -196,6 +196,38 @@ Note this method is not recommended and generally not tested by the
 Kolla community, but included since sometimes a free IP is not available
 in a testing environment.
 
+Deployment behind firewall/proxy server
+=======================================
+
+If a proxy server is need to access internet in deployment environment,
+it must be configured for Kolla when impacted services are enabled.
+
+.. note:: Impacted services: magnum, kuryr.
+
+Proxy servers need to be configured in ``globals.yml``:
+
+::
+
+   docker_common_options:
+     auth_email: "{{ docker_registry_email }}"
+     auth_password: "{{ docker_registry_password }}"
+     auth_registry: "{{ docker_registry }}"
+     auth_username: "{{ docker_registry_username }}"
+     restart_policy: "{{ docker_restart_policy }}"
+     restart_retries: "{{ docker_restart_policy_retry }}"
+     environment:
+       KOLLA_CONFIG_STRATEGY: "{{ config_strategy }}"
+       http_proxy: "http://my-proxy-server.company.com:8080"
+       https_proxy: "http://my-proxy-server.company.com:8081"
+       no_proxy: "localhost,127.0.0.1,\
+         {% for host in groups['all'] -%}\
+           {{ hostvars[host]['ansible_' + api_interface]['ipv4']['address'] }},\
+         {%- endfor %}\
+         {{ kolla_internal_vip_address }},\
+         {{ kolla_external_vip_address }},\
+         {{ kolla_internal_fqdn }},\
+         {{ kolla_external_fqdn }}"
+
 External Elasticsearch/Kibana environment
 =========================================
 
