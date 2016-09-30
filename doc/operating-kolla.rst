@@ -64,6 +64,26 @@ Then run the command to upgrade::
   virtualization driver to use with Nova.
 
 
+Remove a service from an existing environment
+=============================================
+
+In some cases you want to remove a service from your environment. To do this
+you have to take care of the following steps.
+
+* disable the service in your ``globals.yml`` configuration file
+* stop and remove all related containers on all nodes
+* remove the related docker images
+* remove all related directories inside the ``/etc/kolla`` configuration
+  directory on all nodes
+* check for dependencies inside other services, in some cases you have
+  to reconfigure parts of your environment after the removal of a service
+  (e.g. in most cases you have to reconfigure the haproxy service)
+* drop the database of the service (it could be a good idea to make a backup
+  first)
+* remove the service endpoints on keystone
+* remove the service on keystone
+* remove the user on keystone
+
 Tips and Tricks
 ===============
 Kolla ships with several utilities intended to facilitate ease of operation.
