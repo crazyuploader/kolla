@@ -44,6 +44,11 @@ if [[ "$enable_haproxy" == "yes" ]]; then
   done
 fi
 
+echo "Unmounting Ceph OSD disks"
+for mount in $(mount | awk '/\/var\/lib\/ceph/ { print $3 }'); do
+    umount $mount
+done
+
 echo "Creating a fstab backup..."
 sudo cp /etc/fstab /etc/fstab_backup
 
