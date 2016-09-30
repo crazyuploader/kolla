@@ -1,7 +1,12 @@
 RABBITMQ_NODENAME=rabbit
 {% if orchestration_engine == 'ANSIBLE' %}
 RABBITMQ_BOOT_MODULE=rabbit_clusterer
-RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS="-pa /usr/lib/rabbitmq/lib/{{ rabbitmq_version }}"
+{% if kolla_base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+{% set rabbitmq_clusterer_path="/usr/lib/rabbitmq/lib/rabbitmq_server-3.6/plugins/rabbitmq_clusterer-3.6.x-667f92b0.ez/rabbitmq_clusterer-3.6.x-667f92b0/ebin" %}
+{% elif kolla_base_distro in ['ubuntu', 'debian'] %}
+{% set rabbitmq_clusterer_path="/usr/lib/rabbitmq/lib/rabbitmq_server-3.5/plugins/rabbitmq_clusterer-3.5.x-189b3a81.ez/rabbitmq_clusterer-3.5.x-189b3a81/ebin" %}
+{% endif %}
+RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS="-pa {{ rabbitmq_clusterer_path }}"
 {%- endif %}
 
 RABBITMQ_LOG_BASE=/var/log/kolla/rabbitmq
