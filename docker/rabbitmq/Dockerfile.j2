@@ -8,7 +8,7 @@ MAINTAINER {{ maintainer }}
 {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
     {% set rabbitmq_packages = [
         'hostname',
-        'rabbitmq-server'
+        'https://www.rabbitmq.com/releases/rabbitmq-server/v3.6.5/rabbitmq-server-3.6.5-1.noarch.rpm'
     ] %}
 
 {{ macros.install_packages(rabbitmq_packages | customizable("packages")) }}
