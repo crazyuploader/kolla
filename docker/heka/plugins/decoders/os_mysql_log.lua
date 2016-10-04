@@ -18,9 +18,15 @@ l.locale(l)
 local patt   = require 'os_patterns'
 local utils  = require 'os_utils'
 
+-- Allow custom type
+local t = read_config('type')
+if t == nil or t == '' then
+  t = 'log'
+end
+
 local msg = {
     Timestamp   = nil,
-    Type        = 'log',
+    Type        = t,
     Hostname    = nil,
     Payload     = nil,
     Pid         = nil,

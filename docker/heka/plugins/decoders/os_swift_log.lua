@@ -18,9 +18,15 @@
 local syslog = require "syslog"
 local utils = require "os_utils"
 
+-- Allow custom type
+local t = read_config('type')
+if t == nil or t == '' then
+  t = 'log'
+end
+
 local msg = {
     Timestamp   = nil,
-    Type        = 'log',
+    Type        = t,
     Hostname    = read_config("hostname"),
     Payload     = nil,
     Pid         = nil,
