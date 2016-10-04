@@ -1,7 +1,7 @@
 [DEFAULT]
 # Following opt is used for definition of share backends that should be enabled.
 # Values are conf groupnames that contain per manila-share service opts.
-enabled_share_backends = generic
+enabled_share_backends = {{ share_backends }}
 
 # Manila requires 'share-type' for share creation.
 # So, set here name of some share-type that will be used by default.
@@ -44,6 +44,7 @@ username = {{ neutron_keystone_user }}
 password = {{ neutron_keystone_password }}
 memcached_servers = {% for host in groups['memcached'] %}{{ hostvars[host]['ansible_' + hostvars[host]['api_interface']]['ipv4']['address'] }}:{{ memcached_port }}{% if not loop.last %},{% endif %}{% endfor %}
 
+{% if share_backends == "generic" %}
 [generic]
 # This is custom opt group that is used for storing opts of share-service.
 # This one is used only when enabled using opt `enabled_share_backends`
@@ -74,3 +75,16 @@ service_image_name = manila-service-image
 
 # Custom name for share backend.
 share_backend_name = GENERIC
+
+{% elif share_backends == "hnas1" %}
+[hnas1]
+share_backend_name = HNAS1
+share_driver = manila.share.drivers.hitachi.hnas.driver.HitachiHNASDriver
+driver_handles_share_servers = {{ driver_handles_share_servers }}
+hitachi_hnas_ip = {{ hnas_ip }}
+hitachi_hnas_user = {{ hnas_user }}
+hitachi_hnas_password = {{ hnas_password }}
+hitachi_hnas_evs_id = {{ hnas_evs_id }}
+hitachi_hnas_evs_ip = {{ hnas_evs_ip }}
+hitachi_hnas_file_system_name = {{ hnas_file_system_name }}
+{% endif %}
