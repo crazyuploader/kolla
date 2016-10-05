@@ -263,6 +263,8 @@ enable_iscsid: "{{ enable_cinder_backend_iscsi | bool or enable_cinder_backend_l
 enable_kuryr: "no"
 enable_magnum: "no"
 enable_manila: "no"
+enable_manila_backend_generic: "no"
+enable_manila_backend_hnas: "no"
 enable_mistral: "no"
 enable_mongodb: "no"
 enable_multipathd: "no"
@@ -401,4 +403,10 @@ ceph_cache_rule: "cache host firstn"
 #######################################
 # Manila - Shared File Systems Options
 #######################################
-driver_handles_share_servers: "True"
+# HNAS backend configuration
+hnas_ip: "172.24.44.15"
+hnas_user: "supervisor"
+hnas_password: "supervisor"
+hnas_evs_id: "1"
+hnas_evs_ip: "10.0.1.20"
+hnas_file_system_name: "FS-Manila"
