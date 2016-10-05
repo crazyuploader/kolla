@@ -99,6 +99,7 @@
     dest: "{{ node_config_directory }}/keystone-fernet/{{ item.dest }}"
   with_items:
     - { src: "crontab.j2", dest: "crontab" }
+    - { src: "id_rsa", dest: "id_rsa" }
     - { src: "fernet-rotate.sh.j2", dest: "fernet-rotate.sh" }
     - { src: "fernet-node-sync.sh.j2", dest: "fernet-node-sync.sh" }
   when: keystone_token_provider == 'fernet'
