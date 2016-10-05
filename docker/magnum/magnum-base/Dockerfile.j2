@@ -18,7 +18,16 @@ RUN curl -L https://trunk.rdoproject.org/centos7/current/delorean.repo -o /etc/y
 {% elif install_type == 'source' %}
 
 ADD magnum-base-archive /magnum-base-source
+
+# TODO(MarMat)
+# patch for magnum bug https://bugs.launchpad.net/magnum/+bug/1630418
+# remove following lines after magnum fixed upstream:
+#   COPY fix_magnum_minion.patch /tmp/
+#   && pushd /magnum && git apply /tmp/fix_magnum_minion.patch && popd \
+#
+COPY fix_magnum_minion.patch /tmp/
 RUN ln -s magnum-base-source/* magnum \
+    && pushd /magnum && git apply /tmp/fix_magnum_minion.patch && popd \
     && useradd --user-group magnum \
     && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /magnum \
     && mkdir -p /etc/magnum /home/magnum /var/lib/magnum \

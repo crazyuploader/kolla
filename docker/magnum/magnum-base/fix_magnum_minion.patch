@@ -1,0 +1,43 @@
+From a1536e5309656aa9082e644c88e64934b537cdd3 Mon Sep 17 00:00:00 2001
+From: Martin Matyas <martinx.maty@intel.com>
+Date: Tue, 4 Oct 2016 22:35:39 -0700
+Subject: [PATCH] minion fix
+
+---
+ .../templates/kubernetes/fragments/configure-kubernetes-minion.sh   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/magnum/drivers/common/templates/kubernetes/fragments/configure-kubernetes-minion.sh b/magnum/drivers/common/templates/kubernetes/fragments/configure-kubernetes-minion.sh
+index 997b182..c1ecd73 100644
+--- a/magnum/drivers/common/templates/kubernetes/fragments/configure-kubernetes-minion.sh
++++ b/magnum/drivers/common/templates/kubernetes/fragments/configure-kubernetes-minion.sh
+@@ -32,7 +32,7 @@ sed -i '
+ # the option --hostname-override for kubelet uses the hostname to register the node.
+ # Using any other name will break the load balancer and cinder volume features.
+ HOSTNAME=$(hostname --short | sed 's/\.novalocal//')
+-KUBELET_ARGS="--config=/etc/kubernetes/manifests --cadvisor-port=4194 ${KUBE_CONFIG} --hostname-override=${HOSTNAME}"
++KUBELET_ARGS="--config=/etc/kubernetes/manifests --cadvisor-port=4194 ${KUBE_CONFIG}"
+ 
+ if [ -n "${INSECURE_REGISTRY_URL}" ]; then
+     KUBELET_ARGS="${KUBELET_ARGS} --pod-infra-container-image=${INSECURE_REGISTRY_URL}/google_containers/pause\:0.8.0"
+@@ -43,7 +43,7 @@ sed -i '
+   /^KUBELET_ADDRESS=/ s/=.*/="--address=0.0.0.0"/
+   /^KUBELET_HOSTNAME=/ s/=.*/=""/
+   /^KUBELET_API_SERVER=/ s|=.*|="--api_servers='"$KUBE_MASTER_URI"'"|
+-  /^KUBELET_ARGS=/ s|=.*|="'"${KUBELET_ARGS}"'"|
++  /^KUBELET_ARGS=/ s|=.*|="'"${KUBELET_ARGS}"' --hostname-override='"${KUBE_NODE_IP}"'"|
+ ' /etc/kubernetes/kubelet
+ 
+ sed -i '
+@@ -81,7 +81,7 @@ tenant-name=$TENANT_NAME
+ EOF
+ 
+ cat << _EOC_ >> /etc/kubernetes/kubelet
+-#KUBELET_ARGS="$KUBELET_ARGS --cloud-provider=openstack --cloud-config=/etc/kubernetes/kube_openstack_config"
++#KUBELET_ARGS="$KUBELET_ARGS --hostname-override=${HOSTNAME} --cloud-provider=openstack --cloud-config=/etc/kubernetes/kube_openstack_config"
+ _EOC_
+ 
+     if [ ! -f /usr/bin/udevadm ]; then
+-- 
+2.4.3
+
