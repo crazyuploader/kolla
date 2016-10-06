@@ -11,7 +11,6 @@ Currently Kolla can deploy the cinder services:
 
   - cinder-api
   - cinder-scheduler
-  - cinder-backup
   - cinder-volume
 
 The cinder implementation defaults to using LVM storage. The default
