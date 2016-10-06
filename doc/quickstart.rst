@@ -90,6 +90,7 @@ Ansible                 1.9.4        < 2.0.0      On deployment host
 Docker                  1.10.0       none         On target nodes
 Docker Python           1.6.0        none         On target nodes
 Python Jinja2           2.6.0        none         On deployment host
+Python netaddr          none         none         On deployment host
 =====================   ===========  ===========  =========================
 
 
@@ -102,6 +103,7 @@ Ansible                 2.0.0        none         On deployment host
 Docker                  1.10.0       none         On target nodes
 Docker Python           1.6.0        none         On target nodes
 Python Jinja2           2.8.0        none         On deployment host
+Python netaddr          none         none         On deployment host
 =====================   ===========  ===========  =========================
 
 Make sure the ``pip`` package manager is installed and upgraded to latest
