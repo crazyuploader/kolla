@@ -405,6 +405,16 @@ ceph_erasure_profile: "k=4 m=2 ruleset-failure-domain=host"
 ceph_rule: "default host {{ 'indep' if ceph_pool_type == 'erasure' else 'firstn' }}"
 ceph_cache_rule: "cache host firstn"
 
+ceph_glance_pool_size: 128
+ceph_glance_cache_pool_size: 128
+ceph_nova_pool_size: 128
+ceph_nova_cache_pool_size: 128
+ceph_cinder_volumes_pool_size: 128
+ceph_cinder_volumes_cache_pool_size: 128
+ceph_cinder_backup_pool_size: 128
+ceph_cinder_backup_cache_pool_size: 128
+ceph_gnocci_pool_size: 128
+ceph_gnocci_cache_pool_size: 128
 
 #######################################
 # Manila - Shared File Systems Options
