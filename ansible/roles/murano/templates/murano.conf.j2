@@ -22,9 +22,13 @@ auth_url = {{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_po
 
 [keystone_authtoken]
 auth_uri = {{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_public_port }}
+auth_url = {{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}
 auth_host = {{ kolla_internal_fqdn }}
 auth_port = {{ keystone_public_port }}
 auth_protocol = {{ internal_protocol }}
+project_name = service
+username = {{ murano_keystone_user }}
+password = {{ murano_keystone_password }}
 admin_tenant_name = service
 admin_user = {{ murano_keystone_user }}
 admin_password = {{ murano_keystone_password }}
@@ -40,3 +44,17 @@ url = {{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ murano_api_port }}
 
 [oslo_messaging_notifications]
 driver = messagingv2
+topics = notifications
+
+{% if service_name == 'murano-engine' %}
+[rabbitmq]
+host = {{ kolla_internal_vip_address }}
+login = {{ rabbitmq_user }}
+password = {{ rabbitmq_password }}
+{% endif %}
+
+[heat]
+endpoint_type = internalURL
+
+[neutron]
+endpoint_type = internalURL
