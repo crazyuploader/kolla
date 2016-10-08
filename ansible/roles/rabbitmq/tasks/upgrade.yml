@@ -26,6 +26,8 @@
     - rabbitmq_hostname != (gospel_node.stdout | from_json).hostname
     - rabbitmq_differs['result']
 
+- include: pre-upgrade.yml
+
 - include: start.yml
   when:
     - rabbitmq_hostname == (gospel_node.stdout | from_json).hostname
