@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a95cdbc_949d5f68",
+        "filename": "docker/collectd/collectd_sudoers",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-10-08T03:30:33Z",
+      "side": 1,
+      "message": "I do not think the fix is correct.\n\n-R is never used in extend_start.sh\n\nThe root cause may be the last \u0027/\u0027 in the path.\n\n... /bin/chown collectd\\: /var/lib/collectd, ...",
+      "revId": "8a750401576f08035de449dd045f0e1ae1e0c46c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a95cdbc_74945342",
+        "filename": "docker/collectd/extend_start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-10-08T03:30:33Z",
+      "side": 1,
+      "message": "you need sudo here, otherwise the collectd_sudoers is useless.",
+      "revId": "8a750401576f08035de449dd045f0e1ae1e0c46c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
