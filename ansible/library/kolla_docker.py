@@ -538,7 +538,7 @@ class DockerWorker(object):
 
     def build_container_options(self):
         volumes, binds = self.generate_volumes()
-        return {
+        container_params = {
             'detach': self.params.get('detach'),
             'environment': self._format_env_vars(),
             'host_config': self.build_host_config(binds),
@@ -548,6 +548,9 @@ class DockerWorker(object):
             'volumes': volumes,
             'tty': True
         }
+        res = container_params.copy()
+        res.update(self.params.get('additional_container_opts'))
+        return res
 
     def create_container(self):
         self.changed = True
@@ -689,7 +692,8 @@ def generate_module():
         tls_key=dict(required=False, type='str'),
         tls_cacert=dict(required=False, type='str'),
         volumes=dict(required=False, type='list'),
-        volumes_from=dict(required=False, type='list')
+        volumes_from=dict(required=False, type='list'),
+        additional_container_opts=dict(required=False, type='dict', default={})
     )
     required_together = [
         ['tls_cert', 'tls_key']
