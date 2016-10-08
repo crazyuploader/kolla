@@ -14,6 +14,8 @@
   with_items:
     - "mariadb"
 
+# NOTE(Jeffrey4l): mariadb.cnf file is expected custom filename. galera.cnf
+# file is for backward compatible.
 - name: Copying over galera.cnf
   merge_configs:
     vars:
@@ -22,6 +24,8 @@
       - "{{ role_path }}/templates/galera.cnf.j2"
       - "{{ node_custom_config }}/galera.cnf"
       - "{{ node_custom_config }}/mariadb/{{ inventory_hostname }}/galera.cnf"
+      - "{{ node_custom_config }}/mariadb.cnf"
+      - "{{ node_custom_config }}/mariadb/{{ inventory_hostname }}/mariadb.cnf"
     dest: "{{ node_config_directory }}/{{ item }}/galera.cnf"
   with_items:
     - "mariadb"
