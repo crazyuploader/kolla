@@ -276,8 +276,18 @@ On CentOS or RHEL systems, this can be done using:
     yum install ansible
 
 Many DEB based systems do not meet Kolla's Ansible version requirements. It is
-recommended to use pip to install Ansible >2.0. Finally Ansible >2.0 may be
-installed using:
+recommended to use pip to install Ansible >2.0. below packages required to 
+install ansible using pip.
+
+::
+
+    # Ubuntu
+    apt-get install python-dev libffi-dev gcc
+
+    # CentOS 7
+    yum install python-devel libffi-devel gcc
+
+Finally Ansible >2.0 may be installed using:
 
 ::
 
