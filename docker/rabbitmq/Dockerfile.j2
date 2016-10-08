@@ -6,6 +6,11 @@ MAINTAINER {{ maintainer }}
 {% import "macros.j2" as macros with context %}
 
 {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+RUN groupadd rabbitmq --gid 994 && \
+    groupadd epmd --gid 996 && \
+    useradd rabbitmq --uid 995 --gid 994 && \
+    useradd epmd --uid 997 --gid 996
+
     {% set rabbitmq_packages = [
         'hostname',
         'rabbitmq-server'
