@@ -1,0 +1,20 @@
+---
+
+# Note(inc0): During upgrade UID and GID of rabbimq user could have changed,
+# we need to ensure that required files have correct ownership.
+# See https://bugs.launchpad.net/kolla/+bug/1631503
+
+- name: Starting rabbitmq container
+  kolla_docker:
+    action: "start_container"
+    common_options: "{{ docker_common_options }}"
+    image: "{{ rabbitmq_image_full }}"
+    name: "rabbitmq"
+    additional_container_opts:
+      command: "chown -R rabbimq /var/lib/rabbitmq /var/log/kolla"
+      user: "root"
+    volumes:
+      - "{{ node_config_directory }}/rabbitmq/:{{ container_config_directory }}/:ro"
+      - "/etc/localtime:/etc/localtime:ro"
+      - "rabbitmq:/var/lib/rabbitmq/"
+      - "kolla_logs:/var/log/kolla/"
