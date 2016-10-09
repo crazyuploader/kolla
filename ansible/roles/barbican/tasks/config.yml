@@ -25,6 +25,13 @@
   with_items:
     - "barbican-api"
 
+- name: Copying over barbican-api-paste.ini
+  template:
+    src: "barbican-api-paste.ini.j2"
+    dest: "{{ node_config_directory }}/{{ item }}/barbican-api-paste.ini"
+  with_items:
+    - "barbican-api"
+
 - name: Copying over barbican.conf
   merge_configs:
     vars:
