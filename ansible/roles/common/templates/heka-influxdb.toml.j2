@@ -1,0 +1,18 @@
+[influxdb_log_decoder]
+type = "SandboxDecoder"
+filename = "lua_decoders/os_influxdb_log.lua"
+
+[influxdb_log_splitter]
+type = "RegexSplitter"
+delimiter = '\n\n(=[^=]+====)'
+delimiter_eol = false
+deliver_incomplete_final = true
+
+[influxdb_logstreamer_input]
+type = "LogstreamerInput"
+decoder = "influxdb_log_decoder"
+splitter = "influxdb_log_splitter"
+log_directory = "/var/log/kolla"
+file_match = 'influxdb/(?P<Service>influxdb.*)\.log\.?(?P<Seq>\d*)$'
+priority = ["^Seq"]
+differentiator = ["Service"]
