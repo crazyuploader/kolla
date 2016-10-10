@@ -78,7 +78,7 @@ def get_id_part_entry_name(dev):
     except (ValueError, EnvironmentError, subprocess.CalledProcessError):
         udev_version = -1
 
-    if udev_version >= 180:
+    if udev_version >= 220:
         dev_name = dev.get('ID_PART_ENTRY_NAME', '')
     else:
         part = re.sub(r'.*[^\d]', '', dev.device_node)
