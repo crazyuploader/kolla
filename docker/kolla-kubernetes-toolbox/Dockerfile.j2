@@ -1,0 +1,26 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% block kolla_kubernetes_toolbox_header %}{% endblock %}
+{% import "macros.j2" as macros with context %}
+
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+    {% set kolla_toolbox_packages = [
+        'ceph-common',
+        'ipmitool'
+     ] %}
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+    {% set kolla_toolbox_packages = [
+        'ceph-common',
+        'ipmitool'
+     ] %}
+
+{% endif %}
+{{ macros.install_packages(kolla_toolbox_packages | customizable("packages")) }}
+
+RUN curl -O https://storage.googleapis.com/kubernetes-release/release/v1.4.0/bin/linux/amd64/kubectl && \
+    chmod +x kubectl && mv kubectl /usr/local/bin/kubectl
+
+USER toolbox
