@@ -5,7 +5,7 @@
     state: "directory"
     recurse: yes
   with_items:
-    - "barbican-api"
+    - "barbican-api/vassals"
     - "barbican-keystone-listener"
     - "barbican-worker"
 
@@ -17,6 +17,13 @@
     - "barbican-api"
     - "barbican-worker"
     - "barbican-keystone-listener"
+
+- name: Copying over barbican-api.ini
+  template:
+    src: "{{ item }}.ini.j2"
+    dest: "{{ node_config_directory }}/{{ item }}/vassals/barbican-api.ini"
+  with_items:
+    - "barbican-api"
 
 - name: Copying over barbican.conf
   merge_configs:
