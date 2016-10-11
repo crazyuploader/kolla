@@ -15,7 +15,8 @@
       inventory_hostname in groups['cinder-backup']
 
 - include: register.yml
-  when: inventory_hostname in groups['cinder-api']
+  when: inventory_hostname in groups['cinder-api'] or
+        (enable_ceph | bool and inventory_hostname in groups['ceph-mon'])
 
 - include: config.yml
   when: inventory_hostname in groups['cinder-api'] or
@@ -24,7 +25,8 @@
         inventory_hostname in groups['cinder-backup']
 
 - include: bootstrap.yml
-  when: inventory_hostname in groups['cinder-api']
+  when: inventory_hostname in groups['cinder-api'] or
+        (enable_ceph | bool and inventory_hostname in groups['ceph-mon'])
 
 - include: start.yml
   when: inventory_hostname in groups['cinder-api'] or
@@ -36,4 +38,5 @@
   when: inventory_hostname in groups['cinder-api'] or
         inventory_hostname in groups['cinder-volume'] or
         inventory_hostname in groups['cinder-scheduler'] or
-        inventory_hostname in groups['cinder-backup']
+        inventory_hostname in groups['cinder-backup'] or
+        (enable_ceph | bool and inventory_hostname in groups['ceph-mon'])

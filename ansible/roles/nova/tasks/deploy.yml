@@ -16,7 +16,8 @@
     - inventory_hostname in groups['compute']
 
 - include: register.yml
-  when: inventory_hostname in groups['nova-api']
+  when: inventory_hostname in groups['nova-api'] or
+        (enable_ceph | bool and inventory_hostname in groups['ceph-mon'])
 
 - include: config.yml
   when: inventory_hostname in groups['compute'] or
@@ -33,7 +34,8 @@
 
 - include: bootstrap.yml
   when: inventory_hostname in groups['nova-api'] or
-        inventory_hostname in groups['compute']
+        inventory_hostname in groups['compute'] or
+        (enable_ceph | bool and inventory_hostname in groups['ceph-mon'])
 
 - include: start.yml
   when: inventory_hostname in groups['compute'] or

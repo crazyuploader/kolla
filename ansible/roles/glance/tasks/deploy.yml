@@ -13,14 +13,16 @@
       inventory_hostname in groups['glance-registry']
 
 - include: register.yml
-  when: inventory_hostname in groups['glance-api']
+  when: inventory_hostname in groups['glance-api'] or
+        (enable_ceph | bool and inventory_hostname in groups['ceph-mon'])
 
 - include: config.yml
   when: inventory_hostname in groups['glance-api'] or
         inventory_hostname in groups['glance-registry']
 
 - include: bootstrap.yml
-  when: inventory_hostname in groups['glance-api']
+  when: inventory_hostname in groups['glance-api'] or
+        (enable_ceph | bool and inventory_hostname in groups['ceph-mon'])
 
 - include: start.yml
   when: inventory_hostname in groups['glance-api'] or
@@ -28,4 +30,5 @@
 
 - include: check.yml
   when: inventory_hostname in groups['glance-api'] or
-        inventory_hostname in groups['glance-registry']
+        inventory_hostname in groups['glance-registry'] or
+        (enable_ceph | bool and inventory_hostname in groups['ceph-mon'])
