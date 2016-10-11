@@ -205,6 +205,10 @@ SOURCES = {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/horizon/'
                      'horizon-10.0.0.tar.gz')},
+    'horizon-plugin-mistral-dashboard': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/mistral-dashboard/'
+                     'mistral-dashboard-3.0.0.tar.gz')},
     'horizon-plugin-neutron-lbaas-dashboard': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/neutron-lbaas-dashboard/'

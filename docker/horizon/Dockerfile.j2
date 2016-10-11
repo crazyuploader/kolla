@@ -109,6 +109,8 @@ RUN ln -s horizon-source/* horizon \
            pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /plugins/*; \
            ln -s `find /plugins -name 'neutron-lbaas-dashboard-*' -type d`/neutron_lbaas_dashboard/enabled/_1481_project_ng_loadbalancersv2_panel.py \
                  /var/lib/kolla/venv/lib/python2.7/site-packages/openstack_dashboard/enabled/_1481_project_ng_loadbalancersv2_panel.py; \
+           ln -s `find /plugins -name 'mistral-dashboard-*' -type d`/_50_mistral.py.example \
+                 /var/lib/kolla/venv/lib/python2.7/site-packages/openstack_dashboard/enabled/_50_mistral.py; \
        fi \
     && /var/lib/kolla/venv/bin/python /var/lib/kolla/venv/bin/manage.py collectstatic --noinput --clear \
     && (cd /var/lib/kolla/venv/lib/python2.7/site-packages/horizon && /var/lib/kolla/venv/bin/python /var/lib/kolla/venv/bin/manage.py compilemessages) \
