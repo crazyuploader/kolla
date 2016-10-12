@@ -48,3 +48,18 @@ memcache_servers = {% for host in groups['memcached'] %}{{ hostvars[host]['ansib
 [oslo_messaging_notifications]
 driver = messagingv2
 {% endif %}
+
+{% if enable_memcached | bool %}
+[memcache]
+{% if orchestration_engine == 'KUBERNETES' %}
+servers = {{ memcached_servers }}
+{% else %}
+servers = {% for host in groups['memcached'] %}{{ hostvars[host]['ansible_' + hostvars[host]['api_interface']]['ipv4']['address'] }}:{{ memcached_port }}{% if not loop.last %},{% endif %}{% endfor %}
+{%- endif %}
+{% endif %}
+
+[token]
+{% if enable_memcached | bool %}
+driver = memcache
+caching = True
+{% endif %}
