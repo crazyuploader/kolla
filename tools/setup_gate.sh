@@ -12,6 +12,21 @@ NODEPOOL_MIRROR_HOST=${NODEPOOL_MIRROR_HOST:-mirror.$NODEPOOL_REGION.$NODEPOOL_C
 NODEPOOL_MIRROR_HOST=$(echo $NODEPOOL_MIRROR_HOST|tr '[:upper:]' '[:lower:]')
 NODEPOOL_PYPI_MIRROR=${NODEPOOL_PYPI_MIRROR:-http://$NODEPOOL_MIRROR_HOST/pypi/simple}
 
+ip link
+ip route
+ip address
+if [[ -f /etc/sysconfig/network-scripts/ifcfg-eth0 ]]; then
+    cat /etc/sysconfig/network-scripts/ifcfg-eth0
+fi
+if [[ -f /etc/sysconfig/network-scripts/ifcfg-eth1 ]]; then
+    cat /etc/sysconfig/network-scripts/ifcfg-eth1
+fi
+if [[ -f /etc/network/interfaces ]]; then
+    cat /etc/network/interfaces
+fi
+
+exit 1
+
 # Just for mandre :)
 if [[ ! -f /etc/sudoers.d/jenkins ]]; then
     echo "jenkins ALL=(:docker) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/jenkins
