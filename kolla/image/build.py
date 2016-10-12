@@ -54,6 +54,38 @@ from kolla.template import filters as jinja_filters
 from kolla.template import methods as jinja_methods
 from kolla import version
 
+def find_os_type():
+     return platform.linux_distribution()
+
+def find_base_dir():
+     script_path = os.path.dirname(os.path.realpath(sys.argv[0]))
+     if os.path.basename(script_path) == 'cmd':
+         return os.path.realpath(os.path.join(script_path, '..', '..'))
+     if os.path.basename(script_path) == 'bin':
+         if find_os_type()[0] in ['Ubuntu', 'debian']:
+             return '/usr/local/share/kolla'
+         else:
+             return '/usr/share/kolla'
+     if os.path.exists(os.path.join(script_path, 'tests')):
+         return script_path
+     raise KollaDirNotFoundException(
+         'I do not know where your Kolla directory is'
+     )
+
+def find_config_file(filename):
+    global_conf_path = os.path.join('/etc/kolla', filename)
+    local_conf_path = os.path.join(find_base_dir(), 'etc', 'kolla', filename)
+
+    if os.access(global_conf_path, os.R_OK):
+        return global_conf_path
+    elif os.access(local_conf_path, os.R_OK):
+        return local_conf_path
+    else:
+        raise KollaDirNotFoundException(
+            'Cant find kolla config. Searched at: %s and %s' %
+            (global_conf_path, local_conf_path)
+        )
+
 
 def make_a_logger(conf=None, image_name=None):
     if image_name:
@@ -612,13 +644,15 @@ class KollaWorker(object):
         if self.conf.apt_sources_list:
             shutil.copyfile(
                 self.conf.apt_sources_list,
-                os.path.join(self.working_dir, "base", "sources.list")
+                os.path.join(self.working_dir, "base",
+                             "sources.list.%s" % self.base )
             )
 
         if self.conf.apt_preferences:
             shutil.copyfile(
                 self.conf.apt_preferences,
-                os.path.join(self.working_dir, "base", "apt_preferences")
+                os.path.join(self.working_dir, "base",
+                             "apt_preferences.%s" % self.base)
             )
 
     def setup_working_dir(self):
@@ -942,7 +976,8 @@ def run_build():
     status dicts, or None if no images were built.
     """
     conf = cfg.ConfigOpts()
-    common_config.parse(conf, sys.argv[1:], prog='kolla-build')
+    common_config.parse(conf, sys.argv[1:], prog='kolla-build',
+                        default_config_files=[find_config_file('kolla-build.conf')])
 
     if conf.debug:
         LOG.setLevel(logging.DEBUG)
