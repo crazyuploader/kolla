@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa6399be_89c1ec56",
+        "filename": "ansible/roles/mariadb/templates/galera.cnf.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-10-13T18:42:49Z",
+      "side": 1,
+      "message": "this affects performance (in a bad way) it is disabled by default and should not be enabled here",
+      "revId": "32a401ae8a89888c10678e1bd76d06fd14aba931",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_89dacc4a",
+        "filename": "ansible/roles/mariadb/templates/galera.cnf.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-10-13T18:42:49Z",
+      "side": 1,
+      "message": "this only affects hosts with broken dns, dns is required for 90% of kolla to work, I would argue this shouldnt be set. though it probably doesnt hurt anything. It might result in performance increase in improperly configured environments",
+      "revId": "32a401ae8a89888c10678e1bd76d06fd14aba931",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_690738ca",
+        "filename": "ansible/roles/mariadb/templates/galera.cnf.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-10-13T18:42:49Z",
+      "side": 1,
+      "message": "logging of each query should not be on by default, this line and the three below should be removed",
+      "revId": "32a401ae8a89888c10678e1bd76d06fd14aba931",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
