@@ -43,5 +43,16 @@ wsrep_notify_cmd=/usr/local/bin/wsrep-notify.sh
 
 max_connections=10000
 
+key_buffer_size = '64M'
+innodb_buffer_pool_size = '{{ hostvars[inventory_name]['ansible_memory_mb']['real']['total'] * 0.4 | round }}M'
+max_heap_table_size = '64M'
+tmp_table_size = '64M'
+performance_schema = on
+skip-name-resolve
+general-log = 0
+log-output = table
+slow_query_log = 1
+long_query_time = 5
+
 [server]
 pid-file=/var/lib/mysql/mariadb.pid
