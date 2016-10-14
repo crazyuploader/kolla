@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa6399be_c07544cb",
+        "filename": "ansible/roles/telegraf/templates/telegraf.conf.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 21530
+      },
+      "writtenOn": "2016-10-14T19:24:07Z",
+      "side": 1,
+      "message": "Searching Telegraf\u0027s github suggests that this gathers input from `SHOW SLAVE STATUS` but that command doesn\u0027t return anything when I run it on a Galera cluster. Actual Galera/wsrep stats have apparently been added to Telegraf [1] but I didn\u0027t find much on how to use them.\n\nSome Kolla environments run with \u0027wsrep_provider\u003dnone\u0027 so if including/processing Galera/wsrep stats is configurable then we\u0027d need to be sure that they don\u0027t break things in cases like \u0027wsrep_provider\u003dnone\u0027 where they\u0027ll be null, permanently zero, or otherwise invalid.\n\n1: https://github.com/influxdata/telegraf/pull/1437",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 50
+      },
+      "revId": "9d88483919bdfc704ace522e936ddf848a97e0a3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
