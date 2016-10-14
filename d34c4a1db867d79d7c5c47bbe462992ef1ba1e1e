@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fa6399be_31eaedac",
+        "filename": "ansible/roles/mariadb/templates/galera.cnf.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 17938
+      },
+      "writtenOn": "2016-10-14T10:25:40Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "fa6399be_811535e6",
+      "revId": "d34c4a1db867d79d7c5c47bbe462992ef1ba1e1e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa6399be_e4436d40",
         "filename": "ansible/roles/mariadb/templates/galera.cnf.j2",
         "patchSetId": 6
@@ -47,6 +65,24 @@
       "writtenOn": "2016-10-14T02:22:55Z",
       "side": 1,
       "message": "yep. 8G is too high. i perfer to not set this value in default.",
+      "revId": "d34c4a1db867d79d7c5c47bbe462992ef1ba1e1e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_51b20195",
+        "filename": "ansible/roles/mariadb/templates/galera.cnf.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 17938
+      },
+      "writtenOn": "2016-10-14T10:25:40Z",
+      "side": 1,
+      "message": "Well, I think we can all agree that the default value of 128 mb is not nearly enough. As described here (https://dev.mysql.com/doc/refman/5.6/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size) the recommended value is 80% of the machines size. In our case, where docker containers share memory, this i probably too much, which is why I decided to go with 40%. Also, 8GB is not the default here but the upper limit. In my opinion, leaving it at 128M is not a good default for us and we should set it properly for the use case.",
+      "parentUuid": "fa6399be_a1d4f91f",
       "revId": "d34c4a1db867d79d7c5c47bbe462992ef1ba1e1e",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
