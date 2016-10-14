@@ -14,5 +14,18 @@
             "perm": "0600",
             "optional": {{ (not kolla_enable_tls_external | bool) | string | lower }}
         }
+    ],
+    "permissions": [
+        {
+            "path": "/var/lib/kolla/haproxy",
+            "owner: "haproxy:haproxy",
+            "recurse": true
+        },
+        {
+            "path": "/var/log/kolla/haproxy",
+            "owner": "haproxy:haproxy",
+            "recurse": true
+        }
+
     ]
 }
