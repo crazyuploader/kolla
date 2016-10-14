@@ -612,13 +612,15 @@ class KollaWorker(object):
         if self.conf.apt_sources_list:
             shutil.copyfile(
                 self.conf.apt_sources_list,
-                os.path.join(self.working_dir, "base", "sources.list")
+                os.path.join(self.working_dir, "base",
+                             "sources.list.%s" % self.base)
             )
 
         if self.conf.apt_preferences:
             shutil.copyfile(
                 self.conf.apt_preferences,
-                os.path.join(self.working_dir, "base", "apt_preferences")
+                os.path.join(self.working_dir, "base",
+                             "apt_preferences.%s" % self.base)
             )
 
     def setup_working_dir(self):
