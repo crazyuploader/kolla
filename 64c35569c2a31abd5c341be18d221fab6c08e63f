@@ -298,6 +298,24 @@
       "revId": "64c35569c2a31abd5c341be18d221fab6c08e63f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_a0edc1b8",
+        "filename": "kolla/image/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2016-10-14T12:29:27Z",
+      "side": 1,
+      "message": "im currently seperating the changes into too and ill test if this is actully needed. when i was fixing the name of the sources list i was observing that self.conf.apt_sources_list was none regradless of the fact that it was set in the config.\n\nwith this change it picked up the config value.\nfrom reading https://github.com/openstack/oslo.config/blob/master/oslo_config/cfg.py#L649-L673 it looks like the same effect could be acived by setting project to kolla on line 980 and allow oslo.config to find the directory.",
+      "parentUuid": "fa6399be_a106b9cb",
+      "revId": "64c35569c2a31abd5c341be18d221fab6c08e63f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
