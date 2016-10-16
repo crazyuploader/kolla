@@ -48,6 +48,75 @@
     },
     {
       "key": {
+        "uuid": "fa6399be_dda7dba4",
+        "filename": "ansible/roles/cinder/templates/cinder-rpcbind.json.j2",
+        "patchSetId": 16
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 23551
+      },
+      "writtenOn": "2016-10-16T16:30:05Z",
+      "side": 1,
+      "message": "Was unable to run this in CentOS without using sudo. Got the following error:\n\nrpcbind: /var/run/rpcbind.lock: Permission denied",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 39
+      },
+      "revId": "9791649b22d61ff91912b7a3e1962aa7d983a572",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_ddc27b52",
+        "filename": "ansible/roles/cinder/templates/cinder-rpcbind.json.j2",
+        "patchSetId": 16
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 23551
+      },
+      "writtenOn": "2016-10-16T16:30:05Z",
+      "side": 1,
+      "message": "Make this a variable like previous reviews had suggested.",
+      "range": {
+        "startLine": 2,
+        "startChar": 30,
+        "endLine": 2,
+        "endChar": 39
+      },
+      "revId": "9791649b22d61ff91912b7a3e1962aa7d983a572",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_7dd16f22",
+        "filename": "ansible/roles/cinder/templates/cinder-rpcbind.json.j2",
+        "patchSetId": 16
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 23551
+      },
+      "writtenOn": "2016-10-16T16:30:05Z",
+      "side": 1,
+      "message": "This trailing comma was causing invalid JSON problems.",
+      "range": {
+        "startLine": 2,
+        "startChar": 40,
+        "endLine": 2,
+        "endChar": 41
+      },
+      "revId": "9791649b22d61ff91912b7a3e1962aa7d983a572",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa6399be_74414f39",
         "filename": "ansible/roles/cinder/templates/cinder-volume.json.j2",
         "patchSetId": 16
@@ -95,6 +164,30 @@
     },
     {
       "key": {
+        "uuid": "fa6399be_1d8eb32d",
+        "filename": "ansible/roles/cinder/templates/cinder-volume.json.j2",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 23551
+      },
+      "writtenOn": "2016-10-16T16:30:05Z",
+      "side": 1,
+      "message": "I\u0027m not so sure about this. In other files these are elifs... meaning only one of these storage types can happen at a time. See below for an example:\n\nhttps://github.com/openstack/kolla/blob/233090300ea4acee033f64bd7975c7031aaf8cfb/ansible/roles/cinder/templates/cinder.conf.j2#L80-L100",
+      "parentUuid": "fa6399be_7ac11ce4",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 14
+      },
+      "revId": "9791649b22d61ff91912b7a3e1962aa7d983a572",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a95cdbc_7098ba78",
         "filename": "docker/cinder/cinder-volume/Dockerfile.j2",
         "patchSetId": 16
@@ -129,6 +222,29 @@
       "writtenOn": "2016-10-10T19:50:04Z",
       "side": 1,
       "message": "Agreed, isn\u0027t the NFS package needed for CentOS as well?",
+      "range": {
+        "startLine": 39,
+        "startChar": 17,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "9791649b22d61ff91912b7a3e1962aa7d983a572",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_bd75c732",
+        "filename": "docker/cinder/cinder-volume/Dockerfile.j2",
+        "patchSetId": 16
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 23551
+      },
+      "writtenOn": "2016-10-16T16:30:05Z",
+      "side": 1,
+      "message": "Yeah, CentOS needs nfs-utils.",
       "range": {
         "startLine": 39,
         "startChar": 17,
