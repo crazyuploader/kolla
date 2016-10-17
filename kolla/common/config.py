@@ -49,7 +49,8 @@ _PROFILE_OPTS = [
                          'gnocchi', 'influxdb', 'ironic', 'kuryr', 'magnum',
                          'manila', 'mistral', 'murano', 'rally', 'sahara',
                          'searchlight', 'senlin', 'telegraf', 'trove',
-                         'zaqar'],
+                         'manila', 'mistral', 'murano', 'panko', 'rally',
+                         'sahara', 'senlin', 'telegraf', 'trove', 'zaqar'],
                 help='Aux Images'),
     cfg.ListOpt('default',
                 default=['cron', 'kolla-toolbox', 'glance', 'haproxy',
@@ -274,6 +275,10 @@ SOURCES = {
         'type': 'url',
         'location': ('http://github.com/kanaka/noVNC/tarball/'
                      'v0.5.1')},
+    'panko-base': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/panko/'
+                     'panko-1.0.0.tar.gz')},
     'rally': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/rally/'
