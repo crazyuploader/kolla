@@ -1,0 +1,22 @@
+FROM {{ namespace }}/{{ image_prefix }}panko-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% block panko_api_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% if install_type == 'binary' %}
+    {% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+       {% set panko_api_packages = ['openstack-panko-api'] %}
+    {% elif base_distro in ['ubuntu'] %}
+        {% set panko_api_packages = ['panko-api'] %}
+    {% endif %}
+{{ macros.install_packages(panko_api_packages | customizable("packages")) }}
+{% endif %}
+
+COPY extend_start.sh /usr/local/bin/kolla_panko_extend_start
+RUN chmod 755 /usr/local/bin/kolla_panko_extend_start
+
+{% block panko_api_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+{{ include_footer }}
