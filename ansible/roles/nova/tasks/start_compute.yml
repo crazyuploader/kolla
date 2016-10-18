@@ -21,7 +21,7 @@
   register: start_nova_libvirt_container
   # NOTE(Jeffrey4l): retry 1 to remove nova_libvirt container because when
   # guests running, nova_libvirt will raise error even though it is removed.
-  retries: 1
+  retries: 5
   until: start_nova_libvirt_container|success
   when: inventory_hostname in groups['compute']
 
