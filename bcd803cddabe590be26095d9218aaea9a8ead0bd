@@ -105,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "fa6399be_48aaf286",
+        "filename": "ansible/roles/neutron/templates/neutron-metadata-agent.json.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-10-18T02:39:53Z",
+      "side": 1,
+      "message": "yes. a metadata sock file is here, which is owned by neutron.\n\n(neutron-metadata-agent)[neutron@a1 kolla]$ ls -alh /var/lib/neutron/kolla/\ntotal 0\ndrwxr-xr-x 1 neutron neutron 28 Oct 18 08:17 .\ndrwxr-xr-x 1 neutron neutron 10 Oct 18 08:17 ..\nsrw-r--r-- 1 neutron neutron  0 Oct 18 08:17 metadata_proxy",
+      "parentUuid": "fa6399be_756ebf97",
+      "revId": "bcd803cddabe590be26095d9218aaea9a8ead0bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa6399be_b5ff77a9",
         "filename": "ansible/roles/neutron/templates/neutron-openvswitch-agent.json.j2",
         "patchSetId": 1
@@ -122,6 +140,24 @@
     },
     {
       "key": {
+        "uuid": "fa6399be_6886d614",
+        "filename": "ansible/roles/neutron/templates/neutron-openvswitch-agent.json.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-10-18T02:39:53Z",
+      "side": 1,
+      "message": "the rule is: change the permission for named volume. in neutron-openvswitch-agent, /var/lib/neutron is not named volume, so no need here.\n\ni think no volume is OK. tmp directory is no need to persistent. after the container upgrade ( tmp is removed ), it is OK to remove tmp folder.",
+      "parentUuid": "fa6399be_b5ff77a9",
+      "revId": "bcd803cddabe590be26095d9218aaea9a8ead0bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa6399be_352a872d",
         "filename": "ansible/roles/neutron/templates/neutron-vpnaas-agent.json.j2",
         "patchSetId": 1
@@ -133,6 +169,30 @@
       "writtenOn": "2016-10-17T17:55:07Z",
       "side": 1,
       "message": "i do not have a running vpnaas agent at the moment, i think it is the same here",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "bcd803cddabe590be26095d9218aaea9a8ead0bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_08b55acf",
+        "filename": "ansible/roles/neutron/templates/neutron-vpnaas-agent.json.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-10-18T02:39:53Z",
+      "side": 1,
+      "message": "i do not run vpnaas too. But vpnaas mount \n\n      - \"neutron_metadata_socket:/var/lib/neutron/kolla/\"\n\nthis folder. So this should be changed.\n\nif it shouldn\u0027t mount such socket, it need be fixed in another patch.",
+      "parentUuid": "fa6399be_352a872d",
       "range": {
         "startLine": 42,
         "startChar": 21,
