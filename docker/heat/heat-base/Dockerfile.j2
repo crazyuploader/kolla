@@ -18,9 +18,9 @@ MAINTAINER {{ maintainer }}
 
 ADD heat-base-archive /heat-base-source
 RUN ln -s heat-base-source/* heat \
-    && useradd --user-group heat \
+    && useradd --user-group --create-home --home-dir /home/heat heat \
     && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /heat \
-    && mkdir -p /etc/heat /home/heat \
+    && mkdir -p /etc/heat \
     && cp -r /heat/etc/heat/* /etc/heat/ \
     && chown -R heat: /etc/heat /home/heat
 

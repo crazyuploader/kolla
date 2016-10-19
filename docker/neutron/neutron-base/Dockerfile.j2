@@ -72,9 +72,9 @@ RUN mkdir -p /usr/share/neutron \
 
 ADD neutron-base-archive /neutron-base-source
 RUN ln -s neutron-base-source/* neutron \
-    && useradd --user-group neutron \
+    && useradd --user-group --create-home --home-dir /home/neutron neutron \
     && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /neutron \
-    && mkdir -p /etc/neutron /usr/share/neutron /var/lib/neutron /home/neutron \
+    && mkdir -p /etc/neutron /usr/share/neutron /var/lib/neutron \
     && cp -r /neutron/etc/* /etc/neutron/ \
     && cp -r /neutron/etc/neutron/* /etc/neutron/ \
     && cp /neutron/etc/api-paste.ini /usr/share/neutron \

@@ -12,9 +12,9 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 ADD watcher-base-archive /watcher-base-source
 RUN ln -s watcher-base-source/* watcher \
-    && useradd --user-group watcher \
+    && useradd --user-group --create-home --home-dir /home/watcher watcher \
     && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /watcher \
-    && mkdir -p /etc/watcher /home/watcher \
+    && mkdir -p /etc/watcher  \
     && cp -r /watcher/etc/watcher/* /etc/watcher/ \
     && chown -R watcher: /etc/watcher /home/watcher
 

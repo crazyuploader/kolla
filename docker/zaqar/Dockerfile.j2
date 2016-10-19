@@ -21,9 +21,9 @@ MAINTAINER {{ maintainer }}
 
 ADD zaqar-archive /zaqar-source
 RUN ln -s zaqar-source/* zaqar \
-    && useradd --user-group zaqar \
+    && useradd --user-group --create-home --home-dir /home/zaqar zaqar \
     && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /zaqar \
-    && mkdir -p /etc/zaqar /var/log/zaqar /home/zaqar \
+    && mkdir -p /etc/zaqar /var/log/zaqar \
     && cp -r /zaqar/etc/* /etc/zaqar/ \
     && chown -R zaqar: /etc/zaqar /var/log/zaqar /home/zaqar
 
