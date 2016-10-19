@@ -1,0 +1,20 @@
+---
+- name: Stoping keystone-ssh container
+  kolla_docker:
+    action: "stop_container"
+    common_options: "{{ docker_common_options }}"
+    name: "keystone_ssh"
+  when: keystone_token_provider == 'fernet'
+
+- name: Stoping keystone-fernet container
+  kolla_docker:
+    action: "stop_container"
+    common_options: "{{ docker_common_options }}"
+    name: "keystone_fernet"
+  when: keystone_token_provider == 'fernet'
+
+- name: Stoping keystone container
+  kolla_docker:
+    action: "stop_container"
+    common_options: "{{ docker_common_options }}"
+    name: "keystone"
