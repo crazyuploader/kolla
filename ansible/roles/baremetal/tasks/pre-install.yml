@@ -7,15 +7,11 @@
 - name: gather facts
   setup:
 
-- name: get node hostname
-  shell: echo $(hostname)
-  register: node_hostname
-
 - name: update /etc/hosts with hostname
   lineinfile:
     dest: /etc/hosts
-    regexp: "127.0.0.1	{{ node_hostname.stdout }} localhost"
-    line: "127.0.0.1	{{ node_hostname.stdout }} localhost"
+    regexp: "^127.0.0.1.*"
+    line: "127.0.0.1 localhost"
     state: present
   become: True
   when: customize_etc_hosts | bool == True
