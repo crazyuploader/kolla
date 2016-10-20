@@ -48,10 +48,13 @@ MAINTAINER {{ maintainer }}
 {% endif %}
 {{ macros.install_packages(kolla_toolbox_packages | customizable("packages")) }}
 
+{% block kolla_toolbox_source_install_python_pip %}
 RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
-    && python get-pip.py \
-    && rm get-pip.py \
-    && pip --no-cache-dir install pytz \
+    && rm get-pip.py
+{% endblock %}
+
+# NOTE(pbourke): pytz needs to be installed separately
+RUN pip --no-cache-dir install pytz
     && pip --no-cache-dir install \
         ansible==2.1.1.0 \
         MySQL-python \
