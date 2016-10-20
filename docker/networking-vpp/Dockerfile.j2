@@ -1,0 +1,34 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% block networking_vpp_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+
+COPY fd.io.repo /etc/yum.repos.d/fd.io.repo
+
+    {% set networking_vpp_packages = [
+     'vpp-16.09-release.x86_64',
+     'centos-release-qemu-ev',
+     'qemu-kvm-ev',
+     'https://github.com/vpp-dev/vpp/raw/1609-python/RPMs/vpp-python-api-16.09-release.x86_64.rpm',
+     'python-pip'
+    ] %}
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+
+    {% set networking_vpp_packages = [
+     'vpp-16.09-release.x86_64'
+    ] %}
+{% endif %}
+
+{{ macros.install_packages(networking_vpp_packages | customizable("packages")) }}
+
+RUN pip install -U pip \
+    && pip install python-etcd
+
+{% block networking_vpp_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+{{ include_footer }}
