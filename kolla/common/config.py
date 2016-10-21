@@ -48,7 +48,7 @@ _PROFILE_OPTS = [
                 default=['aodh', 'cloudkitty', 'congress', 'designate',
                          'gnocchi', 'influxdb', 'ironic', 'kuryr', 'magnum',
                          'manila', 'mistral', 'murano', 'rally', 'sahara',
-                         'searchlight', 'senlin', 'telegraf', 'trove',
+                         'searchlight', 'senlin', 'tacker', 'telegraf', 'trove',
                          'zaqar'],
                 help='Aux Images'),
     cfg.ListOpt('default',
@@ -294,6 +294,10 @@ SOURCES = {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/swift/'
                      'swift-2.10.0.tar.gz')},
+    'tacker': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/tacker/'
+                     'tacker-master.tar.gz')},
     'tempest': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/tempest/'
