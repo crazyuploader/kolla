@@ -5,6 +5,7 @@ elasticsearch.url: "{{ internal_protocol }}://{% if orchestration_engine == 'KUB
 elasticsearch.requestTimeout: {{ kibana_elasticsearch_request_timeout }}
 elasticsearch.shardTimeout: {{ kibana_elasticsearch_shard_timeout }}
 elasticsearch.ssl.verify: {{ kibana_elasticsearch_ssl_verify }}
+logging.dest: /var/log/kolla/kibana/kibana.log
 bundled_plugin_ids:
  - plugins/dashboard/index
  - plugins/discover/index
