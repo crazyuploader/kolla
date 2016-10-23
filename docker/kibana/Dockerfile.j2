@@ -5,11 +5,14 @@ MAINTAINER {{ maintainer }}
 
 {% import "macros.j2" as macros with context %}
 
-RUN useradd -r -m --user-group kibana \
-    && usermod -a -G kolla kibana
-
 {% set kibana_packages = ['kibana'] %}
 {{ macros.install_packages(kibana_packages | customizable("packages")) }}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+RUN chmod 755 /usr/local/bin/kolla_extend_start \
+    && usermod -a -G kolla kibana \
+    && usermod -s /bin/bash kibana -d /opt/kibana
 
 {% block kibana_footer %}{% endblock %}
 {% block footer %}{% endblock %}
