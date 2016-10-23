@@ -9,6 +9,9 @@
 VM=$1
 MODE=$2
 KOLLA_PATH=$3
+NETWORK_INTERFACE=$4
+NEUTRON_EXTERNAL_INTERFACE=$5
+
 
 export http_proxy=
 export https_proxy=
@@ -149,8 +152,8 @@ function configure_kolla {
     sed -i -r "s,^[# ]*docker_namespace:.+$,docker_namespace: \"lokolla\"," /etc/kolla/globals.yml
     sed -i -r "s,^[# ]*docker_insecure_registry:.+$,docker_insecure_registry: \"True\"," /etc/kolla/globals.yml
     # Set network interfaces
-    sed -i -r "s,^[# ]*network_interface:.+$,network_interface: \"eth1\"," /etc/kolla/globals.yml
-    sed -i -r "s,^[# ]*neutron_external_interface:.+$,neutron_external_interface: \"eth2\"," /etc/kolla/globals.yml
+    sed -i -r "s,^[# ]*network_interface:.+$,network_interface: ${NETWORK_INTERFACE}," /etc/kolla/globals.yml
+    sed -i -r "s,^[# ]*neutron_external_interface:.+$,neutron_external_interface: ${NEUTRON_EXTERNAL_INTERFACE}," /etc/kolla/globals.yml
     # Set VIP address to be on the vagrant private network
     sed -i -r "s,^[# ]*kolla_internal_vip_address:.+$,kolla_internal_vip_address: \"172.28.128.254\"," /etc/kolla/globals.yml
 }
