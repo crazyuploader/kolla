@@ -10,6 +10,15 @@ export KOLLA_TYPE=$2
 export KEEPALIVED_VIRTUAL_ROUTER_ID=$(shuf -i 1-255 -n 1)
 
 function copy_logs {
+    docker exec tempest bash -c 'subunit2html results.subunit tempest_results.html'
+
+    for i in tempest_results.html results.subunit; do
+        docker exec tempest ls -alh /tempest
+        docker exec tempest ls -alh
+        docker exec tempest bash -c 'ls -alh /tempest-source/tempest-*/'
+        docker cp tempest:/tempest/$i /tmp/logs/$i
+        docker exec tempest cat /tempest/$i > /tmp/logs/2$i
+    done
     cp -rnL /var/lib/docker/volumes/kolla_logs/_data/* /tmp/logs/kolla/
     cp -rnL /etc/kolla/* /tmp/logs/kolla_configs/
     cp -rvnL /var/log/* /tmp/logs/system_logs/
@@ -34,6 +43,7 @@ function sanity_check {
     # Remove this after this bug is fixed
     # https://bugs.launchpad.net/oslo.cache/+bug/1590779
     docker restart memcached
+
     nova --debug service-list
     neutron --debug agent-list
     tools/init-runonce
@@ -77,6 +87,8 @@ neutron_external_interface: "fake_interface"
 enable_horizon: "no"
 enable_heat: "no"
 openstack_logging_debug: "True"
+
+enable_tempest: "yes"
 EOF
 
     mkdir /etc/kolla/config/nova
@@ -122,8 +134,21 @@ tools/kolla-ansible -vvv post-deploy
 # Test OpenStack Environment
 sanity_check
 
+# add configuration for tempest
+IMAGE_ID=$(openstack image show cirros -c id -f value)
+FLAVOR_ID=1
+
+cat >> /etc/kolla/globals.yml <<EOF
+tempest_image_id: ${IMAGE_ID}
+tempest_flavor_ref_id: ${FLAVOR_ID}
+EOF
+
 # TODO(jeffrey4l): make some configure file change and
 # trigger a real reconfigure
 tools/kolla-ansible -vvv reconfigure
+
+# run tempest
+docker exec tempest bash -c 'tempest run --smoke --subunit > results.subunit'
+
 # TODO(jeffrey4l): need run a real upgrade
 tools/kolla-ansible -vvv upgrade
