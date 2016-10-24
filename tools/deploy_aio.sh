@@ -34,6 +34,9 @@ function sanity_check {
     # Remove this after this bug is fixed
     # https://bugs.launchpad.net/oslo.cache/+bug/1590779
     docker restart memcached
+
+    docker exec tempest tempest run --smoke
+
     nova --debug service-list
     neutron --debug agent-list
     tools/init-runonce
@@ -77,6 +80,13 @@ neutron_external_interface: "fake_interface"
 enable_horizon: "no"
 enable_heat: "no"
 openstack_logging_debug: "True"
+
+# TODO
+enable_tempest: "yes"
+tempest_image_id:
+tempest_flavor_ref_id:
+tempest_public_network_id:
+tempest_floating_network_name: public
 EOF
 
     mkdir /etc/kolla/config/nova
@@ -102,6 +112,16 @@ EOF
 [DEFAULT]
 api_workers = 1
 metadata_workers = 1
+EOF
+
+    cat << EOF > /etc/kolla/config/tempest.conf
+[network]
+default_network = 10.1.0.0/20
+public_router_id =
+public_network_id =
+project_networks_reachable = false
+api_version = 2.0
+project_network_cidr = 10.1.0.0/20
 EOF
 }
 
