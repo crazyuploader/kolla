@@ -96,6 +96,11 @@ CentOS 7-based environment::
 
     cd kolla/contrib/dev/vagrant && vagrant up
 
+For example, to enable multi-node deployment developers can change set the
+variablein the Vagrantfile custom file::
+
+    MULTINODE = true
+
 The command ``vagrant status`` provides a quick overview of the VMs composing
 the environment.
 
