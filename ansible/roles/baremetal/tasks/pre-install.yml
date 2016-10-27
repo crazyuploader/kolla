@@ -17,8 +17,8 @@
     regexp: "127.0.0.1	{{ node_hostname.stdout }} localhost"
     line: "127.0.0.1	{{ node_hostname.stdout }} localhost"
     state: present
-  become: True
   when: customize_etc_hosts | bool == True
+  become: True
 
 - name: Generate etc/hosts
   blockinfile:
@@ -29,6 +29,7 @@
           {{ hostvars[host]['ansible_' + hostvars[host]['api_interface']]['ipv4']['address'] }} {{ hostvars[host]['ansible_hostname'] }}
           {% endfor %}
   when: customize_etc_hosts | bool
+  become: True
 
 - name: ensure sudo group is present
   group: name=sudo state=present
