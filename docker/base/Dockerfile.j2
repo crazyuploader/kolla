@@ -31,6 +31,9 @@ RUN if [ $(awk '{match($0, /[0-9]+/,version)}END{print version[0]}' /etc/system-
     fi \
     && cat /tmp/kolla_bashrc >> /etc/bashrc
 
+# Some .mo files wouldn't be installed if override_install_langs is set in yum.conf
+RUN sed -i 's|^\(override_install_langs=.*\)|# \1' /etc/yum.conf
+
 #### BEGIN REPO ENABLEMENT
 # Turns on Elasticsearch repos
 {% set base_yum_repo_files = [
