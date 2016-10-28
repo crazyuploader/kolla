@@ -81,7 +81,10 @@ class ModuleArgsTest(base.BaseTestCase):
             tls_key=dict(required=False, type='str'),
             tls_cacert=dict(required=False, type='str'),
             volumes=dict(required=False, type='list'),
-            volumes_from=dict(required=False, type='list')
+            volumes_from=dict(required=False, type='list'),
+            graceful=dict(required=False, type='bool', default=False),
+            graceful_timeout=dict(required=False, type='int', default=-1),
+            graceful_signal=dict(required=False, type='str')
             )
         required_together = [
             ['tls_cert', 'tls_key']
