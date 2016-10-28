@@ -607,6 +607,32 @@ class DockerWorker(object):
         else:
             self.module.exit_json(**info['State'])
 
+    def _graceful_stop(self, name):
+        timeout = self.params.get('graceful_timeout')
+        signal = self.params.get('graceful_signal')
+        if timeout < 0:
+            self.module.fail_json(
+                msg='Flag "graceful" requires parameter: \
+                     graceful_timeout as non-negative value',
+                failed=True
+            )
+        elif not signal:
+            self.module.fail_json(
+                msg='Flag "graceful" requires parameter: graceful_signal',
+                failed=True
+            )
+        else:
+            self.dc.kill(name, signal)
+            start_time = time.time()
+            while True:
+                container = self.check_container()
+                if container['Status'].startswith('Exited '):
+                    break
+                elif timeout > 0 and time.time() > start_time + timeout:
+                    self.dc.kill(name)
+                    break
+                time.sleep(1)
+
     def stop_container(self):
         name = self.params.get('name')
         container = self.check_container()
@@ -615,7 +641,10 @@ class DockerWorker(object):
                 msg="No such container: {} to stop".format(name))
         elif not container['Status'].startswith('Exited '):
             self.changed = True
-            self.dc.stop(name)
+            if self.params.get('graceful'):
+                self._graceful_stop(name)
+            else:
+                self.dc.stop(name)
 
     def restart_container(self):
         name = self.params.get('name')
@@ -625,7 +654,12 @@ class DockerWorker(object):
                 msg="No such container: {}".format(name))
         else:
             self.changed = True
-            self.dc.restart(name)
+            if self.params.get('graceful'):
+                self._graceful_stop(name)
+                self.dc.wait(name)
+                self.dc.start(name)
+            else:
+                self.dc.restart(name)
 
     def create_volume(self):
         if not self.check_volume():
@@ -689,7 +723,10 @@ def generate_module():
         tls_key=dict(required=False, type='str'),
         tls_cacert=dict(required=False, type='str'),
         volumes=dict(required=False, type='list'),
-        volumes_from=dict(required=False, type='list')
+        volumes_from=dict(required=False, type='list'),
+        graceful=dict(required=False, type='bool', default=False),
+        graceful_timeout=dict(required=False, type='int', default=-1),
+        graceful_signal=dict(required=False, type='str')
     )
     required_together = [
         ['tls_cert', 'tls_key']
