@@ -1,5 +1,6 @@
 ---
 - name: Setting sysctl values
+  become: True
   sysctl: name={{ item.name }} value={{ item.value }} sysctl_set=yes
   with_items:
     - { name: "net.bridge.bridge-nf-call-iptables", value: 1}
