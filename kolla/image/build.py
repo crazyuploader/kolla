@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from __future__ import print_function
+from __future__ import print_function, division
 
 import contextlib
 import datetime
@@ -31,6 +31,8 @@ import threading
 import time
 
 import docker
+from docker_squash import squash
+from math import trunc
 import git
 import jinja2
 from oslo_config import cfg
@@ -448,6 +450,19 @@ class BuildTask(DockerTask):
             image.status = STATUS_BUILT
             self.logger.info('Built')
 
+        if self.conf.squash_delta_layers:
+            if image.parent_name is not None:
+                self.logger.info('Squashing Image Delta Layers')
+                og_size = self.dc.inspect_image(image.canonical_name)['Size']
+                squash.Squash(log=self.logger,
+                              image=self.image.canonical_name,
+                              from_layer=self.image.parent_name,
+                              tag=self.image.canonical_name).run()
+                op_size = self.dc.inspect_image(image.canonical_name)['Size']
+                image_size_reduction = (( og_size / op_size ) - 1.0) * 100
+                self.logger.info('Reduced image %s size by %s percent',
+                                  self.image.canonical_name,
+                                  trunc(image_size_reduction))
 
 class WorkerThread(threading.Thread):
     """Thread that executes tasks until the queue provides a tombstone."""
