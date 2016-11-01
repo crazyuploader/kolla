@@ -60,11 +60,11 @@ operating systems.
 
 Images should be created under the ``docker`` directory. OpenStack services
 should inherit from the provided ``openstack-base`` image, while supporting and
-infrastructure services (e.g. mongodb) should inherit from ``base``.
+infrastructure services (example mongodb) should inherit from ``base``.
 
 Services consisting of only one service should be placed in an image named the
-same as that service, e.g. ``horizon``. Services that consist of multiple
-processes generally use a base image and child images, e.g. ``glance-base``,
+same as that service, example ``horizon``. Services that consist of multiple
+processes generally use a base image and child images, example ``glance-base``,
 ``glance-api``, and ``glance-registry``.
 
 Jinja2 'blocks' are employed throughout the Dockerfile's to help operators
@@ -92,7 +92,7 @@ is as follows::
 
 .. NOTE::
   The generic footer block ``{% block footer %}{% endblock %}`` should not be
-  included in base images (e.g. glance-base).
+  included in base images (example glance-base).
 
   {{ include_footer }} is legacy and should not be included in new services, it
   is superseded by {% block footer %}{% endblock %}
@@ -130,7 +130,7 @@ that Kolla uses throughout that should be followed.
   - ``reconfigure.yml`` : Used to push new configuration files to the host
     and restart the service.
 
-  - ``pull.yml`` : Used to pre fetch the image into the Docker image cache
+  - ``pull.yml`` : Used to prefetch the image into the Docker image cache
     on hosts, to speed up initial deploys.
 
   - ``upgrade.yml`` : Used for upgrading the service in a rolling fashion. May
@@ -174,13 +174,13 @@ that Kolla uses throughout that should be followed.
 Other than the above, most roles follow the following pattern:
 
   - ``Register``: Involves registering the service with Keystone, creating
-    endpoints, roles, users, etc.
+    endpoints, roles, users, and so on.
 
   - ``Config``: Distributes the config files to the nodes to be pulled into
     the container on startup.
 
   - ``Bootstrap``: Creating the database (but not tables), database user for
-    the service, permissions, etc.
+    the service, permissions, and so on.
 
   - ``Bootstrap Service``: Starts a one shot container on the host to create
     the database tables, and other initial run time config.
