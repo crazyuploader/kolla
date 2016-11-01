@@ -54,20 +54,20 @@ Kolla follows Docker best practices
 (https://docs.docker.com/engine/userguide/eng-image/dockerfile_best-practices/)
 when designing and implementing services where at all possible.
 
-We use ``jinja2`` templating syntax to help manage the volume and complexity
-that comes with maintaining multiple Dockerfiles for multiple different base
-operating systems.
+The kolla community uses ``jinja2`` templating syntax to help manage the volume
+and complexity that comes with maintaining multiple Dockerfiles for multiple
+different base operating systems.
 
-Images should be created under the ``docker`` directory. OpenStack services
+Images are created under the ``docker`` directory. OpenStack services
 should inherit from the provided ``openstack-base`` image, while supporting and
-infrastructure services (e.g. mongodb) should inherit from ``base``.
+infrastructure services (for example mongodb) should inherit from ``base``.
 
-Services consisting of only one service should be placed in an image named the
-same as that service, e.g. ``horizon``. Services that consist of multiple
-processes generally use a base image and child images, e.g. ``glance-base``,
+Services composed of one service should be placed in an image named the
+same as that service, for example ``horizon``. Services composed of multiple
+processes generally use a base image and child images, for example ``glance-base``,
 ``glance-api``, and ``glance-registry``.
 
-Jinja2 'blocks' are employed throughout the Dockerfile's to help operators
+Jinja2 'blocks' are employed throughout the Dockerfiles to help operators
 customise various stages of the build (refer to
 http://docs.openstack.org/developer/kolla/image-building.html?highlight=override#dockerfile-customisation)
 
@@ -94,7 +94,7 @@ is as follows::
 
 .. NOTE::
   The generic footer block ``{% block footer %}{% endblock %}`` should not be
-  included in base images (e.g. glance-base).
+  included in base images (for example glance-base).
 
   {{ include_footer }} is legacy and should not be included in new services, it
   is superseded by {% block footer %}{% endblock %}
@@ -132,7 +132,7 @@ that Kolla uses throughout that should be followed.
   - ``reconfigure.yml`` : Used to push new configuration files to the host
     and restart the service.
 
-  - ``pull.yml`` : Used to pre fetch the image into the Docker image cache
+  - ``pull.yml`` : Used to prefetch the image into the Docker image cache
     on hosts, to speed up initial deploys.
 
   - ``upgrade.yml`` : Used for upgrading the service in a rolling fashion. May
@@ -176,13 +176,13 @@ that Kolla uses throughout that should be followed.
 Other than the above, most roles follow the following pattern:
 
   - ``Register``: Involves registering the service with Keystone, creating
-    endpoints, roles, users, etc.
+    endpoints, roles, users, and so on.
 
   - ``Config``: Distributes the config files to the nodes to be pulled into
     the container on startup.
 
   - ``Bootstrap``: Creating the database (but not tables), database user for
-    the service, permissions, etc.
+    the service, permissions, and so on.
 
   - ``Bootstrap Service``: Starts a one shot container on the host to create
     the database tables, and other initial run time config.

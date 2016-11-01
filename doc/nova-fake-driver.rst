@@ -4,11 +4,11 @@
 Nova Fake Driver
 ================
 
-One common question from OpenStack operators is that "how does the control
-plane (e.g., database, messaging queue, nova-scheduler ) scales?". To answer
-this question, operators setup Rally to drive workload to the OpenStack cloud.
-However, without a large number of nova-compute nodes, it becomes difficult to
-exercise the control performance.
+One common question from OpenStack operators is "how does the control
+plane (for example database, messaging queue, nova-scheduler ) scale?". To
+answer this question, operators setup Rally to drive workload to the OpenStack
+cloud. However, without a large number of nova-compute nodes, it becomes
+difficult to exercise the control performance.
 
 Given the built-in feature of Docker container, Kolla enables standing up many
 of nova-compute nodes with nova fake driver on a single host. For example,

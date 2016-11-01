@@ -160,8 +160,8 @@ As of the Newton release, the ``kolla-build`` tool provides a Jinja2 based
 mechanism which allows operators to customise the Dockerfiles used to generate
 Kolla images.
 
-This offers a lot of flexibility on how images are built, e.g. installing extra
-packages as part of the build, tweaking settings, installing plugins, and
+This offers a lot of flexibility on how images are built, for example installing
+extra packages as part of the build, tweaking settings, installing plugins, and
 numerous other capabilities. Some of these examples are described in more
 detail below.
 
@@ -169,14 +169,14 @@ Generic Customisation
 ---------------------
 
 Anywhere the line ``{% block ... %}`` appears may be modified. The Kolla
-community have added blocks throughout the Dockerfiles where we think they will
-be useful, however, operators are free to submit more if the ones provided are
+community have added blocks throughout the Dockerfiles where presumed 
+useful, however, operators are free to submit more if the ones provided are
 inadequate.
 
 The following is an example of how an operator would modify the setup steps
 within the Horizon Dockerfile.
 
-First, create a file to contain the customisations, e.g.
+First, create a file to contain the customisations, for example
 ``template-overrides.j2``. In this place the following::
 
     {% extends parent_template %}
@@ -211,7 +211,7 @@ as part of a binary install type build:
 * ``mod_wsgi``
 * ``gettext``
 
-To add a package to this list, say, ``iproute``, first create a file, e.g.
+To add a package to this list, say, ``iproute``, first create a file, for example
 ``template-overrides.j2``. In this place the following::
 
     {% extends parent_template %}

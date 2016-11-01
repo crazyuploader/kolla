@@ -12,11 +12,11 @@ appropriate user for each service.
 
 SELinux
 =======
-The state of SELinux in Kolla is a work in progress. The short answer is you
-must disable it until selinux polices are written for the Docker containers.
+The state of SELinux in Kolla is a work in progress. For now, SELinux policies must
+be disabled until support for Docker containers exists. 
 
 To understand why Kolla needs to set certain selinux policies for services that
-you wouldn't expect to need them (rabbitmq, mariadb, glance, etc.) we must take
+you wouldn't expect to need them (rabbitmq, mariadb, glance, and so on) we must take
 a step back and talk about Docker.
 
 Docker has not had the concept of persistent containerized data until recently.
