@@ -630,7 +630,16 @@ class DockerWorker(object):
     def create_volume(self):
         if not self.check_volume():
             self.changed = True
-            self.dc.create_volume(name=self.params.get('name'), driver='local')
+            from kolla.version import version_info as kolla_version
+            version = kolla_version.canonical_version_string()
+            dc_api_version = self.dc.version()['ApiVersion']
+            if utils.compare_version('1.23', dc_api_version) >= 0:
+                self.dc.create_volume(name=self.params.get('name'),
+                                      driver='local',
+                                      labels={'kolla_version': version})
+            else:
+                self.dc.create_volume(name=self.params.get('name'),
+                                      driver='local')
 
     def remove_volume(self):
         if self.check_volume():
