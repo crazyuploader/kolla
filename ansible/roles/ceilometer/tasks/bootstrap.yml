@@ -10,11 +10,25 @@
   when:
     - ceilometer_database_type == "mongodb"
 
+- name: Checking Ceilometer mysql database
+  command: docker exec -t kolla_toolbox /usr/bin/ansible localhost
+    -m mysql_db
+    -a "login_host='{{ ceilometer_database_mysql_address }}'
+        login_port='{{ ceilometer_database_port }}'
+        login_user='{{ ceilometer_database_user }}'
+        login_password='{{ ceilometer_database_password }}'
+        name='{{ ceilometer_database_name }}'"
+  register: mysql_access
+  ignore_errors: True
+  run_once: True
+  when:
+    - ceilometer_database_type == "mysql"
+
 - name: Creating Ceilometer mysql database
   command: docker exec -t kolla_toolbox /usr/bin/ansible localhost
     -m mysql_db
     -a "login_host='{{ ceilometer_database_mysql_address }}'
-        login_port='{{ database_port }}'
+        login_port='{{ ceilometer_database_port }}'
         login_user='{{ database_user }}'
         login_password='{{ database_password }}'
         name='{{ ceilometer_database_name }}'"
@@ -26,12 +40,13 @@
   delegate_to: "{{ groups['ceilometer-api'][0] }}"
   when:
     - ceilometer_database_type == "mysql"
+    - "'FAILED' in mysql_access.stdout"
 
 - name: Creating Ceilometer database user and setting permissions
   command: docker exec -t kolla_toolbox /usr/bin/ansible localhost
     -m mysql_user
     -a "login_host='{{ ceilometer_database_mysql_address }}'
-        login_port='{{ database_port }}'
+        login_port='{{ ceilometer_database_port }}'
         login_user='{{ database_user }}'
         login_password='{{ database_password }}'
         name='{{ ceilometer_database_name }}'
@@ -47,6 +62,7 @@
   delegate_to: "{{ groups['ceilometer-api'][0] }}"
   when:
     - ceilometer_database_type == "mysql"
+    - "'FAILED' in mysql_access.stdout"
 
 # TODO(Jeffrey4l): fix idempotent when ceilomter_database_type == "gnocchi"
 - include: bootstrap_service.yml
