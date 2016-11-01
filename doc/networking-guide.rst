@@ -8,7 +8,7 @@ Overview
 ========
 Kolla deploys Neutron by default as OpenStack networking component. This guide
 describes configuring and running Neutron extensions like LBaaS,
-Networking-SFC, QoS, etc.
+Networking-SFC, QoS, and so on.
 
 Networking-SFC
 ==============
