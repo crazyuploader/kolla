@@ -16,7 +16,7 @@ The recommended deployment target requirements:
 - At least 8gb main memory
 - At least 40gb disk space.
 
-.. note:: Some commands below may require root permissions (e.g. pip, apt-get).
+.. note:: Some commands below may require root permissions (example pip, apt-get).
 
 Recommended Environment
 =======================

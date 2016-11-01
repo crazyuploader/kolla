@@ -22,7 +22,7 @@ the ``/etc/hosts`` file automatically.
 
 to enable bifrost to be bootstrapped correctly
 add the deployment hosts hostname to 127.0.0.1 line
-e.g.
+example
 
 ubuntu@bifrost:/repo/kolla$ cat /etc/hosts
 127.0.0.1 bifrost localhost
@@ -76,7 +76,7 @@ create servers.yml
 the servers.yml will discribing your physical nodes and list ipmi credentials.
 see bifrost dynamic inventory examples for mor details.
 
-e.g. /etc/kolla/config/bifrost/servers.yml
+example /etc/kolla/config/bifrost/servers.yml
 
 .. code-block:: yaml
 
@@ -110,7 +110,7 @@ By default kolla mostly use bifrosts default playbook values.
 Parameters passed to the bifrost install playbook can be overridden by
 creating a bifrost.yml file in the kolla custom config director or in a
 bifrost sub directory.
-e.g. /etc/kolla/config/bifrost/bifrost.yml
+example /etc/kolla/config/bifrost/bifrost.yml
 
     mysql_service_name: mysql
     ansible_python_interpreter: /var/lib/kolla/venv/bin/python
@@ -127,7 +127,7 @@ By default kolla mostly use bifrosts default playbook values when
 building the baremetal os image. The baremetal os image can be customised
 by creating a dib.yml file in the kolla custom config director or in a
 bifrost sub directory.
-e.g. /etc/kolla/config/bifrost/dib.yml
+example /etc/kolla/config/bifrost/dib.yml
 
 dib_os_element: ubuntu
 
@@ -198,7 +198,7 @@ Check ironic is running
     cd /bifrost
     . env-vars
 
-Running "ironic node-list" should return with no nodes, e.g.
+Running "ironic node-list" should return with no nodes, example
 
 .. code-block:: console
 
@@ -263,7 +263,7 @@ SSH deamon not running
 By default sshd is installed in the image but may not be enabled.
 If you encounter this issue you will have to acess the server phyically in
 recovery mode to enable the ssh service. If your hardware supports it, this
-can be done remotely with ipmitool and serial over lan.  e.g.
+can be done remotely with ipmitool and serial over lan. example
 
 .. code-block:: console
 
