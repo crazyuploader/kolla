@@ -4,6 +4,27 @@
   become: True
   when: ansible_os_family == 'Debian'
 
+- name: Set firewall default policy
+  ufw: state=disabled policy=allow
+  when: ansible_os_family == 'Debian'
+
+- name: Install the latest version of firewalld
+  yum: name=firewalld state=present
+  register: result
+  when: ansible_os_family == 'RedHat'
+
+- name: Disable firewalld
+  become: True
+  service:
+    name: "{{ item }}"
+    enabled: false
+    state: stopped
+  with_items:
+    - firewalld
+  when:
+   - ansible_os_family == 'RedHat'
+   - result|succeeded
+
 - name: Install apt packages
   package: name={{item}} state=present
   become: True
