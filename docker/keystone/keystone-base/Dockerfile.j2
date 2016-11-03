@@ -16,10 +16,7 @@ MAINTAINER {{ maintainer }}
         ] %}
 
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
-RUN mkdir -p /var/www/cgi-bin/keystone \
-    && cp -a /usr/share/keystone/keystone.wsgi /var/www/cgi-bin/keystone/main \
-    && cp -a /usr/share/keystone/keystone.wsgi /var/www/cgi-bin/keystone/admin \
-    && sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
+RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
 
     {% elif base_distro in ['ubuntu'] %}
         {% set keystone_base_packages = [
@@ -30,10 +27,7 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
         ] %}
 
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
-RUN mkdir -p /var/www/cgi-bin/keystone \
-    && cp -a /usr/share/keystone/wsgi.py /var/www/cgi-bin/keystone/main \
-    && cp -a /usr/share/keystone/wsgi.py /var/www/cgi-bin/keystone/admin \
-    && echo > /etc/apache2/ports.conf \
+RUN echo > /etc/apache2/ports.conf \
     && rm /etc/apache2/sites-enabled/keystone.conf
 
     {% endif %}
@@ -63,18 +57,14 @@ ADD keystone-base-archive /keystone-base-source
 RUN ln -s keystone-base-source/* keystone \
     && useradd --user-group --create-home --home-dir /var/lib/keystone keystone \
     && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /keystone \
-    && mkdir -p /etc/keystone /var/www/cgi-bin/keystone /var/log/apache2 \
+    && mkdir -p /etc/keystone /var/log/apache2 \
     && cp -r /keystone/etc/* /etc/keystone/ \
-    && cp /var/lib/kolla/venv/bin/keystone-wsgi-admin /var/www/cgi-bin/keystone/admin \
-    && cp /var/lib/kolla/venv/bin/keystone-wsgi-public /var/www/cgi-bin/keystone/main \
-    && chown -R keystone: /etc/keystone /var/www/cgi-bin/keystone /var/log/apache2
+    && chown -R keystone: /etc/keystone /var/log/apache2
 {% endblock %}
 
 {% endif %}
 
-RUN usermod -a -G kolla keystone \
-    && chown -R keystone: /var/www/cgi-bin/keystone \
-    && chmod 755 /var/www/cgi-bin/keystone/*
+RUN usermod -a -G kolla keystone
 
 {% block keystone_base_footer %}{% endblock %}
 {% block footer %}{% endblock %}
