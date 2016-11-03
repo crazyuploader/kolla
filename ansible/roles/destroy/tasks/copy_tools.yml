@@ -22,6 +22,19 @@
     dest: /tmp/kolla-cleanup/tools
     mode: 0755
 
+- name: Updating cleanup-host file
+  blockinfile:
+    dest: /tmp/kolla-cleanup/tools/cleanup-host
+    marker: "# {mark} ANSIBLE MANAGED BLOCK"
+    block: |
+      echo "Unmounting Swift disks"
+      for mount in $(mount | awk '/{{ swift_devices_mount_point.replace('/', '\/') }}/ { print $3 }'); do
+          umount $mount
+      done
+
+      echo "Removing swift references from fstab..."
+      sed -i '/{{ swift_devices_mount_point.replace('/', '\/') }}/d' /etc/fstab
+
 - name: Copying cleanup-images file
   copy:
     src: ../tools/cleanup-images
