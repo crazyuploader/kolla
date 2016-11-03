@@ -70,6 +70,7 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
                        "searchlight-base",
                        "senlin-base",
                        "vmtp",
+                       "manila-data",
                        "watcher-base",
                        "congress-base",
                        "bifrost-base",
