@@ -4,6 +4,21 @@
   become: True
   when: ansible_os_family == 'Debian'
 
+- name: Set firewall default policy
+  ufw: state=disabled policy=allow
+  when: ansible_os_family == 'Debian'
+
+- name: disable firewalld and iptables
+  become: True
+  service:
+    name: "{{ item }}"
+    enabled: false
+    state: stopped
+  with_items:
+    - firewalld
+    - iptables-services
+  when: ansible_os_family == 'RedHat'
+
 - name: Install apt packages
   package: name={{item}} state=present
   become: True
