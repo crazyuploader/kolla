@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba5da102_d88d1732",
+        "filename": "ansible/roles/keystone/tasks/upgrade.yml",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2016-11-03T21:07:56Z",
+      "side": 1,
+      "message": "As far as I can see this is what will do, assuming a serial 1 in the task.\n\n1- Stop services in first node.\n2- Config first node (Others nodes still running)\n3- Extend database schema for latest and running version\n4- Configure again first node\n5- Start services in first node\n6- Contract database schema to latest version\n7-* Do the same in the config files and start services\n\nIn my understanding, secondary nodes aren\u0027t going to work properly due the database schema is not in the same version as they are because the execution in the first node will expand and contract schema.",
+      "revId": "d50466146f29c30cdd69340c811778391e083582",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
