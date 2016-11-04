@@ -21,19 +21,38 @@ elif [[ ${KOLLA_INSTALL_TYPE} == "source" ]]; then
     SITE_PACKAGES="/var/lib/kolla/venv/lib/python2.7/site-packages"
 fi
 
-function config_neutron_lbaas {
-    SRC="${SITE_PACKAGES}/neutron_lbaas_dashboard/enabled/_1481_project_ng_loadbalancersv2_panel.py"
-    DEST="${SITE_PACKAGES}/openstack_dashboard/local/enabled/_1481_project_ng_loadbalancersv2_panel.py"
-    if [[ "${ENABLE_NEUTRON_LBAAS}" == "yes" ]] && [[ ! -f ${DEST} ]]; then
-        cp -a $SRC $DEST
+function config_dashboard {
+    ENABLE=$1
+    SRC=$2
+    DEST=$3
+    if [[ "${ENABLE}" == "yes" ]] && [[ ! -f "${DEST}" ]]; then
+        cp -a "${SRC}" "${DEST}"
         FORCE_GENERATE="yes"
-    elif [[ "${ENABLE_NEUTRON_LBAAS}" != "yes" ]] && [[ -f ${DEST} ]]; then
+    elif [[ "${ENABLE}" != "yes" ]] && [[ -f "${DEST}" ]]; then
         # remove pyc pyo files too
-        rm -f ${DEST} ${DEST}c ${DEST}o
+        rm -f "${DEST}" "${DEST}c" "${DEST}o"
         FORCE_GENERATE="yes"
     fi
 }
 
+function config_murano_dashboard {
+    for f in ${SITE_PACKAGES}/muranodashboard/local/enabled/*.py; do
+        config_dashboard "${ENABLE_MURANO}" \
+            "${SITE_PACKAGES}/muranodashboard/local/enabled/${f##*/}" \
+            "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${f##*/}"
+    done
+    config_dashboard "${ENABLE_MURANO}"\
+        "${SITE_PACKAGES}/muranodashboard/conf/murano_policy.json" \
+        "${SITE_PACKAGES}/openstack_dashboard/conf/murano_policy.json"
+}
+
+function config_neutron_lbaas {
+    config_dashboard "${ENABLE_NEUTRON_LBAAS}" \
+        "${SITE_PACKAGES}/neutron_lbaas_dashboard/enabled/_1481_project_ng_loadbalancersv2_panel.py" \
+        "${SITE_PACKAGES}/openstack_dashboard/local/enabled/_1481_project_ng_loadbalancersv2_panel.py"
+}
+
+config_murano_dashboard
 config_neutron_lbaas
 
 # NOTE(pbourke): httpd will not clean up after itself in some cases which
