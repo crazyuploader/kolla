@@ -206,6 +206,12 @@ SOURCES = {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/horizon/'
                      'horizon-master.tar.gz')},
+    # TODO: there is no master murano dashboard tarball file. Use the latest
+    # stable package instead.
+    'horizon-plugin-murano-dashboard': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/murano-dashboard/'
+                     'murano-dashboard-3.0.0.tar.gz')},
     'horizon-plugin-neutron-lbaas-dashboard': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/neutron-lbaas-dashboard/'
