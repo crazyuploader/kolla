@@ -234,6 +234,11 @@ SOURCES = {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/monasca-ui/'
                      'monasca-ui-1.2.1.tar.gz')},
+    'horizon-plugin-murano-dashboard': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/murano-dashboard/'
+                     'murano-dashboard-master.tar.gz')},
+
     'horizon-plugin-neutron-lbaas-dashboard': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/neutron-lbaas-dashboard/'
