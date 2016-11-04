@@ -27,9 +27,12 @@ RUN useradd --user-group horizon \
     && chown -R apache: /usr/share/openstack-dashboard/static \
     && sed -i "s|WEBROOT = '/dashboard/'|WEBROOT = '/'|" /etc/openstack-dashboard/local_settings \
     && cp /usr/share/openstack-dashboard/manage.py /usr/bin/manage.py \
+    && rm -f /usr/lib/python2.7/site-packages/openstack_dashboard/local/enabled/_148*_project*loadbalancersv2_panel.py* \
+    && for file in /usr/lib/python2.7/site-packages/muranodashboard/local/enabled/_*[^__].py _50_murano.py; do \
+        rm -f /usr/lib/python2.7/site-packages/openstack_dashboard/local/enabled/${file##*/}*; \
+       done \
     && (cd /usr/lib/python2.7/site-packages/horizon && /usr/bin/python /usr/bin/manage.py compilemessages) \
-    && (cd /usr/lib/python2.7/site-packages/openstack_dashboard && /usr/bin/python /usr/bin/manage.py compilemessages) \
-    && rm -f /usr/share/openstack-dashboard/openstack_dashboard/local/enabled/_148*_project*loadbalancersv2_panel.py*
+    && (cd /usr/lib/python2.7/site-packages/openstack_dashboard && /usr/bin/python /usr/bin/manage.py compilemessages)
 {% endblock %}
 
     {% elif base_distro in ['ubuntu'] %}
@@ -38,7 +41,8 @@ RUN useradd --user-group horizon \
                 'openstack-dashboard',
                 'apache2',
                 'libapache2-mod-wsgi',
-                'gettext'
+                'gettext',
+                'python-murano-dashboard'
         ] %}
 
 {{ macros.install_packages(horizon_packages | customizable("packages")) }}
@@ -58,6 +62,9 @@ RUN echo > /etc/apache2/ports.conf \
     && ln -s /etc/openstack-dashboard/local_settings /usr/share/openstack-dashboard/openstack_dashboard/local/local_settings.py \
     && ln -s /usr/share/openstack-dashboard/openstack_dashboard /usr/lib/python2.7/site-packages/openstack_dashboard \
     && ln -s /usr/share/openstack-dashboard/static /usr/lib/python2.7/site-packages/static \
+    && for file in /usr/lib/python2.7/site-packages/muranodashboard/local/enabled/_*[^__].py _50_murano.py; do \
+        rm -f /usr/lib/python2.7/site-packages/openstack_dashboard/local/enabled/${file##*/}*; \
+       done \
     && (cd /usr/lib/python2.7/site-packages/horizon && /usr/bin/python /usr/bin/manage.py compilemessages) \
     && (cd /usr/lib/python2.7/site-packages/openstack_dashboard && /usr/bin/python /usr/bin/manage.py compilemessages)
 {% endblock %}
