@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -o errexit
+
 # Bootstrap and exit if KOLLA_BOOTSTRAP variable is set. This catches all cases
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
@@ -10,6 +12,99 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     $MANAGE_PY syncdb --noinput
     exit 0
 fi
+
+FORCE_GENERATE="no"
+
+if [[ ${KOLLA_INSTALL_TYPE} == "binary" ]]; then
+    SITE_PACKAGES="/usr/lib/python2.7/site-packages"
+elif [[ ${KOLLA_INSTALL_TYPE} == "source" ]]; then
+    SITE_PACKAGES="/var/lib/kolla/venv/lib/python2.7/site-packages"
+fi
+
+function config_cloudkitty_dashboard {
+    SRC="${SITE_PACKAGES}/cloudkittydashboard/enabled/_[0-9]*.py"
+    DEST="${SITE_PACKAGES}/openstack_dashboard/enabled/"
+    if [[ "${ENABLE_CLOUDKITTY}" == "yes" ]] && [[ ! -f ${DEST} ]]; then
+        cp -a $SRC $DEST
+        FORCE_GENERATE="yes"
+    elif [[ "${ENABLE_CLOUDKITTY}" != "yes" ]] && [[ -f ${DEST} ]]; then
+        # remove pyc pyo files too
+        rm -f ${DEST} ${DEST}c ${DEST}o
+        FORCE_GENERATE="yes"
+    fi
+}
+
+function config_ironic_ui {
+    SRC="${SITE_PACKAGES}/ironic_ui/enabled/_2200_ironic.py"
+    DEST="${SITE_PACKAGES}/openstack_dashboard/local/enabled/"
+    if [[ "${ENABLE_IRONIC}" == "yes" ]] && [[ ! -f ${DEST} ]]; then
+        cp -a $SRC $DEST
+        FORCE_GENERATE="yes"
+    elif [[ "${ENABLE_IRONIC}" != "yes" ]] && [[ -f ${DEST} ]]; then
+        # remove pyc pyo files too
+        rm -f ${DEST} ${DEST}c ${DEST}o
+        FORCE_GENERATE="yes"
+    fi
+}
+
+function config_magnum_ui {
+    SRC="${SITE_PACKAGES}/magnum_ui/enabled/_137*.py"
+    DEST="${SITE_PACKAGES}/openstack_dashboard/local/enabled/"
+    if [[ "${ENABLE_MAGNUM}" == "yes" ]] && [[ ! -f ${DEST} ]]; then
+        cp -a $SRC $DEST
+        FORCE_GENERATE="yes"
+    elif [[ "${ENABLE_MAGNUM}" != "yes" ]] && [[ -f ${DEST} ]]; then
+        # remove pyc pyo files too
+        rm -f ${DEST} ${DEST}c ${DEST}o
+        FORCE_GENERATE="yes"
+    fi
+}
+
+function config_murano_dashboard {
+    SRC="${SITE_PACKAGES}/muranodashboard/local/local_settings.d/_50_murano.py"
+    DEST="${SITE_PACKAGES}/openstack_dashboard/local/local_settings.d/_50_murano.py"
+    if [[ "${ENABLE_MURANO}" == "yes" ]] && [[ ! -f ${DEST} ]]; then
+        cp -a $SRC $DEST
+        FORCE_GENERATE="yes"
+    elif [[ "${ENABLE_MURANO}" != "yes" ]] && [[ -f ${DEST} ]]; then
+        # remove pyc pyo files too
+        rm -f ${DEST} ${DEST}c ${DEST}o
+        FORCE_GENERATE="yes"
+    fi
+}
+
+function config_neutron_lbaas {
+    SRC="${SITE_PACKAGES}/neutron_lbaas_dashboard/enabled/_1481_project_ng_loadbalancersv2_panel.py"
+    DEST="${SITE_PACKAGES}/openstack_dashboard/local/enabled/_1481_project_ng_loadbalancersv2_panel.py"
+    if [[ "${ENABLE_NEUTRON_LBAAS}" == "yes" ]] && [[ ! -f ${DEST} ]]; then
+        cp -a $SRC $DEST
+        FORCE_GENERATE="yes"
+    elif [[ "${ENABLE_NEUTRON_LBAAS}" != "yes" ]] && [[ -f ${DEST} ]]; then
+        # remove pyc pyo files too
+        rm -f ${DEST} ${DEST}c ${DEST}o
+        FORCE_GENERATE="yes"
+    fi
+}
+
+function config_sahara_dashboard {
+    SRC="${SITE_PACKAGES}/sahara_dashboard/enabled/_18*.py"
+    DEST="${SITE_PACKAGES}/openstack_dashboard/enabled/"
+    if [[ "${ENABLE_SAHARA}" == "yes" ]] && [[ ! -f ${DEST} ]]; then
+        cp -a $SRC $DEST
+        FORCE_GENERATE="yes"
+    elif [[ "${ENABLE_SAHARA}" != "yes" ]] && [[ -f ${DEST} ]]; then
+        # remove pyc pyo files too
+        rm -f ${DEST} ${DEST}c ${DEST}o
+        FORCE_GENERATE="yes"
+    fi
+}
+
+config_cloudkitty_dashboard
+config_ironic_ui
+config_magnum_ui
+config_murano_dashboard
+config_neutron_lbaas
+config_sahara_dashboard
 
 # NOTE(pbourke): httpd will not clean up after itself in some cases which
 # results in the container not being able to restart. (bug #1489676, 1557036)
@@ -25,7 +120,7 @@ fi
 # behavior, so re-generate the compressed javascript and css if it
 # is changed
 MD5SUM_TXT_PATH="/tmp/.local_settings.md5sum.txt"
-if [[ ! -f ${MD5SUM_TXT_PATH} || $(md5sum -c --status ${MD5SUM_TXT_PATH};echo $?) != 0 ]]; then
+if [[ ! -f ${MD5SUM_TXT_PATH} || $(md5sum -c --status ${MD5SUM_TXT_PATH};echo $?) != 0 || ${FORCE_GENERATE} == "yes" ]]; then
     md5sum /etc/openstack-dashboard/local_settings > ${MD5SUM_TXT_PATH}
     if [[ "${KOLLA_INSTALL_TYPE}" == "binary" ]]; then
         /usr/bin/manage.py compress --force
