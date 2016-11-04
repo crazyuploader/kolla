@@ -16,6 +16,7 @@ MAINTAINER {{ maintainer }}
                 'openstack-cloudkitty-ui',
                 'openstack-manila-ui',
                 'openstack-mistral-ui',
+                'openstack-murano-ui',
                 'openstack-neutron-lbaas-ui',
                 'openstack-sahara-ui',
                 'openstack-trove-ui'
@@ -47,7 +48,8 @@ RUN useradd --user-group horizon \
                 'apache2',
                 'libapache2-mod-wsgi',
                 'gettext',
-                'python-manila-ui'
+                'python-manila-ui',
+                'python-murano-dashboard'
         ] %}
 
 {{ macros.install_packages(horizon_packages | customizable("packages")) }}
