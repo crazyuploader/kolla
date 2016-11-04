@@ -1,5 +1,9 @@
 #!/bin/bash
 
+set -o errexit
+
+FORCE_GENERATE="no"
+
 # Bootstrap and exit if KOLLA_BOOTSTRAP variable is set. This catches all cases
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
@@ -10,6 +14,22 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     $MANAGE_PY syncdb --noinput
     exit 0
 fi
+
+function config_neutron_lbaas {
+    PREFIX="/var/lib/kolla/venv/lib/python2.7/site-packages"
+    SRC="${PREFIX}/neutron_lbaas_dashboard/enabled/_1481_project_ng_loadbalancersv2_panel.py"
+    TARGET="${PREFIX}/openstack_dashboard/local/enabled/_1481_project_ng_loadbalancersv2_panel.py"
+    if [[ "${ENABLE_NEUTRON_LBAAS}" == "yes" ]] && [[ ! -f $TARGET ]]; then
+        cp -a $SRC $TARGET
+        FORCE_GENERATE="yes"
+    elif [[ ! "${ENABLE_NEUTRON_LBAAS}" == "no" ]] && [[ -f $TARGET ]]; then
+        # remove pyc file too
+        rm -f $TARGET ${TARGET}c
+        FORCE_GENERATE="yes"
+    fi
+}
+
+config_neutron_lbaas
 
 # NOTE(pbourke): httpd will not clean up after itself in some cases which
 # results in the container not being able to restart. (bug #1489676, 1557036)
@@ -25,7 +45,7 @@ fi
 # behavior, so re-generate the compressed javascript and css if it
 # is changed
 MD5SUM_TXT_PATH="/tmp/.local_settings.md5sum.txt"
-if [[ ! -f ${MD5SUM_TXT_PATH} || $(md5sum -c --status ${MD5SUM_TXT_PATH};echo $?) != 0 ]]; then
+if [[ ! -f ${MD5SUM_TXT_PATH} || $(md5sum -c --status ${MD5SUM_TXT_PATH};echo $?) != 0 || ${FORCE_GENERATE} == "yes" ]]; then
     md5sum /etc/openstack-dashboard/local_settings > ${MD5SUM_TXT_PATH}
     if [[ "${KOLLA_INSTALL_TYPE}" == "binary" ]]; then
         /usr/bin/manage.py compress --force
