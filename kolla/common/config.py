@@ -206,10 +206,30 @@ SOURCES = {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/horizon/'
                      'horizon-master.tar.gz')},
+    'horizon-plugin-cloudkitty-dashboard': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/cloudkitty-dashboard/'
+                     'cloudkitty-dashboard-master.tar.gz')},
+    'horizon-plugin-ironic-ui': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/ironic-ui/'
+                     'ironic-ui-master.tar.gz')},
+    'horizon-plugin-magnum-ui': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/magnum-ui/'
+                     'magnum-ui-master.tar.gz')},
+    'horizon-plugin-murano-dashboard': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/murano-dashboard/'
+                     'murano-dashboard-master.tar.gz')},
     'horizon-plugin-neutron-lbaas-dashboard': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/neutron-lbaas-dashboard/'
                      'neutron-lbaas-dashboard-master.tar.gz')},
+    'horizon-plugin-sahara-dashboard': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/sahara-dashboard/'
+                     'sahara-dashboard-master.tar.gz')},
     'ironic-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/ironic/'
