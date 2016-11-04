@@ -21,6 +21,19 @@ elif [[ ${KOLLA_INSTALL_TYPE} == "source" ]]; then
     SITE_PACKAGES="/var/lib/kolla/venv/lib/python2.7/site-packages"
 fi
 
+function config_murano_dashboard {
+    SRC="${SITE_PACKAGES}/muranodashboard/local/enabled/_50_murano.py"
+    DEST="${SITE_PACKAGES}/openstack_dashboard/local/enabled/_50_murano.py"
+    if [[ "${ENABLE_MURANO}" == "yes" ]] && [[ ! -f ${DEST} ]]; then
+        cp -a $SRC $DEST
+        FORCE_GENERATE="yes"
+    elif [[ "${ENABLE_MURANO}" != "yes" ]] && [[ -f ${DEST} ]]; then
+        # remove pyc pyo files too
+        rm -f ${DEST} ${DEST}c ${DEST}o
+        FORCE_GENERATE="yes"
+    fi
+}
+
 function config_neutron_lbaas {
     SRC="${SITE_PACKAGES}/neutron_lbaas_dashboard/enabled/_1481_project_ng_loadbalancersv2_panel.py"
     DEST="${SITE_PACKAGES}/openstack_dashboard/local/enabled/_1481_project_ng_loadbalancersv2_panel.py"
@@ -34,6 +47,7 @@ function config_neutron_lbaas {
     fi
 }
 
+config_murano_dashboard
 config_neutron_lbaas
 
 # NOTE(pbourke): httpd will not clean up after itself in some cases which
