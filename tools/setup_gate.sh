@@ -128,3 +128,4 @@ setup_ssh
 setup_ansible
 setup_node
 setup_config
+exit 1
