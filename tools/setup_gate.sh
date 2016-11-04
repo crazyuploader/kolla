@@ -121,6 +121,7 @@ function setup_logging {
     mkdir -p /tmp/logs/{ansible,build,kolla}
 }
 
+exit 1
 setup_logging
 tools/dump_info.sh
 setup_workaround_broken_nodepool
