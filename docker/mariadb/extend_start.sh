@@ -49,6 +49,14 @@ if [[ $(stat -c %a /var/log/kolla/mariadb) != "755" ]]; then
     chmod 755 /var/log/kolla/mariadb
 fi
 
+if [[ ! -f "/var/log/kolla/mariadb/mariadb.log" ]]; then
+    touch /var/log/kolla/mariadb/mariadb.log
+fi
+
+if [[ $(stat -c %a /var/log/kolla/mariadb/mariadb.log) != "644" ]]; then
+    chmod 644 /var/log/kolla/mariadb/mariadb.log
+fi
+
 # This catches all cases of the BOOTSTRAP variable being set, including empty
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     mysql_install_db
