@@ -6,7 +6,7 @@ mechanism_drivers = openvswitch
 {% else %}
 # Changing type_drivers after bootstrap can lead to database inconsistencies
 type_drivers = flat,vlan,vxlan
-tenant_network_types = vxlan
+tenant_network_types = {{ neutron_tenant_type }}
 {% endif %}
 
 {% if neutron_plugin_agent == "openvswitch" %}
@@ -23,7 +23,7 @@ extension_drivers = qos
 {% if enable_ironic | bool %}
 network_vlan_ranges = physnet1
 {% else %}
-network_vlan_ranges =
+network_vlan_ranges = {{ neutron_vlan_physnet }}:{{ neutron_vlan_range }}
 {% endif %}
 
 [ml2_type_flat]
@@ -45,8 +45,9 @@ firewall_driver = neutron.agent.linux.iptables_firewall.IptablesFirewallDriver
 {% endif %}
 
 {% if neutron_plugin_agent == "openvswitch" %}
+{% if neutron_tenant_type == "gre" or neutron_tenant_type == "vxlan" %}
 [agent]
-tunnel_types = vxlan
+tunnel_types = {{ neutron_tenant_type }}
 l2_population = true
 arp_responder = true
 
@@ -55,7 +56,31 @@ enable_distributed_routing = True
 {% endif %}
 
 [ovs]
+{% if ((inventory_hostname in groups['compute'] and enable_neutron_dvr | bool)
+       or (enable_manila | bool and inventory_hostname in groups['manila-share'])
+       or inventory_hostname in groups['neutron-dhcp-agent']
+       or inventory_hostname in groups['neutron-l3-agent']
+       or inventory_hostname in groups['neutron-metadata-agent']
+       or inventory_hostname in groups['neutron-vpnaas-agent']) %}
 bridge_mappings = {% for bridge in neutron_bridge_name.split(',') %}physnet{{ loop.index0 + 1 }}:{{ bridge }}{% if not loop.last %},{% endif %}{% endfor %}
+{% endif %}
+
+local_ip = {{ hostvars[inventory_hostname]['ansible_' + tunnel_interface]['ipv4']['address'] }} 
+
+{% elif neutron_tenant_type == "vlan" %}
+[ovs]
+{% if ((inventory_hostname in groups['compute'] and enable_neutron_dvr | bool)
+       or (enable_manila | bool and inventory_hostname in groups['manila-share'])
+       or inventory_hostname in groups['neutron-dhcp-agent']
+       or inventory_hostname in groups['neutron-l3-agent']
+       or inventory_hostname in groups['neutron-metadata-agent']
+       or inventory_hostname in groups['neutron-vpnaas-agent']) %}
+bridge_mappings = physnet1:{{ neutron_bridge_name }},{{ neutron_vlan_physnet }}:{{ neutron_vlan_bridge }}
+{% else %}
+bridge_mappings = {{ neutron_vlan_physnet }}:{{ neutron_vlan_bridge }}
+{% endif %}
+
+{% endif %}
 
 ovsdb_connection = tcp:{{ api_interface_address }}:6640
 {% if enable_nova_fake | bool %}
@@ -69,4 +94,4 @@ physical_interface_mappings = physnet1:{{ neutron_external_interface }}
 [vxlan]
 l2_population = true
 {% endif %}
-local_ip = {{ api_interface_address }}
+local_ip = {{ hostvars[inventory_hostname]['ansible_' + tunnel_interface]['ipv4']['address'] }} 
