@@ -46,7 +46,7 @@ _PROFILE_OPTS = [
                 help='Main images'),
     cfg.ListOpt('aux',
                 default=['aodh', 'cloudkitty', 'congress', 'designate',
-                         'gnocchi', 'influxdb', 'ironic', 'kuryr', 'magnum',
+                         'gnocchi', 'influxdb', 'ironic', 'karbor', 'kuryr', 'magnum',
                          'manila', 'mistral', 'murano', 'rally', 'sahara',
                          'searchlight', 'senlin', 'solum', 'telegraf', 'trove',
                          'zaqar'],
@@ -226,6 +226,10 @@ SOURCES = {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/ironic-inspector/'
                      'ironic-inspector-master.tar.gz')},
+    'karbor-base': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/karbor/'
+                     'karbor-master.tar.gz')},
     'keystone-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/keystone/'
