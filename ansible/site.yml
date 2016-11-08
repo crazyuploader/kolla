@@ -72,6 +72,13 @@
         tags: kibana,
         when: enable_kibana | bool }
 
+- hosts: karbor
+  serial: '{{ serial|default("0") }}'
+  roles:
+    - { role: karbor,
+        tags: karbor,
+        when: enable_karbor | bool }
+
 - hosts: memcached
   serial: '{{ serial|default("0") }}'
   roles:
