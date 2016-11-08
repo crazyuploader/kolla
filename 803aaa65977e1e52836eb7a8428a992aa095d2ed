@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a629dbe_4b0f132e",
+        "filename": "ansible/group_vars/all.yml",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2016-11-08T19:18:27Z",
+      "side": 1,
+      "message": "This is wrong, tunnel_interface_address is different in every node, is not a VIP shared between nodes. Hostvars should be passed in ml2 template, so it will evaluate with the valid tunnel_interface_address of the node.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 112
+      },
+      "revId": "803aaa65977e1e52836eb7a8428a992aa095d2ed",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_cb29638b",
+        "filename": "ansible/roles/neutron/templates/ml2_conf.ini.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2016-11-08T19:18:27Z",
+      "side": 1,
+      "message": "Should use hostvars to retrive actual IP address of tunnel_interface",
+      "range": {
+        "startLine": 72,
+        "startChar": 14,
+        "endLine": 72,
+        "endChar": 38
+      },
+      "revId": "803aaa65977e1e52836eb7a8428a992aa095d2ed",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
