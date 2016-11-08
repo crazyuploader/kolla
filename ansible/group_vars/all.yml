@@ -109,6 +109,15 @@ cluster_interface: "{{ network_interface }}"
 tunnel_interface: "{{ network_interface }}"
 bifrost_network_interface: "{{ network_interface }}"
 
+# Valid options are [ vlan, gre, vxlan]
+neutron_tenant_type: "vxlan"
+
+# VLAN settings
+neutron_vlan_physnet: "physnet1"
+neutron_vlan_range: "1:1000"
+neutron_vlan_bridge: "br-vlan"
+neutron_vlan_interface: "-"
+
 
 # Valid options are [ openvswitch, linuxbridge, sfc ]
 neutron_plugin_agent: "openvswitch"
