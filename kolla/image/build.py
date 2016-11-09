@@ -760,6 +760,10 @@ class KollaWorker(object):
                 LOG.debug("Image %s failed", image.name)
 
         self.get_image_statuses()
+        results = {
+            'built': [],
+            'failed': [],
+        }
 
         if self.image_statuses_good:
             LOG.info("=========================")
@@ -767,6 +771,7 @@ class KollaWorker(object):
             LOG.info("=========================")
             for name in self.image_statuses_good.keys():
                 LOG.info(name)
+                results['built'].append(name)
 
         if self.image_statuses_bad:
             LOG.info("===========================")
@@ -774,6 +779,7 @@ class KollaWorker(object):
             LOG.info("===========================")
             for name, status in self.image_statuses_bad.items():
                 LOG.error('%s Failed with status: %s', name, status)
+                results['failed'].append(name)
 
         if self.image_statuses_unmatched:
             LOG.debug("=====================================")
@@ -781,6 +787,8 @@ class KollaWorker(object):
             LOG.debug("=====================================")
             for name in self.image_statuses_unmatched.keys():
                 LOG.debug(name)
+
+        return results
 
     def get_image_statuses(self):
         if any([self.image_statuses_bad,
@@ -1010,7 +1018,10 @@ def run_build():
             queue.put(WorkerThread.tombstone)
             raise
 
-    kolla.summary()
+    results = kolla.summary()
     kolla.cleanup()
-
+    if conf.save_results:
+        with open(conf.save_results, 'w') as f:
+            f.write(json.dumps(results))
+            f.write("\n")
     return kolla.get_image_statuses()
