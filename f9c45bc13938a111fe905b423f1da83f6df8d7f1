@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a629dbe_76eacead",
+        "filename": "docker/ovsdpdk/ovsdpdk-db/ovs_ensure_configured.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 21061
+      },
+      "writtenOn": "2016-11-09T17:16:44Z",
+      "side": 1,
+      "message": "By that condition (and others checking ovs_datapath across this patchset), kolla would introduce implication:\novs_datapath is netdev -\u003e use dpdk.\nThis steals other usecases of netdev for ovs, which can be _different_ than dpdk. More universal is to introduce a new variable like \u0027ovs_use_dpdk\u0027 or something like that, based on what dpdk-specific actions (and also \"ovs_datapath\u003dnetdev\" in ml2_conf.ini.j2) would be set.",
+      "revId": "f9c45bc13938a111fe905b423f1da83f6df8d7f1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_964122ac",
+        "filename": "docker/ovsdpdk/ovsdpdk-db/ovs_ensure_configured.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 21061
+      },
+      "writtenOn": "2016-11-09T17:16:44Z",
+      "side": 1,
+      "message": "Is there a way how to customize these dpdk parameters for deployment? They are dependent on target host machines and particular use case.",
+      "revId": "f9c45bc13938a111fe905b423f1da83f6df8d7f1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
