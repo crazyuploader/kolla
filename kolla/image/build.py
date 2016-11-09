@@ -551,10 +551,14 @@ class KollaWorker(object):
         self.maintainer = conf.maintainer
 
     def _get_images_dir(self):
-        possible_paths = (
-            PROJECT_ROOT,
-            os.path.join(sys.prefix, 'share/kolla'),
-            os.path.join(sys.prefix, 'local/share/kolla'))
+        if self.conf.custom_template_path:
+            LOG.info('Using custom path for image templates')
+            possible_paths = (self.conf.custom_template_path,)
+        else:
+            possible_paths = (
+                PROJECT_ROOT,
+                os.path.join(sys.prefix, 'share/kolla'),
+                os.path.join(sys.prefix, 'local/share/kolla'))
 
         for path in possible_paths:
             image_path = os.path.join(path, 'docker')
