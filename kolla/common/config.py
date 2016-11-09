@@ -76,6 +76,8 @@ _CLI_OPTS = [
                 help='Turn on debugging log level'),
     cfg.DictOpt('build-args',
                 help='Set docker build time variables'),
+    cfg.StrOpt('custom-template-path',
+                help=("Use a custom template path to build images from")),
     cfg.StrOpt('include-header', short='i',
                deprecated_for_removal=True,
                deprecated_reason=('Use a header block within a template'

@@ -551,21 +551,31 @@ class KollaWorker(object):
         self.maintainer = conf.maintainer
 
     def _get_images_dir(self):
-        possible_paths = (
-            PROJECT_ROOT,
-            os.path.join(sys.prefix, 'share/kolla'),
-            os.path.join(sys.prefix, 'local/share/kolla'))
-
-        for path in possible_paths:
-            image_path = os.path.join(path, 'docker')
-            # NOTE(SamYaple): We explicty check for the base folder to ensure
-            #                 this is the correct path
-            # TODO(SamYaple): Improve this to make this safer
-            if os.path.exists(os.path.join(image_path, 'base')):
-                LOG.info('Found the docker image folder at %s', image_path)
+        if self.conf.custom_template_path:
+            image_path = self.conf.custom_template_path
+            if os.path.exists(image_path):
+                LOG.info('Using custom path for image templates at %s',
+                          image_path)
                 return image_path
+            else:
+                raise KollaDirNotFoundException('Custom image template',
+                                                'dir can not be found')
         else:
-            raise KollaDirNotFoundException('Image dir can not be found')
+            possible_paths = (
+                PROJECT_ROOT,
+                os.path.join(sys.prefix, 'share/kolla'),
+                os.path.join(sys.prefix, 'local/share/kolla'))
+
+            for path in possible_paths:
+                image_path = os.path.join(path, 'docker')
+                # NOTE(SamYaple): We explicty check for the base folder to ensure
+                #                 this is the correct path
+                # TODO(SamYaple): Improve this to make this safer
+                if os.path.exists(os.path.join(image_path, 'base')):
+                    LOG.info('Found the docker image folder at %s', image_path)
+                    return image_path
+            else:
+                raise KollaDirNotFoundException('Image dir can not be found')
 
     def build_rpm_setup(self, rpm_setup_config):
         """Generates a list of docker commands based on provided configuration.
