@@ -49,7 +49,7 @@ _PROFILE_OPTS = [
                          'gnocchi', 'influxdb', 'ironic', 'kuryr', 'magnum',
                          'manila', 'mistral', 'murano', 'panko', 'rally',
                          'sahara', 'searchlight', 'senlin', 'solum',
-                         'telegraf', 'trove', 'zaqar'],
+                         'tacker', 'telegraf', 'trove', 'zaqar'],
                 help='Aux Images'),
     cfg.ListOpt('default',
                 default=['chrony', 'cron', 'kolla-toolbox', 'glance',
@@ -310,6 +310,10 @@ SOURCES = {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/swift/'
                      'swift-master.tar.gz')},
+    'tacker': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/tacker/'
+                     'tacker-master.tar.gz')},
     'tempest': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/tempest/'
