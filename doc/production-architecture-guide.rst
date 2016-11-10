@@ -96,6 +96,6 @@ We recommend to ensure that this directory has enough space and is placed on
 fast disk as it will affect performance of builds, deploys as well as database
 commits and rabbitmq.
 
-This becomes especially relevant when ``enable_central_logging`` and
-``openstack_logging_debug`` are both set to true, as fully loaded 130 node
+This becomes especially relevant when ``enable_central_logging`` is set to yes
+and ``openstack_logging_debug`` is set to true, as fully loaded 130 node
 cluster produced 30-50GB of logs daily.
