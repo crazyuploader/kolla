@@ -16,8 +16,8 @@
 - hosts:
     - all
   roles:
-    - role: prechecks
-      when: action == "precheck"
+    - { role: prechecks
+        when: action == "precheck" }
 
 - hosts:
     - ceph-mon
