@@ -16,6 +16,24 @@
       "revId": "b8da31d44841bfca3c03d317add37dc6eea83863",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_79d0a8c9",
+        "filename": "ansible/roles/cinder/templates/cinder-volume.json.j2",
+        "patchSetId": 24
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 23551
+      },
+      "writtenOn": "2016-11-11T13:06:23Z",
+      "side": 0,
+      "message": "This is a much cleaner approach than what I was having to do before to get the formatting to come out nicely.\n\nhttps://review.openstack.org/#/c/279913/18..24/ansible/roles/cinder/templates/cinder-volume.json.j2\n\nThe optional is there because they are in fact optional unless the `cinder_backend_ceph` was enabled or `enable_cinder_backend_nfs` was enabled respectively.\n\nFound this approach in other services json files and thought it was much cleaner than the if statements. Here is one of a few examples:\n\nhttps://github.com/openstack/kolla/blob/master/ansible/roles/haproxy/templates/haproxy.json.j2#L15\n\nThis approach was also suggested in earlier comments. I did cinder_backend_ceph as part of this just to clean up the file and much what I thought were current best practices.",
+      "parentUuid": "9a629dbe_f902f8b2",
+      "revId": "b8da31d44841bfca3c03d317add37dc6eea83863",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
