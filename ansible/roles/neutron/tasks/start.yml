@@ -236,6 +236,7 @@
     image: "{{ neutron_l3_agent_image_full }}"
     name: "neutron_l3_agent"
     privileged: True
+    pid_mode: "host"
     volumes:
       - "{{ node_config_directory }}/neutron-l3-agent/:{{ container_config_directory }}/:ro"
       - "/etc/localtime:/etc/localtime:ro"
