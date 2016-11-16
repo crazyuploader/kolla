@@ -17,6 +17,7 @@ from __future__ import print_function
 import contextlib
 import datetime
 import errno
+import itertools
 import json
 import logging
 import os
@@ -622,12 +623,13 @@ class KollaWorker(object):
         LOG.debug('Created working dir: %s', self.working_dir)
 
     def set_time(self):
+        changed = 0
         for root, dirs, files in os.walk(self.working_dir):
-            for file_ in files:
-                os.utime(os.path.join(root, file_), (0, 0))
-            for dir_ in dirs:
-                os.utime(os.path.join(root, dir_), (0, 0))
-        LOG.debug('Set atime and mtime to 0 for all content in working dir')
+            for child in itertools.chain(files, dirs):
+                os.utime(os.path.join(root, child), (0, 0))
+                changed += 1
+        LOG.debug('Set atime and mtime to 0 for %s files and/or'
+                  ' directories in working dir', changed)
 
     def _get_filters(self):
         filters = {
