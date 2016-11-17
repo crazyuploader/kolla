@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a77a97e_11609f00",
+        "filename": "specs/ocata/config-in-kolla.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-11-17T17:32:31Z",
+      "side": 1,
+      "message": "do you mean like?",
+      "range": {
+        "startLine": 21,
+        "startChar": 39,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "86f61c98edfe0a70683840d292e546282d006121",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a77a97e_f45a31f1",
+        "filename": "specs/ocata/config-in-kolla.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2016-11-17T17:32:31Z",
+      "side": 1,
+      "message": "I think this will require kind of a two pass config thing from kolla-ansible -\u003e kolla genconfig maybe.\n\nkolla-ansible reads in a kolla ansible config file (like the existing config). renders a globals.yaml like var file with all the magic variable interpolation done in ansible and resolved to that flat yaml config file.\n\nkolla-genconfig then reads that and generates openstack configs based on the values from that file.\n\nAlso, another discussion point, it would be very nice if the config read by kolla genconfig would use the magicdir pattern. Something like:\n/etc/kolla/config.d/*.yaml\nin sorted order.\n\nThat way, different packages (kolla-ansible or kolla-kubernetes could drop in config snippets of their own into it for more modular configs. I\u0027m having to append multiple files together in the kolla-kubernetes stuff to get around the lack of that feature.",
+      "revId": "86f61c98edfe0a70683840d292e546282d006121",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
