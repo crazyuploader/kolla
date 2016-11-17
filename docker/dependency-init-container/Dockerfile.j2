@@ -1,0 +1,10 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% block dependency_init_container_header %}{% endblock %}
+
+RUN curl -Lo /usr/local/bin/kubernetes-entrypoint https://github.com/stackanetes/kubernetes-entrypoint/releases/download/v0.1.0/kubernetes-entrypoint \
+    && chmod 755 /usr/local/bin/kubernetes-entrypoint
+
+{% block dependency_init_container_footer %}{% endblock %}
+{% block footer %}{% endblock %}
