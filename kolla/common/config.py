@@ -119,6 +119,12 @@ _CLI_OPTS = [
     cfg.StrOpt('registry',
                help=('The docker registry host. The default registry host'
                      ' is Docker Hub')),
+    cfg.StrOpt('username', deprecated_group='kolla-build',
+               help='The docker registry authorized username'),
+    cfg.StrOpt('password', deprecated_group='kolla-build',
+               help='The docker registry authorized password'),
+    cfg.StrOpt('email', deprecated_group='kolla-build',
+               help='The docker registry authorized email'),
     cfg.StrOpt('save-dependency',
                help=('Path to the file to store the docker image'
                      ' dependency in Graphviz dot format')),
