@@ -221,6 +221,14 @@ class PushTask(DockerTask):
                 self.success = False
 
     def push_image(self, image):
+        if self.conf.registry_username:
+            self.dc.login(
+                username=self.conf.registry_username,
+                password=self.conf.registry_password,
+                registry=self.conf.registry,
+                email=self.conf.registry_email
+            )
+
         for response in self.dc.push(image.canonical_name,
                                      stream=True,
                                      insecure_registry=True):

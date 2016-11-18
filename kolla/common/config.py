@@ -182,6 +182,12 @@ _CLI_OPTS = [
     cfg.StrOpt('registry',
                help=('The docker registry host. The default registry host'
                      ' is Docker Hub')),
+    cfg.StrOpt('registry_username',
+               help='The docker registry authorized username'),
+    cfg.StrOpt('registry_password', secret=True,
+               help='The docker registry authorized password'),
+    cfg.StrOpt('registry_email',
+               help='The docker registry authorized email'),
     cfg.StrOpt('save-dependency',
                help=('Path to the file to store the docker image'
                      ' dependency in Graphviz dot format')),
