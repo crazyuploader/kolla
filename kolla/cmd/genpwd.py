@@ -17,8 +17,9 @@ import os
 import random
 import string
 import sys
-import uuid
 import yaml
+
+from oslo_utils import uuidutils
 
 from Crypto.PublicKey import RSA
 
@@ -81,7 +82,7 @@ def main():
             if k in blank_keys and v is None:
                 continue
             if k in uuid_keys:
-                passwords[k] = str(uuid.uuid4())
+                passwords[k] = uuidutils.generate_uuid()
             else:
                 passwords[k] = ''.join([
                     random.SystemRandom().choice(
