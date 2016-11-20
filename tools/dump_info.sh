@@ -2,6 +2,7 @@
 
 set -o xtrace
 
+
 function dump_node_info {
     # NOTE(SamYaple): function for debugging gate
     set +o errexit

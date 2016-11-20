@@ -5,6 +5,10 @@ set -o xtrace
 
 function collect_logs {
     set +o errexit
+
+    ls -alh /home/jenkins
+    ls -alh /home/jenkins/.ccache
+    ls -alh /home/jenkins/.ccache/tmp
     mkdir -p logs
 
     # copy system log
