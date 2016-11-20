@@ -286,6 +286,10 @@ SOURCES = {
         'type': 'url',
         'location': ('http://github.com/kanaka/noVNC/tarball/'
                      'v0.5.1')},
+    'octavia-base': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/octavia/'
+                     'octavia-master.tar.gz')},
     'panko-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/panko/'
