@@ -16,12 +16,6 @@
     hostname:
       name: "{{ inventory_hostname }}"
 
-  - name: Copy setup script
-    copy:
-      src: setup_{{ ansible_os_family }}.sh
-      dest: /tmp/setup.sh
-      mode: 0755
-
 - hosts: all
   become: true
 
@@ -31,9 +25,35 @@
       state: directory
       path: /tmp/{{ inventory_hostname }}
     become: false
+  
+  - name: Check swapfile
+    stat: path=/swapfile
+    register: swapfile
 
-  - name: Run node setup
-    shell: /tmp/setup.sh
+  - name: Write swapfile
+    command: |
+      dd if=/dev/zero of=/swapfile bs=1M count=4096
+    register: write_swapfile
+    when: not swapfile.stat.exists
+
+  - name: Set swapfile permission
+    file: path=/swapfile mode=600
+
+  - name: Make swap on swapfile
+    environment:
+      PATH: "{{ ansible_env.PATH }}:/usr/local/sbin:/usr/sbin:/sbin"
+    command: mkswap /swapfile
+    register: makeswap
+    when: write_swapfile.changed
+
+  - name: Enable swapfile
+    environment:
+      PATH: "{{ ansible_env.PATH }}:/usr/local/sbin:/usr/sbin:/sbin"
+    command: swapon /swapfile
+    when: makeswap.changed
+
+  - name: Add swapfile to /etc/fstab
+    lineinfile: dest=/etc/fstab line="/swapfile none swap sw 0 0" state=present
 
   - name: Changing permissions of Docker socket to 666
     file:
