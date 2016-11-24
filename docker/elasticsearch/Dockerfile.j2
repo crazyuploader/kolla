@@ -7,11 +7,11 @@ MAINTAINER {{ maintainer }}
 
 {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
     {% set elasticsearch_packages = [
-        'java-1.7.0-openjdk',
+        'java-1.8.0-openjdk',
         'elasticsearch'
     ] %}
 
-ENV JAVA_HOME /usr/lib/jvm/jre-1.7.0-openjdk/
+ENV JAVA_HOME /usr/lib/jvm/jre-1.8.0-openjdk/
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
     {% set elasticsearch_packages = [
