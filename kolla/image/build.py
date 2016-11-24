@@ -94,6 +94,10 @@ STATUS_ERRORS = (STATUS_CONNECTION_ERROR, STATUS_PUSH_ERROR,
                  STATUS_ERROR, STATUS_PARENT_ERROR)
 
 
+class SkipTask(Exception):
+    pass
+
+
 @contextlib.contextmanager
 def join_many(threads):
     try:
@@ -352,10 +356,10 @@ class BuildTask(DockerTask):
         return buildargs
 
     def builder(self, image):
-        self.logger.debug('Processing')
         if image.status == STATUS_UNMATCHED:
-            return
+            raise SkipTask()
 
+        self.logger.debug('Processing')
         if (image.parent is not None and
                 image.parent.status in STATUS_ERRORS):
             self.logger.error('Parent image error\'d with message "%s"',
@@ -466,6 +470,8 @@ class WorkerThread(threading.Thread):
                         task.run()
                         if task.success:
                             break
+                    except SkipTask:
+                        break
                     except Exception:
                         LOG.exception('Unhandled error when running %s',
                                       task.name)
