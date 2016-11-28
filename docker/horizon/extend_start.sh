@@ -21,6 +21,14 @@ elif [[ ${KOLLA_INSTALL_TYPE} == "source" ]]; then
     SITE_PACKAGES="/var/lib/kolla/venv/lib/python2.7/site-packages"
 fi
 
+function config_manila_ui {
+    for file in ${SITE_PACKAGES}/manila_ui/enabled/_*[^__].py; do
+        config_dashboard "${ENABLE_MANILA}" \
+            "${SITE_PACKAGES}/manila_ui/enabled/${file##*/}" \
+            "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
+    done
+}
+
 function config_neutron_lbaas {
     SRC="${SITE_PACKAGES}/neutron_lbaas_dashboard/enabled/_1481_project_ng_loadbalancersv2_panel.py"
     DEST="${SITE_PACKAGES}/openstack_dashboard/local/enabled/_1481_project_ng_loadbalancersv2_panel.py"
@@ -34,6 +42,7 @@ function config_neutron_lbaas {
     fi
 }
 
+config_manila_ui
 config_neutron_lbaas
 
 # NOTE(pbourke): httpd will not clean up after itself in some cases which
