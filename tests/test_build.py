@@ -34,7 +34,8 @@ class BuildTest(object):
         super(BuildTest, self).setUp()
         self.useFixture(log_fixture.SetLogLevel([__name__],
                                                 logging.logging.INFO))
-        self.build_args = [__name__, "--debug", '--threads', '4']
+        self.build_args = [__name__, "--debug", '--threads', '4', "--registry",
+                "127.0.0.1:4000", "--push"]
 
     @testtools.skipUnless(os.environ.get('DOCKER_BUILD_TEST'),
                           'Skip the docker build test')
