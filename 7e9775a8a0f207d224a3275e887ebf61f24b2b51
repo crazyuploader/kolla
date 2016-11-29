@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5a74a57a_d3d50243",
+        "filename": "docker/openstack-base/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 23928
+      },
+      "writtenOn": "2016-11-29T12:31:37Z",
+      "side": 1,
+      "message": "I migrated recently barbican to pymysql, no other openstack services still uses MySQL-python as far as I can see. The only component of kolla that has a hard dependency on MySQL-python is ansible; as a result I think it would be better to add this package to the horizon container rather than the base - so we can then remove this package from the base images. Have you tested horizon with pymsql? I\u0027m using MySQL-python myself for the backend with horizon, but would ideally migrate to pymysql if possible.",
+      "parentUuid": "5a74a57a_c828ed88",
+      "revId": "7e9775a8a0f207d224a3275e887ebf61f24b2b51",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a74a57a_fa4ca19f",
         "filename": "docker/openstack-base/Dockerfile.j2",
         "patchSetId": 1
