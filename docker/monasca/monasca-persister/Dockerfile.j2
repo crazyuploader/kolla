@@ -1,0 +1,28 @@
+FROM {{ namespace }}/{{ image_prefix }}monasca-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% block monasca_persister_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% if install_type == 'binary' %}
+
+    /bin/false
+
+{% elif install_type == 'source' %}
+
+{{ macros.install_packages(monasca_persister_packages | customizable("packages")) }}
+
+ADD monasca-persister-archive /monasca-persister-source
+RUN ln -s monasca-persister-source/* monasca-persister \
+    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /monasca-persister
+
+{% endif %}
+
+{% block monasca_persister_footer %}{% endblock %}
+
+{% block footer %}{% endblock %}
+{{ include_footer }}
+
+USER monasca
+
