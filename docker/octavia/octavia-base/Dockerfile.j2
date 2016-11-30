@@ -27,4 +27,6 @@ RUN ln -s /octavia-base-source/* octavia \
     && chown -R octavia: /etc/octavia
 {% endif %}
 
+RUN usermod -a -G kolla octavia
+
 {% block octavia_base_footer %}{% endblock %}
