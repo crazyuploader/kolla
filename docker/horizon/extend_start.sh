@@ -65,8 +65,17 @@ function config_sahara_dashboard {
     done
 }
 
+function config_senlin_dashboard {
+    for file in ${SITE_PACKAGES}/senlin_dashboard/enabled/_*[^__].py; do
+        config_dashboard "${ENABLE_SENLIN}" \
+            "${SITE_PACKAGES}/senlin_dashboard/enabled/${file##*/}" \
+            "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
+    done
+}
+
 config_cloudkitty_dashboard
 config_sahara_dashboard
+config_senlin_dashboard
 config_ironic_dashboard
 config_neutron_lbaas
 

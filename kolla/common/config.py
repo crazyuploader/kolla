@@ -218,6 +218,10 @@ SOURCES = {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/sahara-dashboard/'
                      'sahara-dashboard-master.tar.gz')},
+    'horizon-plugin-senlin-dashboard': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/senlin-dashboard/'
+                     'senlin-dashboard-master.tar.gz')},
     'ironic-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/ironic/'
