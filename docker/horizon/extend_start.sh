@@ -73,9 +73,9 @@ function config_senlin_dashboard {
     done
 }
 
-config_senlin_dashboard
 config_cloudkitty_dashboard
 config_sahara_dashboard
+config_senlin_dashboard
 config_ironic_dashboard
 config_neutron_lbaas
 
