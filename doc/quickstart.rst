@@ -184,14 +184,15 @@ run the following:
     mount --make-shared /run
     mount --make-shared /var/lib/nova/mnt
 
-If ``/var/lib/nova/mnt`` is not partition, can do below work around 
+If ``/var/lib/nova/mnt`` is not partition, can do below work around
 
 ::
+
     mkdir -p /var/lib/nova/mnt /var/lib/nova/mnt1
     mount --bind /var/lib/nova/mnt1 /var/lib/nova/mnt
     mount --make-shared /var/lib/nova/mnt
 
-For mounting ``/run`` and ``/var/lib/nova/mnt`` as shared upon startup, 
+For mounting ``/run`` and ``/var/lib/nova/mnt`` as shared upon startup,
 add below commands to ``/etc/rc.local``
 
 ::
@@ -341,7 +342,7 @@ Copy the Kolla configuration files to ``/etc``:
 Installing Kolla and dependencies for development
 -------------------------------------------------
 
-To clone the Kolla repo:
+To clone the Kolla repository:
 
 ::
 
