@@ -8,11 +8,13 @@ Prep host
 
 clone kolla
 -----------
-git clone https://github.com/openstack/kolla
 
-cd kolla
+:: 
 
-set up kolla dependcies `doc`:quickstart.rst
+    git clone https://github.com/openstack/kolla
+    cd kolla
+
+set up kolla dependcies :doc:`quickstart`
 
 fix hosts file
 --------------
@@ -20,21 +22,22 @@ Docker bind mounts ``/etc/hosts`` into the container from a volume.
 This prevents atomic renames which will prevent ansible from fixing
 the ``/etc/hosts`` file automatically.
 
-to enable bifrost to be bootstrapped correctly
-add the deployment hosts hostname to 127.0.0.1 line
-e.g.
+to enable bifrost to be bootstrapped correctly add the deployment 
+hosts hostname to 127.0.0.1 line e.g.
 
-ubuntu@bifrost:/repo/kolla$ cat /etc/hosts
-127.0.0.1 bifrost localhost
+::
 
-# The following lines are desirable for IPv6 capable hosts
-::1 ip6-localhost ip6-loopback
-fe00::0 ip6-localnet
-ff00::0 ip6-mcastprefix
-ff02::1 ip6-allnodes
-ff02::2 ip6-allrouters
-ff02::3 ip6-allhosts
-192.168.100.15 bifrost
+    ubuntu@bifrost:/repo/kolla$ cat /etc/hosts
+    127.0.0.1 bifrost localhost
+
+    # The following lines are desirable for IPv6 capable hosts
+    ::1 ip6-localhost ip6-loopback
+    fe00::0 ip6-localnet
+    ff00::0 ip6-mcastprefix
+    ff02::1 ip6-allnodes
+    ff02::2 ip6-allrouters
+    ff02::3 ip6-allhosts
+    192.168.100.15 bifrost
 
 
 enable source build type
@@ -43,11 +46,16 @@ enable source build type
 via config file
 ---------------
 
-tox -e genconfig
+::
+
+    tox -e genconfig
 
 modify kolla-build.conf as follows.
+set install_type to source 
 
-set install_type to source
+::
+
+    install_type = binary
 
 command line
 ------------
@@ -60,12 +68,17 @@ build container
 
 Development
 -----------
-tools/build.py bifrost-deploy
+
+::
+
+    tools/build.py bifrost-deploy
 
 Production
 ----------
-kolla-build bifrost-deploy
 
+::
+
+    kolla-build bifrost-deploy
 
 Prepare bifrost configs
 =======================
@@ -74,7 +87,7 @@ create servers.yml
 ------------------
 
 the servers.yml will describing your physical nodes and list ipmi credentials.
-see bifrost dynamic inventory examples for mor details.
+see bifrost dynamic inventory examples for more details.
 
 e.g. /etc/kolla/config/bifrost/servers.yml
 
@@ -112,6 +125,8 @@ creating a bifrost.yml file in the kolla custom config director or in a
 bifrost sub directory.
 e.g. /etc/kolla/config/bifrost/bifrost.yml
 
+::
+
     mysql_service_name: mysql
     ansible_python_interpreter: /var/lib/kolla/venv/bin/python
     network_interface: < add you network interface here >
@@ -129,8 +144,9 @@ by creating a dib.yml file in the kolla custom config director or in a
 bifrost sub directory.
 e.g. /etc/kolla/config/bifrost/dib.yml
 
-dib_os_element: ubuntu
+::
 
+    dib_os_element: ubuntu
 
 Deploy Bifrost
 =========================
@@ -140,11 +156,17 @@ ansible
 
 Development
 ___________
-tools/kolla-ansible deploy-bifrost
+
+::
+
+    tools/kolla-ansible deploy-bifrost
 
 Production
 __________
-kolla-ansible deploy-bifrost
+
+::
+
+    kolla-ansible deploy-bifrost
 
 manual
 ------
@@ -168,19 +190,26 @@ ____________
 bootstrap bifrost
 _________________
 
-docker exec -it bifrost_deploy bash
+::
+
+    docker exec -it bifrost_deploy bash
 
 generate ssh key
 ~~~~~~~~~~~~~~~~
 
-ssh-keygen
+::
+
+    ssh-keygen
 
 source env variables
 ~~~~~~~~~~~~~~~~~~~~
-cd /bifrost
-. env-vars
-. /opt/stack/ansible/hacking/env-setup
-cd playbooks/
+
+::
+
+    cd /bifrost
+    . env-vars
+    . /opt/stack/ansible/hacking/env-setup
+    cd playbooks/
 
 
 bootstrap and start services
@@ -217,11 +246,17 @@ ansible
 
 Development
 ___________
-tools/kolla-ansible deploy-servers
+
+:: 
+
+    tools/kolla-ansible deploy-servers
 
 Production
 __________
-kolla-ansible deploy-servers
+
+::
+
+    kolla-ansible deploy-servers
 
 
 manual
@@ -273,17 +308,9 @@ can be done remotely with ipmitool and serial over lan.  e.g.
 References
 ==========
 
-Bifrost
--------
-docs
-____
-http://docs.openstack.org/developer/bifrost/
+docs: http://docs.openstack.org/developer/bifrost/
 
-troubleshooting
-_______________
-http://docs.openstack.org/developer/bifrost/troubleshooting.html
+troubleshooting: http://docs.openstack.org/developer/bifrost/troubleshooting.html
 
-code
-____
-https://github.com/openstack/bifrost
+code: https://github.com/openstack/bifrost
 
