@@ -529,9 +529,6 @@ class KollaWorker(object):
         self.image_prefix = self.base + '-' + self.install_type + '-'
 
         self.regex = conf.regex
-        self.image_statuses_bad = dict()
-        self.image_statuses_good = dict()
-        self.image_statuses_unmatched = dict()
         self.maintainer = conf.maintainer
 
     def _get_images_dir(self):
@@ -732,52 +729,49 @@ class KollaWorker(object):
 
     def summary(self):
         """Walk the dictionary of images statuses and print results"""
+        bad, good, unmatched = self.get_image_statuses()
+
         # For debug we print the logs again if the image error'd. This is to
         # help us debug and it will be extra helpful in the gate.
-        for image in self.images:
-            if image.status in STATUS_ERRORS:
-                LOG.debug("Image %s failed", image.name)
+        for name, status in bad.items():
+            if status in STATUS_ERRORS:
+                LOG.debug("Image %s failed", name)
 
-        self.get_image_statuses()
-
-        if self.image_statuses_good:
+        if good:
             LOG.info("=========================")
             LOG.info("Successfully built images")
             LOG.info("=========================")
-            for name in self.image_statuses_good.keys():
+            for name in good.keys():
                 LOG.info(name)
 
-        if self.image_statuses_bad:
+        if bad:
             LOG.info("===========================")
             LOG.info("Images that failed to build")
             LOG.info("===========================")
-            for name, status in self.image_statuses_bad.items():
+            for name, status in bad.items():
                 LOG.error('%s Failed with status: %s', name, status)
 
-        if self.image_statuses_unmatched:
+        if unmatched:
             LOG.debug("=====================================")
             LOG.debug("Images not matched for build by regex")
             LOG.debug("=====================================")
-            for name in self.image_statuses_unmatched.keys():
+            for name in unmatched.keys():
                 LOG.debug(name)
 
+        return (bad, good, unmatched)
+
     def get_image_statuses(self):
-        if any([self.image_statuses_bad,
-                self.image_statuses_good,
-                self.image_statuses_unmatched]):
-            return (self.image_statuses_bad,
-                    self.image_statuses_good,
-                    self.image_statuses_unmatched)
+        bad = {}
+        good = {}
+        unmatched = {}
         for image in self.images:
             if image.status == STATUS_BUILT:
-                self.image_statuses_good[image.name] = image.status
+                good[image.name] = image.status
             elif image.status == STATUS_UNMATCHED:
-                self.image_statuses_unmatched[image.name] = image.status
+                unmatched[image.name] = image.status
             else:
-                self.image_statuses_bad[image.name] = image.status
-        return (self.image_statuses_bad,
-                self.image_statuses_good,
-                self.image_statuses_unmatched)
+                bad[image.name] = image.status
+        return (bad, good, unmatched)
 
     def build_image_list(self):
         def process_source_installation(image, section):
@@ -997,7 +991,6 @@ def run_build():
             queue.put(WorkerThread.tombstone)
             raise
 
-    kolla.summary()
+    results = kolla.summary()
     kolla.cleanup()
-
-    return kolla.get_image_statuses()
+    return results
