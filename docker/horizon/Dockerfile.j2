@@ -15,11 +15,11 @@ MAINTAINER {{ maintainer }}
                 'gettext',
                 'openstack-cloudkitty-ui',
                 'openstack-manila-ui',
+                'openstack-murano-ui',
                 'openstack-neutron-lbaas-ui',
                 'openstack-sahara-ui',
                 'openstack-trove-ui',
                 'openstack-zaqar-ui'
-
         ] %}
 
 {{ macros.install_packages(horizon_packages | customizable("packages")) }}
@@ -39,6 +39,9 @@ RUN useradd --user-group horizon \
     && rm -f /usr/share/openstack-dashboard/openstack_dashboard/local/enabled/_18*_data_processing_*.py* \
     && rm -f /usr/share/openstack-dashboard/openstack_dashboard/local/enabled/_17*_database*.py* \
     && rm -f /usr/share/openstack-dashboard/openstack_dashboard/local/enabled/_17*_panel*.py*
+    && rm -f /usr/share/openstack-dashboard/openstack_dashboard/local/enabled/*_panel_*.py* \
+    && rm -f /usr/share/openstack-dashboard/openstack_dashboard/local/enabled/_50_dashboard_catalog.py* \
+    && rm -f /usr/share/openstack-dashboard/openstack_dashboard/local/enabled/_51_muranodashboard.py* \
 {% endblock %}
 
     {% elif base_distro in ['ubuntu'] %}
