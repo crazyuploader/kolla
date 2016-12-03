@@ -59,6 +59,14 @@ function config_manila_ui {
     done
 }
 
+function config_murano_dashboard {
+    for file in ${SITE_PACKAGES}/muranodashboard/local/enabled/_*[^__].py; do
+        config_dashboard "${ENABLE_MURANO}" \
+            "${SITE_PACKAGES}/muranodashboard/local/enabled/${file##*/}" \
+            "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
+    done
+}
+
 function config_neutron_lbaas {
     config_dashboard "${ENABLE_NEUTRON_LBAAS}" \
         "${SITE_PACKAGES}/neutron_lbaas_dashboard/enabled/_1481_project_ng_loadbalancersv2_panel.py" \
@@ -84,6 +92,7 @@ function config_trove_dashboard {
 config_cloudkitty_dashboard
 config_ironic_dashboard
 config_manila_ui
+config_murano_dashboard
 config_neutron_lbaas
 config_sahara_dashboard
 config_trove_dashboard
