@@ -27,6 +27,23 @@ started with deploying OpenStack on bare metal or a virtual machine with Kolla.
 There are other deployment environments referenced below in
 `Additional Environments`_.
 
+
+Kolla architecture
+==================
+
+Before Ocata, Kolla contains 2 repositories:
+
+- ``kolla`` contains both Docker image building logic
+  and deployment logic (using Ansible)
+- ``kolla-kubernetes`` contains partial implement Kubernetes resources
+  definition.
+
+From Ocara, ``kolla`` is splitted to ``kolla`` and ``kolla-ansible``:
+
+- ``kolla`` contains Docker image building logic
+- ``kolla-ansible`` contains Ansible logic.
+
+
 Automatic host bootstrap
 ========================
 
@@ -347,11 +364,30 @@ To clone the Kolla repo:
 
     git clone https://git.openstack.org/openstack/kolla
 
+If you want to use Ansible as deployment engine:
+
+::
+
+    git clone https://git.openstack.org/openstack/kolla-ansible
+
+If you want to use Kubernetes as deployment engine:
+
+::
+
+    git clone https://git.openstack.org/openstack/kolla-kubernetes
+
+.. note:: Kolla-kubernetes is in active development and not usable yet
+
 To install Kolla's Python dependencies use:
 
 ::
 
     pip install -r kolla/requirements.txt -r kolla/test-requirements.txt
+    # if you use kolla-ansible
+    pip install -r kolla-ansible/requirements.txt -r kolla-ansible/test-requirements.txt
+    # if you use kolla-kubernetes
+    pip install -r kolla-kubernetes/requirements.txt -r kolla-kubernetes/test-requirements.txt
+
 
 .. note:: This does not actually install Kolla. Many commands in this documentation are named
     differently in the tools directory.
