@@ -81,6 +81,14 @@ function config_trove_dashboard {
     done
 }
 
+function config_zaqar_dashboard {
+    for file in ${SITE_PACKAGES}/zaqar_dashboard/enabled/_*[^__].py; do
+        config_dashboard "${ENABLE_ZAQAR}" \
+            "${SITE_PACKAGES}/zaqar_dashboard/enabled/${file##*/}" \
+            "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
+    done
+}
+
 config_cloudkitty_dashboard
 config_ironic_dashboard
 config_manila_ui
