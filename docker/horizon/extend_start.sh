@@ -59,6 +59,14 @@ function config_manila_ui {
     done
 }
 
+function config_mistral_ui {
+    for file in ${SITE_PACKAGES}/mistral_ui/enabled/_*[^__].py; do
+        config_dashboard "${ENABLE_MISTRAL}" \
+            "${SITE_PACKAGES}/mistral_ui/enabled/${file##*/}" \
+            "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
+    done
+}
+
 function config_neutron_lbaas {
     config_dashboard "${ENABLE_NEUTRON_LBAAS}" \
         "${SITE_PACKAGES}/neutron_lbaas_dashboard/enabled/_1481_project_ng_loadbalancersv2_panel.py" \
