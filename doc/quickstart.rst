@@ -59,7 +59,7 @@ platforms and bare metal deployment targets.
 Fedora: Kolla will not run on Fedora 22 and later as a bare metal deployment
 target. These distributions compress kernel modules with the .xz compressed
 format. The guestfs system in the CentOS family of containers cannot read
-these images because a dependent package supermin in CentOS needs to be updated
+these images because the dependent package supermin in CentOS needs to be updated
 to add .xz compressed format support.
 
 Ubuntu: For Ubuntu based systems where Docker is used it is recommended to use
@@ -182,29 +182,42 @@ run the following:
 ::
 
     mount --make-shared /run
-    mount --make-shared /var/lib/nova/mnt
 
-If ``/var/lib/nova/mnt`` is not partition, can do below work around 
-
-::
-    mkdir -p /var/lib/nova/mnt /var/lib/nova/mnt1
-    mount --bind /var/lib/nova/mnt1 /var/lib/nova/mnt
-    mount --make-shared /var/lib/nova/mnt
-
-For mounting ``/run`` and ``/var/lib/nova/mnt`` as shared upon startup, 
-add below commands to ``/etc/rc.local``
+To mount ``/run`` as shared upon startup, add the below command to ``/etc/rc.local``
 
 ::
 
     # Edit /etc/rc.local to add:
     mount --make-shared /run
+
+If cinder nfs backend is enabled it is also necessary to make
+``/var/lib/nova/mnt`` shared
+
+::
+
     mount --make-shared /var/lib/nova/mnt
 
-.. note:: If centos/fedora/oraclelinux container images are built on an Ubuntu
+To mount ``/var/lib/nova/mnt`` as shared upon startup, add the below command to
+``/etc/rc.local``
+
+::
+
+    # Edit /etc/rc.local to add:
+    mount --make-shared /var/lib/nova/mnt
+
+If ``/var/lib/nova/mnt`` is not a partition, the following workaround may be used
+
+::
+
+    mkdir -p /var/lib/nova/mnt /var/lib/nova/mnt1
+    mount --bind /var/lib/nova/mnt1 /var/lib/nova/mnt
+    mount --make-shared /var/lib/nova/mnt
+
+.. note:: If Centos/Fedora/Oraclelinux container images are built on an Ubuntu
   host, the back-end storage driver must not be AUFS (see the known issues in
   :doc:`image-building`).
 
-.. note:: On ubuntu 16.04, please uninstall ``lxd`` and ``lxc`` packages. (issue
+.. note:: On Ubuntu 16.04, please uninstall ``lxd`` and ``lxc`` packages. (issue
   with cgroup mounts, mounts exponentially increasing when restarting container).
 
 On the target hosts you also need an updated version of the Docker python
@@ -243,7 +256,7 @@ To install, start, and enable ntp on CentOS execute the following:
     systemctl enable ntpd.service
     systemctl start ntpd.service
 
-To install and start on Debian based systems execute the following:
+To install and start on Ubuntu based systems execute the following:
 
 ::
 
