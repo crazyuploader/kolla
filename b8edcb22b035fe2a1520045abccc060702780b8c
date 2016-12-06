@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "3a71b18c_b93317f5",
+        "filename": "specs/consistent-uid-gid.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 9076
+      },
+      "writtenOn": "2016-12-06T20:52:40Z",
+      "side": 1,
+      "message": "It would if ansible had access to the mapping and set the file ownership correctly on the host node to start with.",
+      "parentUuid": "3a71b18c_a9c922ae",
+      "revId": "b8edcb22b035fe2a1520045abccc060702780b8c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_e9fcfab9",
         "filename": "specs/consistent-uid-gid.rst",
         "patchSetId": 4
@@ -81,6 +99,24 @@
       "writtenOn": "2016-12-06T11:57:07Z",
       "side": 1,
       "message": "I prefer to use a static dict in kolla to hold all user and id mapping.\n\nLike:\n\nUSER_IDS_MAPPING \u003d {\nnova: (100002,10002)\nglance: (100003, 10003)\n}\n\n\u003cservice\u003e: (\u003cuid\u003e, \u003cgid\u003e)\n\n\nI do not want the end-user can change this mapping. because it may cause upgrade issue as we meet now.\n\n\nWe create user with id in the build stage. So even if you want to make this configuration, this should belong to kolla-build.conf file.",
+      "revId": "b8edcb22b035fe2a1520045abccc060702780b8c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_569bb065",
+        "filename": "specs/consistent-uid-gid.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 9076
+      },
+      "writtenOn": "2016-12-06T20:52:40Z",
+      "side": 1,
+      "message": "I strongly disagree about not allowing the end user to change the mapping.  You are looking at this as an upgrade issue.\n\nI am looking at this as a how do I brownfield kolla into our existing environment where I have some services (glance) that store information on shared filesystems and as such I need uids to be consistent across machines.\n\nI can\u0027t have the first machine I upgrade chown all of the files on the share with its own uid, so that it is the only one who can access it.",
+      "parentUuid": "3a71b18c_499a4e6f",
       "revId": "b8edcb22b035fe2a1520045abccc060702780b8c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -149,6 +185,24 @@
       "writtenOn": "2016-12-06T11:57:07Z",
       "side": 1,
       "message": "not clear what you are meaning. could u explain more?",
+      "revId": "b8edcb22b035fe2a1520045abccc060702780b8c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_d917f342",
+        "filename": "specs/consistent-uid-gid.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 9076
+      },
+      "writtenOn": "2016-12-06T20:52:40Z",
+      "side": 1,
+      "message": "I think this was answered above, where you said you want to keep the script in place for one cycle, then remove it.",
+      "parentUuid": "3a71b18c_29f2729a",
       "revId": "b8edcb22b035fe2a1520045abccc060702780b8c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
