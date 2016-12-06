@@ -210,6 +210,30 @@
       "revId": "b02580eb8ddc004b5345a0ee54d495ef78532981",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_476cf59b",
+        "filename": "docker/kafka/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2016-12-06T12:29:33Z",
+      "side": 1,
+      "message": "Really? I though --home-dir in the useradd command creates kafka homedir owned by kafka user. Maybe the same comment at zookeeper is wrong.\nUsing the useradd command i get the following owner for /kafka\nstat -c %U,%G /kafka/\nkafka,kafka\n\nWhat is the permission issue, about recursive permissions or something like that?",
+      "parentUuid": "3a71b18c_ecdec8db",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "b02580eb8ddc004b5345a0ee54d495ef78532981",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
