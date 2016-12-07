@@ -65,6 +65,24 @@ def validate_source(data):
     return True
 
 
+def recursive_copy_directory(source_path, dest_path):
+    if not os.path.isdir(dest_path):
+        LOG.info("Creating directory %s and copying"
+                 " its contents from %s", dest_path, source_path)
+        os.path.makedir(dest_path)
+    for src in os.listdir(source_path):
+        tgt_path = os.path.join(dest_path, src)
+        src_path = os.path.join(source_path, src)
+        if os.path.isfile(src_path):
+            LOG.info("Copying %s to %s", src_path, tgt_path)
+            shutil.copy(src_path, tgt_path)
+        elif os.path.isdir(src_path):
+            recursive_copy_directory(src_path, tgt_path)
+        else:
+            raise IOError("Can only copy files and directories, not"
+                          " what exists at %s" % src_path)
+
+
 def copy_files(data):
     dest = data.get('dest')
     source = data.get('source')
@@ -94,14 +112,7 @@ def copy_files(data):
             shutil.copy(file, dest)
     else:
         # Source is a directory
-        for src in os.listdir(source_path):
-            LOG.info("Copying %s to %s",
-                     os.path.join(source_path, src), dest_path)
-
-            if os.path.isdir(os.path.join(source_path, src)):
-                shutil.copytree(os.path.join(source_path, src), dest_path)
-            else:
-                shutil.copy(os.path.join(source_path, src), dest_path)
+        recursive_copy_directory(source_path, dest_path)
 
 
 def set_permissions(data):
