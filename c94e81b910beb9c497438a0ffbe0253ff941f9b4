@@ -188,6 +188,30 @@
     },
     {
       "key": {
+        "uuid": "3a71b18c_88b8b92b",
+        "filename": "doc/singlenode-deployment-developer.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 24164
+      },
+      "writtenOn": "2016-12-07T06:06:38Z",
+      "side": 1,
+      "message": "Oh I missed the home directory part of your comment earlier. I agree. Will incorporate the change.",
+      "parentUuid": "3a71b18c_e61a437c",
+      "range": {
+        "startLine": 97,
+        "startChar": 10,
+        "endLine": 97,
+        "endChar": 35
+      },
+      "revId": "c94e81b910beb9c497438a0ffbe0253ff941f9b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_5ac74e95",
         "filename": "doc/singlenode-deployment-developer.rst",
         "patchSetId": 9
@@ -353,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "3a71b18c_650aa627",
+        "filename": "doc/singlenode-deployment-developer.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 24164
+      },
+      "writtenOn": "2016-12-07T06:06:38Z",
+      "side": 1,
+      "message": "You are right. The playbook bootstrap-servers does not build images. But it installs docker. kolla builds images. But in order to successfully build images it needs docker installed. \n\nIf bootstrap-servers is not used before building images using kolla/tools/build.py, build fails.\n\nAlso, when kolla builds docker images, various intermediate docker containers are run during the process of building images.\n\nSo, it is essential that all dependencies are installed manually or the playbook  bootsrap-servers  is used to install them automatically.\n\nIt would be quite tedious to install docker manually in all hosts in a multinode setup. So, the servers need to be bootstrapped before kolla can build images.",
+      "parentUuid": "3a71b18c_011809d2",
+      "range": {
+        "startLine": 109,
+        "startChar": 19,
+        "endLine": 109,
+        "endChar": 34
+      },
+      "revId": "c94e81b910beb9c497438a0ffbe0253ff941f9b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_7a708a72",
         "filename": "doc/singlenode-deployment-developer.rst",
         "patchSetId": 9
@@ -435,6 +483,30 @@
       "writtenOn": "2016-12-07T00:34:06Z",
       "side": 1,
       "message": "\u0027the kolla images\u0027",
+      "range": {
+        "startLine": 124,
+        "startChar": 38,
+        "endLine": 124,
+        "endChar": 48
+      },
+      "revId": "c94e81b910beb9c497438a0ffbe0253ff941f9b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_886199d5",
+        "filename": "doc/singlenode-deployment-developer.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 24164
+      },
+      "writtenOn": "2016-12-07T06:06:38Z",
+      "side": 1,
+      "message": "During the process of building images, various intermediate containers are created. Images of those containers are then created which become the final images required. Intermediate containers are removed. So, I believe \u0027containers\u0027 can be used in this context. Open to perspectives from others.",
+      "parentUuid": "3a71b18c_5afcaeb7",
       "range": {
         "startLine": 124,
         "startChar": 38,
@@ -609,6 +681,30 @@
     },
     {
       "key": {
+        "uuid": "3a71b18c_885439ca",
+        "filename": "doc/singlenode-deployment-developer.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 24164
+      },
+      "writtenOn": "2016-12-07T06:06:38Z",
+      "side": 1,
+      "message": "Kolla images does not make sense in my mind. Kolla builds images of various openstack services(keystone, horizon, nova etc). And here we are referring to building these images which can be used to deploy OpenStack using containers.",
+      "parentUuid": "3a71b18c_fac1fae4",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 174,
+        "endChar": 15
+      },
+      "revId": "c94e81b910beb9c497438a0ffbe0253ff941f9b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_9a92c6f4",
         "filename": "doc/singlenode-deployment-developer.rst",
         "patchSetId": 9
@@ -691,6 +787,30 @@
       "side": 1,
       "message": "This one\u0027s something I keep coming back to. To me, Kolla just simply takes configuration values and builds out artifacts (images for the OpenStack services here). Saying that we\u0027re deploying Kolla doesn\u0027t make sense in my mind because Kolla is the means to get those artifacts, not the artifacts themselves. That\u0027s me though -- I\u0027ll defer to other opinions here.",
       "parentUuid": "3a71b18c_8da9b226",
+      "range": {
+        "startLine": 191,
+        "startChar": 7,
+        "endLine": 191,
+        "endChar": 12
+      },
+      "revId": "c94e81b910beb9c497438a0ffbe0253ff941f9b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_68cfdd55",
+        "filename": "doc/singlenode-deployment-developer.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 24164
+      },
+      "writtenOn": "2016-12-07T06:06:38Z",
+      "side": 1,
+      "message": "Yes. I understand your train of thoughts. But then in a way it wouldn\u0027t make much sense to say \"Deploy kolla-ansibe\". Because, kolla-ansible provides playbooks to deploy containers from images built by kolla. I believe, Deploy containers would make more sense here. Open to other opinions.",
+      "parentUuid": "3a71b18c_e1394da5",
       "range": {
         "startLine": 191,
         "startChar": 7,
