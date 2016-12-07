@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3a71b18c_839b2872",
+        "filename": "specs/consistent-uid-gid.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-12-07T13:50:25Z",
+      "side": 1,
+      "message": "on of kolla\u0027s Philosophy is do not touch the host OS.\n\nSo we won\u0027t touch the host OS unless we have no choice.\n\nand if let ansible to handle the permission, ansible need get more info about the image he deploying. we just need change some folder, why not use simple few lines of bash to handle this?\n\nwe are using docker named volume, we do not stop the end-user to use other volume plugin, if so ansible can not handle this.",
+      "parentUuid": "3a71b18c_b93317f5",
+      "revId": "b8edcb22b035fe2a1520045abccc060702780b8c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_e9fcfab9",
         "filename": "specs/consistent-uid-gid.rst",
         "patchSetId": 4
@@ -117,6 +135,24 @@
       "side": 1,
       "message": "I strongly disagree about not allowing the end user to change the mapping.  You are looking at this as an upgrade issue.\n\nI am looking at this as a how do I brownfield kolla into our existing environment where I have some services (glance) that store information on shared filesystems and as such I need uids to be consistent across machines.\n\nI can\u0027t have the first machine I upgrade chown all of the files on the share with its own uid, so that it is the only one who can access it.",
       "parentUuid": "3a71b18c_499a4e6f",
+      "revId": "b8edcb22b035fe2a1520045abccc060702780b8c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_a31024ad",
+        "filename": "specs/consistent-uid-gid.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2016-12-07T13:50:25Z",
+      "side": 1,
+      "message": "OK. that\u0027s a case.\n\nbecause the end-user may use different uid between upgrade.\nSo if we implement customize uid, he will hit the same issue we are facing right now. \n\n\n\nwe \n\nwe have two choice: \n1. keep current permissions solution in config.json file.\n2. warning the end-user, you should not change the uid during upgrade. if u do , kolla do not guarantee it works.",
+      "parentUuid": "3a71b18c_569bb065",
       "revId": "b8edcb22b035fe2a1520045abccc060702780b8c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
