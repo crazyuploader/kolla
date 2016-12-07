@@ -101,6 +101,14 @@ function config_senlin_dashboard {
         "${SITE_PACKAGES}/openstack_dashboard/conf/senlin_policy.json"
 }
 
+function config_tacker_dashboard {
+    for file in ${SITE_PACKAGES}/tacker-horizon/enabled/_*[^__].py; do
+        config_dashboard "${ENABLE_SENLIN}" \
+            "${SITE_PACKAGES}/tacker-horizon/enabled/${file##*/}" \
+            "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
+    done
+}
+
 function config_trove_dashboard {
     for file in ${SITE_PACKAGES}/trove_dashboard/enabled/_*[^__].py; do
         config_dashboard "${ENABLE_TROVE}" \
