@@ -234,6 +234,30 @@
       "revId": "b02580eb8ddc004b5345a0ee54d495ef78532981",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_c6f6275c",
+        "filename": "docker/kafka/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-12-07T02:45:20Z",
+      "side": 1,
+      "message": "If you read the above commands you see that /kafka is a symlink that points to /kafka* which was ADD\u0027ed by the Dockerfile. It is owned by root. --home-dir sets the home directory. --create-home creates it [1]. One fails when it exists, the other does not.\n\nEither way /kafka is _not_ owned by kafka at this point in the dockerfile\n\n[1] https://linux.die.net/man/8/useradd",
+      "parentUuid": "3a71b18c_476cf59b",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "b02580eb8ddc004b5345a0ee54d495ef78532981",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
