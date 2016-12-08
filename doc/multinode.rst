@@ -13,23 +13,45 @@ A Docker registry is a locally hosted registry that replaces the need to pull
 from the Docker Hub to get images. A local registry is required for a multinode
 Kolla deployment.
 
+Edit the ``/etc/kolla/globals.yml`` and add the following where 192.168.1.100
+is the IP address of the machine where the registry is currently running:
+
+::
+
+    docker_registry = 192.168.1.100:4000
+
 The Kolla community recommends using registry 2.3 or later. To deploy registry
 with version greater than 2.3, do the following:
+
+Development
+-----------
 
 ::
 
     tools/start-registry
 
+Production
+----------
+
+::
+
+    docker run -d \
+    --name registry \
+    --restart=always \
+    -p 4000:5000 \
+    -v registry:/var/lib/registry \
+    registry:2
+
+
 After starting the registry, it is necessary to instruct Docker that it will
 be communicating with an insecure registry. To enable insecure registry
 communication on CentOS, modify the ``/etc/sysconfig/docker`` file to contain
-the following where 192.168.1.100 is the IP address of the machine where the
-registry is currently running:
+the following :
 
 ::
 
     # CentOS
-    INSECURE_REGISTRY="--insecure-registry 192.168.1.100:5000"
+    INSECURE_REGISTRY="--insecure-registry 192.168.1.100:4000"
 
 For Ubuntu, check whether its using upstart or systemd.
 
@@ -43,7 +65,7 @@ Edit ``/etc/default/docker`` and add:
 ::
 
     # Ubuntu
-    DOCKER_OPTS="--insecure-registry 192.168.1.100:5000"
+    DOCKER_OPTS="--insecure-registry 192.168.1.100:4000"
 
 If Ubuntu is using systemd, additional settings needs to be configured.
 Copy docker's systemd unit file to ``/etc/systemd/system/`` directory:
@@ -125,6 +147,17 @@ Deploying Kolla
 First, check that the deployment targets are in a state where Kolla may deploy
 to them:
 
+Development
+-----------
+
+::
+
+   cd kolla-ansible
+   tools/kolla-ansible prechecks -i <path/to/multinode/inventory/file>
+
+Production
+----------
+
 ::
 
     kolla-ansible prechecks -i <path/to/multinode/inventory/file>
@@ -132,6 +165,17 @@ to them:
 For additional environment setup see the :ref:`deploying-kolla`.
 
 Run the deployment:
+
+Development
+-----------
+
+::
+
+   cd kolla-ansible
+   tools/kolla-ansible deploy -i <path/to/multinode/inventory/file>
+
+Production
+----------
 
 ::
 
