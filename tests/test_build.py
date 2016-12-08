@@ -78,7 +78,8 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
                        "bifrost-base",
                        "cloudkitty-base",
                        "freezer-base",
-                       "tacker"]
+                       "tacker",
+                       "ovsdpdk"]
 
     def setUp(self):
         super(BuildTestCentosBinary, self).setUp()
@@ -87,7 +88,8 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
 
 
 class BuildTestCentosSource(BuildTest, base.BaseTestCase):
-    excluded_images = ["mistral-base"]
+    excluded_images = ["mistral-base",
+                       "ovsdpdk"]
 
     def setUp(self):
         super(BuildTestCentosSource, self).setUp()
@@ -142,6 +144,7 @@ class BuildTestOracleLinuxBinary(BuildTest, base.BaseTestCase):
                        "bifrost-base",
                        "cloudkitty-base",
                        "freezer-base",
+                       "ovsdpdk",
                        "tacker"]
 
     def setUp(self):
@@ -151,7 +154,7 @@ class BuildTestOracleLinuxBinary(BuildTest, base.BaseTestCase):
 
 
 class BuildTestOracleLinuxSource(BuildTest, base.BaseTestCase):
-    excluded_images = []
+    excluded_images = ["ovsdpdk"]
 
     def setUp(self):
         super(BuildTestOracleLinuxSource, self).setUp()
