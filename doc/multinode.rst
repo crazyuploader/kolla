@@ -20,6 +20,13 @@ all container data is pushed for every image rather than taking advantage of
 Docker layering to optimize push operations. For more information reference
 `pokey registry <https://github.com/docker/docker/issues/14018>`__.
 
+Edit the ``/etc/kolla/globals.yml`` and add the following where 192.168.1.100
+is the IP address of the machine where the registry is currently running:
+
+::
+
+    docker_registry = 192.168.1.100:5000
+
 The Kolla community recommends using registry 2.3 or later. To deploy registry
 with version 2.3 or later, do the following:
 
@@ -110,8 +117,9 @@ what services will land on which hosts. Edit the inventory file in the kolla
 directory ``ansible/inventory/multinode``. If kolla was installed with pip,
 the inventory file can be found in ``/usr/share/kolla``.
 
-Add the ip addresses or hostnames to a group and the services associated with
-that group will land on that host:
+Add the IP addresses or hostnames to a group and the services associated with
+that group will land on that host. IP addresses or hostnames must be added to
+the groups control, network, compute, monitoring and storage:
 
 ::
 
@@ -121,7 +129,6 @@ that group will land on that host:
    # These hostname must be resolvable from your deployment host
    control01
    192.168.122.24
-
 
 For more advanced roles, the operator can edit which services will be
 associated in with each group. Keep in mind that some services have to be
@@ -140,6 +147,13 @@ grouped together and changing these around can break your deployment:
 
 Deploying Kolla
 ===============
+
+Edit the file /etc/kolla/globals.yml and specify an **unique**
+``keepalived_virtual_router_id`` as show below:
+
+::
+
+    keepalived_virtual_router_id: “21”
 
 First, check that the deployment targets are in a state where Kolla may deploy
 to them:
