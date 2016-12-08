@@ -23,9 +23,14 @@
 # due to a missing feature/bug in Docker it is not possible to use this script
 # at this time. Once Docker updates with this feature we will usre this again.
 
+import logging
 import nsenter
 import subprocess  # nosec
 import sys
+
+
+logging.basicConfig()
+LOG = logging.getLogger(__name__)
 
 
 def host_mnt_exec(cmd):
@@ -39,10 +44,10 @@ def host_mnt_exec(cmd):
             process_ = subprocess.Popen(cmd)  # nosec
 
     except Exception as e:
-        print(
+        LOG.exception(
             "An error has occurred with a component that Kolla manages."
             " Please file a bug")
-        print("Error: ", e)
+        LOG.exception("Error: ", e)
 
     return process_
 
