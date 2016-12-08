@@ -81,6 +81,7 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
         "tacker",
         "vmtp",
         "zun-base",
+        "ovsdpdk"
     ]
 
     def setUp(self):
@@ -93,6 +94,7 @@ class BuildTestCentosSource(BuildTest, base.BaseTestCase):
     excluded_images = [
         "kafka",
         "mistral-base",
+        "ovsdpdk"
     ]
 
     def setUp(self):
@@ -154,6 +156,7 @@ class BuildTestOracleLinuxBinary(BuildTest, base.BaseTestCase):
         "tacker",
         "vmtp",
         "zun-base",
+        "ovsdpdk"
     ]
 
     def setUp(self):
@@ -165,6 +168,7 @@ class BuildTestOracleLinuxBinary(BuildTest, base.BaseTestCase):
 class BuildTestOracleLinuxSource(BuildTest, base.BaseTestCase):
     excluded_images = [
         "kafka",
+        "ovsdpdk"
     ]
 
     def setUp(self):
