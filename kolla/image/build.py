@@ -400,8 +400,8 @@ class BuildTask(DockerTask):
                           'w') as tar:
             tar.add(plugins_path, arcname='plugins')
 
-        # Pull the latest image for the base distro only
-        pull = True if image.parent is None else False
+        # Pull the latest image for the base distro only 
+        pull = self.conf.pull if image.parent is None else False
 
         buildargs = self.update_buildargs()
         try:
