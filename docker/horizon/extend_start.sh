@@ -35,6 +35,20 @@ function config_dashboard {
     fi
 }
 
+function config_dashboard_solum {
+    ENABLE=$1
+    SRC=$2
+    DEST=$3
+    if [[ "${ENABLE}" == "yes" ]] && [[ ! -f "${DEST}" ]]; then
+        ln -s "${SRC}" "${DEST}"
+        FORCE_GENERATE="yes"
+    elif [[ "${ENABLE}" != "yes" ]] && [[ -f "${DEST}" ]]; then
+        # remove pyc pyo files too
+        rm -f "${DEST}" "${DEST}c" "${DEST}o"
+        FORCE_GENERATE="yes"
+    fi
+}
+
 function config_cloudkitty_dashboard {
     for file in ${SITE_PACKAGES}/cloudkittydashboard/enabled/_*[^__].py; do
         config_dashboard "${ENABLE_CLOUDKITTY}" \
@@ -99,6 +113,12 @@ function config_senlin_dashboard {
     config_dashboard "${ENABLE_SENLIN}" \
         "${SITE_PACKAGES}/senlin_dashboard/conf/senlin_policy.json" \
         "${SITE_PACKAGES}/openstack_dashboard/conf/senlin_policy.json"
+}
+
+function config_solum_dashboard {
+    config_dashboard_solum "${ENABLE_SOLUM}" \
+        "${SITE_PACKAGES}/solum_dashboard/_50_solum.py.example" \
+        "${SITE_PACKAGES}/openstack_dashboard/local/enabled/_50_solum.py"
 }
 
 function config_trove_dashboard {
