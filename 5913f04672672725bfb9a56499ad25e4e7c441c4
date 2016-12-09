@@ -22,6 +22,30 @@
       "revId": "5913f04672672725bfb9a56499ad25e4e7c441c4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_e73ab633",
+        "filename": "kolla/image/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1297
+      },
+      "writtenOn": "2016-12-09T16:21:15Z",
+      "side": 1,
+      "message": "I\u0027d rather not have a consuming program try to rip apart kolla log message format (which can vary depending on kolla logging configuration I would assume); easier to just search for the last line being output and consume it without doing extra processing. This is why IMHO not directing this to a file is going to be a PITA; consumers of this output are going to have to consume kolla build stdout, and then filter for the last line just to determine what was built, not super great (but I\u0027ll take what I can get).",
+      "parentUuid": "3a71b18c_c1892acc",
+      "range": {
+        "startLine": 1020,
+        "startChar": 8,
+        "endLine": 1020,
+        "endChar": 13
+      },
+      "revId": "5913f04672672725bfb9a56499ad25e4e7c441c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
