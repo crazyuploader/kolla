@@ -72,6 +72,41 @@
     },
     {
       "key": {
+        "uuid": "1a6eadb0_9d3a8735",
+        "filename": "specs/consistent-uid-gid.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-12-13T08:00:39Z",
+      "side": 1,
+      "message": "just to clarify, that is kolla-ansible\u0027s philosophy. All kolla-* projects in the future won\u0027t necessarily follow that. Kolla itself (container images) shouldn\u0027t ever need host modification to work.",
+      "parentUuid": "3a71b18c_839b2872",
+      "revId": "b8edcb22b035fe2a1520045abccc060702780b8c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_bd02e33c",
+        "filename": "specs/consistent-uid-gid.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-12-13T08:00:39Z",
+      "side": 1,
+      "message": "technically it checks to see if the ownership is correct first, then chowns if it isn\u0027t.\n\nI think that check needs to remain anyway. But I agree with not wanting to run the recursive chown at all.",
+      "revId": "b8edcb22b035fe2a1520045abccc060702780b8c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_e9fcfab9",
         "filename": "specs/consistent-uid-gid.rst",
         "patchSetId": 4
@@ -100,6 +135,24 @@
       "writtenOn": "2016-12-06T11:57:07Z",
       "side": 1,
       "message": "no need create the same user on container host. \n\nOS only knowes id of the user and group, not the name. So it works as expect if you do not create the same user on host OS.",
+      "revId": "b8edcb22b035fe2a1520045abccc060702780b8c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_1d1e77ba",
+        "filename": "specs/consistent-uid-gid.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-12-13T08:00:39Z",
+      "side": 1,
+      "message": "While creating the same user on the host is not a _requirement_ we should consider this when setting uid/gid and work with existing uid/gid mappings.\n\nKolla-ansible does not bind directories from the host, but kolla-* might. Reasonable defaults should be chosen.",
+      "parentUuid": "3a71b18c_c9281e36",
       "revId": "b8edcb22b035fe2a1520045abccc060702780b8c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -170,6 +223,24 @@
       "side": 1,
       "message": "OK. that\u0027s a case.\n\nbecause the end-user may use different uid between upgrade.\nSo if we implement customize uid, he will hit the same issue we are facing right now. \n\n\n\nwe \n\nwe have two choice: \n1. keep current permissions solution in config.json file.\n2. warning the end-user, you should not change the uid during upgrade. if u do , kolla do not guarantee it works.",
       "parentUuid": "3a71b18c_569bb065",
+      "revId": "b8edcb22b035fe2a1520045abccc060702780b8c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_fd77fbff",
+        "filename": "specs/consistent-uid-gid.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-12-13T08:00:39Z",
+      "side": 1,
+      "message": "end users should be able to change teh UID/GID mappings in my opinion. We can\u0027t define the environment kolla containers run in for the future.",
+      "parentUuid": "3a71b18c_a31024ad",
       "revId": "b8edcb22b035fe2a1520045abccc060702780b8c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -273,6 +344,23 @@
       "writtenOn": "2016-12-06T11:57:07Z",
       "side": 1,
       "message": "ocata-2 at least. :)\nocata-1 is done.",
+      "revId": "b8edcb22b035fe2a1520045abccc060702780b8c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_dd515f64",
+        "filename": "specs/consistent-uid-gid.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-12-13T08:00:39Z",
+      "side": 1,
+      "message": "documenting the UID/GID would be nice :)",
       "revId": "b8edcb22b035fe2a1520045abccc060702780b8c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
