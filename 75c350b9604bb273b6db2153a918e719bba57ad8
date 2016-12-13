@@ -105,6 +105,24 @@
       "revId": "75c350b9604bb273b6db2153a918e719bba57ad8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_57d8d053",
+        "filename": "specs/zero-downtime-upgrade.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-12-13T07:03:50Z",
+      "side": 1,
+      "message": "Without this piece for haproxy when you restart a container you are breaking connections.\n\nWhich services are you speaking of specially. Neutron has full online upgrades, as well as nova. We don\u0027t currently do them in Kolla, but they have native support for that.\n\nThe only services that I can think this would be useful for would be mariadb and rabbitmq, but buffering rabbitmq is a bad idea in general. Since you are purposing _delaying_ the connection to mariadb with buffering, i don\u0027t see how that is different than having a retry in the application itself which currently happens.\n\nMy point is what is being shown in the video can be solved by utilizing haproxy to drain and restart the servers in serial without this buffering layer. The only reason any connections fail at all is because we aren\u0027t coordinating with haproxy while doing the upgrade. This buffering is simply hiding that but holding all connections.",
+      "parentUuid": "1a6eadb0_3aaa63d5",
+      "revId": "75c350b9604bb273b6db2153a918e719bba57ad8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
