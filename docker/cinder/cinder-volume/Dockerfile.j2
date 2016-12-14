@@ -9,6 +9,7 @@ MAINTAINER {{ maintainer }}
 
     {% set cinder_volume_packages = [
             'nfs-utils',
+            'openvswitch',
             'scsi-target-utils'
     ] %}
 
@@ -21,6 +22,8 @@ RUN sed -i '1 i include /var/lib/cinder/volumes/*' /etc/tgt/tgtd.conf
 {% elif base_distro in ['ubuntu', 'debian'] %}
 
     {% set cinder_volume_packages = [
+            'nfs-common',
+            'openvswitch-switch',
             'tgt'
     ] %}
 
@@ -37,7 +40,8 @@ RUN sed -i '1 i include /var/lib/cinder/volumes/*' /etc/tgt/targets.conf
 
         {% set cinder_volume_packages = [
                 'cinder-volume',
-                'nfs-common'
+                'nfs-common',
+                'openvswitch-switch'
         ] %}
 
 {{ macros.install_packages(cinder_volume_packages | customizable("packages")) }}
