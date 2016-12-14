@@ -76,9 +76,19 @@ function config_manila_ui {
 }
 
 function config_mistral_dashboard {
-        config_dashboard "${ENABLE_MISTRAL}" \
-            "${SITE_PACKAGES}/mistral_dashboard/_50_mistral.py.example" \
-            "${SITE_PACKAGES}/openstack_dashboard/local/enabled/_50_mistral.py"
+    config_dashboard "${ENABLE_MISTRAL}" \
+        "${SITE_PACKAGES}/mistral_dashboard/_50_mistral.py.example" \
+        "${SITE_PACKAGES}/openstack_dashboard/local/enabled/_50_mistral.py"
+}
+
+function config_murano_dashboard {
+    config_dashboard "${ENABLE_MURANO}" \
+        "${SITE_PACKAGES}/muranodashboard/local/local_settings.d/_50_murano.py" \
+        "${SITE_PACKAGES}/openstack_dashboard/local/local_settings.d/_50_murano.py"
+
+    config_dashboard "${ENABLE_MURANO}" \
+        "${SITE_PACKAGES}/muranodashboard/conf/murano_policy.json" \
+        "${SITE_PACKAGES}/openstack_dashboard/conf/murano_policy.json"
 }
 
 function config_neutron_lbaas {
@@ -157,6 +167,7 @@ config_ironic_dashboard
 config_magnum_dashboard
 config_manila_ui
 config_mistral_dashboard
+config_murano_dashboard
 config_neutron_lbaas
 config_sahara_dashboard
 config_searchlight_ui
