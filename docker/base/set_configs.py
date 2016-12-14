@@ -298,7 +298,7 @@ def execute_config_check():
             if optional:
                 LOG.info('Dest file does not exist, but is optional: %s',
                          dest)
-                return
+                continue
             else:
                 raise RequiredFileNotFound(
                     'Dest file does not exist and is: %s' % dest)
