@@ -304,7 +304,8 @@ def execute_config_check():
                     'Dest file does not exist and is: %s' % dest)
         # check content
         with open(source) as fp1, open(dest) as fp2:
-            if fp1.read() != fp2.read():
+            file_content_compare = fp1.read() != fp2.read()
+            if file_content_compare:
                 raise ContentDifferent(
                     'The content of source file(%s) and'
                     ' dest file(%s) are not equal.' % (source, dest))
