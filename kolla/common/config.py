@@ -230,6 +230,10 @@ SOURCES = {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/mistral-dashboard/'
                      'mistral-dashboard-master.tar.gz')},
+    'horizon-plugin-murano-ui': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/murano-dashboard/'
+                     'murano-dashboard-master.tar.gz')},
     'horizon-plugin-neutron-lbaas-dashboard': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/neutron-lbaas-dashboard/'
