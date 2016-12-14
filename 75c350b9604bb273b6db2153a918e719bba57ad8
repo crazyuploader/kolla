@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1a6eadb0_80ae6583",
+        "filename": "specs/zero-downtime-upgrade.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2016-12-14T08:57:00Z",
+      "side": 1,
+      "message": "/ultilizes/utilizes",
+      "range": {
+        "startLine": 15,
+        "startChar": 55,
+        "endLine": 15,
+        "endChar": 64
+      },
+      "revId": "75c350b9604bb273b6db2153a918e719bba57ad8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_cf3da28f",
         "filename": "specs/zero-downtime-upgrade.rst",
         "patchSetId": 3
@@ -138,6 +161,24 @@
       "side": 1,
       "message": "Sam, we have tested the online upgrades features in Neutron, Nova, KeyStone. Neutron meet some downtimes when do online schema migrating as you can see in the first part of video. Nova and KeyStone did well with online upgrade. \n\nThese above tests are normally for individual projects. In the whole system the total downtime is bigger. While you serially do online upgrade for each components, the requests sometimes can\u0027t reach the upgrading services.\n\nYour point on using HAProxy is great idea, but HAProxy can not support for some projects that currently do not support online upgrade for DB or RPC versioning like Glance, Neutron, Heat. That\u0027s why we come with this approach.",
       "parentUuid": "1a6eadb0_57d8d053",
+      "revId": "75c350b9604bb273b6db2153a918e719bba57ad8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_db020c09",
+        "filename": "specs/zero-downtime-upgrade.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2016-12-14T08:57:00Z",
+      "side": 1,
+      "message": "As Sam Yaple said before, buffering in HAproxy can be avoided using admin socket in HAproxy, you can put a node in maintenance mode while waiting to end all requests to that node. This will avoid downtime on the API layer when the orchestration is properly done.\n\nFor the worker services, downtime cannot be avoided unless the service itself support zero-downtime upgrade as nova, keystone, neutron.",
+      "parentUuid": "1a6eadb0_dac16582",
       "revId": "75c350b9604bb273b6db2153a918e719bba57ad8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
