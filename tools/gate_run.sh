@@ -1,4 +1,60 @@
 #!/bin/bash
 
+set -o errexit
+set -o xtrace
+
+function collect_logs {
+    set +o errexit
+    mkdir -p logs
+
+    # No matter what, archive logs and config files
+    if which journalctl ; then
+        # the journal gives us syslog() and kernel output, so is like
+        # a concatenation of the above.
+        sudo journalctl --no-pager | sudo tee logs/syslog.txt > /dev/null
+        sudo journalctl --no-pager -u docker.service | sudo tee logs/docker.log > /dev/null
+    else
+        # assume rsyslog
+        sudo cp /var/log/syslog logs/syslog.txt
+        sudo cp /var/log/kern.log logs/kern_log.txt
+        sudo cp /var/log/upstart/docker.log logs/docker.log
+    fi
+
+    if [[ -d /var/lib/docker/volumes/kolla_logs/_data ]]; then
+        sudo cp -r /var/lib/docker/volumes/kolla_logs/_data logs/kolla_logs
+    fi
+
+    # sudo config
+    sudo cp -r /etc/sudoers.d logs/
+    sudo cp /etc/sudoers logs/sudoers.txt
+
+    df -h | sudo tee  logs/df.txt > /dev/null
+
+    if [ `command -v dpkg` ]; then
+        dpkg -l | sudo tee logs/dpkg-l.txt > /dev/null
+    fi
+    if [ `command -v rpm` ]; then
+        rpm -qa | sudo tee logs/rpm-qa.txt > /dev/null
+    fi
+
+    # final memory usage and process list
+    ps -eo user,pid,ppid,lwp,%cpu,%mem,size,rss,cmd > logs/ps.txt
+
+
+    sudo cp -r /etc/kolla logs/kolla_configs
+
+    # fix the permissions for logs folder
+    sudo chmod -R 777 logs
+
+    # Compress all text logs
+    sudo find logs -iname '*.txt' -execdir gzip -9 {} \+
+    sudo find logs -iname '*.dat' -execdir gzip -9 {} \+
+    sudo find logs -iname '*.conf' -execdir gzip -9 {} \+
+
+    set -o errexit
+}
+
+trap collect_logs EXIT
+
 tools/setup_gate.sh
 tox -e $ACTION-$BASE_DISTRO-$INSTALL_TYPE
