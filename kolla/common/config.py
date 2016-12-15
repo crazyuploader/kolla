@@ -50,7 +50,7 @@ _PROFILE_OPTS = [
                          'karbor', 'kuryr', 'magnum', 'manila', 'mistral',
                          'monasca', 'murano', 'octavia', 'panko', 'rally',
                          'sahara', 'searchlight', 'senlin', 'solum', 'tacker',
-                         'telegraf', 'trove', 'zaqar', 'zookeeper'],
+                         'telegraf', 'trove', 'zaqar', 'zookeeper', 'zun'],
                 help='Aux Images'),
     cfg.ListOpt('default',
                 default=['chrony', 'cron', 'kolla-toolbox', 'glance',
@@ -417,7 +417,11 @@ SOURCES = {
     'zaqar': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/zaqar/'
-                     'zaqar-master.tar.gz')}
+                     'zaqar-master.tar.gz')},
+    'zun-base': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/zun/'
+                     'zun-master.tar.gz')}
 }
 
 
