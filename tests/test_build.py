@@ -65,7 +65,8 @@ class BuildTest(object):
 
 
 class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
-    excluded_images = ["karbor-base",
+    excluded_images = ["zun-base",
+                       "karbor-base",
                        "kuryr-base",
                        "neutron-sfc-agent",
                        "searchlight-base",
@@ -101,7 +102,8 @@ class BuildTestCentosSource(BuildTest, base.BaseTestCase):
 
 
 class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
-    excluded_images = ["karbor-base",
+    excluded_images = ["zun-base",
+                       "karbor-base",
                        "kuryr-base",
                        "octavia-base",
                        "neutron-sfc-agent",
@@ -134,7 +136,8 @@ class BuildTestUbuntuSource(BuildTest, base.BaseTestCase):
 
 
 class BuildTestOracleLinuxBinary(BuildTest, base.BaseTestCase):
-    excluded_images = ["karbor-base",
+    excluded_images = ["zun-base",
+                       "karbor-base",
                        "kuryr-base",
                        "neutron-sfc-agent",
                        "searchlight-base",
