@@ -73,58 +73,51 @@ Please modify accordingly if your setup is different.
 
 ::
 
-  export KOLLA_INTERNAL_ADDRESS=1.2.3.4
-  export KOLLA_BASE_DISTRO=centos
-  export KOLLA_INSTALL_TYPE=binary
+  KOLLA_INTERNAL_ADDRESS=1.2.3.4
+  KOLLA_BASE_DISTRO=centos
+  KOLLA_INSTALL_TYPE=binary
+
+  OBJECT_ADDRESS=${KOLLA_INTERNAL_ADDRESS}:6000
+  ACCOUNT_ADDRESS=${KOLLA_INTERNAL_ADDRESS}:6001
+  CONTAINER_ADDRESS=${KOLLA_INTERNAL_ADDRESS}:6002
 
   # Object ring
   docker run \
     -v /etc/kolla/config/swift/:/etc/kolla/config/swift/ \
     kolla/${KOLLA_BASE_DISTRO}-${KOLLA_INSTALL_TYPE}-swift-base \
-    swift-ring-builder /etc/kolla/config/swift/object.builder create 10 3 1
-
-  for i in {0..2}; do
-    docker run \
-      -v /etc/kolla/config/swift/:/etc/kolla/config/swift/ \
-      kolla/${KOLLA_BASE_DISTRO}-${KOLLA_INSTALL_TYPE}-swift-base swift-ring-builder \
-      /etc/kolla/config/swift/object.builder add r1z1-${KOLLA_INTERNAL_ADDRESS}:6000/d${i} 1;
-  done
+    kolla_build_swift_ring -f /etc/kolla/config/swift/object.builder \
+    --part-power 10 --num-replicas 3 --min-part-hours 1 \
+    --hosts ${OBJECT_ADDRESS},${OBJECT_ADDRESS},${OBJECT_ADDRESS}\
+    --weights 1,1,1 \
+    --devices d0,d1,d2 \
+    --zones   1,1,1
 
   # Account ring
   docker run \
     -v /etc/kolla/config/swift/:/etc/kolla/config/swift/ \
     kolla/${KOLLA_BASE_DISTRO}-${KOLLA_INSTALL_TYPE}-swift-base \
-    swift-ring-builder /etc/kolla/config/swift/account.builder create 10 3 1
-
-  for i in {0..2}; do
-    docker run \
-      -v /etc/kolla/config/swift/:/etc/kolla/config/swift/ \
-      kolla/${KOLLA_BASE_DISTRO}-${KOLLA_INSTALL_TYPE}-swift-base swift-ring-builder \
-      /etc/kolla/config/swift/account.builder add r1z1-${KOLLA_INTERNAL_ADDRESS}:6001/d${i} 1;
-  done
+    kolla_build_swift_ring -f /etc/kolla/config/swift/account.builder \
+    --part-power 10 --num-replicas 3 --min-part-hours 1 \
+    --hosts ${ACCOUNT_ADDRESS},${ACCOUNT_ADDRESS},${ACCOUNT_ADDRESS} \
+    --weights 1,1,1 \
+    --devices d0,d1,d2 \
+    --zones   1,1,1
 
   # Container ring
   docker run \
     -v /etc/kolla/config/swift/:/etc/kolla/config/swift/ \
     kolla/${KOLLA_BASE_DISTRO}-${KOLLA_INSTALL_TYPE}-swift-base \
-    swift-ring-builder /etc/kolla/config/swift/container.builder create 10 3 1
+    kolla_build_swift_ring -f /etc/kolla/config/swift/container.builder \
+    --part-power 10 --num-replicas 3 --min-part-hours 1 \
+    --hosts ${CONTAINER_ADDRESS},${CONTAINER_ADDRESS},${CONTAINER_ADDRESS} \
+    --weights 1,1,1 \
+    --devices d0,d1,d2 \
+    --zones   1,1,1
 
-  for i in {0..2}; do
-    docker run \
-      -v /etc/kolla/config/swift/:/etc/kolla/config/swift/ \
-      kolla/${KOLLA_BASE_DISTRO}-${KOLLA_INSTALL_TYPE}-swift-base swift-ring-builder \
-      /etc/kolla/config/swift/container.builder add r1z1-${KOLLA_INTERNAL_ADDRESS}:6002/d${i} 1;
-  done
+Similar commands can be used for **multinode**, you will need to modify the
+parameters of kolla_build_swift_ring command ( **hosts**, **devices**,
+**weights** and **zones** ).
 
-  for ring in object account container; do
-    docker run \
-      -v /etc/kolla/config/swift/:/etc/kolla/config/swift/ \
-      kolla/${KOLLA_BASE_DISTRO}-${KOLLA_INSTALL_TYPE}-swift-base swift-ring-builder \
-      /etc/kolla/config/swift/${ring}.builder rebalance;
-  done
-
-Similar commands can be used for **multinode**, you will just need to run the
-**add** step for each IP in the cluster.
 
 For more info, see
 http://docs.openstack.org/kilo/install-guide/install/apt/content/swift-initial-rings.html
