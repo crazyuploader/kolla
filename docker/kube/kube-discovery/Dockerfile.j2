@@ -1,0 +1,9 @@
+FROM {{ namespace }}/{{ image_prefix }}kube-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+ENV KUBERNETES_COMPONENT=kube-discovery
+
+# To mach upstream we load the binary to /usr/local/bin
+RUN true \
+    && curl -L ${KUBERNETES_DOWNLOAD_ROOT}/${KUBERNETES_COMPONENT} > /usr/local/bin/${KUBERNETES_COMPONENT} \
+    && chmod +x /usr/local/bin/${KUBERNETES_COMPONENT}
