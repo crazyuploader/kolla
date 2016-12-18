@@ -1,6 +1,12 @@
 FROM {{ base_image }}:{{ base_distro_tag }}
 MAINTAINER {{ maintainer }}
 
+RUN groupadd --gid 400 kolla \
+{%- for user in users | sort() %}
+    && groupadd --gid {{ user.gid }} {{ user.username }} \
+    && useradd --groups kolla --uid {{ user.uid }} --gid {{ user.gid }} {{ user.username }}{% if not loop.last %} \{% endif %}
+{%- endfor %}
+
 LABEL kolla_version="{{ kolla_version }}"
 
 {% import "macros.j2" as macros with context %}
@@ -269,7 +275,6 @@ COPY curlrc /root/.curlrc
 RUN touch /usr/local/bin/kolla_extend_start \
     && chmod 755 /usr/local/bin/kolla_start /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_set_configs \
     && chmod 440 /etc/sudoers \
-    && groupadd kolla \
     && mkdir -p /var/log/kolla \
     && chown :kolla /var/log/kolla \
     && chmod 2775 /var/log/kolla \
