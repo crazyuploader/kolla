@@ -39,7 +39,6 @@ MAINTAINER {{ maintainer }}
 
 ADD manila-base-archive /manila-base-source
 RUN ln -s manila-base-source/* manila \
-    && useradd --user-group manila \
     && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /manila \
     && mkdir -p /etc/manila /var/lib/manila /var/cache/manila /home/manila \
     && cp -r /manila/etc/manila/* /etc/manila/ \
@@ -56,8 +55,6 @@ COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
 RUN touch /usr/local/bin/kolla_manila_extend_start \
     && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_manila_extend_start
-
-RUN usermod -a -G kolla manila
 
 {% block manila_base_footer %}{% endblock %}
 {% block footer %}{% endblock %}

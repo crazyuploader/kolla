@@ -49,7 +49,6 @@ RUN truncate -s 0 /etc/apache2/ports.conf
 ADD panko-base-archive /panko-base-source
 
 RUN ln -s panko-base-source/* panko \
-    && useradd --user-group panko \
     && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /panko \
     && mkdir -p /etc/panko /home/panko  \
     && cp -r /panko/etc/panko/* /etc/panko/ \
@@ -59,8 +58,7 @@ RUN ln -s panko-base-source/* panko \
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
-RUN usermod -a -G kolla panko \
-    && mkdir -p /var/lib/panko \
+RUN mkdir -p /var/lib/panko \
     && chown -R panko: /var/lib/panko \
     && touch /usr/local/bin/kolla_panko_extend_start \
     && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_panko_extend_start
