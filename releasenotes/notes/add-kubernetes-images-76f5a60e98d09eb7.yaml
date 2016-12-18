@@ -1,0 +1,12 @@
+---
+prelude: |
+    Kolla-Kubernetes by default uses Ceph for statefull storage, and with
+    Kubernetes 1.5 suport was added for Ceph dynamic volume provisioning as
+    requsted by claims made against the API server. However the images supplied
+    by Google do not include the RBD binary that is required to support this
+    feature.
+features:
+  - Add Kubernetes control pane images with Ceph RBD support.
+issues: |
+    These images will need to be retagged by end users to use with standard
+    Kubernetes deployment tooling such as kubeadm.
