@@ -425,6 +425,20 @@ SOURCES = {
 }
 
 
+USERS = {
+    'nova-user': {
+        'uid': 401,
+        'gid': 401,
+        'username': 'nova',
+    },
+    'glance-user': {
+        'uid': 402,
+        'gid': 402,
+        'username': 'glance',
+    },
+}
+
+
 def get_source_opts(type_=None, location=None, reference=None):
     return [cfg.StrOpt('type', choices=['local', 'git', 'url'],
                        default=type_,
@@ -434,6 +448,23 @@ def get_source_opts(type_=None, location=None, reference=None):
             cfg.StrOpt('reference', default=reference,
                        help=('Git reference to pull, commit sha, tag '
                              'or branch name'))]
+
+
+def get_user_opts(uid=None, gid=None, username=None):
+    return [cfg.StrOpt('uid', default=uid,
+                       help='The user id'),
+            cfg.StrOpt('gid', default=gid,
+                       help='The group id'),
+            cfg.StrOpt('username', default=username,
+                       help='The user name')]
+
+
+def gen_all_user_opts():
+    for name, params in USERS.items():
+        uid = params['uid']
+        gid = params['gid']
+        username = params['username']
+        yield name, get_user_opts(uid, gid, username)
 
 
 def gen_all_source_opts():
@@ -449,6 +480,7 @@ def list_opts():
                             (None, _BASE_OPTS),
                             ('profiles', _PROFILE_OPTS)],
                            gen_all_source_opts(),
+                           gen_all_user_opts(),
                            )
 
 
@@ -458,6 +490,8 @@ def parse(conf, args, usage=None, prog=None,
     conf.register_opts(_BASE_OPTS)
     conf.register_opts(_PROFILE_OPTS, group='profiles')
     for name, opts in gen_all_source_opts():
+        conf.register_opts(opts, name)
+    for name, opts in gen_all_user_opts():
         conf.register_opts(opts, name)
 
     conf(args=args,
