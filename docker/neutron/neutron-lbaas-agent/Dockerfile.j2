@@ -5,6 +5,14 @@ MAINTAINER {{ maintainer }}
 
 {% import "macros.j2" as macros with context %}
 
+{% if base_distro in ['ubuntu', 'debian'] %}
+{# NOTE(SamYaple): The postinst script breaks if the user 'haproxy' already exists #}
+RUN apt-get -y install --no-install-recommends haproxy \
+    || sed -i '/^adduser/,+1 d' /var/lib/dpkg/info/haproxy.postinst \
+    && apt-get install -f \
+    && apt-get clean
+{% endif %}
+
 {% set neutron_lbaas_agent_packages = [
     'haproxy',
     'net-tools'
