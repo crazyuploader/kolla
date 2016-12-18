@@ -425,6 +425,304 @@ SOURCES = {
 }
 
 
+USERS = {
+    'ansible-user': {
+        'uid': 401,
+        'gid': 401,
+        'username': 'ansible',
+    },
+    'aodh-user': {
+        'uid': 402,
+        'gid': 402,
+        'username': 'aodh',
+    },
+    'barbican-user': {
+        'uid': 403,
+        'gid': 403,
+        'username': 'barbican',
+    },
+    'bifrost-user': {
+        'uid': 404,
+        'gid': 404,
+        'username': 'bifrost',
+    },
+    'ceilometer-user': {
+        'uid': 405,
+        'gid': 405,
+        'username': 'ceilometer',
+    },
+    'chrony-user': {
+        'uid': 406,
+        'gid': 406,
+        'username': 'chrony',
+    },
+    'cinder-user': {
+        'uid': 407,
+        'gid': 407,
+        'username': 'cinder',
+    },
+    'cloudkitty-user': {
+        'uid': 408,
+        'gid': 408,
+        'username': 'cloudkitty',
+    },
+    'collectd-user': {
+        'uid': 409,
+        'gid': 409,
+        'username': 'collectd',
+    },
+    'congress-user': {
+        'uid': 410,
+        'gid': 410,
+        'username': 'congress',
+    },
+    'designate-user': {
+        'uid': 411,
+        'gid': 411,
+        'username': 'designate',
+    },
+    'elasticsearch-user': {
+        'uid': 412,
+        'gid': 412,
+        'username': 'elasticsearch',
+        'homedir': '/usr/share/elasticsearch',
+        'shell': '/bin/bash',
+    },
+    'etcd-user': {
+        'uid': 413,
+        'gid': 413,
+        'username': 'etcd',
+    },
+    'freezer-user': {
+        'uid': 414,
+        'gid': 414,
+        'username': 'freezer',
+    },
+    'glance-user': {
+        'uid': 415,
+        'gid': 415,
+        'username': 'glance',
+    },
+    'gnocchi-user': {
+        'uid': 416,
+        'gid': 416,
+        'username': 'gnocchi',
+    },
+    'grafana-user': {
+        'uid': 417,
+        'gid': 417,
+        'username': 'grafana',
+    },
+    'heat-user': {
+        'uid': 418,
+        'gid': 418,
+        'username': 'heat',
+    },
+    'heka-user': {
+        'uid': 419,
+        'gid': 419,
+        'username': 'heka',
+    },
+    'horizon-user': {
+        'uid': 420,
+        'gid': 420,
+        'username': 'horizon',
+    },
+    'influxdb-user': {
+        'uid': 421,
+        'gid': 421,
+        'username': 'influxdb',
+    },
+    'ironic-user': {
+        'uid': 422,
+        'gid': 422,
+        'username': 'ironic',
+    },
+    'kafka-user': {
+        'uid': 423,
+        'gid': 423,
+        'username': 'kafka',
+        'homedir': '/kafka',
+    },
+    'karbor-user': {
+        'uid': 424,
+        'gid': 424,
+        'username': 'karbor',
+    },
+    'keystone-user': {
+        'uid': 425,
+        'gid': 425,
+        'username': 'keystone',
+    },
+    'kibana-user': {
+        'uid': 426,
+        'gid': 426,
+        'username': 'kibana',
+    },
+    'qemu-user': {
+        'uid': 427,
+        'gid': 427,
+        'username': 'qemu',
+    },
+    'magnum-user': {
+        'uid': 428,
+        'gid': 428,
+        'username': 'magnum',
+    },
+    'manila-user': {
+        'uid': 429,
+        'gid': 429,
+        'username': 'manila',
+    },
+    'mistral-user': {
+        'uid': 430,
+        'gid': 430,
+        'username': 'mistral',
+    },
+    'monasca-user': {
+        'uid': 431,
+        'gid': 431,
+        'username': 'monasca',
+    },
+    'mongodb-user': {
+        'uid': 432,
+        'gid': 432,
+        'username': 'mongodb',
+    },
+    'murano-user': {
+        'uid': 433,
+        'gid': 433,
+        'username': 'murano',
+    },
+    'mysql-user': {
+        'uid': 434,
+        'gid': 434,
+        'username': 'mysql',
+    },
+    'neutron-user': {
+        'uid': 435,
+        'gid': 435,
+        'username': 'neutron',
+    },
+    'nova-user': {
+        'uid': 436,
+        'gid': 436,
+        'username': 'nova',
+        'groups': 'kolla,qemu,libvirtd,libvirt',
+    },
+    'octavia-user': {
+        'uid': 437,
+        'gid': 437,
+        'username': 'octavia',
+    },
+    'panko-user': {
+        'uid': 438,
+        'gid': 438,
+        'username': 'panko',
+    },
+    'rabbitmq-user': {
+        'uid': 439,
+        'gid': 439,
+        'username': 'rabbitmq',
+    },
+    'rally-user': {
+        'uid': 440,
+        'gid': 440,
+        'username': 'rally',
+    },
+    'sahara-user': {
+        'uid': 441,
+        'gid': 441,
+        'username': 'sahara',
+    },
+    'searchlight-user': {
+        'uid': 442,
+        'gid': 442,
+        'username': 'searchlight',
+    },
+    'senlin-user': {
+        'uid': 443,
+        'gid': 443,
+        'username': 'senlin',
+    },
+    'solum-user': {
+        'uid': 444,
+        'gid': 444,
+        'username': 'solum',
+    },
+    'swift-user': {
+        'uid': 445,
+        'gid': 445,
+        'username': 'swift',
+    },
+    'tacker-user': {
+        'uid': 446,
+        'gid': 446,
+        'username': 'tacker',
+    },
+    'td-agent-user': {
+        'uid': 447,
+        'gid': 447,
+        'username': 'td-agent',
+    },
+    'telegraf-user': {
+        'uid': 448,
+        'gid': 448,
+        'username': 'telegraf',
+    },
+    'trove-user': {
+        'uid': 449,
+        'gid': 449,
+        'username': 'trove',
+    },
+    'vmtp-user': {
+        'uid': 450,
+        'gid': 450,
+        'username': 'vmtp',
+    },
+    'watcher-user': {
+        'uid': 451,
+        'gid': 451,
+        'username': 'watcher',
+    },
+    'zaqar-user': {
+        'uid': 452,
+        'gid': 452,
+        'username': 'zaqar',
+    },
+    'zookeeper-user': {
+        'uid': 453,
+        'gid': 453,
+        'username': 'zookeeper',
+    },
+    'haproxy-user': {
+        'uid': 454,
+        'gid': 454,
+        'username': 'haproxy',
+    },
+    'ceph-user': {
+        'uid': 455,
+        'gid': 455,
+        'username': 'ceph',
+    },
+    'libvirtd-user': {
+        'uid': 456,
+        'gid': 456,
+        'username': 'libvirtd',
+    },
+    'memcached-user': {
+        'uid': 457,
+        'gid': 457,
+        'username': 'memcached',
+    },
+    'libvirt-user': {
+        'uid': 458,
+        'gid': 458,
+        'username': 'libvirt',
+    },
+}
+
+
 def get_source_opts(type_=None, location=None, reference=None):
     return [cfg.StrOpt('type', choices=['local', 'git', 'url'],
                        default=type_,
@@ -434,6 +732,29 @@ def get_source_opts(type_=None, location=None, reference=None):
             cfg.StrOpt('reference', default=reference,
                        help=('Git reference to pull, commit sha, tag '
                              'or branch name'))]
+
+
+def get_user_opts(uid, gid, username, shell, homedir, groups):
+    return [
+        cfg.StrOpt('uid', default=uid, help='The user id'),
+        cfg.StrOpt('gid', default=gid, help='The group id'),
+        cfg.StrOpt('username', default=username, help='The user name'),
+        cfg.StrOpt('shell', default=shell, help='The user shell'),
+        cfg.StrOpt('homedir', default=homedir, help='The user home directory'),
+        cfg.StrOpt('groups', default=groups,
+                   help='A comma seperated list of groups the user is in'),
+    ]
+
+
+def gen_all_user_opts():
+    for name, params in USERS.items():
+        uid = params['uid']
+        gid = params['gid']
+        username = params['username']
+        shell = params.get('shell')
+        homedir = params.get('homedir', '/var/lib/{}'.format(username))
+        groups = params.get('groups', 'kolla')
+        yield name, get_user_opts(uid, gid, username, shell, homedir, groups)
 
 
 def gen_all_source_opts():
@@ -449,6 +770,7 @@ def list_opts():
                             (None, _BASE_OPTS),
                             ('profiles', _PROFILE_OPTS)],
                            gen_all_source_opts(),
+                           gen_all_user_opts(),
                            )
 
 
@@ -458,6 +780,8 @@ def parse(conf, args, usage=None, prog=None,
     conf.register_opts(_BASE_OPTS)
     conf.register_opts(_PROFILE_OPTS, group='profiles')
     for name, opts in gen_all_source_opts():
+        conf.register_opts(opts, name)
+    for name, opts in gen_all_user_opts():
         conf.register_opts(opts, name)
 
     conf(args=args,
