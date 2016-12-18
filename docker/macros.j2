@@ -17,3 +17,21 @@
 {% macro install_pip(packages) %}
 RUN /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt {% for package in packages %}{{ package }} {% endfor %}
 {% endmacro %}
+
+
+{% macro configure_user(name, groups=None, shell=None, homedir=None) %}
+{% set user=users[name] %}
+RUN usermod --append --groups kolla {{ name }} \
+    {%- if not groups %}
+    && usermod --append --groups {{ groups }} {{ name }} \
+    {%- endif %}
+    {%- if shell %}
+    && chsh --shell {{ shell }} {{ name }} \
+    {%- endif %}
+    {%- if not homedir %}
+    {% set homedir='/var/lib/' + name %}
+    {%- endif %}
+    && usermod --home {{ homedir }} {{ name }} \
+    && mkdir -p {{ homedir }} \
+    && chown {{ user.uid }}:{{ user.gid }} {{ homedir }}
+{% endmacro %}
