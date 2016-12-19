@@ -99,7 +99,7 @@ repository named ``mykollarepo``::
 To push images to a :ref:`local registry<deploy_a_registry>`, use
 ``--registry`` flag::
 
-    kolla-build --registry 172.22.2.81:5000 --push
+    kolla-build --registry 172.22.2.81:4000 --push
 
 The build configuration can be customized using a config file, the default
 location being one of ``/etc/kolla/kolla-build.conf`` or
@@ -356,7 +356,7 @@ Kolla-ansible with Local Registry
 ---------------------------------
 
 To make kolla-ansible pull images from a local registry, set
-``"docker_registry"`` to ``"172.22.2.81:5000"`` in
+``"docker_registry"`` to ``"172.22.2.81:4000"`` in
 ``"/etc/kolla/globals.yml"``. Make sure Docker is allowed to pull images from
 insecure registry. See
 :ref:`Docker Insecure Registry Config <deploy_a_registry>`.
