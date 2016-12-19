@@ -110,6 +110,7 @@ class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
         "cloudkitty-base",
         "congress-base",
         "freezer-base",
+        "kafka",
         "karbor-base",
         "kuryr-base",
         "monasca-base",
