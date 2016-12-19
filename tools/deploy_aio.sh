@@ -20,6 +20,11 @@ function copy_logs {
     fi
 
     chmod -R 777 /tmp/logs/kolla/
+    if which yum; then
+        yum -y install libvirt-client
+        virsh list
+        virsh capabilities
+    fi
 }
 
 function sanity_check {
@@ -75,6 +80,7 @@ EOF
     cat << EOF > /etc/kolla/config/nova/nova-compute.conf
 [libvirt]
 virt_type=qemu
+cpu_model=none
 EOF
 
     cat << EOF > /etc/kolla/config/nova.conf
