@@ -254,6 +254,10 @@ SOURCES = {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/solum-dashboard/'
                      'solum-dashboard-master.tar.gz')},
+    'horizon-plugin-tacker-dashboard': {
+        'type': 'url',
+        'location': ('http://tarballs.openstack.org/tacker-horizon/'
+                     'tacker-horizon-0.5.0.tar.gz')},
     'horizon-plugin-trove-dashboard': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/trove-dashboard/'
