@@ -75,6 +75,7 @@ EOF
     cat << EOF > /etc/kolla/config/nova/nova-compute.conf
 [libvirt]
 virt_type=qemu
+cpu_model=none
 EOF
 
     cat << EOF > /etc/kolla/config/nova.conf
