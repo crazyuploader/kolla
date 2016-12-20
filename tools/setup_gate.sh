@@ -57,6 +57,11 @@ EOF
 deb http://nyc2.mirrors.digitalocean.com/mariadb/repo/10.0/ubuntu xenial main
 deb http://packages.elastic.co/elasticsearch/2.x/debian stable main
 deb http://packages.elastic.co/kibana/4.6/debian stable main
+deb http://packages.elastic.co/elasticsearch/2.x/debian stable main
+deb http://packages.elastic.co/kibana/4.6/debian stable main
+deb http://apt.dockerproject.org/repo ubuntu-xenial main
+deb https://repos.influxdata.com/ubuntu xenial stable
+deb https://packagecloud.io/grafana/stable/ubuntu/ xenial main
 EOF
     fi
 }
