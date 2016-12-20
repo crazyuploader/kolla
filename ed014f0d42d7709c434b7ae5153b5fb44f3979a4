@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a6eadb0_688f6623",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 11
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-12-20T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a6eadb0_54bfa6fa",
+      "revId": "ed014f0d42d7709c434b7ae5153b5fb44f3979a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a6eadb0_74ed82ee",
         "filename": "docker/base/Dockerfile.j2",
         "patchSetId": 11
@@ -30,6 +48,30 @@
       "writtenOn": "2016-12-20T15:36:08Z",
       "side": 1,
       "message": "What\u0027s this for?",
+      "range": {
+        "startLine": 6,
+        "startChar": 30,
+        "endLine": 6,
+        "endChar": 38
+      },
+      "revId": "ed014f0d42d7709c434b7ae5153b5fb44f3979a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_0878b22a",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 11
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-12-20T15:50:35Z",
+      "side": 1,
+      "message": "just to ensure they are created in the same order each time this is run. Otherwise dockercache can break because dicts have no guaranteed order",
+      "parentUuid": "1a6eadb0_74ed82ee",
       "range": {
         "startLine": 6,
         "startChar": 30,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "1a6eadb0_6804c67d",
+        "filename": "docker/bifrost/bifrost-base/Dockerfile.j2",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-12-20T15:50:35Z",
+      "side": 1,
+      "message": "Because this patchset was breaking bifrost because we created the mysql user in the base.\n\nThat was when I was creating the userhome too. So this can now be removed as I no longer create the user homedir in the base image",
+      "parentUuid": "1a6eadb0_144c4e41",
+      "revId": "ed014f0d42d7709c434b7ae5153b5fb44f3979a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a6eadb0_147d2e1c",
         "filename": "docker/macros.j2",
         "patchSetId": 11
@@ -70,6 +130,30 @@
       "writtenOn": "2016-12-20T15:36:08Z",
       "side": 1,
       "message": "configure_user might be easier to understand as discussed",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "ed014f0d42d7709c434b7ae5153b5fb44f3979a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_882e82f8",
+        "filename": "docker/macros.j2",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-12-20T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a6eadb0_147d2e1c",
       "range": {
         "startLine": 22,
         "startChar": 9,
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "1a6eadb0_e86d3633",
+        "filename": "kolla/common/config.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-12-20T15:50:35Z",
+      "side": 1,
+      "message": "originally it was 400-500, but conflicts were discvoered. So I moved to an arbitrary 42400 (nothing on the internets showed these uids in use).\n\n42400 is kolla group\n42401+ is usable",
+      "parentUuid": "1a6eadb0_54f3269e",
+      "range": {
+        "startLine": 428,
+        "startChar": 2,
+        "endLine": 428,
+        "endChar": 6
+      },
+      "revId": "ed014f0d42d7709c434b7ae5153b5fb44f3979a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a6eadb0_b47c7aec",
         "filename": "kolla/image/build.py",
         "patchSetId": 11
@@ -116,6 +224,30 @@
       "writtenOn": "2016-12-20T15:36:08Z",
       "side": 1,
       "message": "is line 652 needed? or can we just say self.get_users() here",
+      "range": {
+        "startLine": 668,
+        "startChar": 31,
+        "endLine": 668,
+        "endChar": 36
+      },
+      "revId": "ed014f0d42d7709c434b7ae5153b5fb44f3979a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_c85dda7a",
+        "filename": "kolla/image/build.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-12-20T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a6eadb0_b47c7aec",
       "range": {
         "startLine": 668,
         "startChar": 31,
