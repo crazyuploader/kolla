@@ -7,13 +7,12 @@ MAINTAINER {{ maintainer }}
 
 {% if install_type == 'binary' %}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
-        {% set swift_base_packages = ['openstack-swift'] %}
+        {% set swift_base_packages = ['python-oslo-rootwrap', 'openstack-swift'] %}
     {% elif base_distro in ['ubuntu'] %}
-        {% set swift_base_packages = ['swift'] %}
+        {% set swift_base_packages = ['python-oslo.rootwrap', 'swift'] %}
     {% endif %}
 
 {{ macros.install_packages(swift_base_packages | customizable("packages")) }}
-
 {% elif install_type == 'source' %}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
         {% set swift_base_packages = ['liberasurecode-devel'] %}
@@ -25,14 +24,11 @@ MAINTAINER {{ maintainer }}
 ADD swift-base-archive /swift-base-source
 RUN ln -s swift-base-source/* swift \
     && useradd --user-group swift \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /swift \
+    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt oslo.rootwrap /swift \
     && mkdir -p /etc/swift /var/cache/swift /var/log/swift /home/swift \
     && cp -r /swift/etc/* /etc/swift/ \
     && chown -R swift: /etc/swift /var/cache/swift /var/log/swift /home/swift
-
 {% endif %}
-
-RUN pip install oslo.rootwrap
 
 COPY swift-rootwrap /var/lib/kolla/venv/bin/swift-rootwrap
 COPY rootwrap.conf /etc/swift/rootwrap.conf
