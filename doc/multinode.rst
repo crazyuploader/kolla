@@ -20,6 +20,15 @@ with version greater than 2.3, do the following:
 
     tools/start-registry
 
+The ``start-registry`` script is configured to start a standalone registry,
+which is suitable for deploying images you build yourself.  If you would like
+to download and proxy pre-built images from Docker Hub, modify
+``start-registry`` to pass the following argument to ``docker``:
+
+::
+
+    -e REGISTRY_PROXY_REMOTEURL=https://registry-1.docker.io \
+
 After starting the registry, it is necessary to instruct Docker that it will
 be communicating with an insecure registry. To enable insecure registry
 communication on CentOS, modify the ``/etc/sysconfig/docker`` file to contain
