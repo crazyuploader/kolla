@@ -16,6 +16,8 @@ The recommended deployment target requirements:
 - At least 8GB main memory.
 - At least 40GB disk space.
 
+For single nic installations, create `Virtual Nic`_ to be used as second nic.
+
 .. note:: Some commands below may require root permissions (e.g. pip, apt-get).
 
 Recommended Environment
@@ -394,6 +396,26 @@ A local registry is not required for an ``all-in-one`` installation. Check out
 the :doc:`multinode` for more information on using a local registry. Otherwise,
 the `Docker Hub Image Registry`_ contains all images from each of Kolla's major
 releases. The latest release tag is 3.0.0 for Newton.
+
+Virtual Nic
+===========
+
+For machines with single nic, create a linuxbridge and a veth pair. Add one
+end of veth pair to linuxbridge and use the other end as second interface 
+(which will be used for public network by openstack).
+
+::
+
+    apt-get install bridge-utils
+    ip link add type veth
+    ip link set dev veth0 up
+    ip link set dev veth1 up
+
+    brctl addbr uplinkbridge
+    brctl addif uplinkbridge veth0
+    ip link set dev uplinkbridge up
+
+Now, use veth1 as the second interface instead of eth1 in configuration.
 
 Additional Environments
 =======================
