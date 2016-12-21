@@ -32,7 +32,12 @@ RUN ln -s swift-base-source/* swift \
 
 {% endif %}
 
-RUN pip install oslo.rootwrap
+{% set swift_base_pip_packages = [
+        'oslo.rootwrap'
+    ]
+%}
+
+{{ macros.install_pip(swift_base_pip_packages | customizable("pip_packages")) }}
 
 COPY swift-rootwrap /var/lib/kolla/venv/bin/swift-rootwrap
 COPY rootwrap.conf /etc/swift/rootwrap.conf
