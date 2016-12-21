@@ -16,6 +16,9 @@ The recommended deployment target requirements:
 - At least 8GB main memory.
 - At least 40GB disk space.
 
+For single nic installations, create virtual nic to be used as second nic.
+More information about the steps can be found in :ref:`virtual-nic`.
+
 .. note:: Some commands below may require root permissions (e.g. pip, apt-get).
 
 Recommended Environment

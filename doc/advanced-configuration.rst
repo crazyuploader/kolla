@@ -38,6 +38,30 @@ networks. ::
     kolla_external_vip_address: "10.10.20.254"
     kolla_external_vip_interface: "eth1"
 
+.. _virtual-nic:
+
+Virtual Nic
+===========
+
+To try out kolla on machines with single nic, one can use linux bridge
+and veth pairs. Add one end of veth pair to linuxbridge and use the
+other end as second interface (which will be used for public network
+by openstack).
+
+::
+
+    apt-get install bridge-utils
+    ip link add type veth
+    ip link set dev veth0 up
+    ip link set dev veth1 up
+
+    brctl addbr uplinkbridge
+    brctl addif uplinkbridge veth0
+    ip link set dev uplinkbridge up
+
+Now, use veth1 as the second interface instead of eth1 in configuration
+for deployment of kolla.
+
 Fully Qualified Domain Name Configuration
 =========================================
 
