@@ -19,9 +19,16 @@ RUN useradd --user-group rally
 
 ADD rally-archive /rally-source
 RUN ln -s rally-source/* rally \
-    && useradd --user-group rally \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /rally \
-    && mkdir -p /etc/rally /var/log/rally /home/rally \
+    && useradd --user-group rally
+
+{% set rally_pip_packages = [
+        '/rally'
+    ]
+%}
+
+{{ macros.install_pip(rally_pip_packages | customizable("pip_packages")) }}
+
+RUN mkdir -p /etc/rally /var/log/rally /home/rally \
     && chown -R rally: /etc/rally /var/log/rally /home/rally
 
 {% endif %}
