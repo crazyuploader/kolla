@@ -14,9 +14,16 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 ADD cloudkitty-base-archive /cloudkitty-base-source
 RUN ln -s cloudkitty-base-source/* cloudkitty \
-    && useradd --user-group cloudkitty \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /cloudkitty \
-    && mkdir -p /etc/cloudkitty /var/lib/cloudkitty /home/cloudkitty \
+    && useradd --user-group cloudkitty
+
+{% set cloudkitty_base_pip_packages = [
+        '/cloudkitty'
+    ]
+%}
+
+{{ macros.install_pip(cloudkitty_base_pip_packages | customizable("pip_packages")) }}
+
+RUN mkdir -p /etc/cloudkitty /var/lib/cloudkitty /home/cloudkitty \
     && cp -r /cloudkitty/etc/cloudkitty/* /etc/cloudkitty/ \
     && chown -R cloudkitty: /etc/cloudkitty /var/lib/cloudkitty /home/cloudkitty
 
