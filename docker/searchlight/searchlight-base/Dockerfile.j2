@@ -12,9 +12,16 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 ADD searchlight-base-archive /searchlight-base-source
 RUN ln -s searchlight-base-source/* searchlight \
-    && useradd --user-group searchlight \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /searchlight \
-    && mkdir -p /etc/searchlight \
+    && useradd --user-group searchlight
+
+{% set searchlight_base_pip_packages = [
+        '/searchlight'
+    ]
+%}
+
+{{ macros.install_pip(searchlight_base_pip_packages | customizable("pip_packages")) }}
+
+RUN mkdir -p /etc/searchlight \
     && cp -r /searchlight/etc/* /etc/searchlight \
     && chown -R searchlight: /etc/searchlight
 

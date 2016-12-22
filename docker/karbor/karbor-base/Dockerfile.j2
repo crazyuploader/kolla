@@ -12,9 +12,16 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 ADD karbor-base-archive /karbor-base-source
 RUN ln -s karbor-base-source/* karbor \
-    && useradd --user-group --create-home --home-dir /var/lib/karbor karbor \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /karbor \
-    && mkdir -p /etc/karbor \
+    && useradd --user-group --create-home --home-dir /var/lib/karbor karbor
+
+{% set karbor_base_pip_packages = [
+        '/karbor'
+    ]
+%}
+
+{{ macros.install_pip(karbor_base_pip_packages | customizable("pip_packages")) }}
+
+RUN mkdir -p /etc/karbor \
     && cp -r /karbor/etc/* /etc/karbor/ \
     && chown -R karbor: /etc/karbor
 

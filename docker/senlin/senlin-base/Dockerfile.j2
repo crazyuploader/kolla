@@ -12,9 +12,16 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 ADD senlin-base-archive /senlin-base-source
 RUN ln -s senlin-base-source/* senlin \
-    && useradd --user-group senlin \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /senlin \
-    && mkdir -p /etc/senlin \
+    && useradd --user-group senlin
+
+{% set senlin_base_pip_packages = [
+        '/senlin'
+    ]
+%}
+
+{{ macros.install_pip(senlin_base_pip_packages | customizable("pip_packages")) }}
+
+RUN mkdir -p /etc/senlin \
     && cp -r /senlin/etc/senlin/* /etc/senlin \
     && chown -R senlin: /etc/senlin
 
