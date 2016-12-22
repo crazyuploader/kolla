@@ -16,6 +16,24 @@
       "revId": "6c15459c87eddf7e1ec49f3381e7558989407263",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da4df55a_6a35f244",
+        "filename": "doc/multinode.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 22477
+      },
+      "writtenOn": "2016-12-22T15:53:18Z",
+      "side": 1,
+      "message": "Thanks, Jeffrey.  The way I read this, these two parameters do different things:\n\nIf I have four nodes, and start docker on each of them with --registry-mirror, then each of the four nodes will have a specific-purpose local caching registry (four of them total)\n\nIf I have four nodes, and explicitly start a registry service on one of them with REGISTRY_PROXY_REMOTEURL, then I\u0027ll have exactly one general-purpose caching registry in my cluster, and it will be general purpose (I can push custom built images as well, and use them in my cluster).\n\nPlease let me know if I\u0027m misunderstanding their use!  I\u0027m using REGISTRY_PROXY_REMOTEURL alone in my cluster and it works well.\n\nAlso, I\u0027m thinking that using a caching registry might be the most common use case we\u0027d want to promote \"in real life\", since multinode will be the norm (so a local registry is important, don\u0027t want to pull redundant ) and we don\u0027t want to force folks to build images if they don\u0027t need to (so caching docker hub is important) -- that\u0027s why I wanted to speak to it in the multinode guide.  Interested in your thoughts.  Thanks!",
+      "parentUuid": "da4df55a_c9628c16",
+      "revId": "6c15459c87eddf7e1ec49f3381e7558989407263",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
