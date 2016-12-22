@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da4df55a_9b0a69d1",
+        "filename": "docker/grafana/Dockerfile.j2",
+        "patchSetId": 23
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-12-22T17:01:26Z",
+      "side": 1,
+      "message": "This matches what grafanas current homedir is. I don\u0027t know if its needed... but its what currently exists so i matched it",
+      "parentUuid": "da4df55a_5b264269",
+      "revId": "bb312a35bdb2ec5ba7b4ca0c5394e69ac36cd9a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da4df55a_1b5e7ae9",
         "filename": "docker/heka/Dockerfile.j2",
         "patchSetId": 23
@@ -30,6 +48,24 @@
       "writtenOn": "2016-12-22T16:57:57Z",
       "side": 1,
       "message": "is the homedir necessary?",
+      "revId": "bb312a35bdb2ec5ba7b4ca0c5394e69ac36cd9a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da4df55a_5b01e1ad",
+        "filename": "docker/heka/Dockerfile.j2",
+        "patchSetId": 23
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-12-22T17:01:26Z",
+      "side": 1,
+      "message": "This is what heka is configured for when installed via package.",
+      "parentUuid": "da4df55a_1b5e7ae9",
       "revId": "bb312a35bdb2ec5ba7b4ca0c5394e69ac36cd9a4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -64,6 +100,24 @@
       "writtenOn": "2016-12-22T16:57:57Z",
       "side": 1,
       "message": "move the set homedir to the beginning will be better. like\n{% macro configure_user(name, groups\u003dNone, shell\u003dNone, homedir\u003dNone) %}\n{% set user\u003dusers[name] %}\n{% if not homedir %}\n{% set homedir\u003d\u0027/var/lib/\u0027 + name %}\n{% endif %}\nRUN usermod --append --groups kolla {{ name }} \\\n    {%- if groups %}\n    \u0026\u0026 usermod --append --groups {{ groups }} {{ name }} \\\n    {%- endif %}\n    {%- if shell %}\n    \u0026\u0026 chsh --shell {{ shell }} {{ name }} \\\n    {%- endif %}\n    \u0026\u0026 usermod --home {{ homedir }} {{ name }} \\\n    \u0026\u0026 mkdir -p {{ homedir }} \\\n    \u0026\u0026 chown {{ user.uid }}:{{ user.gid }} {{ homedir }}\n{% endmacro %}",
+      "revId": "bb312a35bdb2ec5ba7b4ca0c5394e69ac36cd9a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da4df55a_5b18011e",
+        "filename": "docker/macros.j2",
+        "patchSetId": 23
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-12-22T17:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da4df55a_fb41b53a",
       "revId": "bb312a35bdb2ec5ba7b4ca0c5394e69ac36cd9a4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -175,6 +229,24 @@
       "writtenOn": "2016-12-22T16:57:57Z",
       "side": 1,
       "message": "why use /etc/telegraf as homedir?",
+      "revId": "bb312a35bdb2ec5ba7b4ca0c5394e69ac36cd9a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da4df55a_1be59908",
+        "filename": "docker/telegraf/Dockerfile.j2",
+        "patchSetId": 23
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2016-12-22T17:01:26Z",
+      "side": 1,
+      "message": "I didnt choose it, thats what it already was.",
+      "parentUuid": "da4df55a_bbce4e58",
       "revId": "bb312a35bdb2ec5ba7b4ca0c5394e69ac36cd9a4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
