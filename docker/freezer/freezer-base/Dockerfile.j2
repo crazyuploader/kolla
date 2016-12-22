@@ -14,10 +14,17 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 ADD freezer-base-archive /freezer-base-source
 RUN ln -s freezer-base-source/* freezer \
-    && useradd --user-group freezer \
-    && mkdir -p /etc/freezer /home/freezer \
+    && useradd --user-group freezer
+
+{% set freezer_base_pip_packages = [
+        '/freezer'
+    ]
+%}
+
+{{ macros.install_pip(freezer_base_pip_packages | customizable("pip_packages")) }}
+
+RUN mkdir -p /etc/freezer /home/freezer \
     && chown -R freezer: /etc/freezer /home/freezer \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /freezer \
     && cp -r /freezer/etc/* /etc/freezer
 
 {% endif %}
