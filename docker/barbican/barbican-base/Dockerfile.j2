@@ -24,10 +24,21 @@ MAINTAINER {{ maintainer }}
 {{ macros.install_packages(barbican_base_packages | customizable("packages")) }}
 
 ADD barbican-base-archive /barbican-base-source
-RUN ln -s barbican-base-source/* barbican \
-    && useradd --user-group barbican \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt  pastedeploy uwsgi MySQL-python python-barbicanclient /barbican \
-    && mkdir -p /etc/barbican /var/log/barbican /home/barbican /var/lib/barbican \
+RUN ln -s barbican-base-source/* barbican
+    && useradd --user-group barbican
+
+{% set barbican_base_pip_packages = [
+        'pastedeploy',
+        'uwsgi',
+        'MySQL-python',
+        'python-barbicanclient',
+        '/barbican'
+    ]
+%}
+
+{{ macros.install_pip(barbican_base_pip_packages | customizable("pip_packages")) }}
+
+RUN mkdir -p /etc/barbican /var/log/barbican /home/barbican /var/lib/barbican \
     && cp -r /barbican/etc/barbican/* /etc/barbican/ \
     && chown -R barbican: /etc/barbican /var/log/barbican /home/barbican /var/lib/barbican
 

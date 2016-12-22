@@ -36,7 +36,12 @@ RUN apt-get -y install --no-install-recommends \
 
     {% endif %}
 
-RUN /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt libvirt-python
+{% set ceilometer_compute_pip_packages = [
+        'libvirt-python'
+    ]
+%}
+
+{{ macros.install_pip(ceilometer_compute_pip_packages | customizable("pip_packages")) }}
 
 {% endif %}
 

@@ -12,9 +12,16 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 ADD tacker-archive /tacker-source
 RUN ln -s tacker-source/* tacker \
-    && useradd --user-group --create-home --home-dir /var/lib/tacker tacker \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /tacker \
-    && mkdir -p /etc/tacker \
+    && useradd --user-group --create-home --home-dir /var/lib/tacker tacker
+
+{% set tacker_pip_packages = [
+        '/tacker'
+    ]
+%}
+
+{{ macros.install_pip(tacker_pip_packages | customizable("pip_packages")) }}
+
+RUN mkdir -p /etc/tacker \
     && cp -r /tacker/etc/tacker/* /etc/tacker \
     && chown -R tacker: /etc/tacker
 
