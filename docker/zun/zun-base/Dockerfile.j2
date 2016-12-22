@@ -12,9 +12,16 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 ADD zun-base-archive /zun-base-source
 RUN ln -s zun-base-source/* zun \
-    && useradd --user-group --create-home --home-dir /var/lib/zun zun \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /zun \
-    && mkdir -p /etc/zun \
+    && useradd --user-group --create-home --home-dir /var/lib/zun zun
+
+{% set zun_base_pip_packages = [
+        '/zun'
+    ]
+%}
+
+{{ macros.install_pip(zun_base_pip_packages | customizable("pip_packages")) }}
+
+RUN mkdir -p /etc/zun \
     && cp -r /zun/etc/* /etc/zun/ \
     && chown -R zun: /etc/zun
 
