@@ -49,9 +49,16 @@ RUN truncate -s 0 /etc/apache2/ports.conf
 ADD panko-base-archive /panko-base-source
 
 RUN ln -s panko-base-source/* panko \
-    && useradd --user-group panko \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /panko \
-    && mkdir -p /etc/panko /home/panko  \
+    && useradd --user-group panko
+
+{% set panko_base_pip_packages = [
+        '/panko'
+    ]
+%}
+
+{{ macros.install_pip(panko_base_pip_packages | customizable("pip_packages")) }}
+
+RUN mkdir -p /etc/panko /home/panko  \
     && cp -r /panko/etc/panko/* /etc/panko/ \
     && chown -R panko: /etc/panko /home/panko
 
