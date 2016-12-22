@@ -18,9 +18,16 @@ MAINTAINER {{ maintainer }}
 
 ADD sahara-base-archive /sahara-base-source
 RUN ln -s sahara-base-source/* sahara \
-    && useradd --user-group sahara \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /sahara \
-    && mkdir -p /etc/sahara /var/log/sahara /home/sahara \
+    && useradd --user-group sahara
+
+{% set sahara_base_pip_packages = [
+        '/sahara'
+    ]
+%}
+
+{{ macros.install_pip(sahara_base_pip_packages | customizable("pip_packages")) }}
+
+RUN mkdir -p /etc/sahara /var/log/sahara /home/sahara \
     && cp -r /sahara/etc/sahara/* /etc/sahara/ \
     && chown -R sahara: /etc/sahara /var/log/sahara /home/sahara \
     && sed -i 's|^exec_dirs.*|exec_dirs=/var/lib/kolla/venv/bin,/sbin,/usr/sbin,/bin,/usr/bin,/usr/local/bin,/usr/local/sbin|g' /etc/sahara/rootwrap.conf
