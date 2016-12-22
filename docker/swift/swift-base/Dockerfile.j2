@@ -9,12 +9,12 @@ MAINTAINER {{ maintainer }}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
         {% set swift_base_packages = [
                 'openstack-swift'
-            ] 
+             ]
         %}
     {% elif base_distro in ['ubuntu'] %}
         {% set swift_base_packages = [
                 'swift'
-             ] 
+             ]
         %}
     {% endif %}
 
@@ -30,9 +30,16 @@ MAINTAINER {{ maintainer }}
 
 ADD swift-base-archive /swift-base-source
 RUN ln -s swift-base-source/* swift \
-    && useradd --user-group swift \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /swift \
-    && mkdir -p /etc/swift /var/cache/swift /var/log/swift /home/swift \
+    && useradd --user-group swift
+
+{% set swift_base_pip_packages = [
+        '/swift'
+    ]
+%}
+
+{{ macros.install_pip(swift_base_pip_packages | customizable("pip_packages")) }}
+
+RUN mkdir -p /etc/swift /var/cache/swift /var/log/swift /home/swift \
     && cp -r /swift/etc/* /etc/swift/ \
     && chown -R swift: /etc/swift /var/cache/swift /var/log/swift /home/swift
 {% endif %}
