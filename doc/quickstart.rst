@@ -572,8 +572,8 @@ If this command returns a value of **zero**, your compute node does not
 support hardware acceleration and you **must** configure libvirt to use
 **QEMU** instead of KVM.
 
-For this, change the **virt_type** option in the `[libvirt]` section
-of **nova-compute.conf** file inside the ``/etc/kolla/config/`` directory.
+For this, add/change the **virt_type** option in the `[libvirt]` section
+of **nova.conf** file inside the ``/etc/kolla/nova-compute/`` directory.
 
 ::
 
