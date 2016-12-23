@@ -552,6 +552,31 @@ class KollaWorker(object):
             raise exception.KollaDirNotFoundException('Image dir can not '
                                                       'be found')
 
+    def _copy_item_if_needed(self, type, src, dest):
+        """Copies a file or directory from src to dest.
+
+        Checks that src is not None and will not copy anything if src is None.
+
+        :param type: either 'file' or 'directory'
+        :param src: string containing path to copy from
+        :param dest: string containing path to copy to
+        :return: True if something was copied, False if not
+        :raises: ValueError
+        """
+
+        if type == 'file':
+            copy_method = shutil.copyfile
+        elif type == 'directory':
+            copy_method = shutil.copytree
+        else:
+            raise ValueError("must specify file or directory as type")
+
+        if src:
+            copy_method(src, dest)
+            return True
+        else:
+            return False
+
     def build_rpm_setup(self, rpm_setup_config):
         """Generates a list of docker commands based on provided configuration.
 
@@ -584,17 +609,33 @@ class KollaWorker(object):
         return rpm_setup
 
     def copy_apt_files(self):
-        if self.conf.apt_sources_list:
-            shutil.copyfile(
-                self.conf.apt_sources_list,
-                os.path.join(self.working_dir, "base", "sources.list")
-            )
+        self._copy_item_if_needed(
+            'file', self.conf.apt_sources_list,
+            os.path.join(self.working_dir, "base", "sources.list"))
+        self._copy_item_if_needed(
+            'file', self.conf.apt_preferences,
+            os.path.join(self.working_dir, "base", "apt_preferences"))
+        self._copy_item_if_needed(
+            'directory', self.conf.apt_keys_dir,
+            os.path.join(self.working_dir, "base", "apt_keys"))
+        # provide to fluentd container as well for td-agent repo
+        self._copy_item_if_needed(
+            'directory', self.conf.apt_keys_dir,
+            os.path.join(self.working_dir, "fluentd", "apt_keys"))
 
-        if self.conf.apt_preferences:
-            shutil.copyfile(
-                self.conf.apt_preferences,
-                os.path.join(self.working_dir, "base", "apt_preferences")
-            )
+    def copy_pip_conf(self):
+        self._copy_item_if_needed(
+            'file', self.conf.custom_pip_conf,
+            os.path.join(self.working_dir, "base", "pip.conf"))
+
+    def copy_gemrc(self):
+        self._copy_item_if_needed(
+            'file', self.conf.custom_gemrc,
+            os.path.join(self.working_dir, "base", "gemrc"))
+        # provide to fluentd container as well for td-agent-gem
+        self._copy_item_if_needed(
+            'file', self.conf.custom_gemrc,
+            os.path.join(self.working_dir, "fluentd", "gemrc"))
 
     def setup_working_dir(self):
         """Creates a working directory for use while building"""
@@ -604,6 +645,8 @@ class KollaWorker(object):
         self.working_dir = os.path.join(self.temp_dir, 'docker')
         shutil.copytree(self.images_dir, self.working_dir)
         self.copy_apt_files()
+        self.copy_pip_conf()
+        self.copy_gemrc()
         LOG.debug('Created working dir: %s', self.working_dir)
 
     def set_time(self):
@@ -650,7 +693,16 @@ class KollaWorker(object):
                       'maintainer': self.maintainer,
                       'kolla_version': kolla_version,
                       'image_name': image_name,
-                      'rpm_setup': self.rpm_setup}
+                      'rpm_setup': self.rpm_setup,
+                      'apt_sources_list': self.conf.apt_sources_list,
+                      'apt_keys_dir': self.conf.apt_keys_dir,
+                      'dumb_init_url': self.conf.dumb_init_url,
+                      'custom_pip_conf': self.conf.custom_pip_conf,
+                      'custom_gemrc': self.conf.custom_gemrc,
+                      'get_pip_url': self.conf.get_pip_url,
+                      'td_agent_repo_url': self.conf.td_agent_repo_url,
+                      'rabbitmq_server_url': self.conf.rabbitmq_server_url,
+                      'rabbitmq_plugin_url': self.conf.rabbitmq_plugin_url}
             env = jinja2.Environment(  # nosec: not used to render HTML
                 loader=jinja2.FileSystemLoader(self.working_dir))
             env.filters.update(self._get_filters())
