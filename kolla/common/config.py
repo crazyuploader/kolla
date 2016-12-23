@@ -214,7 +214,31 @@ _BASE_OPTS = [
                 help=('Comma separated list of .rpm or .repo file(s) '
                       'or URL(s) to install before building containers')),
     cfg.StrOpt('apt_sources_list', help=('Path to custom sources.list')),
-    cfg.StrOpt('apt_preferences', help=('Path to custom apt/preferences'))
+    cfg.StrOpt('apt_preferences', help=('Path to custom apt/preferences')),
+    cfg.StrOpt('apt_keys_dir',
+               help=('Path to directory of repository keys to load '
+                     'instead of contacting a remote keyserver')),
+    cfg.StrOpt('dumb_init_url',
+               default=('https://github.com/Yelp/dumb-init/releases/download/'
+                        'v1.1.3/dumb-init_1.1.3_amd64'),
+               help='URL to retrieve dumb-init binary from'),
+    cfg.StrOpt('custom_pip_conf', help='Path to custom pip.conf'),
+    cfg.StrOpt('custom_gemrc', help='Path to custom gemrc'),
+    cfg.StrOpt('get_pip_url',
+               default='https://bootstrap.pypa.io/get-pip.py',
+               help='URL to get-pip.py from'),
+    cfg.StrOpt('td_agent_repo_url',
+               default='http://packages.treasuredata.com/2/ubuntu/xenial/',
+               help=('URL to td-agent repository (supply key in '
+                     'apt_keys_dir if specifying this)')),
+    cfg.StrOpt('rabbitmq_server_url',
+               default=('http://www.rabbitmq.com/releases/rabbitmq-server/'
+                        'v3.6.5/rabbitmq-server_3.6.5-1_all.deb'),
+               help='URL to rabbitmq server package'),
+    cfg.StrOpt('rabbitmq_plugin_url',
+               default=('http://www.rabbitmq.com/community-plugins/v3.6.x/'
+                        'rabbitmq_clusterer-3.6.x-667f92b0.ez'),
+               help='URL to rabbitmq clusterer plugin')
 ]
 
 

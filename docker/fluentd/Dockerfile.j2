@@ -19,9 +19,14 @@ COPY td.repo /etc/yum.repos.d/td.repo
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
 
-RUN curl https://packages.treasuredata.com/GPG-KEY-td-agent | apt-key add - \
-    && echo "deb http://packages.treasuredata.com/2/ubuntu/xenial/ xenial contrib" > /etc/apt/sources.list.d/treasure-data.list \
-    && apt-get update
+{% if apt_keys_dir %}
+ADD apt_keys/* /tmp/apt_keys/
+RUN cd /tmp/apt_keys/ && ls -1 | xargs -I% apt-key add %
+{% else %}
+RUN curl https://packages.treasuredata.com/GPG-KEY-td-agent | apt-key add -
+{% endif %}
+
+RUN echo "deb {{ td_agent_repo_url }} xenial contrib" > /etc/apt/sources.list.d/treasure-data.list && apt-get update
 
     {% set fluentd_packages = [
         'td-agent',
@@ -31,6 +36,11 @@ RUN curl https://packages.treasuredata.com/GPG-KEY-td-agent | apt-key add - \
 {% endif %}
 
 {{ macros.install_packages(fluentd_packages | customizable("packages")) }}
+
+{% if custom_gemrc %}
+RUN mkdir -p /opt/td-agent/embedded/etc
+ADD gemrc /opt/td-agent/embedded/etc/gemrc
+{% endif %}
 
 RUN ulimit -n 65536 \
     && sed -i -e "s/USER=td-agent/USER=root/" -e "s/GROUP=td-agent/GROUP=root/" /etc/init.d/td-agent \
