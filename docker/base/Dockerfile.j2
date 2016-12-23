@@ -206,13 +206,35 @@ ENV DEBIAN_FRONTEND noninteractive
 # Reducing disk footprint
 COPY dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footprint
 
-# Need apt-transport-https BEFORE we replace sources.list or apt-get update wont work!
+# Set up apt preferences
+COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
+
+{% if apt_sources_list %}
+{% if apt_keys_dir %}
+# if apt_keys_dir is provided, assume internet access is unavailable and
+# set up the custom sources.list and keys ahead of time
+ADD apt_keys/* /tmp/apt_keys/
+RUN cd /tmp/apt_keys/ && ls -1 | xargs -I% apt-key add %
+COPY sources.list /etc/apt/sources.list
+RUN apt-get update \
+    && apt-get -y install --no-install-recommends apt-transport-https ca-certificates \
+    && apt-get clean
+{% else %}
+# custom sources.list is provided but without keys, so assume internet access is available
+# and install packages from internet mirror before copying custom sources.list into place
+RUN apt-get update \
+    && apt-get -y install --no-install-recommends apt-transport-https ca-certificates \
+    && apt-get clean
+COPY sources.list /etc/apt/sources.list
+{% endif %}
+{% elif apt_sources_list %}
+# building entirely from the internet and using kolla-provided sources list
 RUN apt-get update \
     && apt-get -y install --no-install-recommends apt-transport-https ca-certificates \
     && apt-get clean
 
 COPY sources.list.{{ base_distro }} /etc/apt/sources.list
-COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
+{% endif %}
 
 {% set base_apt_packages = [
    'apt-utils',
@@ -252,12 +274,14 @@ COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
 {% endif %}
 
 {% block base_ubuntu_package_installation %}
-{%- for key in base_apt_keys | customizable('apt_keys') %}
-    {%- if loop.first %}RUN {% else %}    && {% endif -%}
-    apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com:80 {{ key }} \
-{% endfor -%}
-{%- if base_apt_keys|length ==0 %}RUN {% else %}    && {% endif -%}
-    apt-get update \
+    {% if not apt_keys_dir %}
+    {%- for key in base_apt_keys | customizable('apt_keys') %}
+        {%- if loop.first %}RUN {% else %}    && {% endif -%}
+        apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com:80 {{ key }} \
+    {% endfor -%}
+    {% endif %}
+    {%- if base_apt_keys|length == 0 or apt_keys_dir %}RUN {% else %}    && {% endif -%}
+       apt-get update \
     && apt-get -y upgrade \
     && apt-get -y dist-upgrade \
     && apt-get -y install --no-install-recommends \
@@ -282,6 +306,18 @@ RUN sed -i \
 {# endif for base_distro ubuntu, debian #}
 {% endif %}
 
+{% block custom_pip_conf_setup %}
+{% if custom_pip_conf %}
+COPY pip.conf /etc/pip.conf
+{% endif %}
+{% endblock %}
+
+{% block custom_gemrc_setup %}
+{% if custom_gemrc %}
+COPY gemrc /etc/gemrc
+{% endif %}
+{% endblock %}
+
 COPY set_configs.py /usr/local/bin/kolla_set_configs
 COPY start.sh /usr/local/bin/kolla_start
 COPY sudoers /etc/sudoers
@@ -294,7 +330,7 @@ RUN touch /usr/local/bin/kolla_extend_start \
     && chown :kolla /var/log/kolla \
     && chmod 2775 /var/log/kolla \
     && rm -f /tmp/kolla_bashrc \
-    && curl -sSL https://github.com/Yelp/dumb-init/releases/download/v1.1.3/dumb-init_1.1.3_amd64 -o /usr/local/bin/dumb-init \
+    && curl -sSL {{ dumb_init_url }} -o /usr/local/bin/dumb-init \
     && chmod +x /usr/local/bin/dumb-init
 
 {% block base_footer %}{% endblock %}
