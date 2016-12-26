@@ -13,9 +13,11 @@ MAINTAINER {{ maintainer }}
         ] %}
 
     {% endif %}
-{% endif %}
 
 {{ macros.install_packages(neutron_metadata_agent_packages | customizable("packages")) }}
+{% endif %}
+
+
 
 COPY neutron_sudoers /etc/sudoers.d/kolla_neutron_metadata_sudoers
 COPY extend_start.sh /usr/local/bin/kolla_neutron_extend_start

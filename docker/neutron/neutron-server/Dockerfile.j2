@@ -22,9 +22,11 @@ MAINTAINER {{ maintainer }}
         ] %}
 
     {% endif %}
-{% endif %}
 
 {{ macros.install_packages(neutron_server_packages | customizable("packages")) }}
+{% endif %}
+
+
 
 ADD plugins-archive /
 COPY extend_start.sh /usr/local/bin/kolla_neutron_extend_start
