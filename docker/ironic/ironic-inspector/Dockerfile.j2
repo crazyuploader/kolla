@@ -13,16 +13,16 @@ MAINTAINER {{ maintainer }}
             'ironic-inspector',
             'iptables'
         ] %}
+
     {% endif %}
 
 {{ macros.install_packages(ironic_inspector_packages | customizable("packages")) }}
-
 {% elif install_type == 'source' %}
     {% if base_distro in ['ubuntu'] %}
         {% set ironic_inspector_packages = ['iptables'] %}
-    {% endif %}
 
 {{ macros.install_packages(ironic_inspector_packages | customizable("packages")) }}
+    {% endif %}
 
 ADD ironic-inspector-archive /ironic-inspector-source
 RUN ln -s ironic-inspector-source/* ironic-inspector \
