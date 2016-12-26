@@ -21,9 +21,11 @@ MAINTAINER {{ maintainer }}
         ] %}
 
     {% endif %}
-{% endif %}
 
 {{ macros.install_packages(neutron_openvswitch_agent_packages | customizable("packages")) }}
+{% endif %}
+
+
 
 {% block neutron_openvswitch_agent_footer %}{% endblock %}
 {% block footer %}{% endblock %}
