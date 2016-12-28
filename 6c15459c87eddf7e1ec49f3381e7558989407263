@@ -88,6 +88,24 @@
       "revId": "6c15459c87eddf7e1ec49f3381e7558989407263",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da4df55a_e90c14ee",
+        "filename": "doc/multinode.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 22477
+      },
+      "writtenOn": "2016-12-28T00:15:15Z",
+      "side": 1,
+      "message": "Sorry for the delay; I dug into this some more and did a bunch of testing to make sure I\u0027m understanding it right.\n\nREGISTRY_PROXY_REMOTEURL is sufficient to configure the *registry* itself to be a proxy.  The `--registry-mirror`argument, on the other hand, tells the docker daemon (the *client* of the registry) to use the local registry by default when pulling from docker hub.  I.e., \"docker pull kolla/xyz\" would be directed to our local registry mirror.  `--registry-mirror` also a global change for docker on the host (not specific to kolla images).   \n\nWe don\u0027t need that behavior -- we specify the Kolla registry explicitly in globals.yml (via `docker_registry`), resulting in an explicit pull from a specific registry, e.g. \"docker pull 192.168.1.1:5000/kolla/xyz\".  Leaving `--registry-mirror` out also leaves any other non-kolla-related docker pulls on the host unaffected, which seems like a good idea. I\u0027ve tested this and it works as expected.",
+      "parentUuid": "da4df55a_a31e0e61",
+      "revId": "6c15459c87eddf7e1ec49f3381e7558989407263",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
