@@ -99,7 +99,7 @@ repository named ``mykollarepo``::
 To push images to a :ref:`local registry<deploy_a_registry>`, use
 ``--registry`` flag::
 
-    kolla-build --registry 172.22.2.81:5000 --push
+    kolla-build --registry 172.22.2.81:4000 --push
 
 The build configuration can be customized using a config file, the default
 location being one of ``/etc/kolla/kolla-build.conf`` or
