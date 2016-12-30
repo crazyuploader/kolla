@@ -6,6 +6,8 @@ MAINTAINER {{ maintainer }}
 {% import "macros.j2" as macros with context %}
 
 {% if install_type == 'binary' %}
+    {% set congress_base_packages = [] %}
+
     {% if base_distro in ['ubuntu'] %}
         {% set congress_base_packages = [
             'congress-common',

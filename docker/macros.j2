@@ -10,10 +10,23 @@
         -#}
         RUN {{ debian_package_install(packages) }}
     {%- endif %}
+{%- elif packages is undefined %}
+RUN echo 'Macro install_packages: parameter undefined' \
+    && /bin/false
 {%- endif %}
 {%- endmacro %}
 
 
-{% macro install_pip(packages) %}
-RUN /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt {% for package in packages %}{{ package }} {% endfor %}
-{% endmacro %}
+{% macro install_pip(packages) -%}
+{% if packages is defined and packages|length > 0 -%}
+RUN /var/lib/kolla/venv/bin/pip --no-cache-dir \
+    install --upgrade -c requirements/upper-constraints.txt \
+    {%- for package in packages %}
+    {{ package }}
+    {%- if not loop.last %} \{% endif %}
+    {%- endfor %}
+{%- elif packages is undefined %}
+RUN echo 'Macro install_pip: parameter undefined' \
+    && /bin/false
+{%- endif %}
+{%- endmacro %}
