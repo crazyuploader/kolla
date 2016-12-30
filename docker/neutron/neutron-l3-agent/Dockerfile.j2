@@ -5,6 +5,8 @@ MAINTAINER {{ maintainer }}
 
 {% import "macros.j2" as macros with context %}
 
+{% set neutron_l3_agent_packages = [] %}
+
 {% if install_type == 'binary' %}
     {% if base_distro in ['ubuntu', 'debian'] %}
 
