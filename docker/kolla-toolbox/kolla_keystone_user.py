@@ -75,9 +75,9 @@ def main():
             user = cloud.keystone_client.users.create(name=user_name,
                                                       password=password,
                                                       project=project)
-            cloud.keystone_client.roles.grant(role=role,
-                                              user=user,
-                                              project=project)
+        cloud.keystone_client.role.grant(role=role,
+                                         user=user,
+                                         project=project)
 
         module.exit_json(changed=changed)
     except Exception:
