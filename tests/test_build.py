@@ -76,6 +76,7 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
         "manila-data",
         "monasca-base",
         "neutron-sfc-agent",
+        "opendaylight",
         "searchlight-base",
         "senlin-base",
         "solum-base",
