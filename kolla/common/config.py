@@ -87,6 +87,7 @@ _PROFILE_OPTS = [
                     'monasca',
                     'murano',
                     'octavia',
+                    'opendaylight',
                     'panko',
                     'rally',
                     'sahara',
@@ -425,6 +426,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/neutron-lbaas/'
                      'neutron-lbaas-master.tar.gz')},
+    'neutron-server-plugin-networking-odl': {
+        'type': 'url',
+        'location': ('$tarballs_base/networking-odl/'
+                     'networking-odl-master.tar.gz')},
     'neutron-sfc-agent': {
         'type': 'url',
         'location': ('$tarballs_base/networking-sfc/'
@@ -445,6 +450,12 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/octavia/'
                      'octavia-master.tar.gz')},
+    'opendaylight': {
+        'type': 'url',
+        'location': ('https://nexus.opendaylight.org/content/'
+                     'repositories/opendaylight.release/org/opendaylight/'
+                     'integration/distribution-karaf/0.5.2-Boron-SR2/'
+                     'distribution-karaf-0.5.2-Boron-SR2.tar.gz')},
     'panko-base': {
         'type': 'url',
         'location': ('$tarballs_base/panko/'
