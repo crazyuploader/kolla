@@ -113,6 +113,7 @@ class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
         "monasca-base",
         "neutron-sfc-agent",
         "octavia-base",
+        "opendaylight",
         "panko-base",
         "searchlight-base",
         "senlin-base",
