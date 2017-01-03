@@ -94,6 +94,7 @@ class BuildTestCentosSource(BuildTest, base.BaseTestCase):
     excluded_images = [
         "kafka",
         "mistral-base",
+        "opendaylight"
     ]
 
     def setUp(self):
@@ -114,6 +115,7 @@ class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
         "monasca-base",
         "neutron-sfc-agent",
         "octavia-base",
+        "opendaylight",
         "panko-base",
         "searchlight-base",
         "senlin-base",
@@ -132,7 +134,7 @@ class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
 
 
 class BuildTestUbuntuSource(BuildTest, base.BaseTestCase):
-    excluded_images = []
+    excluded_images = ["opendaylight"]
 
     def setUp(self):
         super(BuildTestUbuntuSource, self).setUp()
@@ -169,6 +171,7 @@ class BuildTestOracleLinuxBinary(BuildTest, base.BaseTestCase):
 class BuildTestOracleLinuxSource(BuildTest, base.BaseTestCase):
     excluded_images = [
         "kafka",
+        "opendaylight"
     ]
 
     def setUp(self):
