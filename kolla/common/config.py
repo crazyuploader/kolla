@@ -87,6 +87,7 @@ _PROFILE_OPTS = [
                     'monasca',
                     'murano',
                     'octavia',
+                    'opendaylight',
                     'panko',
                     'rally',
                     'sahara',
@@ -425,6 +426,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/neutron-lbaas/'
                      'neutron-lbaas-master.tar.gz')},
+    'neutron-server-plugin-networking-odl': {
+        'type': 'url',
+        'location': ('$tarballs_base/networking-odl/'
+                     'networking-odl-master.tar.gz')},
     'neutron-sfc-agent': {
         'type': 'url',
         'location': ('$tarballs_base/networking-sfc/'
@@ -445,6 +450,12 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/octavia/'
                      'octavia-master.tar.gz')},
+    'opendaylight': {
+        'type': 'url',
+        'location': ('https://nexus.opendaylight.org/content/'
+                     'repositories/opendaylight.release/org/opendaylight/'
+                     'integration/distribution-karaf/0.5.2-Boron-SR2/'
+                     'distribution-karaf-0.5.2-Boron-SR2.tar.gz')},
     'panko-base': {
         'type': 'url',
         'location': ('$tarballs_base/panko/'
@@ -651,85 +662,89 @@ USERS = {
         'uid': 42437,
         'gid': 42437,
     },
-    'panko-user': {
+    'opendaylight-user': {
         'uid': 42438,
         'gid': 42438,
     },
-    'rabbitmq-user': {
+    'panko-user': {
         'uid': 42439,
         'gid': 42439,
     },
-    'rally-user': {
+    'rabbitmq-user': {
         'uid': 42440,
         'gid': 42440,
     },
-    'sahara-user': {
+    'rally-user': {
         'uid': 42441,
         'gid': 42441,
     },
-    'searchlight-user': {
+    'sahara-user': {
         'uid': 42442,
         'gid': 42442,
     },
-    'senlin-user': {
+    'searchlight-user': {
         'uid': 42443,
         'gid': 42443,
     },
-    'solum-user': {
+    'senlin-user': {
         'uid': 42444,
         'gid': 42444,
     },
-    'swift-user': {
+    'solum-user': {
         'uid': 42445,
         'gid': 42445,
     },
-    'tacker-user': {
+    'swift-user': {
         'uid': 42446,
         'gid': 42446,
     },
-    'td-agent-user': {
+    'tacker-user': {
         'uid': 42447,
         'gid': 42447,
     },
-    'telegraf-user': {
+    'td-agent-user': {
         'uid': 42448,
         'gid': 42448,
     },
-    'trove-user': {
+    'telegraf-user': {
         'uid': 42449,
         'gid': 42449,
     },
-    'vmtp-user': {
+    'trove-user': {
         'uid': 42450,
         'gid': 42450,
     },
-    'watcher-user': {
+    'vmtp-user': {
         'uid': 42451,
         'gid': 42451,
     },
-    'zaqar-user': {
+    'watcher-user': {
         'uid': 42452,
         'gid': 42452,
     },
-    'zookeeper-user': {
+    'zaqar-user': {
         'uid': 42453,
         'gid': 42453,
     },
+    'zookeeper-user': {
+        'uid': 42455,
+        'gid': 42455,
+    },
     'haproxy-user': {
-        'uid': 42454,
-        'gid': 42454,
+        'uid': 42456,
+        'gid': 42456,
     },
     'ceph-user': {
-        'uid': 64045,
-        'gid': 64045,
+        'uid': 64047,
+        'gid': 64047,
     },
     'memcached-user': {
-        'uid': 42457,
-        'gid': 42457,
-    },
-    'karbor-user': {
         'uid': 42458,
         'gid': 42458,
+    },
+    'karbor-user': {
+        'uid': 42459,
+        'gid': 42459,
     },
 }
 
