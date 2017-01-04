@@ -81,7 +81,6 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
         "solum-base",
         "tacker",
         "vmtp",
-        "watcher-base",
         "zun-base",
     ]
 
