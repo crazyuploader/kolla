@@ -3,6 +3,8 @@ MAINTAINER {{ maintainer }}
 
 {% block solum_base_header %}{% endblock %}
 
+{% import "macros.j2" as macros with context %}
+
 {% if install_type == 'binary' %}
 
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
@@ -13,7 +15,7 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 ADD solum-base-archive /solum-base-source
 RUN ln -s solum-base-source/* solum \
     && useradd --user-group solum \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /solum \
+    {{ macros.install_pip(['/solum'] | customizable("pip_packages"),'middle') }}
     && mkdir -p /etc/solum /home/solum \
     && cp -r /solum/etc/solum/* /etc/solum/ \
     && chown -R solum: /etc/solum /home/solum
