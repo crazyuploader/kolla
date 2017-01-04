@@ -71,7 +71,8 @@ MAINTAINER {{ maintainer }}
             'parted'
         ] %}
     {% endif %}
-RUN /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt -r /ironic/driver-requirements.txt
+
+{{ macros.install_pip(['-r /ironic/driver-requirements.txt'] | customizable("pip_packages")) }}
 {% endif %}
 
 {{ macros.install_packages(ironic_conductor_packages | customizable("packages")) }}

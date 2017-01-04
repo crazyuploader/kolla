@@ -3,6 +3,8 @@ MAINTAINER {{ maintainer }}
 
 {% block karbor_base_header %}{% endblock %}
 
+{% import "macros.j2" as macros with context %}
+
 {% if install_type == 'binary' %}
 
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
@@ -13,7 +15,7 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 ADD karbor-base-archive /karbor-base-source
 RUN ln -s karbor-base-source/* karbor \
     && useradd --user-group --create-home --home-dir /var/lib/karbor karbor \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /karbor \
+    {{ macros.install_pip(['/karbor'] | customizable("pip_packages"),'middle') }}
     && mkdir -p /etc/karbor \
     && cp -r /karbor/etc/* /etc/karbor/ \
     && chown -R karbor: /etc/karbor

@@ -14,7 +14,7 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 ADD monasca-api-archive /monasca-api-source
 RUN ln -s monasca-api-source/* monasca-api \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /monasca-api
+    {{ macros.install_pip(['/monasca-api'] | customizable("pip_packages"),'last') }}
 
 {% endif %}
 
