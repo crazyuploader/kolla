@@ -107,7 +107,6 @@ Kolla provides images to deploy the following OpenStack projects:
 - `Tacker <http://docs.openstack.org/developer/tacker/>`__
 - `Tempest <http://docs.openstack.org/developer/tempest/>`__
 - `Trove <http://docs.openstack.org/developer/trove/>`__
-- `Vmtp <http://vmtp.readthedocs.io/en/latest/>`__
 - `Watcher <http://docs.openstack.org/developer/watcher/>`__
 - `Zaqar <http://docs.openstack.org/developer/zaqar/>`__
 - `Zun <http://wiki.openstack.org/wiki/zun>`__
@@ -138,6 +137,8 @@ Kolla provides images to deploy the following infrastructure components:
 - `Open vSwitch <http://openvswitch.org/>`__ and Linuxbridge back ends for Neutron
 - `RabbitMQ <https://www.rabbitmq.com/>`__ as a messaging back end for
   communication between services.
+- `Vmtp <http://vmtp.readthedocs.io/en/latest/>`__ as a data path performance
+  measurement tool for OpenStack clouds.
 
 Directories
 ===========
