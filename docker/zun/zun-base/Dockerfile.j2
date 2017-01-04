@@ -3,6 +3,8 @@ MAINTAINER {{ maintainer }}
 
 {% block zun_base_header %}{% endblock %}
 
+{% import "macros.j2" as macros with context %}
+
 {% if install_type == 'binary' %}
 
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
@@ -13,7 +15,7 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 ADD zun-base-archive /zun-base-source
 RUN ln -s zun-base-source/* zun \
     && useradd --user-group --create-home --home-dir /var/lib/zun zun \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /zun \
+    {{ macros.install_pip(['/zun'] | customizable("pip_packages"),'middle') }}
     && mkdir -p /etc/zun \
     && cp -r /zun/etc/* /etc/zun/ \
     && chown -R zun: /etc/zun

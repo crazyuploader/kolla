@@ -3,6 +3,8 @@ MAINTAINER {{ maintainer }}
 
 {% block tacker_header %}{% endblock %}
 
+{% import "macros.j2" as macros with context %}
+
 {% if install_type == 'binary' %}
 
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
@@ -13,7 +15,7 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 ADD tacker-archive /tacker-source
 RUN ln -s tacker-source/* tacker \
     && useradd --user-group --create-home --home-dir /var/lib/tacker tacker \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /tacker \
+    {{ macros.install_pip(['/tacker'] | customizable("pip_packages"),'middle') }}
     && mkdir -p /etc/tacker \
     && cp -r /tacker/etc/tacker/* /etc/tacker \
     && chown -R tacker: /etc/tacker

@@ -3,6 +3,8 @@ MAINTAINER {{ maintainer }}
 
 {% block searchlight_base_header %}{% endblock %}
 
+{% import "macros.j2" as macros with context %}
+
 {% if install_type == 'binary' %}
 
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
@@ -13,7 +15,7 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 ADD searchlight-base-archive /searchlight-base-source
 RUN ln -s searchlight-base-source/* searchlight \
     && useradd --user-group searchlight \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /searchlight \
+    {{ macros.install_pip(['/searchlight'] | customizable("pip_packages"),'middle') }}
     && mkdir -p /etc/searchlight \
     && cp -r /searchlight/etc/* /etc/searchlight \
     && chown -R searchlight: /etc/searchlight

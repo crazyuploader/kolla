@@ -31,7 +31,7 @@ MAINTAINER {{ maintainer }}
 ADD swift-base-archive /swift-base-source
 RUN ln -s swift-base-source/* swift \
     && useradd --user-group swift \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /swift \
+    {{ macros.install_pip(['/swift'] | customizable("pip_packages"),'middle') }}
     && mkdir -p /etc/swift /var/cache/swift /var/log/swift /home/swift \
     && cp -r /swift/etc/* /etc/swift/ \
     && chown -R swift: /etc/swift /var/cache/swift /var/log/swift /home/swift

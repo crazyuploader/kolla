@@ -26,7 +26,7 @@ MAINTAINER {{ maintainer }}
 ADD ceilometer-base-archive /ceilometer-base-source
 RUN ln -s ceilometer-base-source/* ceilometer \
     && useradd --user-group ceilometer \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /ceilometer[gnocchi,mongo,mysql] \
+    {{ macros.install_pip(['/ceilometer[gnocchi,mongo,mysql]'] | customizable("pip_packages"),'middle') }}
     && mkdir -p /etc/ceilometer /var/lib/ceilometer /home/ceilometer \
     && cp -r /ceilometer/etc/ceilometer/* /etc/ceilometer/ \
     && chown -R ceilometer: /etc/ceilometer /var/lib/ceilometer /home/ceilometer \
