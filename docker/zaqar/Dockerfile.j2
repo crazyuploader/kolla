@@ -21,7 +21,7 @@ MAINTAINER {{ maintainer }}
 ADD zaqar-archive /zaqar-source
 RUN ln -s zaqar-source/* zaqar \
     && useradd --user-group --create-home --home-dir /var/lib/zaqar zaqar \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt pymongo /zaqar \
+    && {{ macros.install_pip(['pymongo', '/zaqar'] | customizable("pip_packages")) }} \
     && mkdir -p /etc/zaqar \
     && cp -r /zaqar/etc/* /etc/zaqar/ \
     && mv /etc/zaqar/policy.json.sample /etc/zaqar/policy.json \
