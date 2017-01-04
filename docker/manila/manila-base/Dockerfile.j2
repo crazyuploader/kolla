@@ -40,7 +40,7 @@ MAINTAINER {{ maintainer }}
 ADD manila-base-archive /manila-base-source
 RUN ln -s manila-base-source/* manila \
     && useradd --user-group manila \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /manila \
+    {{ macros.install_pip(['/manila'] | customizable("pip_packages"),'middle') }}
     && mkdir -p /etc/manila /var/lib/manila /var/cache/manila /home/manila \
     && cp -r /manila/etc/manila/* /etc/manila/ \
     && chown -R manila: /etc/manila /var/lib/manila /var/cache/manila /home/manila \

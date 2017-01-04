@@ -14,7 +14,7 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 ADD monasca-notification-archive /monasca-notification-source
 RUN ln -s monasca-notification-source/* monasca-notification \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /monasca-notification
+    {{ macros.install_pip(['/monasca-notification'] | customizable("pip_packages"),'last') }}
 
 {% endif %}
 

@@ -3,6 +3,8 @@ MAINTAINER {{ maintainer }}
 
 {% block kuryr_base_header %}{% endblock %}
 
+{% import "macros.j2" as macros with context %}
+
 {% if install_type == 'binary' %}
 
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
@@ -15,7 +17,7 @@ ADD kuryr-base-archive /kuryr-base-source
 # Otherwise, it will be failed.
 RUN ln -s kuryr-base-source/* kuryr-base \
     && sed -i 's|^kuryr-lib===.*$||g' requirements/upper-constraints.txt \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /kuryr-base
+    {{ macros.install_pip(['/kuryr-base'] | customizable("pip_packages"),'last') }}
 
 {% endif %}
 

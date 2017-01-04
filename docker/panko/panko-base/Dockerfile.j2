@@ -50,7 +50,7 @@ ADD panko-base-archive /panko-base-source
 
 RUN ln -s panko-base-source/* panko \
     && useradd --user-group panko \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /panko \
+    {{ macros.install_pip(['/panko'] | customizable("pip_packages"),'middle') }}
     && mkdir -p /etc/panko /home/panko  \
     && cp -r /panko/etc/panko/* /etc/panko/ \
     && chown -R panko: /etc/panko /home/panko

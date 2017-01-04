@@ -36,7 +36,7 @@ RUN apt-get -y install --no-install-recommends \
 
     {% endif %}
 
-RUN /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt libvirt-python
+{{ macros.install_pip(['libvirt-python'] | customizable("pip_packages")) }}
 
 {% endif %}
 

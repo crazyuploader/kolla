@@ -14,6 +14,13 @@
 {%- endmacro %}
 
 
-{% macro install_pip(packages) %}
-RUN /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt {% for package in packages %}{{ package }} {% endfor %}
+{% macro install_pip(packages, position = 'standalone', constraints = true) %}
+{%- if packages is sequence and packages|length > 0 -%}
+    {%- if position == 'first' or position == 'standalone' -%} RUN{{ ' ' }}
+    {%- else -%} {%- if position != 'bare' %}&&{{ " " }}{%- endif -%} {%- endif -%}
+    /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade{{ ' ' }}
+    {%- if constraints %}-c requirements/upper-constraints.txt {% endif -%}
+    {{ packages | join(' ') }}
+    {%- if position != 'last' and position != 'standalone' and position != 'bare' -%} {{ ' ' }}\ {%- endif -%}
+{%- endif -%}
 {% endmacro %}

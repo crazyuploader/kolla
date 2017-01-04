@@ -16,7 +16,7 @@ ADD monasca-statsd-archive /monasca-statsd-source
 # NOTE(SamYaple): <=1.3.0 do not have any packages in requirements.txt and that
 # breaks pip. So removing constraints file.
 RUN ln -s monasca-statsd-source/* monasca-statsd \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade /monasca-statsd
+    {{ macros.install_pip(['/monasca-statsd'] | customizable("pip_packages"), position = 'last', constraints = false) }}
 
 {% endif %}
 

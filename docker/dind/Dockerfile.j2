@@ -19,7 +19,8 @@ RUN /bin/true
          'openssh-server'
     ] %}
 {{ macros.install_packages(dind_packages | customizable("packages")) }}
-RUN pip --no-cache-dir install --upgrade docker-py
+
+{{ macros.install_pip(['docker-py'] | customizable("pip_packages"), constraints = false) }}
 
 {% endif %}
 
