@@ -18,9 +18,14 @@ MAINTAINER {{ maintainer }}
 {% elif install_type == 'source' %}
 
 ADD trove-base-archive /trove-base-source
+
+{% set trove_base_pip_packages = [
+    '/trove'
+] %}
+
 RUN ln -s trove-base-source/* trove \
     && useradd --user-group trove \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /trove \
+    && {{ macros.install_pip(trove_base_pip_packages | customizable("pip_packages")) }} \
     && mkdir -p /etc/trove /var/log/trove /home/trove \
     && cp -r /trove/etc/trove/* /etc/trove/ \
     && chown -R trove: /etc/trove /var/log/trove /home/trove
