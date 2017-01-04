@@ -19,7 +19,7 @@ MAINTAINER {{ maintainer }}
 ADD mistral-base-archive /mistral-base-source
 RUN ln -s mistral-base-source/* mistral \
     && useradd --user-group mistral \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install /mistral \
+    {{ macros.install_pip(['/mistral'] | customizable("pip_packages"), position = 'middle', constraints = false) }}
     && mkdir -p /etc/mistral /home/mistral \
     && cp -r /mistral/etc/* /etc/mistral/ \
     && chown -R mistral: /etc/mistral /home/mistral

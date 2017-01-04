@@ -343,8 +343,9 @@ ADD openstack-base-archive /openstack-base-source
 RUN ln -s openstack-base-source/* /requirements \
     && mkdir -p /var/lib/kolla \
     && pip --no-cache-dir install -U virtualenv \
-    && virtualenv --system-site-packages /var/lib/kolla/venv
-{{ macros.install_pip(openstack_base_pip_packages | customizable("pip_packages")) }}
+    && virtualenv --system-site-packages /var/lib/kolla/venv \
+    {{ macros.install_pip(openstack_base_pip_packages | customizable("pip_packages") ,"last") }}
+
 ENV PATH /var/lib/kolla/venv/bin:$PATH
 
 {% endif %}

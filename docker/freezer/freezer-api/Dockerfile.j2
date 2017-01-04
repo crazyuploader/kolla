@@ -34,7 +34,7 @@ RUN echo > /etc/apache2/ports.conf
 
 ADD freezer-api-archive /freezer-api-source
 RUN ln -s freezer-api-source/* freezer-api \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /freezer-api \
+    {{ macros.install_pip(['/freezer-api'] | customizable("pip_packages"),'middle') }}
     && cp -r /freezer-api/etc/freezer/* /etc/freezer/
 
 {% endif %}
