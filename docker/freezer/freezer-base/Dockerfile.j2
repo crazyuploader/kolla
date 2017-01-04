@@ -17,7 +17,7 @@ RUN ln -s freezer-base-source/* freezer \
     && useradd --user-group freezer \
     && mkdir -p /etc/freezer /home/freezer \
     && chown -R freezer: /etc/freezer /home/freezer \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /freezer \
+    {{ macros.install_pip(['/freezer'] | customizable("pip_packages"),'middle') }}
     && cp -r /freezer/etc/* /etc/freezer
 
 {% endif %}

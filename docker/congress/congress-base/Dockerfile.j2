@@ -28,7 +28,7 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 ADD congress-base-archive /congress-base-source
 RUN ln -s congress-base-source/* congress \
     && useradd --user-group congress \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /congress \
+    {{ macros.install_pip(['/congress'] | customizable("pip_packages"),'middle') }}
     && mkdir -p /etc/congress /home/congress \
     && cp -r /congress/etc/* /etc/congress/ \
     && chown -R congress: /etc/congress /home/congress
