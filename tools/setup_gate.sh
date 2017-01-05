@@ -61,6 +61,9 @@ EOF
 
 function detect_distro {
     DISTRO=$(ansible all -i "localhost," -msetup -clocal | awk -F\" '/ansible_os_family/ {print $4}')
+    if [[ ${DISTRO} == "RedHat" ]]; then
+        sudo setenforce 0
+    fi
 }
 
 # NOTE(sdake): This works around broken nodepool on systems with only one
