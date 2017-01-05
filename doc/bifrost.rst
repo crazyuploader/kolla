@@ -6,15 +6,24 @@ Bifrost Guide
 Prep host
 =========
 
-Clone kolla
------------
+Clone required repositories
+---------------------------
+
+Clone the Kolla and Kolla-Ansible repositories from git.
 
 ::
 
     git clone https://github.com/openstack/kolla
-    cd kolla
+    git clone https://github.com/openstack/kolla-ansible
 
-set up kolla dependencies :doc:`quickstart`
+Set up Kolla and Kolla-Ansible dependencies :doc:`quickstart`
+
+Kolla-ansible holds configuration files (globals.yml and passwords.yml) in
+etc/kolla.  Copy the configuration files to /etc directory.
+
+::
+
+    cp -r kolla-ansible/etc/kolla /etc/kolla/
 
 Fix hosts file
 --------------
@@ -47,12 +56,13 @@ Enable source build type
 Via config file
 ---------------
 
-::
+Generate the kolla-build.conf config file.
 
+::
+    cd kolla
     tox -e genconfig
 
-Modify ``kolla-build.conf`` as follows.
-Set ``install_type`` to ``source``
+Modify ``kolla-build.conf`` as follows. Set ``install_type`` to ``source``
 
 ::
 
@@ -73,6 +83,7 @@ Development
 
 ::
 
+    cd kolla
     tools/build.py bifrost-deploy
 
 Production
@@ -88,8 +99,10 @@ Prepare bifrost configs
 Create servers.yml
 ------------------
 
-The ``servers.yml`` will describing your physical nodes and list IPMI credentials.
-See bifrost dynamic inventory examples for more details.
+The ``servers.yml`` will describe the physical nodes and list IPMI credentials.
+See `Bifrost dynamic inventory examples
+<https://github.com/openstack/bifrost/tree/master/playbooks/inventory>`__  for more
+details.
 
 For example ``/etc/kolla/config/bifrost/servers.yml``
 
@@ -117,7 +130,7 @@ For example ``/etc/kolla/config/bifrost/servers.yml``
         cpus: "16"
       name: "cloud1"
 
-adjust as appropriate for your deployment
+Adjust as appropriate for the deployment.
 
 Create bifrost.yml
 ------------------
@@ -125,6 +138,7 @@ By default kolla mostly use bifrosts default playbook values.
 Parameters passed to the bifrost install playbook can be overridden by
 creating a ``bifrost.yml`` file in the kolla custom config directory or in a
 bifrost sub directory.
+
 For example ``/etc/kolla/config/bifrost/bifrost.yml``
 
 ::
@@ -144,6 +158,7 @@ By default kolla mostly use bifrosts default playbook values when
 building the baremetal os image. The baremetal os image can be customised
 by creating a ``dib.yml`` file in the kolla custom config directory or in a
 bifrost sub directory.
+
 For example ``/etc/kolla/config/bifrost/dib.yml``
 
 ::
@@ -155,6 +170,13 @@ Deploy Bifrost
 
 Ansible
 -------
+
+Edit the ``/etc/kolla/globals.yml`` file and change the kolla_install_type to
+source if you enabled source build while building bifrost containers.
+
+::
+
+    kolla_install_type: "source"
 
 Development
 ___________
@@ -209,6 +231,7 @@ Source env variables
 ::
 
     cd /bifrost
+    bash ./scripts/env-setup.sh
     . env-vars
     . /opt/stack/ansible/hacking/env-setup
     cd playbooks/
