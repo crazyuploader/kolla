@@ -24,6 +24,8 @@ function copy_logs {
     # NOTE(SamYaple): Fix permissions for log extraction in gate
     chmod -R 777 /tmp/logs/kolla /tmp/logs/kolla_configs /tmp/logs/system_logs
     ara generate /tmp/logs/playbook_reports/
+
+    docker cp nova_libvirt:/var/log/libvirt -
 }
 
 function sanity_check {
@@ -82,6 +84,7 @@ EOF
     cat << EOF > /etc/kolla/config/nova/nova-compute.conf
 [libvirt]
 virt_type=qemu
+cpu_mode=none
 EOF
 
     cat << EOF > /etc/kolla/config/nova.conf
