@@ -143,6 +143,29 @@
     },
     {
       "key": {
+        "uuid": "ba5201f7_55011305",
+        "filename": "docker/opendaylight/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2017-01-06T12:27:28Z",
+      "side": 1,
+      "message": "odl is an infra component and currently we are not allowed to support source installs of infra components natively in the dockerfiles.\n\ni would not mind changing that personally but for now you should replace this with a block and provide a template overide example contrib.\n\ni will be submitting a patch to create the new directory for template files soon for dpdk so we should both rebase on that patch.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "e2180af635841a9f7d302bc619064bf6827da443",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba5201f7_160a5879",
         "filename": "docker/opendaylight/Dockerfile.j2",
         "patchSetId": 7
@@ -206,6 +229,29 @@
         "startChar": 4,
         "endLine": 13,
         "endChar": 26
+      },
+      "revId": "e2180af635841a9f7d302bc619064bf6827da443",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5201f7_5846aa4f",
+        "filename": "docker/opendaylight/neutron-server-template-overrides.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2017-01-06T12:27:28Z",
+      "side": 1,
+      "message": "the git clone should not be done via the template override.\nit should use the kolla-build plugin method.",
+      "range": {
+        "startLine": 4,
+        "startChar": 4,
+        "endLine": 5,
+        "endChar": 48
       },
       "revId": "e2180af635841a9f7d302bc619064bf6827da443",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
