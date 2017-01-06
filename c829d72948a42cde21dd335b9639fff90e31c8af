@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba5201f7_d811ba05",
+        "filename": "docker/opendaylight/Dockerfile.j2",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2017-01-06T12:42:54Z",
+      "side": 1,
+      "message": "this need to be refactored into a template override.\n\nI would replace this with a named block to make it simpler\n\n{% import \"macros.j2\" as macros with context %}\n\n{% elif install_type \u003d\u003d \u0027source\u0027 %}\n{% block opendaylight_source_install %}{% endblock %}\n{% endif %}\n\nin the template override just add\n\n{% block opendaylight_source_install %}\n\n{% if base_distro in [\u0027centos\u0027, \u0027oraclelinux\u0027, \u0027rhel\u0027] %}\n      {% set opendaylight_packages \u003d [\u0027java-1.8.0-openjdk\u0027] %}\n    {% elif base_distro in [\u0027ubuntu\u0027, \u0027debian\u0027] %}\n      {% set opendaylight_packages \u003d [\u0027openjdk-8-jre\u0027] %}\n    {% endif %}\n\n{{ macros.install_packages(opendaylight_packages | customizable(\"packages\")) }}\n\n{% set opendaylight_distro \u003d \u0027distribution-karaf-0.5.2-Boron-SR2\u0027 %}\nADD opendaylight-archive /opendaylight\nRUN ln -s /opendaylight/{{ opendaylight_distro }} /opt/opendaylight\n\n{% endblock %}",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "c829d72948a42cde21dd335b9639fff90e31c8af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5201f7_98a732bc",
+        "filename": "docker/opendaylight/Dockerfile.j2",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2017-01-06T12:42:54Z",
+      "side": 1,
+      "message": "is this path the same on centos and ubuntu?",
+      "range": {
+        "startLine": 47,
+        "startChar": 7,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "c829d72948a42cde21dd335b9639fff90e31c8af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5201f7_58e22a30",
+        "filename": "docker/opendaylight/neutron-server-template-overrides.j2",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2017-01-06T12:42:54Z",
+      "side": 1,
+      "message": "all template overrides should be moved to a dedicated folder not stored with the docker images.\n\nim creating a directory for storing them currently under the contrib dir.\n\nill post back with the link to the patch.\nonce the patch is up to create the template dir you should rebase this on top and move this into that directory.\n\ncurrently only one template override can be used at a time. that is being changed.\nas such you should also add the template overide for installing odl from source to the template override you are introducing.",
+      "revId": "c829d72948a42cde21dd335b9639fff90e31c8af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5201f7_98a1f2fa",
+        "filename": "docker/opendaylight/neutron-server-template-overrides.j2",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2017-01-06T12:42:54Z",
+      "side": 1,
+      "message": "only the pip install should be done in the template.\nthe git clone should be done via the kolla-build plugin mechanism\nalso im not sure if this will install networking-odl from pip or install the version from  the git repo you just cloned so you might what to use a relative \"./\" or absolute path instead.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 48
+      },
+      "revId": "c829d72948a42cde21dd335b9639fff90e31c8af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5201f7_f8cd9e66",
+        "filename": "docker/opendaylight/opendaylight-5-release.repo",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2017-01-06T12:42:54Z",
+      "side": 1,
+      "message": "do we need to enable a similar repo on ubuntu or is it packaged in the ubuntu cloud archive/main repos?",
+      "revId": "c829d72948a42cde21dd335b9639fff90e31c8af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
