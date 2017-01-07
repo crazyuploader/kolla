@@ -96,6 +96,7 @@ _PROFILE_OPTS = [
                     'tacker',
                     'telegraf',
                     'trove',
+                    'vitrage',
                     'zaqar',
                     'zookeeper',
                     'zun',
@@ -341,6 +342,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/trove-dashboard/'
                      'trove-dashboard-master.tar.gz')},
+    'horizon-plugin-vitrage-dashboard': {
+        'type': 'url',
+        'location': ('$tarballs_base/vitrage-dashboard/'
+                     'vitrage-dashboard-master.tar.gz')},
     'horizon-plugin-watcher-dashboard': {
         'type': 'url',
         'location': ('$tarballs_base/watcher-dashboard/'
@@ -485,6 +490,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/trove/'
                      'trove-master.tar.gz')},
+    'vitrage-base': {
+        'type': 'url',
+        'location': ('$tarballs_base/vitrage/'
+                     'vitrage-master.tar.gz')},
     'watcher-base': {
         'type': 'url',
         'location': ('$tarballs_base/watcher/'
