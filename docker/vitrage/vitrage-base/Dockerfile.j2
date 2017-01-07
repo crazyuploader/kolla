@@ -1,0 +1,28 @@
+FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% block vitrage_base_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% if install_type == 'binary' %}
+
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+
+{% elif install_type == 'source' %}
+
+RUN useradd --user-group --create-home --home-dir /var/lib/vitrage vitrage \
+    && chmod 755 /var/lib/vitrage \
+    && mkdir -p /etc/vitrage /var/lib/vitrage \
+    && chown -R vitrage: /etc/vitrage /var/lib/vitrage
+
+{% endif %}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+RUN touch /usr/local/bin/kolla_vitrage_extend_start \
+    && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_vitrage_extend_start \
+    && usermod -a -G kolla vitrage
+
+{% block vitrage_base_footer %}{% endblock %}
