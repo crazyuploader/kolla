@@ -511,6 +511,10 @@ class KollaWorker(object):
                 '{} is unavailable for {}'.format(self.install_type, self.base)
             )
 
+        if self.base == 'debian':
+            LOG.warning('Debian images are deprecated since Ocata and will '
+                        'be removed in the future')
+
         if self.install_type == 'binary':
             self.install_metatype = 'rdo'
         elif self.install_type == 'source':
