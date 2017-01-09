@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba5201f7_0508f690",
+        "filename": "docker/opendaylight/Dockerfile.j2",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2017-01-09T17:08:19Z",
+      "side": 1,
+      "message": "hi i should have mentioned this in my last review but can you update this to\n\n{% block opendaylight_source_install %}\nRUN echo \u0027{{ install_type }} not yet available for {{ base_distro }}\u0027 \\\n\u0026\u0026 /bin/false\n{% endblock %}\n\nif you try to do a source build of opendaylight without using a template-override it should fail as that is not supported.\n\nwith this change you will also need to excluded the odl container from being built in the source build jobs similar to https://review.openstack.org/#/c/342354/10/tests/test_build.py",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 53
+      },
+      "revId": "65fa2d12473c55e91a03b6e906d703b0ee9c7cb5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5201f7_053556f6",
+        "filename": "docker/opendaylight/Dockerfile.j2",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2017-01-09T17:08:19Z",
+      "side": 1,
+      "message": "nit: while this probably ok it would be more robust to grep so an initialization complete message or somting similar in the log output if available to ensure you dont have odd behavior on SSDs vs HDDs VSs in vms with distribute storage that said 15 seconds should be ok even for slow systems.",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "65fa2d12473c55e91a03b6e906d703b0ee9c7cb5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
