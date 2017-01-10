@@ -1,0 +1,46 @@
+FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% block dragonflow_base_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+    {% set zeromq_packages = [
+       'zeromq',
+       'python-zmq'
+    ] %}
+
+{% elif base_distro in ['ubuntu', 'debian'] %}
+    {% set zeromq_packages = [
+       'libzmq1',
+       'python-zmq'
+    ] %}
+
+{% endif %}
+{{ macros.install_packages(zeromq_packages | customizable("packages")) }}
+
+{% if install_type == 'binary' %}
+
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+
+{% elif install_type == 'source' %}
+
+ADD dragonflow-base-archive /dragonflow-base-source
+RUN ln -s dragonflow-base-source/* dragonflow \
+    && useradd --user-group --create-home --home-dir /var/lib/dragonflow dragonflow \
+    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /dragonflow \
+    && mkdir -p /etc/dragonflow \
+    && cp -r /dragonflow/etc/* /etc/dragonflow/ \
+    && chown -R dragonflow: /etc/dragonflow
+
+{% endif %}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+RUN usermod -a -G kolla dragonflow \
+    && touch /usr/local/bin/kolla_dragonflow_extend_start \
+    && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_dragonflow_extend_start
+
+{% block dragonflow_base_footer %}{% endblock %}
