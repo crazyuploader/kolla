@@ -10,10 +10,12 @@ MAINTAINER {{ maintainer }}
        {% set gnocchi_api_packages = [
             'openstack-gnocchi-api',
             'openstack-gnocchi-carbonara',
-            'openstack-gnocchi-indexer-sqlalchemy'
+            'openstack-gnocchi-indexer-sqlalchemy',
+            'httpd',
+            'mod_wsgi'
         ] %}
     {% elif base_distro in ['ubuntu'] %}
-        {% set gnocchi_api_packages = ['gnocchi-api'] %}
+        {% set gnocchi_api_packages = ['gnocchi-api', 'apache2', 'libapache2-mod-wsgi'] %}
     {% endif %}
 {{ macros.install_packages(gnocchi_api_packages | customizable("packages")) }}
 {% endif %}
