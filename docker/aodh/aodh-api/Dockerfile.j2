@@ -7,9 +7,9 @@ MAINTAINER {{ maintainer }}
 
 {% if install_type == 'binary' %}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
-       {% set aodh_api_packages = ['openstack-aodh-api'] %}
+       {% set aodh_api_packages = ['openstack-aodh-api', 'httpd', 'mod_wsgi'] %}
     {% elif base_distro in ['ubuntu'] %}
-        {% set aodh_api_packages = ['aodh-api'] %}
+        {% set aodh_api_packages = ['aodh-api', 'apache2', 'libapache2-mod-wsgi'] %}
     {% endif %}
 {{ macros.install_packages(aodh_api_packages | customizable("packages")) }}
 {% endif %}
