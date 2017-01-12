@@ -207,13 +207,21 @@ ENV DEBIAN_FRONTEND noninteractive
 # Reducing disk footprint
 COPY dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footprint
 
-# Need apt-transport-https BEFORE we replace sources.list or apt-get update wont work!
+{% block base_ubuntu_package_preflight %}
+# Need apt-transport-https and ca-certificates before replacing sources.list or
+# apt-get update will not work if any repositories are accessed via HTTPS
 RUN apt-get update \
     && apt-get -y install --no-install-recommends apt-transport-https ca-certificates \
     && apt-get clean
+{% endblock %}
 
+{% block base_ubuntu_package_custom_sources_list %}
 COPY sources.list.{{ base_distro }} /etc/apt/sources.list
+{% endblock %}
+
+{% block base_ubuntu_package_custom_apt_preferences %}
 COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
+{% endblock %}
 
 {% set base_apt_packages = [
    'apt-utils',
@@ -228,6 +236,7 @@ COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
    'tgt']
 %}
 
+{% block base_ubuntu_package_key_setup %}
 {% if base_distro == 'ubuntu' %}
     {# 05CE15085FC09D18E99EFB22684A14CF2582E0C5 -- InfluxDB Packaging Service <support@influxdb.com> #}
     {# 177F4010FE56CA3336300305F1656F24C74CD1D8 -- MariaDB Signing Key <signing-key@mariadb.org> #}
@@ -255,12 +264,15 @@ COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
       ['sudo',]
     %}
 {% endif %}
+{% endblock %}
 
 {% block base_ubuntu_package_installation %}
-{%- for key in base_apt_keys | customizable('apt_keys') %}
-    {%- if loop.first %}RUN {% else %}    && {% endif -%}
-    apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com:80 {{ key }} \
-{% endfor -%}
+    {%- block base_ubuntu_package_key_installation %}
+        {%- for key in base_apt_keys | customizable('apt_keys') %}
+            {%- if loop.first %}RUN {% else %}    && {% endif -%}
+            apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com:80 {{ key }} \
+        {% endfor -%}
+    {% endblock -%}
 {%- if base_apt_keys|length ==0 %}RUN {% else %}    && {% endif -%}
     apt-get update \
     && apt-get -y upgrade \
