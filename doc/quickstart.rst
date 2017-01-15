@@ -129,7 +129,7 @@ version available.
 
 Some implemented distro versions of Ansible are too old to use distro
 packaging. Currently, CentOS and RHEL package Ansible >2.0 which is suitable
-for use with Kolla. Note that you will need to enable access to the EPEL
+for use with Kolla. Note that it is mandatory to enable access to the EPEL
 repository to install via yum -- to do so, take a look at Fedora's EPEL `docs
 <https://fedoraproject.org/wiki/EPEL>`__ and `FAQ
 <https://fedoraproject.org/wiki/EPEL/FAQ>`__.
@@ -183,7 +183,7 @@ following command:
 This command will install the most recent stable version of Docker, but please
 note that Kolla releases are not in sync with Docker in any way, so some things
 could stop working with new version. The latest release of Kolla is tested to
-work with docker-engine >= 1.10.0. To check your Docker version run this
+work with docker-engine >= 1.10.0. To check the Docker version run this
 command:
 
 ::
@@ -192,8 +192,8 @@ command:
 
 When running with systemd, setup docker-engine with the appropriate information
 in the Docker daemon to launch with. This means setting up the following
-information in the ``docker.service`` file. If you do not set the MountFlags
-option correctly then ``kolla-ansible`` will fail to deploy the
+information in the ``docker.service`` file. If the MountFlags option is not
+set correctly than ``kolla-ansible`` will fail to deploy the
 ``neutron-dhcp-agent`` container and throws APIError/HTTPError. After adding
 the drop-in unit file as follows, reload and restart the Docker service:
 
@@ -216,8 +216,8 @@ Restart Docker by executing the following commands:
     systemctl daemon-reload
     systemctl restart docker
 
-On the target hosts you also need an updated version of the Docker python
-libraries:
+On the target hosts, an updated verson of the Docker python library is
+mandatory:
 
 .. note:: The old docker-python is obsoleted by python-docker-py.
 
@@ -279,8 +279,8 @@ On Ubuntu, apparmor will sometimes prevent libvirt from working.
    /usr/sbin/libvirtd: error while loading shared libraries:
    libvirt-admin.so.0: cannot open shared object file: Permission denied
 
-If you are seeing the libvirt container fail with the error above, disable the
-libvirt profile.
+If experiencing the libvirt container fails wiith the above error, disable
+the libvirt profile:
 
 ::
 
@@ -445,9 +445,10 @@ to include the MTU size to be used for Docker containers.
 
 .. note::
 
-   Verify that the MountFlags parameter is configured as shared. If you do not
-   set the MountFlags option correctly then kolla-ansible will fail to deploy the
-   neutron-dhcp-agent container and throws APIError/HTTPError.
+   Verify that the MountFlags parameter is configured as shared. If the
+   MountFlags option is incorrectly set, then kolla-ansible will fail to
+   deploy the neutron-dhcp-agent container and throw an APIError/HTTPError
+   exception.
 
 Restart Docker and ensure that Docker is running.
 
@@ -471,6 +472,9 @@ View the images.
 
 Developers running from master are required to build container images as
 the Docker Hub does not contain built images for the master branch.
+Reference the :doc:`image-building` for more advanced build configuration.
+
+To build images using default parameters run:
 Reference the :doc:`image-building` for more advanced build configuration.
 
 To build images using default parameters run:
@@ -548,8 +552,8 @@ deployment. Optionally, the passwords may be populate in the file by hand.
 Start by editing ``/etc/kolla/globals.yml``. Check and edit, if needed, these
 parameters: ``kolla_base_distro``, ``kolla_install_type``. The default for
 ``kolla_base_distro`` is ``centos`` and for ``kolla_install_type`` is
-``binary``. If you want to use ubuntu with source type, then you should make
-sure globals.yml has the following entries:
+``binary``. If using Ubuntu with source type, then globals.yaml should
+contain the following entries:
 
 ::
 
@@ -583,23 +587,21 @@ interface list in the ``network_interface`` variable.
     network_interface: "ens3"
 
 The ``neutron_external_interface`` variable is the interface that will be used
-for the external bridge in Neutron. Without this bridge the deployment instance
-traffic will be unable to access the rest of the Internet.
 
 ::
 
     neutron_external_interface: "ens4"
 
 In case of deployment using the **nested** environment (eg. Using Virtualbox
-VM’s, KVM VM’s), verify if your compute node supports hardware acceleration for
-virtual machines by executing the following command in the *compute node*.
+VM’s, KVM VM’s), verify if the compute nodes support hardware acceleration for
+virtual machines by executing the following command on the *compute nodes*.
 
 ::
 
     egrep -c '(vmx|svm)' /proc/cpuinfo
 
-If this command returns a value of **zero**, your compute node does not support
-hardware acceleration and you **must** configure libvirt to use **QEMU**
+If this command returns a value of **zero**, the compute node does not support
+hardware acceleration and ibvirt **must** be configured to use **QEMU**
 instead of KVM. Create a file /etc/kolla/config/nova/nova-compute.conf and add
 the content shown below.
 
@@ -645,7 +647,7 @@ Generate the ``admin-openrc.sh`` file. The file will be created in
 
     kolla-ansible post-deploy
 
-To test your deployment, run the following commands to initialize the network
+To test the deployment, run the following commands to initialize the network
 with a glance image and neutron networks.
 
 ::
@@ -671,3 +673,5 @@ default to ``kolla_internal_vip_address``.
 
 .. _Docker Hub Image Registry: https://hub.docker.com/u/kolla/
 .. _launchpad bug: https://bugs.launchpad.net/kolla/+filebug
+.. quickstart:
+
