@@ -5,13 +5,13 @@ MAINTAINER {{ maintainer }}
 
 {% import "macros.j2" as macros with context %}
 
+{% set kibana_packages = ['kibana'] %}
+{{ macros.install_packages(kibana_packages | customizable("packages")) }}
+
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN useradd -r -m --user-group kibana \
     && usermod -a -G kolla kibana \
     && chmod 755 /usr/local/bin/kolla_extend_start
-
-{% set kibana_packages = ['kibana'] %}
-{{ macros.install_packages(kibana_packages | customizable("packages")) }}
 
 {% block kibana_footer %}{% endblock %}
 {% block footer %}{% endblock %}
