@@ -8,6 +8,9 @@ MAINTAINER {{ maintainer }}
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' && /bin/false
 
 {% elif install_type == 'source' %}
+
+ENV ANSIBLE_FROM_PYPI True
+
 ADD bifrost-base-archive /bifrost-base-source
 COPY build_arg.yml /tmp/build_arg.yml
 RUN ln -s bifrost-base-source/* bifrost \
