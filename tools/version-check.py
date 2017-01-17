@@ -13,7 +13,7 @@
 # limitations under the License.
 
 import collections
-import logging
+from oslo_log import log as logging
 import os
 import re
 import sys
