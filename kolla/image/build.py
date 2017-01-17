@@ -24,6 +24,7 @@ import pprint
 import re
 import requests
 import shutil
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -303,7 +304,7 @@ class BuildTask(DockerTask):
                 image.status = STATUS_ERROR
                 return
 
-        elif source.get('type') == 'git':
+        elif source.get('type').startswith('git'):
             clone_dir = '{}-{}'.format(dest_archive,
                                        source['reference'].replace('/', '-'))
             try:
@@ -321,8 +322,20 @@ class BuildTask(DockerTask):
                 image.status = STATUS_ERROR
                 return
 
-            with tarfile.open(dest_archive, 'w') as tar:
-                tar.add(clone_dir, arcname=os.path.basename(clone_dir))
+            if source.get('type') == 'git+sdist':
+                self.logger.info("Creating sdist for %s", source['name'])
+                cwd = os.getcwd()
+                os.chdir(clone_dir)
+                sdist_output = subprocess.check_output(["python", "setup.py",
+                                                        "sdist"])
+                self.logger.debug(sdist_output)
+                dist_files = os.listdir(os.path.join(clone_dir, "dist"))
+                os.rename(os.path.join(clone_dir, "dist", dist_files[0]),
+                          dest_archive)
+                os.chdir(cwd)
+            else:
+                with tarfile.open(dest_archive, 'w') as tar:
+                    tar.add(clone_dir, arcname=os.path.basename(clone_dir))
 
         elif source.get('type') == 'local':
             self.logger.debug("Getting local archive from %s",
@@ -907,7 +920,7 @@ class KollaWorker(object):
                 installation['type'] = self.conf[section]['type']
                 installation['source'] = self.conf[section]['location']
                 installation['name'] = section
-                if installation['type'] == 'git':
+                if installation['type'].startswith('git'):
                     installation['reference'] = self.conf[section]['reference']
             return installation
 
