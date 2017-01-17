@@ -12,7 +12,7 @@
 
 
 from keystoneclient.v2_0 import client as ksclient
-import logging
+from oslo_log import log as logging
 
 logging.basicConfig(level=logging.WARNING)
 LOG = logging.getLogger(__name__)

@@ -18,7 +18,6 @@ import contextlib
 import datetime
 import errno
 import json
-import logging
 import os
 import pprint
 import re
@@ -34,6 +33,7 @@ import docker
 import git
 import jinja2
 from oslo_config import cfg
+from oslo_log import log as logging
 from requests import exceptions as requests_exc
 import six
 
