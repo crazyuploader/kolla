@@ -16,7 +16,7 @@ import argparse
 import glob
 import grp
 import json
-import logging
+from oslo_log import log as logging
 import os
 import pwd
 import shutil
