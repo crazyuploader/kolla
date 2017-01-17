@@ -3,6 +3,8 @@ MAINTAINER {{ maintainer }}
 
 {% block bifrost_base_header %}{% endblock %}
 
+{% import "macros.j2" as macros with context %}
+
 {% if install_type == 'binary' %}
 
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' && /bin/false
@@ -11,11 +13,15 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' && /bin/fa
 
 ENV ANSIBLE_FROM_PYPI True
 
+{% set bifrost_base_pip_packages = [
+    '/bifrost'
+] %}
+
 ADD bifrost-base-archive /bifrost-base-source
 COPY build_arg.yml /tmp/build_arg.yml
 RUN ln -s bifrost-base-source/* bifrost \
     && useradd --user-group bifrost \
-    && /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt /bifrost
+    && {{ macros.install_pip(bifrost_base_pip_packages | customizable("pip_packages")) }}
 
 WORKDIR /bifrost
 
