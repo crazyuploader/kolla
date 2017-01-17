@@ -15,8 +15,8 @@
 import collections
 import fnmatch
 import json
-import logging
 import os
+from oslo_log import log as logging
 import re
 import sys
 

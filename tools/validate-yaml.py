@@ -13,7 +13,7 @@
 # limitations under the License.
 
 import argparse
-import logging
+from oslo_log import log as logging
 import sys
 import yaml
 
