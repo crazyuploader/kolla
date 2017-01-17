@@ -1,5 +1,28 @@
 #!/bin/bash
 
+function assert_pid_file_absent() {
+    if [[ -f /var/lib/mysql/mariadb.pid ]]; then
+        echo "MariaDB pid file already present, exiting."
+        exit 1
+    fi
+}
+
+function assert_bootstrapped() {
+    # NOTE(jistr): The order of the checks matters, as bootstrap first
+    # creates the lock file and then it creates the data
+    # directory. Doing the check here in reversed creation order
+    # prevents a race condition when both bootstrap and worker
+    # containers could start a mysql process at the same time.
+    if [[ ! -e /var/lib/mysql/mysql ]]; then
+       echo "MariaDB data directory not present (bootstrap not run yet?), exiting."
+       exit 1
+    fi
+    if [[ -e /var/lib/mysql/bootstrap.lock ]]; then
+       echo "MariaDB data directory is locked for bootstrapping, exiting."
+       exit 1
+    fi
+}
+
 function bootstrap_db {
     mysqld_safe --wsrep-new-cluster --skip-networking --wsrep-on=OFF &
     # Wait for the mariadb server to be "Ready" before starting the security reset with a max timeout
@@ -51,9 +74,15 @@ fi
 
 # This catches all cases of the BOOTSTRAP variable being set, including empty
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
+    assert_pid_file_absent
+    touch /var/lib/mysql/bootstrap.lock
     mysql_install_db
     bootstrap_db
+    rm /var/lib/mysql/bootstrap.lock
     exit 0
+else
+    assert_pid_file_absent
+    assert_bootstrapped
 fi
 
 if [[ "${!BOOTSTRAP_ARGS[@]}" ]]; then
