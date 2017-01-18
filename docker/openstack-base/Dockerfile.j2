@@ -72,6 +72,7 @@ MAINTAINER {{ maintainer }}
             'python2-pyasn1',
             'python2-PyMySQL',
             'python-alembic',
+            'python-aodhclient',
             'python-amqp',
             'python-anyjson',
             'python-barbicanclient',
@@ -163,6 +164,7 @@ MAINTAINER {{ maintainer }}
 # This will prevent questions from being asked during the install
 ENV DEBIAN_FRONTEND noninteractive
         {% set openstack_base_packages = [
+            'python-aodhclient',
             'python-barbicanclient',
             'python-ceilometerclient',
             'python-congressclient',
@@ -247,6 +249,7 @@ RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
         'Tempita',
         'WebOb',
         'alembic',
+        'aodhclient',
         'amqp',
         'anyjson',
         'appdirs',
