@@ -16,6 +16,24 @@
       "revId": "65025f89bf048a63b9f985ec8943e65cae5226ab",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a3c09a3_a7312d5c",
+        "filename": "doc/image-building.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 23210
+      },
+      "writtenOn": "2017-01-18T02:08:14Z",
+      "side": 1,
+      "message": "https://github.com/openstack/kolla-ansible/blob/master/doc/image-building.rst#docker-insecure-registry-config\nThe kolla-ansible repo uses 4000 port to start registry\nAnd I don\u0027t find the file tools/deploy_registry, There is start-registry script in tools.\nI think this script also need modify, The following shows the configuration in kolla-ansible repo.\nhttps://github.com/openstack/kolla-ansible/blob/master/doc/multinode.rst#deploy-a-registry-required-for-multinode\nIt uses \"docker run -d -p 4000:5000 --restart\u003dalways --name registry registry:2\"\nIn facts,the 5000 port is also the port of keystone-api. So we\u0027d better use 4000 port instead of 5000 port to avoid conflict.",
+      "parentUuid": "7a3c09a3_c1b9d716",
+      "revId": "65025f89bf048a63b9f985ec8943e65cae5226ab",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
