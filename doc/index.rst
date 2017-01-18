@@ -65,6 +65,7 @@ Kolla Services
 
    ceph-guide
    external-ceph-guide
+   cinder-guide-hnas
    cinder-guide
    ironic-guide
    manila-guide
