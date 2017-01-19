@@ -13,11 +13,21 @@ MAINTAINER {{ maintainer }}
 RUN /bin/true
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
+{% if base_arch in ['ppc64le'] %}
     {% set dind_packages = [
-         'btrfs-tools', 
-         'docker-engine', 
+         'btrfs-tools',
+         'docker.io=1.10.3-0ubuntu6',
          'openssh-server'
     ] %}
+
+{% else %}
+    {% set dind_packages = [
+         'btrfs-tools',
+         'docker-engine',
+         'openssh-server'
+    ] %}
+{% endif %}
+
 {{ macros.install_packages(dind_packages | customizable("packages")) }}
 RUN pip --no-cache-dir install --upgrade docker-py
 
