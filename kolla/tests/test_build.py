@@ -28,8 +28,12 @@ FAKE_IMAGE = build.Image(
     parent=None, status=build.STATUS_MATCHED)
 FAKE_IMAGE_CHILD = build.Image(
     'image-child', 'image-child:latest',
-    '/fake/path2', parent_name='image-base',
+    '/fake/path', parent_name='image-base',
     parent=FAKE_IMAGE, status=build.STATUS_MATCHED)
+FAKE_IMAGE_CHILD1 = build.Image(
+    'image-child', 'image-child:latest',
+    '/fake/path', parent_name='image-base',
+    parent=FAKE_IMAGE, status=build.STATUS_UNMATCHED)
 
 
 class TasksTest(base.TestCase):
@@ -37,8 +41,10 @@ class TasksTest(base.TestCase):
     def setUp(self):
         super(TasksTest, self).setUp()
         self.image = FAKE_IMAGE.copy()
-        # NOTE(jeffrey4l): use a real, temporary dir
         self.image.path = self.useFixture(fixtures.TempDir()).path
+        self.imageChild = FAKE_IMAGE_CHILD.copy()
+        self.imageChild.path = self.useFixture(fixtures.TempDir()).path
+        # NOTE(jeffrey4l): use a real, temporary dir
 
     @mock.patch.dict(os.environ, clear=True)
     @mock.patch('docker.Client')
@@ -139,6 +145,74 @@ class TasksTest(base.TestCase):
 
         self.assertFalse(builder.success)
 
+    @mock.patch('docker.Client')
+    @mock.patch('requests.get')
+    @mock.patch('shutil.rmtree')
+    @mock.patch('shutil.copyfile')
+    @mock.patch('os.utime')
+    def test_process_source(self, mock_get, mock_client,
+                            mock_rmtree, mock_copyfile, mock_utime):
+        self.image.source = {
+            'source': 'http://fake/source',
+            'type': 'url',
+            'name': 'fake-image-base'
+        }
+        push_queue = mock.Mock()
+        builder = build.BuildTask(self.conf, self.image, push_queue)
+        get_result = builder.process_source(self.image, self.image.source)
+        self.assertIsNone(get_result)
+        self.assertEqual(self.image.status, build.STATUS_ERROR)
+        self.assertFalse(builder.success)
+        self.image.source = {
+            'source': 'http://fake/source',
+            'type': 'git',
+            'name': 'fake-image-base',
+            'reference': 'http://fake/reference'
+        }
+        push_queue = mock.Mock()
+        builder = build.BuildTask(self.conf, self.image, push_queue)
+        get_result = builder.process_source(self.image, self.image.source)
+        self.assertIsNone(get_result)
+        self.assertEqual(self.image.status, build.STATUS_ERROR)
+        self.assertFalse(builder.success)
+        self.image.source = {
+            'source': 'http://fake/source',
+            'type': 'local',
+            'name': 'fake-image-base'
+        }
+        push_queue = mock.Mock()
+        builder = build.BuildTask(self.conf, self.image, push_queue)
+        get_result = builder.process_source(self.image, self.image.source)
+        self.assertIsNotNone(get_result)
+        self.assertEqual(self.image.status, build.STATUS_ERROR)
+        self.assertFalse(builder.success)
+        self.image.source = {
+            'source': 'http://fake/source',
+            'type': None,
+            'name': 'fake-image-base'
+        }
+        push_queue = mock.Mock()
+        builder = build.BuildTask(self.conf, self.image, push_queue)
+        get_result = builder.process_source(self.image, self.image.source)
+        self.assertIsNone(get_result)
+        self.assertEqual(self.image.status, build.STATUS_ERROR)
+        self.assertFalse(builder.success)
+
+    @mock.patch('docker.Client')
+    def test_followups(self, mock_client):
+        self.imageChild.source = {
+            'source': 'http://fake/source',
+            'type': 'url',
+            'name': 'fake-image-base'
+        }
+        self.imageChild.children.append(FAKE_IMAGE_CHILD1)
+        push_queue = mock.Mock()
+        builder = build.BuildTask(self.conf, self.imageChild, push_queue)
+        builder.success = True
+        self.conf.push = FAKE_IMAGE_CHILD1
+        get_result = builder.followups
+        self.assertIsNotNone(get_result)
+
 
 class KollaWorkerTest(base.TestCase):
 
@@ -218,6 +292,12 @@ class KollaWorkerTest(base.TestCase):
                 break
         else:
             self.fail('Expected to find the base image in this test')
+
+    def test_set_time(self):
+        self.conf.set_override('install_type', 'source')
+        kolla = build.KollaWorker(self.conf)
+        kolla.setup_working_dir()
+        kolla.set_time()
 
     def _get_matched_images(self, images):
         return [image for image in images
