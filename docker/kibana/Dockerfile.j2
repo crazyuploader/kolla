@@ -7,9 +7,24 @@ MAINTAINER {{ maintainer }}
 
 {{ macros.configure_user(name='kibana') }}
 
+{% if base_arch in ['ppc64le'] and base_distro in ['ubuntu'] %}
+
+{% set kibana_packages = ['gcc','make','autoconf','build-essential','wget'] %}
+{{ macros.install_packages(kibana_packages | customizable("packages")) }}
+RUN wget https://download.elastic.co/kibana/kibana/kibana-4.6.2-linux-x86_64.tar.gz ; \
+    tar -xvf /kibana-4.6.2-linux-x86_64.tar.gz ; \
+    mv /kibana-4.6.2-linux-x86_64 /opt/kibana
+RUN wget http://nodejs.org/dist/v4.4.7/node-v4.4.7-linux-ppc64le.tar.gz ; \
+    tar -xvf /node-v4.4.7-linux-ppc64le.tar.gz ; \
+    cp /node-v4.4.7-linux-ppc64le/bin/*  /opt/kibana/node/bin/ ; \
+    chmod +x /opt/kibana/node/bin/node
+
+{% else %}
+
 {% set kibana_packages = ['kibana'] %}
 {{ macros.install_packages(kibana_packages | customizable("packages")) }}
 
+{% endif %}
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
 
