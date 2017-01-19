@@ -14,15 +14,24 @@ MAINTAINER {{ maintainer }}
         'mod_wsgi'
     ] %}
 {% elif base_distro in ['ubuntu', 'debian'] %}
-    {% set ironic_pxe_packages = [
-        'tftpd-hpa',
-        'syslinux-common',
-        'syslinux',
-        'pxelinux',
-        'apache2',
-        'ipxe',
-        'libapache2-mod-wsgi'
-    ] %}
+   {% if base_arch in ['ppc64le'] %}
+       {% set ironic_pxe_packages = [
+           'tftpd-hpa',
+           'syslinux-common',
+           'pxelinux'
+       ] %}
+   {% else %}
+       {% set ironic_pxe_packages = [
+           'tftpd-hpa',
+           'syslinux-common',
+           'syslinux',
+           'pxelinux',
+           'apache2',
+           'ipxe',
+           'libapache2-mod-wsgi'
+
+       ] %}
+   {% endif %}
 {% endif %}
 
 {{ macros.install_packages(ironic_pxe_packages | customizable("packages")) }}
