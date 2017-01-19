@@ -139,6 +139,61 @@ class TasksTest(base.TestCase):
 
         self.assertFalse(builder.success)
 
+    @mock.patch('docker.Client')
+    @mock.patch('requests.get')
+    @mock.patch('shutil.rmtree')
+    @mock.patch('shutil.copyfile')
+    @mock.patch('os.utime')
+    def test_process_source(self, mock_get, mock_client,\
+                            mock_rmtree, mock_copyfile, mock_utime):
+        self.image.source = {
+            'source': 'http://fake/source',
+            'type': 'url',
+            'name': 'fake-image-base'
+        }
+        push_queue = mock.Mock()
+        builder = build.BuildTask(self.conf, self.image, push_queue)
+        get_result = builder.process_source(self.image, self.image.source)
+        self.assertIsNone(get_result)
+        self.assertEqual(self.image.status, build.STATUS_ERROR)
+        self.assertFalse(builder.success)
+        self.image.source = {
+            'source': 'http://fake/source',
+            'type': 'git',
+            'name': 'fake-image-base',
+            'reference': 'http://fake/reference'
+        }
+        push_queue = mock.Mock()
+        builder = build.BuildTask(self.conf, self.image, push_queue)
+        get_result = builder.process_source(self.image, self.image.source)
+        self.assertIsNone(get_result)
+        self.assertEqual(self.image.status, build.STATUS_ERROR)
+        self.assertFalse(builder.success)
+        self.image.source = {
+            'source': 'http://fake/source',
+            'type': 'local',
+            'name': 'fake-image-base'
+        }
+        push_queue = mock.Mock()
+        builder = build.BuildTask(self.conf, self.image, push_queue)
+        get_result = builder.process_source(self.image, self.image.source)
+        self.assertIsNotNone(get_result)
+        self.assertEqual(self.image.status, build.STATUS_ERROR)
+        self.assertFalse(builder.success)
+        self.image.source = {
+            'source': 'http://fake/source',
+            'type': None,
+            'name': 'fake-image-base'
+        }
+        push_queue = mock.Mock()
+        builder = build.BuildTask(self.conf, self.image, push_queue)
+        get_result = builder.process_source(self.image, self.image.source)
+        self.assertIsNone(get_result)
+        self.assertEqual(self.image.status, build.STATUS_ERROR)
+        self.assertFalse(builder.success)
+
+
+
 
 class KollaWorkerTest(base.TestCase):
 
