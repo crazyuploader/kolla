@@ -21,6 +21,18 @@ MAINTAINER {{ maintainer }}
 
 {% elif base_distro == 'ubuntu' %}
 
+{% if base_arch == "ppc64le" %}
+    {% set nova_libvirt_packages = [
+        'ceph-common',
+        'libvirt-bin',
+        'pm-utils',
+        'qemu',
+        'qemu-block-extra',
+        'ebtables',
+    ] %}
+    {% set libvirt_group = 'libvirtd' %}
+{% else %}
+
     {% set nova_libvirt_packages = [
         'ceph-common',
         'libvirt-bin',
@@ -31,6 +43,8 @@ MAINTAINER {{ maintainer }}
         'ebtables',
         'xen-utils-4.6'
     ] %}
+
+{% endif %}
 
 {% elif base_distro == 'debian' %}
 
@@ -56,7 +70,11 @@ RUN rm -f /etc/libvirt/qemu/networks/default.xml /etc/libvirt/qemu/networks/auto
 
 {% endif %}
 
+{% if base_arch == "ppc64le" %}
+COPY extend_start_ppc.sh /usr/local/bin/kolla_extend_start
+{% else %}
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
+{% endif %}
 RUN chmod 755 /usr/local/bin/kolla_extend_start
 
 {% block nova_libvirt_footer %}{% endblock %}
