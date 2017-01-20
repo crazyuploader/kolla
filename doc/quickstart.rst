@@ -562,7 +562,7 @@ to the ``api_interface`` as specified in the ``globals.yml``
 
 ::
 
-    kolla_internal_vip_address: “192.168.137.79”
+    kolla_internal_vip_address: "192.168.137.79"
 
 .. note::
 
