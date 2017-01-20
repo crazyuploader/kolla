@@ -108,7 +108,7 @@ FAKE_DATA = {
             'pid_mode': '',
             'privileged': False,
             'volumes_from': None,
-            'restart_policy': 'unless-stopped',
+            'restart_policy': 'on-failure',
             'restart_retries': 10},
         'labels': {'build-date': '2016-06-02',
                    'kolla_version': '2.0.1',
