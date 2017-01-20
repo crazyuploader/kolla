@@ -516,9 +516,11 @@ class DockerWorker(object):
                                                  'always',
                                                  'unless-stopped']:
             options['restart_policy'] = {
-                'Name': self.params.get('restart_policy'),
-                'MaximumRetryCount': self.params.get('restart_retries')
+                'Name': self.params.get('restart_policy')
             }
+            if self.params.get('restart_policy') == 'on-failure':
+                options['restart_policy']['MaximumRetryCount'] = \
+                    self.params.get('restart_retries')
 
         if binds:
             options['binds'] = binds
