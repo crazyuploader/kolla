@@ -1,4 +1,8 @@
+{% if install_type == 'binary' %}
 FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+{% elif install_type == 'source' %}
+FROM {{ namespace }}/{{ image_prefix }}pip-base:{{ tag }}
+{% endif %}
 MAINTAINER {{ maintainer }}
 
 {% block openstack_base_header %}{% endblock %}
@@ -232,12 +236,6 @@ ENV DEBIAN_FRONTEND noninteractive
     {% endif %}
 
 {{ macros.install_packages(openstack_base_packages | customizable("packages")) }}
-
-{% block source_install_python_pip %}
-RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
-    && python get-pip.py \
-    && rm get-pip.py
-{% endblock %}
 
 {% set openstack_base_pip_packages = [
         'Babel',
