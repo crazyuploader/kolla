@@ -133,7 +133,7 @@ function config_senlin_dashboard {
 
 function config_solum_dashboard {
     config_dashboard "${ENABLE_SOLUM}" \
-        "${SITE_PACKAGES}/solum_dashboard/_50_solum.py.example" \
+        "${SITE_PACKAGES}/solum_dashboard/local/enabled/_50_solum.py" \
         "${SITE_PACKAGES}/openstack_dashboard/local/enabled/_50_solum.py"
 }
 
