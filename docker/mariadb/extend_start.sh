@@ -41,12 +41,13 @@ if [[ $(stat -c %U:%G /var/lib/mysql) != "mysql:mysql" ]]; then
     sudo chown mysql: /var/lib/mysql
 fi
 
+DB_LOG_DIR=${DB_LOG_DIR:-'/var/log/kolla/mariadb'}
 # Create log directory, with appropriate permissions
-if [[ ! -d "/var/log/kolla/mariadb" ]]; then
-    mkdir -p /var/log/kolla/mariadb
+if [[ ! -d "$DB_LOG_DIR" ]]; then
+    mkdir -p "$DB_LOG_DIR"
 fi
-if [[ $(stat -c %a /var/log/kolla/mariadb) != "755" ]]; then
-    chmod 755 /var/log/kolla/mariadb
+if [[ $(stat -c %a "$DB_LOG_DIR") != "755" ]]; then
+    chmod 755 "$DB_LOG_DIR"
 fi
 
 # This catches all cases of the BOOTSTRAP variable being set, including empty
