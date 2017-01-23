@@ -35,6 +35,7 @@ import git
 import jinja2
 from oslo_config import cfg
 from requests import exceptions as requests_exc
+import semantic_version
 import six
 
 # NOTE(SamYaple): Update the search path to prefer PROJECT_ROOT as the source
@@ -121,6 +122,7 @@ class DockerTask(task.Task):
 
     def __init__(self):
         super(DockerTask, self).__init__()
+        self._bc = None
         self._dc = None
 
     @property
@@ -128,8 +130,18 @@ class DockerTask(task.Task):
         if self._dc is not None:
             return self._dc
         docker_kwargs = self.docker_kwargs.copy()
-        self._dc = docker.Client(version='auto', **docker_kwargs)
+        self._dc = docker.DockerClient(version='auto', **docker_kwargs)
         return self._dc
+
+    @property
+    def bc(self):
+        # docker-py 2.0+ moves many client features to APIClient
+        if (semantic_version.Version(docker.version) >=
+                semantic_version.Version('2.0.0')):
+            self._bc = self.dc.api
+        else:
+            self._bc = self.dc
+        return self._bc
 
 
 class Image(object):
@@ -405,22 +417,23 @@ class BuildTask(DockerTask):
 
         buildargs = self.update_buildargs()
         try:
-            for response in self.dc.build(path=image.path,
+            for response in self.bc.build(path=image.path,
                                           tag=image.canonical_name,
                                           nocache=not self.conf.cache,
                                           rm=True,
                                           pull=pull,
                                           forcerm=self.forcerm,
-                                          buildargs=buildargs):
-                stream = json.loads(response.decode('utf-8'))
-                if 'stream' in stream:
-                    for line in stream['stream'].split('\n'):
+                                          buildargs=buildargs,
+                                          decode=True):
+                self.logger.debug("Raw response from Docker: '%s'" % response)
+                if 'stream' in response:
+                    for line in response['stream'].split('\n'):
                         if line:
                             self.logger.info('%s', line)
-                if 'errorDetail' in stream:
+                if 'errorDetail' in response:
                     image.status = STATUS_ERROR
                     self.logger.error('Error\'d with the following message')
-                    for line in stream['errorDetail']['message'].split('\n'):
+                    for line in response['errorDetail']['message'].split('\n'):
                         if line:
                             self.logger.error('%s', line)
                     return
