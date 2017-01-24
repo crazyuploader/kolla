@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "5a3905b3_9a337a13",
+        "filename": "kolla/tests/test_build.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-01-24T17:07:03Z",
+      "side": 1,
+      "message": "I think it\u0027s ok for a first patch, but really the process_source can fail for different reasons and these should be tested separately. Same goes for the success cases.",
+      "parentUuid": "5a3905b3_fb800df9",
+      "revId": "f14c5796b57116a05d82baca57f95cd5bc3754af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a3905b3_a7574d24",
         "filename": "kolla/tests/test_build.py",
         "patchSetId": 14
@@ -171,6 +189,24 @@
       "side": 1,
       "message": "Yes, it is build.STATUS_MATCHED before calling builder.process_source.",
       "parentUuid": "5a3905b3_a7574d24",
+      "revId": "f14c5796b57116a05d82baca57f95cd5bc3754af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a3905b3_da6c22d2",
+        "filename": "kolla/tests/test_build.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-01-24T17:07:03Z",
+      "side": 1,
+      "message": "Sorry, but you\u0027ll have to add self.assertEqual(self.image.status, build.STATUS_MATCHED) on line 178 to prove it :-/",
+      "parentUuid": "5a3905b3_3098ef77",
       "revId": "f14c5796b57116a05d82baca57f95cd5bc3754af",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -212,6 +248,24 @@
     },
     {
       "key": {
+        "uuid": "5a3905b3_ba659645",
+        "filename": "kolla/tests/test_build.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-01-24T17:07:03Z",
+      "side": 1,
+      "message": "It would be useful to check what\u0027s in the queue. In this case we should see the push task (I believe) and no build task.\n\nAlso please adjust the name of the test to reflect what you\u0027re actually testing.",
+      "parentUuid": "5a3905b3_01f2c805",
+      "revId": "f14c5796b57116a05d82baca57f95cd5bc3754af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a3905b3_e7331512",
         "filename": "kolla/tests/test_build.py",
         "patchSetId": 14
@@ -247,6 +301,24 @@
     },
     {
       "key": {
+        "uuid": "5a3905b3_3a0a8626",
+        "filename": "kolla/tests/test_build.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-01-24T17:07:03Z",
+      "side": 1,
+      "message": "Right, we want to check that the method does what it is supposed to do, not that it returns without raising an exception.\n\nIn your case, you want to check that we call os.utime if (and only if) the working dir is not empty.",
+      "parentUuid": "5a3905b3_36cd4c66",
+      "revId": "f14c5796b57116a05d82baca57f95cd5bc3754af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a3905b3_073741ff",
         "filename": "kolla/tests/test_methods.py",
         "patchSetId": 14
@@ -276,6 +348,24 @@
       "side": 1,
       "message": "output is the long string with the curl commands into it. So as per the current packages one of url package and other without url package. So it seems fine to me.",
       "parentUuid": "5a3905b3_073741ff",
+      "revId": "f14c5796b57116a05d82baca57f95cd5bc3754af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a3905b3_754fc133",
+        "filename": "kolla/tests/test_methods.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-01-24T17:07:03Z",
+      "side": 1,
+      "message": "Exactly, please check that the output is a valid apt command that installs the desired packages. The easiest is to do an exact match.",
+      "parentUuid": "5a3905b3_9f97ecea",
       "revId": "f14c5796b57116a05d82baca57f95cd5bc3754af",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
