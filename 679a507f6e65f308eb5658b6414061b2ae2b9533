@@ -16,6 +16,24 @@
       "revId": "679a507f6e65f308eb5658b6414061b2ae2b9533",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a3905b3_d58075f9",
+        "filename": "docker/ceph/cephfs-fuse/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 9237
+      },
+      "writtenOn": "2017-01-24T17:10:05Z",
+      "side": 1,
+      "message": "Its usage then goes from:\ndocker run kolla/cephfs-fuse -v /mnt:/mnt:shared /mnt/mymount\n\nto needing to generate a /etc/kolla/cephfs,\ndocker run kolla/cephfs-fuse -v /etc/kolla/cephfs/:/var/lib/kolla -v /mnt:/mnt:shared -E args\u003d\"\u003cother args\u003e /mnt/mymount\"\n\nFor this particular case, I don\u0027t see a need to copy files into the container, so not using it simplifies the usability I think. Though the user can just change entrypoint on the cli back to kolla_start if they really wanted to.",
+      "parentUuid": "5a3905b3_e7c95527",
+      "revId": "679a507f6e65f308eb5658b6414061b2ae2b9533",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
