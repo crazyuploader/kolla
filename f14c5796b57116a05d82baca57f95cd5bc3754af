@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a3905b3_27435d6d",
+        "filename": "kolla/tests/test_build.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-01-24T13:13:34Z",
+      "side": 1,
+      "message": "I\u0027d suggest we use a more descriptive name, like FAKE_IMAGE_CHILD_UNMATCHED",
+      "revId": "f14c5796b57116a05d82baca57f95cd5bc3754af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a3905b3_4746a97b",
+        "filename": "kolla/tests/test_build.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-01-24T13:13:34Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "f14c5796b57116a05d82baca57f95cd5bc3754af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a3905b3_6761e504",
+        "filename": "kolla/tests/test_build.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-01-24T13:13:34Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "f14c5796b57116a05d82baca57f95cd5bc3754af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a3905b3_875c114c",
+        "filename": "kolla/tests/test_build.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-01-24T13:13:34Z",
+      "side": 1,
+      "message": "Ideally we would like to test the different source types in separate tests (they are different enough).",
+      "revId": "f14c5796b57116a05d82baca57f95cd5bc3754af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a3905b3_a7574d24",
+        "filename": "kolla/tests/test_build.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-01-24T13:13:34Z",
+      "side": 1,
+      "message": "I\u0027m surprised to see that the local source type sets the build status to ERROR when I look at the process_source code (it doesn\u0027t, and yes it\u0027s a bug, it should when the source doesn\u0027t exist). Can you make sure the image.status is build.STATUS_MATCHED before calling builder.process_source? You\u0027ll see that you\u0027re re-using the image object without resetting it to its original state between runs.\n\nIMO, it would be more useful to test the successful case.",
+      "revId": "f14c5796b57116a05d82baca57f95cd5bc3754af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a3905b3_c7529934",
+        "filename": "kolla/tests/test_build.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-01-24T13:13:34Z",
+      "side": 1,
+      "message": "The self.assertIsNotNone is of very low value here, since test_followups returns a list. It would be more useful to check the number of elements.\n\nYou\u0027re testing that an unmatched image doesn\u0027t get added to the followups, please make it explicit with the test name. We would also like to test the opposite case, where an image gets added to the followups.",
+      "revId": "f14c5796b57116a05d82baca57f95cd5bc3754af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a3905b3_e7331512",
+        "filename": "kolla/tests/test_build.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-01-24T13:13:34Z",
+      "side": 1,
+      "message": "Aren\u0027t you missing an assert or something?",
+      "revId": "f14c5796b57116a05d82baca57f95cd5bc3754af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a3905b3_073741ff",
+        "filename": "kolla/tests/test_methods.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-01-24T13:13:34Z",
+      "side": 1,
+      "message": "Please match exactly the output you expect.",
+      "revId": "f14c5796b57116a05d82baca57f95cd5bc3754af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
