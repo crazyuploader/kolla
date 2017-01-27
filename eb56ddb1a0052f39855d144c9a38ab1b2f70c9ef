@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a461143_08c6f847",
+        "filename": "contrib/template-override/ovs-dpdk-source.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 21061
+      },
+      "writtenOn": "2017-01-27T13:19:34Z",
+      "side": 1,
+      "message": "Kernel headers should not be installed. It\u0027s not needed (dpdk kernel modules are not built anyway) and additionally it fails when the host os has a different os/kernel version than the base os image. $(uname -r) is evaulated on the build host, not inside the docker image build.",
+      "revId": "eb56ddb1a0052f39855d144c9a38ab1b2f70c9ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a461143_e3270d10",
+        "filename": "contrib/template-override/ovs-dpdk-source.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 21061
+      },
+      "writtenOn": "2017-01-27T13:19:34Z",
+      "side": 1,
+      "message": "when using ovs as a souce package (not as a plugin):\nADD ovsdpdk-archive /ovs",
+      "revId": "eb56ddb1a0052f39855d144c9a38ab1b2f70c9ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a461143_48c80023",
+        "filename": "contrib/template-override/ovs-dpdk-source.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 21061
+      },
+      "writtenOn": "2017-01-27T13:19:34Z",
+      "side": 1,
+      "message": "note: this fails when installing plugins as type \u0027local\u0027 (plugin directories can/will have different names then)",
+      "revId": "eb56ddb1a0052f39855d144c9a38ab1b2f70c9ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a461143_c302116f",
+        "filename": "doc/template-override/ovs-dpdk-source.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 21061
+      },
+      "writtenOn": "2017-01-27T13:19:34Z",
+      "side": 1,
+      "message": "better approach would be to use ovs as a source package and only dpdk as a plugin:\n\n[ovsdpdk]\ntype\u003dgit\nlocation\u003dhttps://github.com/openvswitch/ovs.git\nreference\u003dv2.6.0",
+      "revId": "eb56ddb1a0052f39855d144c9a38ab1b2f70c9ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a461143_23acb533",
+        "filename": "doc/template-override/ovs-dpdk-source.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 21061
+      },
+      "writtenOn": "2017-01-27T13:19:34Z",
+      "side": 1,
+      "message": "I already commented this earlier, but no reply so far: ovs_datapath-\u003enetdev setting should not automatically imply dpdk usage from my point of view (netdev can be used of other purposes than dpdk as well)",
+      "revId": "eb56ddb1a0052f39855d144c9a38ab1b2f70c9ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a461143_8309e9df",
+        "filename": "docker/ovsdpdk/ovsdpdk/Dockerfile.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21061
+      },
+      "writtenOn": "2017-01-27T13:19:34Z",
+      "side": 1,
+      "message": "\"ovsdpdk-base\" image name should be rather used to keep kolla convention for parent service images",
+      "revId": "eb56ddb1a0052f39855d144c9a38ab1b2f70c9ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
