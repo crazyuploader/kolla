@@ -51,8 +51,11 @@ fi
 
 # This catches all cases of the BOOTSTRAP variable being set, including empty
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
-    mysql_install_db
-    bootstrap_db
+    # Do not bootstrap if already running with the expected password
+    if ! mysqladmin -uroot -p"${DB_ROOT_PASSWORD}" status ; then
+        mysql_install_db
+        bootstrap_db
+    fi
     exit 0
 fi
 
