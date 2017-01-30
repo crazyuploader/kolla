@@ -46,7 +46,7 @@ Bring up the second network interface if it is down.
 
 ::
 
-    ip link set ens4 up
+    ip link set eth1 up
 
 Verify if the second interface has an IP address.
 
@@ -400,8 +400,8 @@ Edit the ``/etc/kolla/globals.yml`` file to configure interfaces.
 
 ::
 
-    network_interface: "ens3"
-    neutron_external_interface: "ens4"
+    network_interface: "eth0"
+    neutron_external_interface: "eth1"
 
 Generate passwords. This will populate all empty fields in the
 ``/etc/kolla/passwords.yml`` file using randomly generated values to secure the
@@ -580,7 +580,7 @@ interface list in the ``network_interface`` variable.
 
 ::
 
-    network_interface: "ens3"
+    network_interface: "eth0"
 
 The ``neutron_external_interface`` variable is the interface that will be used
 for the external bridge in Neutron. Without this bridge the deployment instance
@@ -588,7 +588,7 @@ traffic will be unable to access the rest of the Internet.
 
 ::
 
-    neutron_external_interface: "ens4"
+    neutron_external_interface: "eth1"
 
 In case of deployment using the **nested** environment (eg. Using Virtualbox
 VM’s, KVM VM’s), verify if your compute node supports hardware acceleration for
