@@ -11,6 +11,7 @@
 # limitations under the License.
 
 import itertools
+import os
 
 from oslo_config import cfg
 from oslo_config import types
@@ -19,6 +20,7 @@ from kolla.version import version_info as version
 
 
 BASE_OS_DISTRO = ['centos', 'rhel', 'ubuntu', 'oraclelinux', 'debian']
+BASE_ARCH = ['x86_64', 'ppc64le', 'aarch64']
 DISTRO_RELEASE = {
     'centos': '7',
     'rhel': '7',
@@ -145,6 +147,8 @@ _PROFILE_OPTS = [
                 help='Gate images')
 ]
 
+hostarch = os.uname()[4]
+
 _CLI_OPTS = [
     cfg.StrOpt('base', short='b', default='centos',
                choices=BASE_OS_DISTRO,
@@ -153,7 +157,12 @@ _CLI_OPTS = [
     cfg.StrOpt('base-tag', default='latest',
                help='The base distro image tag'),
     cfg.StrOpt('base-image',
-               help='The base image name. Default is the same with base'),
+               help='The base image name. Default is the same with base. '
+                    'For non-x86 architectures use full name like '
+                    '"aarch64/debian".'),
+    cfg.StrOpt('base-arch', default=hostarch,
+               choices=BASE_ARCH,
+               help='The base architecture. Default is same as host'),
     cfg.BoolOpt('debug', short='d', default=False,
                 help='Turn on debugging log level'),
     cfg.DictOpt('build-args',
