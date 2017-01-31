@@ -185,6 +185,9 @@ RUN yum -y install \
 
     {% if install_type == 'source' %}
 
+{% set base_compiler_packages = [
+    'gcc',
+] %}
 {% set base_centos_source_packages = [
     'curl',
     'sudo',
@@ -225,6 +228,7 @@ RUN apt-get update \
 
 {% block base_ubuntu_package_sources_list %}
 COPY sources.list.{{ base_distro }} /etc/apt/sources.list
+COPY sources.list.{{ base_distro }}.{{ base_arch }} /etc/apt/sources.list.d/{{ base_arch }}.list
 {% endblock %}
 
 {% block base_ubuntu_package_apt_preferences %}
@@ -243,6 +247,9 @@ COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
    'sudo',
    'tgt']
 %}
+{% set base_compiler_packages = [
+    'build-essential',
+] %}
 
 {% if base_distro == 'ubuntu' %}
     {# 05CE15085FC09D18E99EFB22684A14CF2582E0C5 -- InfluxDB Packaging Service <support@influxdb.com> #}
@@ -272,6 +279,7 @@ COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
       '418A7F2FB0E1E6E7EABF6FE8C2E73424D59097AB',
       '901F9177AB97ACBE',
       'E84AC2C0460F3994',
+      'E13D88F7E3C1D56C',
     ] %}
     {% set base_apt_packages = base_apt_packages +
       ['sudo',]
@@ -317,8 +325,19 @@ COPY sudoers /etc/sudoers
 COPY curlrc /root/.curlrc
 
 {% block dumb_init_installation %}
+{% if base_arch != 'x86_64' %}
+{{ macros.install_packages(base_compiler_packages) }}
+
+RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
+    && python get-pip.py \
+    && rm get-pip.py \
+    && pip --no-cache-dir install  --prefix='/usr/local' dumb-init \
+    && chmod +x /usr/local/bin/dumb-init
+
+{% else %}
 RUN curl -sSL https://github.com/Yelp/dumb-init/releases/download/v1.1.3/dumb-init_1.1.3_amd64 -o /usr/local/bin/dumb-init \
     && chmod +x /usr/local/bin/dumb-init
+{% endif %}
 {% endblock %}
 
 RUN touch /usr/local/bin/kolla_extend_start \
