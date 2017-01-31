@@ -1,4 +1,8 @@
+{% if base_arch != ['x86_64'] %}
+FROM {{ base_arch }}/{{ base_image }}:{{ base_distro_tag }}
+{% else %}
 FROM {{ base_image }}:{{ base_distro_tag }}
+{% endif %}
 MAINTAINER {{ maintainer }}
 
 {# NOTE(SamYaple): Avoid uid/gid conflicts by creating each user/group up front. #}
@@ -225,6 +229,10 @@ RUN apt-get update \
 
 {% block base_ubuntu_package_sources_list %}
 COPY sources.list.{{ base_distro }} /etc/apt/sources.list
+
+{% if base_arch != 'x86_64' %}
+RUN sed -i -e 's+archive.ubuntu.com/ubuntu+ports.ubuntu.com/ubuntu-ports+g' /etc/apt/sources.list
+{% endif %}
 {% endblock %}
 
 {% block base_ubuntu_package_apt_preferences %}
@@ -313,8 +321,23 @@ COPY sudoers /etc/sudoers
 COPY curlrc /root/.curlrc
 
 {% block dumb_init_installation %}
+{% if base_arch != 'x86_64' %}
+
+   {% if base_distro == 'ubuntu' %}
+RUN apt-get -y install  --no-install-recommends build-essential  gcc
+   {% elif base_distro == 'centos' %}
+RUN yum -y install gcc
+   {% endif %}
+RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
+    && python get-pip.py \
+    && rm get-pip.py \
+    && pip --no-cache-dir install  --prefix='/usr/local' dumb-init \
+    && chmod +x /usr/local/bin/dumb-init
+
+{% else %}
 RUN curl -sSL https://github.com/Yelp/dumb-init/releases/download/v1.1.3/dumb-init_1.1.3_amd64 -o /usr/local/bin/dumb-init \
     && chmod +x /usr/local/bin/dumb-init
+{% endif %}
 {% endblock %}
 
 RUN touch /usr/local/bin/kolla_extend_start \
