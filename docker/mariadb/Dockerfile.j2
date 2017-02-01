@@ -1,33 +1,33 @@
-FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+FROM mariadb:10.1
 MAINTAINER {{ maintainer }}
 
+RUN apt-get update && apt-get -y install curl
+RUN groupadd kolla
+
+COPY set_configs.py /usr/local/bin/kolla_set_configs
+COPY start.sh /usr/local/bin/kolla_start
+COPY sudoers /etc/sudoers
+COPY curlrc /root/.curlrc
+
+{% block dumb_init_installation %}
+RUN curl -sSL https://github.com/Yelp/dumb-init/releases/download/v1.2.0/dumb-init_1.2.0_amd64 -o /usr/local/bin/dumb-init \
+    && chmod +x /usr/local/bin/dumb-init
+{% endblock %}
+
+RUN touch /usr/local/bin/kolla_extend_start \
+    && chmod 755 /usr/local/bin/kolla_start /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_set_configs \
+    && chmod 440 /etc/sudoers \
+    && mkdir -p /var/log/kolla \
+    && chown  :kolla /var/log/kolla \
+    && chmod 2775 /var/log/kolla \
+    && rm -f /tmp/kolla_bashrc
+
+CMD ["kolla_start"]
 {% block mariadb_header %}{% endblock %}
 
 {% import "macros.j2" as macros with context %}
 
 {{ macros.configure_user(name='mysql') }}
-
-{% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
-    {% set mariadb_packages = [
-        'MariaDB-Galera-server',
-        'MariaDB-client',
-        'rsync',
-        'galera',
-        'socat',
-        'hostname',
-        'percona-xtrabackup',
-        'pv',
-        'tar',
-        'expect'
-    ] %}
-{% elif base_distro in ['ubuntu', 'debian'] %}
-    {% set mariadb_packages = [
-        'mariadb-galera-server',
-        'percona-xtrabackup',
-        'socat',
-        'expect'
-    ] %}
-{% endif %}
 
 {{ macros.install_packages(mariadb_packages | customizable("packages")) }}
 COPY mariadb_sudoers /etc/sudoers.d/kolla_mariadb_sudoers
