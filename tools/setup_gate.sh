@@ -163,3 +163,4 @@ setup_ansible
 setup_node
 setup_registry
 setup_config
+exit 1
