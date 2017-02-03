@@ -12,10 +12,10 @@ function setup_disk {
         sudo /sbin/swapon /swapfile
     fi
 
-    if [ ! -f /docker ]; then
-        sudo dd if=/dev/zero of=/docker bs=1M count=20480
-        sudo losetup -f /docker
-        DEV=$(losetup -a | awk -F: '/\/docker/ {print $1}')
+    if [ ! -f /tmp/docker ]; then
+        sudo dd if=/dev/zero of=/tmp/docker bs=1M count=20480
+        sudo losetup -f /tmp/docker
+        DEV=$(losetup -a | awk -F: '/\/tmp\/docker/ {print $1}')
     fi
 
     # Format Disks and setup Docker to use BTRFS
@@ -44,7 +44,7 @@ gpgcheck=1
 gpgkey=https://yum.dockerproject.org/gpg
 EOF
 
-sudo yum -y install libffi-devel openssl-devel docker-engine-1.12.6 docker-engine-selinux-1.12.6 btrfs-progs
+sudo yum -y install libffi-devel openssl-devel docker-engine btrfs-progs
 
 setup_disk
 
