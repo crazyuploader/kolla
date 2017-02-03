@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1a430d35_e31d9610",
+        "filename": "contrib/template-override/ovs-dpdk-source.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2017-02-03T18:52:06Z",
+      "side": 1,
+      "message": "this is jsut pulling in the kernel headers.\nthey dont need to match exactly but there is no metapackage that i can use such as kernel-devel-generic.\n\ndpdk needs these to be installed but only for some macros/defines as far as i am aware so as we are not compiling any of the dpdk kernel modules such as kni or igb_uio these will not be used for linking to the kernel and therefor do not need to match the headres on the target plathform.",
+      "parentUuid": "3a461143_d90da03f",
+      "revId": "eb56ddb1a0052f39855d144c9a38ab1b2f70c9ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a461143_e3270d10",
         "filename": "contrib/template-override/ovs-dpdk-source.j2",
         "patchSetId": 14
@@ -71,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1a430d35_63bfe6d0",
+        "filename": "contrib/template-override/ovs-dpdk-source.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2017-02-03T18:52:06Z",
+      "side": 1,
+      "message": "it may work with tar balls only but for this example code i specifcaly chose to suppot git only.",
+      "parentUuid": "3a461143_48c80023",
+      "revId": "eb56ddb1a0052f39855d144c9a38ab1b2f70c9ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a461143_c302116f",
         "filename": "doc/template-override/ovs-dpdk-source.rst",
         "patchSetId": 14
@@ -82,6 +118,24 @@
       "writtenOn": "2017-01-27T13:19:34Z",
       "side": 1,
       "message": "better approach would be to use ovs as a source package and only dpdk as a plugin:\n\n[ovsdpdk]\ntype\u003dgit\nlocation\u003dhttps://github.com/openvswitch/ovs.git\nreference\u003dv2.6.0",
+      "revId": "eb56ddb1a0052f39855d144c9a38ab1b2f70c9ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a430d35_23ab1e76",
+        "filename": "doc/template-override/ovs-dpdk-source.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2017-02-03T18:52:06Z",
+      "side": 1,
+      "message": "that is ment to be done for separate container not for adding multiple source repos to a single base container.\n\ni dont see how i could also add dpdk this way.",
+      "parentUuid": "3a461143_c302116f",
       "revId": "eb56ddb1a0052f39855d144c9a38ab1b2f70c9ef",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -105,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "1a430d35_2375def8",
+        "filename": "doc/template-override/ovs-dpdk-source.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2017-02-03T18:52:06Z",
+      "side": 1,
+      "message": "actually it cant.\nos-vif has an outstanding bug that means you cannot use the bsd netdev implementation or any other non dpdk implementation with the netdev datapath.\n\nhttps://bugs.launchpad.net/os-vif/+bug/1632372\n\nthat said its on my todo list to fix that bug in pike so i will use a different parameter here to enable dpdk explicitly. thanks for your feedback.",
+      "parentUuid": "3a461143_23acb533",
+      "revId": "eb56ddb1a0052f39855d144c9a38ab1b2f70c9ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a461143_8309e9df",
         "filename": "docker/ovsdpdk/ovsdpdk/Dockerfile.j2",
         "patchSetId": 14
@@ -116,6 +188,47 @@
       "writtenOn": "2017-01-27T13:19:34Z",
       "side": 1,
       "message": "\"ovsdpdk-base\" image name should be rather used to keep kolla convention for parent service images",
+      "revId": "eb56ddb1a0052f39855d144c9a38ab1b2f70c9ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a430d35_23a87e1f",
+        "filename": "docker/ovsdpdk/ovsdpdk/Dockerfile.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2017-02-03T18:52:06Z",
+      "side": 1,
+      "message": "you mean this file should be ovsdpdk-base.\n\ni had some issues with that if i recall corectly as i think you cannot use plugins with base images.\ni can take a look again. but this file should inherit for base.",
+      "parentUuid": "3a461143_8309e9df",
+      "revId": "eb56ddb1a0052f39855d144c9a38ab1b2f70c9ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a430d35_9e81854d",
+        "filename": "docker/ovsdpdk/ovsdpdk/Dockerfile.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2017-02-03T18:52:06Z",
+      "side": 1,
+      "message": "i may be able to enable this via \nhttps://copr.fedorainfracloud.org/coprs/pmatilai/dpdk-snapshot/packages/\nbased on \nhttps://github.com/openstack/networking-ovn/blob/a60b70369eb4bd7984a760a46d146e280cab2fe4/doc/source/install.rst#packaging\nin a follow up commit but initially i will leave it as out of scope.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 13
+      },
       "revId": "eb56ddb1a0052f39855d144c9a38ab1b2f70c9ef",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
