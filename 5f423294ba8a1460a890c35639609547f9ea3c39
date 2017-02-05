@@ -39,6 +39,125 @@
       "revId": "5f423294ba8a1460a890c35639609547f9ea3c39",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a430d35_ccba6be1",
+        "filename": "specs/consistent-uid-gid.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2017-02-05T15:08:06Z",
+      "side": 1,
+      "message": "no need touch the container host. no need create the user in host OS.",
+      "revId": "5f423294ba8a1460a890c35639609547f9ea3c39",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a430d35_ecbd67d8",
+        "filename": "specs/consistent-uid-gid.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2017-02-05T15:08:06Z",
+      "side": 1,
+      "message": "different cosistent uid?  \nwhy not the same uid?",
+      "revId": "5f423294ba8a1460a890c35639609547f9ea3c39",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a430d35_0cb553ed",
+        "filename": "specs/consistent-uid-gid.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2017-02-05T15:08:06Z",
+      "side": 1,
+      "message": "uid/gid should be configured during build stage, so it should be in kolla-build.conf file at least.\n\ni propose to use static map in build.py script. the mapping shouldn\u0027t be changed after it is created. otherwise it will cause upgrade issue agasin.\n\nso just add a dict like:\n\nuid_mapping \u003d {\n\"nova\": (10001,10001),\n\"glance\": (10002, 1002)\n}",
+      "revId": "5f423294ba8a1460a890c35639609547f9ea3c39",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a430d35_2cb84fe5",
+        "filename": "specs/consistent-uid-gid.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2017-02-05T15:08:06Z",
+      "side": 1,
+      "message": "no. this is not neccessary.  Just create the user when need.",
+      "revId": "5f423294ba8a1460a890c35639609547f9ea3c39",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a430d35_4ccf5b7f",
+        "filename": "specs/consistent-uid-gid.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2017-02-05T15:08:06Z",
+      "side": 1,
+      "message": "this is still needed, like /var/log/kolla/\u003cservice\u003e\n\nwe may need remove permissions section in config.json file.",
+      "revId": "5f423294ba8a1460a890c35639609547f9ea3c39",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a430d35_6cca5770",
+        "filename": "specs/consistent-uid-gid.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2017-02-05T15:08:06Z",
+      "side": 1,
+      "message": "no need. we do not need create the same user/group on host.\n\nuser name and group name is used for human. the host only know uid and gid.",
+      "revId": "5f423294ba8a1460a890c35639609547f9ea3c39",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a430d35_8cc9437b",
+        "filename": "specs/consistent-uid-gid.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2017-02-05T15:08:06Z",
+      "side": 1,
+      "message": "what that means?\n\ni guess you are meaning: when install nova-api package, it create nova user automatically. if so, it is not big deal, nova-api won\u0027t create user again if it exist already.",
+      "revId": "5f423294ba8a1460a890c35639609547f9ea3c39",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
