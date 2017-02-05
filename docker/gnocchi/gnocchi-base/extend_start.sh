@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 # Create log dir for Gnocchi logs
 GNOCCHI_LOG_DIR="/var/log/kolla/gnocchi"

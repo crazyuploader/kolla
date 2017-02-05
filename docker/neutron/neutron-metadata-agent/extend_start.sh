@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 # Only update permissions if permissions need to be updated
 if [[ $(stat -c %U:%G /var/lib/neutron/kolla) != "neutron:neutron" ]]; then

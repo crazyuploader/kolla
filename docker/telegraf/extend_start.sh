@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 TELEGRAF_LOG_DIR="/var/log/kolla/telegraf"
 

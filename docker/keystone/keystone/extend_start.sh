@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 function kolla_kubernetes {
     KUBE_TOKEN=$(</var/run/secrets/kubernetes.io/serviceaccount/token)

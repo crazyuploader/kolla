@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 if [[ ! -d "/var/log/kolla/nova" ]]; then
     mkdir -p /var/log/kolla/nova

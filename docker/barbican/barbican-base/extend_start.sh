@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 # Create log dir for Barbican logs
 LOG_DIR="/var/log/kolla/barbican"

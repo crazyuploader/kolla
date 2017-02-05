@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 # Create log dir for Aodh logs
 AODH_LOG_DIR="/var/log/kolla/aodh"

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 mkdir -p "/run/openvswitch"
 if [[ ! -e "/var/lib/openvswitch/conf.db" ]]; then

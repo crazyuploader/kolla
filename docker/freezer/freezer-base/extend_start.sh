@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 # Create log dir for freezer logs
 LOG_DIR="/var/log/kolla/freezer"

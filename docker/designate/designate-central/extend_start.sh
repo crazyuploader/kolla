@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 if [[ ! -f "/var/log/kolla/designate/designate-manage.log" ]]; then
     touch /var/log/kolla/designate/designate-manage.log

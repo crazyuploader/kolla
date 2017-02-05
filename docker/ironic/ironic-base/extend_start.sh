@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 LOG_PATH=/var/log/kolla/ironic
 

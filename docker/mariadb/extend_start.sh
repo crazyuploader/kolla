@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 function bootstrap_db {
     mysqld_safe --wsrep-new-cluster --skip-networking --wsrep-on=OFF &

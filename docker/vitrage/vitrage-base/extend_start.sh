@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 VITRAGE_LOG_DIR="/var/log/kolla/vitrage"
 if [[ ! -d "${VITRAGE_LOG_DIR}" ]]; then

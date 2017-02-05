@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 # Create log directory, with appropriate permissions
 if [[ ! -d "/var/log/kolla/etcd" ]]; then

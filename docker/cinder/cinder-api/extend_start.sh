@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 set -o errexit
 
 # Bootstrap and exit if KOLLA_BOOTSTRAP variable is set. This catches all cases

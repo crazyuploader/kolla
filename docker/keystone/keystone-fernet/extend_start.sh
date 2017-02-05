@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 FERNET_SYNC=/usr/bin/fernet-node-sync.sh
 FERNET_TOKEN_DIR="/etc/keystone/fernet-keys"

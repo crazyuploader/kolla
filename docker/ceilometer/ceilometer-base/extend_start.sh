@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 CEILOMETER_LOG_DIR=/var/log/kolla/ceilometer
 

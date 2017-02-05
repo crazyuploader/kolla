@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 # check if unique iSCSI initiator name already exists
 if [[ ! -f /etc/iscsi/initiatorname.iscsi ]]; then

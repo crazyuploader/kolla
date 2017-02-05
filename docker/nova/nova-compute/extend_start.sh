@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 if [[ ! -d /var/lib/nova/instances ]]; then
     mkdir -p /var/lib/nova/instances

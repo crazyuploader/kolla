@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 # NOTE(elemoine): keepalived cannot be configured to change the log address to
 # anything other than /dev/log. Heka's log socket is at /var/lib/kolla/heka/log

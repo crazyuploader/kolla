@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 KURYR_LOG_DIR=/var/log/kolla/kuryr
 

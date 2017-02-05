@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 # Create log directory, with appropriate permissions
 INFLUXDB_LOG_DIR=/var/log/kolla/influxdb

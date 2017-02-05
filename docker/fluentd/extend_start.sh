@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 # Give processes executed with the "kolla" group the permission to create files
 # and sub-directories in the /var/log/kolla directory.

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 KIBANA_LOG_DIR="/var/log/kolla/kibana"
 

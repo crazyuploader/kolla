@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 # Setup common paths
 KEYRING_ADMIN="/etc/ceph/ceph.client.admin.keyring"

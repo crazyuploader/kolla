@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 
 if [[ ! -L /dev/log ]]; then
     ln -sf /var/lib/kolla/heka/log /dev/log
