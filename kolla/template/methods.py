@@ -24,7 +24,7 @@ def debian_package_install(packages):
     easier to follow
 
     :param packages: a list of strings that are either packages to install
-    from an apt repo, or URLs to .deb files
+    from an apt repo, or URLs to fetch the .deb files
     :type packages: list
 
     :returns: string suitable to provide to RUN command in a Dockerfile that
