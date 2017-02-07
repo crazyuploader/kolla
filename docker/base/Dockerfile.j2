@@ -314,8 +314,9 @@ COPY sudoers /etc/sudoers
 COPY curlrc /root/.curlrc
 
 {% block dumb_init_installation %}
-RUN curl -sSL https://github.com/Yelp/dumb-init/releases/download/v1.2.0/dumb-init_1.2.0_amd64 -o /usr/local/bin/dumb-init \
-    && chmod +x /usr/local/bin/dumb-init
+RUN curl -sSL https://github.com/krallin/tini/releases/download/v0.13.0/tini-amd64 -o /usr/local/bin/tini \
+    && chmod +x /usr/local/bin/tini
+ENTRYPOINT ["/usr/loal/bin/tini", "--"]
 {% endblock %}
 
 RUN touch /usr/local/bin/kolla_extend_start \
