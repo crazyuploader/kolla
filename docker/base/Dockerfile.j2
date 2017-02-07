@@ -43,13 +43,13 @@ RUN CURRENT_DISTRO_RELEASE=$(awk '{match($0, /[0-9]+/,version)}END{print version
     && sed -i 's|^\(override_install_langs=.*\)|# \1|' /etc/yum.conf
 
 #### BEGIN REPO ENABLEMENT
-# Turns on Elasticsearch repos
 {% set base_yum_repo_files = [
     'elasticsearch.repo',
+    'grafana.repo',
+    'influxdb.repo',
     'kibana.yum.repo',
     'MariaDB.repo',
-    'influxdb.repo',
-    'grafana.repo',
+    'td.repo',
     'zookeeper.repo'
  ] %}
 {%- for repo_file in base_yum_repo_files | customizable('yum_repo_files') %}
@@ -66,7 +66,8 @@ COPY {{ repo_file }} /etc/yum.repos.d/{{ repo_file }}
     'https://packages.elastic.co/GPG-KEY-elasticsearch',
     'https://repos.influxdata.com/influxdb.key',
     'https://packagecloud.io/gpg.key',
-    'https://grafanarel.s3.amazonaws.com/RPM-GPG-KEY-grafana'
+    'https://grafanarel.s3.amazonaws.com/RPM-GPG-KEY-grafana',
+    'https://packages.treasuredata.com/GPG-KEY-td-agent'
 ] %}
 
 {%- for key in base_yum_repo_keys | customizable('yum_repo_keys') %}
