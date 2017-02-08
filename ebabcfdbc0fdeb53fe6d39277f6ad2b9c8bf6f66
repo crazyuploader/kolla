@@ -16,6 +16,24 @@
       "revId": "ebabcfdbc0fdeb53fe6d39277f6ad2b9c8bf6f66",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a430d35_191b4182",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2017-02-08T17:09:51Z",
+      "side": 1,
+      "message": "{{ base_arch }}/{{ base_image }}:{{ base_distro_tag }} is not good. it do not work at all.\n\ntry to use this[0]\n\nif not conf.base_image:\n    if self.base_arch \u003d\u003d \"ppc64le\":\n        conf.base_image \u003d \"ppc64le/ubuntu\"\n    elif self.base_arch \u003d\u003d \"arm\"\n         conf.base_image \u003d \"arm\"\n    else:\n         conf.base_image \u003d conf.base\n\n[0] https://github.com/openstack/kolla/blob/master/kolla/common/config.py#L827",
+      "parentUuid": "1a430d35_19a421b8",
+      "revId": "ebabcfdbc0fdeb53fe6d39277f6ad2b9c8bf6f66",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
