@@ -51,6 +51,7 @@ _PROFILE_OPTS = [
                     'mongodb',
                     'openvswitch',
                     'rabbitmq',
+                    'redis',
                     'tgtd',
                 ],
                 help='Infra images'),
@@ -120,6 +121,7 @@ _PROFILE_OPTS = [
                     'nova',
                     'openvswitch',
                     'rabbitmq',
+                    'redis',
                 ],
                 help='Default images'),
     cfg.ListOpt('gate',
@@ -139,6 +141,7 @@ _PROFILE_OPTS = [
                     'nova',
                     'openvswitch',
                     'rabbitmq',
+                    'redis',
                 ],
                 help='Gate images')
 ]
@@ -756,6 +759,10 @@ USERS = {
     'vitrage-user': {
         'uid': 42459,
         'gid': 42459,
+    },
+    'redis-user': {
+        'uid': 42460,
+        'gid': 42460,
     },
 }
 
