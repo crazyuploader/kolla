@@ -232,6 +232,8 @@ class KollaWorkerTest(base.TestCase):
 
     def test_build_rpm_setup(self):
         """checking the length of list of docker commands"""
+        # TODO(jeffrey4l): this should be fixed in master code. then backport.
+        self.conf.set_override('rpm_setup_config', ["a.rpm", "b.rpm"])
         kolla = build.KollaWorker(self.conf)
         self.assertEqual(2, len(kolla.rpm_setup))
 
