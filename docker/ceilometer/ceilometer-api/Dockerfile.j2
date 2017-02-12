@@ -14,7 +14,7 @@ MAINTAINER {{ maintainer }}
         ] %}
 {{ macros.install_packages(ceilometer_api_packages | customizable("packages")) }}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
-    {% elif base_distro in ['ubuntu'] %}
+    {% elif base_distro in ['debian', 'ubuntu'] %}
         {% set ceilometer_api_packages = [
             'ceilometer-api',
             'apache2',
@@ -41,7 +41,7 @@ RUN echo > /etc/apache2/ports.conf
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
 {% endblock %}
 
-    {% elif base_distro in ['ubuntu', 'debian'] %}
+    {% elif base_distro in ['debian', 'ubuntu'] %}
 
         {% set ceilometer_api_packages = [
                 'apache2',
