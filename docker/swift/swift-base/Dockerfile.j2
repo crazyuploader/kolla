@@ -13,7 +13,7 @@ MAINTAINER {{ maintainer }}
                 'openstack-swift'
             ] 
         %}
-    {% elif base_distro in ['ubuntu'] %}
+    {% elif base_distro in ['debian', 'ubuntu'] %}
         {% set swift_base_packages = [
                 'swift'
              ] 
@@ -24,7 +24,7 @@ MAINTAINER {{ maintainer }}
 {% elif install_type == 'source' %}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
         {% set swift_base_packages = ['liberasurecode-devel'] %}
-    {% elif base_distro in ['ubuntu', 'debian'] %}
+    {% elif base_distro in ['debian', 'ubuntu'] %}
         {% set swift_base_packages = ['liberasurecode-dev'] %}
     {% endif %}
 
