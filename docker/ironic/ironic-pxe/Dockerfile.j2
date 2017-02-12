@@ -15,7 +15,7 @@ MAINTAINER {{ maintainer }}
     ] %}
 {{ macros.install_packages(ironic_pxe_packages | customizable("packages")) }}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
-{% elif base_distro in ['ubuntu', 'debian'] %}
+{% elif base_distro in ['debian', 'ubuntu'] %}
     {% set ironic_pxe_packages = [
         'tftpd-hpa',
         'syslinux-common',
