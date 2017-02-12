@@ -16,19 +16,11 @@ MAINTAINER {{ maintainer }}
 
 {{ macros.install_packages(rabbitmq_packages | customizable("packages")) }}
 
-{% elif base_distro == 'ubuntu' %}
+{% elif base_distro in ['debian', 'ubuntu'] %}
     {% set rabbitmq_packages = [
         'erlang-nox',
         'socat',
         'logrotate',
-        'http://www.rabbitmq.com/releases/rabbitmq-server/v3.6.5/rabbitmq-server_3.6.5-1_all.deb'
-    ] %}
-
-{{ macros.install_packages(rabbitmq_packages | customizable("packages")) }}
-
-{% elif base_distro == 'debian' %}
-    {% set rabbitmq_packages = [
-        'erlang-nox',
         'http://www.rabbitmq.com/releases/rabbitmq-server/v3.6.5/rabbitmq-server_3.6.5-1_all.deb'
     ] %}
 
