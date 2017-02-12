@@ -15,7 +15,7 @@ MAINTAINER {{ maintainer }}
         'httpd',
         'mod_wsgi'
     ] %}
-{% elif base_distro in ['ubuntu'] %}
+{% elif base_distro in ['debian', 'ubuntu'] %}
     {% set heat_base_packages = [
         'heat-common',
         'apache2',
@@ -33,7 +33,7 @@ MAINTAINER {{ maintainer }}
         'mod_wsgi'
     ] %}
 
-{% elif base_distro in ['ubuntu'] %}
+{% elif base_distro in ['debian', 'ubuntu'] %}
 
     {% set heat_base_packages = [
         'apache2',
