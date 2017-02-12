@@ -12,14 +12,14 @@ MAINTAINER {{ maintainer }}
 # the centos gate and we want to do multinode we can populate this container
 RUN /bin/true
 
-{% elif base_distro in ['ubuntu', 'debian'] %}
+{% elif base_distro in ['debian', 'ubuntu'] %}
     {% set dind_packages = [
          'btrfs-tools',
          'docker-engine',
          'openssh-server'
     ] %}
 {{ macros.install_packages(dind_packages | customizable("packages")) }}
-RUN pip --no-cache-dir install --upgrade docker-py
+RUN pip install --upgrade docker-py
 
 {% endif %}
 

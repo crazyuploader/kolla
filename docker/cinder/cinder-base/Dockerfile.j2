@@ -15,7 +15,7 @@ MAINTAINER {{ maintainer }}
                 'lvm2',
                 'ceph-common'
         ] %}
-    {% elif base_distro in ['ubuntu'] %}
+    {% elif base_distro in ['debian', 'ubuntu'] %}
         {% set cinder_base_packages = [
                 'cinder-common',
                 'ceph-common',
@@ -31,7 +31,7 @@ MAINTAINER {{ maintainer }}
                 'qemu-img',
                 'ceph-common'
         ] %}
-     {% elif base_distro in ['ubuntu', 'debian'] %}
+     {% elif base_distro in ['debian', 'ubuntu'] %}
         {% set cinder_base_packages = [
                 'lvm2',
                 'qemu-utils',
