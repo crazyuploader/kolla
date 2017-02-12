@@ -8,7 +8,7 @@
           set of commands to install packages in a debian-based environment that
           may include URL links to a .deb package (e.g, heka)
         -#}
-        RUN {{ debian_package_install(packages) }}
+        RUN {{ debian_package_install(packages, base_distro_tag) }}
     {%- endif %}
 {%- endif %}
 {%- endmacro %}
