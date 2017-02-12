@@ -12,7 +12,7 @@ MAINTAINER {{ maintainer }}
                 'httpd',
                 'mod_wsgi'
         ] %}
-    {% elif base_distro in ['ubuntu'] %}
+    {% elif base_distro in ['debian', 'ubuntu'] %}
         {% set cinder_api_packages = [
                 'cinder-api',
                 'apache2',
@@ -27,7 +27,7 @@ MAINTAINER {{ maintainer }}
                 'httpd',
                 'mod_wsgi'
         ] %}
-    {% elif base_distro in ['ubuntu'] %}
+    {% elif base_distro in ['debian', 'ubuntu'] %}
         {% set cinder_api_packages = [
                 'apache2',
                 'libapache2-mod-wsgi'

@@ -20,7 +20,7 @@ MAINTAINER {{ maintainer }}
 
 {{ macros.install_packages(gnocchi_base_packages | customizable("packages")) }}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
-    {% elif base_distro in ['ubuntu'] %}
+    {% elif base_distro in ['debian', 'ubuntu'] %}
 
        {% set gnocchi_base_packages = [
             'gnocchi-common',
@@ -46,7 +46,7 @@ RUN truncate -s 0 /etc/apache2/ports.conf
 {{ macros.install_packages(gnocchi_base_packages | customizable("packages")) }}
 RUN mkdir -p /var/www/cgi-bin/gnocchi \
     && sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
-    {% elif base_distro in ['ubuntu', 'debian'] %}
+    {% elif base_distro in ['debian', 'ubuntu'] %}
 
        {% set gnocchi_base_packages = [
             'apache2',
