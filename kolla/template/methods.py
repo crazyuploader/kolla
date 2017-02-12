@@ -13,7 +13,7 @@
 # limitations under the License.
 
 
-def debian_package_install(packages):
+def debian_package_install(packages, base_tag):
     """Jinja utility method for building debian-based package install command
 
     apt-get is not capable of installing .deb files from a URL and the
@@ -44,9 +44,14 @@ def debian_package_install(packages):
 
     # handle the apt-get install
     if reg_packages:
-        cmds.append('apt-get -y install --no-install-recommends {}'.format(
-            ' '.join(reg_packages)
-        ))
+        if base_tag == 'jessie-backports':
+            cmds.append('apt-get -t jessie-backports -y install \
+                --no-install-recommends {}'.format(' '.join(reg_packages)
+            ))
+        else:
+            cmds.append('apt-get -y install --no-install-recommends {}'.format(
+                ' '.join(reg_packages)
+            ))
         cmds.append('apt-get clean')
 
     # handle URL packages
