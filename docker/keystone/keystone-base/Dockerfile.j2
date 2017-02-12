@@ -23,7 +23,7 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
     && cp -a /usr/bin/keystone-wsgi-admin /var/www/cgi-bin/keystone/admin \
     && sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
 
-    {% elif base_distro in ['ubuntu'] %}
+    {% elif base_distro in ['ubuntu', 'debian'] %}
         {% set keystone_base_packages = [
             'keystone',
             'apache2',
