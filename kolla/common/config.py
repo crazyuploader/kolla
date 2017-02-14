@@ -248,7 +248,7 @@ SOURCES = {
     'neutron-base': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/neutron/'
-                     'neutron-9.0.0.tar.gz')},
+                     'neutron-9.2.0.tar.gz')},
     'neutron-lbaas-agent': {
         'type': 'url',
         'location': ('http://tarballs.openstack.org/neutron-lbaas/'
