@@ -17,12 +17,17 @@ MAINTAINER {{ maintainer }}
     {% set ironic_pxe_packages = [
         'tftpd-hpa',
         'syslinux-common',
-        'syslinux',
         'pxelinux',
         'apache2',
         'ipxe',
         'libapache2-mod-wsgi'
     ] %}
+
+    {% if base_arch == 'x86_64' %}
+        {% set ironic_pxe_packages = ironic_pxe_packages + [
+            'syslinux',
+        ] %}
+    {% endif %}
 {% endif %}
 
 {{ macros.install_packages(ironic_pxe_packages | customizable("packages")) }}
