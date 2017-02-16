@@ -14,8 +14,12 @@
 {%- endmacro %}
 
 
-{% macro install_pip(packages) %}
-RUN /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt {% for package in packages %}{{ package }} {% endfor %}
+{% macro install_pip(packages, use_requirements=True) %}
+RUN /var/lib/kolla/venv/bin/pip --no-cache-dir install --upgrade \
+    {%- if use_requirements %}
+        -c requirements/upper-constraints.txt \
+    {%- endif %}
+    {% for package in packages %}{{ package }} {% endfor %}
 {% endmacro %}
 
 
