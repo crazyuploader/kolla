@@ -18,10 +18,25 @@ ENV JAVA_HOME /usr/lib/jvm/jre-1.7.0-openjdk/
 {% elif base_distro in ['debian', 'ubuntu'] %}
     {% set elasticsearch_packages = [
        'openjdk-8-jre',
-       'elasticsearch'
     ] %}
 
-ENV JAVA_HOME /usr/lib/jvm/java-8-openjdk-amd64/
+    {% if base_arch == "x86_64" %}
+        {% set elasticsearch_packages = elasticsearch_packages +[
+        'elasticsearch'
+        ] %}
+    {% else %}
+        {% set elasticsearch_packages = elasticsearch_packages +[
+        'https://download.elastic.co/elasticsearch/release/org/elasticsearch/distribution/deb/elasticsearch/2.4.0/elasticsearch-2.4.0.deb'
+        ] %}
+    {% endif %}
+
+    {% if base_arch == 'x86_64' %}
+        ENV JAVA_HOME /usr/lib/jvm/java-8-openjdk-amd64/
+    {% elif base_arch == 'aarch64' %}
+        ENV JAVA_HOME /usr/lib/jvm/java-8-openjdk-arm64/
+    {% elif base_arch == 'ppc64le' %}
+        ENV JAVA_HOME /usr/lib/jvm/java-8-openjdk-ppc64el/
+    {% endif %}
 
 {% endif %}
 
