@@ -270,6 +270,13 @@ class KollaWorkerTest(base.TestCase):
         kolla.list_dependencies()
         pprint_mock.assert_called_once_with(mock.ANY)
 
+    @mock.patch('shutil.copytree')
+    def test_work_dir(self, copytree_mock):
+        self.conf.set_override('work_dir', '/tmp/foo')
+        kolla = build.KollaWorker(self.conf)
+        kolla.setup_working_dir()
+        self.assertEqual('/tmp/foo/docker', kolla.working_dir)
+
 
 @mock.patch.object(build, 'run_build')
 class MainTest(base.TestCase):
