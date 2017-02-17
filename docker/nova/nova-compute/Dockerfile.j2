@@ -35,9 +35,20 @@ MAINTAINER {{ maintainer }}
             'genisoimage',
             'nfs-common',
             'open-iscsi',
-            'targetcli',
-            'python-rtslib'
         ] %}
+
+        # Debian/stretch uses rtslib-fb (like CentOS does)
+        {% if base_distro == 'debian' %}
+           {% set nova_compute_packages = nova_compute_packages + [
+                'targetcli-fb',
+                'python-rtslib-fb'
+           ] %}
+        {% elif base_distro == 'ubuntu' %}
+           {% set nova_compute_packages = nova_compute_packages + [
+                'targetcli',
+                'python-rtslib'
+           ] %}
+        {% endif %}
 
 {{ macros.install_packages(nova_compute_packages | customizable("packages")) }}
 
