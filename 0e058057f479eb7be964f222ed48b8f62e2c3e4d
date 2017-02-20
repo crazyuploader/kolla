@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da36d5c6_767954fc",
+        "filename": "contrib/template-override/opendaylight-template-overrides.j2",
+        "patchSetId": 23
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 19494
+      },
+      "writtenOn": "2017-02-20T20:23:54Z",
+      "side": 1,
+      "message": "Note that with the 5-release repo, you will get SR updates. To pin to an SR, use something like 52-release. Getting SR updates may be good for maintenance, as you typically always want to test latest SR.",
+      "revId": "0e058057f479eb7be964f222ed48b8f62e2c3e4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da36d5c6_9665e846",
+        "filename": "contrib/template-override/opendaylight-template-overrides.j2",
+        "patchSetId": 23
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 19494
+      },
+      "writtenOn": "2017-02-20T20:23:54Z",
+      "side": 1,
+      "message": "Not so sure about what this is doing, but note that if you install the package, it expects to be able to land in /opt/opendaylight",
+      "revId": "0e058057f479eb7be964f222ed48b8f62e2c3e4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da36d5c6_564c50c7",
+        "filename": "doc/template-override/opendaylight-source.rst",
+        "patchSetId": 23
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 19494
+      },
+      "writtenOn": "2017-02-20T20:23:54Z",
+      "side": 1,
+      "message": "We do have Debian packages FYI https://wiki.opendaylight.org/view/Deployment#Deb",
+      "revId": "0e058057f479eb7be964f222ed48b8f62e2c3e4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da36d5c6_36e6fcb4",
+        "filename": "docker/opendaylight/Dockerfile.j2",
+        "patchSetId": 23
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 19494
+      },
+      "writtenOn": "2017-02-20T20:23:54Z",
+      "side": 1,
+      "message": "Same \"there are now deb packages\" feedback https://wiki.opendaylight.org/view/Deployment#Deb",
+      "revId": "0e058057f479eb7be964f222ed48b8f62e2c3e4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da36d5c6_d6404059",
+        "filename": "docker/opendaylight/Dockerfile.j2",
+        "patchSetId": 23
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 19494
+      },
+      "writtenOn": "2017-02-20T20:23:54Z",
+      "side": 1,
+      "message": "I think you likely just want to install `odl-netvirt-openstack`. That should pull in all of these and new-NetVirt. `odl-ovsdb-openstack` is the old NetVirt\u0027s way of pulling in everything FYI.",
+      "revId": "0e058057f479eb7be964f222ed48b8f62e2c3e4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da36d5c6_992b5982",
+        "filename": "docker/opendaylight/extend_start.sh",
+        "patchSetId": 23
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 19494
+      },
+      "writtenOn": "2017-02-20T20:23:54Z",
+      "side": 1,
+      "message": "Is this for the purpose of publishing logs? If so, maybe should also publish /opt/opendaylight/data/log/karaf.log, the main ODL log. Anyone debugging ODL will need this.",
+      "revId": "0e058057f479eb7be964f222ed48b8f62e2c3e4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
