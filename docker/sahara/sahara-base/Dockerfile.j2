@@ -18,6 +18,12 @@ MAINTAINER {{ maintainer }}
 
 {% elif install_type == 'source' %}
 
+{% if base_distro in ['centos', 'fedora', 'oraclelinux', 'rhel'] %}
+RUN yum -y install openssh
+{% elif base_distro in ['ubuntu'] %}
+RUN apt-get -y install openssh-client
+{% endif %}
+
 ADD sahara-base-archive /sahara-base-source
 
 {% set sahara_base_pip_packages = [
