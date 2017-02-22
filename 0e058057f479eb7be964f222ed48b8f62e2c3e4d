@@ -89,6 +89,29 @@
     },
     {
       "key": {
+        "uuid": "da36d5c6_795ad72b",
+        "filename": "docker/opendaylight/Dockerfile.j2",
+        "patchSetId": 23
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 17280
+      },
+      "writtenOn": "2017-02-22T18:50:42Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be variablized and we can have container images for every ODL release?",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "0e058057f479eb7be964f222ed48b8f62e2c3e4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da36d5c6_36e6fcb4",
         "filename": "docker/opendaylight/Dockerfile.j2",
         "patchSetId": 23
@@ -117,6 +140,24 @@
       "writtenOn": "2017-02-20T20:23:54Z",
       "side": 1,
       "message": "I think you likely just want to install `odl-netvirt-openstack`. That should pull in all of these and new-NetVirt. `odl-ovsdb-openstack` is the old NetVirt\u0027s way of pulling in everything FYI.",
+      "revId": "0e058057f479eb7be964f222ed48b8f62e2c3e4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da36d5c6_7971f7a7",
+        "filename": "docker/opendaylight/Dockerfile.j2",
+        "patchSetId": 23
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 17280
+      },
+      "writtenOn": "2017-02-22T18:50:42Z",
+      "side": 1,
+      "message": "I don\u0027t think we should set any features to install here.  This should be done by a configuration tool or user.  For example with OOO, we will run puppet-opendaylight to create the configuration file which will indicate which features to load during ODL start.",
+      "parentUuid": "da36d5c6_d6404059",
       "revId": "0e058057f479eb7be964f222ed48b8f62e2c3e4d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
