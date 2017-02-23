@@ -22,7 +22,7 @@ BASE_OS_DISTRO = ['centos', 'rhel', 'ubuntu', 'oraclelinux', 'debian']
 DISTRO_RELEASE = {
     'centos': '7',
     'rhel': '7',
-    'oraclelinux': '7',
+    'oraclelinux': '7-slim',
     'debian': '8',
     'ubuntu': '16.04',
 }
