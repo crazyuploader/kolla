@@ -37,8 +37,6 @@ Getting Started
 Learn about Kolla by reading the documentation online
 `docs.openstack.org <http://docs.openstack.org/developer/kolla/>`__.
 
-Get started by reading the `Developer
-Quickstart <http://docs.openstack.org/developer/kolla/quickstart.html>`__.
 
 The Kolla Repository
 ====================
