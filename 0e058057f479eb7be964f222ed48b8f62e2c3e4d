@@ -332,6 +332,24 @@
     },
     {
       "key": {
+        "uuid": "da36d5c6_0da888da",
+        "filename": "docker/opendaylight/Dockerfile.j2",
+        "patchSetId": 23
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 20205
+      },
+      "writtenOn": "2017-02-23T18:41:37Z",
+      "side": 1,
+      "message": "If we were only building with RPM that is correct, if the OSGI bundles/karaf features that we want are part of RPM. This template is meant to satisfy building from source (an ODL build in this case) or binary (packaging RPM etc.) covering centos, oraclelinux, rhel, ubuntu and debian.\n\nThe source option defaults to pulling the latest build from https://nexus.opendaylight.org/content/repositories/opendaylight.release/org/opendaylight/integration/distribution-karaf/ which is the same thing you will get from https://www.opendaylight.org/downloads. But the idea is you can override that version or you could build a custom version of ODL and give the path in kolla-build.conf and it would install that at container build.\n\nIn all cases we want the container behavior to be the same when we start it whether you use binary or \u0027source\u0027. Unless something has changed about karaf features (they are all stored with build and thus your point about enabling is correct) we would need to install these features at build where an internet connection is expected.\n\nNone of this changes the fact that we can accommodate exactly what you are asking for in a template override. See https://docs.openstack.org/developer/kolla/image-building.html#generic-customisation \n\nWe could include a specific template override for triple-O use, add this section as overridable and change whatever is needed. Take a look at current override used https://review.openstack.org/#/c/416369/23/contrib/template-override/opendaylight-template-overrides.j2",
+      "parentUuid": "da36d5c6_cfef4d85",
+      "revId": "0e058057f479eb7be964f222ed48b8f62e2c3e4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da36d5c6_992b5982",
         "filename": "docker/opendaylight/extend_start.sh",
         "patchSetId": 23
