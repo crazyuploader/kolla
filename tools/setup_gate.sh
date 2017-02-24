@@ -125,7 +125,7 @@ function setup_ssh {
 
 function setup_inventory {
     local counter=0
-
+    chmod 400 ~/.ssh/config
     echo -e "127.0.0.1\tlocalhost" > /tmp/hosts
     for ip in $(cat /etc/nodepool/{node_private,sub_nodes_private}); do
         : $((counter++))
@@ -193,4 +193,5 @@ setup_ssh
 setup_ansible
 setup_node
 setup_registry
+
 setup_config
