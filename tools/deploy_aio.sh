@@ -76,6 +76,8 @@ neutron_external_interface: "fake_interface"
 enable_horizon: "no"
 enable_heat: "no"
 openstack_logging_debug: "True"
+
+enable_cinder: "yes"
 EOF
 
     mkdir /etc/kolla/config/nova
