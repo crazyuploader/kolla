@@ -3,6 +3,11 @@
 set -o errexit
 set -o xtrace
 
+# TODO(Jeffrey4l): trick, remove later
+if [[ $BASE_DISTRO == "ubuntu" ]]; then
+    export BASE_DISTRO="debian"
+fi
+
 function collect_logs {
     set +o errexit
     mkdir -p logs
