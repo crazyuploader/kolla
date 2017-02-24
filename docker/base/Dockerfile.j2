@@ -284,6 +284,7 @@ COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
     {% set base_apt_packages = base_apt_packages +
       ['sudo',]
     %}
+RUN apt-get update && apt-get install -y gnupg
 {% endif %}
 
 {% block base_ubuntu_package_installation %}
