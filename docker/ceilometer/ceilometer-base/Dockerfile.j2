@@ -13,13 +13,21 @@ MAINTAINER {{ maintainer }}
             'openstack-ceilometer-common',
             'python-gnocchiclient',
             'python-tooz',
-            'python-oslo-db'
+            'python-oslo-db',
+# TODO(duonghq) remove 2 following packages when RDO fix is merged
+# https://review.rdoproject.org/r/#/c/5633/
+            'python-pecan',
+            'python-wsme'
          ] %}
     {% elif base_distro in ['ubuntu'] %}
         {% set ceilometer_base_packages = [
             'ceilometer-common',
             'python-gnocchiclient',
-            'python-pymongo'
+            'python-pymongo',
+# TODO(duonghq) remove 2 following packages when RDO fix is merged
+# https://review.rdoproject.org/r/#/c/5633/
+            'python-pecan',
+            'python-wsme'
          ] %}
     {% endif %}
 
