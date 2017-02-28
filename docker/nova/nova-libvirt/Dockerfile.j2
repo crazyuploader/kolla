@@ -55,7 +55,8 @@ MAINTAINER {{ maintainer }}
 
 {% if base_distro in ['ubuntu', 'debian'] %}
 
-RUN rm -f /etc/libvirt/qemu/networks/default.xml /etc/libvirt/qemu/networks/autostart/default.xml
+RUN rm -f /etc/libvirt/qemu/networks/default.xml /etc/libvirt/qemu/networks/autostart/default.xml \
+    && usermod -a -G libvirt nova
 
 {% endif %}
 
@@ -64,3 +65,4 @@ RUN chmod 755 /usr/local/bin/kolla_extend_start
 
 {% block nova_libvirt_footer %}{% endblock %}
 {% block footer %}{% endblock %}
+
