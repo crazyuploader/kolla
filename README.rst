@@ -138,6 +138,8 @@ Kolla provides images to deploy the following infrastructure components:
 - `Open vSwitch <http://openvswitch.org/>`__ and Linuxbridge back ends for Neutron
 - `RabbitMQ <https://www.rabbitmq.com/>`__ as a messaging back end for
   communication between services.
+- `Fluentd <https://http://www.fluentd.org/>__` as an open source data collector
+  for unified logging layer.
 
 Directories
 ===========
