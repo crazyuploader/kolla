@@ -34,6 +34,12 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
             'python-ldappool'
         ] %}
 {{ macros.install_packages(panko_base_packages | customizable("packages")) }}
+
+{% set panko_base_pip_packages = [
+    'python-pankoclient',
+] %}
+
+{{ macros.install_pip(panko_base_pip_packages | customizable("packages")) }}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
 
     {% elif base_distro in ['ubuntu', 'debian'] %}
@@ -45,6 +51,12 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
         ] %}
 
 {{ macros.install_packages(panko_base_packages | customizable("packages")) }}
+
+{% set panko_base_pip_packages = [
+    'pankoclient',
+] %}
+
+{{ macros.install_pip(panko_base_pip_packages | customizable("packages")) }}
 RUN truncate -s 0 /etc/apache2/ports.conf
 
    {% endif %}
