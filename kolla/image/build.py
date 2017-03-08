@@ -24,13 +24,13 @@ import pprint
 import re
 import requests
 import shutil
+import subprocess
 import sys
 import tarfile
 import tempfile
 import threading
 import time
 
-import docker
 import git
 import jinja2
 from oslo_config import cfg
@@ -119,20 +119,56 @@ def join_many(threads):
             LOG.warning('Force exits')
 
 
-class DockerTask(task.Task):
+class DockerClient(object):
 
-    docker_kwargs = docker.utils.kwargs_from_env()
+    def __init__(self, logger):
+        super(DockerClient, self).__init__()
+        self.logger = logger
+
+    def execute(self, cmd):
+        if self.logger:
+            self.logger.info(' '.join(cmd))
+        subproc = subprocess.Popen(cmd, stdout=subprocess.PIPE,
+                                   stderr=subprocess.PIPE)
+        cmd_stdout, cmd_stderr = subproc.communicate()
+        return cmd_stdout, cmd_stderr, subproc.returncode
+
+    def build(self, path, tag=None, nocache=False, rm=False, pull=False,
+              forcerm=False, buildargs=None):
+        cmd = ['docker', 'build']
+        if tag:
+            cmd.append('--tag=%s' % tag)
+        if nocache:
+            cmd.append('--no-cache')
+        if rm:
+            cmd.append('--rm')
+        if pull:
+            cmd.append('--pull')
+        if forcerm:
+            cmd.append('--force-rm')
+        if buildargs:
+            for k, v in buildargs.items():
+                cmd.append('--build-arg=%s="%s"' % (k, v))
+        cmd.append(path)
+        return self.execute(cmd)
+
+    def push(self, repository):
+        cmd = ['docker', 'push', repository]
+        return self.execute(cmd)
+
+
+class DockerTask(task.Task):
 
     def __init__(self):
         super(DockerTask, self).__init__()
         self._dc = None
+        self.logger = None
 
     @property
     def dc(self):
         if self._dc is not None:
             return self._dc
-        docker_kwargs = self.docker_kwargs.copy()
-        self._dc = docker.Client(version='auto', **docker_kwargs)
+        self._dc = DockerClient(self.logger)
         return self._dc
 
 
@@ -228,15 +264,12 @@ class PushTask(DockerTask):
                 self.success = False
 
     def push_image(self, image):
-        for response in self.dc.push(image.canonical_name,
-                                     stream=True,
-                                     insecure_registry=True):
-            stream = json.loads(response)
-            if 'stream' in stream:
-                self.logger.info(stream['stream'])
-            elif 'errorDetail' in stream:
-                image.status = STATUS_ERROR
-                self.logger.error(stream['errorDetail']['message'])
+        stdout, stderr, returncode = self.dc.push(image.canonical_name)
+        self.logger.info(stdout)
+
+        if returncode != 0:
+            image.status = STATUS_ERROR
+            self.logger.error(stderr)
 
 
 class BuildTask(DockerTask):
@@ -439,34 +472,31 @@ class BuildTask(DockerTask):
 
         buildargs = self.update_buildargs()
         try:
-            for response in self.dc.build(path=image.path,
-                                          tag=image.canonical_name,
-                                          nocache=not self.conf.cache,
-                                          rm=True,
-                                          pull=pull,
-                                          forcerm=self.forcerm,
-                                          buildargs=buildargs):
-                stream = json.loads(response.decode('utf-8'))
-                if 'stream' in stream:
-                    for line in stream['stream'].split('\n'):
-                        if line:
-                            self.logger.info('%s', line)
-                if 'errorDetail' in stream:
-                    image.status = STATUS_ERROR
-                    self.logger.error('Error\'d with the following message')
-                    for line in stream['errorDetail']['message'].split('\n'):
-                        if line:
-                            self.logger.error('%s', line)
-                    return
-        except docker.errors.DockerException:
-            image.status = STATUS_ERROR
-            self.logger.exception('Unknown docker error when building')
+            stdout, stderr, returncode = self.dc.build(
+                path=image.path,
+                tag=image.canonical_name,
+                nocache=not self.conf.cache,
+                rm=True,
+                pull=pull,
+                forcerm=self.forcerm,
+                buildargs=buildargs)
+
+            for line in stdout.split('\n'):
+                if line:
+                    self.logger.info('%s', line)
+
+            if returncode == 0:
+                image.status = STATUS_BUILT
+                self.logger.info('Built')
+            else:
+                image.status = STATUS_ERROR
+                self.logger.error('Error\'d with the following message')
+                for line in stderr.split('\n'):
+                    if line:
+                        self.logger.error('%s', line)
         except Exception:
             image.status = STATUS_ERROR
             self.logger.exception('Unknown error when building')
-        else:
-            image.status = STATUS_BUILT
-            self.logger.info('Built')
 
 
 class WorkerThread(threading.Thread):
