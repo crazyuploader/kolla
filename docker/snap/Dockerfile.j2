@@ -1,0 +1,35 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% block snap_header %}{% endblock %}
+
+# Install snap
+RUN useradd --user-group --create-home snap \
+    && curl -Lo /tmp/snap.tar.gz https://github.com/intelsdi-x/snap/releases/download/1.1.0/snap-1.1.0-linux-amd64.tar.gz \
+    && tar -zxf /tmp/snap.tar.gz -C /home/snap/ \
+    && cp /home/snap/snapteld /usr/local/sbin \
+    && cp /home/snap/snaptel /usr/local/bin \
+    && rm /tmp/snap.tar.gz
+
+ENV PLUGINS_DIR=/home/snap/plugins
+ENV MANIFEST_DIR=/home/snap/task-manifest
+
+# Install plugins
+RUN mkdir ${PLUGINS_DIR} ${MANIFEST_DIR} \
+    && curl -Lo ${PLUGINS_DIR}/snap-plugin-collector-docker \
+                https://github.com/intelsdi-x/snap-plugin-collector-docker/releases/download/7/snap-plugin-collector-docker_linux_x86_64 \
+    && curl -Lo ${PLUGINS_DIR}/snap-plugin-collector-cpu \
+                https://github.com/intelsdi-x/snap-plugin-collector-cpu/releases/download/6/snap-plugin-collector-cpu_linux_x86_64 \
+    && curl -Lo ${PLUGINS_DIR}/snap-plugin-publisher-influxdb \
+                https://github.com/intelsdi-x/snap-plugin-publisher-influxdb/releases/download/21/snap-plugin-publisher-influxdb_linux_x86_64 \
+    && chown -R snap: /home/snap
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+RUN usermod -a -G kolla snap \
+    && chmod 755 /usr/local/bin/kolla_extend_start
+
+{% block snap_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER snap
