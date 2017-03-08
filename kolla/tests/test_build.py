@@ -55,17 +55,18 @@ class TasksTest(base.TestCase):
         self.imageChild.path = self.useFixture(fixtures.TempDir()).path
 
     @mock.patch.dict(os.environ, clear=True)
-    @mock.patch('docker.Client')
+    @mock.patch('kolla.image.build.DockerClient')
     def test_push_image(self, mock_client):
         pusher = build.PushTask(self.conf, self.image)
         pusher.run()
         mock_client().push.assert_called_once_with(
-            self.image.canonical_name, stream=True, insecure_registry=True)
+            self.image.canonical_name)
 
     @mock.patch.dict(os.environ, clear=True)
-    @mock.patch('docker.Client')
+    @mock.patch('kolla.image.build.DockerClient')
     def test_build_image(self, mock_client):
         push_queue = mock.Mock()
+        mock_client().build.return_value = ('', '', 0)
         builder = build.BuildTask(self.conf, self.image, push_queue)
         builder.run()
 
@@ -77,13 +78,14 @@ class TasksTest(base.TestCase):
         self.assertTrue(builder.success)
 
     @mock.patch.dict(os.environ, clear=True)
-    @mock.patch('docker.Client')
+    @mock.patch('kolla.image.build.DockerClient')
     def test_build_image_with_build_arg(self, mock_client):
         build_args = {
             'HTTP_PROXY': 'http://localhost:8080',
             'NO_PROXY': '127.0.0.1'
         }
         self.conf.set_override('build_args', build_args)
+        mock_client().build.return_value = ('', '', 0)
         push_queue = mock.Mock()
         builder = build.BuildTask(self.conf, self.image, push_queue)
         builder.run()
@@ -97,12 +99,13 @@ class TasksTest(base.TestCase):
 
     @mock.patch.dict(os.environ, {'http_proxy': 'http://FROM_ENV:8080'},
                      clear=True)
-    @mock.patch('docker.Client')
+    @mock.patch('kolla.image.build.DockerClient')
     def test_build_arg_from_env(self, mock_client):
         push_queue = mock.Mock()
         build_args = {
             'http_proxy': 'http://FROM_ENV:8080',
         }
+        mock_client().build.return_value = ('', '', 0)
         builder = build.BuildTask(self.conf, self.image, push_queue)
         builder.run()
 
@@ -115,12 +118,13 @@ class TasksTest(base.TestCase):
 
     @mock.patch.dict(os.environ, {'http_proxy': 'http://FROM_ENV:8080'},
                      clear=True)
-    @mock.patch('docker.Client')
+    @mock.patch('kolla.image.build.DockerClient')
     def test_build_arg_precedence(self, mock_client):
         build_args = {
             'http_proxy': 'http://localhost:8080',
         }
         self.conf.set_override('build_args', build_args)
+        mock_client().build.return_value = ('', '', 0)
 
         push_queue = mock.Mock()
         builder = build.BuildTask(self.conf, self.image, push_queue)
@@ -133,7 +137,7 @@ class TasksTest(base.TestCase):
 
         self.assertTrue(builder.success)
 
-    @mock.patch('docker.Client')
+    @mock.patch('kolla.image.build.DockerClient')
     @mock.patch('requests.get')
     def test_requests_get_timeout(self, mock_get, mock_client):
         self.image.source = {
@@ -153,7 +157,7 @@ class TasksTest(base.TestCase):
 
         self.assertFalse(builder.success)
 
-    @mock.patch('docker.Client')
+    @mock.patch('kolla.image.build.DockerClient')
     @mock.patch('requests.get')
     @mock.patch('shutil.rmtree')
     @mock.patch('shutil.copyfile')
@@ -183,7 +187,7 @@ class TasksTest(base.TestCase):
             else:
                 self.assertIsNotNone(get_result)
 
-    @mock.patch('docker.Client')
+    @mock.patch('kolla.image.build.DockerClient')
     def test_followups_docker_image(self, mock_client):
         self.imageChild.source = {
             'source': 'http://fake/source',
