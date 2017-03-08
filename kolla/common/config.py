@@ -94,6 +94,7 @@ _PROFILE_OPTS = [
                     'sahara',
                     'searchlight',
                     'senlin',
+                    'snap',
                     'solum',
                     'tacker',
                     'telegraf',
@@ -778,6 +779,10 @@ USERS = {
     'redis-user': {
         'uid': 42460,
         'gid': 42460,
+    },
+    'snap-user': {
+        'uid': 42461,
+        'gid': 42461,
     },
 }
 

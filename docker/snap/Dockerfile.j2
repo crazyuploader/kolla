@@ -1,0 +1,51 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% block snap_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.configure_user(name='snap', homedir='/home/snap') }}
+
+# Install snap
+RUN curl -Lo /tmp/snap.tar.gz https://github.com/intelsdi-x/snap/releases/download/1.1.0/snap-1.1.0-linux-amd64.tar.gz \
+    && tar -zxf /tmp/snap.tar.gz -C /home/snap/ \
+    && cp /home/snap/snapteld /usr/local/sbin \
+    && cp /home/snap/snaptel /usr/local/bin \
+    && rm /tmp/snap.tar.gz
+
+# Install Docker
+#(sayantani01) To collect metrics using docker collector plugin, docker socket
+#is used to communicate with other docker containers spawned on the host. This
+#requires docker to be installed in the SNAP container.
+RUN curl -sSL https://get.docker.io | bash
+
+ENV PLUGINS_DIR=/home/snap/plugins
+
+RUN mkdir ${PLUGINS_DIR} \
+    && curl -Lo ${PLUGINS_DIR}/snap-plugin-collector-docker \
+                https://github.com/intelsdi-x/snap-plugin-collector-docker/releases/download/7/snap-plugin-collector-docker_linux_x86_64 \
+    && curl -Lo ${PLUGINS_DIR}/snap-plugin-collector-cpu \
+                https://github.com/intelsdi-x/snap-plugin-collector-cpu/releases/download/6/snap-plugin-collector-cpu_linux_x86_64 \
+    && curl -Lo ${PLUGINS_DIR}/snap-plugin-collector-disk \
+                https://github.com/intelsdi-x/snap-plugin-collector-disk/releases/download/4/snap-plugin-collector-disk_linux_x86_64 \
+    && curl -Lo ${PLUGINS_DIR}/snap-plugin-publisher-influxdb \
+                https://github.com/intelsdi-x/snap-plugin-publisher-influxdb/releases/download/21/snap-plugin-publisher-influxdb_linux_x86_64 \
+    && curl -Lo ${PLUGINS_DIR}/snap-plugin-publisher-interface \
+                https://github.com/intelsdi-x/snap-plugin-collector-interface/releases/download/4/snap-plugin-collector-interface_linux_x86_64 \
+    && curl -Lo ${PLUGINS_DIR}/snap-plugin-publisher-processes \
+                https://github.com/intelsdi-x/snap-plugin-collector-processes/releases/download/7/snap-plugin-collector-processes_linux_x86_64 \
+    && chmod +x ${PLUGINS_DIR}/* \
+    && chown -R snap: /home/snap
+
+COPY snap_sudoers /etc/sudoers.d/kolla_snap_sudoers
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+RUN usermod -a -G kolla,docker snap \
+    && chmod 755 /usr/local/bin/kolla_extend_start \
+    && chmod 440 /etc/sudoers.d/kolla_snap_sudoers
+
+{% block snap_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER snap
