@@ -72,7 +72,6 @@ RUN sed -i -e "/^mirrorlist/d" \
 {% elif base_distro == "ubuntu" %}
 
 RUN sed -i -e "s|http://archive.ubuntu.com|http://$NODEPOOL_MIRROR_HOST|" \
-        -e "s|http://ubuntu-cloud.archive.canonical.com/ubuntu|http://$NODEPOOL_MIRROR_HOST/ubuntu-cloud-archive|" \
         /etc/apt/sources.list \
     && apt-get update
 
