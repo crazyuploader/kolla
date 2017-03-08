@@ -451,6 +451,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/neutron-lbaas/'
                      'neutron-lbaas-master.tar.gz')},
+    'neutron-server-plugin-neutron-dynamic-routing': {
+        'type': 'url',
+        'location': ('$tarballs_base/neutron-dynamic-routing/'
+                     'neutron-dynamic-routing-master.tar.gz')},
     'neutron-sfc-agent': {
         'type': 'url',
         'location': ('$tarballs_base/networking-sfc/'
@@ -463,6 +467,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/neutron-vpnaas/'
                      'neutron-vpnaas-master.tar.gz')},
+    'neutron-bgp-dragent': {
+        'type': 'url',
+        'location': ('$tarballs_base/neutron-dynamic-routing/'
+                     'neutron-dynamic-routing-master.tar.gz')},
     'nova-base': {
         'type': 'url',
         'location': ('$tarballs_base/nova/'
