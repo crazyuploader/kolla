@@ -15,6 +15,7 @@ MAINTAINER {{ maintainer }}
             'openstack-ironic-conductor',
             'qemu-img',
             'ipmitool',
+            'iscsi-initiator-utils',
             'parted',
             'gdisk',
             'psmisc',
@@ -27,7 +28,8 @@ MAINTAINER {{ maintainer }}
             'openwsman-python',
             'python2-ImcSdk',
             'shellinabox',
-            'socat'
+            'socat',
+            'targetcli'
         ] %}
     {% elif base_distro in ['ubuntu'] %}
         # TODO(jeffrey4l): no python-dracclient, python-oneviewclient, UcsSdk,
@@ -48,8 +50,10 @@ MAINTAINER {{ maintainer }}
             'python-scciclient',
             'python-seamicroclient',
             'python-openwsman',
+            'open-iscsi',
             'shellinabox',
-            'socat'
+            'socat',
+            'targetcli'
         ] %}
     {% endif %}
 {% elif install_type == 'source' %}
