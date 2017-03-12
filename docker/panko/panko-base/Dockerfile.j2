@@ -21,8 +21,12 @@ MAINTAINER {{ maintainer }}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
     {% elif base_distro in ['ubuntu', 'debian'] %}
 
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
-    && /bin/false
+        {% set panko_base_packages = [
+           'apache2',
+           'libapache2-mod-wsgi',
+           'panko-common',
+        ] %}
+
 
     {% endif %}
 {% elif install_type == 'source' %}
