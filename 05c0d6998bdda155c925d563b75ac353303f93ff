@@ -22,6 +22,30 @@
       "revId": "05c0d6998bdda155c925d563b75ac353303f93ff",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a1ff146_f9e4543c",
+        "filename": "docker/ironic/ironic-conductor/extend_start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2017-03-15T12:13:23Z",
+      "side": 1,
+      "message": "The command used here has to match exactly with what is in the sudoers file. So instead of  \n  \n  ironic ALL \u003d (root) NOPASSWD: /var/lib/kolla/venv/bin/ironic-rootwrap /etc/ironic/rootwrap.conf *, /usr/sbin/modprobe iscsi_tcp, /sbin/modprobe iscsi_tcp  \n  \nI think we need:  \n  \n  ironic ALL \u003d (root) NOPASSWD: /var/lib/kolla/venv/bin/ironic-rootwrap /etc/ironic/rootwrap.conf *, modprobe iscsi_tcp",
+      "parentUuid": "3a1ff146_52b6258b",
+      "range": {
+        "startLine": 3,
+        "startChar": 5,
+        "endLine": 3,
+        "endChar": 13
+      },
+      "revId": "05c0d6998bdda155c925d563b75ac353303f93ff",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
