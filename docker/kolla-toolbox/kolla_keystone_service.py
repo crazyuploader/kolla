@@ -55,8 +55,12 @@ def main():
         for _service in cloud.keystone_client.services.list():
             if _service.type == service_type:
                 service = _service
+                try:
+                    service_description = service.description
+                except Exception:
+                    service_description = None
                 if service.name != service_name or \
-                        service.description != description:
+                        service_description != description:
                     changed = True
                     cloud.keystone_client.services.update(
                         service,
