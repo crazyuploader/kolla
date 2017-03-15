@@ -285,24 +285,23 @@ def execute_config_check():
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--check',
-                        action='store_true',
-                        required=False,
-                        help='Check whether the configs changed')
-    conf = parser.parse_args()
+    try:
+        parser = argparse.ArgumentParser()
+        parser.add_argument('--check',
+                            action='store_true',
+                            required=False,
+                            help='Check whether the configs changed')
+        conf = parser.parse_args()
 
-    if conf.check:
-        execute_config_check()
-    else:
-        execute_config_strategy()
+        if conf.check:
+            execute_config_check()
+        else:
+            execute_config_strategy()
+    except Exception:
+        LOG.exception('Unexpected error:')
+        return 1
     return 0
 
 
 if __name__ == "__main__":
-    try:
-        exit_code = main()
-    except Exception:
-        exit_code = 1
-        LOG.exception('Unexpected error:')
-    sys.exit(exit_code)
+    sys.exit(main())
