@@ -11,8 +11,12 @@ MAINTAINER {{ maintainer }}
         {% set nova_api_packages = [
             'openstack-nova-api',
             'httpd',
-            'mod_wsgi'
+            'mod_wsgi',
+            'mod_ssl'
         ] %}
+
+{{ macros.install_packages(nova_api_packages | customizable("packages")) }}
+RUN sed -i '/Listen 443 https/d' /etc/httpd/conf.d/ssl.conf
 
     {% elif base_distro in ['ubuntu'] %}
 
@@ -23,8 +27,9 @@ MAINTAINER {{ maintainer }}
             'libapache2-mod-wsgi'
         ] %}
 
-    {% endif %}
 {{ macros.install_packages(nova_api_packages | customizable("packages")) }}
+
+    {% endif %}
 
 {% elif install_type == 'source' %}
 
@@ -32,8 +37,13 @@ MAINTAINER {{ maintainer }}
 
         {% set nova_api_packages = [
             'httpd',
-            'mod_wsgi'
+            'mod_wsgi',
+            'mod_ssl'
         ] %}
+
+{{ macros.install_packages(nova_api_packages | customizable("packages")) }}
+
+RUN sed -i '/Listen 443 https/d' /etc/httpd/conf.d/ssl.conf
 
     {% elif base_distro in ['ubuntu'] %}
 
@@ -42,9 +52,9 @@ MAINTAINER {{ maintainer }}
             'libapache2-mod-wsgi'
         ] %}
 
-    {% endif %}
-
 {{ macros.install_packages(nova_api_packages | customizable("packages")) }}
+
+    {% endif %}
 
 {% endif %}
 
