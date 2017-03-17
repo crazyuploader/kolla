@@ -13,16 +13,19 @@ MAINTAINER {{ maintainer }}
     {% set heat_base_packages = [
         'openstack-heat-common',
         'httpd',
-        'mod_wsgi'
+        'mod_wsgi',
+        'mod_ssl'
     ] %}
+{{ macros.install_packages(heat_base_packages | customizable("packages")) }}
+RUN sed -i '/Listen 443 https/d' /etc/httpd/conf.d/ssl.conf
 {% elif base_distro in ['ubuntu'] %}
     {% set heat_base_packages = [
         'heat-common',
         'apache2',
         'libapache2-mod-wsgi',
     ] %}
-{% endif %}
 {{ macros.install_packages(heat_base_packages | customizable("packages")) }}
+{% endif %}
 
 {% elif install_type == 'source' %}
 
@@ -30,8 +33,11 @@ MAINTAINER {{ maintainer }}
 
     {% set heat_base_packages = [
         'httpd',
-        'mod_wsgi'
+        'mod_wsgi',
+        'mod_ssl'
     ] %}
+{{ macros.install_packages(heat_base_packages | customizable("packages")) }}
+RUN sed -i '/Listen 443 https/d' /etc/httpd/conf.d/ssl.conf
 
 {% elif base_distro in ['ubuntu'] %}
 
@@ -40,9 +46,8 @@ MAINTAINER {{ maintainer }}
         'libapache2-mod-wsgi'
     ] %}
 
-{% endif %}
-
 {{ macros.install_packages(heat_base_packages | customizable("packages")) }}
+{% endif %}
 
 ADD heat-base-archive /heat-base-source
 
