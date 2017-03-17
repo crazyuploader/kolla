@@ -13,8 +13,10 @@ MAINTAINER {{ maintainer }}
     {% set heat_base_packages = [
         'openstack-heat-common',
         'httpd',
-        'mod_wsgi'
+        'mod_wsgi',
+        'mod_ssl'
     ] %}
+RUN sed -i '/Listen 443 https/d' /etc/httpd/conf.d/ssl.conf
 {% elif base_distro in ['ubuntu'] %}
     {% set heat_base_packages = [
         'heat-common',
@@ -31,7 +33,9 @@ MAINTAINER {{ maintainer }}
     {% set heat_base_packages = [
         'httpd',
         'mod_wsgi'
+        'mod_ssl'
     ] %}
+RUN sed -i '/Listen 443 https/d' /etc/httpd/conf.d/ssl.conf
 
 {% elif base_distro in ['ubuntu'] %}
 
