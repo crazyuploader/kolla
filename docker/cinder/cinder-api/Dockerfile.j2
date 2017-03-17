@@ -10,7 +10,8 @@ MAINTAINER {{ maintainer }}
         {% set cinder_api_packages = [
                 'python-keystone',
                 'httpd',
-                'mod_wsgi'
+                'mod_wsgi',
+                'mod_ssl'
         ] %}
     {% elif base_distro in ['ubuntu'] %}
         {% set cinder_api_packages = [
@@ -25,7 +26,8 @@ MAINTAINER {{ maintainer }}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
         {% set cinder_api_packages = [
                 'httpd',
-                'mod_wsgi'
+                'mod_wsgi',
+                'mod_ssl'
         ] %}
     {% elif base_distro in ['ubuntu'] %}
         {% set cinder_api_packages = [
