@@ -1,7 +1,75 @@
 #!/bin/bash
 
-set -o errexit
 set -o xtrace
+
+sudo pip install pbr
+
+export KOLLA_ANSIBLE_DIR=/tmp/kolla-ansible
+
+cat <<EOF | sudo tee /tmp/clonemap
+clonemap:
+ - name: openstack/kolla-ansible
+   dest: ${KOLLA_ANSIBLE_DIR}
+EOF
+
+env
+/usr/zuul-env/bin/zuul-cloner -m /tmp/clonemap --workspace "$(pwd)" \
+    --cache-dir /opt/git git://git.openstack.org \
+    openstack/kolla-ansible
+
+
+python -c "import pbr.version; print(pbr.version.VersionInfo('kolla-ansible'))"
+pushd "${KOLLA_ANSIBLE_DIR}"
+git branch -av
+python -c "import pbr.version; print(pbr.version.VersionInfo('kolla-ansible'))"
+git checkout origin/stable/ocata
+python -c "import pbr.version; print(pbr.version.VersionInfo('kolla-ansible'))"
+popd
+python -c "import pbr.version; print(pbr.version.VersionInfo('kolla-ansible'))"
+
+
+export KOLLA_ANSIBLE_DIR=/tmp/kolla-ansible2
+
+cat <<EOF | sudo tee /tmp/clonemap
+clonemap:
+ - name: openstack/kolla-ansible
+   dest: ${KOLLA_ANSIBLE_DIR}
+EOF
+
+sudo env
+sudo /usr/zuul-env/bin/zuul-cloner -m /tmp/clonemap --workspace "$(pwd)" \
+    --cache-dir /opt/git git://git.openstack.org \
+    openstack/kolla-ansible
+python -c "import pbr.version; print(pbr.version.VersionInfo('kolla-ansible'))"
+pushd "${KOLLA_ANSIBLE_DIR}"
+git branch -av
+python -c "import pbr.version; print(pbr.version.VersionInfo('kolla-ansible'))"
+sudo git checkout origin/stable/ocata
+python -c "import pbr.version; print(pbr.version.VersionInfo('kolla-ansible'))"
+popd
+
+export KOLLA_ANSIBLE_DIR=/tmp/kolla-ansible3
+
+cat <<EOF | sudo tee /tmp/clonemap
+clonemap:
+ - name: openstack/kolla-ansible
+   dest: ${KOLLA_ANSIBLE_DIR}
+EOF
+
+sudo -E env
+sudo -E /usr/zuul-env/bin/zuul-cloner -m /tmp/clonemap --workspace "$(pwd)" \
+    --cache-dir /opt/git git://git.openstack.org \
+    openstack/kolla-ansible
+python -c "import pbr.version; print(pbr.version.VersionInfo('kolla-ansible'))"
+pushd "${KOLLA_ANSIBLE_DIR}"
+git branch -av
+python -c "import pbr.version; print(pbr.version.VersionInfo('kolla-ansible'))"
+sudo -E git checkout origin/stable/ocata
+python -c "import pbr.version; print(pbr.version.VersionInfo('kolla-ansible'))"
+popd
+
+
+exit 1
 
 function collect_logs {
     set +o errexit
