@@ -1,7 +1,29 @@
 #!/bin/bash
 
-set -o errexit
 set -o xtrace
+
+cat > /tmp/clonemap <<EOF
+clonemap:
+ - name: openstack/kolla-ansible
+   dest: ${KOLLA_ANSIBLE_DIR}
+EOF
+
+/usr/zuul-env/bin/zuul-cloner -m /tmp/clonemap --workspace "$(pwd)" \
+    --cache-dir /opt/git git://git.openstack.org \
+    openstack/kolla-ansible
+
+pip install pbr
+
+python -c "import pbr.version; print(pbr.version.VersionInfo('kolla-ansible'))"
+pushd "${KOLLA_ANSIBLE_DIR}"
+git branch -av
+python -c "import pbr.version; print(pbr.version.VersionInfo('kolla-ansible'))"
+git checkout origin/stable/ocata
+python -c "import pbr.version; print(pbr.version.VersionInfo('kolla-ansible'))"
+popd
+python -c "import pbr.version; print(pbr.version.VersionInfo('kolla-ansible'))"
+
+exit 1
 
 function collect_logs {
     set +o errexit
