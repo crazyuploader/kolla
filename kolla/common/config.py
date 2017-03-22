@@ -206,7 +206,7 @@ _CLI_OPTS = [
                help=('The number of threads to use while building.'
                      ' (Note: setting to one will allow real time'
                      ' logging.)')),
-    cfg.StrOpt('tag', default=version.cached_version_string(),
+    cfg.StrOpt('tag', default=version.release_string(),
                help='The Docker tag'),
     cfg.BoolOpt('template-only', default=False,
                 help=("Don't build images. Generate Dockerfile only")),
