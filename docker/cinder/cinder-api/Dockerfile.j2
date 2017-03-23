@@ -8,16 +8,16 @@ MAINTAINER {{ maintainer }}
 {% if install_type == 'binary' %}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
         {% set cinder_api_packages = [
-                'python-keystone',
                 'httpd',
-                'mod_wsgi'
+                'mod_wsgi',
+                'python-keystone'
         ] %}
 {{ macros.install_packages(cinder_api_packages | customizable("packages")) }}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf
     {% elif base_distro in ['ubuntu'] %}
         {% set cinder_api_packages = [
-                'cinder-api',
                 'apache2',
+                'cinder-api',
                 'libapache2-mod-wsgi'
         ] %}
 {{ macros.install_packages(cinder_api_packages | customizable("packages")) }}
