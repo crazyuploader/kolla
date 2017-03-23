@@ -10,11 +10,11 @@ MAINTAINER {{ maintainer }}
 {% if install_type == 'binary' %}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
         {% set keystone_base_packages = [
-            'openstack-keystone',
-            'python-keystoneclient',
             'httpd',
             'mod_wsgi',
-            'python-ldappool'
+            'openstack-keystone',
+            'python-ldappool',
+            'python-keystoneclient'
         ] %}
 
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
@@ -25,8 +25,8 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
 
     {% elif base_distro in ['ubuntu'] %}
         {% set keystone_base_packages = [
-            'keystone',
             'apache2',
+            'keystone',
             'libapache2-mod-wsgi',
             'python-ldappool'
         ] %}
