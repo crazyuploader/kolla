@@ -16,6 +16,8 @@ MAINTAINER {{ maintainer }}
 
 {{ macros.install_packages(ironic_base_packages | customizable("packages")) }}
 
+ADD ironic_sudoers_binary /etc/sudoers.d/kolla_ironic_sudoers
+
 {% elif install_type == 'source' %}
 
 ADD ironic-base-archive /ironic-base-source
@@ -26,11 +28,12 @@ RUN ln -s ironic-base-source/* ironic \
     && chown -R ironic: /etc/ironic \
     && sed -i 's|^exec_dirs.*|exec_dirs=/var/lib/kolla/venv/bin,/sbin,/usr/sbin,/bin,/usr/bin,/usr/local/bin,/usr/local/sbin|g' /etc/ironic/rootwrap.conf
 
-ADD ironic_sudoers /etc/sudoers.d/kolla_ironic_sudoers
-RUN chmod 750 /etc/sudoers.d \
-    && chmod 440 /etc/sudoers.d/kolla_ironic_sudoers
+ADD ironic_sudoers_source /etc/sudoers.d/kolla_ironic_sudoers
 
 {% endif %}
+
+RUN chmod 750 /etc/sudoers.d \
+    && chmod 440 /etc/sudoers.d/kolla_ironic_sudoers
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
