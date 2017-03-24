@@ -459,6 +459,18 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/neutron-lbaas/'
                      'neutron-lbaas-master.tar.gz')},
+    'neutron-server-plugin-oslo-vmware': {
+        'type': 'url',
+        'location': ('$tarballs_base/oslo.vmware/'
+                     'oslo.vmware-master.tar.gz')},
+    'neutron-server-plugin-vmware-nsx': {
+        'type': 'url',
+        'location': ('$tarballs_base/vmware-nsx/'
+                     'vmware-nsx-master.tar.gz')},
+    'neutron-server-plugin-vmware-nsxlib': {
+        'type': 'url',
+        'location': ('$tarballs_base/vmware-nsxlib/'
+                     'vmware-nsxlib-master.tar.gz')},
     'neutron-server-plugin-vpnaas-agent': {
         'type': 'url',
         'location': ('$tarballs_base/neutron-vpnaas/'
@@ -475,6 +487,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/nova/'
                      'nova-master.tar.gz')},
+    'nova-compute-plugin-oslo-vmware': {
+        'type': 'url',
+        'location': ('$tarballs_base/oslo.vmware/'
+                     'oslo.vmware-master.tar.gz')},
     'octavia-base': {
         'type': 'url',
         'location': ('$tarballs_base/octavia/'
