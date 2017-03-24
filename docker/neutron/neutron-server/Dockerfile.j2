@@ -11,6 +11,7 @@ MAINTAINER {{ maintainer }}
         {% set neutron_server_packages = [
             'openstack-neutron-lbaas',
             'openstack-neutron-vpnaas',
+            'python-oslo-vmware'
         ] %}
 
     {% elif base_distro in ['ubuntu'] %}
@@ -19,12 +20,24 @@ MAINTAINER {{ maintainer }}
             'neutron-lbaasv2-agent',
             'python-neutron-lbaas',
             'python-neutron-vpnaas',
+            'python-oslo-vmware',
+            'python-vmware-nsx'
         ] %}
 
     {% endif %}
-{% endif %}
 
 {{ macros.install_packages(neutron_server_packages | customizable("packages")) }}
+
+{% elif install_type == 'source' %}
+
+{% set neutron_server_pip_packages = [
+    'oslo.vmware',
+    'vmware-nsx'
+] %}
+
+RUN {{ macros.install_pip(neutron_server_pip_packages | customizable("pip_packages")) }}
+
+{% endif %}
 
 ADD plugins-archive /
 
@@ -35,7 +48,7 @@ ADD plugins-archive /
 COPY extend_start.sh /usr/local/bin/kolla_neutron_extend_start
 RUN chmod 755 /usr/local/bin/kolla_neutron_extend_start \
     && if [ "$(ls /plugins)" ]; then \
-           {{ macros.install_pip(neutron_server_plugins_pip_packages | customizable("pip_packages")) }}; \
+           {{ macros.install_pip(neutron_server_plugins_pip_packages }}; \
        fi
 
 {% block neutron_server_footer %}{% endblock %}
