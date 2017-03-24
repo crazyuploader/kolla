@@ -17,7 +17,8 @@ MAINTAINER {{ maintainer }}
             'iscsi-initiator-utils',
             'nfs-utils',
             'targetcli',
-            'python-rtslib'
+            'python-rtslib',
+            'python-oslo-vmware'
         ] %}
 
 {{ macros.install_packages(nova_compute_packages | customizable("packages")) }}
@@ -36,7 +37,8 @@ MAINTAINER {{ maintainer }}
             'nfs-common',
             'open-iscsi',
             'targetcli',
-            'python-rtslib'
+            'python-rtslib',
+            'python-oslo-vmware'
         ] %}
 
 {{ macros.install_packages(nova_compute_packages | customizable("packages")) }}
@@ -84,7 +86,8 @@ RUN mkdir -p /etc/ceph
 {{ macros.install_packages(nova_compute_packages | customizable("packages")) }}
 
 {% set nova_compute_pip_packages = [
-        'libvirt-python'
+        'libvirt-python',
+        'oslo.vmware'
     ]
 %}
 
