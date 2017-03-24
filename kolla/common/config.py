@@ -192,6 +192,9 @@ _CLI_OPTS = [
     cfg.StrOpt('save-dependency',
                help=('Path to the file to store the docker image'
                      ' dependency in Graphviz dot format')),
+    cfg.BoolOpt('share-nothing',
+                help=('Do not share base image. Useful for CI/CD systems but'
+                      ' increases disk space taken by images.')),
     cfg.StrOpt('format', short='f', default='json',
                choices=['json', 'none'],
                help=('Format to write the final results in')),

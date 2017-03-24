@@ -439,9 +439,11 @@ class BuildTask(DockerTask):
 
         buildargs = self.update_buildargs()
         try:
-            for response in self.dc.build(path=image.path,
+            dockerfile_path = os.path.split(image.path)[-1] + '/Dockerfile'
+            for response in self.dc.build(path=os.path.split(image.path)[0],
                                           tag=image.canonical_name,
                                           nocache=not self.conf.cache,
+                                          dockerfile=dockerfile_path,
                                           rm=True,
                                           pull=pull,
                                           forcerm=self.forcerm,
@@ -709,6 +711,7 @@ class KollaWorker(object):
                       'kolla_version': kolla_version,
                       'image_name': image_name,
                       'users': self.get_users(),
+                      'share_nothing': self.conf.share_nothing,
                       'rpm_setup': self.rpm_setup}
             env = jinja2.Environment(  # nosec: not used to render HTML
                 loader=jinja2.FileSystemLoader(self.working_dir))

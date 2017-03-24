@@ -20,7 +20,7 @@ ENV KOLLA_INSTALL_TYPE {{ install_type }}
 ENV KOLLA_INSTALL_METATYPE {{ install_metatype }}
 
 #### Customize PS1 to be used with bash shell
-COPY kolla_bashrc /tmp/
+COPY base/kolla_bashrc /tmp/
 RUN cat /tmp/kolla_bashrc >> /etc/skel/.bashrc \
     && cat /tmp/kolla_bashrc >> /root/.bashrc
 
@@ -51,7 +51,7 @@ RUN CURRENT_DISTRO_RELEASE=$(awk '{match($0, /[0-9]+/,version)}END{print version
     'zookeeper.repo'
  ] %}
 {%- for repo_file in base_yum_repo_files | customizable('yum_repo_files') %}
-COPY {{ repo_file }} /etc/yum.repos.d/{{ repo_file }}
+COPY base/{{ repo_file }} /etc/yum.repos.d/{{ repo_file }}
 {%- endfor %}
 
 {% set base_yum_url_packages = [
@@ -139,7 +139,7 @@ RUN yum -y install \
     {% if base_distro == 'oraclelinux' %}
 
 {% block base_oraclelinux_package_installation %}
-COPY oraclelinux-extras.repo /etc/yum.repos.d/oraclelinux-extras.repo
+COPY base/oraclelinux-extras.repo /etc/yum.repos.d/oraclelinux-extras.repo
 RUN yum -y install \
         tar \
         yum-utils \
@@ -213,7 +213,7 @@ RUN cat /tmp/kolla_bashrc >> /etc/bash.bashrc
 ENV DEBIAN_FRONTEND noninteractive
 
 # Reducing disk footprint
-COPY dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footprint
+COPY base/dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footprint
 
 {% block base_ubuntu_package_pre %}
 # Need apt-transport-https and ca-certificates before replacing sources.list or
@@ -224,11 +224,11 @@ RUN apt-get update \
 {% endblock %}
 
 {% block base_ubuntu_package_sources_list %}
-COPY sources.list.{{ base_distro }} /etc/apt/sources.list
+COPY base/sources.list.{{ base_distro }} /etc/apt/sources.list
 {% endblock %}
 
 {% block base_ubuntu_package_apt_preferences %}
-COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
+COPY base/apt_preferences.{{ base_distro }} /etc/apt/preferences
 {% endblock %}
 
 {% set base_apt_packages = [
@@ -312,10 +312,10 @@ RUN sed -i \
 {# endif for base_distro ubuntu, debian #}
 {% endif %}
 
-COPY set_configs.py /usr/local/bin/kolla_set_configs
-COPY start.sh /usr/local/bin/kolla_start
-COPY sudoers /etc/sudoers
-COPY curlrc /root/.curlrc
+COPY base/set_configs.py /usr/local/bin/kolla_set_configs
+COPY base/start.sh /usr/local/bin/kolla_start
+COPY base/sudoers /etc/sudoers
+COPY base/curlrc /root/.curlrc
 
 {% block dumb_init_installation %}
 RUN curl -sSL https://github.com/Yelp/dumb-init/releases/download/v1.1.3/dumb-init_1.1.3_amd64 -o /usr/local/bin/dumb-init \

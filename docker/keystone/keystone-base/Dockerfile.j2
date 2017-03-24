@@ -1,5 +1,9 @@
+{% if share_nothing %}
+{% include "openstack-base/Dockerfile.j2" %}
+{% else %}
 FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
 MAINTAINER {{ maintainer }}
+{% endif %}
 
 {% block keystone_base_header %}{% endblock %}
 
