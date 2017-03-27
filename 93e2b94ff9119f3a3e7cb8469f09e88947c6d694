@@ -22,6 +22,30 @@
       "revId": "93e2b94ff9119f3a3e7cb8469f09e88947c6d694",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffe62b97_4fcf04b0",
+        "filename": "docker/heat/heat-base/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-03-27T06:51:36Z",
+      "side": 1,
+      "message": "\u0027truncate -s 0\u0027 and \u0027echo \u003e\u0027 are two ways of deleting the content of a file, they\u0027re equivalent.\n\n\u0027touch\u0027 is different, it either creates a file or changes the timestamp if the file already exists.\n\nI agree there is a bit a refactoring needed to normalize how we clean up the ports.conf file but this should be done in another commit. One way to do it would be to write a jinja2 macro that we would call in images with httpd. We\u0027ve also talked about a openstack-http-base image that services that can run under httpd would inherit from but this is a much more invasive change that requires more discussion.",
+      "parentUuid": "ffe62b97_914d3874",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "93e2b94ff9119f3a3e7cb8469f09e88947c6d694",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
