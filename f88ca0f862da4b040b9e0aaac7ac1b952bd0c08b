@@ -22,6 +22,30 @@
       "revId": "f88ca0f862da4b040b9e0aaac7ac1b952bd0c08b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffe62b97_bd07ed1c",
+        "filename": "docker/cinder/cinder-api/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 10873
+      },
+      "writtenOn": "2017-03-27T06:24:35Z",
+      "side": 1,
+      "message": "well, touch is not used for the same thing as far as I can tell. The aim is not to change the timestamp only but to actually overwrite this file. This is because it contains Listen directives that will make httpd attempt to listen on ports we\u0027re not specifying explicitly. truncate would do the same thing as this echo.",
+      "parentUuid": "ffe62b97_f16484e7",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "f88ca0f862da4b040b9e0aaac7ac1b952bd0c08b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
