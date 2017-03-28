@@ -1113,6 +1113,6 @@ def run_build():
 
     results = kolla.summary()
     kolla.cleanup()
-    if conf.format == 'json':
+    if conf is not None and conf.debug and conf.format == 'json':
         print(json.dumps(results))
     return kolla.get_image_statuses()
