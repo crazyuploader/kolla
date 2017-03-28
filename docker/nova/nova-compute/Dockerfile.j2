@@ -15,7 +15,6 @@ MAINTAINER {{ maintainer }}
             'nfs-utils',
             'openstack-nova-compute',
             'openvswitch',
-            'python-rtslib',
             'sysfsutils',
             'targetcli'
         ] %}
@@ -34,10 +33,19 @@ MAINTAINER {{ maintainer }}
             'openvswitch-switch',
             'open-iscsi',
             'python-ironicclient',
-            'python-rtslib',
-            'sysfsutils',
-            'targetcli'
+            'sysfsutils'
         ] %}
+
+        # Debian/stretch uses rtslib-fb (like CentOS does)
+        {% if base_distro == 'debian' %}
+           {% set nova_compute_packages = nova_compute_packages + [
+                'targetcli-fb'
+           ] %}
+        {% elif base_distro == 'ubuntu' %}
+           {% set nova_compute_packages = nova_compute_packages + [
+                'targetcli'
+           ] %}
+        {% endif %}
 
 {{ macros.install_packages(nova_compute_packages | customizable("packages")) }}
 
@@ -56,7 +64,6 @@ RUN rm -f /etc/nova/nova-compute.conf
             'libosinfo',
             'nfs-utils',
             'openvswitch',
-            'python-rtslib',
             'qemu-img',
             'sysfsutils',
             'targetcli'
@@ -72,10 +79,19 @@ RUN rm -f /etc/nova/nova-compute.conf
             'libvirt-dev',
             'nfs-common',
             'open-iscsi',
-            'python-rtslib',
-            'qemu-utils',
-            'targetcli'
+            'qemu-utils'
         ] %}
+
+        # Debian/stretch uses rtslib-fb (like CentOS does)
+        {% if base_distro == 'debian' %}
+           {% set nova_compute_packages = nova_compute_packages + [
+                'targetcli-fb'
+           ] %}
+        {% elif base_distro == 'ubuntu' %}
+           {% set nova_compute_packages = nova_compute_packages + [
+                'targetcli'
+           ] %}
+        {% endif %}
 
 RUN mkdir -p /etc/ceph
 
