@@ -16,8 +16,7 @@ MAINTAINER {{ maintainer }}
             'genisoimage',
             'iscsi-initiator-utils',
             'nfs-utils',
-            'targetcli',
-            'python-rtslib'
+            'targetcli'
         ] %}
 
 {{ macros.install_packages(nova_compute_packages | customizable("packages")) }}
@@ -34,10 +33,19 @@ MAINTAINER {{ maintainer }}
             'python-ironicclient',
             'genisoimage',
             'nfs-common',
-            'open-iscsi',
-            'targetcli',
-            'python-rtslib'
+            'open-iscsi'
         ] %}
+
+        # Debian/stretch uses rtslib-fb (like CentOS does)
+        {% if base_distro == 'debian' %}
+           {% set nova_compute_packages = nova_compute_packages + [
+                'targetcli-fb'
+           ] %}
+        {% elif base_distro == 'ubuntu' %}
+           {% set nova_compute_packages = nova_compute_packages + [
+                'targetcli'
+           ] %}
+        {% endif %}
 
 {{ macros.install_packages(nova_compute_packages | customizable("packages")) }}
 
@@ -58,8 +66,7 @@ RUN rm -f /etc/nova/nova-compute.conf
             'genisoimage',
             'iscsi-initiator-utils',
             'nfs-utils',
-            'targetcli',
-            'python-rtslib'
+            'targetcli'
         ] %}
 
     {% elif base_distro in ['ubuntu', 'debian'] %}
@@ -72,10 +79,19 @@ RUN rm -f /etc/nova/nova-compute.conf
             'ceph-common',
             'genisoimage',
             'nfs-common',
-            'open-iscsi',
-            'targetcli',
-            'python-rtslib'
+            'open-iscsi'
         ] %}
+
+        # Debian/stretch uses rtslib-fb (like CentOS does)
+        {% if base_distro == 'debian' %}
+           {% set nova_compute_packages = nova_compute_packages + [
+                'targetcli-fb'
+           ] %}
+        {% elif base_distro == 'ubuntu' %}
+           {% set nova_compute_packages = nova_compute_packages + [
+                'targetcli'
+           ] %}
+        {% endif %}
 
 RUN mkdir -p /etc/ceph
 
