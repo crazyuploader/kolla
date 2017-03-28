@@ -12,12 +12,23 @@ MAINTAINER {{ maintainer }}
         'python-rtslib'
     ] %}
 
-{% elif base_distro in ['ubuntu', 'debian'] %}
+{% elif base_distro in ['debian', 'ubuntu'] %}
     {% set iscsid_packages = [
         'open-iscsi',
-        'targetcli',
-        'python-rtslib'
     ] %}
+
+    # Debian/stretch uses rtslib-fb (like CentOS does)
+    {% if base_distro == 'debian' %}
+       {% set iscsid_packages = iscsid_packages + [
+            'targetcli-fb',
+            'python-rtslib-fb'
+       ] %}
+    {% elif base_distro == 'ubuntu' %}
+       {% set iscsid_packages = iscsid_packages + [
+            'targetcli',
+            'python-rtslib'
+       ] %}
+    {% endif %}
 
 {% endif %}
 
