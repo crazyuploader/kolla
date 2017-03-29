@@ -87,6 +87,7 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
         "vitrage-base",
         "vmtp",
         "zun-base",
+        "ovsdpdk",
     ]
 
     def setUp(self):
@@ -100,6 +101,7 @@ class BuildTestCentosSource(BuildTest, base.BaseTestCase):
         "bifrost-base",
         "kafka",
         "mistral-base",
+        "ovsdpdk",
         "opendaylight"
     ]
 
@@ -213,6 +215,7 @@ class BuildTestOracleLinuxBinary(BuildTest, base.BaseTestCase):
         "vitrage-base",
         "vmtp",
         "zun-base",
+        "ovsdpdk",
     ]
 
     def setUp(self):
@@ -225,6 +228,7 @@ class BuildTestOracleLinuxSource(BuildTest, base.BaseTestCase):
     excluded_images = [
         "bifrost-base",
         "kafka",
+        "ovsdpdk",
         "opendaylight"
     ]
 
