@@ -22,6 +22,40 @@
       "revId": "5a882b4cb0d2be6b594556f1db7f6b4b6f8e7e5c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffe62b97_cd527f13",
+        "filename": "docker/ironic/ironic-base/ironic_sudoers_binary",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2017-03-29T12:21:31Z",
+      "side": 1,
+      "message": "The binary file shouldn\u0027t need the rootwrap entry - this should be provided by the package\u0027s sudoer file. We just need to add iscsi_tcp. I\u0027d recommend that we break this out into a separate file that is shared between source and binary builds, containing:\n\nironic ALL\u003d(root) NOPASSWD: /usr/sbin/modprobe iscsi_tcp, /sbin/modprobe iscsi_tcp",
+      "revId": "5a882b4cb0d2be6b594556f1db7f6b4b6f8e7e5c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffe62b97_4d954f86",
+        "filename": "docker/ironic/ironic-base/ironic_sudoers_source",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2017-03-29T12:21:31Z",
+      "side": 1,
+      "message": "Actually, we shouldn\u0027t need the source rootwrap entry in here either - it will be provided by the ironic-conductor and ironic-api image layers.",
+      "revId": "5a882b4cb0d2be6b594556f1db7f6b4b6f8e7e5c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
