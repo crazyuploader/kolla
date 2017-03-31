@@ -1,0 +1,22 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% block nginx_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.configure_user(name='nginx') }}
+
+{% set nginx_packages = [
+    'nginx'
+] %}
+{{ macros.install_packages(nginx_packages | customizable("packages")) }}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+RUN chmod 755 /usr/local/bin/kolla_extend_start
+
+{% block nginx_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER nginx
