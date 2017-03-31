@@ -49,6 +49,7 @@ _PROFILE_OPTS = [
                     'mariadb',
                     'memcached',
                     'mongodb',
+                    'nginx',
                     'openvswitch',
                     'rabbitmq',
                     'redis',
@@ -778,6 +779,10 @@ USERS = {
     'redis-user': {
         'uid': 42460,
         'gid': 42460,
+    },
+    'nginx-user': {
+        'uid': 42461,
+        'gid': 42461,
     },
 }
 
