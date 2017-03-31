@@ -68,6 +68,7 @@ _PROFILE_OPTS = [
                     'mariadb',
                     'memcached',
                     'mongodb',
+                    'nginx',
                     'opendaylight',
                     'openvswitch',
                     'qdrouterd',
@@ -919,6 +920,10 @@ USERS = {
     'blazar-user': {
         'uid': 42471,
         'gid': 42471,
+    },
+    'nginx-user': {
+        'uid': 42472,
+        'gid': 42472,
     }
 }
 
