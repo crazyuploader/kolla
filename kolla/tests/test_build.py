@@ -55,7 +55,7 @@ class TasksTest(base.TestCase):
         self.imageChild.path = self.useFixture(fixtures.TempDir()).path
 
     @mock.patch.dict(os.environ, clear=True)
-    @mock.patch('docker.Client')
+    @mock.patch('docker.APIClient')
     def test_push_image(self, mock_client):
         pusher = build.PushTask(self.conf, self.image)
         pusher.run()
@@ -63,7 +63,7 @@ class TasksTest(base.TestCase):
             self.image.canonical_name, stream=True, insecure_registry=True)
 
     @mock.patch.dict(os.environ, clear=True)
-    @mock.patch('docker.Client')
+    @mock.patch('docker.APIClient')
     def test_build_image(self, mock_client):
         push_queue = mock.Mock()
         builder = build.BuildTask(self.conf, self.image, push_queue)
@@ -72,12 +72,12 @@ class TasksTest(base.TestCase):
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name,
             nocache=False, rm=True, pull=True, forcerm=True,
-            buildargs=None)
+            decode=True, buildargs=None)
 
         self.assertTrue(builder.success)
 
     @mock.patch.dict(os.environ, clear=True)
-    @mock.patch('docker.Client')
+    @mock.patch('docker.APIClient')
     def test_build_image_with_build_arg(self, mock_client):
         build_args = {
             'HTTP_PROXY': 'http://localhost:8080',
@@ -91,13 +91,13 @@ class TasksTest(base.TestCase):
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name,
             nocache=False, rm=True, pull=True, forcerm=True,
-            buildargs=build_args)
+            decode=True, buildargs=build_args)
 
         self.assertTrue(builder.success)
 
     @mock.patch.dict(os.environ, {'http_proxy': 'http://FROM_ENV:8080'},
                      clear=True)
-    @mock.patch('docker.Client')
+    @mock.patch('docker.APIClient')
     def test_build_arg_from_env(self, mock_client):
         push_queue = mock.Mock()
         build_args = {
@@ -109,13 +109,13 @@ class TasksTest(base.TestCase):
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name,
             nocache=False, rm=True, pull=True, forcerm=True,
-            buildargs=build_args)
+            decode=True, buildargs=build_args)
 
         self.assertTrue(builder.success)
 
     @mock.patch.dict(os.environ, {'http_proxy': 'http://FROM_ENV:8080'},
                      clear=True)
-    @mock.patch('docker.Client')
+    @mock.patch('docker.APIClient')
     def test_build_arg_precedence(self, mock_client):
         build_args = {
             'http_proxy': 'http://localhost:8080',
@@ -129,11 +129,11 @@ class TasksTest(base.TestCase):
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name,
             nocache=False, rm=True, pull=True, forcerm=True,
-            buildargs=build_args)
+            decode=True, buildargs=build_args)
 
         self.assertTrue(builder.success)
 
-    @mock.patch('docker.Client')
+    @mock.patch('docker.APIClient')
     @mock.patch('requests.get')
     def test_requests_get_timeout(self, mock_get, mock_client):
         self.image.source = {
@@ -153,7 +153,7 @@ class TasksTest(base.TestCase):
 
         self.assertFalse(builder.success)
 
-    @mock.patch('docker.Client')
+    @mock.patch('docker.APIClient')
     @mock.patch('requests.get')
     @mock.patch('shutil.rmtree')
     @mock.patch('shutil.copyfile')
@@ -183,7 +183,7 @@ class TasksTest(base.TestCase):
             else:
                 self.assertIsNotNone(get_result)
 
-    @mock.patch('docker.Client')
+    @mock.patch('docker.APIClient')
     def test_followups_docker_image(self, mock_client):
         self.imageChild.source = {
             'source': 'http://fake/source',
