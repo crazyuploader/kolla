@@ -1,0 +1,13 @@
+---
+prelude: >
+  In the case of a migration from baremetal to container the operators 
+  want to keep the services persisent data stored in /var/lib and have
+  it usable inside the containers. However, the containers will likely not
+  share the same uid and gid with the host and it is then necessary to set the
+  ownership inside the containers.
+features:
+  - Set ownership of directories for persitent data recursively.
+upgrade:
+  - The ownership of the persistent files and directories located in /var/lib
+    for the different services will be changed to the users running the
+    services inside the containers.
