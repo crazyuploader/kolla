@@ -133,7 +133,7 @@ class DockerTask(task.Task):
         if self._dc is not None:
             return self._dc
         docker_kwargs = self.docker_kwargs.copy()
-        self._dc = docker.Client(version='auto', **docker_kwargs)
+        self._dc = docker.APIClient(version='auto', **docker_kwargs)
         return self._dc
 
 
@@ -451,16 +451,16 @@ class BuildTask(DockerTask):
                                           rm=True,
                                           pull=pull,
                                           forcerm=self.forcerm,
+                                          decode=True,
                                           buildargs=buildargs):
-                stream = json.loads(response.decode('utf-8'))
-                if 'stream' in stream:
-                    for line in stream['stream'].split('\n'):
+                if 'stream' in response:
+                    for line in response['stream'].split('\n'):
                         if line:
                             self.logger.info('%s', line)
-                if 'errorDetail' in stream:
+                if 'errorDetail' in response:
                     image.status = STATUS_ERROR
                     self.logger.error('Error\'d with the following message')
-                    for line in stream['errorDetail']['message'].split('\n'):
+                    for line in response['errorDetail']['message'].split('\n'):
                         if line:
                             self.logger.error('%s', line)
                     return
