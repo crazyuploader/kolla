@@ -1,75 +1,44 @@
-FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
 MAINTAINER {{ maintainer }}
 
 {% block kolla_toolbox_header %}{% endblock %}
-
-{% set os_client_config='/usr/lib/python2.7/site-packages/os_client_config/defaults.json' %}
 
 {% import "macros.j2" as macros with context %}
 
 {{ macros.configure_user(name='ansible') }}
 
-{% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
-    {% set kolla_toolbox_packages = [
-        'crudini',
-        'gcc',
-        'gdisk',
-        'git',
-        'jq',
-        'libffi-devel',
-        'libxml2-devel',
-        'libxslt-devel',
-        'MariaDB-client',
-        'MariaDB-devel',
-        'MariaDB-shared',
-        'openssh-clients',
-        'openssl-devel',
-        'python-devel'
-     ] %}
+# NOTE(pbourke): enable the virtualenv regardless of source/binary so ansible
+# can be used consistently from the playbooks
+ENV PATH /var/lib/kolla/venv/bin:$PATH
 
-{% elif base_distro in ['debian', 'ubuntu'] %}
-    {% set kolla_toolbox_packages = [
-        'build-essential',
-        'ca-certificates',
-        'crudini',
-        'gdisk',
-        'git',
-        'jq',
-        'libffi-dev',
-        'libmariadbclient-dev',
-        'libssl-dev',
-        'libxslt1-dev',
-        'mariadb-client',
-        'python-dev'
-     ] %}
+{% set kolla_toolbox_packages = [
+    'crudini',
+    'gdisk',
+    'jq'
+] %}
 
-{% if base_distro == 'debian' %}
-   {% set os_client_config='/usr/local/lib/python2.7/dist-packages/os_client_config/defaults.json' %}
-{% endif %}
-
-{% endif %}
 {{ macros.install_packages(kolla_toolbox_packages | customizable("packages")) }}
 
-{% block kolla_toolbox_source_install_python_pip %}
-RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
-    && python get-pip.py \
-    && rm get-pip.py
-{% endblock %}
-
-{% set kolla_toolbox_pip_packages = [
-        'ansible==2.1.1.0',
-        'MySQL-python',
-        'os-client-config==1.26.0',
-        'pytz',
-        'pyudev',
-        'shade==1.16.0'
-    ] %}
-
-RUN {{ macros.install_pip(kolla_toolbox_pip_packages | customizable("pip_packages"), constraints = false) }}
+# TODO(pbourke): openstack-base sets up the virtualenvs with --site-packages,
+# as there is no pypi version of python-rbd (http://tracker.ceph.com/issues/5900).
+# This means some of the below could potentially be already installed as a
+# site-package, and we can't rely on the location of their files. Once
+# python-rbd becomes available, it would be a good idea to remove the
+# --site-packages so everything consistently is installed into the virtualenv.
+# Then the below pip can be updated to use our pip macro.
+RUN pip --no-cache-dir install --upgrade --ignore-installed \
+    'ansible==2.1.1.0' \
+    'MySQL-python' \
+    'os-client-config==1.26.0' \
+    'pytz' \
+    'pyudev' \
+    'shade==1.16.0'
 
 RUN mkdir -p /etc/ansible /usr/share/ansible \
-    && echo 'localhost ansible_connection=local' > /etc/ansible/hosts \
-    && sed -i 's|  "identity_api_version": "2.0",|  "identity_api_version": "3",|' {{ os_client_config }}
+    && echo 'localhost ansible_connection=local ansible_python_interpreter=/var/lib/kolla/venv/bin/python' \
+        > /etc/ansible/hosts \
+    && sed -i 's|  "identity_api_version": "2.0",|  "identity_api_version": "3",|' \
+        /var/lib/kolla/venv/lib/python2.7/site-packages/os_client_config/defaults.json
 
 COPY find_disks.py kolla_keystone_service.py kolla_keystone_user.py kolla_sanity.py /usr/share/ansible/
 COPY ansible.cfg /var/lib/ansible/.ansible.cfg
