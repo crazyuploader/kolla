@@ -26,7 +26,9 @@ MAINTAINER {{ maintainer }}
             'fontconfig',
             'fontpackages-filesystem',
             'freetype',
+            'gcc',
             'initscripts',
+            'libffi-devel',
             'libjpeg-turbo',
             'libpng',
             'libtomcrypt',
@@ -37,9 +39,15 @@ MAINTAINER {{ maintainer }}
             'libxcb',
             'libXext',
             'libXi',
+            'libxml2-devel',
             'libxslt',
+            'libxslt-devel',
             'libyaml',
+            'openssl-devel',
+            'pyOpenSSL',
+            'pyparsing',
             'MySQL-python',
+            'openssl-devel',
             'pyOpenSSL',
             'pyparsing',
             'python2-cffi',
@@ -86,6 +94,7 @@ MAINTAINER {{ maintainer }}
             'python-dateutil',
             'python-decorator',
             'python-designateclient',
+            'python-devel',
             'python-dogpile-cache',
             'python-editor',
             'python-enum34',
@@ -163,6 +172,8 @@ MAINTAINER {{ maintainer }}
 
         {% if base_arch == 'x86_64' %}
             {% set openstack_base_packages = openstack_base_packages + [
+                'Percona-Server-client-56',
+                'Percona-Server-devel-56',
                 'Percona-Server-shared-56'
             ] %}
         {% endif %}
@@ -172,6 +183,14 @@ MAINTAINER {{ maintainer }}
 # This will prevent questions from being asked during the install
 ENV DEBIAN_FRONTEND noninteractive
         {% set openstack_base_packages = [
+            'build-essential',
+            'ca-certificates',
+            'git',
+            'libffi-dev',
+            'libmariadbclient-dev',
+            'libssl-dev',
+            'libxslt1-dev',
+            'mariadb-client',
             'openssl',
             'patch',
             'python-aodhclient',
@@ -179,6 +198,7 @@ ENV DEBIAN_FRONTEND noninteractive
             'python-ceilometerclient',
             'python-congressclient',
             'python-designateclient',
+            'python-dev',
             'python-gnocchiclient',
             'python-heatclient',
             'python-ironicclient',
@@ -194,6 +214,7 @@ ENV DEBIAN_FRONTEND noninteractive
             'python-osprofiler',
             'python-pip',
             'python-pymysql',
+            'python-pymysql',
             'python-saharaclient',
             'python-swiftclient',
             'python-troveclient',
@@ -202,6 +223,10 @@ ENV DEBIAN_FRONTEND noninteractive
     {% endif %}
 
 {{ macros.install_packages(openstack_base_packages | customizable("packages")) }}
+
+RUN mkdir -p /var/lib/kolla \
+    && pip --no-cache-dir install -U virtualenv \
+    && virtualenv --system-site-packages /var/lib/kolla/venv
 
 {% elif install_type == 'source' %}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
@@ -212,6 +237,7 @@ ENV DEBIAN_FRONTEND noninteractive
             'libxml2-devel',
             'libxslt-devel',
             'libyaml-devel',
+            'MariaDB-client',
             'MariaDB-devel',
             'openldap-devel',
             'openssl-devel',
@@ -233,6 +259,7 @@ ENV DEBIAN_FRONTEND noninteractive
             'libxslt1-dev',
             'libyaml-dev',
             'libz-dev',
+            'mariadb-client',
             'pkg-config',
             'python-dev',
             'zip'
