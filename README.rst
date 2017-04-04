@@ -51,9 +51,9 @@ project.  The three deliverables that make up the Kolla project are:
 ===============   =====================================================
 Deliverable       Repository
 ===============   =====================================================
-kolla             https://git.openstack.org/openstack/kolla
-kolla-ansible     https://git.openstack.org/openstack/kolla-ansible
-kolla-kubernetes  https://git.openstack.org/openstack/kolla-kubernetes
+kolla             https://github.com/openstack/kolla
+kolla-ansible     https://github.com/openstack/kolla-ansible
+kolla-kubernetes  https://github.com/openstack/kolla-kubernetes
 ===============   =====================================================
 
 The `Docker images <https://docs.docker.com/engine/tutorials/dockerimages/>`__
