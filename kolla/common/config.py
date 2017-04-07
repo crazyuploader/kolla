@@ -94,6 +94,7 @@ _PROFILE_OPTS = [
     cfg.ListOpt('aux',
                 default=[
                     'aodh',
+                    'blazar',
                     'cloudkitty',
                     'congress',
                     'designate',
@@ -283,6 +284,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/bifrost/'
                      'bifrost-master.tar.gz')},
+    'blazar-base': {
+        'type': 'url',
+        'location': ('$tarballs_base/blazar/'
+                     'blazar-master.tar.gz')},
     'ceilometer-base': {
         'type': 'url',
         'location': ('$tarballs_base/ceilometer/'
@@ -883,6 +888,10 @@ USERS = {
     'skydive-user': {
         'uid': 42468,
         'gid': 42468,
+    },
+    'blazar-user': {
+        'uid': 42469,
+        'gid': 42469,
     }
 }
 
