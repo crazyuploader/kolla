@@ -414,7 +414,8 @@ COPY curlrc /root/.curlrc
 {% if base_arch == 'x86_64' %}
 
 RUN curl -sSL https://github.com/Yelp/dumb-init/releases/download/v1.2.2/dumb-init_1.2.2_{{debian_arch}} -o /usr/local/bin/dumb-init \
-    && chmod +x /usr/local/bin/dumb-init
+    && chmod +x /usr/local/bin/dumb-init \
+    && sed -i 's|#!|#!/usr/local/bin/dumb-init |' /usr/local/bin/kolla_start
 
 {% else %}
 
@@ -427,7 +428,8 @@ RUN curl -sSL http://deb.debian.org/debian/pool/main/d/dumb-init/{{dumb_init_pac
     && tar xf data.tar.xz ./usr/bin/dumb-init \
     && install -d -m 0755 /usr/local/bin \
     && mv usr/bin/dumb-init /usr/local/bin/dumb-init \
-    && rm data.tar.xz {{dumb_init_package_name}}
+    && rm data.tar.xz {{dumb_init_package_name}} \
+    && sed -i 's|#!|#!/usr/local/bin/dumb-init |' /usr/local/bin/kolla_start
 
 {% endif %}
 {% endblock %}
