@@ -73,6 +73,7 @@ _PROFILE_OPTS = [
     cfg.ListOpt('aux',
                 default=[
                     'aodh',
+                    'blazar',
                     'cloudkitty',
                     'congress',
                     'designate',
@@ -256,6 +257,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/bifrost/'
                      'bifrost-master.tar.gz')},
+    'blazar-base': {
+        'type': 'url',
+        'location': ('$tarballs_base/blazar/'
+                     'blazar-master.tar.gz')},
     'ceilometer-base': {
         'type': 'url',
         'location': ('$tarballs_base/ceilometer/'
@@ -790,6 +795,10 @@ USERS = {
     'redis-user': {
         'uid': 42460,
         'gid': 42460,
+    },
+    'blazar-user': {
+        'uid': 42461,
+        'gid': 42461,
     },
 }
 
