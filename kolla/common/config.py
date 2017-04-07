@@ -92,6 +92,7 @@ _PROFILE_OPTS = [
     cfg.ListOpt('aux',
                 default=[
                     'aodh',
+                    'blazar',
                     'cloudkitty',
                     'congress',
                     'designate',
@@ -280,6 +281,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/bifrost/'
                      'bifrost-master.tar.gz')},
+    'blazar-base': {
+        'type': 'url',
+        'location': ('$tarballs_base/blazar/'
+                     'blazar-master.tar.gz')},
     'ceilometer-base': {
         'type': 'url',
         'location': ('$tarballs_base/ceilometer/'
@@ -848,6 +853,10 @@ USERS = {
     'dragonflow-user': {
         'uid': 42464,
         'gid': 42464,
+    },
+    'blazar-user': {
+        'uid': 42465,
+        'gid': 42465,
     }
 }
 
