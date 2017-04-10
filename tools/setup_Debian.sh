@@ -3,6 +3,8 @@
 set -o xtrace
 set -o errexit
 
+source /etc/ci/mirror_info.sh
+
 function add_key {
     local counter=0
 
@@ -58,6 +60,16 @@ echo "deb http://apt.dockerproject.org/repo ubuntu-${DISTRIB_CODENAME} main" | s
 add_key
 sudo apt-get update
 sudo apt-get -y install --no-install-recommends 'docker-engine=1.13.1*'
+
+# Setup docker mirrors
+mkdir -p /etc/docker
+sudo tee /etc/docker/daemon.json << EOF
+{
+  "registry-mirrors": [
+    "${NODEPOOL_DOCKER_REGISTRY_PROXY}"
+  ]
+}
+EOF
 
 sudo service docker stop
 if [[ ${DISTRIB_CODENAME} == "trusty" ]]; then

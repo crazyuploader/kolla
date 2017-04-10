@@ -60,6 +60,16 @@ ExecStart=/usr/bin/dockerd --storage-driver btrfs --insecure-registry=$(cat /etc
 MountFlags=shared
 EOF
 
+# Setup docker mirrors
+mkdir -p /etc/docker
+sudo tee /etc/docker/daemon.json << EOF
+{
+  "registry-mirrors": [
+    "${NODEPOOL_DOCKER_REGISTRY_PROXY}"
+  ]
+}
+EOF
+
 sudo systemctl daemon-reload
 
 sudo systemctl start docker
