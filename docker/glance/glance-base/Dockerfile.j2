@@ -13,12 +13,14 @@ MAINTAINER {{ maintainer }}
             'openstack-glance',
             'python-rados',
             'python-rbd'
+            'python-oslo-vmware'
         ] %}
     {% elif base_distro in ['debian', 'ubuntu'] %}
         {% set glance_base_packages = [
             'glance',
             'python-rados',
             'python-rbd'
+            'python-oslo-vmware'
         ] %}
     {% endif %}
 
@@ -36,6 +38,7 @@ ADD glance-base-archive /glance-base-source
 
 {% set glance_base_pip_packages = [
     '/glance[cinder]'
+    'oslo-vmware'
 ] %}
 
 RUN ln -s glance-base-source/* glance \
