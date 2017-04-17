@@ -116,7 +116,9 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
     {%- if loop.first %}RUN {% else %}    && {% endif -%}
     rpm --import {{ key }} \
 {% endfor -%}
-{%- if base_centos_yum_repo_keys|customizable('centos_yum_repo_keys')|length == 0 %}RUN {% else %}    && {% endif -%}
+{% for key in base_centos_yum_repo_keys | customizable('centos_yum_repo_keys') | length == 0 %}
+    {%- if loop.first %}RUN {% else %}    && {% endif -%}
+{% endfor -%}
     yum clean all
 
     {% endif %}
