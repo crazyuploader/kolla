@@ -100,3 +100,24 @@ tox -e $ACTION-$BASE_DISTRO-$INSTALL_TYPE
 if [[ -n $PACK_REGISTRY ]] && [[ $ACTION == "build" ]]; then
     pack_registry
 fi
+
+cat > /tmp/fingerprint.sh.$$ <<"EOF"
+which pip 2>/dev/null > /dev/null \
+  && echo pip \
+  && (pip freeze --disable-pip-version-check | sort);
+
+which dpkg 2>/dev/null > /dev/null \
+  && echo dpkg \
+  && (dpkg -l | awk '{print $1, $2, $3, $4}' | sort -k 2);
+
+which rpm 2>/dev/null > /dev/null \
+  && echo rpm \
+  && (rpm -qa | sort)
+EOF
+
+docker images | grep 'kolla' | awk '{print $1 ":"$2}' | while read line; do
+  echo -n "$line ";
+  docker run --rm -v /tmp/fingerprint.sh.$$:/fingerprint.sh $line /bin/bash /fingerprint.sh \
+    | base64 | tr '\n' '_' | sed 's/_//g'
+  echo
+done | sort > $LOGS/fingerprints.txt
