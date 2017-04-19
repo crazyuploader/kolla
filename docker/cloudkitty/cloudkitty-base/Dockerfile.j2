@@ -12,6 +12,7 @@ MAINTAINER {{ maintainer }}
 
         {% set cloudkitty_base_packages = [
                 'openstack-cloudkitty-common',
+                'python-pankoclient',
         ] %}
 
     {% elif base_distro in ['debian', 'ubuntu'] %}
@@ -29,12 +30,20 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
     '/cloudkitty'
 ] %}
 
+{% set cloudkitty_base_plugins_pip_packages = [
+    '/plugins/*'
+] %}
+
 ADD cloudkitty-base-archive /cloudkitty-base-source
+ADD plugins-archive /
 RUN ln -s cloudkitty-base-source/* cloudkitty \
     && {{ macros.install_pip(cloudkitty_base_pip_packages | customizable("pip_packages")) }} \
     && mkdir -p /etc/cloudkitty  \
     && cp -r /cloudkitty/etc/cloudkitty/* /etc/cloudkitty/ \
     && chown -R cloudkitty: /etc/cloudkitty
+    && if [ "$(ls /plugins)" ]; then \
+        {{ macros.install_pip(cloudkitty_base_plugins_pip_packages) }}; \
+    fi
 
 {% endif %}
 
