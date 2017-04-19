@@ -275,6 +275,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/cloudkitty/'
                      'cloudkitty-master.tar.gz')},
+    'cloudkitty-base-plugin-pankoclient': {
+        'type': 'url',
+        'location': ('$tarballs_base/python-pankoclient/'
+                     'python-pankoclient-master.tar.gz')},
     'designate-base': {
         'type': 'url',
         'location': ('$tarballs_base/designate/'
