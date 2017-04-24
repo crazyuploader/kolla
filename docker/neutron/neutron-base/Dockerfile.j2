@@ -69,7 +69,8 @@ RUN mkdir -p /usr/share/neutron \
             'keepalived',
             'openvswitch',
             'python-openvswitch',
-            'uuid'
+            'uuid',
+            'python-oslo-vmware'
         ] %}
 
     {% elif base_distro in ['debian', 'ubuntu'] %}
@@ -86,7 +87,8 @@ RUN mkdir -p /usr/share/neutron \
             'keepalived',
             'openvswitch-switch',
             'python-openvswitch',
-            'uuid-runtime'
+            'uuid-runtime',
+            'python-oslo-vmware'
         ] %}
 
     {% endif %}
@@ -97,7 +99,8 @@ ADD neutron-base-archive /neutron-base-source
 ADD plugins-archive /
 
 {% set neutron_base_pip_packages = [
-    '/neutron'
+    '/neutron',
+    'oslo-vmware'
 ] %}
 
 {% set neutron_base_plugins_pip_packages = [
