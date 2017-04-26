@@ -1,0 +1,14 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+LABEL maintainer="{{ maintainer }}"
+
+{% block skydive_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.configure_user(name='skydive') }}
+
+RUN curl -o /usr/bin/skydive -L "https://github.com/skydive-project/skydive/releases/download/v0.11.0/skydive" \
+    && chmod +x /usr/bin/skydive
+
+{% block skydive_footer %}{% endblock %}
+{% block footer %}{% endblock %}

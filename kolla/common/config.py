@@ -114,6 +114,7 @@ _PROFILE_OPTS = [
                     'sahara',
                     'searchlight',
                     'senlin',
+                    'skydive',
                     'solum',
                     'tacker',
                     'telegraf',
@@ -550,6 +551,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/senlin/'
                      'senlin-master.tar.gz')},
+    'skydive': {
+        'type': 'git',
+        'reference': 'master',
+        'location': ('https://github.com/skydive-project/skydive')},
     'solum-base': {
         'type': 'url',
         'location': ('$tarballs_base/solum/'
@@ -837,6 +842,10 @@ USERS = {
         'gid': 42462,
     },
     'zun-user': {
+        'uid': 42463,
+        'gid': 42463,
+    }
+    'skydive-user': {
         'uid': 42463,
         'gid': 42463,
     }
