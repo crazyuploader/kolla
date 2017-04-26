@@ -72,6 +72,7 @@ _PROFILE_OPTS = [
                     'openvswitch',
                     'rabbitmq',
                     'redis',
+                    'skydive',
                     'tgtd',
                 ],
                 help='Infra images'),
@@ -839,6 +840,10 @@ USERS = {
     'zun-user': {
         'uid': 42463,
         'gid': 42463,
+    },
+    'skydive-user': {
+        'uid': 42464,
+        'gid': 42464,
     }
 }
 
