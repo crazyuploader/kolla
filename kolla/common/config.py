@@ -73,6 +73,7 @@ _PROFILE_OPTS = [
                     'qdrouterd',
                     'rabbitmq',
                     'redis',
+                    'skydive',
                     'tgtd',
                 ],
                 help='Infra images'),
@@ -853,6 +854,10 @@ USERS = {
     'qdrouterd-user': {
         'uid': 42465,
         'gid': 42465,
+    },
+    'skydive-user': {
+        'uid': 42466,
+        'gid': 42466,
     }
 }
 
