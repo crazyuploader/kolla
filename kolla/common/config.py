@@ -73,6 +73,7 @@ _PROFILE_OPTS = [
                     'qdrouterd',
                     'rabbitmq',
                     'redis',
+                    'skydive',
                     'tgtd',
                 ],
                 help='Infra images'),
@@ -862,6 +863,10 @@ USERS = {
     'ec2api-user': {
         'uid': 42466,
         'gid': 42466,
+    },
+    'skydive-user': {
+        'uid': 42467,
+        'gid': 42467,
     }
 }
 
