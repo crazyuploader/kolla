@@ -72,6 +72,7 @@ _PROFILE_OPTS = [
                     'openvswitch',
                     'rabbitmq',
                     'redis',
+                    'skydive',
                     'tgtd',
                 ],
                 help='Infra images'),
@@ -848,9 +849,12 @@ USERS = {
     'dragonflow-user': {
         'uid': 42464,
         'gid': 42464,
+    },
+    'skydive-user': {
+        'uid': 42465,
+        'gid': 42465,
     }
 }
-
 
 def get_source_opts(type_=None, location=None, reference=None):
     return [cfg.StrOpt('type', choices=['local', 'git', 'url'],
