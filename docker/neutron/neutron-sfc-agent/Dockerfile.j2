@@ -13,17 +13,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% endif %}
     {{ macros.install_packages(networking_sfc_agent | customizable("packages")) }}
 
-{% elif install_type == 'source' %}
-
-ADD neutron-sfc-agent-archive /neutron-sfc-agent-source
-
-{% set neutron_sfc_agent_pip_packages = [
-    '/neutron-sfc-agent'
-] %}
-
-RUN ln -s neutron-sfc-agent-source/* neutron-sfc-agent \
-    && {{ macros.install_pip(neutron_sfc_agent_pip_packages | customizable("pip_packages")) }}
-
 {% endif %}
 
 COPY extend_start.sh /usr/local/bin/kolla_neutron_extend_start
