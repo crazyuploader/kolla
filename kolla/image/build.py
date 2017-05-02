@@ -499,7 +499,7 @@ class WorkerThread(threading.Thread):
                     if self.should_stop:
                         break
                     if attempt > 0:
-                        LOG.info("Attempting to run task %s for the %s time",
+                        LOG.info("Attempting to run task %s for the %dth time",
                                  task.name, attempt + 1)
                     else:
                         LOG.info("Attempting to run task %s for the first"
