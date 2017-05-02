@@ -7,6 +7,15 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     exit 0
 fi
 
+# Bootstrap and exit if KOLLA_BOOTSTRAP variable is set and NEUTRON_PLUGIN_AGENT is sfc.
+# This catches all cases of the KOLLA_BOOTSTRAP variable being set, including empty.
+if [[ "${NEUTRON_PLUGIN_AGENT}" == "sfc" ]]; then
+    if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
+        neutron-db-manage --subproject networking-sfc --config-file /etc/neutron/neutron.conf upgrade head
+        exit 0
+    fi
+fi
+
 # Migrate database and exit if KOLLA_UPGRADE variable is set. This catches all cases
 # of the KOLLA_UPGRADE variable being set, including empty.
 if [[ "${!KOLLA_UPGRADE[@]}" ]]; then
