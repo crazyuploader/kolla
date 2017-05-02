@@ -498,12 +498,18 @@ class WorkerThread(threading.Thread):
                 for attempt in six.moves.range(self.conf.retries + 1):
                     if self.should_stop:
                         break
-                    if attempt > 0:
-                        LOG.info("Attempting to run task %s for the %s time",
-                                 task.name, attempt + 1)
-                    else:
+                    if attempt == 0:
                         LOG.info("Attempting to run task %s for the first"
                                  " time", task.name)
+                    elif attempt == 1:
+                        LOG.info("Attempting to run task %s for the second"
+                                 " time", task.name)
+                    elif attempt == 2:
+                        LOG.info("Attempting to run task %s for the third"
+                                 " time", task.name)
+                    else:
+                        LOG.info("Attempting to run task %s for the %sth time",
+                                 task.name, attempt + 1)
                     try:
                         task.run()
                         if task.success:
