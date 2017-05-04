@@ -20,4 +20,4 @@ class MethodsTest(base.TestCase):
         packages = ['https://packages.debian.org/package1.deb', 'package2.deb']
         result = methods.debian_package_install(packages)
         expectCmd = 'apt-get -y install --no-install-recommends package2.deb '
-        self.assertEqual(expectCmd, result.split("&&")[0])
+        self.assertEqual(expectCmd, result.split("&&")[1])
