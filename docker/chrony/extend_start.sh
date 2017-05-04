@@ -2,9 +2,10 @@
 
 rm -f /var/run/chronyd.pid
 
-if [[ ! -d "/var/log/kolla/chrony" ]]; then
-    mkdir -p /var/log/kolla/chrony
+CHRONY_LOG_DIR="/var/log/kolla/chrony"
+if [[ ! -d "${CHRONY_LOG_DIR}" ]]; then
+    mkdir -p ${CHRONY_LOG_DIR}
 fi
-if [[ $(stat -c %a /var/log/kolla/chrony) != "755" ]]; then
-    chmod 755 /var/log/kolla/chrony
+if [[ $(stat -c %U:%G ${CHRONY_LOG_DIR}) != "chrony:chrony" ]]; then
+    chown chrony:chrony ${CHRONY_LOG_DIR}
 fi
