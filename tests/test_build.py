@@ -121,6 +121,7 @@ class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
         "heat-all",
         "karbor-base",
         "kuryr-base",
+        "mistral-event-engine",
         "monasca-base",
         "neutron-sfc-agent",
         "octavia-base",
