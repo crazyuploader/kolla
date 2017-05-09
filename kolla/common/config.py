@@ -83,6 +83,7 @@ _PROFILE_OPTS = [
                     'cloudkitty',
                     'congress',
                     'designate',
+                    'dragonflow',
                     'freezer',
                     'gnocchi',
                     'influxdb',
@@ -286,6 +287,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/designate/'
                      'designate-master.tar.gz')},
+    'dragonflow-base': {
+        'type': 'url',
+        'location': ('$tarballs_base/dragonflow/'
+                     'dragonflow-master.tar.gz')},
     'freezer-api': {
         'type': 'url',
         'location': ('$tarballs_base/freezer-api/'
@@ -818,6 +823,10 @@ USERS = {
     'opendaylight-user': {
         'uid': 42462,
         'gid': 42462,
+    },
+    'dragonflow-user': {
+        'uid': 42463,
+        'gid': 42463,
     }
 }
 
