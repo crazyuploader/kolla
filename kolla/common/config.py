@@ -839,6 +839,10 @@ USERS = {
     'zun-user': {
         'uid': 42463,
         'gid': 42463,
+    },
+    'sensu-user': {
+        'uid': 42464,
+        'gid': 42464,
     }
 }
 
