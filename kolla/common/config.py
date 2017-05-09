@@ -848,6 +848,10 @@ USERS = {
     'dragonflow-user': {
         'uid': 42464,
         'gid': 42464,
+    },
+    'sensu-user': {
+        'uid': 42465,
+        'gid': 42465,
     }
 }
 
