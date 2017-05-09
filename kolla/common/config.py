@@ -818,6 +818,10 @@ USERS = {
     'opendaylight-user': {
         'uid': 42462,
         'gid': 42462,
+    },
+    'sensu': {
+        'uid': 42463,
+        'gid': 42463,
     }
 }
 
