@@ -3,11 +3,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block kubetoolbox_header %}{% endblock %}
 
-{% if base_arch != 'x86_64' %}
-
-RUN echo 'There is no "kubectl" binary for {{ base_arch }}' \
-    && /bin/false
-
+{% if base_arch == 'x86_64' %}
+    ENV KUBE_ARCH=amd64
+{% elif base_arch == 'aarch64' %}
+    ENV KUBE_ARCH=arm64
+{% else %}
+    RUN echo 'There is no "kubectl" binary for {{ base_arch }}' \
+        && /bin/false
 {% endif %}
 
 {% import "macros.j2" as macros with context %}
@@ -21,7 +23,7 @@ RUN echo 'There is no "kubectl" binary for {{ base_arch }}' \
 {{ macros.install_packages(kubetoolbox_packages | customizable("packages")) }}
 
 {% block kubetoolbox_install_kube_binary %}
-RUN curl -o /usr/bin/kubectl http://storage.googleapis.com/kubernetes-release/release/v1.4.0/bin/linux/amd64/kubectl \
+RUN curl -o /usr/bin/kubectl http://storage.googleapis.com/kubernetes-release/release/v1.4.0/bin/linux/${KUBE_ARCH}/kubectl \
     && chmod 755 /usr/bin/kubectl
 {% endblock %}
 
