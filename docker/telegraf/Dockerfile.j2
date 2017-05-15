@@ -11,7 +11,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     'net-tools',
     'telegraf'
 ] %}
+
 {{ macros.install_packages(telegraf_packages | customizable("packages")) }}
+
+{% set telegraf_pip_packages = [
+        'libvirt-python'
+    ]
+%}
+
+RUN {{ macros.install_pip(telegraf_pip_packages | customizable("pip_packages")) }}
 
 COPY telegraf_sudoers /etc/sudoers.d/kolla_telegraf_sudoers
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
