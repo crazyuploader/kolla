@@ -36,7 +36,8 @@ COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
 RUN chmod 755 /usr/local/bin/kolla_extend_start \
     && chmod 750 /etc/sudoers.d \
-    && chmod 440 /etc/sudoers.d/kolla_elasticsearch_sudoers
+    && chmod 440 /etc/sudoers.d/kolla_elasticsearch_sudoers \
+    && /usr/share/elasticsearch/bin/plugin install mobz/elasticsearch-head
 
 {% block elasticsearch_footer %}{% endblock %}
 {% block footer %}{% endblock %}
