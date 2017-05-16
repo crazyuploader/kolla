@@ -70,6 +70,7 @@ _PROFILE_OPTS = [
                     'mongodb',
                     'opendaylight',
                     'openvswitch',
+                    'qdrouterd',
                     'rabbitmq',
                     'redis',
                     'tgtd',
@@ -839,6 +840,10 @@ USERS = {
     'zun-user': {
         'uid': 42463,
         'gid': 42463,
+    },
+    'qdrouterd-user': {
+        'uid': 42464,
+        'gid': 42464,
     }
 }
 
