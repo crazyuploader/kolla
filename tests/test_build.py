@@ -98,7 +98,6 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
 
 class BuildTestCentosSource(BuildTest, base.BaseTestCase):
     excluded_images = [
-        "bifrost-base",
         "kafka",
         "mistral-base",
         "opendaylight"
@@ -141,7 +140,6 @@ class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
 
 class BuildTestUbuntuSource(BuildTest, base.BaseTestCase):
     excluded_images = [
-        "bifrost-base",
         "opendaylight"
     ]
 
@@ -182,7 +180,6 @@ class BuildTestDebianBinary(BuildTest, base.BaseTestCase):
 
 class BuildTestDebianSource(BuildTest, base.BaseTestCase):
     excluded_images = [
-        "bifrost-base",
         "opendaylight"
     ]
 
@@ -219,7 +216,6 @@ class BuildTestOracleLinuxBinary(BuildTest, base.BaseTestCase):
 
 class BuildTestOracleLinuxSource(BuildTest, base.BaseTestCase):
     excluded_images = [
-        "bifrost-base",
         "kafka",
         "opendaylight"
     ]
