@@ -7,19 +7,34 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='telegraf', homedir='/etc/telegraf') }}
 
+{% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
 {% set telegraf_packages = [
     'net-tools',
     'python-pip',
+    'docker',
     'telegraf'
 ] %}
 {{ macros.install_packages(telegraf_packages | customizable("packages")) }}
+
+
+{% elif base_distro in ['debian', 'ubuntu'] %}
+{% set telegraf_packages = [
+    'net-tools',
+    'python-pip',
+    'docker.io',
+    'telegraf'
+] %}
+{{ macros.install_packages(telegraf_packages | customizable("packages")) }}
+
 
 COPY telegraf_sudoers /etc/sudoers.d/kolla_telegraf_sudoers
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
 RUN chmod 750 /etc/sudoers.d \
     && chmod 440 /etc/sudoers.d/kolla_telegraf_sudoers \
-    && chmod 755 /usr/local/bin/kolla_extend_start
+    && chmod 755 /usr/local/bin/kolla_extend_start \
+    && groupadd docker \
+    && gpasswd -a telegraf docker
 
 {% block telegraf_footer %}{% endblock %}
 {% block footer %}{% endblock %}
