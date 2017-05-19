@@ -123,6 +123,7 @@ class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
         "kuryr-base",
         "mistral-event-engine",
         "monasca-base",
+        "novajoin-base",
         "neutron-sfc-agent",
         "octavia-base",
         "panko-base",

@@ -108,6 +108,7 @@ _PROFILE_OPTS = [
                     'mistral',
                     'monasca',
                     'murano',
+                    'novajoin',
                     'octavia',
                     'panko',
                     'rally',
@@ -848,6 +849,10 @@ USERS = {
     'dragonflow-user': {
         'uid': 42464,
         'gid': 42464,
+    },
+    'novajoin-user': {
+        'uid': 42465,
+        'gid': 42465,
     }
 }
 
