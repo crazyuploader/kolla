@@ -243,6 +243,8 @@ _CLI_OPTS = [
                help='Time in seconds after which any operation times out'),
     cfg.MultiOpt('template-override', types.String(),
                  help='Path to template override file'),
+    cfg.StrOpt('docker-dir', help='Path to docker file template directory',
+                short='D', default='auto'),
     cfg.StrOpt('logs-dir', help='Path to logs directory'),
     cfg.BoolOpt('pull', default=True,
                 help='Attempt to pull a newer version of the base image'),

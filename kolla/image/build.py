@@ -526,7 +526,9 @@ class KollaWorker(object):
 
     def __init__(self, conf):
         self.conf = conf
-        self.images_dir = self._get_images_dir()
+        self.images_dir = conf.docker_dir
+        if self.images_dir == 'auto':
+            self.images_dir = self._get_images_dir()
         self.registry = conf.registry
         if self.registry:
             self.namespace = self.registry + '/' + conf.namespace
