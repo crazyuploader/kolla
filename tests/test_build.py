@@ -123,6 +123,7 @@ class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
         "kuryr-base",
         "mistral-event-engine",
         "monasca-base",
+        "novajoin-base",
         "neutron-sfc-agent",
         "octavia-base",
         "panko-base",
@@ -145,6 +146,7 @@ class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
 class BuildTestUbuntuSource(BuildTest, base.BaseTestCase):
     excluded_images = [
         "bifrost-base",
+        "novajoin-base",
         "opendaylight"
     ]
 
@@ -166,6 +168,8 @@ class BuildTestDebianBinary(BuildTest, base.BaseTestCase):
         "kuryr-base",
         "mistral-event-engine",
         "monasca-base",
+        "novajoin-base",
+        "neutron-sfc-agent",
         "neutron-sfc-agent",
         "octavia-base",
         "panko-base",
@@ -188,6 +192,7 @@ class BuildTestDebianBinary(BuildTest, base.BaseTestCase):
 class BuildTestDebianSource(BuildTest, base.BaseTestCase):
     excluded_images = [
         "bifrost-base",
+        "novajoin-base",
         "opendaylight"
     ]
 
