@@ -16,6 +16,24 @@
       "revId": "3dfc54e7d6b54abf9b54c7e17951e06d73d7ac11",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff0f0b1f_8dd63c27",
+        "filename": "kolla/common/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2017-05-19T17:37:41Z",
+      "side": 1,
+      "message": "yep that is definetly possible infact i think it will be really easy to enable. \ninstead of the if i added on in the build.py \n\ni think i just have to add\nshutil.copytree(self.conf.docker_dir, self.working_dir)\nafter \nhttps://github.com/openstack/kolla/blob/d3302929e001b89798727f0e312149c5abc0da5a/kolla/image/build.py#L660\n\ni started with a direct replacement because i assumened this was going to be a bigger code change then it turned out to be but allowing both kolla + custom images all in one build should be easy so ill test and reupload in that form.",
+      "parentUuid": "ff0f0b1f_e2303eeb",
+      "revId": "3dfc54e7d6b54abf9b54c7e17951e06d73d7ac11",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
