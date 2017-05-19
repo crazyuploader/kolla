@@ -109,6 +109,7 @@ _PROFILE_OPTS = [
                     'mistral',
                     'monasca',
                     'murano',
+                    'novajoin',
                     'octavia',
                     'panko',
                     'rally',
@@ -526,6 +527,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/nova/'
                      'nova-master.tar.gz')},
+    'novajoin-base': {
+        'type': 'url',
+        'location': ('$tarballs_base/novajoin/'
+                     'novajoin-master.tar.gz')},
     'octavia-base': {
         'type': 'url',
         'location': ('$tarballs_base/octavia/'
@@ -853,6 +858,10 @@ USERS = {
     'qdrouterd-user': {
         'uid': 42465,
         'gid': 42465,
+    },
+    'novajoin-user': {
+        'uid': 42466,
+        'gid': 42466,
     }
 }
 
