@@ -891,6 +891,10 @@ USERS = {
     'kuryr-user': {
         'uid': 42469,
         'gid': 42469,
+    },
+    'fluentd-user': {
+        'uid': 42470,
+        'gid': 42470,
     }
 }
 
