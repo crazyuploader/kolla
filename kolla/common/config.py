@@ -853,6 +853,10 @@ USERS = {
     'qdrouterd-user': {
         'uid': 42465,
         'gid': 42465,
+    },
+    'fluentd-user': {
+        'uid': 42466,
+        'gid': 42466,
     }
 }
 
