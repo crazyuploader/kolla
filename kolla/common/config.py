@@ -931,6 +931,11 @@ USERS = {
         'uid': 42473,  # unused user, but we need the group for socket access
         'gid': 42473,
     },
+    'fluentd-user': {
+        'uid': 42473,
+        'gid': 42473,
+    }
+>>>>>>> Use community fluentd packages for CentOS/RHEL/Oraclelinux
 }
 
 
