@@ -871,6 +871,10 @@ USERS = {
     'skydive-user': {
         'uid': 42468,
         'gid': 42468,
+    },
+    'fluentd-user': {
+        'uid': 42469,
+        'gid': 42469,
     }
 }
 
