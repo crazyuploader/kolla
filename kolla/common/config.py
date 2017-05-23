@@ -922,6 +922,10 @@ USERS = {
     'blazar-user': {
         'uid': 42471,
         'gid': 42471,
+    },
+    'fluentd-user': {
+        'uid': 42472,
+        'gid': 42472,
     }
 }
 
