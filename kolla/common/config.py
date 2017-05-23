@@ -905,6 +905,10 @@ USERS = {
     'novajoin-user': {
         'uid': 42470,
         'gid': 42470,
+    },
+    'fluentd-user': {
+        'uid': 42471,
+        'gid': 42471,
     }
 }
 
