@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "ff0f0b1f_d74eac6d",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 22954
+      },
+      "writtenOn": "2017-05-23T14:52:54Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right. There is a sensu patch on-going and it also included the opstools repo for centos. But what they added here it is the sensu repo, not the deb-ops-repo.",
+      "parentUuid": "ff0f0b1f_f4ed2eb7",
+      "revId": "09c1c6310f3f38148c86b0816c28498fb15c7214",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff0f0b1f_a142d9a9",
         "filename": "docker/fluentd/Dockerfile.j2",
         "patchSetId": 1
@@ -205,6 +223,30 @@
       "writtenOn": "2017-05-23T14:31:24Z",
       "side": 1,
       "message": "And for the upgrade when user changes, can this cause an upgrade issue changing owner of files?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "revId": "09c1c6310f3f38148c86b0816c28498fb15c7214",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff0f0b1f_d7610cab",
+        "filename": "docker/fluentd/extend_start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 22954
+      },
+      "writtenOn": "2017-05-23T14:52:54Z",
+      "side": 1,
+      "message": "Well, What I want it\u0027s to do the check regarding the distro. It seems that the user on the distros are different.\nMaybe it will be better to have two files (deb-base \u0026 centos-base) and have the users and path static.\nI thought this way will be easier to maintain, but I\u0027m not close to this solution.\nDo you think that having two files would be easier?",
+      "parentUuid": "ff0f0b1f_f471ae45",
       "range": {
         "startLine": 16,
         "startChar": 0,
