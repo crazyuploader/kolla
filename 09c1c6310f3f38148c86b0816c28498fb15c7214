@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "ff0f0b1f_7737e04e",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2017-05-23T15:03:55Z",
+      "side": 1,
+      "message": "yeah, sorry about that",
+      "parentUuid": "ff0f0b1f_d74eac6d",
+      "revId": "09c1c6310f3f38148c86b0816c28498fb15c7214",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff0f0b1f_a142d9a9",
         "filename": "docker/fluentd/Dockerfile.j2",
         "patchSetId": 1
@@ -166,6 +184,30 @@
     },
     {
       "key": {
+        "uuid": "ff0f0b1f_775ec076",
+        "filename": "docker/fluentd/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2017-05-23T15:03:55Z",
+      "side": 1,
+      "message": "my concern with the version is: if we have two sources (ops repo and the other(not sure which repo provides this binary) is how we manage versioning, when fluentd config differs from the binary in centos or ubuntu or oraclelinux.\nzhubinbing can clarify more this which is our fluentd expert",
+      "parentUuid": "ff0f0b1f_7296d1f2",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "09c1c6310f3f38148c86b0816c28498fb15c7214",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff0f0b1f_21d369d7",
         "filename": "docker/fluentd/Dockerfile.j2",
         "patchSetId": 1
@@ -247,6 +289,30 @@
       "side": 1,
       "message": "Well, What I want it\u0027s to do the check regarding the distro. It seems that the user on the distros are different.\nMaybe it will be better to have two files (deb-base \u0026 centos-base) and have the users and path static.\nI thought this way will be easier to maintain, but I\u0027m not close to this solution.\nDo you think that having two files would be easier?",
       "parentUuid": "ff0f0b1f_f471ae45",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "revId": "09c1c6310f3f38148c86b0816c28498fb15c7214",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff0f0b1f_1790a4ec",
+        "filename": "docker/fluentd/extend_start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2017-05-23T15:03:55Z",
+      "side": 1,
+      "message": "well, not really, we use to have conditionals per distro as made here, oraclelinux also have redhat-release iirc.\n\nWhat I\u0027m really concern is where the binary come. Changing the user is straight forward, check nova_libvirt as example where qemu and libvirt users differs",
+      "parentUuid": "ff0f0b1f_d7610cab",
       "range": {
         "startLine": 16,
         "startChar": 0,
