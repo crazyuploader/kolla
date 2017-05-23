@@ -866,6 +866,10 @@ USERS = {
     'sensu-user': {
         'uid': 42467,
         'gid': 42467,
+    },
+    'fluentd-user': {
+        'uid': 42468,
+        'gid': 42468,
     }
 }
 
