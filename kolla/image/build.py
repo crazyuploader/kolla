@@ -63,8 +63,11 @@ def make_a_logger(conf=None, image_name=None):
             handler = logging.StreamHandler(sys.stdout)
             log.propagate = False
         else:
+            logmode = 'a'
+            if conf.clean_logs:
+                logmode = 'w'
             filename = os.path.join(conf.logs_dir, "%s.log" % image_name)
-            handler = logging.FileHandler(filename, delay=True)
+            handler = logging.FileHandler(filename, delay=True, mode=logmode)
         handler.setFormatter(logging.Formatter(logging.BASIC_FORMAT))
         log.addHandler(handler)
     if conf is not None and conf.debug:
