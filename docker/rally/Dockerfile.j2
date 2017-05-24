@@ -20,7 +20,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 ADD rally-archive /rally-source
 
 {% set rally_pip_packages = [
-    '/rally'
+    '/rally',
+    'os-testr',
+    'testrepository'
 ] %}
 
 RUN ln -s rally-source/* rally \
