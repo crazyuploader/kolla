@@ -1,3 +1,4 @@
+{% block macro_install_packages %}
 {% macro install_packages(packages) -%}
 {% if packages is defined and packages|length > 0 -%}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] -%}
@@ -12,8 +13,10 @@
     {%- endif %}
 {%- endif %}
 {%- endmacro %}
+{% endblock %}
 
 
+{% block macro_install_pip %}
 {% macro install_pip(packages, constraints = true) %}
 {%- if packages is sequence and packages|length > 0 -%}
     pip --no-cache-dir install --upgrade{{ ' ' }}
@@ -23,8 +26,10 @@
     true
 {%- endif -%}
 {% endmacro %}
+{% endblock %}
 
 
+{% block macro_configure_user %}
 {% macro configure_user(name, groups=None, shell=None, homedir=None) %}
 {% set user=users[name] %}
 {%- if not homedir %}
@@ -40,7 +45,9 @@ RUN usermod --append --home {{ homedir }} --groups kolla {{ name }} \
     && mkdir -p {{ homedir }} \
     && chown -R {{ user.uid }}:{{ user.gid }} {{ homedir }}
 {% endmacro %}
+{% endblock %}
 
+{% block macro_debian_haproxy_existing_user_fix %}
 {% macro debian_haproxy_existing_user_fix() %}
 {# NOTE(SamYaple): The postinst script breaks if the user 'haproxy' already exists #}
 RUN apt-get -y install --no-install-recommends haproxy \
@@ -48,7 +55,9 @@ RUN apt-get -y install --no-install-recommends haproxy \
     && apt-get -y install -f \
     && apt-get clean
 {% endmacro %}
+{% endblock %}
 
+{% block macro_install_kubectl %}
 {% macro install_kubectl() %}
     {% if base_arch == 'x86_64' %}
         ENV KUBE_ARCH=amd64
@@ -62,3 +71,4 @@ RUN apt-get -y install --no-install-recommends haproxy \
     RUN curl -o /usr/bin/kubectl http://storage.googleapis.com/kubernetes-release/release/v1.5.4/bin/linux/${KUBE_ARCH}/kubectl \
         && chmod 755 /usr/bin/kubectl
 {% endmacro %}
+{% endblock %}
