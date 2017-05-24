@@ -20,13 +20,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 ADD rally-archive /rally-source
 
 {% set rally_pip_packages = [
-    '/rally'
+    '/rally',
+    'os-testr'
 ] %}
 
 RUN ln -s rally-source/* rally \
     && {{ macros.install_pip(rally_pip_packages | customizable("pip_packages")) }} \
     && mkdir -p /etc/rally \
-    && chown -R rally: /etc/rally
+    && chown -R rally: /etc/rally \
+    && git clone https://github.com/openstack/tempest.git /tempest
 {% endif %}
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
