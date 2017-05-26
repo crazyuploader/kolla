@@ -341,6 +341,7 @@ def handle_permissions(config):
         path = permission.get('path')
         owner = permission.get('owner')
         recurse = permission.get('recurse', False)
+        perm = permission.get('perm', None)
 
         if ':' in owner:
             user, group = owner.split(':', 1)
@@ -352,18 +353,20 @@ def handle_permissions(config):
         uid = pwd.getpwnam(user).pw_uid
         gid = grp.getgrnam(group).gr_gid
 
-        def set_perms(path, uid, gid):
+        def set_perms(path, uid, gid, perm):
             LOG.info('Setting permission for %s', path)
             if not os.path.exists(path):
                 LOG.warning('file %s do not exist', path)
                 return
             try:
                 os.chown(path, uid, gid)
+                if perm:
+                    os.chmod(path, perm)
             except OSError:
                 LOG.exception('Set file permission failed for %s', path)
 
         for dest in glob.glob(path):
-            set_perms(dest, uid, gid)
+            set_perms(dest, uid, gid, perm)
             if recurse and os.path.isdir(dest):
                 for root, dirs, files in os.walk(dest):
                     for dir_ in dirs:
