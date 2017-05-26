@@ -61,7 +61,6 @@ RUN CURRENT_DISTRO_RELEASE=$(awk '{match($0, /[0-9]+/,version)}END{print version
         'grafana.repo',
         'influxdb.repo',
         'kibana.yum.repo',
-        'MariaDB.repo',
         'td.repo',
         'zookeeper.repo'
     ] %}
@@ -72,7 +71,6 @@ RUN CURRENT_DISTRO_RELEASE=$(awk '{match($0, /[0-9]+/,version)}END{print version
 
     {% set base_yum_repo_keys = [
         'http://yum.mariadb.org/RPM-GPG-KEY-MariaDB',
-        '/etc/pki/rpm-gpg/RPM-GPG-KEY-Percona',
         'https://packages.elastic.co/GPG-KEY-elasticsearch',
         'https://repos.influxdata.com/influxdb.key',
         'https://packagecloud.io/gpg.key',
