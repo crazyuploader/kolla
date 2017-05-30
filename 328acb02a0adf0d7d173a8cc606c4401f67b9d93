@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "df140735_57621a40",
+        "filename": "docker/mariadb/extend_start.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2017-05-30T15:54:48Z",
+      "side": 0,
+      "message": "with --wsrep-on\u003dOFF, the loop condition below was never met.",
+      "parentUuid": "df140735_7e406436",
+      "range": {
+        "startLine": 4,
+        "startChar": 36,
+        "endLine": 4,
+        "endChar": 53
+      },
+      "revId": "328acb02a0adf0d7d173a8cc606c4401f67b9d93",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df140735_fe835455",
         "filename": "docker/mariadb/extend_start.sh",
         "patchSetId": 12
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-30T08:32:12Z",
       "side": 0,
       "message": "For what I saw yesterday, I think this grep wasn\u0027t really working as expected waiting for an ON.\n\nIn my tests, this was not failing while server was starting with error messages as: Unable to connect..\nBut, once something appear(OFF) the loop failed instead of wait for the ON. Weird",
+      "range": {
+        "startLine": 22,
+        "startChar": 80,
+        "endLine": 22,
+        "endChar": 87
+      },
+      "revId": "328acb02a0adf0d7d173a8cc606c4401f67b9d93",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df140735_b7d736c0",
+        "filename": "docker/mariadb/extend_start.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 2834
+      },
+      "writtenOn": "2017-05-30T15:54:48Z",
+      "side": 0,
+      "message": "this exited because grep returned an error code of 1(the man page states anytime something is not found, an error code of 1 is returned, which causes the script to exit immediately from start.sh\u0027s set errexit.",
+      "parentUuid": "df140735_fe835455",
       "range": {
         "startLine": 22,
         "startChar": 80,
