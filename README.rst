@@ -85,7 +85,6 @@ Kolla provides images to deploy the following OpenStack projects:
 - `Designate <http://docs.openstack.org/developer/designate/>`__
 - `Freezer <https://wiki.openstack.org/wiki/Freezer-docs>`__
 - `Glance <http://docs.openstack.org/developer/glance/>`__
-- `Gnocchi <http://docs.openstack.org/developer/gnocchi/>`__
 - `Heat <http://docs.openstack.org/developer/heat/>`__
 - `Horizon <http://docs.openstack.org/developer/horizon/>`__
 - `Ironic <http://docs.openstack.org/developer/ironic/>`__
@@ -114,6 +113,15 @@ Kolla provides images to deploy the following OpenStack projects:
 - `Watcher <http://docs.openstack.org/developer/watcher/>`__
 - `Zaqar <http://docs.openstack.org/developer/zaqar/>`__
 - `Zun <http://wiki.openstack.org/wiki/zun>`__
+
+
+Other services
+--------------
+
+Kolla provides images to deploy the following non-OpenStack projects:
+
+- `Gnocchi <http://gnocchi.xyz/>`__
+
 
 Infrastructure components
 -------------------------
