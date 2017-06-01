@@ -85,7 +85,6 @@ Kolla provides images to deploy the following OpenStack projects:
 - `Designate <http://docs.openstack.org/developer/designate/>`__
 - `Freezer <https://wiki.openstack.org/wiki/Freezer-docs>`__
 - `Glance <http://docs.openstack.org/developer/glance/>`__
-- `Gnocchi <http://docs.openstack.org/developer/gnocchi/>`__
 - `Heat <http://docs.openstack.org/developer/heat/>`__
 - `Horizon <http://docs.openstack.org/developer/horizon/>`__
 - `Ironic <http://docs.openstack.org/developer/ironic/>`__
@@ -136,6 +135,7 @@ Kolla provides images to deploy the following infrastructure components:
   and their endpoints.
 - `Kafka <http://kafka.apache.org/documentation/>`__ A distributed streaming
   platform.
+- `Gnocchi <http://gnocchi.xyz/>`__ A time-series storage database.
 - `MariaDB and Galera Cluster <https://mariadb.com/kb/en/mariadb/galera-cluster/>`__
   for highly available MySQL databases.
 - `Memcached <https://www.memcached.org/>`__ a distributed memory object caching system.
