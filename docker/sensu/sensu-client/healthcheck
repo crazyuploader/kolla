@@ -1,0 +1,17 @@
+#!/bin/bash
+
+args="${@:-5671 5672}"
+
+for port in $args; do
+  healthcheck_rabbit_ports="$healthcheck_rabbit_ports -i tcp:$port"
+done
+
+eval "lsof -nP $healthcheck_rabbit_ports| grep '^sensu*'"
+# check if sensu process opened rabbitmq port
+if $?; then
+  exit 0
+else
+  ports=${args// /,}
+  echo "There is no 'sensu*' process with opened RabbitMQ ports ($ports) running in the container"
+  exit 1
+fi
