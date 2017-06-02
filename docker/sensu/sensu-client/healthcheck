@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# check if sensu process opened rabbitmq port
+if lsof -nP -i tcp:5671 -i tcp:5672 | grep "^sensu*"; then
+  exit 0
+else
+  echo 'There is no "^sensu*" process with opened RabbitMQ port (5671/5672) running in the container'
+  exit 1
+fi
