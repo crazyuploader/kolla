@@ -16,6 +16,11 @@ RUN echo '{{ image_name }} not yet available for {{ base_distro }}' \
 
 {{ macros.install_packages(sensu_client_packages | customizable("packages")) }}
 
+# install healthcheck script
+COPY healthcheck /openstack/healthcheck
+RUN chmod -R 755 /openstack
+HEALTHCHECK CMD /openstack/healthcheck
+
 {% block sensu_client_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 
