@@ -336,11 +336,17 @@ def copy_config(config):
         f.write(config['command'])
 
 
-def handle_permissions(config):
-    for permission in config.get('permissions', list()):
-        path = permission.get('path')
-        owner = permission.get('owner')
-        recurse = permission.get('recurse', False)
+def handle_ownership(config):
+    if 'permissions' in config:
+        if 'ownership' in config:
+            LOG.warning('permissions is ignored in favor of ownership')
+        else:
+            LOG.info('permissions is deprecated, please use ownership instead')
+            config['ownership'] = config['permissions']
+    for ownership in config.get('ownership', list()):
+        path = ownership.get('path')
+        owner = ownership.get('owner')
+        recurse = ownership.get('recurse', False)
 
         if ':' in owner:
             user, group = owner.split(':', 1)
@@ -352,24 +358,24 @@ def handle_permissions(config):
         uid = pwd.getpwnam(user).pw_uid
         gid = grp.getgrnam(group).gr_gid
 
-        def set_perms(path, uid, gid):
-            LOG.info('Setting permission for %s', path)
+        def set_ownership(path, uid, gid):
+            LOG.info('Setting ownership for %s', path)
             if not os.path.exists(path):
                 LOG.warning('file %s do not exist', path)
                 return
             try:
                 os.chown(path, uid, gid)
             except OSError:
-                LOG.exception('Set file permission failed for %s', path)
+                LOG.exception('Set file ownership failed for %s', path)
 
         for dest in glob.glob(path):
-            set_perms(dest, uid, gid)
+            set_ownership(dest, uid, gid)
             if recurse and os.path.isdir(dest):
                 for root, dirs, files in os.walk(dest):
                     for dir_ in dirs:
-                        set_perms(os.path.join(root, dir_), uid, gid)
+                        set_ownership(os.path.join(root, dir_), uid, gid)
                     for file_ in files:
-                        set_perms(os.path.join(root, file_), uid, gid)
+                        set_ownership(os.path.join(root, file_), uid, gid)
 
 
 def execute_config_strategy(config):
@@ -377,7 +383,7 @@ def execute_config_strategy(config):
     LOG.info("Kolla config strategy set to: %s", config_strategy)
     if config_strategy == "COPY_ALWAYS":
         copy_config(config)
-        handle_permissions(config)
+        handle_ownership(config)
     elif config_strategy == "COPY_ONCE":
         if os.path.exists('/configured'):
             raise ImmutableConfig(
@@ -385,7 +391,7 @@ def execute_config_strategy(config):
                 exit_code=0)
         else:
             copy_config(config)
-            handle_permissions(config)
+            handle_ownership(config)
             os.mknod('/configured')
     else:
         raise InvalidConfig('KOLLA_CONFIG_STRATEGY is not set properly')
