@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "df140735_04d82eec",
+        "filename": "docker/sensu/sensu-client/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 8745
+      },
+      "writtenOn": "2017-06-06T11:38:53Z",
+      "side": 1,
+      "message": "I think using /usr/local/\u003canything\u003e is a bad idea because in most distributions, /usr/local is used for \"things installed not using packages\" while /usr is for \"things installed using packages\".  This would mean that instead of using an explicit path we would need to just call \"container_healthcheck\" and hope that $PATH is configured correctly.  I think that having a specific namespace for our \"container api\" makes things easier, because we don\u0027t need to rely on $PATH *and* we don\u0027t need to argue with distribution policy about /usr vs /usr/local.\n\nFurther discussion should probably happen on the spec, rather than here.",
+      "parentUuid": "df140735_12930b5d",
+      "revId": "36c20dbed8ef0e76bd0c6919c42a7fc3696e307a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df140735_32960f4e",
         "filename": "docker/sensu/sensu-client/healthcheck",
         "patchSetId": 1
