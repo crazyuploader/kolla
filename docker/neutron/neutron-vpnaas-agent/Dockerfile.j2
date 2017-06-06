@@ -14,6 +14,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
    {% elif base_distro in ['debian', 'ubuntu'] %}
       {% set neutron_vpnaas_agent_packages = [
             'neutron-vpn-agent',
+            'python-neutron-vpnaas',
             'strongswan'
       ] %}
    {% endif %}
