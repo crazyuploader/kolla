@@ -20,9 +20,18 @@ EOF
     openstack/kolla-ansible
 
 pushd "${KOLLA_ANSIBLE_DIR}"
+
 # Copy configs
 sudo cp -a etc/kolla /etc/
 # Generate passwords
+export RAW_INVENTORY=/tmp/kolla/raw_inventory
+ansible-playbook -e type=$KOLLA_TYPE -e base=$KOLLA_BASE tests/ansible_generate_config.yml > /tmp/logs/ansible/generate_config
 sudo tools/generate_passwords.py
-sudo ./tools/deploy_aio.sh "$KOLLA_BASE" "$KOLLA_TYPE"
+tools/kolla-ansible -i ${RAW_INVENTORY} bootstrap-servers > /tmp/logs/ansible/bootstrap-servers
+ansible -m shell -i ${RAW_INVENTORY} -a "ip l a fake_interface type dummy" all
+sudo chmod -R 777 /etc/kolla
+tools/kolla-ansible -i ${RAW_INVENTORY} -vvv prechecks > /tmp/logs/ansible/prechecks1
+tools/kolla-ansible -i ${RAW_INVENTORY} -vvv deploy > /tmp/logs/ansible/deploy
+tools/kolla-ansible -i ${RAW_INVENTORY} -vvv post-deploy > /tmp/logs/ansible/post-deploy
+
 popd
