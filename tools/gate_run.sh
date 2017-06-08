@@ -3,6 +3,9 @@
 set -o errexit
 set -o xtrace
 
+dpkg -l | grep docker
+exit 1
+
 function collect_logs {
     set +o errexit
     mkdir -p logs
