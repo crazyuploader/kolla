@@ -24,15 +24,16 @@ pushd "${KOLLA_ANSIBLE_DIR}"
 # Copy configs
 sudo cp -a etc/kolla /etc/
 # Generate passwords
-ansible-playbook tests/ansible_generate_inventory.yml
+sudo ansible-playbook --become tests/ansible_generate_inventory.yml
+
 export RAW_INVENTORY=/tmp/kolla/raw_inventory
-ansible-playbook -e type=$KOLLA_TYPE -e base=$KOLLA_BASE tests/ansible_generate_config.yml > /tmp/logs/ansible/generate_config
+sudo ansible-playbook -i ${RAW_INVENTORY} --become -e type=$KOLLA_TYPE -e base=$KOLLA_BASE tests/ansible_generate_config.yml -vvv > /tmp/logs/ansible/generate_config
 sudo tools/generate_passwords.py
 tools/kolla-ansible -i ${RAW_INVENTORY} bootstrap-servers > /tmp/logs/ansible/bootstrap-servers
-ansible -m shell -i ${RAW_INVENTORY} -a "ip l a fake_interface type dummy" all
+sudo ansible --become -m shell -i ${RAW_INVENTORY} -a "ip l a fake_interface type dummy" all
 sudo chmod -R 777 /etc/kolla
-tools/kolla-ansible -i ${RAW_INVENTORY} -vvv prechecks > /tmp/logs/ansible/prechecks1
-tools/kolla-ansible -i ${RAW_INVENTORY} -vvv deploy > /tmp/logs/ansible/deploy
-tools/kolla-ansible -i ${RAW_INVENTORY} -vvv post-deploy > /tmp/logs/ansible/post-deploy
+sudo tools/kolla-ansible -i ${RAW_INVENTORY} -vvv prechecks > /tmp/logs/ansible/prechecks1
+sudo tools/kolla-ansible -i ${RAW_INVENTORY} -vvv deploy > /tmp/logs/ansible/deploy
+sudo tools/kolla-ansible -i ${RAW_INVENTORY} -vvv post-deploy > /tmp/logs/ansible/post-deploy
 
 popd
