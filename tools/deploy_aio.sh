@@ -24,6 +24,9 @@ pushd "${KOLLA_ANSIBLE_DIR}"
 # Copy configs
 sudo cp -a etc/kolla /etc/
 # Generate passwords
+whoami
+pwd
+ls ~/
 ansible-playbook tests/ansible_generate_inventory.yml
 export RAW_INVENTORY=/tmp/kolla/raw_inventory
 ansible-playbook -e type=$KOLLA_TYPE -e base=$KOLLA_BASE tests/ansible_generate_config.yml > /tmp/logs/ansible/generate_config
