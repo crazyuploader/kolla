@@ -1,0 +1,8 @@
+{% extends parent_template %}
+{% block neutron_base_footer %}
+{% if install_type == 'source' %}
+    RUN /var/lib/kolla/venv/bin/pip --no-cache-dir install -e git+https://github.com/openstack/networking-sfc.git@master#egg=networking-sfc
+{% else %}
+    RUN --no-cache-dir install -e git+https://github.com/openstack/networking-sfc.git@master#egg=networking-sfc
+{% endif %}
+{% endblock %}
