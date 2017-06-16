@@ -9,14 +9,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% set cinder_volume_packages = [
             'nfs-utils',
             'python-rtslib',
-            'scsi-target-utils',
             'targetcli'
     ] %}
 {{ macros.install_packages(cinder_volume_packages | customizable("packages")) }}
-
-{% block cinder_volume_redhat_setup %}
-RUN sed -i '1 i include /var/lib/cinder/volumes/*' /etc/tgt/tgtd.conf
-{% endblock %}
 
 {% elif base_distro in ['debian', 'ubuntu'] %}
     {% set cinder_volume_packages = [
