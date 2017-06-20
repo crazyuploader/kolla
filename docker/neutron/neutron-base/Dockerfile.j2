@@ -16,6 +16,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
         {% set neutron_base_packages = [
             'keepalived',
+            'iputils',
             'openstack-neutron',
             'openstack-neutron-lbaas',
             'openstack-neutron-ml2',
@@ -28,6 +29,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set neutron_base_packages = [
             'iproute2',
             'keepalived',
+            'iputils-ping',
             'neutron-plugin-ml2',
             'neutron-server',
             'openvswitch-switch',
@@ -39,6 +41,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set neutron_base_packages = [
             'iproute2',
             'keepalived',
+            'iputils-ping',
             'neutron-lbaas-common',
             'neutron-plugin-ml2',
             'neutron-server',
@@ -67,6 +70,7 @@ RUN mkdir -p /usr/share/neutron \
             'haproxy',
             'ipset',
             'keepalived',
+            'iputils',
             'openvswitch',
             'python-openvswitch',
             'uuid'
@@ -83,6 +87,7 @@ RUN mkdir -p /usr/share/neutron \
             'ipset',
             'iptables',
             'iputils-arping',
+            'iputils-ping',
             'keepalived',
             'openvswitch-switch',
             'python-openvswitch',
