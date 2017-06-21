@@ -39,8 +39,9 @@ import six
 # NOTE(SamYaple): Update the search path to prefer PROJECT_ROOT as the source
 #                 of packages to import if we are using local tools instead of
 #                 pip installed kolla tools
+EXEC_FILENAME = os.path.realpath(__file__)
 PROJECT_ROOT = os.path.abspath(os.path.join(
-    os.path.dirname(os.path.realpath(__file__)), '../..'))
+    os.path.dirname(EXEC_FILENAME), '../..'))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
@@ -1064,6 +1065,24 @@ class KollaWorker(object):
         return queue
 
 
+def get_local_conf():
+    """Get the kolla build configuration file.
+
+    :return: The kolla-build.conf found at 1) local 2) system global in that
+    order (allowing for local override), or None if no configuration files
+    are found.
+    """
+    if 'build.py' in EXEC_FILENAME:
+        if os.path.isfile(os.path.join(PROJECT_ROOT,
+                                       'etc/kolla/kolla-build.conf')):
+            config_file = ['../../etc/kolla/kolla-build.conf']
+        elif os.path.isfile('/etc/kolla/kolla-build.conf'):
+            config_file = ['/etc/kolla/kolla-build.conf']
+        else:
+            config_file = None
+    return config_file
+
+
 def run_build():
     """Build container images.
 
@@ -1071,7 +1090,8 @@ def run_build():
     status dicts, or None if no images were built.
     """
     conf = cfg.ConfigOpts()
-    common_config.parse(conf, sys.argv[1:], prog='kolla-build')
+    common_config.parse(conf, sys.argv[1:], prog='kolla-build',
+                        default_config_files=get_local_conf())
 
     if conf.debug:
         LOG.setLevel(logging.DEBUG)
