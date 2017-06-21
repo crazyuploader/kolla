@@ -9,7 +9,7 @@ The ``kolla-build`` command is responsible for building Docker images.
 .. note::
 
   When developing Kolla it can be useful to build images using files located in
-  a local copy of Kolla. Use the ``tools/build.py`` script instead of
+  a local copy of Kolla. Use the ``cmd/build.py`` script instead of
   ``kolla-build`` command in all below instructions.
 
 Generating kolla-build.conf
