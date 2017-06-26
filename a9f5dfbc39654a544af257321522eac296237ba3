@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f201791_066bedf0",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2017-06-26T14:17:49Z",
+      "side": 1,
+      "message": "I think a better name for this would be \"_merge_directories\".\n\n_copy_recursively is a bit unclear, _copy_file above already will do the equivalent of \u0027cp -r\u0027 when given directories.",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 25
+      },
+      "revId": "a9f5dfbc39654a544af257321522eac296237ba3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f201791_a60c3941",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2017-06-26T14:17:49Z",
+      "side": 1,
+      "message": "There is now three functions for handling permissions/properties(would be nice to consolidate these two terms) in different places. It might be better just within the copy functions to do the copy, if preserve_properties use shutil.copy2(), otherwise do the regular copy and then call handle_permissions()",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 47
+      },
+      "revId": "a9f5dfbc39654a544af257321522eac296237ba3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f201791_0681adc3",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2017-06-26T14:17:49Z",
+      "side": 1,
+      "message": "Will this overwrite the outcome set by preserve_properties? Same on line 380 for COPY_ONCE",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 34
+      },
+      "revId": "a9f5dfbc39654a544af257321522eac296237ba3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
