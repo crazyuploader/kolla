@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5f201791_92d3b660",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-06-26T16:50:13Z",
+      "side": 1,
+      "message": "Agreed, _merge_directories is a much better name.",
+      "parentUuid": "5f201791_066bedf0",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 25
+      },
+      "revId": "a9f5dfbc39654a544af257321522eac296237ba3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f201791_a60c3941",
         "filename": "docker/base/set_configs.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5f201791_3db4b3d0",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-06-26T16:50:13Z",
+      "side": 1,
+      "message": "Yeah, but I don\u0027t think we would gain anything by moving the complexity into copy(), because shutil.copy2() only works on file, and we need to be able to keep the properties of the directories as well. It would be a pile of if/else cases. I\u0027d rather have the copy functions call _set_properties().",
+      "parentUuid": "5f201791_a60c3941",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 47
+      },
+      "revId": "a9f5dfbc39654a544af257321522eac296237ba3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f201791_0681adc3",
         "filename": "docker/base/set_configs.py",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2017-06-26T14:17:49Z",
       "side": 1,
       "message": "Will this overwrite the outcome set by preserve_properties? Same on line 380 for COPY_ONCE",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 34
+      },
+      "revId": "a9f5dfbc39654a544af257321522eac296237ba3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f201791_32374250",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-06-26T16:50:13Z",
+      "side": 1,
+      "message": "It does if you specify a file in \u0027permissions\u0027 that was also in \u0027config_files\u0027. Note that this was already the case before this patch.",
+      "parentUuid": "5f201791_0681adc3",
       "range": {
         "startLine": 372,
         "startChar": 0,
