@@ -45,6 +45,47 @@
       "revId": "53f5d6cfbf3bba4e1f3cb56938799d4562456a69",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f201791_8c3825ee",
+        "filename": "docker/macros.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-06-27T08:12:28Z",
+      "side": 1,
+      "message": "If I read correctly, this regex matches adduser when it starts with a character that is not \u0027:\u0027.\n\nIMO, it should be:\n sed -i \u0027/^(\\s)*adduser/,+1 d\u0027 /var/lib/dpkg/info/opendaylight.postinst",
+      "parentUuid": "5f201791_10b0c7dc",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 56,
+        "endChar": 20
+      },
+      "revId": "53f5d6cfbf3bba4e1f3cb56938799d4562456a69",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f201791_e05d5d15",
+        "filename": "docker/opendaylight/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2017-06-27T08:12:28Z",
+      "side": 1,
+      "message": "The problem I see with this approach, is that it makes package customization on deb distros a little bit confusing.\nIt makes the opendaylight deb package a mandatory install, which can\u0027t be opt out. I guess there is no way around it, and it\u0027s ok, because we can still provide a different source repo for opendaylight, or install a package that forces removal of opendaylight.",
+      "revId": "53f5d6cfbf3bba4e1f3cb56938799d4562456a69",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
