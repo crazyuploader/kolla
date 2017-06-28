@@ -797,7 +797,7 @@ class KollaWorker(object):
                     filter_ += self.conf.profiles[profile]
 
         if filter_:
-            patterns = re.compile(r"|".join(filter_).join('()'))
+            patterns = re.compile((r"$|".join(filter_)+'$').join('()'))
             for image in self.images:
                 if image.status in (STATUS_MATCHED, STATUS_SKIPPED):
                     continue
