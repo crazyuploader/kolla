@@ -162,11 +162,11 @@ class TasksTest(base.TestCase):
 
         self.assertFalse(builder.success)
 
+    @mock.patch('os.utime')
+    @mock.patch('shutil.copyfile')
+    @mock.patch('shutil.rmtree')
     @mock.patch('docker.APIClient')
     @mock.patch('requests.get')
-    @mock.patch('shutil.rmtree')
-    @mock.patch('shutil.copyfile')
-    @mock.patch('os.utime')
     def test_process_source(self, mock_get, mock_client,
                             mock_rmtree, mock_copyfile, mock_utime):
         for source in [{'source': 'http://fake/source1', 'type': 'url',
@@ -227,6 +227,9 @@ class KollaWorkerTest(base.TestCase):
 
         self.images = [image, image_child, image_unmatched,
                        image_error, image_built]
+        patcher = mock.patch('docker.APIClient')
+        self.addCleanup(patcher.stop)
+        self.mock_client = patcher.start()
 
     def test_supported_base_type(self):
         rh_base = ['centos', 'oraclelinux', 'rhel']
@@ -409,7 +412,8 @@ class MainTest(base.TestCase):
         self.assertEqual(1, result)
 
     @mock.patch('sys.argv')
-    def test_run_build(self, mock_sys):
+    @mock.patch('docker.APIClient')
+    def test_run_build(self, mock_client, mock_sys):
         result = build.run_build()
         self.assertTrue(result)
 
