@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f1d235d_9eecfd8f",
+        "filename": "contrib/template-override/collectd-ceilometer-plugin-template-overrides.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2017-07-04T13:09:30Z",
+      "side": 1,
+      "message": "this only copy collect plugins folder but not installs it.\n\nWill need to add also:\n\n{% set collectd_plugins_pip_packages \u003d [\n    \u0027/plugins/*\u0027\n] %}\n\n{{ macros.install_pip(collectd_plugins_pip_packages) }}\n\nThis will create a variable with all plugins and install in the macro by ``pip install plugins/whatever-plugin``\n\nAlso can add a conditional, eg https://github.com/openstack/kolla/blob/master/docker/neutron/neutron-base/Dockerfile.j2#L123",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "e421ee92378b9e1082f9623f907b4ef1bcbd2945",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
