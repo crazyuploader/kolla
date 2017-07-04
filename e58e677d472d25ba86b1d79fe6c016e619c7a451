@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f1d235d_c3b2a7e6",
+        "filename": "docker/cinder/cinder-api/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2017-07-04T08:49:42Z",
+      "side": 1,
+      "message": "@Martin, it was working before because apache was not used in kolla. TripleO will likely use(don\u0027t know to be fair) default wsgi script pointing to distro\u0027s /usr/bin/cinder-wsgi. We need this file under that path to maintain consistency between distros/install types as we use a custom wsgi script.\nhttps://github.com/openstack/kolla-ansible/blob/master/ansible/roles/cinder/templates/cinder-wsgi.conf.j2#L7\n\nAlmost all services currently using apache do this copy except keystone iirc.",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 69
+      },
+      "revId": "e58e677d472d25ba86b1d79fe6c016e619c7a451",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
