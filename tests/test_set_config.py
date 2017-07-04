@@ -77,7 +77,7 @@ FAKE_CONFIG_FILE = FAKE_CONFIG_FILES[0]
 
 class ConfigFileTest(base.BaseTestCase):
 
-    @mock.patch('os.path.exists', return_value=False)
+    @mock.patch('os.path.lexists', return_value=False)
     def test_delete_path_not_exists(self, mock_exists):
 
         config_file = copy.deepcopy(FAKE_CONFIG_FILE)
@@ -85,7 +85,7 @@ class ConfigFileTest(base.BaseTestCase):
 
         mock_exists.assert_called_with(config_file.dest)
 
-    @mock.patch('os.path.exists', return_value=True)
+    @mock.patch('os.path.lexists', return_value=True)
     @mock.patch('os.path.isdir', return_value=True)
     @mock.patch('shutil.rmtree')
     def test_delete_path_exist_dir(self,
@@ -100,7 +100,7 @@ class ConfigFileTest(base.BaseTestCase):
         mock_isdir.assert_called_with(config_file.dest)
         mock_rmtree.assert_called_with(config_file.dest)
 
-    @mock.patch('os.path.exists', return_value=True)
+    @mock.patch('os.path.lexists', return_value=True)
     @mock.patch('os.path.isdir', return_value=False)
     @mock.patch('os.remove')
     def test_delete_path_exist_file(self,
