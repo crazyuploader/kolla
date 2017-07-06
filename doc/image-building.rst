@@ -145,6 +145,34 @@ the best use of the Docker cache.
     type = local
     location = /tmp/ironic.tar.gz
 
+Build Individual OpenStack Containers
+-------------------------------------
+An individual container can be build::
+
+    sudo kolla-build heat
+
+Or::
+
+    sudo kolla-build -t source heat
+
+This will alow you to replace an individual Service in your OpenStack
+deployment.
+
+Note to push an individual image to a Docker Registry (For multi-node,
+or multi-user)::
+
+    kolla-build --registry 172.22.2.81:5000 --push -t source heat
+
+Note the IP address is the IP of the server where the docker registry
+is running.
+
+Check for valid generated image, by looking at the timestamp and the
+tagged version::
+
+    docker images | grep keystone
+
+Build RHEL Containers
+---------------------
 To build RHEL containers, it is necessary to include registration with RHN
 of the container runtime operating system.  To obtain a RHN
 username/password/pool id, contact Red Hat.  Use a template's header block
@@ -389,6 +417,7 @@ For Debian based images, additional apt sources may be added to the build as
 follows::
 
     apt_sources_list = custom.list
+
 
 Known issues
 ============
