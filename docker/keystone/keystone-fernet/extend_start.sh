@@ -10,3 +10,7 @@ fi
 if [[ $(stat -c %U:%G ${FERNET_TOKEN_DIR}) != "keystone:keystone" ]]; then
     chown keystone:keystone ${FERNET_TOKEN_DIR}
 fi
+
+if [[ $(stat -c %a ${FERNET_TOKEN_DIR}) != "750" ]]; then
+    chmod 750 ${FERNET_TOKEN_DIR}
+fi
