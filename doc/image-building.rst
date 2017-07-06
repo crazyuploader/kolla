@@ -390,6 +390,60 @@ follows::
 
     apt_sources_list = custom.list
 
+Custom Source
+-------------
+Some operators want to use custom/curated/internal/safe packages
+instead of the upstream/out-of-the-box packages as they are unsafe in
+production clouds, and may be what that operator is using for their
+own purposes.
+
+Edit kolla-build.conf (./kolla/etc/kolla/kolla-build.conf) and add
+change the install_type to source::
+
+    install_type = source
+
+Note that the kolla-build command can be run with ``-t source``
+
+Edit kolla-build.conf and add a section for each custom source code,
+for example if replacing ``keystone`` with custom source code, add the
+following below ``[keystone-base]``::
+
+    type = local
+    location = <location of source code>
+    reference = <reference openstack version>
+
+    E.g.
+
+    type = local
+    location = ~/keystone/
+    reference = stable/mitaka
+
+Build the custom image::
+
+    sudo kolla-build keystone
+
+Or::
+
+    sudo kolla-build -t source keystone
+
+Repeat per Service - or drop 'keystone' but this will build every
+kolla image.
+
+Note the above will build the custom containers locally, which is fine
+for individual usage. For multi-node, or multi-user then the new
+images should be pushed to a Docker Registry::
+
+    kolla-build --registry 172.22.2.81:5000 --push  -t source keystone
+
+Note the IP address is the IP of the server where the docker registry
+is running.
+
+Check for valid generated image, by looking at the timestamp and the
+tagged version::
+
+    docker images | grep keystone
+
+
 Known issues
 ============
 
