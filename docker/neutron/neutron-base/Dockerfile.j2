@@ -21,7 +21,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'openstack-neutron-ml2',
             'openvswitch',
             'python-openvswitch',
-            'python2-oslo-vmware'
+            'python2-oslo-vmware',
+            'net-tools'
         ] %}
 
     {% elif base_distro in ['debian'] %}
@@ -34,7 +35,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'neutron-server',
             'openvswitch-switch',
             'python-openvswitch',
-            'python-oslo.vmware'
+            'python-oslo.vmware',
+            'net-tools'
         ] %}
 
     {% elif base_distro in ['ubuntu'] %}
@@ -48,7 +50,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'neutron-server',
             'openvswitch-switch',
             'python-openvswitch',
-            'python-oslo.vmware'
+            'python-oslo.vmware',
+            'net-tools'
         ] %}
 
     {% endif %}
@@ -74,6 +77,7 @@ RUN mkdir -p /usr/share/neutron \
             'keepalived',
             'openvswitch',
             'python-openvswitch',
+            'net-tools',
             'uuid'
         ] %}
 
@@ -92,6 +96,7 @@ RUN mkdir -p /usr/share/neutron \
             'keepalived',
             'openvswitch-switch',
             'python-openvswitch',
+            'net-tools',
             'uuid-runtime'
         ] %}
 
