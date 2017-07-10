@@ -52,6 +52,24 @@
       "revId": "b04113608e21dea2a2a2e57d8e0d96ab8e3fb88d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f1d235d_adbec7fc",
+        "filename": "docker/openvswitch/openvswitch-db-server/ovs_ensure_configured.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1390
+      },
+      "writtenOn": "2017-07-10T13:04:01Z",
+      "side": 1,
+      "message": "This script will only be run on compute nodes in the case the external bridge is needed (https://github.com/openstack/kolla-ansible/blob/master/ansible/roles/openvswitch/handlers/main.yml#L39)\n\nSo I think I agree with Jeffrey here, when this script is run the interface should exist, if it doesn\u0027t we don\u0027t want to fail silently.",
+      "parentUuid": "3f1d235d_4fe135d0",
+      "revId": "b04113608e21dea2a2a2e57d8e0d96ab8e3fb88d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
