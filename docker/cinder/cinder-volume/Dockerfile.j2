@@ -8,8 +8,9 @@ MAINTAINER {{ maintainer }}
 {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
     {% set cinder_volume_packages = [
             'nfs-utils',
+            'python-rtslib',
             'scsi-target-utils',
-            'python-rtslib'
+            'targetcli'
     ] %}
 {{ macros.install_packages(cinder_volume_packages | customizable("packages")) }}
 
@@ -20,8 +21,9 @@ RUN sed -i '1 i include /var/lib/cinder/volumes/*' /etc/tgt/tgtd.conf
 {% elif base_distro in ['ubuntu', 'debian'] %}
     {% set cinder_volume_packages = [
             'nfs-common',
-            'tgt',
-            'python-rtslib'
+            'python-rtslib',
+            'targetcli',
+            'tgt'
     ] %}
 {{ macros.install_packages(cinder_volume_packages | customizable("packages")) }}
 
@@ -36,7 +38,8 @@ RUN sed -i '1 i include /var/lib/cinder/volumes/*' /etc/tgt/targets.conf
         {% set cinder_volume_packages = [
                 'cinder-volume',
                 'nfs-common',
-                'python-rtslib'
+                'python-rtslib',
+                'targetcli'
         ] %}
 {{ macros.install_packages(cinder_volume_packages | customizable("packages")) }}
     {% endif %}
