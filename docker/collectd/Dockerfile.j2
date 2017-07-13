@@ -8,7 +8,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.configure_user(name='collectd') }}
 
 {% set collectd_packages = [
-    'collectd'
+    'collectd',
+    'collectd-disk'
 ] %}
 {{ macros.install_packages(collectd_packages | customizable("packages")) }}
 
