@@ -1,0 +1,26 @@
+FROM {{ namespace }}/{{ image_prefix }}prometheus-base:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block node_exporter_header %}{% endblock %}
+
+{% block node_exporter_repository_version %}
+ENV node_exporter_version=0.14.0 \
+    node_exporter_arch={{ base_arch }}
+{% endblock %}
+
+{% if base_arch == 'x86_64' %}
+    ENV node_exporter_arch=amd64
+{% elif base_arch == 'aarch64' %}
+    ENV node_exporter_arch=arm64
+{% endif %}
+
+{% block node_exporter_install %}
+RUN curl -sSL -o /tmp/node_exporter.tar.gz https://github.com/prometheus/node_exporter/releases/download/v${node_exporter_version}/node_exporter-${node_exporter_version}.linux-${node_exporter_arch}.tar.gz \
+    && tar xvf /tmp/node_exporter.tar.gz -C /opt/ \
+    && ln -s /opt/node_exporter* /opt/node_exporter
+{% endblock %}
+
+{% block node_exporter_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER prometheus
