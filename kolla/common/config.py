@@ -792,6 +792,10 @@ USERS = {
         'uid': 42438,
         'gid': 42438,
     },
+    'prometheus-user': {
+        'uid': 42461,
+        'gid': 42461,
+    },
     'rabbitmq-user': {
         'uid': 42439,
         'gid': 42439,
