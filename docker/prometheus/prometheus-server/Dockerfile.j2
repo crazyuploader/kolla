@@ -1,0 +1,27 @@
+FROM {{ namespace }}/{{ image_prefix }}prometheus-base:{{ tag }}
+MAINTAINER {{ maintainer }}
+
+{% block prometheus_repository_version %}
+ENV prometheus_version=1.7.1 \
+    prometheus_arch={{ base_arch }}
+{% endblock %}
+
+{% if base_arch == 'x86_64' %}
+    ENV prometheus_arch=amd64
+{% elif base_arch == 'aarch64' %}
+    ENV prometheus_arch=arm64
+{% endif %}
+
+{% block prometheus_server_header %}{% endblock %}
+
+{% block prometheus_server_install %}
+RUN curl -sSL -o /tmp/prometheus.tar.gz https://github.com/prometheus/prometheus/releases/download/v${prometheus_version}/prometheus-${prometheus_version}.linux-${prometheus_arch}.tar.gz \
+    && tar xvf /tmp/prometheus.tar.gz -C /opt/ \
+    && ln -s /opt/prometheus* /opt/prometheus \
+    && mkdir -p /etc/prometheus /data
+{% endblock %}
+
+{% block prometheus_server_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER prometheus
