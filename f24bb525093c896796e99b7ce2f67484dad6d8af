@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f1a1f67_c30b7927",
+        "filename": "docker/fluentd/rpm_extend_start.sh",
+        "patchSetId": 19
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5241
+      },
+      "writtenOn": "2017-07-18T20:58:31Z",
+      "side": 1,
+      "message": "Here I had to add: \n\n  mkdir -p /var/log/kolla\n\nto be able to run this image via TripleO. So the question is now if it make sense to have the creation of the directory here or to wrap the COPY directives of (rpm_)extend_start.sh and (rpm_)sudoers with a {% block %}, so we can avoid having those two scripts in the image?",
+      "revId": "f24bb525093c896796e99b7ce2f67484dad6d8af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
