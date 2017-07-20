@@ -138,6 +138,7 @@ RUN chmod 755 /usr/local/bin/kolla_nova_extend_start \
     && rm -f /etc/machine-id
 
 ENV PATH $PATH:/lib/udev
+ENV LIBGUESTFS_BACKEND = direct
 
 {% block nova_compute_footer %}{% endblock %}
 {% block footer %}{% endblock %}
