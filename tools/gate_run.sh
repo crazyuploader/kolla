@@ -93,6 +93,8 @@ function pack_registry {
 
 trap collect_logs EXIT
 
+env
+
 tools/setup_gate.sh
 tox -e $ACTION-$BASE_DISTRO-$INSTALL_TYPE
 
