@@ -1,11 +1,9 @@
-FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+FROM {{ namespace }}/{{ image_prefix }}redis-base:{{ tag }}
 LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
 
 {% block redis_header %}{% endblock %}
 
 {% import "macros.j2" as macros with context %}
-
-{{ macros.configure_user(name='redis', homedir='/run/redis') }}
 
 {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
     {% set redis_packages = ['redis'] %}
@@ -13,9 +11,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% set redis_packages = ['redis-server'] %}
 {% endif %}
 {{ macros.install_packages(redis_packages | customizable("packages")) }}
-
-COPY extend_start.sh /usr/local/bin/kolla_extend_start
-RUN chmod 755 /usr/local/bin/kolla_extend_start
 
 {% block redis_footer %}{% endblock %}
 {% block footer %}{% endblock %}
