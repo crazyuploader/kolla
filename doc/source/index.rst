@@ -38,29 +38,19 @@ example:
     https://docs.openstack.org/developer/kolla/mitaka/
 
 
-Kolla Overview
-==============
+Administrator Guide
+===================
 
 .. toctree::
-   :maxdepth: 1
+   :maxdepth: 2
 
-   image-building
+   admin/index
 
-Developer Docs
-==============
-
-.. toctree::
-   :maxdepth: 1
-
-   CONTRIBUTING
-   running-tests
-   bug-triage
-
-Template Override Docs
-======================
+Contributor Guide
+=================
 
 .. toctree::
-   :maxdepth: 1
-   :glob:
+   :maxdepth: 2
 
-   template-override/*
+   contributor/index
+
