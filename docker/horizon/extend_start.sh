@@ -265,7 +265,3 @@ fi
 if [[ $(stat -c %a /var/log/kolla/horizon) != "755" ]]; then
     chmod 755 /var/log/kolla/horizon
 fi
-
-if [[ $(stat -c %U ${SITE_PACKAGES}/openstack_dashboard/local/.secret_key_store) != "horizon" ]]; then
-    chown horizon ${SITE_PACKAGES}/openstack_dashboard/local/.secret_key_store
-fi
