@@ -922,6 +922,10 @@ USERS = {
     'blazar-user': {
         'uid': 42471,
         'gid': 42471,
+    },
+    'libvirt-user': {
+        'uid': 42472, # unused user, but we need the group for socket access
+        'gid': 42472,
     }
 }
 
