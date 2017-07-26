@@ -23,5 +23,5 @@ class KeystoneTest(testtools.TestCase):
 
     def test_tenants(self):
         result = self.kc.tenants.list()
-        # only admin tenant
+        # only admin project 
         self.assertEqual(1, len(result))

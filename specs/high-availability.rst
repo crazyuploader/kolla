@@ -136,8 +136,8 @@ of the service. RabbitMQ clustering and mirrored queues will be used to
 provide high-availability and scalability for RPC messaging among Neutron
 components. Galera will provide high-availability and scalability to Neutron
 persistent data. Multiple Neutron Agents will be deployed across separate
-nodes. [Multiple L3/DHCP Agents][] will be assigned per tenant network to
-provide network high-availability for tenant networks.
+nodes. [Multiple L3/DHCP Agents][] will be assigned per project network to
+provide network high-availability for project networks.
 
 [Multiple L3/DHCP Agents]: https://wiki.openstack.org/wiki/Neutron/L3_High_Availability_VRRP
 
@@ -165,7 +165,7 @@ queues can provide high-availability and scalability for RPC messaging among
 Cinder services. At the time of this writing, the only Cinder back end
 supported is LVM. LVM can be made [highly-available][] or a new Cinder
 back end, such as [Ceph][], can be added to Kolla which supports high
-availability and scalability for tenant-facing block storage services.
+availability and scalability for project-facing block storage services.
 Due to limitations described [here][], the Cinder volume manager can
 not be reliably deployed in an active/active or active/passive fashion.
 
