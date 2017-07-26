@@ -114,7 +114,7 @@ An Example configuration with two hosts:
 
 Memcached does not implement authentication and therefore is insecure.
 This risk is reduced in default deployments because Memcached is not exposed
-outside of localhost. Since deploying Memcahced in a highly-available manner
+outside of localhost. Since deploying Memcached in a highly-available manner
 requires exposing Memcached outside of localhost, precautions should be taken
 to reduce this risk.
 
