@@ -52,7 +52,7 @@ class KeystoneClient(OpenStackClients):
         self.creds = {'auth_url': 'http://10.0.0.4:5000/v2.0',
                       'username': 'admin',
                       'password': 'steakfordinner',
-                      'tenant_name': 'admin'}
+                      'project_name': 'admin'}
 
     def create(self):
         if self.client is None:
