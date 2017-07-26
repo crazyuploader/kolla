@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff346bd7_25ee08b4",
+        "filename": "docker/fluentd/Dockerfile.j2",
+        "patchSetId": 25
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2017-07-26T14:02:13Z",
+      "side": 1,
+      "message": "can we move this mkdir before chown in line 46, and then merge chown from 46 and 48 into one line command?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 34
+      },
+      "revId": "1c796fe9c4f9f8b8e448f7995cfa8bb85849bae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff346bd7_65541054",
+        "filename": "docker/fluentd/rpm_extend_start.sh",
+        "patchSetId": 25
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2017-07-26T14:02:13Z",
+      "side": 1,
+      "message": "why duplicate a file only for a user name difference?\nThis can be acomplish in main extend_start with a conditional.\nif [[ \"$(whoami)\" \u003d\u003d \u0027fluentd\u0027 ]]; then\n   FLUENTD_USER\u003dfluentd\nelse\n   FLUENTD_USER\u003dtg-agent\nfi\n\nor a similar logic",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 2
+      },
+      "revId": "1c796fe9c4f9f8b8e448f7995cfa8bb85849bae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff346bd7_c5ce1c2c",
+        "filename": "docker/fluentd/rpm_fluentd_sudoers",
+        "patchSetId": 25
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2017-07-26T14:02:13Z",
+      "side": 1,
+      "message": "same for this file,\nwe can use a single file as source of truth for all distros\njust a user name differs",
+      "revId": "1c796fe9c4f9f8b8e448f7995cfa8bb85849bae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
