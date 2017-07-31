@@ -15,6 +15,16 @@ USER root
         'python-networking-sfc'
     ] %}
 
+    {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+        {% set neutron_server_opendaylight_packages = neutron_server_opendaylight_packages + [
+                'python-websocket-client'
+        ] %}
+    {% elif base_distro in ['debian', 'ubuntu'] %}
+        {% set neutron_server_opendaylight_packages = neutron_server_opendaylight_packages + [
+                'python-websocket'
+        ] %}
+    {% endif %}
+
 {{ macros.install_packages(neutron_server_opendaylight_packages | customizable("packages")) }}
 
 {% elif install_type == 'source' %}
