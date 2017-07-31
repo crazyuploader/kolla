@@ -12,8 +12,19 @@ USER root
         'python-networking-odl',
         'python-networking-bgpvpn',
         'python-networking-l2gw',
-        'python-networking-sfc'
+        'python-networking-sfc',
+        'python-websocket-client'
     ] %}
+
+    {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+        {% set neutron_server_opendaylight_packages = neutron_server_opendaylight_packages + [
+                'python-websocket-client'
+        ] %}
+    {% elif base_distro in ['debian', 'ubuntu'] %}
+        {% set neutron_server_opendaylight_packages = neutron_server_opendaylight_packages + [
+                'python-websocket'
+        ] %}
+    {% endif %}
 
 {{ macros.install_packages(neutron_server_opendaylight_packages | customizable("packages")) }}
 
