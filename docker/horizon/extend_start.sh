@@ -27,13 +27,12 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
 fi
 
 function config_dashboard {
-    ENABLE=$1
-    SRC=$2
-    DEST=$3
-    if [[ "${ENABLE}" == "yes" ]] && [[ ! -f "${DEST}" ]]; then
+    SRC=$1
+    DEST=$2
+    if [[ ! -f "${DEST}" ]]; then
         cp -a "${SRC}" "${DEST}"
         FORCE_GENERATE="yes"
-    elif [[ "${ENABLE}" != "yes" ]] && [[ -f "${DEST}" ]]; then
+    elif [[ -f "${DEST}" ]]; then
         # remove pyc pyo files too
         rm -f "${DEST}" "${DEST}c" "${DEST}o"
         FORCE_GENERATE="yes"
@@ -42,7 +41,7 @@ function config_dashboard {
 
 function config_cloudkitty_dashboard {
     for file in ${SITE_PACKAGES}/cloudkittydashboard/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_CLOUDKITTY}" \
+        config_dashboard \
             "${SITE_PACKAGES}/cloudkittydashboard/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
@@ -50,7 +49,7 @@ function config_cloudkitty_dashboard {
 
 function config_designate_dashboard {
     for file in ${SITE_PACKAGES}/designatedashboard/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_DESIGNATE}" \
+        config_dashboard \
             "${SITE_PACKAGES}/designatedashboard/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
@@ -58,7 +57,7 @@ function config_designate_dashboard {
 
 function config_freezer_ui {
     for file in ${SITE_PACKAGES}/disaster_recovery/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_FREEZER}" \
+        config_dashboard \
             "${SITE_PACKAGES}/disaster_recovery/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
@@ -66,7 +65,7 @@ function config_freezer_ui {
 
 function config_ironic_dashboard {
     for file in ${SITE_PACKAGES}/ironic_ui/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_IRONIC}" \
+        config_dashboard \
             "${SITE_PACKAGES}/ironic_ui/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
@@ -74,7 +73,7 @@ function config_ironic_dashboard {
 
 function config_karbor_dashboard {
     for file in ${SITE_PACKAGES}/karbor_dashboard/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_KARBOR}" \
+        config_dashboard \
             "${SITE_PACKAGES}/karbor_dashboard/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
@@ -82,7 +81,7 @@ function config_karbor_dashboard {
 
 function config_magnum_dashboard {
     for file in ${SITE_PACKAGES}/magnum_ui/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_MAGNUM}" \
+        config_dashboard \
             "${SITE_PACKAGES}/magnum_ui/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
@@ -90,7 +89,7 @@ function config_magnum_dashboard {
 
 function config_manila_ui {
     for file in ${SITE_PACKAGES}/manila_ui/local/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_MANILA}" \
+        config_dashboard \
             "${SITE_PACKAGES}/manila_ui/local/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
@@ -98,34 +97,34 @@ function config_manila_ui {
 
 function config_murano_dashboard {
     for file in ${SITE_PACKAGES}/muranodashboard/local/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_MURANO}" \
+        config_dashboard \
             "${SITE_PACKAGES}/muranodashboard/local/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
-    config_dashboard "${ENABLE_MURANO}"\
+    config_dashboard \
         "${SITE_PACKAGES}/muranodashboard/conf/murano_policy.json" \
         "/etc/openstack-dashboard/murano_policy.json"
 
-    config_dashboard "${ENABLE_MURANO}"\
+    config_dashboard \
         "${SITE_PACKAGES}/muranodashboard/local/local_settings.d/_50_murano.py" \
         "${SITE_PACKAGES}/openstack_dashboard/local/local_settings.d/_50_murano.py"
 }
 
 function config_mistral_dashboard {
-    config_dashboard "${ENABLE_MISTRAL}" \
+    config_dashboard \
         "${SITE_PACKAGES}/mistraldashboard/enabled/_50_mistral.py" \
         "${SITE_PACKAGES}/openstack_dashboard/local/enabled/_50_mistral.py"
 }
 
 function config_neutron_lbaas {
-    config_dashboard "${ENABLE_NEUTRON_LBAAS}" \
+    config_dashboard \
         "${SITE_PACKAGES}/neutron_lbaas_dashboard/enabled/_1481_project_ng_loadbalancersv2_panel.py" \
         "${SITE_PACKAGES}/openstack_dashboard/local/enabled/_1481_project_ng_loadbalancersv2_panel.py"
 }
 
 function config_sahara_dashboard {
     for file in ${SITE_PACKAGES}/sahara_dashboard/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_SAHARA}" \
+        config_dashboard \
             "${SITE_PACKAGES}/sahara_dashboard/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
@@ -133,35 +132,35 @@ function config_sahara_dashboard {
 
 function config_searchlight_ui {
     for file in ${SITE_PACKAGES}/searchlight_ui/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_SEARCHLIGHT}" \
+        config_dashboard \
             "${SITE_PACKAGES}/searchlight_ui/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
 
-    config_dashboard "${ENABLE_SEARCHLIGHT}" \
+    config_dashboard \
         "${SITE_PACKAGES}/searchlight_ui/local_settings.d/_1001_search_settings.py" \
         "${SITE_PACKAGES}/openstack_dashboard/local/local_settings.d/_1001_search_settings.py"
 
-    config_dashboard "${ENABLE_SEARCHLIGHT}" \
+    config_dashboard \
         "${SITE_PACKAGES}/searchlight_ui/conf/searchlight_policy.json" \
         "/etc/openstack-dashboard/searchlight_policy.json"
 }
 
 function config_senlin_dashboard {
     for file in ${SITE_PACKAGES}/senlin_dashboard/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_SENLIN}" \
+        config_dashboard \
             "${SITE_PACKAGES}/senlin_dashboard/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
 
-    config_dashboard "${ENABLE_SENLIN}" \
+    config_dashboard \
         "${SITE_PACKAGES}/senlin_dashboard/conf/senlin_policy.json" \
         "/etc/openstack-dashboard/senlin_policy.json"
 }
 
 function config_solum_dashboard {
     for file in ${SITE_PACKAGES}/solumdashboard/local/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_SOLUM}" \
+        config_dashboard \
             "${SITE_PACKAGES}/solumdashboard/local/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
@@ -169,7 +168,7 @@ function config_solum_dashboard {
 
 function config_tacker_dashboard {
     for file in ${SITE_PACKAGES}/tacker_horizon/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_TACKER}" \
+        config_dashboard \
             "${SITE_PACKAGES}/tacker_horizon/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
@@ -177,7 +176,7 @@ function config_tacker_dashboard {
 
 function config_trove_dashboard {
     for file in ${SITE_PACKAGES}/trove_dashboard/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_TROVE}" \
+        config_dashboard \
             "${SITE_PACKAGES}/trove_dashboard/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
@@ -185,19 +184,19 @@ function config_trove_dashboard {
 
 function config_watcher_dashboard {
     for file in ${SITE_PACKAGES}/watcher_dashboard/local/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_WATCHER}" \
+        config_dashboard \
             "${SITE_PACKAGES}/watcher_dashboard/local/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
 
-    config_dashboard "${ENABLE_WATCHER}" \
+    config_dashboard \
             "${SITE_PACKAGES}/watcher_dashboard/conf/watcher_policy.json" \
             "/etc/openstack-dashboard/watcher_policy.json"
 }
 
 function config_zaqar_dashboard {
     for file in ${SITE_PACKAGES}/zaqar_ui/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_ZAQAR}" \
+        config_dashboard \
             "${SITE_PACKAGES}/zaqar_ui/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
@@ -205,31 +204,33 @@ function config_zaqar_dashboard {
 
 function config_zun_dashboard {
     for file in ${SITE_PACKAGES}/zun_ui/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_ZUN}" \
+        config_dashboard \
             "${SITE_PACKAGES}/zun_ui/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
 }
 
-config_cloudkitty_dashboard
-config_designate_dashboard
-config_freezer_ui
-config_ironic_dashboard
-config_karbor_dashboard
-config_magnum_dashboard
-config_manila_ui
-config_mistral_dashboard
-config_murano_dashboard
-config_neutron_lbaas
-config_sahara_dashboard
-config_searchlight_ui
-config_senlin_dashboard
-config_solum_dashboard
-config_tacker_dashboard
-config_trove_dashboard
-config_watcher_dashboard
-config_zaqar_dashboard
-config_zun_dashboard
+if [[ "${KOLLA_INSTALL_TYPE}" == "binary" ]]; then
+    config_cloudkitty_dashboard
+    config_designate_dashboard
+    config_freezer_ui
+    config_ironic_dashboard
+    config_karbor_dashboard
+    config_magnum_dashboard
+    config_manila_ui
+    config_mistral_dashboard
+    config_murano_dashboard
+    config_neutron_lbaas
+    config_sahara_dashboard
+    config_searchlight_ui
+    config_senlin_dashboard
+    config_solum_dashboard
+    config_tacker_dashboard
+    config_trove_dashboard
+    config_watcher_dashboard
+    config_zaqar_dashboard
+    config_zun_dashboard
+fi
 
 # NOTE(pbourke): httpd will not clean up after itself in some cases which
 # results in the container not being able to restart. (bug #1489676, 1557036)
