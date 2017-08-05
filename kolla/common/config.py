@@ -258,6 +258,9 @@ _CLI_OPTS = [
                 help='Attempt to pull a newer version of the base image'),
     cfg.StrOpt('work-dir', help=('Path to be used as working directory.'
                                  'By default, a temporary dir is created')),
+    cfg.StrOpt('rhel-username', help='Username for RHEL subscription'),
+    cfg.StrOpt('rhel-password', help='Password for RHEL subscription'),
+    cfg.StrOpt('rhel-poolid', help='Pool ID for RHEL subscription'),
 ]
 
 _BASE_OPTS = [
