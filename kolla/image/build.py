@@ -535,6 +535,10 @@ class KollaWorker(object):
         self.image_statuses_unmatched = dict()
         self.maintainer = conf.maintainer
 
+        self.rhel_username = conf.rhel_username
+        self.rhel_password = conf.rhel_password
+        self.rhel_poolid = conf.rhel_poolid
+
     def _get_images_dir(self):
         possible_paths = (
             PROJECT_ROOT,
@@ -666,7 +670,10 @@ class KollaWorker(object):
                       'kolla_version': kolla_version,
                       'image_name': image_name,
                       'users': self.get_users(),
-                      'rpm_setup': self.rpm_setup}
+                      'rpm_setup': self.rpm_setup,
+                      'rhel_username': self.rhel_username,
+                      'rhel_password': self.rhel_password,
+                      'rhel_poolid': self.rhel_poolid}
             env = jinja2.Environment(  # nosec: not used to render HTML
                 loader=jinja2.FileSystemLoader(self.working_dir))
             env.filters.update(self._get_filters())

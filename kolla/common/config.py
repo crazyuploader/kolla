@@ -217,6 +217,9 @@ _CLI_OPTS = [
     cfg.StrOpt('logs-dir', help='Path to logs directory'),
     cfg.BoolOpt('pull', default=True,
                 help='Attempt to pull a newer version of the base image.'),
+    cfg.StrOpt('rhel-username', help='Username for RHEL subscription'),
+    cfg.StrOpt('rhel-password', help='Password for RHEL subscription'),
+    cfg.StrOpt('rhel-poolid', help='Pool ID for RHEL subscription'),
 ]
 
 _BASE_OPTS = [
