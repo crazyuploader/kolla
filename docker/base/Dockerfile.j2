@@ -158,6 +158,14 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
     {% if base_distro == 'rhel' %}
 
 {% block base_rhel_package_installation %}
+# Register RHEL subscription of each containers for all RHEL builds
+{% if rhel_username != None and rhel_password != None and rhel_poolid != None %}
+RUN subscription-manager register --user="{{ rhel_username }}" --password="{{ rhel_password }}" \
+    && subscription-manager attach --pool "{{ rhel_poolid }}"
+{% else %}
+RUN echo "No RHEL subscription to build RHEL container images."; false;
+{% endif %}
+
 # Enable couple required repositories for all RHEL builds
 # Turn on EPEL throughout the build
 RUN yum -y install \
