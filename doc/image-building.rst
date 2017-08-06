@@ -137,6 +137,11 @@ the best use of the Docker cache.
     location = https://git.openstack.org/openstack/keystone
     reference = stable/mitaka
 
+    [nova-base]
+    type = git
+    location = ssh://username@192.168.122.200:29418/nova
+    reference = customized-ocata
+
     [heat-base]
     type = local
     location = /home/kolla/src/heat
