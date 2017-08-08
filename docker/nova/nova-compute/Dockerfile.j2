@@ -60,6 +60,7 @@ RUN rm -f /etc/nova/nova-compute.conf
             'nfs-utils',
             'targetcli',
             'python-rtslib'
+            'libvirt-python'
         ] %}
 
     {% elif base_distro in ['ubuntu', 'debian'] %}
@@ -88,7 +89,9 @@ RUN mkdir -p /etc/ceph
     ]
 %}
 
+{% if install_type != 'source' and base_distro != 'rhel' %}
 {{ macros.install_pip(nova_compute_pip_packages | customizable("pip_packages")) }}
+{% endif %}
 
 {% endif %}
 
