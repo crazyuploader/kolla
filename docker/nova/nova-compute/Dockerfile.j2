@@ -78,7 +78,8 @@ RUN rm -f /etc/nova/nova-compute.conf
             'python-rtslib',
             'qemu-img',
             'sysfsutils',
-            'targetcli'
+            'targetcli',
+            'libvirt-python'
         ] %}
 
     {% elif base_distro in ['debian', 'ubuntu'] %}
@@ -125,11 +126,13 @@ RUN mkdir -p /etc/ceph
     '/plugins/*'
 ] %}
 
+{% if install_type != 'source' and base_distro != 'rhel' %}
 ADD plugins-archive /
 RUN {{ macros.install_pip(nova_compute_pip_packages | customizable("pip_packages")) }} \
     && if [ "$(ls /plugins)" ]; then \
            {{ macros.install_pip(nova_compute_plugins_pip_packages | customizable("pip_packages")) }}; \
        fi
+{% endif %}
 
 {% endif %}
 
