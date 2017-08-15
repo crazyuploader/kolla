@@ -10,9 +10,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if install_type == 'binary' %}
 
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
-        {% set mistral_base_packages = ['openstack-mistral-common'] %}
+        {% set mistral_base_packages = [
+            'openstack-mistral-common',
+            'redis',
+        ] %}
     {% elif base_distro in ['debian', 'ubuntu'] %}
-        {% set mistral_base_packages = ['mistral-common'] %}
+        {% set mistral_base_packages = [
+            'mistral-common',
+            'redis-server'
+        ] %}
     {% endif %}
 {{ macros.install_packages(mistral_base_packages | customizable("packages")) }}
 
@@ -21,7 +27,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 ADD mistral-base-archive /mistral-base-source
 
 {% set mistral_base_pip_packages = [
-    '/mistral'
+    '/mistral',
+    'redis'
 ] %}
 
 RUN ln -s mistral-base-source/* mistral \
