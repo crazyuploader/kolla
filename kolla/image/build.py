@@ -759,6 +759,10 @@ class KollaWorker(object):
         self.maintainer = conf.maintainer
         self.distro_python_version = conf.distro_python_version
 
+        self.rhel_username = conf.rhel_username
+        self.rhel_password = conf.rhel_password
+        self.rhel_poolid = conf.rhel_poolid
+
         docker_kwargs = docker.utils.kwargs_from_env()
         try:
             self.dc = docker.APIClient(version='auto', **docker_kwargs)
@@ -940,7 +944,10 @@ class KollaWorker(object):
                       'distro_package_manager': self.distro_package_manager,
                       'rpm_setup': self.rpm_setup,
                       'build_date': build_date,
-                      'clean_package_cache': self.clean_package_cache}
+                      'clean_package_cache': self.clean_package_cache,
+                      'rhel_username': self.rhel_username,
+                      'rhel_password': self.rhel_password,
+                      'rhel_poolid': self.rhel_poolid}
             env = jinja2.Environment(  # nosec: not used to render HTML
                 loader=jinja2.FileSystemLoader(self.working_dir))
             env.filters.update(self._get_filters())
