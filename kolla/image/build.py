@@ -752,6 +752,10 @@ class KollaWorker(object):
         self.maintainer = conf.maintainer
         self.distro_python_version = conf.distro_python_version
 
+        self.rhel_username = conf.rhel_username
+        self.rhel_password = conf.rhel_password
+        self.rhel_poolid = conf.rhel_poolid
+
         docker_kwargs = docker.utils.kwargs_from_env()
         try:
             self.dc = docker.APIClient(version='auto', **docker_kwargs)
