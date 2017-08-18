@@ -582,6 +582,10 @@ class KollaWorker(object):
         self.image_statuses_skipped = dict()
         self.maintainer = conf.maintainer
 
+        self.rhel_username = conf.rhel_username
+        self.rhel_password = conf.rhel_password
+        self.rhel_poolid = conf.rhel_poolid
+
         docker_kwargs = docker.utils.kwargs_from_env()
         self.dc = docker.APIClient(version='auto', **docker_kwargs)
 
