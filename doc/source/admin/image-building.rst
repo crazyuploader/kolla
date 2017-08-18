@@ -149,11 +149,19 @@ the best use of the Docker cache.
 
 To build RHEL containers, it is necessary to include registration with RHN
 of the container runtime operating system.  To obtain a RHN
-username/password/pool id, contact Red Hat.  Use a template's header block
-overrides file, add the following::
+username/password/pool id, contact Red Hat.  Set variables in
+``etc/kolla/kolla-build.conf`` to register with RHN as follows::
 
-    RUN subscription-manager register --user=<user-name> \
-    --password=<password> && subscription-manager attach --pool <pool-id>
+    [DEFAULT]
+    rhel_username = your_username
+    rhel_password = your_password
+    rhel_poolid = your_poolid
+
+Alternatively, the following parameters can be set with kolla-build::
+
+    kolla-build --rhel-username your_username \
+      --rhel-password your_password \
+      --rhel-poolid your_poolid
 
 Dockerfile Customisation
 ========================
