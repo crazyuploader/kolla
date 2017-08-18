@@ -10,7 +10,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% block opendaylight_install %}
 
 {% set opendaylight_packages = ['opendaylight'] %}
-{% if base_distro in ['debian', 'ubuntu'] %}
+{% if base_distro in ['debian'] %}
+
+RUN echo 'OpenDayLight package is not yet available for Debian "stretch".' \
+    && /bin/false
+
+{% elif base_distro in ['ubuntu'] %}
 # NOTE(egonzalez): ODL fails to install in debian family images with
 # existing odl user. First install odl and then allow usage of
 # install_packages macro for custom configs.
