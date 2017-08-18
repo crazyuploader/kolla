@@ -207,15 +207,35 @@ The ``etc/kolla/kolla-build.conf`` file looks like:
    type = local
    location = /tmp/ironic.tar.gz
 
+Building RHEL Containers
+========================
+
 To build RHEL containers, it is necessary to include registration with RHN
-of the container runtime operating system.To obtain a RHN
-username/password/pool id, contact Red Hat. Use a template's header block
-overrides file, add the following:
+of the container runtime operating system. To obtain a RHN
+username/password/pool id, contact Red Hat. Set variables in
+``/etc/kolla/kolla-build.conf`` to register with RHN as follows:
+
+.. code-block:: ini
+
+    [DEFAULT]
+    rhel_username = your_username
+    rhel_password = your_password
+    rhel_poolid = your_poolid
+
+Alternatively, the following parameters can be set with kolla-build:
 
 .. code-block:: console
 
-   RUN subscription-manager register --user=<user-name> \
-   --password=<password> && subscription-manager attach --pool <pool-id>
+    kolla-build --rhel-username your_username \
+      --rhel-password your_password \
+      --rhel-poolid your_poolid
+
+If pool id is not specifed then auto attach option will be applied:
+
+.. code-block:: console
+
+    kolla-build --rhel-username your_username \
+      --rhel-password your_password
 
 Dockerfile Customisation
 ========================
