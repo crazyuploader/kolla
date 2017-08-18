@@ -258,6 +258,12 @@ _CLI_OPTS = [
                 help=('Squash the image layers. WARNING: it will consume lots'
                       ' of disk IO. "docker-squash" tool is required, install'
                       ' it by "pip install docker-squash"')),
+    cfg.StrOpt('rhel-username', secret=True,
+               help='Username for RHEL subscription'),
+    cfg.StrOpt('rhel-password', secret=True,
+               help='Password for RHEL subscription'),
+    cfg.StrOpt('rhel-poolid', secret=True,
+               help='Pool ID for RHEL subscription')
 ]
 
 _BASE_OPTS = [
