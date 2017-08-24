@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f287b81_bbbc93dc",
+        "filename": "docker/ironic/ironic-pxe/extend_start.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 7488
+      },
+      "writtenOn": "2017-08-24T10:03:42Z",
+      "side": 1,
+      "message": "grub.cfg is not added into the image. so \"cp\" here will be failed.\n\nbetter solution is:\n\ncat \u003c\u003c EOF \u003e /tftpboot/grub\nset default\u003dmaster\nset timeout\u003d5\nset hidden_timeout_quiet\u003dfalse\n\nmenuentry \"master\"  {\nconfigfile /tftpboot/$net_default_ip.conf\n}\nEOF",
+      "revId": "d542b986a0cbc0946516ae1c5f97aab5f5f47349",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
