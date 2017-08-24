@@ -32,6 +32,9 @@ function collect_logs {
     sudo cp /etc/sudoers logs/sudoers.txt
 
     df -h > logs/df.txt
+    pvs > logs/pvs.txt
+    vgs > logs/vgs.txt
+    lsblk > logs/lsblk.txt
     free  > logs/free.txt
     sudo parted -l | sudo tee logs/parted-l.txt > /dev/null
     mount > logs/mount.txt
