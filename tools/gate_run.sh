@@ -32,6 +32,9 @@ function collect_logs {
     sudo cp /etc/sudoers logs/sudoers.txt
 
     df -h > logs/df.txt
+    pvs > logs/pvs.txt
+    vgs > logs/vgs.txt
+    lsblk > logs/lsblk.txt
     free  > logs/free.txt
     sudo parted -l | sudo tee logs/parted-l.txt > /dev/null
     mount > logs/mount.txt
@@ -85,7 +88,7 @@ function pack_registry {
 
     FILENAME=${BASE_DISTRO}-${INSTALL_TYPE}-registry-${BRANCH}.tar.gz
     sudo docker stop registry
-    sudo tar -zcf "images/$FILENAME" -C /tmp/kolla_registry .
+    sudo tar -zcf "images/$FILENAME" -C /opt/kolla_registry .
     sudo docker start registry
     sudo chmod 755 -R images
 }
