@@ -12,7 +12,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'mod_ssl',
         'mod_wsgi',
         'syslinux-tftpboot',
-        'tftp-server'
+        'tftp-server',
+        'grub2-efi',
+        'shim'
     ] %}
 {{ macros.install_packages(ironic_pxe_packages | customizable("packages")) }}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
@@ -24,7 +26,9 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
         'libapache2-mod-wsgi',
         'pxelinux',
         'syslinux-common',
-        'tftpd-hpa'
+        'tftpd-hpa',
+        'grub-efi-amd64-signed',
+        'shim-signed'
     ] %}
 
     {% if base_arch == 'x86_64' %}
@@ -34,7 +38,20 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     {% endif %}
 
 {{ macros.install_packages(ironic_pxe_packages | customizable("packages")) }}
+
 RUN echo > /etc/apache2/ports.conf
+{% endif %}
+
+{% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+    RUN mkdir -p /tftpboot/EFI/centos \
+        && cp /boot/efi/EFI/centos/shim.efi /tftpboot/bootx64.efi \
+        && cp /boot/efi/EFI/centos/grubx64.efi /tftpboot/grubx64.efi
+    COPY grub.cfg /tftpboot/EFI/centos
+{% elif base_distro in ['debian', 'ubuntu'] %}
+    RUN mkdir -p /tftpboot/grub \
+        && cp /usr/lib/shim/shim.efi.signed /tftpboot/bootx64.efi \
+        && cp /usr/lib/grub/x86_64-efi-signed/grubnetx64.efi.signed /tftpboot/grubx64.efi
+    COPY grub.cfg /tftpboot/grub
 {% endif %}
 
 COPY tftp-map-file /map-file
