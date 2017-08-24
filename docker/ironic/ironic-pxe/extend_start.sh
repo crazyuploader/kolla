@@ -11,6 +11,17 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
             cp "$pxe_file" /tftpboot
         fi
     done
+    if [[ "${KOLLA_BASE_DISTRO}" =~ centos|oraclelinux|rhel ]];then
+        mkdir -p /tftpboot/EFI/centos
+        cp /boot/efi/EFI/centos/shim.efi /tftpboot/bootx64.efi
+        cp /boot/efi/EFI/centos/grubx64.efi /tftpboot/grubx64.efi
+        cp grub.cfg /tftpboot/EFI/centos
+    elif [[ "${KOLLA_BASE_DISTRO}" =~ debian|ubuntu ]];then
+        mkdir -p /tftpboot/grub
+        cp /usr/lib/shim/shim.efi.signed /tftpboot/bootx64.efi
+        cp /usr/lib/grub/x86_64-efi-signed/grubnetx64.efi.signed /tftpboot/grubx64.efi
+        cp grub.cfg /tftpboot/grub
+    fi
     exit 0
 fi
 
