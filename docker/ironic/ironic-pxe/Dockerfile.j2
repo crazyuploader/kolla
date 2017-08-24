@@ -9,8 +9,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% set ironic_pxe_packages = [
         'httpd',
         'ipxe-bootimgs',
+        'grub2-efi',
         'mod_ssl',
         'mod_wsgi',
+        'shim',
         'syslinux-tftpboot',
         'tftp-server'
     ] %}
@@ -21,8 +23,10 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     {% set ironic_pxe_packages = [
         'apache2',
         'ipxe',
+        'grub-efi-amd64-signed',
         'libapache2-mod-wsgi',
         'pxelinux',
+        'shim-signed',
         'syslinux-common',
         'tftpd-hpa'
     ] %}
