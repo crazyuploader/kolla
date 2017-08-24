@@ -2,6 +2,15 @@
 
 # Bootstrap and exit if KOLLA_BOOTSTRAP variable is set. This catches all cases
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
+cat << EOF > /tmp/grub.cfg
+set default=master
+set timeout=5
+set hidden_timeout_quiet=false
+menuentry "master"  {
+configfile /tftpboot/\$net_default_ip.conf
+}
+EOF
+
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     chown -R ironic: /tftpboot
     for pxe_file in /var/lib/tftpboot/pxelinux.0 /var/lib/tftpboot/chain.c32 /usr/lib/syslinux/pxelinux.0 \
@@ -11,6 +20,17 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
             cp "$pxe_file" /tftpboot
         fi
     done
+   if [[ "${KOLLA_BASE_DISTRO}" =~ centos|oraclelinux|rhel ]];then
+        mkdir -p /tftpboot/EFI/centos
+        cp /boot/efi/EFI/centos/shim.efi /tftpboot/bootx64.efi
+        cp /boot/efi/EFI/centos/grubx64.efi /tftpboot/grubx64.efi
+        cp /tmp/grub.cfg /tftpboot/EFI/centos/
+    elif [[ "${KOLLA_BASE_DISTRO}" =~ debian|ubuntu ]];then
+        mkdir -p /tftpboot/grub
+        cp /usr/lib/shim/shim.efi.signed /tftpboot/bootx64.efi
+        cp /usr/lib/grub/x86_64-efi-signed/grubnetx64.efi.signed /tftpboot/grubx64.efi
+        cp /tmp/grub.cfg /tftpboot/grub/
+    fi
     exit 0
 fi
 

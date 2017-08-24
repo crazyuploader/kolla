@@ -12,7 +12,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'mod_ssl',
         'mod_wsgi',
         'syslinux-tftpboot',
-        'tftp-server'
+        'tftp-server',
+        'grub2-efi',
+        'shim'
     ] %}
 {{ macros.install_packages(ironic_pxe_packages | customizable("packages")) }}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
@@ -24,7 +26,9 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
         'libapache2-mod-wsgi',
         'pxelinux',
         'syslinux-common',
-        'tftpd-hpa'
+        'tftpd-hpa',
+        'grub-efi-amd64-signed',
+        'shim-signed'
     ] %}
 
     {% if base_arch == 'x86_64' %}
