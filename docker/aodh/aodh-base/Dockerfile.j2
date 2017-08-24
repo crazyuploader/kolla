@@ -76,7 +76,7 @@ RUN ln -s aodh-base-source/* aodh \
     && {{ macros.install_pip(aodh_base_pip_packages | customizable("pip_packages")) }} \
     && mkdir -p /etc/aodh /var/www/cgi-bin/aodh \
     && cp /aodh/aodh/api/app.wsgi /var/www/cgi-bin/aodh \
-    && chown -R aodh: /etc/aodh /var/www/cgi-bin/aodh
+    && chown -R aodh: /etc/aodh
 
 {% endif %}
 
@@ -85,7 +85,8 @@ COPY aodh_sudoers /etc/sudoers.d/kolla_aodh_sudoers
 
 RUN chmod 750 /etc/sudoers.d \
     && chmod 640 /etc/sudoers.d/kolla_aodh_sudoers \
-    && chmod 755 /var/www/cgi-bin/aodh \
+    && chown -R aodh: /var/www/cgi-bin/aodh \
+    && chmod 755 /var/www/cgi-bin/aodh/* \
     && touch /usr/local/bin/kolla_aodh_extend_start \
     && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_aodh_extend_start
 
