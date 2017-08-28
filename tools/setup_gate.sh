@@ -57,7 +57,7 @@ RUN sed -i -e "/^mirrorlist/d" \
     && sed -i -e "s|^baseurl=https://trunk.rdoproject.org|baseurl=$NODEPOOL_RDO_PROXY|" \
         /etc/yum.repos.d/delorean.repo
 
-{% elif base_distro == "oracle" %}
+{% elif base_distro == "oraclelinux" %}
 
 RUN sed -i -e "/^mirrorlist/d" \
         -e "s|^#baseurl=http://mirror.centos.org|baseurl=http://$NODEPOOL_MIRROR_HOST|" \
