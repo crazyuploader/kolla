@@ -73,6 +73,7 @@ class BuildTest(object):
 
 class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
     excluded_images = [
+        "almanach-base",
         "bifrost-base",
         "blazar-base",
         "dragonflow-base",
@@ -112,6 +113,7 @@ class BuildTestCentosSource(BuildTest, base.BaseTestCase):
 
 class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
     excluded_images = [
+        "almanach-base",
         "bifrost-base",
         "blazar-base",
         "cloudkitty-base",
@@ -155,6 +157,7 @@ class BuildTestUbuntuSource(BuildTest, base.BaseTestCase):
 
 class BuildTestDebianBinary(BuildTest, base.BaseTestCase):
     excluded_images = [
+        "almanach-base",
         "bifrost-base",
         "blazar-base",
         "cloudkitty-base",
@@ -200,6 +203,7 @@ class BuildTestDebianSource(BuildTest, base.BaseTestCase):
 
 class BuildTestOracleLinuxBinary(BuildTest, base.BaseTestCase):
     excluded_images = [
+        "almanach-base",
         "bifrost-base",
         "blazar-base",
         "dragonflow-base",
