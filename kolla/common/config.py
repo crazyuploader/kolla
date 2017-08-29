@@ -278,6 +278,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/requirements/'
                      'requirements-stable-pike.tar.gz')},
+    'almanach-base': {
+        'type': 'url',
+        'location': ('$tarballs_base/almanach/'
+                     'almanach-master.tar.gz')},
     'aodh-base': {
         'type': 'url',
         'location': ('$tarballs_base/aodh/'
@@ -938,6 +942,10 @@ USERS = {
     'fluentd-user': {
         'uid': 42474,
         'gid': 42474,
+    },
+    'almanach-user': {
+        'uid': 42475,
+        'gid': 42475,
     }
 }
 
