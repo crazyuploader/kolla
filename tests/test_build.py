@@ -86,7 +86,6 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
         "searchlight-base",
         "senlin-base",
         "solum-base",
-        "vitrage-base",
         "vmtp",
         "zun-base",
     ]
@@ -214,7 +213,6 @@ class BuildTestOracleLinuxBinary(BuildTest, base.BaseTestCase):
         "searchlight-base",
         "senlin-base",
         "solum-base",
-        "vitrage-base",
         "vmtp",
         "zun-base",
     ]
