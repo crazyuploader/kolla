@@ -21,6 +21,37 @@
 {% endif %}
 {%- endmacro %}
 
+{% macro run( expressions=[], delimiter=" && ", buffer=None) -%}
+{% if expressions|length == 0 %}
+    RUN echo "expressions must be set to use the run macro"; /bin/false
+{% else %}
+    {% if not deferred %}
+        RUN {% for expression in expressions %}{{ expression }}{% if not loop.last %}{{delimiter}}{% endif %}{% endfor %}
+    {% else %}
+        {% if buffer|length >0 %}
+            {% do buffer.append(delimiter) %}
+        {% endif %}
+        {% for expression in expressions %}
+            {% if not loop.last %}
+                {% do buffer.append(expression+delimiter) %}
+            {% else %}
+                {% do buffer.append(expression) %}
+            {% endif %}
+        {% endfor %}
+       {# RUN {% for command in buffer %}{{ command }}{% endfor %} #}
+    {% endif %}
+{% endif %}
+{%- endmacro %}
+
+{% macro flush(buffer=None) -%}
+{% if deferred and buffer %}
+    RUN {% for command in buffer %}{{ command }}{% endfor %}
+    {% set size=buffer|length %}
+    {% for i in range(size) %}{% do buffer.pop() %}{% endfor %}
+{% endif %}
+{%- endmacro %}
+
+
 {% macro install_pip(packages, constraints = true) %}
 {%- if packages is sequence and packages|length > 0 -%}
     pip --no-cache-dir install --upgrade{{ ' ' }}

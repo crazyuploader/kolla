@@ -1,0 +1,40 @@
+FROM {{ base_image }}:{{ base_distro_tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block example_base_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+RUN echo "pre-install"
+
+{% block example_install %}
+
+{% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+    {% set example_base_packages = ['nano'] %}
+
+{% elif base_distro in ['debian', 'ubuntu'] %}
+    {% set example_base_packages = ['nano'] %}
+
+{% endif %}
+
+{{ macros.install_packages(example_base_packages | customizable("packages")) }}
+
+{% endblock %}
+
+RUN echo "post-install"
+RUN echo "pre-config"
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+RUN echo "my important config steps"
+RUN echo "each is a layer to day"
+RUN echo "without this patch they cannot be collaped"
+RUN echo "This version has the same number of run comands as the deferred example"
+
+RUN touch /usr/local/bin/kolla_example_extend_start \
+    && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_example_extend_start
+
+RUN echo "post-config"
+
+{% block example_base_footer %}{% endblock %}
+

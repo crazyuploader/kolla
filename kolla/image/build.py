@@ -747,9 +747,11 @@ class KollaWorker(object):
                       'image_name': image_name,
                       'users': self.get_users(),
                       'rpm_setup': self.rpm_setup,
-                      'build_date': build_date}
+                      'build_date': build_date,
+                      'deferred': self.conf.deferred}
             env = jinja2.Environment(  # nosec: not used to render HTML
-                loader=jinja2.FileSystemLoader(self.working_dir))
+                loader=jinja2.FileSystemLoader(self.working_dir),
+                extensions=['jinja2.ext.do'])
             env.filters.update(self._get_filters())
             env.globals.update(self._get_methods())
             tpl_path = os.path.join(

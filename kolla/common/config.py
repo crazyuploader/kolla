@@ -205,6 +205,8 @@ _CLI_OPTS = [
                help='The Docker namespace name'),
     cfg.BoolOpt('cache', default=True,
                 help='Use the Docker cache when building'),
+    cfg.BoolOpt('deferred', default=False,
+                help='Use deferred run command execution when building'),
     cfg.MultiOpt('profile', types.String(), short='p',
                  help=('Build a pre-defined set of images, see [profiles]'
                        ' section in config. The default profiles are:'

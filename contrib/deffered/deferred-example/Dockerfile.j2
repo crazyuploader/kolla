@@ -1,0 +1,49 @@
+FROM {{ base_image }}:{{ base_distro_tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block deferred_example_base_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% set command_buffer=[] %}
+{{ macros.run(expressions=['echo "pre-install"'], buffer=command_buffer) }}
+
+{{ macros.flush(buffer=command_buffer) }}
+{% block deferred_example_install %}
+
+{% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+    {% set deferred_example_base_packages = ['nano'] %}
+
+{% elif base_distro in ['debian', 'ubuntu'] %}
+    {% set deferred_example_base_packages = ['nano'] %}
+
+{% endif %}
+
+{{ macros.flush(buffer=command_buffer) }}
+{{ macros.install_packages(deferred_example_base_packages | customizable("packages")) }}
+
+{% endblock %}
+
+{{ macros.run(expressions=['echo "post-install"'], buffer=command_buffer) }}
+{{ macros.run(expressions=['echo "pre-config"'], buffer=command_buffer) }}
+
+{{ macros.run(expressions=['echo "my important config steps"'], buffer=command_buffer) }}
+{{ macros.run(expressions=['echo "each is a layer to day"'], buffer=command_buffer) }}
+{{ macros.run(expressions=['echo "but with this patch they can be collaped for production"'], buffer=command_buffer) }}
+{{ macros.run(expressions=['echo "or expanded for debug by setting deferred flag to false"'], buffer=command_buffer) }}
+
+
+{{ macros.flush(buffer=command_buffer) }}
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+{{ macros.run(expressions=['touch /usr/local/bin/kolla_deferred_example_extend_start'
+                           ,'chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_deferred_example_extend_start']
+                           , buffer=command_buffer) }}
+
+{{ macros.run(expressions=['echo "post-config"'], buffer=command_buffer) }}
+
+{% if self.deferred_example_base_footer() %} {{ macros.flush(buffer=command_buffer) }} {% endif %}
+{% block deferred_example_base_footer %}{% endblock %}
+
+{{ macros.flush(buffer=command_buffer) }}
+
