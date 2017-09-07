@@ -5,7 +5,11 @@
 # Do not remove unless CentOS has been validated
 if [[ -c /dev/kvm ]]; then
     chmod 660 /dev/kvm
-    chown root:qemu /dev/kvm
+    if [[ "$(uname -m)" == "aarch64" ]];then
+        chown root:kvm /dev/kvm
+    else
+        chown root:qemu /dev/kvm
+    fi
 fi
 
 # Mount xenfs for libxl to work
