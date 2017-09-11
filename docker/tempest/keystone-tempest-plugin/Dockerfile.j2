@@ -1,0 +1,37 @@
+FROM {{ namespace }}/{{ image_prefix }}tempest:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block keystone_tempest_plugin_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% if install_type == 'binary' %}
+    {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+        {% set keystone_tempest_plugin_packages = ['python-keystone-tests-tempest'] %}
+
+    {% elif base_distro in ['debian', 'ubuntu'] %}
+        {% set keystone_tempest_plugin_packages = ['keystone-tempest-plugin'] %}
+
+    {% endif %}
+
+{{ macros.install_packages(keystone_tempest_plugin_packages | customizable("packages")) }}
+
+{% elif install_type == 'source' %}
+
+ADD keystone-tempest-plugin-archive /keystone-tempest-plugin-source
+
+{% set keystone_tempest_plugin_pip_packages = [
+    'lxml',
+    'oslo.config',
+    'requests',
+    'six',
+    'testtools',
+] %}
+
+RUN ln -s keystone-tempest-plugin-source/* keystone-tempest-plugin \
+    && {{ macros.install_pip(keystone_tempest_plugin_pip_packages | customizable("pip_packages")) }}
+
+{% endif %}
+
+{% block keystone_tempest_plugin_footer %}{% endblock %}
+{% block footer %}{% endblock %}

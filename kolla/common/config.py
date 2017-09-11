@@ -447,6 +447,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/keystone/'
                      'keystone-master.tar.gz')},
+    'keystone-tempest-plugin': {
+        'type': 'url',
+        'location': ('$tarballs_base/keystone-tempest-plugin/'
+                     'keystone-tempest-plugin-master.tar.gz')},
     'kuryr-base': {
         'type': 'url',
         'location': ('$tarballs_base/kuryr/'
