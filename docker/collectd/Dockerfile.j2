@@ -6,6 +6,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% import "macros.j2" as macros with context %}
 
 {{ macros.configure_user(name='collectd') }}
+# make sure, collectd is pulled from centos-opstools
+{% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+RUN yum-config-manager --disable epel
+{% endif %}
 
 {% set collectd_packages = [
     'collectd'
@@ -13,10 +17,23 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
   {% set collectd_packages = collectd_packages + [
-      'collectd-disk'
+      'collectd-apache'
+      'collectd-ceph',
+      'collectd-disk',
+      'collectd-python',
+      'collectd-virt'
   ] %}
 
+  {% if base_arch =='x86_64' %}
+      {% set collectd_packages = collectd_packages + [
+        'collectd-turbostat',
+        'collectd-hugepages'
+      ] %}
+
+  {% endif %}
+
 {% endif %}
+
 {{ macros.install_packages(collectd_packages | customizable("packages")) }}
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
