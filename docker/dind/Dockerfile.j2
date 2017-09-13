@@ -16,7 +16,8 @@ RUN /bin/true
     {% set dind_packages = [
          'btrfs-tools',
          'docker-engine',
-         'openssh-server'
+         'openssh-server',
+         'python-setuptools'
     ] %}
 {{ macros.install_packages(dind_packages | customizable("packages")) }}
 
