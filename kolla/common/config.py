@@ -203,6 +203,8 @@ _CLI_OPTS = [
                 help='Show all available images (filtering supported)'),
     cfg.StrOpt('namespace', short='n', default='kolla',
                help='The Docker namespace name'),
+    cfg.BoolOpt('fastbuild', default=False,
+                help='Use the in-built Dockerfile processor'),
     cfg.BoolOpt('cache', default=True,
                 help='Use the Docker cache when building'),
     cfg.MultiOpt('profile', types.String(), short='p',
