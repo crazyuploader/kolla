@@ -36,6 +36,8 @@ from oslo_config import cfg
 from requests import exceptions as requests_exc
 import six
 
+from kolla.image import fastbuild
+
 # NOTE(SamYaple): Update the search path to prefer PROJECT_ROOT as the source
 #                 of packages to import if we are using local tools instead of
 #                 pip installed kolla tools
@@ -454,25 +456,47 @@ class BuildTask(DockerTask):
 
         buildargs = self.update_buildargs()
         try:
-            for response in self.dc.build(path=image.path,
-                                          tag=image.canonical_name,
-                                          nocache=not self.conf.cache,
-                                          rm=True,
-                                          pull=pull,
-                                          forcerm=self.forcerm,
-                                          buildargs=buildargs):
-                stream = json.loads(response.decode('utf-8'))
-                if 'stream' in stream:
-                    for line in stream['stream'].split('\n'):
-                        if line:
-                            self.logger.info('%s', line)
-                if 'errorDetail' in stream:
+            fastbuilding = 1
+
+            if fastbuilding:
+
+                # TODO(ijw): deal with the pull argument
+                # TODO(ijw): what does forcerm mean?
+
+                x = fastbuild.DockerBuilder(
+                    self.dc,
+                    os.path.join(image.path, 'Dockerfile'))
+                x.parse()
+                for line in x.gen(image.canonical_name):
+                    self.logger.info('%s', line)
+
+                if x.returncode != 0:
+                    self.logger.error('Errored out with code %d', x.returncode)
                     image.status = STATUS_ERROR
-                    self.logger.error('Error\'d with the following message')
-                    for line in stream['errorDetail']['message'].split('\n'):
-                        if line:
-                            self.logger.error('%s', line)
                     return
+
+            else:
+                for response in self.dc.build(path=image.path,
+                                              tag=image.canonical_name,
+                                              nocache=not self.conf.cache,
+                                              rm=True,
+                                              pull=pull,
+                                              forcerm=self.forcerm,
+                                              buildargs=buildargs):
+                    stream = json.loads(response.decode('utf-8'))
+                    if 'stream' in stream:
+                        for line in stream['stream'].split('\n'):
+                            if line:
+                                self.logger.info('%s', line)
+                    if 'errorDetail' in stream:
+                        image.status = STATUS_ERROR
+                        self.logger.error(
+                            'Error\'d with the following message')
+                        lines = stream['errorDetail']['message'].split('\n')
+                        for line in lines:
+                            if line:
+                                self.logger.error('%s', line)
+                        return
         except docker.errors.DockerException:
             image.status = STATUS_ERROR
             self.logger.exception('Unknown docker error when building')
