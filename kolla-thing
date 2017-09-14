@@ -1,0 +1,133 @@
+#!/usr/bin/python
+
+import os
+
+
+class DockerfileParser:
+    def get_command(self):
+        for line in self.get_line():
+            if line != '' and not line.startswith('#'):
+                # NB may still have a trailing comment
+                yield line.split(' ', 1)
+
+    def get_line(self):
+        with open(self.filename) as f:
+            complete_line=''
+            for line in f:
+                line = line.lstrip()
+                line = line.rstrip()
+                if line.endswith('\\'):
+                    complete_line += line[:-1]
+                else:
+                    complete_line += line
+                    yield complete_line
+                    complete_line = ''
+        yield complete_line # shouldn't have an extension on the end of the last line, but meh
+
+
+    def __init__(self, filename):
+        self.filename = filename
+        self.fromcontainer = ''
+        self.label = ''
+        self.run_commands = []
+        self.cmd = ''
+        self.maintainer = ''
+        self.entrypoint = ''
+
+        self.commands={
+            'FROM': self.do_from,
+            'LABEL': self.do_label,
+            'RUN': self.do_run,
+            'ADD': self.do_add,
+            'COPY': self.do_copy,
+            'ENV': self.do_env,
+            'WORKDIR': self.do_workdir,
+            'EXPOSE': self.do_expose,
+            'CMD': self.do_cmd,
+            'MAINTAINER': self.do_maintainer,
+            'ENTRYPOINT': self.do_entrypoint,
+        }
+
+    def do_from(self, text):
+        self.fromcontainer = text
+
+    def do_label(self, text):
+        self.label = text
+    def do_run(self, text):
+        self.run_commands.append(text)
+
+    def parse_arg_array(self, text):
+        # TODO(ijw): This should understand an array of quoted strings but doesn't right now
+        return text.lstrip().rstrip().split(' ')
+
+    def do_add(self, text):
+        raise Exception() # not implemented yet
+        self.run_commands.append('# ADD %s' % text)
+        args=self.parse_arg_array(text)
+        dest=args.pop()
+
+        for src in args:
+            self.run_commands.append()
+
+    def do_copy(self, text):
+        self.run_commands.append('# COPY %s' % text)
+        args=self.parse_arg_array(text)
+        dest=args.pop()
+
+        for src in args:
+            self.run_commands.append()
+            # TODO(ijw): doesn't do the escaped version yet - import shellescape for that one
+            self.run_commands.append('cp %s %s' % (src, dest))
+
+        self.run_commands.append('# END COPY')
+
+    def do_env(self, text):
+        self.run_commands.append(text + " # ENV")
+
+    def do_workdir(self, text):
+        self.run_commands.append("cd %s # WORKDIR" % text)
+
+    def do_expose(self, text):
+        raise Exception()
+
+    def do_cmd(self, text):
+        self.cmd = text
+
+    def do_maintainer(self, text):
+        self.maintainer = text
+
+    def do_entrypoint(self, text):
+        self.entrypoint = text
+
+    def unimplemented(self, text):
+        raise Exception()
+
+    def parse(self):
+        for cmd, text in self.get_command():
+            func = self.commands.get(cmd, self.unimplemented)
+
+            func(text)
+
+    def gen(self):
+
+        os.mkdir('build')
+
+        with open('build/buildme.sh', 'w') as f:
+
+            f.write("#!/bin/sh\n\n")
+
+            for x in self.run_commands:
+                f.write(x)
+                f.write("\n")
+
+        os.chmod('build/buildme.sh', 0755)
+
+        print 'docker run -v %s:/stuff  %s /stuff/build/buildme.sh' % (
+            os.getcwd(),
+            self.fromcontainer,
+        )
+
+x = DockerfileParser('Dockerfile')
+
+x.parse()
+x.gen()
