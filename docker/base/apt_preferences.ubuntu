@@ -1,0 +1,9 @@
+# For Pike we want Ceph/Jewel
+Package: ceph* *cephfs* librbd* *rados* python-rbd librgw*
+Pin: version 12.*
+Pin-Priority: -1
+
+# Qemu links with Ceph so we need older version for Ceph/Jewel
+Package: qemu*
+Pin: version 1:2.10*
+Pin-Priority: -1
