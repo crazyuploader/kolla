@@ -58,7 +58,7 @@ sudo yum-config-manager \
     --add-repo \
     https://download.docker.com/linux/centos/docker-ce.repo
 
-sudo yum -y install libffi-devel openssl-devel docker-ce btrfs-progs
+sudo yum -y install libffi-devel openssl-devel docker-engine{,-selinux}-1.12.6 btrfs-progs
 
 # Disable SELinux
 setenforce 0
