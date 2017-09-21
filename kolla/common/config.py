@@ -549,10 +549,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/networking-sfc/'
                      'networking-sfc-master.tar.gz')},
-    'neutron-server-plugin-neutron-dynamic-routing': {
-        'type': 'url',
-        'location': ('$tarballs_base/neutron-dynamic-routing/'
-                     'neutron-dynamic-routing-master.tar.gz')},
+    # 'neutron-server-plugin-neutron-dynamic-routing': {
+    #     'type': 'url',
+    #     'location': ('$tarballs_base/neutron-dynamic-routing/'
+    #                  'neutron-dynamic-routing-master.tar.gz')},
     'neutron-server-plugin-neutron-lbaas': {
         'type': 'url',
         'location': ('$tarballs_base/neutron-lbaas/'
