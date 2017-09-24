@@ -196,7 +196,6 @@ SKIPPED_IMAGES = {
         "zun-base"
     ],
     'oraclelinux+source': [
-        "bifrost-base",
         "kafka",
         "ovsdpdk"
     ]
