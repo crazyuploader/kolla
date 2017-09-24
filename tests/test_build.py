@@ -99,7 +99,6 @@ class BuildTestCentosBinary(BuildTest, base.BaseTestCase):
 
 class BuildTestCentosSource(BuildTest, base.BaseTestCase):
     excluded_images = [
-        "bifrost-base",
         "kafka",
         "ovsdpdk",
     ]
@@ -144,7 +143,6 @@ class BuildTestUbuntuBinary(BuildTest, base.BaseTestCase):
 
 class BuildTestUbuntuSource(BuildTest, base.BaseTestCase):
     excluded_images = [
-        "bifrost-base",
     ]
 
     def setUp(self):
@@ -188,7 +186,6 @@ class BuildTestDebianBinary(BuildTest, base.BaseTestCase):
 
 class BuildTestDebianSource(BuildTest, base.BaseTestCase):
     excluded_images = [
-        "bifrost-base",
         "sensu-base",
     ]
 
@@ -226,7 +223,6 @@ class BuildTestOracleLinuxBinary(BuildTest, base.BaseTestCase):
 
 class BuildTestOracleLinuxSource(BuildTest, base.BaseTestCase):
     excluded_images = [
-        "bifrost-base",
         "kafka",
         "ovsdpdk",
     ]
