@@ -9,10 +9,8 @@ sudo -E kolla_set_configs
 CMD=$(cat /run_command)
 ARGS=""
 
-if [[ ! "${!KOLLA_SKIP_EXTEND_START[@]}" ]]; then
-    # Run additional commands if present
-    . kolla_extend_start
-fi
+# Run additional commands if present
+. kolla_extend_start
 
 echo "Running command: '${CMD}${ARGS:+ $ARGS}'"
 exec ${CMD} ${ARGS}
