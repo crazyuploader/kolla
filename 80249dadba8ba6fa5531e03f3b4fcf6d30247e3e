@@ -46,6 +46,29 @@
       "revId": "80249dadba8ba6fa5531e03f3b4fcf6d30247e3e",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f515b1d_06cd2b65",
+        "filename": "docker/nova/nova-libvirt/extend_start.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 23811
+      },
+      "writtenOn": "2017-09-28T10:36:12Z",
+      "side": 1,
+      "message": "The group doesn\u0027t really matter on CentOS since we have mode 666 but for the sake of consistency it should something like:\n\n    if [[ \"${KOLLA_BASE_DISTRO}\" \u003d~ debian|ubuntu ]]; then\n        chmod 660 /dev/kvm\n        if [[ \"$(uname -m)\" \u003d\u003d \"aarch64\" ]]; then\n            chown root:kvm /dev/kvm\n        else\n            chown root:qemu /dev/kvm\n        fi\n    else\n        chmod 666 /dev/kvm\n        chown root:kvm /dev/kvm\n    fi",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "80249dadba8ba6fa5531e03f3b4fcf6d30247e3e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
