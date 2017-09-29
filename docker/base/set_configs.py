@@ -13,6 +13,7 @@
 # limitations under the License.
 
 import argparse
+import fnmatch
 import glob
 import grp
 import json
@@ -395,8 +396,39 @@ def execute_config_check(config):
         config_file.check()
 
 
+def fix_venv_paths(venv_dest, src_dest):
+    venv_src = "/opt/stack/venvs/kolla/"
+    src_src = "/opt/stack/src/"
+    for dname, dirs, files in os.walk(venv_dest):
+	for fname in files:
+	    fpath = os.path.join(dname, fname)
+            try:
+	        with open(fpath) as f:
+                    s = f.read()
+                s = s.replace(src_src, src_dest)
+                s = s.replace(venv_src, venv_dest)
+                with open(fpath, "w") as f:
+                    f.write(s)
+            except IOError:
+                continue
+
+
+def copy_venv():
+    venv_src = '/opt/stack/venv/'
+    venv_dest = '/var/lib/kolla/venv/'
+    src_src = '/opt/stack/src/kolla/'
+    src_dest = '/opt/stack/src/'
+    pycs = shutil.ignore_patterns('*.pyc')
+    shutil.rmtree(venv_dest)
+    shutil.copytree(venv_src, venv_dest, symlinks=True, ignore=pycs)
+    fix_venv_paths(venv_dest, src_dest)
+
+
 def main():
     try:
+        devenv = os.environ.get('DEV_ENV')
+        if devenv:
+            copy_venv()
         parser = argparse.ArgumentParser()
         parser.add_argument('--check',
                             action='store_true',
