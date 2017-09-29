@@ -1,0 +1,19 @@
+FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block devenv_base_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% set devenv_base_packages = ['rsync'] %}
+
+{{ macros.install_packages(devenv_base_packages | customizable("packages")) }}
+
+{% set devenv_base_pip_packages = [
+    'ipython', 'ipdb'
+] %}
+
+RUN {{ macros.install_pip(devenv_base_pip_packages | customizable("pip_packages")) }} \
+COPY extend_start.sh /usr/local/bin/kolla_devenv_extend_start
+
+{% block devenv_base_footer %}{% endblock %}
