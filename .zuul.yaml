@@ -1,0 +1,33 @@
+- project:
+    name: openstack/kolla
+    check:
+      jobs:
+        - kolla-build-centos-source
+
+- nodeset:
+    name: kolla-centos
+    nodes:
+      - name: centos-7
+        label: primary
+
+- nodeset:
+    name: kolla-ubuntu
+    nodes:
+      - name: ubuntu-xenial
+        label: primary
+
+- job:
+    name: kolla-build-centos-binary
+    pre-run: tests/playbooks/pre
+    run: tests/playbooks/run
+    post-run: tests/playbooks/post
+    timeout: 900
+    nodeset: centos-7
+    vars:
+      action: build
+      base_distro: centos
+      install_type: binary
+    attempts: 1
+    required-projects:
+      - openstack/kolla-ansible
+      - openstack/requirements
