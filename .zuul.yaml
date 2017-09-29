@@ -1,0 +1,153 @@
+- project:
+    name: openstack/kolla
+    check:
+      jobs:
+        - kolla-build-centos-binary
+        - kolla-build-centos-source
+        - kolla-build-ubuntu-binary
+        - kolla-build-ubuntu-source
+        - kolla-build-oraclelinux-binary
+        - kolla-build-oraclelinux-source
+        - kolla-deploy-centos-binary
+        - kolla-deploy-centos-source
+        - kolla-deploy-ubuntu-binary
+        - kolla-deploy-ubuntu-source
+        - kolla-deploy-oraclelinux-binary
+        - kolla-deploy-oraclelinux-source
+    gate:
+      jobs:
+        - kolla-build-centos-source
+        - kolla-build-ubuntu-source
+        - kolla-build-oraclelinux-source
+
+- nodeset:
+    name: kolla-centos
+    nodes:
+      - name: centos-7
+        label: primary
+
+- nodeset:
+    name: kolla-ubuntu
+    nodes:
+      - name: ubuntu-xenial
+        label: primary
+
+- job:
+    name: kolla-base
+    parent: base
+    timeout: 5400
+    pre-run: tests/playbooks/pre
+    run: tests/playbooks/run
+    post-run: tests/playbooks/post
+    attempts: 1
+    required-projects:
+      - openstack/kolla-ansible
+      - openstack/requirements
+
+- job:
+    name: kolla-build-centos-binary
+    parent: kolla-base
+    nodeset: kolla-centos
+    vars:
+      action: build
+      base_distro: centos
+      install_type: binary
+
+- job:
+    name: kolla-build-centos-source
+    parent: kolla-base
+    nodeset: kolla-centos
+    vars:
+      action: build
+      base_distro: centos
+      install_type: source
+
+- job:
+    name: kolla-build-ubuntu-binary
+    parent: kolla-base
+    nodeset: kolla-ubuntu
+    vars:
+      action: build
+      base_distro: ubuntu
+      install_type: binary
+
+- job:
+    name: kolla-build-ubuntu-source
+    parent: kolla-base
+    nodeset: kolla-ubuntu
+    vars:
+      action: build
+      base_distro: ubuntu
+      install_type: source
+
+- job:
+    name: kolla-build-oraclelinux-binary
+    parent: kolla-base
+    nodeset: kolla-centos
+    vars:
+      action: build
+      base_distro: oraclelinux
+      install_type: binary
+
+- job:
+    name: kolla-build-oraclelinux-source
+    parent: kolla-base
+    nodeset: kolla-centos
+    vars:
+      action: build
+      base_distro: oraclelinux
+      install_type: source
+
+- job:
+    name: kolla-deploy-centos-binary
+    parent: kolla-base
+    nodeset: kolla-centos
+    vars:
+      action: deploy
+      base_distro: centos
+      install_type: binary
+
+- job:
+    name: kolla-deploy-centos-source
+    parent: kolla-base
+    nodeset: kolla-centos
+    vars:
+      action: deploy
+      base_distro: centos
+      install_type: source
+
+- job:
+    name: kolla-deploy-ubuntu-binary
+    parent: kolla-base
+    nodeset: kolla-ubuntu
+    vars:
+      action: deploy
+      base_distro: ubuntu
+      install_type: binary
+
+- job:
+    name: kolla-deploy-ubuntu-source
+    parent: kolla-base
+    nodeset: kolla-ubuntu
+    vars:
+      action: deploy
+      base_distro: ubuntu
+      install_type: source
+
+- job:
+    name: kolla-deploy-oraclelinux-binary
+    parent:  kolla-base
+    nodeset: kolla-centos
+    vars:
+      action: deploy
+      base_distro: oraclelinux
+      install_type: binary
+
+- job:
+    name: kolla-deploy-oraclelinux-source
+    parent:  kolla-base
+    nodeset: kolla-centos
+    vars:
+      action: deploy
+      base_distro: oraclelinux
+      install_type: source
