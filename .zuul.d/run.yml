@@ -1,0 +1,18 @@
+- hosts: all
+  tasks:
+    - shell:
+        cmd: |
+          set -e
+          set -x
+
+          export ACTION={{ action }}
+          export BASE_DISTRO={{ base_distro }}
+          export INSTALL_TYPE={{ install_type }}
+          export IN_PROJECT_JOBS=1
+          ls -alh 
+          pwd
+
+          tools/gate_run.sh
+        executable: /bin/bash
+        chdir: "{{ ansible.project.src_dir }}"
+      environment: '{{ zuul | zuul_legacy_vars }}'
