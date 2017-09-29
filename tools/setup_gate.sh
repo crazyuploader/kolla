@@ -6,7 +6,6 @@ set -o errexit
 # Enable unbuffered output for Ansible in Jenkins.
 export PYTHONUNBUFFERED=1
 
-. /etc/nodepool/provider
 . /etc/ci/mirror_info.sh
 
 # Just for mandre :)
@@ -186,7 +185,6 @@ function setup_registry {
 
 setup_logging
 tools/dump_info.sh
-setup_workaround_broken_nodepool
 setup_ssh
 setup_ansible
 setup_node
