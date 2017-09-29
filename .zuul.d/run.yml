@@ -1,0 +1,27 @@
+- hosts: all
+  tasks:
+    - name: generate kolla inventory file
+      copy:
+        path: /tmp/kolla_inventory
+        content: |
+          {% for host in groups %}
+          {{ hostvars[host]['nodepool']['private_ipv4'] }} {{ host }}
+          {% endfor %}
+    - command: cat /tmp/kolla_inventory
+    - command: cat /etc/hosts
+    - shell:
+        cmd: |
+          set -e
+          set -x
+
+          export ACTION={{ action }}
+          export BASE_DISTRO={{ base_distro }}
+          export INSTALL_TYPE={{ install_type }}
+          export IN_PROJECT_JOBS=1
+          ls -alh 
+          pwd
+
+          tools/gate_run.sh
+        executable: /bin/bash
+        chdir: "{{ zuul.project.src_dir }}"
+      environment: '{{ zuul | zuul_legacy_vars }}'
