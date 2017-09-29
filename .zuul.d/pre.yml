@@ -1,0 +1,5 @@
+- hosts: all
+  tasks:
+    - name: Install dbus for debian system
+      apt: name=dbus
+      when: ansible_os_family == 'Debian'
