@@ -1,0 +1,9 @@
+- hosts: all
+  tasks:
+    - command: ls
+      register: ls_cmd
+    - debug: var=ls_cmd
+    - command: pwd
+      register: pwd_cmd
+    - debug: var=pwd_cmd
+    - debug: var=hostvars
