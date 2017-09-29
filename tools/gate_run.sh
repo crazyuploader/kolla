@@ -3,6 +3,11 @@
 set -o errexit
 set -o xtrace
 
+# exist when the jobs is not project jobs.
+if [[ -z $IN_RPOJECT_JOBS ]]; then
+    exit 0
+fi
+
 function collect_logs {
     set +o errexit
     mkdir -p logs
