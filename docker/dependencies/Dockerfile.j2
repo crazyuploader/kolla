@@ -393,8 +393,8 @@ RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
     ]
 %}
 
-ADD openstack-base-archive /openstack-base-source
-RUN ln -s openstack-base-source/* /requirements \
+ADD dependencies-archive /openstack-base-source
+RUN ln -s dependencies-source/* /requirements \
     && mkdir -p /var/lib/kolla \
     && {{ macros.install_pip(['virtualenv'], constraints = false)}} \
     && virtualenv --system-site-packages /var/lib/kolla/venv
