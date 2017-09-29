@@ -1,0 +1,99 @@
+- project:
+    name: openstack/kolla
+    check:
+      jobs:
+        - kolla-build-centos-source
+        - kolla-deploy-centos-source
+
+        - kolla-build-ubuntu-source
+        - kolla-deploy-ubuntu-source
+
+        - kolla-build-oraclelinux-source
+        - kolla-deploy-oraclelinux-source
+    gate:
+      jobs:
+        - kolla-deploy-centos-source
+        - kolla-deploy-ubuntu-source
+        - kolla-deploy-oraclelinux-source
+
+
+- job:
+    name: kolla-build-centos-source
+    run: .zuul.d/run
+    post-run: .zuul.d/post
+    nodeset: centos-7
+    timeout: 5400
+    vars:
+      action: build
+      base_distro: centos
+      install_type: source
+    required-projects:
+      - openstack/requirements
+
+- job:
+    name: kolla-deploy-centos-source
+    run: .zuul.d/run
+    post-run: .zuul.d/post
+    nodeset: centos-7
+    timeout: 5400
+    vars:
+      action: deploy
+      base_distro: centos
+      install_type: source
+    required-projects:
+      - openstack/requirements
+      - openstack/kolla-ansible
+
+- job:
+    name: kolla-build-ubuntu-source
+    run: .zuul.d/run
+    post-run: .zuul.d/post
+    nodeset: ubuntu-xenial
+    timeout: 5400
+    vars:
+      action: build
+      base_distro: ubuntu
+      install_type: source
+    required-projects:
+      - openstack/requirements
+
+- job:
+    name: kolla-deploy-ubuntu-source
+    run: .zuul.d/run
+    post-run: .zuul.d/post
+    nodeset: ubuntu-xenial
+    timeout: 5400
+    vars:
+      action: deploy
+      base_distro: ubuntu
+      install_type: source
+    required-projects:
+      - openstack/requirements
+      - openstack/kolla-ansible
+
+- job:
+    name: kolla-build-oraclelinux-source
+    run: .zuul.d/run
+    post-run: .zuul.d/post
+    nodeset: centos-7
+    timeout: 5400
+    vars:
+      action: build
+      base_distro: oraclelinux
+      install_type: source
+    required-projects:
+      - openstack/requirements
+
+- job:
+    name: kolla-deploy-oraclelinux-source
+    run: .zuul.d/run
+    post-run: .zuul.d/post
+    nodeset: centos-7
+    timeout: 5400
+    vars:
+      action: deploy
+      base_distro: oraclelinux
+      install_type: source
+    required-projects:
+      - openstack/requirements
+      - openstack/kolla-ansible
