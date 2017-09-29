@@ -1,0 +1,29 @@
+- project:
+    name: openstack/kolla
+    check:
+      jobs:
+        - kolla-build-centos-source
+        - kolla-deploy-centos-source
+
+- job:
+    name: kolla-build-centos-source
+    run: .zuul.d/run
+    nodesets: centos-7
+    vars:
+      action: build
+      base_distro: centos
+      install_type: source
+    required-projects:
+      - openstack/requirements
+
+- job:
+    name: kolla-build-centos-source
+    run: .zuul.d/run
+    nodesets: centos-7
+    vars:
+      action: deploy
+      base_distro: centos
+      install_type: source
+    required-projects:
+      - openstack/requirements
+      - openstack/kolla-ansible
