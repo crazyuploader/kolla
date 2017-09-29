@@ -49,7 +49,8 @@ RUN usermod --append --home {{ homedir }} --groups kolla {{ name }} \
 
 {% macro debian_haproxy_existing_user_fix() %}
 {# NOTE(SamYaple): The postinst script breaks if the user 'haproxy' already exists #}
-RUN apt-get -y install --no-install-recommends haproxy \
+RUN apt-get update \
+    apt-get -y install --no-install-recommends haproxy \
     || sed -i '/^adduser/,+1 d' /var/lib/dpkg/info/haproxy.postinst \
     && apt-get -y install -f \
     && apt-get clean
