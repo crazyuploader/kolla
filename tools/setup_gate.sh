@@ -6,7 +6,6 @@ set -o errexit
 # Enable unbuffered output for Ansible in Jenkins.
 export PYTHONUNBUFFERED=1
 
-. /etc/nodepool/provider
 . /etc/ci/mirror_info.sh
 
 # Just for mandre :)
@@ -105,8 +104,11 @@ function setup_workaround_broken_nodepool {
 }
 
 function setup_ssh {
+    whoami
+    sudo ls -alh /home/jenkins
+    sudo ls -alh /home/jenkins/.ssh
     # Generate a new keypair that Ansible will use
-    ssh-keygen -f /home/jenkins/.ssh/kolla -N ''
+    sudo ssh-keygen -f /home/jenkins/.ssh/kolla -N ''
     cat /home/jenkins/.ssh/kolla.pub >> /home/jenkins/.ssh/authorized_keys
 
     # Push the public key around to all of the nodes
@@ -186,7 +188,6 @@ function setup_registry {
 
 setup_logging
 tools/dump_info.sh
-setup_workaround_broken_nodepool
 setup_ssh
 setup_ansible
 setup_node
