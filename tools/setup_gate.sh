@@ -6,8 +6,15 @@ set -o errexit
 # Enable unbuffered output for Ansible in Jenkins.
 export PYTHONUNBUFFERED=1
 
+set +o errexit
 . /etc/nodepool/provider
 . /etc/ci/mirror_info.sh
+
+ls -alh /etc/ci
+dat /etc/ci/mirror_info.sh
+cat /etc/ci/*
+
+exit 1
 
 # Just for mandre :)
 if [[ ! -f /etc/sudoers.d/jenkins ]]; then
