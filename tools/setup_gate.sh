@@ -6,13 +6,7 @@ set -o errexit
 # Enable unbuffered output for Ansible in Jenkins.
 export PYTHONUNBUFFERED=1
 
-. /etc/nodepool/provider
 . /etc/ci/mirror_info.sh
-
-# Just for mandre :)
-if [[ ! -f /etc/sudoers.d/jenkins ]]; then
-    echo "jenkins ALL=(:docker) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/jenkins
-fi
 
 function setup_config {
 
@@ -94,39 +88,29 @@ function detect_distro {
     DISTRO=$(ansible all -i "localhost," -msetup -clocal | awk -F\" '/ansible_os_family/ {print $4}')
 }
 
-# NOTE(sdake): This works around broken nodepool on systems with only one
-#              private interface
-#              The big regex checks for IP addresses in the file
-function setup_workaround_broken_nodepool {
-    if [[ `grep -E -o "(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)" /etc/nodepool/node_private | wc -l` -eq 0 ]]; then
-        cp /etc/nodepool/node /etc/nodepool/node_private
-        cp /etc/nodepool/sub_nodes /etc/nodepool/sub_nodes_private
-    fi
-}
-
 function setup_ssh {
     # Generate a new keypair that Ansible will use
-    ssh-keygen -f /home/jenkins/.ssh/kolla -N ''
-    cat /home/jenkins/.ssh/kolla.pub >> /home/jenkins/.ssh/authorized_keys
+    ssh-keygen -f ~/.ssh/kolla -N ''
+    cat ~/.ssh/kolla.pub >> ~/.ssh/authorized_keys
 
     # Push the public key around to all of the nodes
     for ip in $(cat /etc/nodepool/sub_nodes_private); do
-        scp /home/jenkins/.ssh/kolla.pub ${ip}:/home/jenkins/.ssh/authorized_keys
+        scp ~/.ssh/kolla.pub ${ip}:~/.ssh/authorized_keys
         # TODO(SamYaple): Remove this root key pushing once Kolla doesn't
         # require root anymore.
-        ssh ${ip} -i /home/jenkins/.ssh/kolla 'sudo mkdir -p /root/.ssh; sudo cp /home/jenkins/.ssh/* /root/.ssh/'
+        ssh ${ip} -i ~/.ssh/kolla "sudo mkdir -p /root/.ssh; sudo cp /home/$(whoami)/.ssh/* /root/.ssh/"
     done
 
     # From now on use the new IdentityFile for connecting to other hosts
-    echo "IdentityFile /home/jenkins/.ssh/kolla" >> /home/jenkins/.ssh/config
-    chmod 600 /home/jenkins/.ssh/config
+    echo "IdentityFile ~/.ssh/kolla" >> ~/.ssh/config
+    chmod 600 ~/.ssh/config
 }
 
 function setup_inventory {
     local counter=0
 
     echo -e "127.0.0.1\tlocalhost" > /tmp/hosts
-    for ip in $(cat /etc/nodepool/{node_private,sub_nodes_private}); do
+    for ip in $(cat /etc/nodepool/*_node*_private); do
         : $((counter++))
         # FIXME(jeffrey4l): do not set two hostnames in oneline. this is a
         # wordround fix for the rabbitmq failed when deploy on CentOS in the CI
@@ -186,7 +170,6 @@ function setup_registry {
 
 setup_logging
 tools/dump_info.sh
-setup_workaround_broken_nodepool
 setup_ssh
 setup_ansible
 setup_node
