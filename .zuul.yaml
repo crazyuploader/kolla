@@ -1,0 +1,11 @@
+- project:
+    name: openstack/kolla
+    check:
+      jobs:
+        - kolla-build-centos-binary
+
+
+- job:
+    name: kolla-build-centos-binary
+    pre-run: .zuul.d/test
+    run: .zuul.d/test
