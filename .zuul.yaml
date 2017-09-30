@@ -1,0 +1,16 @@
+- project:
+    name: openstack/kolla
+    check:
+      jobs:
+        - kolla-build-centos-binary
+        - kolla-test
+
+- job:
+    name: kolla-build-centos-binary
+    pre-run: .zuul.d/test
+    run: .zuul.d/test
+
+- job:
+    name: kolla-test
+    parent: legacy-kolla-dsvm-build-centos-binary-centos-7
+    pre-run: .zuul.d/test
