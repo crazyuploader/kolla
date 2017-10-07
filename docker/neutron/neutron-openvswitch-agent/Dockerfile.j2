@@ -25,6 +25,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.install_packages(neutron_openvswitch_agent_packages | customizable("packages")) }}
 
+{% set neutron_pip_packages = [
+        'XenAPI',
+        'os-xenapi',
+    ]
+%}
+
 {% block neutron_openvswitch_agent_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 
