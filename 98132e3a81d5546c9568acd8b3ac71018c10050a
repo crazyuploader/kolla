@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f515b1d_00909749",
+        "filename": "docker/neutron/neutron-openvswitch-agent/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 17920
+      },
+      "writtenOn": "2017-10-08T10:20:55Z",
+      "side": 1,
+      "message": "Will these packages belong to this variable be automatically installed? Please double check if that works in your test.\nFYI: In Nova-compute, it uses macros.install_pip to install the packages.\nhttps://github.com/openstack/kolla/blob/master/docker/nova/nova-compute/Dockerfile.j2#L138",
+      "revId": "98132e3a81d5546c9568acd8b3ac71018c10050a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f515b1d_e080dbf9",
+        "filename": "docker/neutron/neutron-openvswitch-agent/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 17920
+      },
+      "writtenOn": "2017-10-08T10:20:55Z",
+      "side": 1,
+      "message": "I guess we don\u0027t have to include os-xenapi, as:\n1. for Ocata or previous releases of neutron, it doesn\u0027t use os-xenapi;\n2. for Pike or later releases of neutron, it includes os-xenapi in its requirements:\nthe:https://github.com/openstack/neutron/blob/master/requirements.txt#L53",
+      "revId": "98132e3a81d5546c9568acd8b3ac71018c10050a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
