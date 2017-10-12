@@ -35,7 +35,7 @@ the project at any specific prior release. To access documentation for a
 previous release of kolla, append the OpenStack release name to the URL, for
 example:
 
-    https://docs.openstack.org/kolla/mitaka/
+To access documentation for mitaka release of kolla: https://docs.openstack.org/kolla/mitaka/
 
 Administrator Guide
 ===================
