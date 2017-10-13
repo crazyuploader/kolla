@@ -27,7 +27,7 @@ Basics
 .. _launchpad: https://bugs.launchpad.net/kolla
 .. _here: https://wiki.openstack.org/wiki/GitCommitMessages
 
-Please use the existing sandbox repository, available at
+Please use the existing sandbox repository, available at `
 https://git.openstack.org/cgit/openstack-dev/sandbox, for learning, understanding
 and testing the `Gerrit Workflow`_.
 
