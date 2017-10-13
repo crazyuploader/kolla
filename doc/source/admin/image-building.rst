@@ -137,7 +137,7 @@ the best use of the Docker cache.
     [keystone-base]
     type = git
     location = https://git.openstack.org/openstack/keystone
-    reference = stable/mitaka
+    reference = stable/ocata
 
     [heat-base]
     type = local
