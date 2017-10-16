@@ -6,13 +6,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block ovsdpdk_install %}
 
-{% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+{% if base_distro in ['centos', 'rhel', 'oraclelinux'] %}
 
-#TODO(sean-k-mooney) create repo via open suse build system to package
-# for centos/oraclelinux/rhel distros.
+{% set ovs_dpdk_packages = [
+    'openvswitch'
+] %}
 
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
-    && /bin/false
+{{ macros.install_packages(ovs_dpdk_packages | customizable("packages")) }}
 
 {% elif base_distro in ['ubuntu', 'debian'] %}
 
