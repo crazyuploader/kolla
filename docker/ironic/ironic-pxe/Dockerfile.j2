@@ -31,6 +31,11 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
         {% set ironic_pxe_packages = ironic_pxe_packages + [
             'syslinux'
         ] %}
+    {% elif base_arch == 'aarch64' %}
+        ENV ironic_arch=aarch64
+        {% set ironic_pxe_packages = ironic_pxe_packages + [
+            'grub-efi-arm64'
+        ] %}
     {% endif %}
 
 {{ macros.install_packages(ironic_pxe_packages | customizable("packages")) }}
