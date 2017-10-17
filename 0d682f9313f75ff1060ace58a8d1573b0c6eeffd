@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f4e5783_8ed35104",
+        "filename": "docker/fluentd/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2017-10-17T13:28:08Z",
+      "side": 1,
+      "message": "why not move the plugin install into a macro and make use of package customizations.\nMost of the plugins share the same name between distros.\n\n{% set fluentd_plugins \u003d [\n    \u0027plugin1\u0027,\n    \u0027plugin2\u0027,\n]%}\n\n{% if distro \u003d\u003d \u0027x\u0027 %}\n{% set fluentd_plugins \u003d fluentd_plugins + [\n    \u0027plugindistrox\u0027\n]%}\n\n\nyou can add or remove a plugin in extends override without modifing the whole plugin code block",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 32
+      },
+      "revId": "0d682f9313f75ff1060ace58a8d1573b0c6eeffd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
