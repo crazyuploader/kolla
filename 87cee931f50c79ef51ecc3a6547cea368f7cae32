@@ -46,6 +46,30 @@
       "revId": "87cee931f50c79ef51ecc3a6547cea368f7cae32",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4b6375_aef9384e",
+        "filename": "docker/neutron/neutron-metadata-agent-ovn/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 23804
+      },
+      "writtenOn": "2017-10-18T12:12:37Z",
+      "side": 1,
+      "message": "Thanks for the feedback guys.\nI could derive from neutron-base but then, when installing from sources, I would have to do something like:\nADD neutron-server-ovn-plugin-networking-ovn-archive /networking-ovn-source\nAnd add the networking-ovn-source to the list of installed packages through pip. This will end up installing neutron-server so it\u0027s not adding any overhead. Networking-metadata-agent will be installed from sources when installing networking-ovn and installing networking-ovn will also install neutron-server.\nI could agree that since neutron-server-ovn derives also from neutron-base, this will add unnecessary overhead for the metadata agent since we\u0027re adding some other binaries such as keepalived, etc. which aren\u0027t really needed. \nWhat I want to highlight here is that there\u0027s no gain from not deriving from neutron-server-ovn and doing it from neutron-base unless I\u0027m missing something.\nThanks a lot!",
+      "parentUuid": "3f4b6375_b8be21fd",
+      "range": {
+        "startLine": 1,
+        "startChar": 39,
+        "endLine": 1,
+        "endChar": 57
+      },
+      "revId": "87cee931f50c79ef51ecc3a6547cea368f7cae32",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
