@@ -116,6 +116,7 @@ _PROFILE_OPTS = [
                     'novajoin',
                     'octavia',
                     'panko',
+                    'ptp',
                     'rally',
                     'redis',
                     'sahara',
@@ -805,6 +806,10 @@ USERS = {
     'panko-user': {
         'uid': 42438,
         'gid': 42438,
+    },
+    'ptp-user': {
+        'uid': 42475,
+        'gid': 42475,
     },
     'rabbitmq-user': {
         'uid': 42439,
