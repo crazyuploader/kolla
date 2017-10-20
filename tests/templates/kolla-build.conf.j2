@@ -1,0 +1,11 @@
+[DEFAULT]
+# NOTE(Jeffrey4l): use different a docker namespace name in case it pull image from hub.docker.io when deplying
+{% if publisher %}
+namespace = kolla
+{% else %}
+namespace = lokolla
+registry = 127.0.0.1:4000
+{% endif %}
+push = false
+logs_dir = /tmp/logs/build
+template_override = /etc/kolla/template_overrides.j2
