@@ -37,6 +37,11 @@
         - kolla-build-centos-source
         - kolla-build-ubuntu-source
         - kolla-build-oraclelinux-source
+    periodic:
+      jobs:
+        - kolla-publish-ubuntu-source
+        - kolla-publish-centos-source
+        - kolla-publish-oraclelinux-source
 
 - job:
     name: kolla-base
@@ -52,6 +57,8 @@
     irrelevant-files:
       - ^.*\.rst$
       - ^doc/.*
+    vars:
+      publisher: false
 
 - job:
     name: kolla-build-centos-binary
@@ -72,6 +79,16 @@
       install_type: source
 
 - job:
+    name: kolla-publish-centos-source
+    parent: kolla-build-centos-source
+    timeout: 10800
+    post-run: tests/playbooks/publish.yml
+    vars:
+      publisher: true
+    secrets:
+      - kolla_dockerhub_creds
+
+- job:
     name: kolla-build-ubuntu-binary
     parent: kolla-base
     nodeset: kolla-ubuntu
@@ -90,6 +107,16 @@
       install_type: source
 
 - job:
+    name: kolla-publish-ubuntu-source
+    parent: kolla-build-ubuntu-source
+    timeout: 10800
+    post-run: tests/playbooks/publish.yml
+    vars:
+      publisher: true
+    secrets:
+      - kolla_dockerhub_creds
+
+- job:
     name: kolla-build-oraclelinux-binary
     parent: kolla-base
     nodeset: kolla-centos
@@ -106,3 +133,13 @@
       action: build
       base_distro: oraclelinux
       install_type: source
+
+- job:
+    name: kolla-publish-oraclelinux-source
+    parent: kolla-build-oraclelinux-source
+    timeout: 10800
+    post-run: tests/playbooks/publish.yml
+    vars:
+      publisher: true
+    secrets:
+      - kolla_dockerhub_creds
