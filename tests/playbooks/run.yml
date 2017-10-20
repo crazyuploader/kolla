@@ -35,6 +35,37 @@
         mode: 666
       become: true
 
+  #    - name: Login to Dockerhub
+  #    command: docker login -u {{ dockerhub_creds.user }} -p {{ dockerhub_creds.password }}
+  #    no_log: True
+  #    when:
+  #      - publish
+
+    - name: Prepare mirror configuration
+      set_fact:
+        nodepool_rdo_proxy: "{{ zuul_site_mirror_fqdn }}:8080/rdo"
+        nodepool_pypi_mirror: "{{ zuul_site_mirror_fqdn }}:8080/pypi/simple"
+        nodepool_mirror_host: "{{ zuul_site_mirror_fqdn }}"
+
+    - name: Ensure /etc/kolla exists
+      file:
+        path: /etc/kolla
+        state: directory
+        mode: 777
+      become: true
+
+    - name: Template kolla-build.conf
+      template:
+        src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/kolla-build.conf.j2"
+        dest: /etc/kolla/kolla-build.conf
+
+    - name: Template oveeride
+      template:
+        src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/template_overrides.j2"
+        dest: /etc/kolla/template_overrides.j2
+      vars:
+        pip_conf: "{{ lookup('template', zuul.executor.work_root + '/' + zuul.project.src_dir '/tests/templates/pip.conf.j2') | b64encode }}"
+
     - shell:
         cmd: |
           set -e
