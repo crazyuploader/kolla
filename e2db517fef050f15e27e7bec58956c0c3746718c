@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f4b6375_7831770b",
+        "filename": ".zuul.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2017-10-20T21:54:58Z",
+      "side": 1,
+      "message": "would recommend prefixing this with publish,\n\npublish-kolla-build-ubuntu-source",
+      "revId": "e2db517fef050f15e27e7bec58956c0c3746718c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4b6375_3309e02b",
+        "filename": ".zuul.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2017-10-20T21:54:58Z",
+      "side": 1,
+      "message": "you arent specifying the secret, so you wont be able to use it\n\nadditionally, you *must* specify the playbook that is running and you must use that secret in the playbook.\n\nI recommend doing it as a post playbook (post playbooks dont override, they queue up and run in reverse order)",
+      "revId": "e2db517fef050f15e27e7bec58956c0c3746718c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4b6375_b82ecfa2",
+        "filename": "tests/playbooks/run.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2017-10-20T21:54:58Z",
+      "side": 1,
+      "message": "typo",
+      "revId": "e2db517fef050f15e27e7bec58956c0c3746718c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4b6375_93177446",
+        "filename": "tests/templates/kolla-build.conf.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 14119
+      },
+      "writtenOn": "2017-10-20T21:54:58Z",
+      "side": 1,
+      "message": "if this is still an issue, then you may have issues with your publish job. i would recommend building as normal, then retagging them in a post playbook before pushing.",
+      "revId": "e2db517fef050f15e27e7bec58956c0c3746718c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
