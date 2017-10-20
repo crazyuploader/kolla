@@ -116,6 +116,7 @@ _PROFILE_OPTS = [
                     'novajoin',
                     'octavia',
                     'panko',
+                    'ptp',
                     'rally',
                     'redis',
                     'sahara',
