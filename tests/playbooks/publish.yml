@@ -1,0 +1,4 @@
+---
+- hosts: all
+  tasks:
+    - shell: "for img in $(docker images | grep {{ kolla_dockerhub_creds.user }} | awk '{print $1}'); do docker push $img; done"
