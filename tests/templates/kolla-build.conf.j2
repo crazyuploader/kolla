@@ -1,0 +1,13 @@
+[DEFAULT]
+# NOTE(Jeffrey4l): use different a docker namespace name in case it pull image from hub.docker.io when deplying
+{% if publisher %}
+push = true
+profile = default
+profile = infra
+profile = main
+{% else %}
+push = false
+{% endif %}
+namespace = falszywekonto
+logs_dir = /tmp/logs/build
+template_override = /etc/kolla/template_overrides.j2
