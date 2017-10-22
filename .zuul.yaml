@@ -2,12 +2,13 @@
     name: openstack/kolla
     check:
       jobs:
-        - kolla-build-centos-binary
-        - kolla-build-centos-source
-        - kolla-build-ubuntu-binary
-        - kolla-build-ubuntu-source
-        - kolla-build-oraclelinux-binary
-        - kolla-build-oraclelinux-source
+        # - kolla-build-centos-binary
+        # - kolla-build-centos-source
+        # - kolla-build-ubuntu-binary
+        # - kolla-build-ubuntu-source
+        # - kolla-build-oraclelinux-binary
+        # - kolla-build-oraclelinux-source
+        - kolla-deploy-centos-source
     gate:
       jobs:
         - kolla-build-centos-source
@@ -40,6 +41,16 @@
     irrelevant-files:
       - ^.*\.rst$
       - ^doc/.*
+
+- job:
+    name: kolla-deploy-centos-source
+    parent: kolla-base
+    nodeset: kolla-centos
+    vars:
+      action: deploy
+      base_distro: centos
+      install_type: source
+
 
 - job:
     name: kolla-build-centos-binary

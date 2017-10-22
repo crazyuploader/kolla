@@ -1,3 +1,7 @@
+- include_playbook: "{{ zuul.executor.src_root }}/git.openstack.org/openstack/kolla-ansible/tests/run.yml"
+  when:
+    - action == "deploy"
+
 - hosts: all
   vars:
     kolla_inventory_path: "{{ zuul.project.src_dir }}/inventory"
