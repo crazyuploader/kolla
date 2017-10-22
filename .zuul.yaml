@@ -8,6 +8,30 @@
         - kolla-build-ubuntu-source
         - kolla-build-oraclelinux-binary
         - kolla-build-oraclelinux-source
+        - kolla-ansible-centos-source:
+            required-projects:
+              - openstack/kolla-ansible
+              - openstack/requirements
+        - kolla-ansible-centos-binary:
+            required-projects:
+              - openstack/kolla-ansible
+              - openstack/requirements
+        - kolla-ansible-ubuntu-source:
+            required-projects:
+              - openstack/kolla-ansible
+              - openstack/requirements
+        - kolla-ansible-ubuntu-binary:
+            required-projects:
+              - openstack/kolla-ansible
+              - openstack/requirements
+        - kolla-ansible-oraclelinux-source:
+            required-projects:
+              - openstack/kolla-ansible
+              - openstack/requirements
+        - kolla-ansible-oraclelinux-binary:
+            required-projects:
+              - openstack/kolla-ansible
+              - openstack/requirements
     gate:
       jobs:
         - kolla-build-centos-source
@@ -49,9 +73,9 @@
     name: kolla-base
     parent: base
     timeout: 5400
-    pre-run: tests/playbooks/pre
-    run: tests/playbooks/run
-    post-run: tests/playbooks/post
+    pre-run: tests/playbooks/pre.yml
+    run: tests/playbooks/run.yml
+    post-run: tests/playbooks/post.yml
     attempts: 1
     required-projects:
       - openstack/kolla-ansible
