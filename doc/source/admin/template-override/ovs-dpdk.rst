@@ -22,7 +22,7 @@ reference = v2.7.0
 
 [openvswitch-base-plugin-dpdk]
 type = git
-location = http://dpdk.org/git/dpdk
+location = http://dpdk.org/browse/dpdk
 reference = v17.02
 
 - To build the container execute the follow command::
