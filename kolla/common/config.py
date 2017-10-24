@@ -177,8 +177,7 @@ hostarch = os.uname()[4]
 _CLI_OPTS = [
     cfg.StrOpt('base', short='b', default='centos',
                choices=BASE_OS_DISTRO,
-               help='The distro type of the base image. Allowed values '
-                    'are ' + ', '.join(BASE_OS_DISTRO)),
+               help='The distro type of the base image '),
     cfg.StrOpt('base-tag', default='latest',
                help='The base distro image tag'),
     cfg.StrOpt('base-image',
