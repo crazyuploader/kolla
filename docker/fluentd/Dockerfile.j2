@@ -15,10 +15,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
     {% set fluentd_packages = [
         'fluentd',
-        'gcc-c++',
         'hostname',
-        'make',
-        'ruby-devel'
+        'rubygem-fluent-plugin-kubernetes_metadata_filter',
+        'rubygem-fluent-plugin-elasticsearch',
+        'rubygem-fluent-plugin-grok-parser',
+        'rubygem-fluent-plugin-rewrite-tag-filter',
+        'rubygem-fluent-plugin-secure-forward'
     ] %}
 
 {% elif base_distro in ['debian', 'ubuntu'] %}
@@ -36,13 +38,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% block fluentd_plugins_install %}
 
 {% if base_distro in  ['centos', 'oraclelinux', 'rhel'] %}
+COPY centos-opstools-candidate.repo /etc/yum.repos.d/centos-opstools-candidate.repo
 COPY rpm_fluentd_sudoers /etc/sudoers.d/kolla_fluentd_sudoers
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
 RUN ulimit -n 65536 \
-    && gem install --minimal-deps activesupport:4.2.9 public_suffix:2.0.5 fluent-plugin-parser fluent-plugin-kubernetes_metadata_filter fluent-plugin-elasticsearch fluent-plugin-grep fluent-plugin-grok-parser:0.3.1 fluent-plugin-rewrite-tag-filter fluent-plugin-secure-forward \
     && chmod -R 440 /etc/sudoers.d/kolla_fluentd_sudoers  \
-    && chmod 755 /usr/local/bin/kolla_extend_start \
     && mkdir -p /var/run/fluentd \
     && chown -R fluentd: /etc/fluentd /var/run/fluentd
 
