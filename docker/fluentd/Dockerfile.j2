@@ -15,10 +15,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
     {% set fluentd_packages = [
         'fluentd',
-        'gcc-c++',
         'hostname',
-        'make',
-        'ruby-devel'
+        'rubygem-fluent-plugin-kubernetes_metadata_filter',
+        'rubygem-fluent-plugin-elasticsearch',
+        'rubygem-fluent-plugin-grok-parser',
+        'rubygem-fluent-plugin-rewrite-tag-filter',
+        'rubygem-fluent-plugin-secure-forward'
     ] %}
 
 {% elif base_distro in ['debian', 'ubuntu'] %}
