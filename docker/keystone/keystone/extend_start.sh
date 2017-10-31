@@ -22,21 +22,34 @@ else
 fi
 
 # Create log dir for Keystone logs
-KEYSTONE_LOG_DIR="/var/log/kolla/keystone"
-if [[ ! -d "${KEYSTONE_LOG_DIR}" ]]; then
-    mkdir -p ${KEYSTONE_LOG_DIR}
+KEYSTONE_LOG_DIR=${KEYSTONE_LOG_DIR-"/var/log/kolla/keystone"}
+KEYSTONE_LOG_FILE=${KEYSTONE_LOG_DIR-"$KEYSTONE_LOG_DIR/keystone.log"}
+
+# Only create the log file and dir if the variables haven't been
+# overwritten to be empty.
+# NOTE: When passing the --log-file and --log-dir options to the db_sync
+# commands, we won't quote the variables to allow bash to pass a None, e.g.
+# it will end up as --log-dir=  and not --log-dir="". This is because
+# oslo.cfg fails if we pass an empty string, but not if we give it a null
+# value.
+if [[ -n "${KEYSTONE_LOG_DIR}" ]]; then
+    if [[ ! -d "${KEYSTONE_LOG_DIR}" ]]; then
+        mkdir -p "${KEYSTONE_LOG_DIR}"
+    fi
+    if [[ $(stat -c %U:%G "${KEYSTONE_LOG_DIR}") != "keystone:kolla" ]]; then
+        chown keystone:kolla "${KEYSTONE_LOG_DIR}"
+    fi
+    if [[ $(stat -c %a "${KEYSTONE_LOG_DIR}") != "755" ]]; then
+        chmod 755 "${KEYSTONE_LOG_DIR}"
+    fi
 fi
-if [[ $(stat -c %U:%G ${KEYSTONE_LOG_DIR}) != "keystone:kolla" ]]; then
-    chown keystone:kolla ${KEYSTONE_LOG_DIR}
-fi
-if [ ! -f "${KEYSTONE_LOG_DIR}/keystone.log" ]; then
-    touch ${KEYSTONE_LOG_DIR}/keystone.log
-fi
-if [[ $(stat -c %U:%G ${KEYSTONE_LOG_DIR}/keystone.log) != "keystone:keystone" ]]; then
-    chown keystone:keystone ${KEYSTONE_LOG_DIR}/keystone.log
-fi
-if [[ $(stat -c %a ${KEYSTONE_LOG_DIR}) != "755" ]]; then
-    chmod 755 ${KEYSTONE_LOG_DIR}
+if [[ -n "${KEYSTONE_LOG_FILE}" ]]; then
+    if [ ! -f "${KEYSTONE_LOG_FILE}" ]; then
+        touch "${KEYSTONE_LOG_FILE}"
+    fi
+    if [[ $(stat -c %U:%G "${KEYSTONE_LOG_FILE}") != "keystone:keystone" ]]; then
+        chown keystone:keystone "${KEYSTONE_LOG_FILE}"
+    fi
 fi
 
 # Upgrade and exit if KOLLA_UPGRADE variable is set. This catches all cases
@@ -45,8 +58,12 @@ if [[ "${!KOLLA_UPGRADE[@]}" ]]; then
     # TODO(duonghq): check doctor result here
     # TODO: find reason why doctor failed in gate
     # sudo -H -u keystone keystone-manage doctor
-    sudo -H -u keystone keystone-manage db_sync --expand
-    sudo -H -u keystone keystone-manage db_sync --migrate
+    sudo -H -u keystone keystone-manage \
+        --log-dir=${KEYSTONE_LOG_DIR} --log-file=${KEYSTONE_LOG_FILE} \
+        db_sync --expand
+    sudo -H -u keystone keystone-manage \
+        --log-dir=${KEYSTONE_LOG_DIR} --log-file=${KEYSTONE_LOG_FILE} \
+        db_sync --migrate
     exit 0
 fi
 
@@ -54,14 +71,17 @@ fi
 # This catches all cases of the KOLLA_FINISH_UPGRADE variable being set,
 # including empty.
 if [[ "${!KOLLA_FINISH_UPGRADE[@]}" ]]; then
-    sudo -H -u keystone keystone-manage db_sync --contract
+    sudo -H -u keystone keystone-manage \
+        --log-dir=${KEYSTONE_LOG_DIR} --log-file=${KEYSTONE_LOG_FILE} \
+        db_sync --contract
     exit 0
 fi
 
 # Bootstrap and exit if KOLLA_BOOTSTRAP variable is set. This catches all cases
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
-    sudo -H -u keystone keystone-manage db_sync
+    sudo -H -u keystone keystone-manage \
+        --log-dir=${KEYSTONE_LOG_DIR} --log-file=${KEYSTONE_LOG_FILE} db_sync
     exit 0
 fi
 
