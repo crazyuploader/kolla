@@ -69,6 +69,7 @@
     name: kolla-build-centos-binary
     parent: kolla-base
     nodeset: kolla-centos
+    voting: false
     vars:
       action: build
       base_distro: centos
@@ -87,6 +88,7 @@
     name: kolla-build-ubuntu-binary
     parent: kolla-base
     nodeset: kolla-ubuntu
+    voting: false
     vars:
       action: build
       base_distro: ubuntu
@@ -102,9 +104,20 @@
       install_type: source
 
 - job:
+    name: kolla-publish-ubuntu-source
+    parent: kolla-build-ubuntu-source
+    timeout: 10800
+    post-run: tests/playbooks/publish.yml
+    vars:
+      publisher: true
+    secrets:
+      - kolla_dockerhub_creds
+
+- job:
     name: kolla-build-oraclelinux-binary
     parent: kolla-base
     nodeset: kolla-centos
+    voting: false
     vars:
       action: build
       base_distro: oraclelinux
