@@ -331,20 +331,20 @@ References
 ==========
 
 - [1] https://github.com/kubernetes/kubernetes/releases/tag/v1.2.0
-- [2] http://kubernetes.io/docs/user-guide/node-selection/
-- [3] http://kubernetes.io/v1.0/docs/user-guide/managing-deployments.html
+- [2] https://kubernetes.io/docs/user-guide/node-selection/
+- [3] https://kubernetes.io/v1.0/docs/user-guide/managing-deployments.html
 - [4] https://cloud.google.com/container-engine/docs/replicationcontrollers/
 - [5] https://github.com/kubernetes/kubernetes/blob/master/docs/design/configmap.md
 - [6] https://github.com/kubernetes/kubernetes/issues/24957
-- [7] http://kubernetes.io/docs/user-guide/jobs/
-- [8] http://kubernetes.io/docs/user-guide/replication-controller/
-- [9] http://kubernetes.io/docs/user-guide/replicasets/
-- [10] http://kubernetes.io/docs/admin/high-availability/#master-elected-components
-- [11] http://kubernetes.io/docs/user-guide/volumes/#rbd
+- [7] https://kubernetes.io/docs/user-guide/jobs/
+- [8] https://kubernetes.io/docs/user-guide/replication-controller/
+- [9] https://kubernetes.io/docs/user-guide/replicasets/
+- [10] https://kubernetes.io/docs/admin/high-availability/#master-elected-components
+- [11] https://kubernetes.io/docs/user-guide/volumes/#rbd
 - [12] http://docs.ceph.com/docs/master/cephfs/eviction/
 - [13] https://github.com/kubernetes/kubernetes/issues/20262
-- [14] http://kubernetes.io/docs/user-guide/volumes/
-- [15] http://kubernetes.io/docs/user-guide/node-selection/
+- [14] https://kubernetes.io/docs/user-guide/volumes/
+- [15] https://kubernetes.io/docs/user-guide/node-selection/
 - [16] https://github.com/kubernetes/kubernetes/blob/master/docs/proposals/pod-security-context.md
 - [17] http://blog.kubernetes.io/2015/06/the-distributed-system-toolkit-patterns.html
 - [18] https://review.openstack.org/#/admin/groups/460,members
