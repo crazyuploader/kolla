@@ -2,7 +2,7 @@
    This work is licensed under a Creative Commons Attribution 3.0 Unported
  License.
 
- http://creativecommons.org/licenses/by/3.0/legalcode
+ https://creativecommons.org/licenses/by/3.0/legalcode
 
 ======================
 High-Availability
@@ -54,7 +54,7 @@ not to. It appears that [Nova][] has recently fixed the issue and
 [Neutron][] is making progress
 
 [documented]: https://github.com/openstack/nova/blob/da59d3228125d7e7427c0ba70180db17c597e8fb/nova/openstack/common/db/sqlalchemy/session.py#L180-196
-[Nova]: http://specs.openstack.org/openstack/nova-specs/specs/kilo/approved/lock-free-quota-management.html
+[Nova]: https://specs.openstack.org/openstack/nova-specs/specs/kilo/approved/lock-free-quota-management.html
 [Neutron]: https://bugs.launchpad.net/neutron/+bug/1364358 https://bugs.launchpad.net/neutron/+bug/1331564
 
 Testing should be performed as part of the Galera implementation to verify
@@ -283,4 +283,4 @@ fashion.
 References
 ==========
 
-* [VRRP] http://en.wikipedia.org/wiki/Virtual_Router_Redundancy_Protocol
+* [VRRP] https://en.wikipedia.org/wiki/Virtual_Router_Redundancy_Protocol
