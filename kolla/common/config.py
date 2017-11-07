@@ -116,6 +116,7 @@ _PROFILE_OPTS = [
                     'murano',
                     'novajoin',
                     'octavia',
+                    'onos',
                     'panko',
                     'rally',
                     'redis',
@@ -946,6 +947,10 @@ USERS = {
     'fluentd-user': {
         'uid': 42474,
         'gid': 42474,
+    },
+    'onos-user': {
+        'uid': 42475,
+        'gid': 42475,
     }
 }
 

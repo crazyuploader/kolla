@@ -1,0 +1,45 @@
+FROM {{ namespace }}/{{ image_prefix }}onos-base:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block onos_cord_header %}{% endblock %}
+
+COPY apps/ /build
+
+# The ENV settings for ONOS, KARAF_VERSION, KARAF_ROOT, KARAF_M2, and APPS_ROOT
+# must be replicated below to the final image as they are shared between stages
+ENV ONOS=/root/onos
+ENV APPS_ROOT=${ONOS}/apps
+ENV KARAF_VERSION=3.0.8
+ENV KARAF_ROOT=${ONOS}/apache-karaf-${KARAF_VERSION}
+ENV KARAF_M2=${KARAF_ROOT}/system
+ENV APP_INSTALL_ROOT=/expand
+
+ENV AAA_VERSION=1.4.0-SNAPSHOT \
+    CONFIG_VERSION=1.4.0-SNAPSHOT \
+    IGMP_VERSION=1.4.0-SNAPSHOT \
+    IGMP_PROXY_VERSION=1.2.0-SNAPSHOT \
+    MCAST_VERSION=1.4.0-SNAPSHOT \
+    OLT_VERSION=1.4.0-SNAPSHOT \
+    SADIS_VERSION=1.2.0-SNAPSHOT \
+    VTN_VERSION=1.4.0-SNAPSHOT \
+    L2_DHCP_RELAY_VERSION=1.2.0-SNAPSHOT
+
+ENV APPS="aaa-${AAA_VERSION} \
+    cord-config-${CONFIG_VERSION} \
+    igmp-${IGMP_VERSION} \
+    mcast-${MCAST_VERSION} \
+    olt-app-${OLT_VERSION} \
+    sadis-app-${SADIS_VERSION} \
+    vtn-${VTN_VERSION} \
+    aaa-${AAA_VERSION} \
+    onos-app-igmpproxy-${IGMP_PROXY_VERSION} \
+    dhcpl2relay-${L2_DHCP_RELAY_VERSION}"
+
+COPY config/app-install.sh .
+RUN chmod 755 ./app-install.sh
+RUN ./app-install.sh
+COPY extend_start.sh /usr/local/bin/kolla_onos_extend_start
+RUN chmod 755 /usr/local/bin/kolla_onos_extend_start
+
+{% block onos_cord_footer %}{% endblock %}
+{% block footer %}{% endblock %}
