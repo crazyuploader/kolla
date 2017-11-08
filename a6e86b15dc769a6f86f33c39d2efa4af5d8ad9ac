@@ -22,6 +22,30 @@
       "revId": "a6e86b15dc769a6f86f33c39d2efa4af5d8ad9ac",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4b6375_a419627b",
+        "filename": "docker/rsyslog/rsyslog-sidecar/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 10873
+      },
+      "writtenOn": "2017-11-08T08:33:43Z",
+      "side": 1,
+      "message": "Right, so this configuration is quite static and should never really change. It\u0027s for the case where someone might decide to run rsyslog as a sidecar image, meaning, that it goes along another container, in say, a pod. And all it does is that it reads from a specific socket and outputs the log messages to stdout. I don\u0027t think this is too specific and might be useful for other folks, which is why I added it here.\n\nThe \"rsyslog\" image has no configuration, as folks will need to configure that, and that\u0027s where deployment tools kick in :). But keeping a static configuration outside the image might be overkill.",
+      "parentUuid": "3f4b6375_9ebd94b2",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "a6e86b15dc769a6f86f33c39d2efa4af5d8ad9ac",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
