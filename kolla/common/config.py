@@ -207,6 +207,8 @@ _CLI_OPTS = [
                help='The Docker namespace name'),
     cfg.BoolOpt('cache', default=True,
                 help='Use the Docker cache when building'),
+    cfg.BoolOpt('squash', default=False,
+                help='Squash images'),
     cfg.MultiOpt('profile', types.String(), short='p',
                  help=('Build a pre-defined set of images, see [profiles]'
                        ' section in config. The default profiles are:'

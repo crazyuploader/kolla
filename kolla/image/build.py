@@ -569,6 +569,7 @@ class BuildTask(DockerTask):
                                           rm=True,
                                           pull=pull,
                                           forcerm=self.forcerm,
+                                          squash=self.conf.squash,
                                           buildargs=buildargs):
                 stream = json.loads(response.decode('utf-8'))
                 if 'stream' in stream:

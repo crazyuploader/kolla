@@ -77,7 +77,7 @@ class TasksTest(base.TestCase):
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name,
             nocache=False, rm=True, pull=True, forcerm=True,
-            buildargs=None)
+            squash=False, buildargs=None)
 
         self.assertTrue(builder.success)
 
@@ -97,7 +97,7 @@ class TasksTest(base.TestCase):
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name,
             nocache=False, rm=True, pull=True, forcerm=True,
-            buildargs=build_args)
+            squash=False, buildargs=build_args)
 
         self.assertTrue(builder.success)
 
@@ -116,7 +116,7 @@ class TasksTest(base.TestCase):
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name,
             nocache=False, rm=True, pull=True, forcerm=True,
-            buildargs=build_args)
+            squash=False, buildargs=build_args)
 
         self.assertTrue(builder.success)
 
@@ -137,7 +137,7 @@ class TasksTest(base.TestCase):
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name,
             nocache=False, rm=True, pull=True, forcerm=True,
-            buildargs=build_args)
+            squash=False, buildargs=build_args)
 
         self.assertTrue(builder.success)
 
