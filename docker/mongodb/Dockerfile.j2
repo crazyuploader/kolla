@@ -18,7 +18,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     ] %}
 {% endif %}
 
-{{ macros.install_packages(mongodb_packages | customizable("packages")) }}
+{% if base_distro in ['debian'] %}
+    {# NOTE(hrw) Ubuntu does not need that #}
+    {{ macros.debian_mongodb_existing_user_fix() }}
+{% else %}
+    {{ macros.install_packages(mongodb_packages | customizable("packages")) }}
+{% endif %}
+
 
 COPY mongodb_sudoers /etc/sudoers.d/kolla_mongodb_sudoers
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
