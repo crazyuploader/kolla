@@ -57,6 +57,16 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 {% endmacro %}
 
+{% macro debian_mongodb_existing_user_fix() %}
+{# NOTE(hrw): The postinst script breaks if the user 'mongodb' already exists #}
+{# NOTE(hrw): Version in Debian 'testing' checks does user exists #}
+RUN apt-get update \
+    && apt-get -y install --no-install-recommends mongodb-server \
+    || sed -i '/adduser --system/,+2 d' /var/lib/dpkg/info/mongodb-server.postinst \
+    && dpkg --configure -a \
+    && apt-get clean
+{% endmacro %}
+
 {% macro debian_opendaylight_existing_user_fix() %}
 {# NOTE(egonzalez): The postinst script breaks if the user 'odl' already exists #}
 RUN apt-get update \
