@@ -2,41 +2,12 @@
     name: openstack/kolla
     check:
       jobs:
-        - kolla-build-centos-binary
-        - kolla-build-centos-source
-        - kolla-build-ubuntu-binary
-        - kolla-build-ubuntu-source
-        - kolla-build-oraclelinux-binary
-        - kolla-build-oraclelinux-source
-        - kolla-ansible-centos-source:
-            required-projects:
-              - openstack/kolla-ansible
-              - openstack/requirements
-        - kolla-ansible-centos-binary:
-            required-projects:
-              - openstack/kolla-ansible
-              - openstack/requirements
-        - kolla-ansible-ubuntu-source:
-            required-projects:
-              - openstack/kolla-ansible
-              - openstack/requirements
-        - kolla-ansible-ubuntu-binary:
-            required-projects:
-              - openstack/kolla-ansible
-              - openstack/requirements
-        - kolla-ansible-oraclelinux-source:
-            required-projects:
-              - openstack/kolla-ansible
-              - openstack/requirements
-        - kolla-ansible-oraclelinux-binary:
-            required-projects:
-              - openstack/kolla-ansible
-              - openstack/requirements
+        - kolla-publish-centos-source
     gate:
       jobs:
-        - kolla-build-centos-source
-        - kolla-build-ubuntu-source
-        - kolla-build-oraclelinux-source
+        - kolla-publish-centos-source
+        - kolla-publish-ubuntu-source
+        - kolla-publish-oraclelinux-source
     periodic:
       jobs:
         - kolla-publish-ubuntu-source
@@ -126,6 +97,8 @@
       publisher: true
     secrets:
       - kolla_dockerhub_creds
+      - secret: site_tarballs
+        name: fileserver
 
 - job:
     name: kolla-build-ubuntu-binary

@@ -1,8 +1,46 @@
 ---
-- hosts: all
+- hosts: primary
   tasks:
     - name: Login to Dockerhub
       command: "docker login -u {{ kolla_dockerhub_creds.user }} -p {{ kolla_dockerhub_creds.password }}"
       no_log: true
 
     - shell: "for img in $(docker images  --format '{% raw %}{{ .Repository }}:{{ .Tag }}{% endraw %}' | grep kolla ); do docker push $img; done"
+
+- hosts: primary
+  vars:
+    filename: "{{ distro }}-{{ install_type }}-registry-{{ zuul.branch | dirname }}.tar.gz"
+  tasks:
+    - name: stop registry container
+      command: docker stop registry
+      become: true
+
+    - name: compress the registrys
+      command: "tar -zcf {{ filename }} -C /opt/kolla_registry ."
+      become: true
+
+    - name: start registry container
+      command: docker start registry
+      become: true
+
+    - name: Ensure artifacts directory exists
+      file:
+        path: "{{ zuul.executor.work_root }}/artifacts"
+        state: directory
+      delegate_to: localhost
+
+    - name: collect artifacts
+      synchronize:
+        dest: "{{ zuul.executor.work_root }}/artifacts"
+        mode: pull
+        src: "{{ filename }}"
+
+# copied from project-config/playbooks/publish/openstack-artifacts.yaml
+- hosts: localhost
+  roles:
+    - add-fileserver
+
+- hosts: "{{ fileserver.fqdn }}"
+  gather_facts: False
+  roles:
+    - publish-artifacts-to-fileserver
