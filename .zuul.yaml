@@ -34,14 +34,68 @@
               - openstack/requirements
     gate:
       jobs:
-        - kolla-build-centos-source
-        - kolla-build-ubuntu-source
-        - kolla-build-oraclelinux-source
+        - kolla-build-centos-source:
+            vars:
+              publisher: true
+            secrets:
+              - kolla_dockerhub_creds
+        - kolla-build-centos-binary:
+            vars:
+              publisher: true
+            secrets:
+              - kolla_dockerhub_creds
+        - kolla-build-ubuntu-source:
+            vars:
+              publisher: true
+            secrets:
+              - kolla_dockerhub_creds
+        - kolla-build-ubuntu-binary:
+            vars:
+              publisher: true
+            secrets:
+              - kolla_dockerhub_creds
+        - kolla-build-oraclelinux-source:
+            vars:
+              publisher: true
+            secrets:
+              - kolla_dockerhub_creds
+        - kolla-build-oraclelinux-binary:
+            vars:
+              publisher: true
+            secrets:
+              - kolla_dockerhub_creds
     periodic:
       jobs:
-        - kolla-publish-ubuntu-source
-        - kolla-publish-centos-source
-        - kolla-publish-oraclelinux-source
+        - kolla-build-centos-source:
+            vars:
+              publisher: true
+            secrets:
+              - kolla_dockerhub_creds
+        - kolla-build-centos-binary:
+            vars:
+              publisher: true
+            secrets:
+              - kolla_dockerhub_creds
+        - kolla-build-ubuntu-source:
+            vars:
+              publisher: true
+            secrets:
+              - kolla_dockerhub_creds
+        - kolla-build-ubuntu-binary:
+            vars:
+              publisher: true
+            secrets:
+              - kolla_dockerhub_creds
+        - kolla-build-oraclelinux-source:
+            vars:
+              publisher: true
+            secrets:
+              - kolla_dockerhub_creds
+        - kolla-build-oraclelinux-binary:
+            vars:
+              publisher: true
+            secrets:
+              - kolla_dockerhub_creds
 
 - secret:
     name: kolla_dockerhub_creds
@@ -87,7 +141,9 @@
     timeout: 5400
     pre-run: tests/playbooks/pre.yml
     run: tests/playbooks/run.yml
-    post-run: tests/playbooks/post.yml
+    post-run:
+      - tests/playbooks/post.yml
+      - tests/playbooks/publish.yml
     attempts: 1
     required-projects:
       - openstack/kolla-ansible
@@ -108,6 +164,7 @@
       base_distro: centos
       install_type: binary
 
+
 - job:
     name: kolla-build-centos-source
     parent: kolla-base
@@ -116,16 +173,6 @@
       action: build
       base_distro: centos
       install_type: source
-
-- job:
-    name: kolla-publish-centos-source
-    parent: kolla-build-centos-source
-    timeout: 10800
-    post-run: tests/playbooks/publish.yml
-    vars:
-      publisher: true
-    secrets:
-      - kolla_dockerhub_creds
 
 - job:
     name: kolla-build-ubuntu-binary
@@ -147,16 +194,6 @@
       install_type: source
 
 - job:
-    name: kolla-publish-ubuntu-source
-    parent: kolla-build-ubuntu-source
-    timeout: 10800
-    post-run: tests/playbooks/publish.yml
-    vars:
-      publisher: true
-    secrets:
-      - kolla_dockerhub_creds
-
-- job:
     name: kolla-build-oraclelinux-binary
     parent: kolla-base
     nodeset: kolla-centos
@@ -174,13 +211,3 @@
       action: build
       base_distro: oraclelinux
       install_type: source
-
-- job:
-    name: kolla-publish-oraclelinux-source
-    parent: kolla-build-oraclelinux-source
-    timeout: 10800
-    post-run: tests/playbooks/publish.yml
-    vars:
-      publisher: true
-    secrets:
-      - kolla_dockerhub_creds
