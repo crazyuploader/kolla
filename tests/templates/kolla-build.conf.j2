@@ -1,5 +1,6 @@
 [DEFAULT]
 debug = true
+build_args = http_proxy:http://{{ nodepool.private_ipv4 }}:3128,https_proxy:http://{{ nodepool.private_ipv4 }}:3128
 {% if publisher %}
 namespace = kolla
 tag = {{ zuul.branch | basename }}
