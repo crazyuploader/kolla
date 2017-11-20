@@ -1,0 +1,15 @@
+---
+- name: Installing squid package
+  package: name=squid
+  notify:
+    - restart squid service
+
+- name: Copying squid.configuration file
+  template:
+    src: squid.conf.j2
+    dest: /etc/squid/squid.conf
+  notify:
+    - restart squid service
+
+- name: Enable squid service
+  service: name=squid state=started enabled=yes
