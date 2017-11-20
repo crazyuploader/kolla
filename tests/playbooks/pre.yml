@@ -1,6 +1,8 @@
 - hosts: all
   become: true
-
+  roles:
+    - squid
+    - collectd
   tasks:
     - name: Install dbus for debian system
       apt: name=dbus
@@ -11,3 +13,23 @@
         name: ansible
       when:
         - inventory_hostname == "primary"
+
+    - name: Ensure /etc/systemd/system/docker.service.d folder
+      file:
+        path: /etc/systemd/system/docker.service.d
+        state: directory
+      become: true
+
+    - name: Configure proxy for docker
+      copy:
+        content: |
+          [Service]
+          Environment="HTTP_PROXY=http://{{ nodepool.private_ipv4 }}:3128"
+          Environment="HTTPS_PROXY=http://{{ nodepool.private_ipv4 }}:3128"
+          Environment="NO_PROXY=localhost,127.0.0.1"
+        dest: /etc/systemd/system/docker.service.d/proxy.conf
+      become: true
+          
+
+
+
