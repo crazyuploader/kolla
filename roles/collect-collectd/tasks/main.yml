@@ -1,0 +1,20 @@
+---
+- name: stop collectd service
+  service:
+    name: collectd
+    state: stopped
+  become: true
+
+- name: copy collectd rrd files
+  synchronize:
+    src: "/var/lib/collectd/rrd"
+    dest: "{{ zuul.executor.log_root }}"
+    mode: pull
+    copy_links: true
+    verify_host: true
+
+- name: start collectd service
+  service:
+    name: collectd
+    state: started
+  become: true
