@@ -1,6 +1,8 @@
 - hosts: all
   become: true
-
+  roles:
+    - squid
+    - collectd
   tasks:
     - name: Install dbus for debian system
       apt: name=dbus
@@ -11,3 +13,13 @@
         name: ansible
       when:
         - inventory_hostname == "primary"
+
+    - command: "{{ item }}"
+      become: true
+      with_items:
+        - netstat -nltp
+        - iptables -S
+        - ip r
+      register: netstat
+
+    - debug: var=netstat

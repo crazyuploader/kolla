@@ -1,0 +1,8 @@
+---
+- name: copy collectd rrd files
+  synchronize:
+    src: "/var/lib/collectd/rrd"
+    dest: "{{ zuul.executor.log_root }}"
+    mode: pull
+    copy_links: true
+    verify_host: true
