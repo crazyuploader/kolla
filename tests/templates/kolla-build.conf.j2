@@ -1,5 +1,6 @@
 [DEFAULT]
 debug = true
+build_args = http_proxy:http://{{ zuul.primary.nodepool.private_ipv4 }}:3128,https_proxy:http://{{ zuul.primary.nodepool.private_ipv4 }}:3128
 {% if publisher %}
 profile = default
 profile = infra
