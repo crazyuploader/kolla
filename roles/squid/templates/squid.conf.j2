@@ -1,0 +1,17 @@
+http_port 0.0.0.0:3128
+
+cache_dir diskd /var/spool/squid 16384 32 512
+
+cache_mem 1024 MB
+
+maximum_object_size 64 MB
+
+cache allow all
+
+http_access allow all
+
+refresh_pattern ^ftp:  1440 20% 10080
+refresh_pattern ^gopher: 1440 0% 1440
+refresh_pattern -i (/cgi-bin/|\?) 0 0% 0
+refresh_pattern -i  \.(tar|gz|bz2|rpm|deb|cab|exe|ms[iuf]|dat|zip|whl|jpg)$ 1440 80% 10080
+refresh_pattern . 0 0% 0
