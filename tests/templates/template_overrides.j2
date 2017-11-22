@@ -27,7 +27,10 @@ RUN sed -i -e "/^mirrorlist/d" \
     && sed -i -e "s|^baseurl=http://mirror.centos.org|baseurl=http://{{ nodepool_mirror_host }}|" \
         /etc/yum.repos.d/CentOS-Ceph-Jewel.repo \
     && sed -i -e "s|^baseurl=https://trunk.rdoproject.org|baseurl=http://{{ nodepool_rdo_proxy }}|" \
-        /etc/yum.repos.d/delorean.repo
+        /etc/yum.repos.d/delorean.repo \
+    && sed -i -e "s|^baseurl=https://trunk.rdoproject.org|baseurl=http://{{ nodepool_rdo_proxy }}|" \
+        -e "s|^baseurl=http://mirror.centos.org|baseurl=http://{{ nodepool_mirror_host }}|" \
+        /etc/yum.repos.d/delorean-deps.repo
 
 {% raw %}
 {% elif base_distro == "oraclelinux" %}
@@ -39,7 +42,10 @@ RUN sed -i -e "/^mirrorlist/d" \
     && sed -i -e "s|^baseurl=http://mirror.centos.org|baseurl=http://{{ nodepool_mirror_host }}|" \
         /etc/yum.repos.d/CentOS-Ceph-Jewel.repo \
     && sed -i -e "s|^baseurl=https://trunk.rdoproject.org|baseurl=http://{{ nodepool_rdo_proxy }}|" \
-        /etc/yum.repos.d/delorean.repo
+        /etc/yum.repos.d/delorean.repo \
+    && sed -i -e "s|^baseurl=https://trunk.rdoproject.org|baseurl=http://{{ nodepool_rdo_proxy }}|" \
+        -e "s|^baseurl=http://mirror.centos.org|baseurl=http://{{ nodepool_mirror_host }}|" \
+        /etc/yum.repos.d/delorean-deps.repo
 
 {% raw %}
 {% elif base_distro == "ubuntu" %}
