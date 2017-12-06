@@ -11,3 +11,8 @@
         name: ansible
       when:
         - inventory_hostname == "primary"
+    - name: Install docker-squash
+      pip:
+        name: docker-squash
+      when:
+        - inventory_hostname == "primary"

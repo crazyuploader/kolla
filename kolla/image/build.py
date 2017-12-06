@@ -23,6 +23,7 @@ import os
 import re
 import requests
 import shutil
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -92,119 +93,6 @@ STATUS_SKIPPED = 'skipped'
 # All error status constants.
 STATUS_ERRORS = (STATUS_CONNECTION_ERROR, STATUS_PUSH_ERROR,
                  STATUS_ERROR, STATUS_PARENT_ERROR)
-
-
-SKIPPED_IMAGES = {
-    'centos+binary': [
-        "almanach-base",
-        "bifrost-base",
-        "blazar-base",
-        "dragonflow-base",
-        "freezer-base",
-        "kafka",
-        "karbor-base",
-        "kuryr-base",
-        "monasca-base",
-        "neutron-bgp-dragent",
-        "nova-mksproxy",
-        "ovsdpdk",
-        "searchlight-base",
-        "senlin-base",
-        "solum-base",
-        "vmtp",
-        "zun-base",
-    ],
-    'centos+source': [
-        "kafka",
-        "ovsdpdk",
-    ],
-    'ubuntu+binary': [
-        "almanach-base",
-        "bifrost-base",
-        "blazar-base",
-        "cloudkitty-base",
-        "congress-base",
-        "dragonflow-base",
-        "ec2-api",
-        "freezer-base",
-        "heat-all",
-        "karbor-base",
-        "kuryr-base",
-        "mistral-event-engine",
-        "monasca-base",
-        "nova-mksproxy",
-        "novajoin-base",
-        "octavia-base",
-        "searchlight-base",
-        "senlin-base",
-        "solum-base",
-        "tacker-base",
-        "tripleo-ui",
-        "vitrage-base",
-        "vmtp",
-        "zaqar",
-        "zun-base",
-    ],
-    'ubuntu+source': [
-        "tripleo-ui"
-    ],
-    'debian+binary': [
-        "almanach-base",
-        "bifrost-base",
-        "blazar-base",
-        "cloudkitty-base",
-        "congress-base",
-        "dragonflow-base",
-        "ec2-api",
-        "freezer-base",
-        "heat-all",
-        "karbor-base",
-        "kuryr-base",
-        "mistral-event-engine",
-        "monasca-base",
-        "nova-mksproxy",
-        "novajoin-base",
-        "octavia-base",
-        "searchlight-base",
-        "senlin-base",
-        "sensu-base",
-        "solum-base",
-        "tacker-base",
-        "tripleo-ui",
-        "vitrage-base",
-        "vmtp",
-        "zaqar",
-        "zun-base"
-    ],
-    'debian+source': [
-        "sensu-base",
-        "tripleo-ui"
-    ],
-    'oraclelinux+binary': [
-        "almanach-base",
-        "bifrost-base",
-        "blazar-base",
-        "dragonflow-base",
-        "freezer-base",
-        "kafka",
-        "karbor-base",
-        "kuryr-base",
-        "monasca-base",
-        "nova-mksproxy",
-        "neutron-bgp-dragent",
-        "ovsdpdk",
-        "searchlight-base",
-        "senlin-base",
-        "solum-base",
-        "vmtp",
-        "zun-base"
-    ],
-    'oraclelinux+source': [
-        "bifrost-base",
-        "kafka",
-        "ovsdpdk"
-    ]
-}
 
 
 class ArchivingError(Exception):
@@ -586,6 +474,10 @@ class BuildTask(DockerTask):
                         if line:
                             self.logger.error('%s', line)
                     return
+            # if success, call squash
+            if image.status != STATUS_ERROR:
+                # TODO(jeffrey4l): make this optional
+                self.squash()
         except docker.errors.DockerException:
             image.status = STATUS_ERROR
             self.logger.exception('Unknown docker error when building')
@@ -595,6 +487,19 @@ class BuildTask(DockerTask):
         else:
             image.status = STATUS_BUILT
             self.logger.info('Built')
+
+    def squash(self):
+        _tag = self.image.canonical_name
+
+        def get_parent_last_layer():
+            history = self.dc.history(self.image.parent_name)
+            return history[0]['Id']
+
+        parent_last_layer = get_parent_last_layer()
+        LOG.info('Parent layer is: %s' % parent_last_layer)
+        subprocess.call(['docker-squash',
+                         '-f', parent_last_layer,
+                         _tag, '-t', _tag])
 
 
 class WorkerThread(threading.Thread):
@@ -879,7 +784,7 @@ class KollaWorker(object):
                 env.filters.update(self._get_filters())
                 env.globals.update(self._get_methods())
                 template = env.get_template(template_name)
-            content = template.render(values, env=os.environ)
+            content = template.render(values)
             content_path = os.path.join(path, 'Dockerfile')
             with open(content_path, 'w') as f:
                 LOG.debug("Rendered %s into:", tpl_path)
@@ -959,12 +864,6 @@ class KollaWorker(object):
         else:
             for image in self.images:
                 image.status = STATUS_MATCHED
-
-        skipped_images = SKIPPED_IMAGES.get('%s+%s' % (self.base,
-                                                       self.install_type))
-        for image in self.images:
-            if image.name in skipped_images:
-                image.status = STATUS_UNMATCHED
 
     def summary(self):
         """Walk the dictionary of images statuses and print results."""
@@ -1202,7 +1101,7 @@ class KollaWorker(object):
         queue = six.moves.queue.Queue()
 
         for image in self.images:
-            if image.status in (STATUS_UNMATCHED, STATUS_SKIPPED):
+            if image.status == STATUS_UNMATCHED:
                 # Don't bother queuing up build tasks for things that
                 # were not matched in the first place... (not worth the
                 # effort to run them, if they won't be used anyway).
@@ -1217,8 +1116,8 @@ class KollaWorker(object):
 def run_build():
     """Build container images.
 
-    :return: A 4-tuple containing bad, good, unmatched and skipped container
-    image status dicts, or None if no images were built.
+    :return: A 3-tuple containing bad, good, and unmatched container image
+    status dicts, or None if no images were built.
     """
     conf = cfg.ConfigOpts()
     common_config.parse(conf, sys.argv[1:], prog='kolla-build')
