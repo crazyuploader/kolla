@@ -47,6 +47,15 @@
           # docker related information
           (docker info && docker images && docker ps -a) > logs/docker-info.txt
 
+          echo "Registry Size" >> logs/docker-info.txt
+
+          for i in $(docker images | awk '/kolla/{print $1":"$2}'); do
+            echo $i >> logs/docker-info.txt
+            docker history $i >> logs/docker-info.txt
+            docker push $i
+          done
+          du -sh /opt/kolla_registry >> logs/docker-info.txt
+
           sudo cp -r /etc/kolla logs/kolla_configs
 
           # fix the permissions for logs folder
