@@ -39,36 +39,12 @@
         - kolla-build-oraclelinux-source
     periodic:
       jobs:
-        - kolla-build-centos-source:
-            vars:
-              publisher: true
-            secrets:
-              - kolla_dockerhub_creds
-        - kolla-build-centos-binary:
-            vars:
-              publisher: true
-            secrets:
-              - kolla_dockerhub_creds
-        - kolla-build-ubuntu-source:
-            vars:
-              publisher: true
-            secrets:
-              - kolla_dockerhub_creds
-        - kolla-build-ubuntu-binary:
-            vars:
-              publisher: true
-            secrets:
-              - kolla_dockerhub_creds
-        - kolla-build-oraclelinux-source:
-            vars:
-              publisher: true
-            secrets:
-              - kolla_dockerhub_creds
-        - kolla-build-oraclelinux-binary:
-            vars:
-              publisher: true
-            secrets:
-              - kolla_dockerhub_creds
+        - kolla-publish-centos-source
+        - kolla-publish-centos-binary
+        - kolla-publish-ubuntu-source
+        - kolla-publish-ubuntu-binary
+        - kolla-publish-oraclelinux-source
+        - kolla-publish-oraclelinux-binary
 
 - secret:
     name: kolla_dockerhub_creds
@@ -128,6 +104,12 @@
       publisher: false
 
 - job:
+    name: kolla-publish
+    parent: kolla-base
+    vars:
+      publisher: true
+
+- job:
     name: kolla-build-centos-binary
     parent: kolla-base
     nodeset: kolla-centos
@@ -138,6 +120,18 @@
       install_type: binary
 
 - job:
+    name: kolla-publish-centos-binary
+    parent: kolla-publish
+    nodeset: kolla-centos
+    voting: false
+    vars:
+      action: build
+      base_distro: centos
+      install_type: binary
+    secrets:
+      - kolla_dockerhub_creds
+
+- job:
     name: kolla-build-centos-source
     parent: kolla-base
     nodeset: kolla-centos
@@ -145,6 +139,17 @@
       action: build
       base_distro: centos
       install_type: source
+
+- job:
+    name: kolla-publish-centos-source
+    parent: kolla-publish
+    nodeset: kolla-centos
+    vars:
+      action: build
+      base_distro: centos
+      install_type: source
+    secrets:
+      - kolla_dockerhub_creds
 
 - job:
     name: kolla-build-ubuntu-binary
@@ -157,6 +162,18 @@
       install_type: binary
 
 - job:
+    name: kolla-publish-ubuntu-binary
+    parent: kolla-publish
+    nodeset: kolla-ubuntu
+    voting: false
+    vars:
+      action: build
+      base_distro: ubuntu
+      install_type: binary
+    secrets:
+      - kolla_dockerhub_creds
+
+- job:
     name: kolla-build-ubuntu-source
     parent: kolla-base
     nodeset: kolla-ubuntu
@@ -164,6 +181,17 @@
       action: build
       base_distro: ubuntu
       install_type: source
+
+- job:
+    name: kolla-publish-ubuntu-source
+    parent: kolla-publish
+    nodeset: kolla-ubuntu
+    vars:
+      action: build
+      base_distro: ubuntu
+      install_type: source
+    secrets:
+      - kolla_dockerhub_creds
 
 - job:
     name: kolla-build-oraclelinux-binary
@@ -176,6 +204,18 @@
       install_type: binary
 
 - job:
+    name: kolla-publish-oraclelinux-binary
+    parent: kolla-publish
+    nodeset: kolla-centos
+    voting: false
+    vars:
+      action: build
+      base_distro: oraclelinux
+      install_type: binary
+    secrets:
+      - kolla_dockerhub_creds
+
+- job:
     name: kolla-build-oraclelinux-source
     parent: kolla-base
     nodeset: kolla-centos
@@ -183,3 +223,14 @@
       action: build
       base_distro: oraclelinux
       install_type: source
+
+- job:
+    name: kolla-publish-oraclelinux-source
+    parent: kolla-publish
+    nodeset: kolla-centos
+    vars:
+      action: build
+      base_distro: oraclelinux
+      install_type: source
+    secrets:
+      - kolla_dockerhub_creds
