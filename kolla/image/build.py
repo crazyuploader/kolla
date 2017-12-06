@@ -602,6 +602,7 @@ class BuildTask(DockerTask):
             self.logger.info('Built')
 
     def squash(self):
+        return
         _tag = self.image.canonical_name
 
         def get_parent_last_layer():
