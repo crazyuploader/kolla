@@ -602,6 +602,7 @@ class BuildTask(DockerTask):
             self.logger.info('Built')
 
     def squash(self):
+        return
         image_tag = self.image.canonical_name
         image_id = self.dc.inspect_image(image_tag)['Id']
 
