@@ -614,7 +614,6 @@ class BuildTask(DockerTask):
         subprocess.call(['docker-squash', '--cleanup',
                          '--tmp-dir',
                          '/tmp/docker-squash/%s' % self.image.name,
-                         '-f', parent_last_layer,
                          image_id, '-t', image_tag])
 
 
