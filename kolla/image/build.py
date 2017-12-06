@@ -611,7 +611,6 @@ class BuildTask(DockerTask):
         parent_last_layer = get_parent_last_layer()
         LOG.info('Parent layer is: %s' % parent_last_layer)
         subprocess.call(['docker-squash',
-                         '-f', parent_last_layer,
                          _tag, '-t', _tag])
 
 
