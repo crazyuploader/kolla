@@ -23,6 +23,7 @@ import os
 import re
 import requests
 import shutil
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -586,6 +587,10 @@ class BuildTask(DockerTask):
                         if line:
                             self.logger.error('%s', line)
                     return
+            # if success, call squash
+            if image.status != STATUS_ERROR:
+                # TODO(jeffrey4l): make this optional
+                self.squash()
         except docker.errors.DockerException:
             image.status = STATUS_ERROR
             self.logger.exception('Unknown docker error when building')
@@ -595,6 +600,19 @@ class BuildTask(DockerTask):
         else:
             image.status = STATUS_BUILT
             self.logger.info('Built')
+
+    def squash(self):
+        _tag = self.image.canonical_name
+
+        def get_parent_last_layer():
+            history = self.dc.history(self.image.parent_name)
+            return history[0]['Id']
+
+        parent_last_layer = get_parent_last_layer()
+        LOG.info('Parent layer is: %s' % parent_last_layer)
+        subprocess.call(['docker-squash',
+                         '-f', parent_last_layer,
+                         _tag, '-t', _tag])
 
 
 class WorkerThread(threading.Thread):
