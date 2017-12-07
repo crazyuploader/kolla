@@ -5,10 +5,24 @@
       jobs:
         - kolla-build-ubuntu-binary
         - kolla-build-ubuntu-source
+        - kolla-publish-ubuntu-source
         - kolla-ansible-ubuntu-source:
             required-projects:
               - openstack/kolla-ansible
               - openstack/requirements
+            dependencies:
+              - kolla-publish-ubuntu-source
+            vars:
+              publisher_validator: true
+        - kolla-publish-release-ubuntu-source:
+            dependencies:
+              - kolla-ansible-ubuntu-source
+        - kolla-ansible-ubuntu-source:
+            required-projects:
+              - openstack/kolla-ansible
+              - openstack/requirements
+            vars:
+              need_build_image: true
         - kolla-ansible-ubuntu-binary:
             required-projects:
               - openstack/kolla-ansible
@@ -55,5 +69,10 @@
     post-run: tests/playbooks/publish.yml
     vars:
       publisher: true
-    secrets:
-      - kolla_dockerhub_creds
+
+- job:
+    name: kolla-publish-release-ubuntu-source
+    parent: kolla-publish-release-base
+    vars:
+      base_distro: ubuntu
+      install_type: source

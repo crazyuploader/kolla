@@ -53,4 +53,12 @@
       - ^doc/.*
     vars:
       publisher: false
+      kolla_dockerhub_creds:
+        user: "falszywekonto"
+        password: "falszywehaslo"
+
+- job:
+    name: kolla-publish-release-base
+    parent: kolla-base
+    run: tests/playbooks/publish_release.yml
 
