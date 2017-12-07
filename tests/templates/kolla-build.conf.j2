@@ -1,8 +1,8 @@
 [DEFAULT]
 debug = true
 {% if publisher %}
-namespace = kolla
-tag = {{ zuul.branch | basename }}
+namespace = {{ kolla_dockerhub_creds.user }}
+tag = {{ zuul.branch | basename }}-staging
 {% endif %}
 push = false
 logs_dir = /tmp/logs/build
