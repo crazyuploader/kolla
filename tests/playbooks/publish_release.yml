@@ -1,0 +1,21 @@
+---
+- hosts: all
+  tasks:
+    - name: List all Kolla staging images
+      shell: "curl -s https://hub.docker.com/v2/repositories/{{ kolla_dockerhub_creds.user }}/?page_size=1000 | jq -r '.results|.[]|.name' | grep {{ base_distro }}  | grep {{ install_type }}"
+      register: staging_images
+
+    - name: Pull staging images
+      command: "docker pull {{ kolla_dockerhub_creds.user }}/{{ item }}:{{ zuul.branch | basename }}-staging"
+      with_items:
+        - "{{ staging_images.stdout.split('\n') }}"
+
+    - name: Retag images
+      command: "docker tag {{ kolla_dockerhub_creds.user }}/{{ item }}:{{ zuul.branch | basename }}-staging {{ kolla_dockerhub_creds.user }}/{{ item }}:{{ zuul.branch | basename }}"
+      with_items:
+        - "{{ staging_images.stdout.split('\n') }}"
+
+    - name: Push images
+      command: "docker push {{ kolla_dockerhub_creds.user }}/{{ item }}:{{ zuul.branch | basename }}"
+      with_items:
+        - "{{ staging_images.stdout.split('\n') }}"
