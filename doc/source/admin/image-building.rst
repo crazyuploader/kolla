@@ -22,7 +22,8 @@ Generate the ``kolla-build.conf`` file using the following steps.
 
 .. code-block:: console
 
-   pip install tox
+   pip install -r kolla/requirements.txt -r kolla/test-requirements.txt
+   pip install -U tox
    tox -e genconfig
 
 .. end
