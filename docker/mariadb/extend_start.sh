@@ -19,18 +19,24 @@ function bootstrap_db {
 # NOTE(sbezverk): Currently kolla-kubernetes does not use Galera and disables wsrep driver.
 # This check will run only for non kolla-kubernetes bootstrap deployments.
     if [[ ! "${!KOLLA_KUBERNETES[@]}" ]]; then
-        CLUSTER_READY=$(mysql -u root --exec="SHOW STATUS LIKE 'wsrep_ready'" | grep ON)
-        TIMEOUT=${DB_MAX_TIMEOUT:-60}
-        while [[ -z "${CLUSTER_READY}" ]]; do
-            CLUSTER_READY=$(mysql -u root --exec="SHOW STATUS LIKE 'wsrep_ready'" | grep ON)
-            if [[ ${TIMEOUT} -gt 0 ]]; then
-                let TIMEOUT-=1
-                sleep 1
-            else
-                exit 1
-            fi
-        done
-    fi
+		# NOTE(xinliang): Currently debian stretch is lacking of MariaDB-Galera-server
+		# package for aarch64, so it will always get timeout exit. In this case, It
+		# might has problem on cluster deployment, but at least make one MariaDB
+		# deployment work.
+		if [[ ! "${KOLLA_BASE_DISTRO}" =~ debian  && "$(uname -m)" == "aarch64" ]] ; then
+			CLUSTER_READY=$(mysql -u root --exec="SHOW STATUS LIKE 'wsrep_ready'" | grep ON)
+			TIMEOUT=${DB_MAX_TIMEOUT:-60}
+			while [[ -z "${CLUSTER_READY}" ]]; do
+				CLUSTER_READY=$(mysql -u root --exec="SHOW STATUS LIKE 'wsrep_ready'" | grep ON)
+				if [[ ${TIMEOUT} -gt 0 ]]; then
+					let TIMEOUT-=1
+					sleep 1
+				else
+					exit 1
+				fi
+			done
+		fi
+	fi
     sudo -E kolla_security_reset
     mysql -u root --password="${DB_ROOT_PASSWORD}" -e "GRANT ALL PRIVILEGES ON *.* TO 'root'@'localhost' IDENTIFIED BY '${DB_ROOT_PASSWORD}' WITH GRANT OPTION;"
     mysql -u root --password="${DB_ROOT_PASSWORD}" -e "GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' IDENTIFIED BY '${DB_ROOT_PASSWORD}' WITH GRANT OPTION;"
