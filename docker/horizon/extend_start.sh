@@ -229,7 +229,6 @@ function config_zun_dashboard {
 
 config_cloudkitty_dashboard
 config_designate_dashboard
-config_fwaas_dashboard
 config_freezer_ui
 config_heat_dashboard
 config_ironic_dashboard
@@ -248,6 +247,11 @@ config_trove_dashboard
 config_watcher_dashboard
 config_zaqar_dashboard
 config_zun_dashboard
+# NOTE(chenxing): There is no fwaas-dashborad package exists in rdo-packages,
+# to configure the fwaas-dashboard only if the "KOLLA_INSTALL_TYPE" is "source".
+if [[ ${KOLLA_INSTALL_TYPE} == "source" ]]; then
+    config_fwaas_dashboard
+fi
 
 # NOTE(pbourke): httpd will not clean up after itself in some cases which
 # results in the container not being able to restart. (bug #1489676, 1557036)
