@@ -30,9 +30,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
      # packages.
      {% if base_arch == 'x86_64' %}
        {% set kolla_toolbox_packages = kolla_toolbox_packages + [
-            'MariaDB-client',
-            'MariaDB-devel',
-            'MariaDB-shared'
+            'mariadb',
+            'mariadb-devel'
        ] %}
      {% else %}
        {% set kolla_toolbox_packages = kolla_toolbox_packages + [
@@ -62,7 +61,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
          ] %}
     {% else %}
          {% set kolla_toolbox_packages = kolla_toolbox_packages + [
-             'libmariadbclient-dev'
+             'libmysqlclient-dev'
          ] %}
     {% endif %}
     # Debian/stretch ships libmysqlclient.so in separate package

@@ -161,12 +161,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'tcp_wrappers-libs'
         ] %}
 
-        {% if base_arch == 'x86_64' %}
-            {% set openstack_base_packages = openstack_base_packages + [
-                'Percona-Server-shared-56'
-            ] %}
-        {% endif %}
-
     {% elif base_distro in ['debian', 'ubuntu'] %}
 
 # This will prevent questions from being asked during the install
@@ -227,7 +221,7 @@ ENV DEBIAN_FRONTEND noninteractive
         # packages.
         {% if base_arch == 'x86_64' %}
             {% set openstack_base_packages = openstack_base_packages + [
-                'MariaDB-devel'
+                'mariadb-devel'
             ] %}
         {% else %}
             {% set openstack_base_packages = openstack_base_packages + [
@@ -250,7 +244,7 @@ ENV DEBIAN_FRONTEND noninteractive
             'zip'
         ] %}
 
-        {% if base_arch == 'aarch64' and base_distro == 'ubuntu' %}
+        {% if base_distro == 'ubuntu' %}
              {% set openstack_base_packages = openstack_base_packages + [
                  'libmysqlclient-dev'
              ] %}
