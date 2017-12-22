@@ -24,8 +24,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     # packages.
     {% if base_arch == 'x86_64' %}
         {% set mariadb_packages = mariadb_packages + [
-             'MariaDB-client',
-             'MariaDB-Galera-server'
+             'mariadb',
+             'mariadb-server-galera'
         ] %}
     {% else %}
         {% set mariadb_packages = mariadb_packages + [
