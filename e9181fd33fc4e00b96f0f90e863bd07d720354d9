@@ -16,6 +16,24 @@
       "revId": "e9181fd33fc4e00b96f0f90e863bd07d720354d9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f91af0f_e1ccf48a",
+        "filename": "docker/mariadb/extend_start.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 22997
+      },
+      "writtenOn": "2018-01-03T01:45:14Z",
+      "side": 1,
+      "message": "That\u0027s also confused me before. I found that it introduce in commit efbfd791. I have tested removing \u0027--wsrep-new-cluster\u0027 but it failed at line 9-18 check part. \n\nMy understanding is that at bootstrap stage it only do two things creating some required system db( at mysql_install_db) and securing the mariadb after Galera provider is ready (at bootstrap_db).\n\nAnyway, I will dig this more a bit.",
+      "parentUuid": "9f91af0f_53733b16",
+      "revId": "e9181fd33fc4e00b96f0f90e863bd07d720354d9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
