@@ -613,6 +613,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/panko/'
                      'panko-master.tar.gz')},
+    'python-tempestconf': {
+        'type': 'url',
+        'location': ('$tarballs_base/panko/'
+                     'python-tempestconf-master.tar.gz')},
     'rally': {
         'type': 'url',
         'location': ('$tarballs_base/rally/'

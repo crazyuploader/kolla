@@ -23,10 +23,15 @@ RUN ln -sf /var/lib/tempest /tempest
 {% elif install_type == 'source' %}
 
 ADD tempest-archive /tempest-source
+ADD tempestconf-archive /tempestconf-source
 
 {% set tempest_pip_packages = [
     '/tempest',
     'nose'
+] %}
+
+{% set tempestconf_pip_packages = [
+    '/python-tempestconf'
 ] %}
 
 # NOTE(Jeffrey4l): remove the tempest version constraint in the
@@ -36,6 +41,8 @@ RUN ln -s tempest-source/* tempest \
     && {{ macros.install_pip(tempest_pip_packages | customizable("pip_packages")) }} \
     && mkdir -p /etc/tempest /var/log/tempest /etc/tempest/tempest_lock
 
+RUN ln -s tempestconf-source/* python-tempestconf \
+    && {{ macros.install_pip(tempestconf_pip_packages | customizable("pip_packages")) }}
 {% endif %}
 
 WORKDIR /tempest
