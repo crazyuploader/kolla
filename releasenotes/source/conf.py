@@ -255,3 +255,4 @@ locale_dirs = ['locale/']
 repository_name = 'openstack/kolla'
 bug_project = 'kolla'
 bug_tag = ''
+giturl = u'https://git.openstack.org/cgit/openstack/kolla/tree/releasenotes/source'  # noqa
