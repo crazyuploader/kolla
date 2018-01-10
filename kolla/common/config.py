@@ -343,10 +343,9 @@ SOURCES = {
         'location': ('$tarballs_base/glance/'
                      'glance-master.tar.gz')},
     'gnocchi-base': {
-        'type': 'git',
-        'reference': 'master',
-        'location': ('https://github.com/gnocchixyz/'
-                     'gnocchi.git')},
+        'type': 'url',
+        'location': ('$tarballs_base/gnocchi/'
+                     'gnocchi-master.tar.gz')},
     'heat-base': {
         'type': 'url',
         'location': ('$tarballs_base/heat/'
