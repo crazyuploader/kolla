@@ -1,0 +1,77 @@
+FROM {{ namespace }}/{{ image_prefix }}tempest-base:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block tempest_plugins_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% if install_type == 'binary' %}
+{% if base_distro in ['centos', 'rhel'] %}
+    {% set tempest_plugins_packages = ['openstack-tempest-all'] %}
+{{ macros.install_packages(tempest_plugins_packages | customizable("packages")) }}
+
+{% endif %}
+
+{% elif install_type == 'source' %}
+ADD plugins-archive /
+
+{% set tempest_base_barbican_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_cinder_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_designate_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_heat_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_horizon_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_ironic_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_keystone_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_mistral_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_magnum_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_monasca_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_murano_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_neutron_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_sahara_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_telemetry_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_trove_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_ec2api_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_networking_l2gw_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_patrole_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_tripleo_common_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_congress_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_blazar_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_watcher_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_vitrage_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_zun_plugins_pip_packages = ['/plugins/*'] %}
+{% set tempest_base_zaqar_plugins_pip_packages = ['/plugins/*'] %}
+
+RUN if [ "$(ls /plugins)" ]; then \
+        {{ tempest_base_barbican_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_cinder_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_designate_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_heat_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_horizon_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_ironic_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_keystone_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_mistral_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_magnum_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_monasca_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_murano_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_neutron_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_sahara_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_telemetry_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_trove_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_ec2api_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_networking_l2gw_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_patrole_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_tripleo_common_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_congress_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_blazar_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_watcher_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_vitrage_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_zun_plugins_pip_packages | customizable("pip_packages")) }}; \
+        {{ tempest_base_zaqar_plugins_pip_packages | customizable("pip_packages")) }}; \
+    fi
+
+{% endif %}
+
+{% block tempest_plugins_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER tempest
