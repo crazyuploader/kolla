@@ -1,0 +1,39 @@
+FROM {{ namespace }}/{{ image_prefix }}tempest:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block tempest_plugins_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% if install_type == 'binary' %}
+
+    {% if base_distro in ['centos', 'rhel'] %}
+
+        {% set tempest_plugins_packages = ['openstack-tempest-all'] %}
+
+    {% elif base_distro in ['debian', 'ubuntu'] %}
+
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+
+    {% endif %}
+
+{% endif %}
+
+{{ macros.install_packages(tempest_plugins_packages | customizable("packages")) }}
+
+{% elif install_type == 'source' %}
+ADD plugins-archive /
+
+{% set tempest_plugins_plugins_pip_packages = ['/plugins/*'] %}
+
+RUN if [ "$(ls /plugins)" ]; then \
+        {{ macros.install_pip(tempest_plugins_plugins_pip_packages) }}; \
+    fi
+
+{% endif %}
+
+{% block tempest_plugins_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER tempest
