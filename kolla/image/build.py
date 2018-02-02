@@ -328,9 +328,12 @@ class PushTask(DockerTask):
                 self.success = False
 
     def push_image(self, image):
-        for response in self.dc.push(image.canonical_name,
-                                     stream=True,
-                                     insecure_registry=True):
+        args = {}
+        if (StrictVersion(self.dc.version()['Version']) 
+            < StrictVersion('3.0.0')):
+            args['insecure_registry'] = True
+
+        for response in self.dc.push(image.canonical_name, stream=True, *args):
             stream = json.loads(response)
             if 'stream' in stream:
                 self.logger.info(stream['stream'])
