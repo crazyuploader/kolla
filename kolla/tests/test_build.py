@@ -63,8 +63,13 @@ class TasksTest(base.TestCase):
         self.dc = mock_client
         pusher = build.PushTask(self.conf, self.image)
         pusher.run()
-        mock_client().push.assert_called_once_with(
-            self.image.canonical_name, stream=True, insecure_registry=True)
+        if (self.dc.version()['Version'] < '3.0.0'):
+            mock_client().push.assert_called_once_with(
+                self.image.canonical_name, stream=True, insecure_registry=True)
+        else:
+            mock_client().push.assert_called_once_with(
+                self.image.canonical_name, stream=True)
+
 
     @mock.patch.dict(os.environ, clear=True)
     @mock.patch('docker.APIClient')
