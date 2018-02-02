@@ -17,6 +17,7 @@ import os
 import requests
 import sys
 
+from distutils.version import StrictVersion
 from kolla.cmd import build as build_cmd
 from kolla import exception
 from kolla.image import build
@@ -63,8 +64,13 @@ class TasksTest(base.TestCase):
         self.dc = mock_client
         pusher = build.PushTask(self.conf, self.image)
         pusher.run()
-        mock_client().push.assert_called_once_with(
-            self.image.canonical_name, stream=True, insecure_registry=True)
+        if (StrictVersion(self.dc.version()['Version'])
+                < StrictVersion('3.0.0')):
+            mock_client().push.assert_called_once_with(
+                self.image.canonical_name, stream=True, insecure_registry=True)
+        else:
+            mock_client().push.assert_called_once_with(
+                self.image.canonical_name, stream=True)
 
     @mock.patch.dict(os.environ, clear=True)
     @mock.patch('docker.APIClient')
