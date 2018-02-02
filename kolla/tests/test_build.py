@@ -63,7 +63,8 @@ class TasksTest(base.TestCase):
         self.dc = mock_client
         pusher = build.PushTask(self.conf, self.image)
         pusher.run()
-        if (self.dc.version()['Version'] < '3.0.0'):
+        if (StrictVersion(self.dc.version()['Version'])
+            < StrictVersion('3.0.0')):
             mock_client().push.assert_called_once_with(
                 self.image.canonical_name, stream=True, insecure_registry=True)
         else:
