@@ -948,9 +948,7 @@ class KollaWorker(object):
                     continue
                 if re.search(patterns, image.name):
                     image.status = STATUS_MATCHED
-                    while (image.parent is not None and
-                           image.parent.status not in (STATUS_MATCHED,
-                                                       STATUS_SKIPPED)):
+                    while image.parent is not None:
                         image = image.parent
                         if self.conf.skip_parents:
                             image.status = STATUS_SKIPPED
