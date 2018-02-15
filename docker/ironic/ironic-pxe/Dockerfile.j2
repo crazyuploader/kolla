@@ -15,6 +15,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'tftp-server'
     ] %}
 
+    {% if base_arch == 'x86_64' %}
+        {% set ironic_pxe_packages = ironic_pxe_packages + [
+            'syslinux-tftpboot'
+        ] %}
+    {% endif %}
+
     {% if base_arch == 'aarch64' %}
 ENV ironic_arch=aarch64
         {% set ironic_pxe_packages = ironic_pxe_packages + [
