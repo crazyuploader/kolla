@@ -108,6 +108,7 @@ _PROFILE_OPTS = [
                     'gnocchi',
                     'influxdb',
                     'ironic',
+                    'ironic-neutron-agent',
                     'kafka',
                     'karbor',
                     'kuryr',
@@ -463,6 +464,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/ironic-inspector/'
                      'ironic-inspector-master.tar.gz')},
+    'ironic-neutron-agent': {
+        'type': 'url',
+        'location': ('$tarballs_base/networking-barametal/'
+                     'networking-baremetal-master.tar.gz')},
     'karbor-base': {
         'type': 'url',
         'location': ('$tarballs_base/karbor/'
@@ -527,6 +532,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/neutron-fwaas/'
                      'neutron-fwaas-master.tar.gz')},
+    'neutron-base-plugin-networking-baremetal': {
+        'type': 'url',
+        'location': ('$tarballs_base/networking-barametal/'
+                     'networking-baremetal-master.tar.gz')},
     'neutron-base-plugin-networking-generic-switch': {
         'type': 'url',
         'location': ('$tarballs_base/networking-generic-switch/'
