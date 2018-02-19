@@ -465,6 +465,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/ironic-inspector/'
                      'ironic-inspector-7.2.0.tar.gz')},
+    'ironic-neutron-agent': {
+        'type': 'url',
+        'location': ('$tarballs_base/networking-baremetal/'
+                     'networking-baremetal-master.tar.gz')},
     # TODO(jeffrey4l): karbor 1.0.0 is released but not pushed to tarballs.o.o
     # site, use queens branch instead
     'karbor-base': {
@@ -531,6 +535,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/neutron-fwaas/'
                      'neutron-fwaas-12.0.0.0rc1.tar.gz')},
+    'neutron-base-plugin-networking-baremetal': {
+        'type': 'url',
+        'location': ('$tarballs_base/networking-baremetal/'
+                     'networking-baremetal-master.tar.gz')},
     'neutron-base-plugin-networking-generic-switch': {
         'type': 'url',
         'location': ('$tarballs_base/networking-generic-switch/'
