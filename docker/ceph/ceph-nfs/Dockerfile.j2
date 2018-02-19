@@ -12,13 +12,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'nfs-ganesha-ceph',
             'nfs-ganesha-rgw'
         ] %}
-{% elif base_distro in ['ubuntu'] %}
-        {% set ceph_nfs_packages = [
-            'nfs-ganesha',
-            'nfs-ganesha-ceph',
-            'nfs-ganesha-rgw'
-        ] %}
-
 {% endif %}
 
 {{ macros.install_packages(ceph_nfs_packages | customizable("packages")) }}
