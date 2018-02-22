@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "3fa0c359_58318c58",
+        "filename": "docker/networking-baremetal/ironic-neutron-agent/Dockerfile.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 24245
+      },
+      "writtenOn": "2018-02-22T18:09:25Z",
+      "side": 1,
+      "message": "Your are right Mark.\nI was tricked because it build on \"neutron-base\". Since the baremetal ml2 plug-in is in the same python package, the agent was available when I started a container from the image. Cause neutron plugin magic in kolla/common/config.py ...\n\nI changed it to base it of openstack-base instead when building the ironic-agent-image.",
+      "parentUuid": "3fa0c359_9f95bee6",
+      "revId": "76c141c0dd4eef3398bb608f80a75fa199a3b937",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa0c359_05faca41",
         "filename": "docker/networking-baremetal/ironic-neutron-agent/Dockerfile.j2",
         "patchSetId": 4
