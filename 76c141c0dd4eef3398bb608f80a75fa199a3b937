@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "3fa0c359_7fa9c021",
+        "filename": "docker/networking-baremetal/ironic-neutron-agent/Dockerfile.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2018-02-23T10:09:44Z",
+      "side": 1,
+      "message": "I see. We do lose a few things by not using the neutron-base image.\n\n* Addition of the neutron user: https://github.com/openstack/kolla/blob/master/docker/neutron/neutron-base/Dockerfile.j2#L8\n* API paste.ini config: https://github.com/openstack/kolla/blob/master/docker/neutron/neutron-base/Dockerfile.j2#L71\n* Setup of config files in /etc/neutron \u0026 others: https://github.com/openstack/kolla/blob/master/docker/neutron/neutron-base/Dockerfile.j2#L129\n* sudoers \u0026 extend_start (for log directory creation): https://github.com/openstack/kolla/blob/master/docker/neutron/neutron-base/Dockerfile.j2#L142\n\nI think we\u0027ll need to add at least some of these here if not using neutron-base. Or just use neutron-base...",
+      "parentUuid": "3fa0c359_58318c58",
+      "revId": "76c141c0dd4eef3398bb608f80a75fa199a3b937",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa0c359_05faca41",
         "filename": "docker/networking-baremetal/ironic-neutron-agent/Dockerfile.j2",
         "patchSetId": 4
