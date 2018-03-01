@@ -147,6 +147,7 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
 {% endif %}
 
 {{ macros.install_packages(base_centos_yum_repo_packages | customizable("centos_yum_repo_packages")) }}
+RUN sed -i 's/jewel/luminous/g' /etc/yum.repos.d/CentOS-Ceph-Jewel.repo
 {% for key in base_centos_yum_repo_keys | customizable('centos_yum_repo_keys') %}
     {%- if loop.first %}RUN {% else %}    && {% endif -%}
     rpm --import {{ key }} \
