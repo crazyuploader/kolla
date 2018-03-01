@@ -778,9 +778,9 @@ class KollaWorker(object):
         if not os.path.isdir(dest):
             shutil.copytree(src, dest)
         else:
-            for file in os.listdir(src):
-                src_path = os.path.join(src, file)
-                dest_path = os.path.join(dest, file)
+            for f in os.listdir(src):
+                src_path = os.path.join(src, f)
+                dest_path = os.path.join(dest, f)
                 if os.path.isdir(src_path):
                     self.copy_dir(src_path, dest_path)
                 else:
@@ -797,8 +797,8 @@ class KollaWorker(object):
             self.temp_dir = tempfile.mkdtemp(prefix='kolla-' + ts)
             self.working_dir = os.path.join(self.temp_dir, 'docker')
         self.copy_dir(self.images_dir, self.working_dir)
-        for dir in self.conf.docker_dir:
-            self.copy_dir(dir, self.working_dir)
+        for d in self.conf.docker_dir:
+            self.copy_dir(d, self.working_dir)
         self.copy_apt_files()
         LOG.debug('Created working dir: %s', self.working_dir)
 
