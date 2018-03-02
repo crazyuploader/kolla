@@ -11,7 +11,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'openstack-neutron-vpn-agent',
             'openswan'
        ] %}
-   {% elif base_distro in ['debian', 'ubuntu'] %}
+   {% elif base_distro in ['debian'] %}
       {% set neutron_vpnaas_agent_packages = [
             'neutron-vpn-agent',
             'strongswan'
