@@ -92,6 +92,9 @@ SKIPPED_IMAGES = {
         "searchlight-base",
         "senlin-base",
         "solum-base",
+        # NOTE(jeffrey4l): There is no openstack-tripleo-ui package in
+        # centos queens repo
+        "tripleo-ui",
         "vmtp",
         "zun-base",
     ],
@@ -178,6 +181,9 @@ SKIPPED_IMAGES = {
         "searchlight-base",
         "senlin-base",
         "solum-base",
+        # NOTE(jeffrey4l): There is no openstack-tripleo-ui package in
+        # centos queens repo
+        "tripleo-ui",
         "vmtp",
         "zun-base"
     ],
@@ -1163,7 +1169,6 @@ class KollaWorker(object):
             if image.parent is None:
                 base = image
         if not match:
-            print('Nothing matched!')
             return
 
         def list_children(images, ancestry):
