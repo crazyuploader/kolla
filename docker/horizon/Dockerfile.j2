@@ -132,7 +132,11 @@ ADD plugins-archive /
     '/plugins/*'
 ] %}
 
+# NOTE(jeffrey4l): horizon is added to upper-constraints.txt by
+# https://review.openstack.org/#/c/550475/. it blocks develop horizon branch to
+# work. remove horizon from upper-constraints.txt.
 RUN ln -s horizon-source/* horizon \
+    && sed -i '/^horizon===.*/d' /requirements/upper-constraints.txt \
     && {{ macros.install_pip(horizon_pip_packages | customizable("pip_packages")) }} \
     && mkdir -p /etc/openstack-dashboard \
     && cp -r /horizon/openstack_dashboard/conf/* /etc/openstack-dashboard/ \
