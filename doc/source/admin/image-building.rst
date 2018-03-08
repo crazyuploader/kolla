@@ -4,7 +4,7 @@
 Building Container Images
 =========================
 
-The :command:`kolla-build` command is responsible for building Docker images.
+The :command:`kolla-build(included in kolla rpm/pip)` command is responsible for building Docker images.
 
 .. note::
 
