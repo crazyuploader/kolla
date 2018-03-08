@@ -122,6 +122,8 @@ SKIPPED_IMAGES = {
         "nova-mksproxy",
         "novajoin-base",
         "octavia-base",
+        # There is no qdrouterd package for ubuntu bionic
+        "qdrouterd",
         "searchlight-base",
         "senlin-base",
         "solum-base",
@@ -133,6 +135,8 @@ SKIPPED_IMAGES = {
         "zun-base",
     ],
     'ubuntu+source': [
+        # There is no qdrouterd package for ubuntu bionic
+        "qdrouterd",
         "tripleo-ui"
     ],
     'debian+binary': [

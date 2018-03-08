@@ -59,7 +59,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% elif base_distro in ['ubuntu'] %}
         {% if base_arch != "ppc64le" %}
             {% set nova_libvirt_packages = nova_libvirt_packages + [
-                'xen-utils-4.6'
+                'xen-utils'
             ] %}
         {% endif %}
     {% endif %}

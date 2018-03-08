@@ -44,21 +44,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python-guestfs',
             'python-ironicclient',
             'python-oslo.vmware',
-            'sysfsutils'
+            'python-rtslib-fb',
+            'sysfsutils',
+            'targetcli-fb'
         ] %}
-
-        # Debian/stretch uses rtslib-fb (like CentOS does)
-        {% if base_distro == 'debian' %}
-            {% set nova_compute_packages = nova_compute_packages + [
-                'python-rtslib-fb',
-                'targetcli-fb'
-            ] %}
-        {% elif base_distro == 'ubuntu' %}
-            {% set nova_compute_packages = nova_compute_packages + [
-                'python-rtslib',
-                'targetcli'
-            ] %}
-        {% endif %}
 
 {{ macros.install_packages(nova_compute_packages | customizable("packages")) }}
 
@@ -101,25 +90,14 @@ RUN rm -f /etc/nova/nova-compute.conf
             'parted',
             'python-guestfs',
             'python-libvirt',
-            'qemu-utils'
+            'python-rtslib-fb',
+            'qemu-utils',
+            'targetcli-fb'
         ] %}
 
         {% if base_arch == "aarch64" %}
             {% set nova_compute_packages = nova_compute_packages + [
                 'qemu-efi'
-            ] %}
-        {% endif %}
-
-        # Debian/stretch uses rtslib-fb (like CentOS does)
-        {% if base_distro == 'debian' %}
-            {% set nova_compute_packages = nova_compute_packages + [
-                'python-rtslib-fb',
-                'targetcli-fb'
-            ] %}
-        {% elif base_distro == 'ubuntu' %}
-            {% set nova_compute_packages = nova_compute_packages + [
-                'python-rtslib',
-                'targetcli'
             ] %}
         {% endif %}
 
