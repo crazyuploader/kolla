@@ -44,21 +44,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python-guestfs',
             'python-ironicclient',
             'python-oslo.vmware',
-            'sysfsutils'
+            'python-rtslib-fb',
+            'sysfsutils',
+            'targetcli-fb'
         ] %}
 
-        # Debian/stretch uses rtslib-fb (like CentOS does)
         # systemd is needed to get python-guestfs installed
         {% if base_distro == 'debian' %}
             {% set nova_compute_packages = nova_compute_packages + [
-                'python-rtslib-fb',
                 'systemd/stretch-backports',
-                'targetcli-fb'
-            ] %}
-        {% elif base_distro == 'ubuntu' %}
-            {% set nova_compute_packages = nova_compute_packages + [
-                'python-rtslib',
-                'targetcli'
             ] %}
         {% endif %}
 
@@ -113,11 +107,9 @@ RUN rm -f /etc/nova/nova-compute.conf
         {% endif %}
 
         # Debian/stretch uses rtslib-fb (like CentOS does)
-        # systemd is needed to get python-guestfs installed
         {% if base_distro == 'debian' %}
             {% set nova_compute_packages = nova_compute_packages + [
                 'python-rtslib-fb',
-                'systemd/stretch-backports',
                 'targetcli-fb'
             ] %}
         {% elif base_distro == 'ubuntu' %}
@@ -145,7 +137,7 @@ RUN mkdir -p /etc/ceph
 ADD plugins-archive /
 RUN {{ macros.install_pip(nova_compute_pip_packages | customizable("pip_packages")) }} \
     && if [ "$(ls /plugins)" ]; then \
-           {{ macros.install_pip(nova_compute_plugins_pip_packages) }}; \
+           {{ macros.install_pip(nova_compute_plugins_pip_packages | customizable("pip_packages")) }}; \
        fi
 
 {% endif %}
