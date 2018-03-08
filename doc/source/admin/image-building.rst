@@ -4,7 +4,15 @@
 Building Container Images
 =========================
 
-The :command:`kolla-build` command is responsible for building Docker images.
+First, install kolla
+
+.. code-block:: console
+
+   pip install kolla
+
+.. end
+
+Then the :command:`kolla-build` command is responsible for building Docker images.
 
 .. note::
 
