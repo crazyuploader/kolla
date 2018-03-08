@@ -19,8 +19,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.install_packages(kafka_packages | customizable("packages")) }}
 
+{% block kafka_version %}
+ENV kafka_version=1.0.0
+ENV kafka_scala_version=2.12
+ENV kafka_url=http://apache.osuosl.org/kafka/${kafka_version}/kafka_${kafka_scala_version}-${kafka_version}.tgz
+ENV kafka_pkg_sha512sum=1b647b7f392148aa2b9d47550a1502e50be4b005c70c82dae03065b89484e66400528be40ca2d54f35eb2c0e70f35c88a04777c2b625daa5d5546caab4ed6818
+{% endblock %}
+
 {% block kafka_install %}
-RUN curl -o kafka.tgz http://apache.osuosl.org/kafka/1.0.0/kafka_2.12-1.0.0.tgz \
+RUN curl -o kafka.tgz ${kafka_url} \
+    && [ `sha512sum kafka.tgz | awk '{print $1}'` == ${kafka_pkg_sha512sum} ] \
     && tar xfvz kafka.tgz \
     && rm kafka.tgz \
     && ln -s kafka* kafka
