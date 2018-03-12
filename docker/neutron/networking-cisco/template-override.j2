@@ -1,0 +1,7 @@
+{% extends parent_template %}
+
+{% block neutron_server_footer %}
+RUN pip install --upgrade pip
+RUN git clone https://github.com/openstack/networking-cisco \
+    && pip --no-cache-dir install networking-cisco
+{% endblock %}
