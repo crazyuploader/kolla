@@ -1,0 +1,32 @@
+FROM {{ namespace }}/{{ image_prefix }}neutron-server:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block neutron_server_networking_cisco %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% if install_type == 'binary' %}
+    {% set neutron_server_networking_cisco_packages = [
+        'python-networking-cisco',
+    ] %}
+
+{{ macros.install_packages(neutron_server_networking_cisco_packages | customizable("packages")) }}
+
+{% elif install_type == 'source' %}
+
+ADD plugins-archive /
+
+{% set neutron_server_networking_cisco_plugins_pip_packages = [
+    '/plugins/*'
+] %}
+
+RUN if [ "$(ls /plugins)" ]; then \
+        {{ macros.install_pip(neutron_server_networking_cisco_plugins_pip_packages | customizable("pip_packages")) }}; \
+    fi
+
+{% endif %}
+
+{% block neutron_server_networking_cisco_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER neutron

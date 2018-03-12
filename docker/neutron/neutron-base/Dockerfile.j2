@@ -47,6 +47,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% elif base_distro in ['ubuntu'] %}
 
         {% set neutron_base_packages = [
+            'git',
             'iproute2',
             'iputils-ping',
             'keepalived',
@@ -59,6 +60,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python-neutron-fwaas',
             'python-openvswitch',
             'python-oslo.vmware',
+            'python-setuptools',
             'python-vmware-nsx'
         ] %}
 
