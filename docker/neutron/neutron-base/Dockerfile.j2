@@ -27,7 +27,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python-networking-vmware-nsx',
             'python2-networking-baremetal',
             'python2-openvswitch',
-            'python2-oslo-vmware'
+            'python2-oslo-vmware',
+            'python-setuptools'
         ] %}
 
     {% elif base_distro in ['debian'] %}
@@ -44,7 +45,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python-networking-sfc',
             'python-networking-vmware-nsx',
             'python-openvswitch',
-            'python-oslo.vmware'
+            'python-oslo.vmware',
+            'python-setuptools'
         ] %}
 
     {% elif base_distro in ['ubuntu'] %}
@@ -63,6 +65,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python-neutron-fwaas',
             'python-openvswitch',
             'python-oslo.vmware',
+            'python-setuptools',
             'python-vmware-nsx'
         ] %}
 
@@ -90,6 +93,7 @@ RUN mkdir -p /usr/share/neutron \
             'net-tools',
             'openvswitch',
             'python2-openvswitch',
+            'python-setuptools',
             'radvd',
             'uuid'
         ] %}
@@ -110,6 +114,7 @@ RUN mkdir -p /usr/share/neutron \
             'net-tools',
             'openvswitch-switch',
             'python-openvswitch',
+            'python-setuptools',
             'radvd',
             'uuid-runtime'
         ] %}
