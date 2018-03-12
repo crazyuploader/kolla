@@ -612,6 +612,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/networking-ovn/'
                      'networking-ovn-master.tar.gz')},
+    'neutron-server-plugin-networking-cisco': {
+        'type': 'url',
+        'location': ('$tarballs_base/networking-cisco/'
+                     'networking-cisco-master.tar.gz')},
     'nova-base': {
         'type': 'url',
         'location': ('$tarballs_base/nova/'
