@@ -465,12 +465,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/ironic-inspector/'
                      'ironic-inspector-7.2.0.tar.gz')},
-    # TODO(jeffrey4l): karbor 1.0.0 is released but not pushed to tarballs.o.o
-    # site, use queens branch instead
     'karbor-base': {
         'type': 'url',
         'location': ('$tarballs_base/karbor/'
-                     'karbor-stable-queens.tar.gz')},
+                     'karbor-1.0.0.tar.gz')},
     'keystone-base': {
         'type': 'url',
         'location': ('$tarballs_base/keystone/'
