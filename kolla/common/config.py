@@ -427,12 +427,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/senlin-dashboard/'
                      'senlin-dashboard-0.8.0.tar.gz')},
-    # TODO(jeffrey4l): solum-dashboard 2.3.0 is released but not pushed to
-    # tarballs.o.o site, use queens branch instead
     'horizon-plugin-solum-dashboard': {
         'type': 'url',
         'location': ('$tarballs_base/solum-dashboard/'
-                     'solum-dashboard-stable-queens.tar.gz')},
+                     'solum-dashboard-2.3.0.tar.gz')},
     'horizon-plugin-tacker-dashboard': {
         'type': 'url',
         'location': ('$tarballs_base/tacker-horizon/'
