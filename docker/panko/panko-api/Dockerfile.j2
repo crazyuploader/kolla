@@ -12,14 +12,17 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python-pymongo'
         ] %}
 
+{{ macros.install_packages(panko_api_packages | customizable("packages")) }}
+RUN cp -a /usr/lib/python2.7/site-packages/aodh/api/app.wsgi /var/www/cgi-bin/panko/
     {% elif base_distro in ['debian', 'ubuntu'] %}
         {% set panko_api_packages = [
             'panko-api',
             'python-pymongo'
         ] %}
 
-    {% endif %}
 {{ macros.install_packages(panko_api_packages | customizable("packages")) }}
+RUN cp -a /usr/lib/python2.7/dist-packages/aodh/api/app.wsgi /var/www/cgi-bin/panko/
+    {% endif %}
 {% endif %}
 
 COPY extend_start.sh /usr/local/bin/kolla_panko_extend_start
