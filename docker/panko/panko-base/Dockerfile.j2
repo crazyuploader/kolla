@@ -39,7 +39,8 @@ RUN echo > /etc/apache2/ports.conf
             'python-ldappool'
         ] %}
 {{ macros.install_packages(panko_base_packages | customizable("packages")) }}
-RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
+RUN mkdir -p /var/www/cgi-bin/panko \
+    && sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
 
     {% elif base_distro in ['debian', 'ubuntu'] %}
@@ -51,7 +52,8 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
         ] %}
 
 {{ macros.install_packages(panko_base_packages | customizable("packages")) }}
-RUN truncate -s 0 /etc/apache2/ports.conf
+RUN mkdir -p /var/www/cgi-bin/panko \
+    && truncate -s 0 /etc/apache2/ports.conf
 
    {% endif %}
 ADD panko-base-archive /panko-base-source
@@ -63,15 +65,17 @@ ADD panko-base-archive /panko-base-source
 
 RUN ln -s panko-base-source/* panko \
     && {{ macros.install_pip(panko_base_pip_packages | customizable("pip_packages")) }} \
-    && mkdir -p /etc/panko \
+    && mkdir -p /etc/panko /var/www/cgi-bin/panko \
     && cp -r /panko/etc/panko/* /etc/panko/ \
-    && chown -R panko: /etc/panko
+    && cp /panko/panko/api/app.wsgi /var/www/cgi-bin/panko \
+    && chown -R panko: /etc/panko /var/www/cgi-bin/panko
 
 {% endif %}
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
 RUN touch /usr/local/bin/kolla_panko_extend_start \
-    && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_panko_extend_start
+    && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_panko_extend_start \
+    && chmod 755 /var/www/cgi-bin/panko
 
 {% block panko_base_footer %}{% endblock %}
