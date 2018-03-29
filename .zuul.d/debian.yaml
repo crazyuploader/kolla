@@ -1,0 +1,15 @@
+---
+- project:
+    experimental:
+        jobs:
+          - kolla-build-debian-source-arm64
+
+- job:
+    name: kolla-build-debian-source-arm64
+    parent: kolla-base
+    nodeset: kolla-ubuntu-arm64
+    voting: false
+    vars:
+      action: build
+      base_distro: debian
+      install_type: source
