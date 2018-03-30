@@ -46,6 +46,30 @@
       "revId": "94eb2540a4ffccfc8663a6a7b340c7c3cf446f88",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf659307_8b511adc",
+        "filename": "docker/glance/glance-api/extend_start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-03-30T05:42:33Z",
+      "side": 1,
+      "message": "Adding the document is one thing. There\u0027re still chances that user may get into trouble because of misplacing the two variables. IMO, we should use an action switch instead of separate vars like this. For example:\n\n# actions could be KOLLA_BOOTSTRAP, KOLLA_UPGRADE\nACTION\u003d\u0027KOLLA_UPGRADE\u0027\n\nand then in extend_start.sh\n\nif [[ \"${!ACTION[@]}\" ]]; then\n    if [[ \"$ACTION\" \u003d\u003d \"KOLLA_BOOTSTRAP\" ]]; then\n        ...\n    elif [[ \"$ACTION\" \u003d\u003d \"KOLLA_UPGRADE\" ]]; then\n        ...\n    fi\nfi",
+      "parentUuid": "bf659307_3925c75c",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "94eb2540a4ffccfc8663a6a7b340c7c3cf446f88",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
