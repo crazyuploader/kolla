@@ -40,6 +40,12 @@ RUN CURRENT_DISTRO_RELEASE=$(awk '{match($0, /[0-9]+/,version)}END{print version
     && cat /tmp/kolla_bashrc >> /etc/bashrc \
     && sed -i 's|^\(override_install_langs=.*\)|# \1|' /etc/yum.conf
 
+{% block base_yum_conf %}
+
+RUN echo centos >> /etc/yum/vars/contentdir
+
+{% endblock %}
+
 #### BEGIN REPO ENABLEMENT
 {% set base_yum_repo_files = [
     'elasticsearch.repo',
