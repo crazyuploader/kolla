@@ -15,6 +15,7 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 ADD monasca-api-archive /monasca-api-source
 
 {% set monasca_api_pip_packages = [
+    'influxdb',
     '/monasca-api'
 ] %}
 
@@ -23,9 +24,9 @@ RUN ln -s monasca-api-source/* monasca-api \
 
 {% endif %}
 
+COPY extend_start.sh /usr/local/bin/kolla_monasca_extend_start
+RUN chmod 755 /usr/local/bin/kolla_monasca_extend_start
+
 {% block monasca_api_footer %}{% endblock %}
 
 {% block footer %}{% endblock %}
-
-USER monasca
-
