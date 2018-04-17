@@ -121,6 +121,7 @@ SKIPPED_IMAGES = {
         "nova-mksproxy",
         "novajoin-base",
         "octavia-base",
+        "pacemaker-base",
         "searchlight-base",
         "solum-base",
         "tacker-base",
@@ -131,11 +132,15 @@ SKIPPED_IMAGES = {
         "zun-base",
     ],
     'ubuntu+source': [
+<<<<<<< HEAD
         # TODO(spsurya): remove neutron-server-opendaylight fix below issue
         # https://bugs.launchpad.net/kolla/+bug/1764621
         "neutron-server-opendaylight",
         # TODO(jeffrey4l): remove tripleo-ui when following bug is fixed
         # https://bugs.launchpad.net/tripleo/+bug/1744215
+=======
+        "pacemaker-base",
+>>>>>>> 54d660e... Add Pacemaker related containers
         "tripleo-ui"
     ],
     'debian+binary': [
@@ -156,6 +161,7 @@ SKIPPED_IMAGES = {
         "nova-mksproxy",
         "novajoin-base",
         "octavia-base",
+        "pacemaker-base",
         "searchlight-base",
         "sensu-base",
         "solum-base",
@@ -167,6 +173,7 @@ SKIPPED_IMAGES = {
         "zun-base"
     ],
     'debian+source': [
+        "pacemaker-base",
         "sensu-base",
         "tripleo-ui"
     ],
@@ -182,6 +189,7 @@ SKIPPED_IMAGES = {
         "nova-mksproxy",
         "neutron-bgp-dragent",
         "ovsdpdk",
+        "pacemaker-base",
         "searchlight-base",
         "solum-base",
         "vmtp",
@@ -193,6 +201,7 @@ SKIPPED_IMAGES = {
         # https://bugs.launchpad.net/kolla/+bug/1764621
         "neutron-server-opendaylight",
         "ovsdpdk",
+        "pacemaker-base",
         # TODO(jeffrey4l): remove tripleo-ui when following bug is fixed
         # https://bugs.launchpad.net/tripleo/+bug/1744215
         "tripleo-ui"
