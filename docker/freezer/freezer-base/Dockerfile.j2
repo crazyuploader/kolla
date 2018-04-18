@@ -7,6 +7,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='freezer') }}
 
+{% set freezer_base_packages = [
+    'trickle'
+] %}
+
+{{ macros.install_packages(freezer_base_packages | customizable("packages")) }}
+
 {% if install_type == 'binary' %}
 
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
