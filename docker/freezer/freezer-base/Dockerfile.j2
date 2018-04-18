@@ -20,6 +20,12 @@ ADD freezer-base-archive /freezer-base-source
     '/freezer'
 ] %}
 
+{% set freezer_base_packages = [
+    'trickle'
+] %}
+
+{{ macros.install_packages(freezer_base_packages | customizable("packages")) }}
+
 RUN ln -s freezer-base-source/* freezer \
     && mkdir -p /etc/freezer \
     && chown -R freezer: /etc/freezer \
