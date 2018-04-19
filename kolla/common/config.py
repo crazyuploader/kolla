@@ -60,7 +60,6 @@ _PROFILE_OPTS = [
                     'kolla-toolbox',
                     'mariadb',
                     'memcached',
-                    'mongodb',
                     'opendaylight',
                     'openvswitch',
                     'ptp',
