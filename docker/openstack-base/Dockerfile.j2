@@ -5,22 +5,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
-{% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
-    {% set openstack_base_packages = [
-        'git',
-        'iproute',
-        'openssl'
-    ] %}
-
-{{ macros.install_packages(openstack_base_packages) }}
-
-{% endif %}
 {% if install_type == 'binary' %}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
 
 # TODO(Allen) Remove python-dogpile-cache after the requirement of
 # python-ironicclient is fixed.
         {% set openstack_base_packages = [
+            'git',
+            'iproute',
+            'openssl',
             'avahi-libs',
             'cups-libs',
             'fontconfig',
@@ -213,6 +206,9 @@ ENV DEBIAN_FRONTEND noninteractive
 {% elif install_type == 'source' %}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
         {% set openstack_base_packages = [
+            'git',
+            'iproute',
+            'openssl'
             'gcc',
             'gcc-c++',
             'libffi-devel',
