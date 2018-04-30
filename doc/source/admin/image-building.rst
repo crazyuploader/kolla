@@ -75,9 +75,10 @@ The operator can change the base distro with the ``-b`` option:
 There are following distros available for building images:
 
 - centos
-- oraclelinux
 - rhel
 - ubuntu
+- oraclelinux
+- debian 
 
 .. warning::
 
