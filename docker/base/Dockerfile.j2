@@ -278,10 +278,12 @@ COPY dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footpr
 {% endblock %}
 
 {% block base_ubuntu_package_sources_list %}
-{% if base_distro == 'debian' or ( base_distro == 'ubuntu' and base_arch == 'x86_64' ) %}
+{% if base_distro in ['debian', 'ubuntu'] %}
+{% if base_arch == 'x86_64' %}
 COPY sources.list.{{ base_distro }} /etc/apt/sources.list
 {% else %}
 COPY sources.list.{{ base_distro }}.{{ base_arch }} /etc/apt/sources.list
+{% endif %}
 {% endif %}
 {% endblock %}
 
@@ -345,6 +347,7 @@ COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
     ] %}
     {% set remote_apt_keys = [
       'https://people.linaro.org/~marcin.juszkiewicz/debian/stretch/Release.key',
+      'https://bintray.com/user/downloadSubjectPublicKey?username=bintray',
     ] %}
     {% set base_apt_packages = base_apt_packages +
       ['sudo',]
