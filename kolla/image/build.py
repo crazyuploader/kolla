@@ -99,10 +99,7 @@ SKIPPED_IMAGES = {
         # TODO(spsurya): remove neutron-server-opendaylight fix below issue
         # https://bugs.launchpad.net/kolla/+bug/1764621
         "neutron-server-opendaylight",
-        "ovsdpdk",
-        # TODO(jeffrey4l): remove tripleo-ui when following bug is fixed
-        # https://bugs.launchpad.net/tripleo/+bug/1744215
-        "tripleo-ui"
+        "ovsdpdk"
     ],
     'ubuntu+binary': [
         "almanach-base",
@@ -139,10 +136,7 @@ SKIPPED_IMAGES = {
         # https://bugs.launchpad.net/kolla/+bug/1764621
         "neutron-server-opendaylight",
         # There is no qdrouterd package for ubuntu bionic
-        "qdrouterd",
-        # TODO(jeffrey4l): remove tripleo-ui when following bug is fixed
-        # https://bugs.launchpad.net/tripleo/+bug/1744215
-        "tripleo-ui"
+        "qdrouterd"
     ],
     'debian+binary': [
         "almanach-base",
@@ -200,10 +194,7 @@ SKIPPED_IMAGES = {
         # TODO(spsurya): remove neutron-server-opendaylight fix below issue
         # https://bugs.launchpad.net/kolla/+bug/1764621
         "neutron-server-opendaylight",
-        "ovsdpdk",
-        # TODO(jeffrey4l): remove tripleo-ui when following bug is fixed
-        # https://bugs.launchpad.net/tripleo/+bug/1744215
-        "tripleo-ui"
+        "ovsdpdk"
     ]
 }
 
