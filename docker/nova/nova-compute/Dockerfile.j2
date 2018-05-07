@@ -48,10 +48,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         ] %}
 
         # Debian/stretch uses rtslib-fb (like CentOS does)
+        # systemd is needed to get python-guestfs installed
         {% if base_distro == 'debian' %}
             {% set nova_compute_packages = nova_compute_packages + [
                 'python-rtslib-fb',
-                'targetcli-fb'
+                'targetcli-fb',
+                'systemd/stretch-backports'
             ] %}
         {% elif base_distro == 'ubuntu' %}
             {% set nova_compute_packages = nova_compute_packages + [
