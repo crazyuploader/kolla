@@ -24,39 +24,31 @@ labels are defined and associated with the physical devices.
 
 Use cases
 ---------
-1. Deploy Kolla Ceph and enable bluestore as default (the default value of
-the parameter ``ceph_osd_store_type`` is ``bluestore`` in
-``/etc/kolla/globals.yml``)
-2. Deploy Kolla Ceph and enable filestore in the configuration file (change
-the value of the parameter ``ceph_osd_store_type`` to ``filestore`` in
-``/etc/kolla/globals.yml``)
+1. Kolla distinguishes the store type of osd mainly based on whether the label
+of the disk partition contains "_BS". If "_BS" is included, then this osd is bluestore.
+If "_BS" is not included, it is filestore.
 
 Proposed change
 ===============
 
-Exposing the store type
------------------------
-Define new configuration parameter ``ceph_osd_store_type`` in Kolla
-configuration file ``/etc/kolla/globals.yml`` to indicate the store type used
-in Kolla Ceph.
+Osd initialization
+------------------
+For osd initialization, if the disk name contains "_BS", kolla will initialize
+osd to bluestore, otherwise, kolla will initialize osd to filestore.
 
-Existing Kolla Containers
--------------------------
-In the existing Ceph-OSD container, the OSD store type will be handled when
-start the Ceph OSD container. If any one label of block, block.wal or
-block.db is defined, activate the Ceph OSD according to the configuration. If
-there is no label associated with block.wal and block.db, then activate Ceph
-OSD in one docker volume.
+For the bluestore initialization, please don't use block device with db and wal
+on the same disk. The db and wal are optional, if you do not have a higher
+performance disk, you can choose not to configure db and wal devices.
 
 Indicate block, block.wal and block.db belonging to the same Ceph OSD according
 to the partition labels, it keeps the same method used in Kolla Ceph filestore.
-* ``KOLLA_CEPH_OSD_BOOSTRAP_BS_xxx`` is the block volume label of one bluestore
+* ``KOLLA_CEPH_OSD_BOOSTRAP_BS_xxx`` is the block partition label of one bluestore
 OSD
-* ``KOLLA_CEPH_OSD_BOOSTRAP_BS_W_xxx`` is the block.wal volume label of one
+* ``KOLLA_CEPH_OSD_BOOSTRAP_BS_xxx_W`` is the block.wal partition label of one
 bluestore OSD
-* ``KOLLA_CEPH_OSD_BOOSTRAP_BS_D_xxx`` is the block.db volume label of one
+* ``KOLLA_CEPH_OSD_BOOSTRAP_BS_xxx_D`` is the block.db partition label of one
 bluestore OSD
-Here, ``xxx`` is the suffix used to indicate the above volumes belong to the
+Here, ``xxx`` is the suffix used to indicate the above partition belong to the
 same Ceph OSD.
 
 Security Impact

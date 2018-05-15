@@ -122,6 +122,21 @@ def get_id_fs_uuid(dev, use_udev):
     return id_fs_uuid
 
 
+def get_id_part_uuid(dev, use_udev):
+    if use_udev:
+        id_part_uuid = dev.get('ID_PART_ENTRY_UUID', '')
+    else:
+        out = subprocess.Popen(['/usr/sbin/blkid', '-o', 'export',  # nosec
+                                dev.device_node],
+                               stdout=subprocess.PIPE).communicate()
+        match = re.search(r'\nPARTUUID=([\w-]+)', out[0])
+        if match:
+            id_part_uuid = match.group(1)
+        else:
+            id_part_uuid = ''
+    return id_part_uuid
+
+
 def is_dev_matched_by_name(dev, name, mode, use_udev):
     if dev.get('DEVTYPE', '') == 'partition':
         dev_name = get_id_part_entry_name(dev, use_udev)
@@ -161,27 +176,76 @@ def extract_disk_info(ct, dev, name, use_udev):
         kwargs['partition'] = dev.device_node
         kwargs['partition_num'] = \
             re.sub(r'.*[^\d]', '', dev.device_node)
-        if is_dev_matched_by_name(dev, name, 'strict', use_udev):
-            kwargs['external_journal'] = False
-            # NOTE(jeffrey4l): this is only used for bootstrap osd stage and
-            # there is no journal partion at all. So it is OK to use
-            # device_node directly.
-            kwargs['journal'] = dev.device_node[:-1] + '2'
-            kwargs['journal_device'] = kwargs['device']
-            kwargs['journal_num'] = 2
+
+        dev_name = get_id_part_entry_name(dev, use_udev)
+        if "_BS" in dev_name:
+            kwargs['store_type'] = "bluestore"
+            kwargs['use_entire_disk'] = True
         else:
-            kwargs['external_journal'] = True
-            journal_name = get_id_part_entry_name(dev, use_udev) + '_J'
-            for journal in find_disk(ct, journal_name, 'strict', use_udev):
-                kwargs['journal'] = get_device_link(journal)
-                kwargs['journal_device'] = \
-                    journal.find_parent('block').device_node
-                kwargs['journal_num'] = \
-                    re.sub(r'.*[^\d]', '', journal.device_node)
-                break
-            if 'journal' not in kwargs:
-                # NOTE(SamYaple): Journal not found, not returning info
+            kwargs['store_type'] = "filestore"
+
+        if kwargs['store_type'] == "bluestore":
+            block_name = dev_name + '_B'
+            if block_name.endswith("_B_B") or block_name.endswith("_D_B")\
+                    or block_name.endswith("_W_B"):
                 return
+            for block in find_disk(ct, block_name, 'strict', use_udev):
+                kwargs['block'] = block.device_node
+                kwargs['block_device'] = \
+                    block.find_parent('block').device_node
+                kwargs['block_num'] = \
+                    re.sub(r'.*[^\d]', '', block.device_node)
+                break
+
+            if 'block' not in kwargs:
+                kwargs['block'] = dev.device_node[:-1] + '2'
+                kwargs['block_device'] = kwargs['device']
+                kwargs['block_num'] = 2
+
+            block_db_name = get_id_part_entry_name(dev, use_udev) + '_D'
+            for block_db in find_disk(ct, block_db_name, 'strict', use_udev):
+                kwargs['block_db'] = block_db.device_node
+                kwargs['block_db_device'] = \
+                    block_db.find_parent('block').device_node
+                kwargs['block_db_num'] = \
+                    re.sub(r'.*[^\d]', '', block_db.device_node)
+                kwargs['block_db_partition_uuid'] = \
+                    get_id_part_uuid(block_db, use_udev)
+                break
+
+            block_wal_name = get_id_part_entry_name(dev, use_udev) + '_W'
+            for block_wal in find_disk(ct, block_wal_name, 'strict', use_udev):
+                kwargs['block_wal'] = block_wal.device_node
+                kwargs['block_wal_device'] = \
+                    block_wal.find_parent('block').device_node
+                kwargs['block_wal_num'] = \
+                    re.sub(r'.*[^\d]', '', block_wal.device_node)
+                kwargs['block_wal_partition_uuid'] = \
+                    get_id_part_uuid(block_wal, use_udev)
+                break
+        else:
+            kwargs['partition_uuid'] = get_id_part_uuid(dev, use_udev)
+            if is_dev_matched_by_name(dev, name, 'strict', use_udev):
+                kwargs['external_journal'] = False
+                kwargs['use_entire_disk'] = True
+                kwargs['journal'] = dev.device_node[:-1] + '2'
+                kwargs['journal_device'] = kwargs['device']
+                kwargs['journal_num'] = 2
+            else:
+                kwargs['external_journal'] = True
+                journal_name = get_id_part_entry_name(dev, use_udev) + '_J'
+                for journal in find_disk(ct, journal_name, 'strict', use_udev):
+                    kwargs['journal'] = journal.device_node
+                    kwargs['journal_device'] = \
+                        journal.find_parent('block').device_node
+                    kwargs['journal_num'] = \
+                        re.sub(r'.*[^\d]', '', journal.device_node)
+                    kwargs['journal_partition_uuid'] = \
+                        get_id_part_uuid(journal, use_udev)
+                    break
+                if 'journal' not in kwargs:
+                    # NOTE(SamYaple): Journal not found, not returning info
+                    return
     else:
         kwargs['device'] = dev.device_node
     yield kwargs
