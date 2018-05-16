@@ -7,3 +7,9 @@ tag = {{ zuul.tag if zuul.pipeline == "release" else zuul.branch | basename }}
 push = false
 logs_dir = /tmp/logs/build
 template_override = /etc/kolla/template_overrides.j2
+{% if base_distro == 'debian' and install_type == 'source' and ansible_machine == 'aarch64' %}
+profile = debian_source_arm64
+
+[profiles]
+debian_source_arm64 = almanach aodh barbican blazar ceilometer ceph certmonger chrony cinder cloudkitty collectd congress cron designate dnsmasq dragonflow ec2 elasticsearch glance gnocchi grafana haproxy heat helm horizon influxdb ironic iscsid kafka karbor keepalived keystone kibana kolla kube kubernetes kubetoolbox kuryr magnum manila mariadb memcached mistral multipathd murano neutron nova novajoin octavia openvswitch ovn ovsdpdk panko prometheus ptp rabbitmq rally redis rsyslog sahara searchlight senlin solum swift tacker tempest tgtd trove vitrage vmtp watcher zaqar zookeeper zun
+{% endif %}
