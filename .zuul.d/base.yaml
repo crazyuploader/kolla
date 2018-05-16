@@ -32,6 +32,12 @@
         label: centos-7
 
 - nodeset:
+    name: kolla-debian-arm64
+    nodes:
+      - name: primary
+        label: debian-stretch-arm64
+
+- nodeset:
     name: kolla-ubuntu
     nodes:
       - name: primary
@@ -40,7 +46,7 @@
 - job:
     name: kolla-base
     parent: base
-    timeout: 10200
+    timeout: 10800
     post-timeout: 4800
     pre-run: tests/playbooks/pre.yml
     run: tests/playbooks/run.yml
@@ -52,5 +58,7 @@
     irrelevant-files:
       - ^.*\.rst$
       - ^doc/.*
+    roles:
+      - zuul: openstack-infra/zuul-jobs
     vars:
       publisher: false
