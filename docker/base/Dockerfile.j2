@@ -273,6 +273,9 @@ RUN if [ $(awk -F '=' '/DISTRIB_RELEASE/{print $2}' /etc/lsb-release) != "{{ sup
 # Customize PS1 bash shell
 RUN cat /tmp/kolla_bashrc >> /etc/bash.bashrc
 
+# NOTE(hrw): Only for checking are jobs work. Waiting for Infra team to add that into Zuul config.
+RUN echo 'Acquire::AllowInsecureRepositories "true";' >/etc/apt/apt.conf.d/allow-insecure-repos
+
 # This will prevent questions from being asked during the install
 ENV DEBIAN_FRONTEND noninteractive
 
