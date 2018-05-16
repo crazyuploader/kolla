@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f7c97a3_680a3920",
+        "filename": "docker/ceph/ceph-osd/extend_start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 24250
+      },
+      "writtenOn": "2018-05-16T08:45:07Z",
+      "side": 1,
+      "message": "I think there is no need to initialize the wal and db partitions. We use the user-supplied disk partitions. The user can define the size of this corresponding partition.",
+      "revId": "0d2caf777dc118fd967effae0aaac24d8f728cba",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_882a357c",
+        "filename": "docker/ceph/ceph-osd/extend_start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 24250
+      },
+      "writtenOn": "2018-05-16T08:45:07Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "0d2caf777dc118fd967effae0aaac24d8f728cba",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_8886b565",
+        "filename": "docker/ceph/ceph-osd/extend_start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 24250
+      },
+      "writtenOn": "2018-05-16T08:45:07Z",
+      "side": 1,
+      "message": "In filestore, the disk name as this:\n```\n 1     10487808    209715166     95G  unknown         KOLLA_CEPH_DATA_1\n 2         2048     10487807      5G  unknown         KOLLA_CEPH_DATA_1_J\n```\nSo I think the best naming convention is:\n```\nKOLLA_CEPH_DATA_BS_${OSD_ID}_B\n```",
+      "revId": "0d2caf777dc118fd967effae0aaac24d8f728cba",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_a894d137",
+        "filename": "docker/ceph/ceph-osd/extend_start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 24250
+      },
+      "writtenOn": "2018-05-16T08:45:07Z",
+      "side": 1,
+      "message": "Here you use by-partlabel to establish a symbolic links, and ceph-disk uses by-partuuid. If you use partuuid, the changes in find_disks.py may be easier.",
+      "revId": "0d2caf777dc118fd967effae0aaac24d8f728cba",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_28a0c18f",
+        "filename": "docker/ceph/ceph-osd/extend_start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 24250
+      },
+      "writtenOn": "2018-05-16T08:45:07Z",
+      "side": 1,
+      "message": "I think the name of data is better like this:\nKOLLA_CEPH_DATA_BS_2",
+      "revId": "0d2caf777dc118fd967effae0aaac24d8f728cba",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_a81931d7",
+        "filename": "docker/kolla-toolbox/find_disks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 24250
+      },
+      "writtenOn": "2018-05-16T08:45:07Z",
+      "side": 1,
+      "message": "This part of the code I think is a bit complicated to implement, and is not the same as the filestore disk acquisition style. It can be done more simply.",
+      "revId": "0d2caf777dc118fd967effae0aaac24d8f728cba",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
