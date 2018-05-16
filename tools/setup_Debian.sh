@@ -54,21 +54,23 @@ function setup_disk {
 # (SamYaple)TODO: Remove the path overriding
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
-. /etc/lsb-release
-
 # Setup Docker repo and add signing key
+distro_id=$(lsb_release -is)
+distro_id=${distro_id,,}
+distro_codename=$(lsb_release -cs)
 sudo apt-get update
 sudo apt-get -y install apt-transport-https
-sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+sudo add-apt-repository "deb https://download.docker.com/linux/${distro_id} ${distro_codename} stable"
+curl -fsSL https://download.docker.com/linux/${distro_id}/gpg | sudo apt-key add -
 sudo apt-get update
 sudo apt-get -y install --no-install-recommends docker-ce
 
+host_mtu=$(cat /sys/class/net/$(ip route|grep default|awk '{print $5}')/mtu)
 sudo service docker stop
-if [[ ${DISTRIB_CODENAME} == "trusty" ]]; then
+if [[ ${distro_codename} == "trusty" ]]; then
     sudo apt-get -y install --no-install-recommends btrfs-tools
     setup_disk
-    echo "DOCKER_OPTS=\"-s btrfs --insecure-registry 0.0.0.0/0\"" | sudo tee /etc/default/docker
+    echo "DOCKER_OPTS=\"-s btrfs --insecure-registry 0.0.0.0/0 --mtu $host_mtu\"" | sudo tee /etc/default/docker
     sudo mount --make-shared /run
     sudo service docker start
 else
@@ -76,7 +78,7 @@ else
     sudo tee /etc/systemd/system/docker.service.d/kolla.conf << EOF
 [Service]
 ExecStart=
-ExecStart=/usr/bin/dockerd --storage-driver overlay2 --insecure-registry 0.0.0.0/0
+ExecStart=/usr/bin/dockerd --storage-driver overlay2 --insecure-registry 0.0.0.0/0 --mtu $host_mtu
 MountFlags=shared
 EOF
     sudo systemctl daemon-reload
