@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5f7c97a3_f4a05194",
+        "filename": "docker/ceph/ceph-osd/extend_start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 24250
+      },
+      "writtenOn": "2018-05-17T06:28:12Z",
+      "side": 1,
+      "message": "Thank you for your detailed reply ^^.\nIn the filestore, if users do not specify a jouranl partition, kolla will use the default partition size, which is 5G. If the user specifies a partition, kolla uses only the user-specified portion. In bluestore, db and wal are not necessarily selected, so if the user specifies the disk size, then we should use the user-specified disk partitions, such as a disk can be divided into multiple partitions for multiple osd use. Users who use db and wal should refer to ceph\u0027s documentation to determine the appropriate size.",
+      "parentUuid": "5f7c97a3_b48f3974",
+      "revId": "0d2caf777dc118fd967effae0aaac24d8f728cba",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f7c97a3_882a357c",
         "filename": "docker/ceph/ceph-osd/extend_start.sh",
         "patchSetId": 5
@@ -170,6 +188,24 @@
       "side": 1,
       "message": "Thanks for the comments.\n\nThe function is used to abstract disks\u0027 information. It is not the same as filestore because that we need to find up to three disks belong to the same bluestore OSD only according to the partition label name.",
       "parentUuid": "5f7c97a3_a81931d7",
+      "revId": "0d2caf777dc118fd967effae0aaac24d8f728cba",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_14f5cd83",
+        "filename": "docker/kolla-toolbox/find_disks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 24250
+      },
+      "writtenOn": "2018-05-17T06:28:12Z",
+      "side": 1,
+      "message": "Yes, tags are the only way to collect all the information belonging to osd\u0027s disk. In my patch I use partuuid and keep the collection method consistent with the filestore.\n\nhttps://review.openstack.org/#/c/568407/2/docker/kolla-toolbox/find_disks.py",
+      "parentUuid": "5f7c97a3_d468b588",
       "revId": "0d2caf777dc118fd967effae0aaac24d8f728cba",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
