@@ -23,11 +23,15 @@ fi
 if [[ "${!KOLLA_UPGRADE[@]}" ]]; then
     if [[ "${!NEUTRON_DB_EXPAND[@]}" ]]; then
         echo "Expanding database"
-        neutron-db-manage upgrade --expand
+        neutron-db-manage --subproject neutron --expand
+        neutron-db-manage --subproject neutron-fwaas upgrade --expand
+        neutron-db-manage --subproject neutron-vpnaas upgrade --expand
     fi
     if [[ "${!NEUTRON_DB_CONTRACT[@]}" ]]; then
         echo "Contracting database"
-        neutron-db-manage upgrade --contract
+        neutron-db-manage --subproject neutron --contract
+        neutron-db-manage --subproject neutron-fwaas upgrade --contract
+        neutron-db-manage --subproject neutron-vpnaas upgrade --contract
     fi
     exit 0
 fi
