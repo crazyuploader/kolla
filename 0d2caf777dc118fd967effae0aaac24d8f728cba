@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5f7c97a3_b48f3974",
+        "filename": "docker/ceph/ceph-osd/extend_start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 24574
+      },
+      "writtenOn": "2018-05-17T05:58:37Z",
+      "side": 1,
+      "message": "Thanks a lot for the comments. :)\nInitialize block.db and block.wal by Kolla, it is the same as Ceph filestore OSD. In filestore Kolla creates 5G partition for OSD journal. 5G is the default size recommended in Ceph.\nIn bluestore, 576M is the default size of block.wal and 1G is the default size of block.db when block.wal and block.db are not in the same device as block.\nRegarding the above reasons, Kolla creates the block.wal and block.db partitions to avoid some risks.",
+      "parentUuid": "5f7c97a3_680a3920",
+      "revId": "0d2caf777dc118fd967effae0aaac24d8f728cba",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f7c97a3_882a357c",
         "filename": "docker/ceph/ceph-osd/extend_start.sh",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2018-05-16T08:45:07Z",
       "side": 1,
       "message": "Same as above.",
+      "revId": "0d2caf777dc118fd967effae0aaac24d8f728cba",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_34f1e902",
+        "filename": "docker/ceph/ceph-osd/extend_start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 24574
+      },
+      "writtenOn": "2018-05-17T05:58:37Z",
+      "side": 1,
+      "message": "The same as the above.",
+      "parentUuid": "5f7c97a3_882a357c",
       "revId": "0d2caf777dc118fd967effae0aaac24d8f728cba",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "5f7c97a3_5444a51b",
+        "filename": "docker/ceph/ceph-osd/extend_start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 24574
+      },
+      "writtenOn": "2018-05-17T05:58:37Z",
+      "side": 1,
+      "message": "In Ceph bluestore OSD, up to three disks can be allocated to one OSD. The label name is the only hint used to gather all disks belong to the same OSD (please refer to specs/kolla-ceph-bluestore.rst). \n\nThe functions in find_disks.py has to take partition label and process it. From this point, partlabel is better.\n\nIn fact, both partuuid and partlabel are supported in Ceph.",
+      "parentUuid": "5f7c97a3_a894d137",
+      "revId": "0d2caf777dc118fd967effae0aaac24d8f728cba",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f7c97a3_28a0c18f",
         "filename": "docker/ceph/ceph-osd/extend_start.sh",
         "patchSetId": 5
@@ -98,6 +152,24 @@
       "writtenOn": "2018-05-16T08:45:07Z",
       "side": 1,
       "message": "This part of the code I think is a bit complicated to implement, and is not the same as the filestore disk acquisition style. It can be done more simply.",
+      "revId": "0d2caf777dc118fd967effae0aaac24d8f728cba",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_d468b588",
+        "filename": "docker/kolla-toolbox/find_disks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 24574
+      },
+      "writtenOn": "2018-05-17T05:58:37Z",
+      "side": 1,
+      "message": "Thanks for the comments.\n\nThe function is used to abstract disks\u0027 information. It is not the same as filestore because that we need to find up to three disks belong to the same bluestore OSD only according to the partition label name.",
+      "parentUuid": "5f7c97a3_a81931d7",
       "revId": "0d2caf777dc118fd967effae0aaac24d8f728cba",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
