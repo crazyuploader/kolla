@@ -9,7 +9,28 @@ COPY keystone_bootstrap.sh /usr/local/bin/kolla_keystone_bootstrap
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_keystone_bootstrap
 
-{% if install_type == 'source' %}
+{% if install_type == 'binary' %}
+    {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+        {% set keystone_base_packages = [
+            'mod_auth_kerb',
+            'python-requests-kerberos',
+        ] %}
+    {% elif base_distro in ['debian', 'ubuntu'] %}
+        {% set keystone_base_packages = [
+            'libapache2-mod-auth-kerb',
+            'python-requests-kerberos',
+        ] %}
+    {% endif %}
+{% elif install_type == 'source' %}
+    {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+        {% set keystone_base_packages = [
+            'mod_auth_kerb',
+        ] %}
+    {% elif base_distro in ['debian', 'ubuntu'] %}
+        {% set keystone_base_packages = [
+            'libapache2-mod-auth-kerb',
+        ] %}
+    {% endif %}
 ADD plugins-archive /
 
 {% set keystone_plugins_pip_packages = [
