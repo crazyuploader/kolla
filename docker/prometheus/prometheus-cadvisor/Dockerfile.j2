@@ -3,13 +3,22 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block prometheus_cadvisor_header %}{% endblock %}
 
+{% if base_arch not in ['aarch64', 'x86_64'] %}
+
+RUN echo 'There are no cadvisor external repositories for {{ base_arch }}' \
+    && /bin/false
+
+{% endif %}
 {% block prometheus_cadvisor_repository_version %}
 ENV prometheus_cadvisor_version=0.27.4
 {% endblock %}
 
 {% block prometheus_cadvisor_install %}
-RUN curl -ssL -o /opt/cadvisor https://github.com/google/cadvisor/releases/download/v${prometheus_cadvisor_version}/cadvisor \
-    && chmod 755 /opt/cadvisor
+{% if base_arch == 'aarch64' %}
+RUN curl -ssL -o /opt/cadvisor https://github.com/niedbalski/cadvisor/releases/download/v${prometheus_cadvisor_version}-{{base_arch}}/cadvisor.{{base_arch}} && chmod 0755 /opt/cadvisor
+{% else %}
+RUN curl -ssL -o /opt/cadvisor https://github.com/google/cadvisor/releases/download/v${prometheus_cadvisor_version}/cadvisor && chmod 0755 /opt/cadvisor
+{% endif %}
 {% endblock %}
 
 {% block prometheus_cadvisor_footer %}{% endblock %}
