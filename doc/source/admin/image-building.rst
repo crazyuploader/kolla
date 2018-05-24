@@ -36,9 +36,8 @@ But you should only do that for testing purposes, if at all.
 .. end
 
 The location of the generated configuration file is
-``etc/kolla/kolla-build.conf``, it can also be copied to ``/etc/kolla``. The
-default location is one of ``/etc/kolla/kolla-build.conf`` or
-``etc/kolla/kolla-build.conf``.
+``etc/kolla/kolla-build.conf``, it can be copied to ``/etc/kolla``. The
+default location is ``/etc/kolla/kolla-build.conf``.
 
 Building kolla images
 =====================
@@ -207,15 +206,15 @@ installed from source code. The default method of the OpenStack install is
 .. end
 
 The locations of OpenStack source code are written in
-``etc/kolla/kolla-build.conf``.
+``/etc/kolla/kolla-build.conf``.
 Now the source type supports ``url``, ``git``, and ``local``. The location of
 the ``local`` source type can point to either a directory containing the source
 code or to a tarball of the source. The ``local`` source type permits to make
 the best use of the Docker cache.
 
-The ``etc/kolla/kolla-build.conf`` file looks like:
+The ``/etc/kolla/kolla-build.conf`` file looks like:
 
-.. path etc/kolla/kolla-build.conf
+.. path /etc/kolla/kolla-build.conf
 .. code-block:: ini
 
    [glance-base]
