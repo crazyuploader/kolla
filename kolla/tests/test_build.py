@@ -187,7 +187,7 @@ class TasksTest(base.TestCase):
         self.assertIsNone(get_result)
         self.assertEqual(self.image.status, build.STATUS_ERROR)
         mock_get.assert_called_once_with(self.image.source['source'],
-                                         timeout=120)
+                                         timeout=300)
 
         self.assertFalse(builder.success)
 

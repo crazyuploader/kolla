@@ -248,7 +248,7 @@ _CLI_OPTS = [
                help='The Docker tag'),
     cfg.BoolOpt('template-only', default=False,
                 help="Don't build images. Generate Dockerfile only"),
-    cfg.IntOpt('timeout', default=120,
+    cfg.IntOpt('timeout', default=300,
                help='Time in seconds after which any operation times out'),
     cfg.MultiOpt('template-override', types.String(),
                  help='Path to template override file'),
