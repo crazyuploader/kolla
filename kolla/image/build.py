@@ -95,6 +95,7 @@ SKIPPED_IMAGES = {
         "zun-base",
     ],
     'centos+source': [
+        "logstash",
         # TODO(spsurya): remove neutron-server-opendaylight fix below issue
         # https://bugs.launchpad.net/kolla/+bug/1764621
         "neutron-server-opendaylight",
@@ -119,6 +120,7 @@ SKIPPED_IMAGES = {
         "ironic-neutron-agent",
         "karbor-base",
         "kuryr-base",
+        "logstash",
         "mistral-event-engine",
         "monasca-base",
         "nova-mksproxy",
@@ -136,6 +138,7 @@ SKIPPED_IMAGES = {
         "zun-base",
     ],
     'ubuntu+source': [
+        "logstash",
         # TODO(spsurya): remove neutron-server-opendaylight fix below issue
         # https://bugs.launchpad.net/kolla/+bug/1764621
         "neutron-server-opendaylight",
@@ -158,6 +161,7 @@ SKIPPED_IMAGES = {
         "ironic-neutron-agent",
         "karbor-base",
         "kuryr-base",
+        "logstash",
         "mistral-event-engine",
         "monasca-base",
         "nova-mksproxy",
@@ -174,6 +178,7 @@ SKIPPED_IMAGES = {
         "zun-base"
     ],
     'debian+source': [
+        "logstash",
         "sensu-base",
         "tripleo-ui"
     ],
@@ -185,6 +190,7 @@ SKIPPED_IMAGES = {
         "freezer-base",
         "karbor-base",
         "kuryr-base",
+        "logstash",
         "monasca-base",
         "nova-mksproxy",
         "neutron-bgp-dragent",
@@ -196,6 +202,7 @@ SKIPPED_IMAGES = {
     ],
     'oraclelinux+source': [
         "bifrost-base",
+        "logstash",
         # TODO(spsurya): remove neutron-server-opendaylight fix below issue
         # https://bugs.launchpad.net/kolla/+bug/1764621
         "neutron-server-opendaylight",
