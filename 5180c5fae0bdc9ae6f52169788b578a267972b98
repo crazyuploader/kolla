@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f7c97a3_216e8996",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2018-06-04T09:07:12Z",
+      "side": 1,
+      "message": "I\u0027m thinking it would be better (if possible) to have the rpm packaging to symlink the scripts to /usr/share/openstack-dashboard/openstack_dashboard/local/enabled/ rather than moving them.",
+      "revId": "5180c5fae0bdc9ae6f52169788b578a267972b98",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_41daa54b",
+        "filename": "docker/horizon/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2018-06-04T09:07:12Z",
+      "side": 1,
+      "message": "This will break if for some reason we chose to build horizon image without manila plugin. I\u0027m wondering if a better solution wouldn\u0027t be to change the openstack-manila-ui packaging instead. It seems it\u0027s not consistent with the other horizon plugins, sahara being another exception that needs to be fixed.\n\nWe should at the very least make sure the image can build without openstack-manila-ui.",
+      "revId": "5180c5fae0bdc9ae6f52169788b578a267972b98",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
