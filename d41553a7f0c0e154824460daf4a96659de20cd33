@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "5f7c97a3_2bc26d54",
+        "filename": "specs/mariadb-backup-recovery.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2018-06-08T15:22:00Z",
+      "side": 1,
+      "message": "Would this be a configuration option? With a default something like:\n\nmariadb_backup_host: \"{{ groups[\u0027mariadb\u0027][0] }}\"",
+      "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_0b9a116e",
+        "filename": "specs/mariadb-backup-recovery.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2018-06-08T15:22:00Z",
+      "side": 1,
+      "message": "Could mention the in-container vs. out-of-container tradeoff here. If kolla is to manage the scheduling, I think an in-container cron job (separate from the existing cron-tainer) is going to offer least friction.",
+      "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_0b73f14f",
+        "filename": "specs/mariadb-backup-recovery.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2018-06-08T15:22:00Z",
+      "side": 1,
+      "message": "Would be good to see a workflow that includes rolling back to an archived backup, as well as the most recent.",
+      "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_ebe1d5d1",
+        "filename": "specs/mariadb-backup-recovery.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2018-06-08T15:22:00Z",
+      "side": 1,
+      "message": "Could we use some clever scheduling to back up each DB at a different time of day to ease the load? Or at least make this configurable, I guess some sites might want to backup everything overnight.",
+      "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f7c97a3_4f30289f",
         "filename": "specs/mariadb-backup-recovery.rst",
         "patchSetId": 1
@@ -13,6 +81,58 @@
       "writtenOn": "2018-06-07T20:13:51Z",
       "side": 1,
       "message": "Seems like kolla-toolbox could house this?",
+      "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_0bef71b1",
+        "filename": "specs/mariadb-backup-recovery.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2018-06-08T15:22:00Z",
+      "side": 1,
+      "message": "While we could use the kolla-toolbox image, we couldn\u0027t use the kolla_toolbox container as the backup container needs access to the backup docker volume, and we wouldn\u0027t want to expose that inside kolla_toolbox. In that case, perhaps it makes sense to stick with a purpose-built image with less bloat.",
+      "parentUuid": "5f7c97a3_4f30289f",
+      "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_cb13b9b7",
+        "filename": "specs/mariadb-backup-recovery.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2018-06-08T15:22:00Z",
+      "side": 1,
+      "message": "An in-container scheduling approach (if we go down that path) would require some support in kolla and kolla ansible.",
+      "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_ab83ddca",
+        "filename": "specs/mariadb-backup-recovery.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2018-06-08T15:22:00Z",
+      "side": 1,
+      "message": "Kolla doesn\u0027t really have any tests like this currently, so I\u0027m not sure exactly where it would fit in. It would be great to see though, and we do need to start improving coverage of features like this.",
       "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
