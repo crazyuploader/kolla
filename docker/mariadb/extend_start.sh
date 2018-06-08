@@ -6,9 +6,9 @@ function bootstrap_db {
     # NOTE(huikang): the location of mysql's socket file varies depending on the OS distributions.
     # Querying the cluster status has to be executed after the existence of mysql.sock and mariadb.pid.
     TIMEOUT=${DB_MAX_TIMEOUT:-60}
-    while [[ ! -S /var/lib/mysql/mysql.sock ]] && \
-          [[ ! -S /var/run/mysqld/mysqld.sock ]] || \
-          [[ ! -f /var/lib/mysql/mariadb.pid ]]; do
+    until [[ -S /var/lib/mysql/mysql.sock ]] && \
+          [[ -S /var/run/mysqld/mysqld.sock ]] && \
+          [[ -f /var/lib/mysql/mariadb.pid ]]; do
         if [[ ${TIMEOUT} -gt 0 ]]; then
             let TIMEOUT-=1
             sleep 1
