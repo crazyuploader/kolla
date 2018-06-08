@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f7c97a3_2b002d02",
+        "filename": "docker/mariadb/extend_start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 20778
+      },
+      "writtenOn": "2018-06-08T15:41:09Z",
+      "side": 1,
+      "message": "hmm now that test would loop until two sock files are present on disk, which would never happen.\n\nSeems like the issue we had was that if a lingering pidfile from an old run is there at the time bootstrap_db is run, we won\u0027t wait until mysqld is properly initialized and creates the sockfile on disk.\n\nWhy not rather remove the pidfile if it exists and contains a dead pid before calling bootstrap_db?",
+      "revId": "301a87dec0fc3e19e9439db3ddf9332b8da400cb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
