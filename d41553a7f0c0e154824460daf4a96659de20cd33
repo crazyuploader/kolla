@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5f7c97a3_22a03ef4",
+        "filename": "specs/mariadb-backup-recovery.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 9820
+      },
+      "writtenOn": "2018-06-10T08:50:48Z",
+      "side": 1,
+      "message": "There would be some risk if we only have one full backup data, and all others are incremental backup. if one of the incremetal backup has problem, all later backup will be useless.\n\nWe are using XtraBackup in our Environment as Cronjob on each of the controller nodes. Our backup plan is(Just a sample):\n1. we do one full backup every one day.\n2. do incremetal backup every one hour.\n3. Keep full backup for two weeks, keep incremetal backup for one day.\n\n\nDo we consider to use \"cronjob\" way to instead of ansible playbook? \n\nThanks!",
+      "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f7c97a3_2bc26d54",
         "filename": "specs/mariadb-backup-recovery.rst",
         "patchSetId": 1
