@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "5f7c97a3_eb68daf4",
+        "filename": "specs/mariadb-backup-recovery.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2018-06-11T08:08:00Z",
+      "side": 1,
+      "message": "IIRC percona packages are in EPEL repositories only in RHEL based distros. We are trying to remove epel from repositories for only use RDOs and other centos official repos",
+      "range": {
+        "startLine": 66,
+        "startChar": 47,
+        "endLine": 66,
+        "endChar": 54
+      },
+      "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_0b5d1678",
+        "filename": "specs/mariadb-backup-recovery.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2018-06-11T08:08:00Z",
+      "side": 1,
+      "message": "this config could be integrated into same mariadb role with a variable to enable it",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 20
+      },
+      "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f7c97a3_22a03ef4",
         "filename": "specs/mariadb-backup-recovery.rst",
         "patchSetId": 1
@@ -13,6 +59,24 @@
       "writtenOn": "2018-06-10T08:50:48Z",
       "side": 1,
       "message": "There would be some risk if we only have one full backup data, and all others are incremental backup. if one of the incremetal backup has problem, all later backup will be useless.\n\nWe are using XtraBackup in our Environment as Cronjob on each of the controller nodes. Our backup plan is(Just a sample):\n1. we do one full backup every one day.\n2. do incremetal backup every one hour.\n3. Keep full backup for two weeks, keep incremetal backup for one day.\n\n\nDo we consider to use \"cronjob\" way to instead of ansible playbook? \n\nThanks!",
+      "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_cbd71ebf",
+        "filename": "specs/mariadb-backup-recovery.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2018-06-11T08:08:00Z",
+      "side": 1,
+      "message": "Agree, a cron could be implemented in the container, check fernet-rotate.sh script in keystone role.similar behavior",
+      "parentUuid": "5f7c97a3_22a03ef4",
       "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -47,6 +111,24 @@
       "writtenOn": "2018-06-08T15:22:00Z",
       "side": 1,
       "message": "Could mention the in-container vs. out-of-container tradeoff here. If kolla is to manage the scheduling, I think an in-container cron job (separate from the existing cron-tainer) is going to offer least friction.",
+      "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_2bf01267",
+        "filename": "specs/mariadb-backup-recovery.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2018-06-11T08:08:00Z",
+      "side": 1,
+      "message": "agree",
+      "parentUuid": "5f7c97a3_0b9a116e",
       "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
