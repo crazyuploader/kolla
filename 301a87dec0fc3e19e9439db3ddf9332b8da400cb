@@ -33,6 +33,24 @@
       "revId": "301a87dec0fc3e19e9439db3ddf9332b8da400cb",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_c77fd7dc",
+        "filename": "docker/mariadb/extend_start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 11090
+      },
+      "writtenOn": "2018-06-13T08:34:36Z",
+      "side": 1,
+      "message": "I agree about mysqld.sock. I will correct in next review.\n\nConcerning issues that might happen.\n\nFirst issue. Initial bootstrap of MariaDB. It\u0027s first start of container. Sock file and pid files were never present. There will be delay between actual start of mariadb and the time when it will be ready to server connections. In most of cases it\u0027s not visible but that may happen. Also, when you have galera, this case will be more visible as galera module will allow MariaDB to serve on not depending on internal logic. For instance it may close sock when galera lost the quorum.\n\nSecond issue (The case you are trying to describe). Second and further runs of MariaDB container. In that case sock file and pid file may present from previous run. MariaDB will make some house keeping . So it will update pid file with actual PID it will recreate sock files. Though it affects the start up script as it relies on those files rather than on data. If you look how we fixed that in OCF, there is a logic to check if PID from pid file is running.\n\nhttps://github.com/ClusterLabs/resource-agents/blob/master/heartbeat/mysql-common.sh#L135-L144",
+      "parentUuid": "5f7c97a3_2b002d02",
+      "revId": "301a87dec0fc3e19e9439db3ddf9332b8da400cb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
