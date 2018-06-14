@@ -27,6 +27,7 @@ Use cases
 1. Deploy Kolla Ceph and enable bluestore as default (the default value of
 the parameter ``ceph_osd_store_type`` is ``bluestore`` in
 ``/etc/kolla/globals.yml``)
+
 2. Deploy Kolla Ceph and enable filestore in the configuration file (change
 the value of the parameter ``ceph_osd_store_type`` to ``filestore`` in
 ``/etc/kolla/globals.yml``)
@@ -43,21 +44,19 @@ in Kolla Ceph.
 Existing Kolla Containers
 -------------------------
 In the existing Ceph-OSD container, the OSD store type will be handled when
-start the Ceph OSD container. If any one label of block, block.wal or
-block.db is defined, activate the Ceph OSD according to the configuration. If
-there is no label associated with block.wal and block.db, then activate Ceph
-OSD in one docker volume.
+start the Ceph OSD container. There are four disk partition types in the
+bluestore, such as ``OSD DATA``, ``BLOCK``, ``WAL``, and ``DB``. See [3]. The
+following types of labels in kolla correspond to disk partitions:
 
-Indicate block, block.wal and block.db belonging to the same Ceph OSD according
-to the partition labels, it keeps the same method used in Kolla Ceph filestore.
-* ``KOLLA_CEPH_OSD_BOOSTRAP_BS_xxx`` is the block volume label of one bluestore
-OSD
-* ``KOLLA_CEPH_OSD_BOOSTRAP_BS_W_xxx`` is the block.wal volume label of one
-bluestore OSD
-* ``KOLLA_CEPH_OSD_BOOSTRAP_BS_D_xxx`` is the block.db volume label of one
-bluestore OSD
+* ``KOLLA_CEPH_OSD_BOOSTRAP_BS_xxx`` means this partition will be used as ``OSD DATA``, or as ``OSD DATA`` and ``BLOCK`` when no corresponding block label is defined
+* ``KOLLA_CEPH_OSD_BOOSTRAP_BS_xxx_B`` means this partition will be used as ``BLOCK``
+* ``KOLLA_CEPH_OSD_BOOSTRAP_BS_xxx_W`` means this partition will be used as ``WAL``
+* ``KOLLA_CEPH_OSD_BOOSTRAP_BS_xxx_D`` means this partition will be used as ``DB``
+
 Here, ``xxx`` is the suffix used to indicate the above volumes belong to the
-same Ceph OSD.
+same Ceph OSD. In addition, users can also use this label directly:
+
+* ``KOLLA_CEPH_OSD_BOOSTRAP_BS`` means this partition will be used as ``OSD DATA`` and ``BLOCK``
 
 Security Impact
 ---------------
@@ -74,6 +73,10 @@ Assignee(s)
 -----------
   Tone Zhang (tone_zrt)
 
+Updater(s)
+-----------
+  Wang Wei (wangwei)
+
 Milestones
 ----------
 Target Milestone for completion: Rocky
@@ -81,8 +84,7 @@ Target Milestone for completion: Rocky
 Work Items
 ----------
 1. Expose OSD store type in Kolla configuration file
-2. Check disk partition labels when start Ceph-OSD container if the store
-type is bluestore
+2. Check disk partition labels when start Ceph-OSD container if the store type is bluestore
 3. Modify the Ceph-OSD starting script to support bluestore
 4. Active block, block.wal and block.db configurable in Ceph bluestore OSD
 
@@ -99,5 +101,6 @@ bluestore OSD.
 
 References
 ==========
-[1] http://docs.ceph.com/docs/master/
-[2] https://docs.openstack.org/kolla-ansible/latest/reference/ceph-guide.html
+.. [1] http://docs.ceph.com/docs/master/
+.. [2] https://docs.openstack.org/kolla-ansible/latest/reference/ceph-guide.html
+.. [3] http://docs.ceph.com/docs/mimic/rados/configuration/bluestore-config-ref/
