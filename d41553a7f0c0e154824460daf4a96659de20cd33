@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "5f7c97a3_bfec0e29",
+        "filename": "specs/mariadb-backup-recovery.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 9820
+      },
+      "writtenOn": "2018-06-14T01:17:16Z",
+      "side": 1,
+      "message": "If we do it in cronjob way, the frequency and full/incremetal may need to be considered, otherwise cronjob will be meanless. Maybe let operator to configure the backup frequency and backup rotate frequency.",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_7ff2f606",
+        "filename": "specs/mariadb-backup-recovery.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 9820
+      },
+      "writtenOn": "2018-06-14T01:17:16Z",
+      "side": 1,
+      "message": "One way is transfer it to elsewhere. or maybe we do it on all mariadb node(typically three controllers).",
+      "range": {
+        "startLine": 51,
+        "startChar": 67,
+        "endLine": 53,
+        "endChar": 43
+      },
+      "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f7c97a3_eb68daf4",
         "filename": "specs/mariadb-backup-recovery.rst",
         "patchSetId": 1
@@ -36,6 +82,30 @@
       "writtenOn": "2018-06-11T08:08:00Z",
       "side": 1,
       "message": "this config could be integrated into same mariadb role with a variable to enable it",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 20
+      },
+      "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_1fdd026f",
+        "filename": "specs/mariadb-backup-recovery.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 9820
+      },
+      "writtenOn": "2018-06-14T01:17:16Z",
+      "side": 1,
+      "message": "Agree, it could be in mariadb role.",
+      "parentUuid": "5f7c97a3_0b5d1678",
       "range": {
         "startLine": 77,
         "startChar": 2,
@@ -94,6 +164,24 @@
       "writtenOn": "2018-06-08T15:22:00Z",
       "side": 1,
       "message": "Would this be a configuration option? With a default something like:\n\nmariadb_backup_host: \"{{ groups[\u0027mariadb\u0027][0] }}\"",
+      "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_bf3ace94",
+        "filename": "specs/mariadb-backup-recovery.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 9820
+      },
+      "writtenOn": "2018-06-14T01:17:16Z",
+      "side": 1,
+      "message": "or maybe descovery one host which in primary state.",
+      "parentUuid": "5f7c97a3_2bc26d54",
       "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -163,6 +251,24 @@
       "writtenOn": "2018-06-08T15:22:00Z",
       "side": 1,
       "message": "Could we use some clever scheduling to back up each DB at a different time of day to ease the load? Or at least make this configurable, I guess some sites might want to backup everything overnight.",
+      "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_1f22e252",
+        "filename": "specs/mariadb-backup-recovery.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 9820
+      },
+      "writtenOn": "2018-06-14T01:17:16Z",
+      "side": 1,
+      "message": "Agree. Backup it in lower load time, and do a full backup per day, do incremetal backup base on the full backup of last day.\n\nWe tested the backup performance in 60 compute nodes env. our mysql is about 1G (we enable nova/neutron/keystone/glance basic service), and while backup we do rally test to call api. It takes about 1 min to do a full backup. and takes about 10+s to do incremetal backup.",
+      "parentUuid": "5f7c97a3_ebe1d5d1",
       "revId": "d41553a7f0c0e154824460daf4a96659de20cd33",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
