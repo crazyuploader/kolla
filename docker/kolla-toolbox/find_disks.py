@@ -150,6 +150,178 @@ def get_device_link(dev):
     return dev.device_node
 
 
+def get_dev_by_partition(ct, name, use_udev, partition):
+    for dev in find_disk(ct, name, 'prefix', use_udev):
+        if dev.device_node == partition:
+            return dev
+
+
+def get_ceph_partition(ct, use_udev, part_prefix, part_name='',
+                       use_entire=False, osd_dev=None):
+    part_info = dict()
+    part_dev = None
+    if part_prefix == 'osd':
+        part_dev = osd_dev
+    elif part_prefix == 'bs_blk' and use_entire:
+        part_dev = osd_dev
+    elif part_prefix == 'journal' and use_entire:
+        part_dev = osd_dev
+    else:
+        for ceph_dev in find_disk(ct, part_name, 'strict', use_udev):
+            part_dev = ceph_dev
+            break
+
+    if not part_dev:
+        return part_info
+
+    if use_entire:
+        part_info[part_prefix + '_partition'] = part_dev.device_node[:-1] + '2'
+        part_info[part_prefix + '_device'] = \
+            part_dev.find_parent('block').device_node
+        part_info[part_prefix + '_partition_num'] = 2
+    else:
+        if part_prefix == 'journal':
+            part_info[part_prefix + '_partition'] = get_device_link(part_dev)
+        else:
+            part_info[part_prefix + '_partition'] = part_dev.device_node
+        part_info[part_prefix + '_device'] = \
+            part_dev.find_parent('block').device_node
+        part_info[part_prefix + '_partition_num'] = \
+            re.sub(r'.*[^\d]', '', part_dev.device_node)
+    return part_info
+
+
+def is_ceph_osd_partition(part_name, store_type):
+    if store_type == 'bluestore':
+        if part_name.endswith("_B") or part_name.endswith("_W") \
+                or part_name.endswith("_D"):
+            return False
+    elif store_type == 'filestore' and part_name.endswith("_J"):
+        return False
+    return True
+
+
+def is_bs_osd_use_entire(ct, osd_dev, name, use_udev, osd_name):
+    if is_dev_matched_by_name(osd_dev, name, 'strict', use_udev):
+        return True
+
+    block_name = osd_name + '_B'
+    for block in find_disk(ct, block_name, 'strict', use_udev):
+        if block:
+            return False
+    return True
+
+
+def is_bs_partition_valid(ct, name, use_udev, part_prefix, part_info):
+    if not part_info:
+        return False
+
+    if int(part_info[part_prefix + '_partition_num']) == 1:
+        return True
+
+    # Check the first partition is osd and whether the entire disk is used
+    first_part = part_info[part_prefix + '_partition'][:-1] + '1'
+    first_dev = get_dev_by_partition(ct, name, use_udev, first_part)
+    if not first_dev:
+        return True
+
+    first_name = get_id_part_entry_name(first_dev, use_udev)
+    if is_ceph_osd_partition(first_name, 'bluestore') and \
+            is_bs_osd_use_entire(ct, first_dev, name, use_udev, first_name):
+        return False
+    return True
+
+
+def get_ceph_bluestore_info(ct, osd_dev, name, use_udev, kwargs, osd_name):
+    block_prefix = 'bs_blk'
+    block_name = osd_name + '_B'
+    if is_bs_osd_use_entire(ct, osd_dev, name, use_udev, osd_name):
+        # NOTE(WangWei): If partition label is 'KOLLA_CEPH_OSD_BOOTSTRAP_BS',
+        # or 'KOLLA_CEPH_OSD_BOOTSTRAP_BS_xxx' and no block partition was
+        # found, then kolla will automatically initialize the entire disk,
+        # please make sure the osd_partition_num is 1.
+        if int(kwargs['osd_partition_num']) != 1:
+            return
+        block_info = get_ceph_partition(ct, use_udev, block_prefix,
+                                        use_entire=True, osd_dev=osd_dev)
+        kwargs.update(block_info)
+        kwargs['use_entire_disk'] = True
+    else:
+        block_info = get_ceph_partition(ct, use_udev, block_prefix,
+                                        block_name)
+        # NOTE(WangWei): If there is another osd on the disk where block is
+        # located, and the "use_entire_disk" of osd is true, then the block
+        # information is invalid.
+        if not is_bs_partition_valid(ct, name, use_udev, block_prefix,
+                                     block_info):
+            return
+        kwargs.update(block_info)
+        kwargs['use_entire_disk'] = False
+
+    if is_dev_matched_by_name(osd_dev, name, 'strict', use_udev):
+        exist_osd_suffix = False
+    else:
+        exist_osd_suffix = True
+
+    # NOTE(WangWei):It only look for wal and db disk information when user
+    # use the suffix, for example, 'KOLLA_CEPH_OSD_BOOTSTRAP_BS_FOO1'.
+    if exist_osd_suffix:
+        wal_prefix = 'bs_wal'
+        wal_name = osd_name + '_W'
+        wal_info = get_ceph_partition(ct, use_udev, wal_prefix, wal_name)
+        if is_bs_partition_valid(ct, name, use_udev, wal_prefix, wal_info):
+            kwargs.update(wal_info)
+
+        db_prefix = 'bs_db'
+        db_name = osd_name + '_D'
+        db_info = get_ceph_partition(ct, use_udev, db_prefix, db_name)
+        if is_bs_partition_valid(ct, name, use_udev, db_prefix, db_info):
+            kwargs.update(db_info)
+    return True
+
+
+def get_ceph_disk_info(ct, dev, name, use_udev, kwargs):
+    osd_name = get_id_part_entry_name(dev, use_udev)
+    if '_BS' in name:
+        kwargs['store_type'] = 'bluestore'
+    elif '_BS' not in name and '_BS' not in osd_name:
+        kwargs['store_type'] = 'filestore'
+    else:
+        return
+
+    if not is_ceph_osd_partition(osd_name, kwargs['store_type']):
+        return
+
+    osd_prefix = 'osd'
+    osd_info = get_ceph_partition(ct, use_udev, osd_prefix, osd_dev=dev)
+    kwargs.update(osd_info)
+
+    if kwargs['store_type'] == 'bluestore':
+        if not get_ceph_bluestore_info(ct, dev, name, use_udev, kwargs,
+                                       osd_name):
+            return
+    else:
+        journal_prefix = 'journal'
+        journal_name = osd_name + '_J'
+        if is_dev_matched_by_name(dev, name, 'strict', use_udev):
+            # NOTE(jeffrey4l): this is only used for bootstrap osd stage and
+            # there is no journal partion at all. So it is OK to use
+            # device_node directly.
+            kwargs['use_entire_disk'] = True
+            journal_info = get_ceph_partition(ct, use_udev, journal_prefix,
+                                              use_entire=True, osd_dev=dev)
+            kwargs.update(journal_info)
+        else:
+            kwargs['use_entire_disk'] = False
+            journal_info = get_ceph_partition(ct, use_udev, journal_prefix,
+                                              journal_name)
+            if not journal_info:
+                # NOTE(SamYaple): Journal not found, not returning info
+                return
+            kwargs.update(journal_info)
+    return True
+
+
 def extract_disk_info(ct, dev, name, use_udev):
     if not dev:
         return
@@ -157,169 +329,17 @@ def extract_disk_info(ct, dev, name, use_udev):
     kwargs['fs_uuid'] = get_id_fs_uuid(dev, use_udev)
     kwargs['fs_label'] = dev.get('ID_FS_LABEL', '')
     if dev.get('DEVTYPE', '') == 'partition':
-        kwargs['partition_label'] = name
-        kwargs['device'] = dev.find_parent('block').device_node
-        kwargs['partition'] = dev.device_node
-        kwargs['partition_num'] = \
-            re.sub(r'.*[^\d]', '', dev.device_node)
-        if is_dev_matched_by_name(dev, name, 'strict', use_udev):
-            kwargs['external_journal'] = False
-            # NOTE(jeffrey4l): this is only used for bootstrap osd stage and
-            # there is no journal partion at all. So it is OK to use
-            # device_node directly.
-            kwargs['journal'] = dev.device_node[:-1] + '2'
-            kwargs['journal_device'] = kwargs['device']
-            kwargs['journal_num'] = 2
-        else:
-            kwargs['external_journal'] = True
-            journal_name = get_id_part_entry_name(dev, use_udev) + '_J'
-            for journal in find_disk(ct, journal_name, 'strict', use_udev):
-                kwargs['journal'] = get_device_link(journal)
-                kwargs['journal_device'] = \
-                    journal.find_parent('block').device_node
-                kwargs['journal_num'] = \
-                    re.sub(r'.*[^\d]', '', journal.device_node)
-                break
-            if 'journal' not in kwargs:
-                # NOTE(SamYaple): Journal not found, not returning info
+        if "CEPH" in name:
+            if not get_ceph_disk_info(ct, dev, name, use_udev, kwargs):
                 return
+        else:
+            kwargs['device'] = dev.find_parent('block').device_node
+            kwargs['partition'] = dev.device_node
+            kwargs['partition_num'] = \
+                re.sub(r'.*[^\d]', '', dev.device_node)
     else:
         kwargs['device'] = dev.device_node
     yield kwargs
-
-
-def extract_disk_info_bs(ct, dev, name, use_udev):
-    if not dev:
-        return
-    kwargs = dict(bs_blk_label='', bs_blk_device='', bs_db_label='',
-                  bs_db_device='', bs_wal_label='', bs_wal_device='',
-                  bs_wal_partition_num='', bs_db_partition_num='',
-                  bs_blk_partition_num='', partition='', partition_label='',
-                  partition_num='', device='', partition_usage='')
-    kwargs['fs_uuid'] = get_id_fs_uuid(dev, use_udev)
-    kwargs['fs_label'] = dev.get('ID_FS_LABEL', '')
-
-    if dev.get('DEVTYPE', '') == 'partition':
-        actual_name = get_id_part_entry_name(dev, use_udev)
-
-        if (('BOOTSTRAP_BS' in name or 'BSDATA' in name)
-                and name in actual_name):
-            if '_BS_B' in actual_name:
-                kwargs['partition_usage'] = 'block'
-                kwargs['bs_blk_partition_num'] = \
-                    re.sub(r'.*[^\d]', '', dev.device_node)
-                kwargs['bs_blk_device'] = dev.find_parent('block').device_node
-                kwargs['bs_blk_label'] = actual_name
-                return kwargs
-            if '_BS_D' in actual_name:
-                kwargs['partition_usage'] = 'block.db'
-                kwargs['bs_db_partition_num'] = \
-                    re.sub(r'.*[^\d]', '', dev.device_node)
-                kwargs['bs_db_device'] = dev.find_parent('block').device_node
-                kwargs['bs_db_label'] = actual_name
-                return kwargs
-            if '_BS_W' in actual_name:
-                kwargs['partition_usage'] = 'block.wal'
-                kwargs['bs_wal_partition_num'] = \
-                    re.sub(r'.*[^\d]', '', dev.device_node)
-                kwargs['bs_wal_device'] = dev.find_parent('block').device_node
-                kwargs['bs_wal_label'] = actual_name
-                return kwargs
-            if '_BS' in actual_name:
-                kwargs['partition_usage'] = 'osd'
-                kwargs['partition'] = dev.find_parent('block').device_node
-                kwargs['partition_label'] = actual_name
-                kwargs['partition_num'] = \
-                    re.sub(r'.*[^\d]', '', dev.device_node)
-                kwargs['device'] = dev.find_parent('block').device_node
-                return kwargs
-    return 0
-
-
-def nb_of_osd(disks):
-    osd_info = dict()
-    osd_info['block_label'] = list()
-    nb_of_osds = 0
-    for item in disks:
-        if item['partition_usage'] == 'osd':
-            osd_info['block_label'].append(item['partition_label'])
-            nb_of_osds += 1
-    osd_info['nb_of_osd'] = nb_of_osds
-    return osd_info
-
-
-def combine_info(disks):
-    info = list()
-    osds = nb_of_osd(disks)
-    osd_id = 0
-    while osd_id < osds['nb_of_osd']:
-        final = dict()
-        idx = 0
-        idx_osd = idx_blk = idx_wal = idx_db = -1
-        for item in disks:
-            if (item['partition_usage'] == 'osd' and
-                    item['partition_label'] == osds['block_label'][osd_id]):
-                idx_osd = idx
-            elif (item['partition_usage'] == 'block' and
-                    item['bs_blk_label'] ==
-                    osds['block_label'][osd_id].replace('_BS', '_BS_B')):
-                idx_blk = idx
-            elif (item['partition_usage'] == 'block.wal' and
-                    item['bs_wal_label'] ==
-                    osds['block_label'][osd_id].replace('_BS', '_BS_W')):
-                idx_wal = idx
-            elif (item['partition_usage'] == 'block.db' and
-                    item['bs_db_label'] ==
-                    osds['block_label'][osd_id].replace('_BS', '_BS_D')):
-                idx_db = idx
-            idx = idx + 1
-
-        # write the information of block.db and block.wal to block item
-        # if block.db and block.wal are found
-        if idx_blk != -1:
-            disks[idx_osd]['bs_blk_device'] = disks[idx_blk]['bs_blk_device']
-            disks[idx_osd]['bs_blk_label'] = disks[idx_blk]['bs_blk_label']
-            disks[idx_osd]['bs_blk_partition_num'] = \
-                disks[idx_blk]['bs_blk_partition_num']
-            disks[idx_blk]['partition_usage'] = ''
-        if idx_wal != -1:
-            disks[idx_osd]['bs_wal_device'] = disks[idx_wal]['bs_wal_device']
-            disks[idx_osd]['bs_wal_partition_num'] = \
-                disks[idx_wal]['bs_wal_partition_num']
-            disks[idx_osd]['bs_wal_label'] = disks[idx_wal]['bs_wal_label']
-            disks[idx_wal]['partition_usage'] = ''
-        if idx_db != -1:
-            disks[idx_osd]['bs_db_device'] = disks[idx_db]['bs_db_device']
-            disks[idx_osd]['bs_db_partition_num'] = \
-                disks[idx_db]['bs_db_partition_num']
-            disks[idx_osd]['bs_db_label'] = disks[idx_db]['bs_db_label']
-            disks[idx_db]['partition_usage'] = ''
-
-        final['fs_uuid'] = disks[idx_osd]['fs_uuid']
-        final['fs_label'] = disks[idx_osd]['fs_label']
-        final['bs_blk_device'] = disks[idx_osd]['bs_blk_device']
-        final['bs_blk_label'] = disks[idx_osd]['bs_blk_label']
-        final['bs_blk_partition_num'] = disks[idx_osd]['bs_blk_partition_num']
-        final['bs_db_device'] = disks[idx_osd]['bs_db_device']
-        final['bs_db_partition_num'] = disks[idx_osd]['bs_db_partition_num']
-        final['bs_db_label'] = disks[idx_osd]['bs_db_label']
-        final['bs_wal_device'] = disks[idx_osd]['bs_wal_device']
-        final['bs_wal_partition_num'] = disks[idx_osd]['bs_wal_partition_num']
-        final['bs_wal_label'] = disks[idx_osd]['bs_wal_label']
-        final['device'] = disks[idx_osd]['device']
-        final['partition'] = disks[idx_osd]['partition']
-        final['partition_label'] = disks[idx_osd]['partition_label']
-        final['partition_num'] = disks[idx_osd]['partition_num']
-        final['external_journal'] = False
-        final['journal'] = ''
-        final['journal_device'] = ''
-        final['journal_num'] = 0
-
-        info.append(final)
-        disks[idx_osd]['partition_usage'] = ''
-        osd_id += 1
-
-    return info
 
 
 def main():
@@ -338,40 +358,9 @@ def main():
         ret = list()
         ct = pyudev.Context()
         for dev in find_disk(ct, name, match_mode, use_udev):
-            if '_BSDATA' in name:
-                info = extract_disk_info_bs(ct, dev, name, use_udev)
+            for info in extract_disk_info(ct, dev, name, use_udev):
                 if info:
                     ret.append(info)
-            elif '_BS' in name:
-                info = extract_disk_info_bs(ct, dev, name, use_udev)
-                if info:
-                    ret.append(info)
-
-                info = extract_disk_info_bs(ct, dev,
-                                            name.replace('_BS', '_BS_B'),
-                                            use_udev)
-                if info:
-                    ret.append(info)
-
-                info = extract_disk_info_bs(ct, dev,
-
-                                            name.replace('_BS', '_BS_W'),
-                                            use_udev)
-                if info:
-                    ret.append(info)
-
-                info = extract_disk_info_bs(ct, dev,
-                                            name.replace('_BS', '_BS_D'),
-                                            use_udev)
-                if info:
-                    ret.append(info)
-            else:
-                for info in extract_disk_info(ct, dev, name, use_udev):
-                    if info:
-                        ret.append(info)
-
-        if '_BS' in name and len(ret) > 0:
-            ret = combine_info(ret)
 
         module.exit_json(disks=json.dumps(ret))
     except Exception as e:
