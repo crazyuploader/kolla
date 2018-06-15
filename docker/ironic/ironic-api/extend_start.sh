@@ -7,6 +7,15 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     exit 0
 fi
 
+if [[ "${!KOLLA_OSM[@]}" ]]; then
+    # TODO(duonghq) can be changed to use variable e.g ENABLE_OSM and merge
+    # with previous case. But it should be done in sync with other service and
+    # previous variable should be e.g. KOLLA_UPGRADE or KOLLA_DBSYNC
+    ironic-dbsync upgrade
+    ironic-dbsync online_data_migration
+    exit 0
+fi
+
 # Assume the service runs on top of Apache when user is root
 if [[ "$(whoami)" == 'root' ]]; then
     # NOTE(pbourke): httpd will not clean up after itself in some cases which
