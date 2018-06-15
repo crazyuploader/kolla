@@ -7,6 +7,11 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     exit 0
 fi
 
+if [[ "${!KOLLA_OSM[@]}" ]]; then
+    ironic-dbsync online_data_migration
+    exit 0
+fi
+
 # Assume the service runs on top of Apache when user is root
 if [[ "$(whoami)" == 'root' ]]; then
     # NOTE(pbourke): httpd will not clean up after itself in some cases which
