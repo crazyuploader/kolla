@@ -13,3 +13,6 @@
         name: ansible
       when:
         - inventory_hostname == "primary"
+    - name: failed with secrets
+      fail: "secrets are visible"
+      when: kolla_dockerhub_creds.user is defined

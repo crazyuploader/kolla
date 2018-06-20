@@ -3,15 +3,15 @@
     check:
       jobs:
         - kolla-build-ubuntu-binary
-        - kolla-build-ubuntu-source
-        - kolla-ansible-ubuntu-source:
-            required-projects:
-              - openstack/kolla-ansible
-              - openstack/requirements
-        - kolla-ansible-ubuntu-binary:
-            required-projects:
-              - openstack/kolla-ansible
-              - openstack/requirements
+        # - kolla-build-ubuntu-source
+        # - kolla-ansible-ubuntu-source:
+        #     required-projects:
+        #       - openstack/kolla-ansible
+        #       - openstack/requirements
+        # - kolla-ansible-ubuntu-binary:
+        #     required-projects:
+        #       - openstack/kolla-ansible
+        #       - openstack/requirements
     gate:
       jobs:
         - kolla-build-ubuntu-source

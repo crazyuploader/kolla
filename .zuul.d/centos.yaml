@@ -3,15 +3,15 @@
     check:
       jobs:
         - kolla-build-centos-binary
-        - kolla-build-centos-source
-        - kolla-ansible-centos-source:
-            required-projects:
-              - openstack/kolla-ansible
-              - openstack/requirements
-        - kolla-ansible-centos-binary:
-            required-projects:
-              - openstack/kolla-ansible
-              - openstack/requirements
+        # - kolla-build-centos-source
+        # - kolla-ansible-centos-source:
+        #     required-projects:
+        #       - openstack/kolla-ansible
+        #       - openstack/requirements
+        # - kolla-ansible-centos-binary:
+        #     required-projects:
+        #       - openstack/kolla-ansible
+        #       - openstack/requirements
     gate:
       jobs:
         - kolla-build-centos-source
@@ -33,6 +33,8 @@
       action: build
       base_distro: centos
       install_type: binary
+    secrets:
+      - kolla_dockerhub_creds
 
 - job:
     name: kolla-publish-centos-binary
