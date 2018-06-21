@@ -47,7 +47,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.install_packages(cinder_base_packages | customizable("packages")) }}
 
 {% set cinder_base_pip_packages = [
-    '/cinder'
+    '/cinder',
+    'cursive'
 ] %}
 
 ADD cinder-base-archive /cinder-base-source
