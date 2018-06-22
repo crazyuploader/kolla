@@ -44,7 +44,7 @@ RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
     'pyyaml'
 ] %}
 
-RUN {{ macros.install_pip(helm_repository_pip_packages | customizable("pip_packages"), constraints = false) }}
+{{ macros.install_pip(helm_repository_pip_packages | customizable("pip_packages"), constraints = false) }}
 
 {% if base_arch == 'x86_64' %}
 ENV helm_arch=amd64

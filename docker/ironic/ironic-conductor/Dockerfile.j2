@@ -88,7 +88,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     '-r /ironic/driver-requirements.txt'
 ] %}
 
-RUN {{ macros.install_pip(ironic_conductor_pip_packages | customizable("pip_packages")) }}
+{{ macros.install_pip(ironic_conductor_pip_packages | customizable("pip_packages")) }}
 {% endif %}
 
 {{ macros.install_packages(ironic_conductor_packages | customizable("packages")) }}

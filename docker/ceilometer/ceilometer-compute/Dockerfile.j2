@@ -34,7 +34,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 # NOTE(jeffrey4l): just for back compatibility
 {% set ceilometer_compute_pip_packages = [] %}
 
-RUN {{ macros.install_pip(ceilometer_compute_pip_packages | customizable("pip_packages")) }}
+{{ macros.install_pip(ceilometer_compute_pip_packages | customizable("pip_packages")) }}
 
 {% endif %}
 

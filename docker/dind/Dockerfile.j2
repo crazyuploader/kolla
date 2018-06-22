@@ -30,7 +30,7 @@ RUN /bin/true
     'docker'
 ] %}
 
-RUN {{ macros.install_pip(dind_pip_packages | customizable("pip_packages"), constraints = false) }}
+{{ macros.install_pip(dind_pip_packages | customizable("pip_packages"), constraints = false) }}
 
 {% endif %}
 
