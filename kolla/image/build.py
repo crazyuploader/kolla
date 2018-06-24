@@ -70,13 +70,14 @@ STATUS_UNMATCHED = 'unmatched'
 STATUS_MATCHED = 'matched'
 STATUS_UNPROCESSED = 'unprocessed'
 STATUS_SKIPPED = 'skipped'
+STATUS_UNSUPPORTED = 'unsupported'
 
 # All error status constants.
 STATUS_ERRORS = (STATUS_CONNECTION_ERROR, STATUS_PUSH_ERROR,
                  STATUS_ERROR, STATUS_PARENT_ERROR)
 
 
-SKIPPED_IMAGES = {
+UNSUPPORTED_IMAGES = {
     'centos+binary': [
         "almanach-base",
         "bifrost-base",
@@ -527,6 +528,10 @@ class BuildTask(DockerTask):
         if image.status == STATUS_UNMATCHED:
             return
 
+        if image.status == STATUS_UNSUPPORTED:
+            self.logger.info('Unsupported %s' % image.name)
+            return
+
         if (image.parent is not None and
                 image.parent.status in STATUS_ERRORS):
             self.logger.error('Parent image error\'d with message "%s"',
@@ -712,6 +717,7 @@ class KollaWorker(object):
         self.image_statuses_good = dict()
         self.image_statuses_unmatched = dict()
         self.image_statuses_skipped = dict()
+        self.image_statuses_unsupported = dict()
         self.maintainer = conf.maintainer
 
         docker_kwargs = docker.utils.kwargs_from_env()
@@ -938,8 +944,12 @@ class KollaWorker(object):
 
     def filter_images(self):
         """Filter which images to build."""
-        filter_ = list()
 
+        unsupport_images = UNSUPPORTED_IMAGES.get(
+            "{}+{}".format(self.base, self.install_type)
+        )
+
+        filter_ = list()
         if self.regex:
             filter_ += self.regex
         elif self.conf.profile:
@@ -957,10 +967,23 @@ class KollaWorker(object):
         if filter_:
             patterns = re.compile(r"|".join(filter_).join('()'))
             for image in self.images:
-                if image.status in (STATUS_MATCHED, STATUS_SKIPPED):
+                if image.status in (STATUS_MATCHED,
+                                    STATUS_SKIPPED,
+                                    STATUS_UNSUPPORTED):
                     continue
                 if re.search(patterns, image.name):
-                    image.status = STATUS_MATCHED
+                    if image.name in unsupport_images or \
+                            (image.parent is not None and
+                             image.parent.name in unsupport_images):
+                        # NOTE(fan_guiju): If the parent image is not
+                        #                  supported, then the child image is
+                        #                  also not supported
+                        LOG.debug(
+                            'Image {} not be supported.'.format(image.name))
+                        image.status = STATUS_UNSUPPORTED
+                    else:
+                        LOG.debug('Image {} matched regex'.format(image.name))
+                        image.status = STATUS_MATCHED
                     while (image.parent is not None and
                            image.parent.status not in (STATUS_MATCHED,
                                                        STATUS_SKIPPED)):
@@ -970,19 +993,22 @@ class KollaWorker(object):
                         elif (self.conf.skip_existing and
                               image.in_docker_cache()):
                             image.status = STATUS_SKIPPED
+                        elif image.name in unsupport_images:
+                            image.status = STATUS_UNSUPPORTED
                         else:
                             image.status = STATUS_MATCHED
-                        LOG.debug('Image %s matched regex', image.name)
                 else:
                     image.status = STATUS_UNMATCHED
         else:
             for image in self.images:
-                image.status = STATUS_MATCHED
+                if image.name in unsupport_images:
+                    image.status = STATUS_UNSUPPORTED
+                else:
+                    image.status = STATUS_MATCHED
 
-        skipped_images = SKIPPED_IMAGES.get('%s+%s' % (self.base,
-                                                       self.install_type))
         for image in self.images:
-            if image.name in skipped_images:
+            if image.name in unsupport_images and \
+                    image.status != STATUS_UNSUPPORTED:
                 image.status = STATUS_UNMATCHED
 
     def summary(self):
@@ -999,6 +1025,7 @@ class KollaWorker(object):
             'failed': [],
             'not_matched': [],
             'skipped': [],
+            'unsupported': [],
         }
 
         if self.image_statuses_good:
@@ -1046,6 +1073,17 @@ class KollaWorker(object):
                     'name': name,
                 })
 
+        if self.image_statuses_unsupported:
+            LOG.info("============================================")
+            LOG.info("Images unsupported to build on {}+{}".format(
+                self.base, self.install_type))
+            LOG.info("============================================")
+            for name in sorted(self.image_statuses_unsupported.keys()):
+                LOG.info(name)
+                results['unsupported'].append({
+                    'name': name,
+                })
+
         return results
 
     def get_image_statuses(self):
@@ -1064,6 +1102,8 @@ class KollaWorker(object):
                 self.image_statuses_unmatched[image.name] = image.status
             elif image.status == STATUS_SKIPPED:
                 self.image_statuses_skipped[image.name] = image.status
+            elif image.status == STATUS_UNSUPPORTED:
+                self.image_statuses_unsupported[image.name] = image.status
             else:
                 self.image_statuses_bad[image.name] = image.status
         return (self.image_statuses_bad,
@@ -1225,7 +1265,9 @@ class KollaWorker(object):
         queue = six.moves.queue.Queue()
 
         for image in self.images:
-            if image.status in (STATUS_UNMATCHED, STATUS_SKIPPED):
+            if image.status in (STATUS_UNMATCHED,
+                                STATUS_SKIPPED,
+                                STATUS_UNSUPPORTED):
                 # Don't bother queuing up build tasks for things that
                 # were not matched in the first place... (not worth the
                 # effort to run them, if they won't be used anyway).
