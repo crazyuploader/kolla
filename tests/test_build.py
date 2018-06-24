@@ -47,7 +47,7 @@ class BuildTest(object):
         with patch.object(sys, 'argv', self.build_args):
             LOG.info("Running with args %s", self.build_args)
             (bad_results, good_results, unmatched_results,
-             skipped_results) = build.run_build()
+             skipped_results, unsupported_results) = build.run_build()
 
         failures = 0
         for image, result in bad_results.items():
@@ -58,6 +58,9 @@ class BuildTest(object):
 
         for image in unmatched_results.keys():
             LOG.warning(">>> Image '%s' was not matched", image)
+
+        for image in unsupported_results.keys():
+            LOG.info(">>> Image '%s' was not supported", image)
 
         self.assertEqual(failures, 0, "%d failure(s) occurred" % failures)
 
