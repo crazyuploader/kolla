@@ -1,4 +1,5 @@
-FROM {{ base_image }}:{{ base_distro_tag }}
+FROM fedora:28
+{# FROM {{ base_image }}:{{ base_distro_tag }} #}
 LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
 
 {# NOTE(SamYaple): Avoid uid/gid conflicts by creating each user/group up front. #}
@@ -37,8 +38,7 @@ RUN CURRENT_DISTRO_RELEASE=$(awk '{match($0, /[0-9]+/,version)}END{print version
     if [  $CURRENT_DISTRO_RELEASE != "{{ supported_distro_release }}" ]; then \
         echo "Only release '{{ supported_distro_release }}' is supported on {{ base_distro }}"; false; \
     fi \
-    && cat /tmp/kolla_bashrc >> /etc/bashrc \
-    && sed -i 's|^\(override_install_langs=.*\)|# \1|' /etc/yum.conf
+    && cat /tmp/kolla_bashrc >> /etc/bashrc
 
 {% block base_yum_conf %}
 
@@ -46,13 +46,16 @@ COPY yum.conf /etc/yum.conf
 {% endblock %}
 
 {% if base_distro in ['centos'] %}
-{% set centos_contentdir = 'centos' %}
+{# {% set centos_contentdir = 'centos' %} #}
 
-{% if base_arch in ['aarch64', 'ppc64le'] %}
-    {% set centos_contentdir = 'altarch' %}
-{% endif %}
+{# {% if base_arch in ['aarch64', 'ppc64le'] %} #}
+{#     {% set centos_contentdir = 'altarch' %} #}
+{# {% endif %} #}
 
-RUN echo {{ centos_contentdir }} >> /etc/yum/vars/contentdir
+{# RUN echo {{ centos_contentdir }} >> /etc/yum/vars/contentdir #}
+
+# Remove all repos first to make sure we're using the ones provided by rdo
+RUN rm /etc/yum.repos.d/*
 {% endif %}
 
 
@@ -124,9 +127,9 @@ RUN yum-config-manager --enable rhel-7-server-rpms \
 
     {% if base_distro == 'centos' %}
 
-{% block base_centos_gpg_key_import %}
-RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
-{% endblock %}
+{# {% block base_centos_gpg_key_import %} #}
+{# RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7 #}
+{# {% endblock %} #}
 
 {% set base_centos_yum_repo_keys = [
 ] %}
@@ -150,7 +153,8 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
     ] %}
 {% endif %}
 
-{{ macros.install_packages(base_centos_yum_repo_packages | customizable("centos_yum_repo_packages")) }}
+{# We don't want any of the repos except the ones for py-3 #}
+{# {{ macros.install_packages(base_centos_yum_repo_packages | customizable("centos_yum_repo_packages")) }} #}
 {% for key in base_centos_yum_repo_keys | customizable('centos_yum_repo_keys') %}
     {%- if loop.first %}RUN {% else %}    && {% endif -%}
     rpm --import {{ key }} \
@@ -235,6 +239,7 @@ RUN yum -y install \
         'scsi-target-utils',
         'socat',
         'sudo',
+        'util-linux-user',
         'which'
 ] %}
 # Install base packages

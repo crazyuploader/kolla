@@ -29,7 +29,8 @@ DEFAULT_BASE_TAGS = {
     'ubuntu': '18.04',
 }
 DISTRO_RELEASE = {
-    'centos': '7',
+    # This is really a fedora 28, don't be tricked by the centos name
+    'centos': '28',
     'rhel': '7',
     'oraclelinux': '7',
     'debian': 'stretch-backports',
@@ -37,9 +38,8 @@ DISTRO_RELEASE = {
 }
 
 # This is noarch repository so we will use it on all architectures
-DELOREAN = \
-    "https://trunk.rdoproject.org/centos7/current-passed-ci/delorean.repo"
-DELOREAN_DEPS = "https://trunk.rdoproject.org/centos7/delorean-deps.repo"
+DELOREAN = "https://trunk.rdoproject.org/fedora/current/delorean.repo"
+DELOREAN_DEPS = "https://trunk.rdoproject.org/fedora/delorean-deps.repo"
 
 INSTALL_TYPE_CHOICES = ['binary', 'source', 'rdo', 'rhos']
 
