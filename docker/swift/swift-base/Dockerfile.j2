@@ -54,6 +54,7 @@ RUN chmod 755 /var/lib/kolla/venv/bin/swift-rootwrap \
     && sed -i 's|^exec_dirs.*|exec_dirs=/var/lib/kolla/venv/bin,/sbin,/usr/sbin,/bin,/usr/bin,/usr/local/bin,/usr/local/sbin|g' /etc/swift/rootwrap.conf \
     && chmod 750 /etc/sudoers.d \
     && chmod 440 /etc/sudoers.d/kolla_swift_sudoers \
-    && mkdir -p /opt/swift
+    && mkdir -p /opt/swift \
+    && mkdir -p /var/www/swift
 
 {% block swift_base_footer %}{% endblock %}
