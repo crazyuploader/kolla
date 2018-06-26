@@ -10,27 +10,56 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if install_type == 'binary' %}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
         {% set swift_base_packages = [
+                'httpd',
+                'mod_ssl',
+                'mod_wsgi',
                 'openstack-swift',
                 'nmap-ncat'
             ]
         %}
+{{ macros.install_packages(swift_base_packages | customizable("packages")) }}
+RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
+    && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
+
     {% elif base_distro in ['debian', 'ubuntu'] %}
         {% set swift_base_packages = [
+                'apache2',
+                'libapache2-mod-wsgi',
                 'swift',
                 'netcat-openbsd'
              ]
         %}
+{{ macros.install_packages(swift_base_packages | customizable("packages")) }}
+RUN echo > /etc/apache2/ports.conf
+
     {% endif %}
 
-{{ macros.install_packages(swift_base_packages | customizable("packages")) }}
+
 {% elif install_type == 'source' %}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
-        {% set swift_base_packages = ['liberasurecode-devel','nmap-ncat'] %}
+        {% set swift_base_packages = [
+                'httpd',
+                'mod_ssl',
+                'mod_wsgi',
+                'liberasurecode-devel',
+                'nmap-ncat'
+             ] %}
+{{ macros.install_packages(swift_base_packages | customizable("packages")) }}
+RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
+    && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
+
     {% elif base_distro in ['debian', 'ubuntu'] %}
-        {% set swift_base_packages = ['liberasurecode-dev','netcat-openbsd'] %}
+        {% set swift_base_packages = [
+                'apache2',
+                'libapache2-mod-wsgi',
+                'liberasurecode-dev',
+                'netcat-openbsd'
+             ] %}
+{{ macros.install_packages(swift_base_packages | customizable("packages")) }}
+RUN echo > /etc/apache2/ports.conf
+
     {% endif %}
 
-{{ macros.install_packages(swift_base_packages | customizable("packages")) }}
 
 ADD swift-base-archive /swift-base-source
 
@@ -48,12 +77,15 @@ RUN ln -s swift-base-source/* swift \
 COPY swift-rootwrap /var/lib/kolla/venv/bin/swift-rootwrap
 COPY rootwrap.conf /etc/swift/rootwrap.conf
 COPY swift_sudoers /etc/sudoers.d/kolla_swift_sudoers
+COPY extend_start.sh /usr/local/bin/kolla_swift_extend_start
 
 RUN chmod 755 /var/lib/kolla/venv/bin/swift-rootwrap \
     && chmod 644 /etc/swift/rootwrap.conf \
     && sed -i 's|^exec_dirs.*|exec_dirs=/var/lib/kolla/venv/bin,/sbin,/usr/sbin,/bin,/usr/bin,/usr/local/bin,/usr/local/sbin|g' /etc/swift/rootwrap.conf \
     && chmod 750 /etc/sudoers.d \
     && chmod 440 /etc/sudoers.d/kolla_swift_sudoers \
-    && mkdir -p /opt/swift
+    && mkdir -p /opt/swift \
+    && mkdir -p /var/www/swift \
+    && chmod 755 /usr/local/bin/kolla_swift_extend_start
 
 {% block swift_base_footer %}{% endblock %}
