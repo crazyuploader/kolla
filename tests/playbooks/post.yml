@@ -52,6 +52,8 @@
 
           sudo cp -r /etc/kolla logs/kolla_configs
 
+          python {{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/files/process_build_logs.py -l /tmp/logs/build -b {{ base_distro }} > logs/packages_information.txt
+
           # fix the permissions for logs folder
           sudo chmod -R 777 logs
 
