@@ -3,6 +3,9 @@
   roles:
     - collect-collectd
   tasks:
+    - copy:
+      src: files/process_build_logs.py
+      dest: /tmp/process_build_logs.py
     - shell:
         cmd: |
           set +o errexit
@@ -54,6 +57,8 @@
 
           # fix the permissions for logs folder
           sudo chmod -R 777 logs
+
+          python /tmp/process_build_logs.py -l /tmp/logs/build -b {{ base_distro }} > logs/packages_information.txt
 
           # rename files to .txt; this is so that when displayed via
           # logs.openstack.org clicking results in the browser shows the
