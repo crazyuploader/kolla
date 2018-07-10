@@ -228,13 +228,18 @@ RUN yum -y install \
 {% block base_redhat_binary_versionlock %}{% endblock %}
     {% if install_type == 'binary' %}
 {% set base_centos_binary_packages = [
+        'freetype',
         'iproute',
         'iscsi-initiator-utils',
+        'libjpeg-turbo',
+        'libxslt',
         'lvm2',
+        'openssl',
         'python',
         'scsi-target-utils',
         'socat',
         'sudo',
+        'systemd-sysv',
         'which'
 ] %}
 # Install base packages
