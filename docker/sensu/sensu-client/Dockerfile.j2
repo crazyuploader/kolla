@@ -46,6 +46,10 @@ RUN echo '{{ image_name }} not yet available for {{ base_distro }}' \
 
 {% block sensu_clients_install %}
 
+{% set sensu_client_packages = [
+    '"public_suffix:<3"'
+] %}
+
 # Sensu plugins are all using semantic versioning.
 # Let's cap them to the known major version that works with the ruby shipped on
 # rhel/centos/oraclelinux (currently 2.0)
@@ -77,7 +81,8 @@ RUN echo '{{ image_name }} not yet available for {{ base_distro }}' \
 
 # TODO(mandre) Use packaged sensu plugins from centos-opstools for binary distro
 # http://cbs.centos.org/koji/search?match=glob&type=package&terms=*sensu*
-RUN sensu-install --plugins {{ sensu_plugins | customizable('plugins') | join (',') }}
+RUN {{ macros.install_gem( sensu_client_packages | customizable('packages')) }} \
+    && sensu-install --plugins {{ sensu_plugins | customizable('plugins') | join (',') }}
 {% endblock %}
 
 {% block sensu_client_footer %}{% endblock %}

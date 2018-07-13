@@ -98,3 +98,11 @@ RUN apt-get update \
     {%- endif %}
 {%- endif %}
 {%- endmacro %}
+
+{% macro install_gem(packages) -%}
+{% if packages is defined and packages | length > 0 -%}
+    gem install --minimal-deps {{ packages | join(' ') }}
+{%- else -%}
+    true
+{%- endif %}
+{%- endmacro %}
