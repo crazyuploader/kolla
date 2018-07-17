@@ -12,3 +12,5 @@ if [[ "$(whoami)" == 'root' ]]; then
         rm -rf /var/run/httpd/* /run/httpd/* /tmp/httpd*
     fi
 fi
+
+. /usr/local/bin/kolla_openstack_httpd_extend_start

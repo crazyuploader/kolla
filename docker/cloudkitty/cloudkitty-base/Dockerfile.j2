@@ -1,4 +1,4 @@
-FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
+FROM {{ namespace }}/{{ image_prefix }}openstack-httpd-base:{{ tag }}
 LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
 
 {% block cloudkitty_base_header %}{% endblock %}
@@ -38,9 +38,9 @@ RUN ln -s cloudkitty-base-source/* cloudkitty \
 
 {% endif %}
 
-COPY extend_start.sh /usr/local/bin/kolla_extend_start
+COPY extend_start.sh /usr/local/bin/kolla_openstack_httpd_extend_start
 
 RUN touch /usr/local/bin/kolla_cloudkitty_extend_start \
-    && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_cloudkitty_extend_start
+    && chmod 755 /usr/local/bin/kolla_openstack_httpd_extend_start /usr/local/bin/kolla_cloudkitty_extend_start
 
 {% block cloudkitty_base_footer %}{% endblock %}
