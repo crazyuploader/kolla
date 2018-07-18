@@ -14,5 +14,5 @@ if [[ ! "${!KOLLA_SKIP_EXTEND_START[@]}" ]]; then
     . kolla_extend_start
 fi
 
-echo "Running command: '${CMD}${ARGS:+ $ARGS}'"
+echo "Running command: '${CMD}${ARGS:+ $ARGS}' (this command will replace the current one)"
 exec ${CMD} ${ARGS}
