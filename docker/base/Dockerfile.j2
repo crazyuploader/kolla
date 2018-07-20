@@ -78,7 +78,8 @@ RUN echo {{ centos_contentdir }} >> /etc/yum/vars/contentdir
         'influxdb.repo',
         'nfs_ganesha.repo',
         'opendaylight.repo',
-        'td.repo'
+        'td.repo',
+        'rabbitmq_rabbitmq-server.repo'
     ] %}
 
     {% set base_yum_repo_keys = [
@@ -361,7 +362,8 @@ COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
     {% set remote_apt_keys = [
       'http://obs.linaro.org/ERP:/18.06/Debian_9/Release.key',
       'https://bintray.com/user/downloadSubjectPublicKey?username=bintray',
-      'https://download.docker.com/linux/debian/gpg'
+      'https://download.docker.com/linux/debian/gpg',
+      'https://packagecloud.io/rabbitmq/rabbitmq-server/gpgkey'
     ] %}
     {% set base_apt_packages = base_apt_packages +
       ['sudo',]
