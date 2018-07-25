@@ -16,6 +16,24 @@
       "revId": "e477429028b3ae473caff600ed38326807651861",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_abceb029",
+        "filename": "docker/neutron/neutron-server-opendaylight/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 21626
+      },
+      "writtenOn": "2018-07-25T12:33:38Z",
+      "side": 1,
+      "message": "Hola Eduardo! :-)\n\nThere is not an specific tar.gz for the bgpvpn heat plugin. We create a subpackage at building time via RPM spec files:\n\nhttp://tarballs.openstack.org/networking-bgpvpn/\n\nDo we need to add that config anyways? Something like this:\n\n     \u0027neutron-server-opendaylight-plugin-networking-bgpvpn-heat\u0027: {                                                                                                                                        \n         \u0027type\u0027: \u0027url\u0027,                                                                                                                                                                                    \n         \u0027location\u0027: (\u0027$tarballs_base/networking-bgpvpn/\u0027                                                                                                                                                  \n                      \u0027networking-bgpvpn-master.tar.gz\u0027)},",
+      "parentUuid": "5f7c97a3_cb00cc6c",
+      "revId": "e477429028b3ae473caff600ed38326807651861",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
