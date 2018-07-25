@@ -11,6 +11,9 @@ USER root
     {% set neutron_server_opendaylight_packages = [
         'python-networking-odl',
         'python-networking-bgpvpn',
+        {% if base_distro in ['centos', 'rhel'] %}
+            'python-networking-bgpvpn-heat',
+        {% endif %}
         'python-networking-l2gw'
     ] %}
 
