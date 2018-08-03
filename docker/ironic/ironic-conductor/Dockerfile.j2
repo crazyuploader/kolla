@@ -6,7 +6,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% import "macros.j2" as macros with context %}
 
 {% if install_type == 'binary' %}
-    {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+    {% if base_distro in ['centos', 'oraclelinux'] %}
         # TODO(Jeffrey4l): no python-oneviewclient
         {% set ironic_conductor_packages = [
             'ansible',
@@ -26,6 +26,31 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python-sushy',
             'python-UcsSdk',
             'qemu-img-ev',
+            'shellinabox',
+            'systemd-python',
+            'util-linux',
+            'xfsprogs',
+        ] %}
+    {% elif base_distro == 'rhel'] %}
+        # NOTE(afazekas): initially qemu-img differs only
+        {% set ironic_conductor_packages = [
+            'ansible',
+            'dosfstools',
+            'e2fsprogs',
+            'gdisk',
+            'ipmitool',
+            'openstack-ironic-conductor',
+            'parted',
+            'psmisc',
+            'pysnmp',
+            'python2-ImcSdk',
+            'python-dracclient',
+            'python-ironic-inspector-client',
+            'python-proliantutils',
+            'python-scciclient',
+            'python-sushy',
+            'python-UcsSdk',
+            'qemu-img',
             'shellinabox',
             'systemd-python',
             'util-linux',
