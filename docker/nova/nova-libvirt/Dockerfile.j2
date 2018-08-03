@@ -7,7 +7,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='nova', groups='qemu') }}
 
-{% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+{% if base_distro in ['centos', 'oraclelinux'] %}
 
     {% set nova_libvirt_packages = [
         'ceph-common',
@@ -20,6 +20,20 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'libvirt-daemon-driver-nwfilter',
         'openvswitch',
         'qemu-kvm-ev'
+    ] %}
+
+{% elif base_distro == 'rhel' %}
+    {% set nova_libvirt_packages = [
+        'ceph-common',
+        'cyrus-sasl-scram',
+        'libguestfs',
+        'libvirt-client',
+        'libvirt-daemon',
+        'libvirt-daemon-config-nwfilter',
+        'libvirt-daemon-driver-lxc',
+        'libvirt-daemon-driver-nwfilter',
+        'openvswitch',
+        'qemu-kvm'
     ] %}
 
 {% elif base_distro in ['debian', 'ubuntu'] %}
