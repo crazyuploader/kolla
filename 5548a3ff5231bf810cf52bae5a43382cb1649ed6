@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_6fe9c37e",
+        "filename": "docker/cinder/cinder-base/Dockerfile.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2018-08-06T06:08:09Z",
+      "side": 1,
+      "message": "IMO, this is cleaner not to repeat the common packages between all rpm based distros, something like:\n\n    {% set cinder_base_packages \u003d [\n            \u0027ceph-common\u0027,\n            \u0027lvm2\u0027,\n            \u0027cryptsetup\u0027\n    ] %}\n    {% if base_distro in [\u0027centos\u0027, \u0027oraclelinux\u0027] %}\n        {% set cinder_base_packages \u003d cinder_base_packages + [\n                \u0027qemu-img-ev\u0027\n        ] %}\n     {% elif base_distro \u003d\u003d \u0027rhel\u0027 %}\n        {% set cinder_base_packages \u003d cinder_base_packages + [\n                \u0027qemu-img\u0027\n        ] %}\n    {% endif %}",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 12
+      },
+      "revId": "5548a3ff5231bf810cf52bae5a43382cb1649ed6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_4f008735",
+        "filename": "docker/ironic/ironic-conductor/Dockerfile.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2018-08-06T06:08:09Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "5548a3ff5231bf810cf52bae5a43382cb1649ed6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_af94bbe9",
+        "filename": "docker/nova/nova-libvirt/Dockerfile.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2018-08-06T06:08:09Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "5548a3ff5231bf810cf52bae5a43382cb1649ed6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
