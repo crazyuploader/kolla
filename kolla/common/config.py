@@ -317,6 +317,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/congress/'
                      'congress-master.tar.gz')},
+    'crane': {
+        'type': 'url',
+        'location': ('$tarballs_base/crane/'
+                     'crane-latest.tar.gz')},
     'cloudkitty-base': {
         'type': 'url',
         'location': ('$tarballs_base/cloudkitty/'
