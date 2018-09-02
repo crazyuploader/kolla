@@ -695,7 +695,7 @@ SOURCES = {
     'zun-base': {
         'type': 'url',
         'location': ('$tarballs_base/zun/'
-                     'zun-1.0.0.tar.gz')}
+                     'zun-1.0.1.tar.gz')}
 }
 
 
