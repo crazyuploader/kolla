@@ -1,0 +1,33 @@
+FROM {{ namespace }}/{{ image_prefix }}neutron-base:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+USER root
+
+{% block neutron_vpp_agent %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% set neutron_vpp_agent_packages = [
+    'vpp-api-python',
+] %}
+
+{{ macros.install_packages(neutron_vpp_agent_packages | customizable("packages")) }}
+
+{% if install_type == 'source' %}
+
+ADD plugins-archive /
+
+{% set neutron_vpp_agent_packages_pip_packages = [
+    '/plugins/*'
+] %}
+
+RUN if [ "$(ls /plugins)" ]; then \
+        {{ macros.install_pip(neutron_vpp_agent_packages_pip_packages) }}; \
+    fi
+
+{% endif %}
+
+{% block neutron_vpp_agent_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER neutron
