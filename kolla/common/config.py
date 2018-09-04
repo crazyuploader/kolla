@@ -607,6 +607,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/networking-infoblox/'
                      'networking-infoblox-master.tar.gz')},
+    'neutron-server-plugin-networking-vpp': {
+        'type': 'url',
+        'location': ('$tarballs_base/networking-vpp/'
+                     'networking-vpp-master.tar.gz')},
     'neutron-server-plugin-neutron-dynamic-routing': {
         'type': 'url',
         'location': ('$tarballs_base/neutron-dynamic-routing/'
