@@ -188,14 +188,10 @@ def extract_disk_info(ct, dev, name, use_udev):
     yield kwargs
 
 
-def extract_disk_info_bs(ct, dev, name, use_udev):
+def extract_disk_info_bs(dev, name, use_udev):
     if not dev:
         return
-    kwargs = dict(bs_blk_label='', bs_blk_device='', bs_db_label='',
-                  bs_db_device='', bs_wal_label='', bs_wal_device='',
-                  bs_wal_partition_num='', bs_db_partition_num='',
-                  bs_blk_partition_num='', partition='', partition_label='',
-                  partition_num='', device='', partition_usage='')
+    kwargs = dict()
     kwargs['fs_uuid'] = get_id_fs_uuid(dev, use_udev)
     kwargs['fs_label'] = dev.get('ID_FS_LABEL', '')
 
@@ -206,6 +202,7 @@ def extract_disk_info_bs(ct, dev, name, use_udev):
                 and name in actual_name):
             if actual_name.endswith("_B"):
                 kwargs['partition_usage'] = 'block'
+                kwargs['bs_blk_partition'] = dev.device_node
                 kwargs['bs_blk_partition_num'] = \
                     re.sub(r'.*[^\d]', '', dev.device_node)
                 kwargs['bs_blk_device'] = dev.find_parent('block').device_node
@@ -213,6 +210,7 @@ def extract_disk_info_bs(ct, dev, name, use_udev):
                 return kwargs
             if actual_name.endswith("_D"):
                 kwargs['partition_usage'] = 'block.db'
+                kwargs['bs_db_partition'] = dev.device_node
                 kwargs['bs_db_partition_num'] = \
                     re.sub(r'.*[^\d]', '', dev.device_node)
                 kwargs['bs_db_device'] = dev.find_parent('block').device_node
@@ -220,6 +218,7 @@ def extract_disk_info_bs(ct, dev, name, use_udev):
                 return kwargs
             if actual_name.endswith("_W"):
                 kwargs['partition_usage'] = 'block.wal'
+                kwargs['bs_wal_partition'] = dev.device_node
                 kwargs['bs_wal_partition_num'] = \
                     re.sub(r'.*[^\d]', '', dev.device_node)
                 kwargs['bs_wal_device'] = dev.find_parent('block').device_node
@@ -227,7 +226,7 @@ def extract_disk_info_bs(ct, dev, name, use_udev):
                 return kwargs
             if '_BS' in actual_name:
                 kwargs['partition_usage'] = 'osd'
-                kwargs['partition'] = dev.find_parent('block').device_node
+                kwargs['partition'] = dev.device_node
                 kwargs['partition_label'] = actual_name
                 kwargs['partition_num'] = \
                     re.sub(r'.*[^\d]', '', dev.device_node)
@@ -251,8 +250,7 @@ def nb_of_osd(disks):
 def combine_info(disks):
     info = list()
     osds = nb_of_osd(disks)
-    osd_id = 0
-    while osd_id < osds['nb_of_osd']:
+    for osd_id in range(osds['nb_of_osd']):
         final = dict()
         idx = 0
         idx_osd = idx_blk = idx_wal = idx_db = -1
@@ -272,52 +270,48 @@ def combine_info(disks):
                     item['bs_db_label'] ==
                     osds['block_label'][osd_id] + "_D"):
                 idx_db = idx
-            idx = idx + 1
+            idx += 1
 
-        # write the information of block.db and block.wal to block item
-        # if block.db and block.wal are found
         if idx_blk != -1:
-            disks[idx_osd]['bs_blk_device'] = disks[idx_blk]['bs_blk_device']
-            disks[idx_osd]['bs_blk_label'] = disks[idx_blk]['bs_blk_label']
-            disks[idx_osd]['bs_blk_partition_num'] = \
+            final['bs_blk_device'] = disks[idx_blk]['bs_blk_device']
+            final['bs_blk_partition'] = disks[idx_blk]['bs_blk_partition']
+            final['bs_blk_partition_num'] = \
                 disks[idx_blk]['bs_blk_partition_num']
             disks[idx_blk]['partition_usage'] = ''
+            final['external_block'] = True
+        else:
+            # If no block partition was found, then kolla will automatically
+            # initialize the entire disk, so make sure the partition_num is 1
+            if int(disks[idx_osd]['partition_num']) != 1:
+                continue
+
+            final['bs_blk_device'] = disks[idx_osd]['device']
+            final['bs_blk_partition'] = disks[idx_osd]['partition'][:-1] + '2'
+            final['bs_blk_partition_num'] = 2
+            final['external_block'] = False
+
         if idx_wal != -1:
-            disks[idx_osd]['bs_wal_device'] = disks[idx_wal]['bs_wal_device']
-            disks[idx_osd]['bs_wal_partition_num'] = \
+            final['bs_wal_device'] = disks[idx_wal]['bs_wal_device']
+            final['bs_wal_partition'] = disks[idx_wal]['bs_wal_partition']
+            final['bs_wal_partition_num'] = \
                 disks[idx_wal]['bs_wal_partition_num']
-            disks[idx_osd]['bs_wal_label'] = disks[idx_wal]['bs_wal_label']
             disks[idx_wal]['partition_usage'] = ''
+
         if idx_db != -1:
-            disks[idx_osd]['bs_db_device'] = disks[idx_db]['bs_db_device']
-            disks[idx_osd]['bs_db_partition_num'] = \
+            final['bs_db_device'] = disks[idx_db]['bs_db_device']
+            final['bs_db_partition'] = disks[idx_db]['bs_db_partition']
+            final['bs_db_partition_num'] = \
                 disks[idx_db]['bs_db_partition_num']
-            disks[idx_osd]['bs_db_label'] = disks[idx_db]['bs_db_label']
             disks[idx_db]['partition_usage'] = ''
 
         final['fs_uuid'] = disks[idx_osd]['fs_uuid']
         final['fs_label'] = disks[idx_osd]['fs_label']
-        final['bs_blk_device'] = disks[idx_osd]['bs_blk_device']
-        final['bs_blk_label'] = disks[idx_osd]['bs_blk_label']
-        final['bs_blk_partition_num'] = disks[idx_osd]['bs_blk_partition_num']
-        final['bs_db_device'] = disks[idx_osd]['bs_db_device']
-        final['bs_db_partition_num'] = disks[idx_osd]['bs_db_partition_num']
-        final['bs_db_label'] = disks[idx_osd]['bs_db_label']
-        final['bs_wal_device'] = disks[idx_osd]['bs_wal_device']
-        final['bs_wal_partition_num'] = disks[idx_osd]['bs_wal_partition_num']
-        final['bs_wal_label'] = disks[idx_osd]['bs_wal_label']
         final['device'] = disks[idx_osd]['device']
         final['partition'] = disks[idx_osd]['partition']
-        final['partition_label'] = disks[idx_osd]['partition_label']
         final['partition_num'] = disks[idx_osd]['partition_num']
-        final['external_journal'] = False
-        final['journal'] = ''
-        final['journal_device'] = ''
-        final['journal_num'] = 0
 
         info.append(final)
         disks[idx_osd]['partition_usage'] = ''
-        osd_id += 1
 
     return info
 
@@ -339,7 +333,7 @@ def main():
         ct = pyudev.Context()
         for dev in find_disk(ct, name, match_mode, use_udev):
             if '_BS' in name:
-                info = extract_disk_info_bs(ct, dev, name, use_udev)
+                info = extract_disk_info_bs(dev, name, use_udev)
                 if info:
                     ret.append(info)
             else:
