@@ -14,6 +14,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'java-1.8.0-openjdk-headless',
         'opendaylight',
     ] %}
+ENV JAVA_HOME /usr/lib/jvm/jre-1.8.0-openjdk/
+
 {% elif base_package_type == 'deb' %}
     {% set opendaylight_packages = [
         'opendaylight',
@@ -25,6 +27,17 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% block debian_opendaylight_install_fix_block %}
         {{ macros.debian_opendaylight_existing_user_fix() }}
     {% endblock %}
+
+{% if base_arch == 'x86_64' %}
+ARG java_arch=amd64
+{% elif base_arch == 'aarch64' %}
+ARG java_arch=arm64
+{% else %}
+ARG java_arch={{ base_arch }}
+{% endif %}
+
+ENV JAVA_HOME /usr/lib/jvm/java-8-openjdk-${java_arch}/
+
 {% endif %}
 
 {{ macros.install_packages(opendaylight_packages | customizable("packages")) }}
@@ -33,6 +46,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
+
+{% block opendaylight_kolla_repos %}
+# NOTE(egonzalez): Copy the default repo file to a common known name, UUID changes between installation.
+RUN find /opt/opendaylight/etc -regextype posix-extended \
+                               -regex '.*[A-Z0-9a-z]{8}-[A-Z0-9a-z]{4}-[A-Z0-9a-z]{4}-[A-Z0-9a-z]{4}-[A-Z0-9a-z]{12}.xml' \
+                               -print \
+                               -exec cp {} /opt/opendaylight/etc/kolla_odl_repos.xml \; \
+   && chown odl:odl /opt/opendaylight/etc/kolla_odl_repos.xml
+{% endblock %}
 
 {% block opendaylight_footer %}{% endblock %}
 {% block footer %}{% endblock %}
