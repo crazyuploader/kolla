@@ -1,2 +1,2 @@
 #!/bin/bash
-modprobe dm-multipath
+exit 0
