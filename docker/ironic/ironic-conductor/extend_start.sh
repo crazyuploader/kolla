@@ -1,3 +1,2 @@
 #!/bin/bash
-
-sudo modprobe iscsi_tcp
+exit 0
