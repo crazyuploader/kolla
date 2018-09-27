@@ -29,31 +29,31 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
    {% set ceph_base_packages = [
         'btrfs-tools',
-        'ceph=12.2.4-0ubuntu1',
-        'ceph-mgr=12.2.4-0ubuntu1',
-        'ceph-mon=12.2.4-0ubuntu1',
-        'ceph-osd=12.2.4-0ubuntu1',
-        'ceph-mds=12.2.4-0ubuntu1',
-        'ceph-base=12.2.4-0ubuntu1',
-        'ceph-common=12.2.4-0ubuntu1',
-        'librbd1=12.2.4-0ubuntu1',
-        'python-cephfs=12.2.4-0ubuntu1',
-        'python-rados=12.2.4-0ubuntu1',
-        'python-rbd=12.2.4-0ubuntu1',
-        'libcephfs2=12.2.4-0ubuntu1',
-        'librados2=12.2.4-0ubuntu1',
-        'libradosstriper1=12.2.4-0ubuntu1',
+        'ceph=12.2.*',
+        'ceph-mgr=12.2.*',
+        'ceph-mon=12.2.*',
+        'ceph-osd=12.2.*',
+        'ceph-mds=12.2.*',
+        'ceph-base=12.2.*',
+        'ceph-common=12.2.*',
+        'librbd1=12.2.*',
+        'python-cephfs=12.2.*',
+        'python-rados=12.2.*',
+        'python-rbd=12.2.*',
+        'libcephfs2=12.2.*',
+        'librados2=12.2.*',
+        'libradosstriper1=12.2.*',
         'e2fsprogs',
         'hdparm',
         'parted',
-        'radosgw=12.2.4-0ubuntu1',
-        'librgw2=12.2.4-0ubuntu1',
+        'radosgw=12.2.*',
+        'librgw2=12.2.*',
         'xfsprogs'
     ] %}
 
     {% if base_arch in ['x86_64'] %}
         {% set ceph_base_packages = ceph_base_packages + [
-            'ceph-fuse'
+            'ceph-fuse=12.2.*'
         ] %}
     {% endif %}
 
