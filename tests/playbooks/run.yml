@@ -52,6 +52,10 @@
       become: true
 
     - name: Template kolla-build.conf
+      vars:
+        # Dict mapping sections in kolla-build.conf to project name.
+        sources:
+          bifrost-base: openstack/bifrost
       template:
         src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/kolla-build.conf.j2"
         dest: /etc/kolla/kolla-build.conf
