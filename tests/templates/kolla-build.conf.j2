@@ -10,3 +10,14 @@ template_override = /etc/kolla/template_overrides.j2
 
 [opendaylight]
 location = {{ nodepool_opendaylight_proxy}}/content/repositories/opendaylight.release/org/opendaylight/integration/distribution-karaf/0.6.2-Carbon/distribution-karaf-0.6.2-Carbon.tar.gz
+
+{% for source_name, project_name in sources.items() %}
+{% set full_project_name = 'git.openstack.org/' ~ project_name %}
+{% if full_project_name in zuul.projects %}
+{% set zuul_project = zuul.projects[full_project_name] %}
+[{{ source_name }}]
+type = git
+location = {{ ansible_env.PWD ~ '/' ~ zuul_project.src_dir }}
+reference = {{ zuul_project.checkout }}
+{% endif %}
+{% endfor %}
