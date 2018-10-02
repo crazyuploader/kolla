@@ -1,0 +1,12 @@
+{# Generate a section for every build source for which there is a Zuul change. #}
+
+{% for source_name, project_name in kolla_build_sources.items() %}
+{% set full_project_name = 'git.openstack.org/' ~ project_name %}
+{% if full_project_name in zuul.projects %}
+{% set zuul_project = zuul.projects[full_project_name] %}
+[{{ source_name }}]
+type = git
+location = {{ ansible_env.PWD ~ '/' ~ zuul_project.src_dir }}
+reference = {{ zuul_project.checkout }}
+{% endif %}
+{% endfor %}

@@ -52,10 +52,16 @@
         mode: 0777
       become: true
 
-    - name: Template kolla-build.conf
-      template:
-        src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/kolla-build.conf.j2"
-        dest: /etc/kolla/kolla-build.conf
+    - import_role:
+        role: kolla-build-config
+      vars:
+        kolla_build_config:
+          DEFAULT:
+            debug: true
+            logs_dir: /tmp/logs/build
+            push: false
+            tag: "{{ zuul.tag if publisher and zuul.pipeline == 'release' else zuul.branch | basename }}"
+            template_override: /etc/kolla/template_overrides.j2
 
     - name: Template override
       template:
