@@ -413,6 +413,13 @@ RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
     && chmod +x /usr/local/bin/dumb-init \
     && sed -i 's|#!|#!/usr/local/bin/dumb-init |' /usr/local/bin/kolla_start
 
+    {% if base_distro in ['debian', 'ubuntu'] %}
+RUN apt remove build-essential --force-yes -y \
+    && apt --purge autoremove --force-yes -y
+    {% else %}
+RUN yum remove {{ base_compiler_packages }}
+    {% endif %}
+
 {% endif %}
 {% endblock %}
 
