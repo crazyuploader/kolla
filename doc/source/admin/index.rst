@@ -15,4 +15,5 @@ or build some images using ``--template-override``.
    :glob:
 
    image-building
+   kolla_api
    template-override/*
