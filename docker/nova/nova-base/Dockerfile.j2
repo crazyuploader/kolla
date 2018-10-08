@@ -14,9 +14,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
                 'bridge-utils',
                 'openstack-nova-common',
                 'openvswitch',
+                'OVMF',
                 'python-cinderclient',
                 'python-keystoneclient'
         ] %}
+
 
     {% elif base_distro in ['debian', 'ubuntu'] %}
 
@@ -24,6 +26,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
                 'bridge-utils',
                 'nova-common',
                 'openvswitch-switch',
+                'ovmf',
                 'python-nova'
         ] %}
 
@@ -36,8 +39,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
         {% set nova_base_packages = [
                 'bridge-utils',
-                'openvswitch'
+                'openvswitch',
+                'OVMF'
+
         ] %}
+
 
     {% elif base_distro in ['debian', 'ubuntu'] %}
 
@@ -49,6 +55,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'iptables',
             'openssh-client',
             'openvswitch-switch',
+            'ovmf',
             'python-libvirt'
         ] %}
 
@@ -81,6 +88,12 @@ COPY nova_sudoers /etc/sudoers.d/kolla_nova_sudoers
 RUN chmod 750 /etc/sudoers.d \
     && chmod 440 /etc/sudoers.d/kolla_nova_sudoers
 
+{% endif %}
+
+
+{% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+# NOTE(jeffrey4l): nova will validate the existence of /usr/share/OVMF/OVMF_CODE.fd
+RUN ln -sf /usr/share/OVMF/OVMF_CODE.secboot.fd /usr/share/OVMF/OVMF_CODE.fd
 {% endif %}
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
