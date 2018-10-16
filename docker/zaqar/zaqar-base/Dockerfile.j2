@@ -1,0 +1,54 @@
+FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block zaqar_base_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.configure_user(name='zaqar') }}
+
+{% if install_type == 'binary' %}
+
+    {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+        {% set zaqar_base_packages = ['openstack-zaqar'] %}
+    {% elif base_distro in ['debian', 'ubuntu'] %}
+        {% set zaqar_base_packages = ['zaqar-common'] %}
+    {% endif %}
+
+{{ macros.install_packages(zaqar_base_packages | customizable("packages")) }}
+
+{% elif install_type == 'source' %}
+    {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+        {% set zaqar_base_packages = ['uwsgi-plugin-python'] %}
+    {% elif base_distro in ['debian', 'ubuntu'] %}
+        {% set zaqar_base_packages = ['uwsgi-plugin-python'] %}
+    {% endif %}
+
+{{ macros.install_packages(zaqar_base_packages | customizable("packages")) }}
+
+{% set zaqar_base_pip_packages = [
+    'pymongo',
+    '/zaqar',
+    'python-zaqarclient',
+    'uwsgi',
+    'gevent'
+] %}
+
+ADD zaqar-base-archive /zaqar-base-source
+
+RUN ln -s zaqar-base-source/* zaqar \
+    && {{ macros.install_pip(zaqar_base_pip_packages | customizable("pip_packages")) }} \
+    && mkdir -p /etc/zaqar \
+    && cp -r /zaqar/etc/* /etc/zaqar/ \
+    && chown -R zaqar: /etc/zaqar
+
+{% endif %}
+
+COPY zaqar_sudoers /etc/sudoers.d/kolla_zaqar_sudoers
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 750 /etc/sudoers.d \
+    && chmod 640 /etc/sudoers.d/kolla_zaqar_sudoers \
+    && touch /usr/local/bin/kolla_zaqar_extend_start \
+    && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_zaqar_extend_start
+
+{% block zaqar_base_footer %}{% endblock %}
