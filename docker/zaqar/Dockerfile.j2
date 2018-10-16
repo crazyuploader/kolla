@@ -36,7 +36,8 @@ RUN echo > /etc/apache2/ports.conf
     {% set zaqar_packages = [
         'httpd',
         'mod_ssl',
-        'mod_wsgi'
+        'mod_wsgi',
+        'uwsgi-plugin-python'
     ] %}
 {{ macros.install_packages(zaqar_packages | customizable("packages")) }}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
@@ -46,7 +47,8 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
 
     {% set zaqar_packages = [
         'apache2',
-        'libapache2-mod-wsgi'
+        'libapache2-mod-wsgi',
+        'uwsgi-plugin-python'
     ] %}
 
 {{ macros.install_packages(zaqar_packages | customizable("packages")) }}
@@ -57,7 +59,10 @@ ADD zaqar-archive /zaqar-source
 
 {% set zaqar_pip_packages = [
     'pymongo',
-    '/zaqar'
+    '/zaqar',
+    'python-zaqarclient',
+    'uwsgi',
+    'gevent'
 ] %}
 
 RUN ln -s zaqar-source/* zaqar \
@@ -68,10 +73,11 @@ RUN ln -s zaqar-source/* zaqar \
 
 {% endif %}
 
+COPY zaqar_sudoers /etc/sudoers.d/kolla_zaqar_sudoers
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
-RUN chmod 755 /usr/local/bin/kolla_extend_start
+RUN chmod 750 /etc/sudoers.d \
+    && chmod 640 /etc/sudoers.d/kolla_zaqar_sudoers \
+    && touch /usr/local/bin/kolla_zaqar_extend_start \
+    && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_zaqar_extend_start
 
 {% block zaqar_footer %}{% endblock %}
-{% block footer %}{% endblock %}
-
-USER zaqar
