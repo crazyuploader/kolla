@@ -1,10 +1,17 @@
 #!/bin/bash
 
-if [[ ! -d "/var/log/kolla/zaqar" ]]; then
-    mkdir -p /var/log/kolla/zaqar
+# Create log dir for Zaqar logs
+LOG_DIR="/var/log/kolla/zaqar"
+
+if [[ ! -d "${LOG_DIR}" ]]; then
+    mkdir -p ${LOG_DIR}
 fi
-if [[ $(stat -c %a /var/log/kolla/zaqar) != "755" ]]; then
-    chmod 755 /var/log/kolla/zaqar
+if [[ $(stat -c %a ${LOG_DIR}) != "zaqar:kolla" ]]; then
+    chown zaqar:kolla ${LOG_DIR}
+fi
+
+if [[ $(stat -c %a ${LOG_DIR}) != "755" ]]; then
+    chmod 755 ${LOG_DIR}
 fi
 
 # Assume the service runs on top of Apache when user is root
