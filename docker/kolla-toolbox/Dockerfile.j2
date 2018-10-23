@@ -60,7 +60,7 @@ RUN pip --no-cache-dir install \
 
 ENV PATH {{ virtualenv_path }}/bin:$PATH
 
-RUN pip --no-cache-dir install \
+RUN pip --no-cache-dir install --upgrade -c requirements/upper-constraints.txt \
     pytz \
     ansible==2.1.1.0 \
     "cmd2<0.9.0" \
