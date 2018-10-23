@@ -34,7 +34,7 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
             'libapache2-mod-auth-mellon',
             'libapache2-mod-auth-openidc',
             'libapache2-mod-wsgi',
-            'python-ldappool'
+            'python3-ldappool'
         ] %}
 
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
@@ -65,7 +65,7 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
             'libapache2-mod-auth-mellon',
             'libapache2-mod-auth-openidc',
             'libapache2-mod-wsgi',
-            'python-ldappool'
+            'python3-ldappool'
         ] %}
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
 RUN echo > /etc/apache2/ports.conf
