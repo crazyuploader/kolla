@@ -28,7 +28,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     'slack'
 ] %}
 
+{% if base_distro in ['debian', 'ubuntu'] %}
 RUN sensu-install --plugins {{ sensu_plugins | customizable('plugins') | join (',') }}
+{% else %}
+{% set sensu_plugins = [] %}
+{{ macros.install_packages(sensu_plugins | customizable("packages")) }}
+{% endif %}
 {% endblock %}
 
 {% block sensu_server_footer %}{% endblock %}
