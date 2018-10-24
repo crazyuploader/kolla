@@ -46,10 +46,22 @@ RUN echo '{{ image_name }} not yet available for {{ base_distro }}' \
 
 {% block sensu_clients_install %}
 
+{% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+
+# Use packaged sensu plugins from centos-opstools for binary distro
+# http://cbs.centos.org/koji/search?match=glob&type=package&terms=*sensu*
+{% set sensu_client_plugins = [
+    'rubygem-sensu-system-profile'
+] %}
+
+# let base distro package manager handle installs
+{{ macros.install_packages(sensu_client_plugins | customizable("plugins")) }}
+
+{% elif base_distro in ['debian', 'ubuntu'] %}
 # Sensu plugins are all using semantic versioning.
 # Let's cap them to the known major version that works with the ruby shipped on
 # rhel/centos/oraclelinux (currently 2.0)
-{% set sensu_plugins = [
+{% set sensu_client_plugins = [
     'ceph:"~>1"',
     'cpu-checks:"~>1"',
     'disk-checks:"~>2"',
@@ -74,10 +86,8 @@ RUN echo '{{ image_name }} not yet available for {{ base_distro }}' \
     'uptime-checks:"~>1"',
     'vmstats:"~>1"'
 ] %}
-
-# TODO(mandre) Use packaged sensu plugins from centos-opstools for binary distro
-# http://cbs.centos.org/koji/search?match=glob&type=package&terms=*sensu*
-RUN sensu-install --plugins {{ sensu_plugins | customizable('plugins') | join (',') }}
+RUN sensu-install --plugins {{ sensu_client_plugins | customizable('plugins') | join (',') }}
+{% endif %}
 {% endblock %}
 
 {% block sensu_client_footer %}{% endblock %}
