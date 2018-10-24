@@ -22,6 +22,30 @@
       "revId": "269a3fda0745827d30f40348924b57cb896b90ea",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_96207ab3",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 8833
+      },
+      "writtenOn": "2018-10-24T07:19:52Z",
+      "side": 1,
+      "message": "Though I\u0027m not an dumb-init expert, what do you mean by \u0027main child\u0027?\n\nWhat I see is processes like below in the container.\n\nheat           1       0  0 Oct23 ?        00:00:00 /usr/local/bin/dumb-init /bin/bash /usr/local/bin/kolla_start\nheat           7       1  0 Oct23 ?        00:09:20 /usr/bin/python2 /usr/bin/heat-engine --config-file /usr/share/heat/heat-dist.conf --config-file /etc/heat/heat.conf\nheat          26       7  1 Oct23 ?        00:20:33 /usr/bin/python2 /usr/bin/heat-engine --config-file /usr/share/heat/heat-dist.conf --config-file /etc/heat/heat.conf\nheat          27       7  1 Oct23 ?        00:20:28 /usr/bin/python2 /usr/bin/heat-engine --config-file /usr/share/heat/heat-dist.conf --config-file /etc/heat/heat.conf\nheat          28       7  1 Oct23 ?        00:20:29 /usr/bin/python2 /usr/bin/heat-engine --config-file /usr/share/heat/heat-dist.conf --config-file /etc/heat/heat.conf\nheat          29       7  1 Oct23 ?        00:20:31 /usr/bin/python2 /usr/bin/heat-engine --config-file /usr/share/heat/heat-dist.conf --config-file /etc/heat/heat.conf\n\nSo I would gess child of dumb-init(pid 1) would be pid 7, though I\u0027ve not validated how it works.",
+      "parentUuid": "3f79a3b5_76a03e37",
+      "range": {
+        "startLine": 427,
+        "startChar": 25,
+        "endLine": 427,
+        "endChar": 41
+      },
+      "revId": "269a3fda0745827d30f40348924b57cb896b90ea",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
