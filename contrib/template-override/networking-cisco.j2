@@ -1,0 +1,9 @@
+{% extends parent_template %}
+
+{% block neutron_server_footer %}
+
+# networking-cisco
+{% set neutron_server_packages_append = ['python-setuptools'] %}
+RUN git clone https://github.com/openstack/networking-cisco \
+    && pip --no-cache-dir install networking-cisco
+{% endblock %}
