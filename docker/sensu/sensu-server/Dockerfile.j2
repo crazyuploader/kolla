@@ -23,12 +23,18 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block sensu_server_plugins_install %}
 
-{% set sensu_plugins = [
+{% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+{% set sensu_server_plugins = [] %}
+{{ macros.install_packages(sensu_server_plugins | customizable("packages")) }}
+
+{% elif base_distro in ['debian', 'ubuntu'] %}
+{% set sensu_server_plugins = [
     'mailer',
     'slack'
 ] %}
 
-RUN sensu-install --plugins {{ sensu_plugins | customizable('plugins') | join (',') }}
+RUN sensu-install --plugins {{ sensu_server_plugins | customizable('plugins') | join (',') }}
+{% endif %}
 {% endblock %}
 
 {% block sensu_server_footer %}{% endblock %}
