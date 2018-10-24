@@ -181,7 +181,7 @@ RUN yum -y install \
         http://mirror.centos.org/centos-7/7/extras/x86_64/Packages/centos-release-storage-common-1-2.el7.centos.noarch.rpm \
     && sed -i 's/\$releasever/7/g' /etc/yum.repos.d/CentOS-*.repo \
     && rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-7 \
-    && rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-OpsTools \
+    && rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-OpsTool/singkes \
     && rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Storage \
     && rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Virtualization \
     && yum-config-manager --enable ol7_optional_latest ol7_addons \
@@ -399,8 +399,7 @@ COPY curlrc /root/.curlrc
 {% if base_arch == 'x86_64' %}
 
 RUN curl -sSL https://github.com/Yelp/dumb-init/releases/download/v1.1.3/dumb-init_1.1.3_amd64 -o /usr/local/bin/dumb-init \
-    && chmod +x /usr/local/bin/dumb-init \
-    && sed -i 's|#!|#!/usr/local/bin/dumb-init |' /usr/local/bin/kolla_start
+    && chmod +x /usr/local/bin/dumb-init
 
 {% else %}
 
@@ -410,8 +409,7 @@ RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
     && python get-pip.py \
     && rm get-pip.py \
     && pip --no-cache-dir install  --prefix='/usr/local' dumb-init==1.1.3 \
-    && chmod +x /usr/local/bin/dumb-init \
-    && sed -i 's|#!|#!/usr/local/bin/dumb-init |' /usr/local/bin/kolla_start
+    && chmod +x /usr/local/bin/dumb-init
 
 {% endif %}
 {% endblock %}
@@ -425,4 +423,7 @@ RUN touch /usr/local/bin/kolla_extend_start \
     && rm -f /tmp/kolla_bashrc
 
 {% block base_footer %}{% endblock %}
+
+ENTRYPOINT ["dumb-init", "--single-child", "--"]
+
 CMD ["kolla_start"]
