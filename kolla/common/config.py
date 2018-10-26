@@ -657,6 +657,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/panko/'
                      'panko-master.tar.gz')},
+    'placement-base': {
+        'type': 'url',
+        'location': ('$tarballs_base/placement/'
+                     'placement-master.tar.gz')},
     'tempest-plugin-tempest-conf': {
         'type': 'url',
         'location': ('$tarballs_base/python-tempestconf/'
@@ -1130,6 +1134,10 @@ USERS = {
     'tempest-user': {
         'uid': 42480,
         'gid': 42480,
+    },
+    'placement-user': {
+        'uid': 42481,
+        'gid': 42481,
     }
 }
 
