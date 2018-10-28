@@ -93,6 +93,7 @@ SKIPPED_IMAGES = {
         "solum-base",
         "vmtp",
         "zun-base",
+        "tgtd"
     ],
     'centos+source': [
         "ovsdpdk",
@@ -100,6 +101,7 @@ SKIPPED_IMAGES = {
         # TODO(jeffrey4l): remove tripleo-ui when following bug is fixed
         # https://bugs.launchpad.net/tripleo/+bug/1744215
         "tripleo-ui",
+        "tgtd"
     ],
     'ubuntu+binary': [
         "almanach-base",
@@ -195,7 +197,8 @@ SKIPPED_IMAGES = {
         "searchlight-base",
         "solum-base",
         "vmtp",
-        "zun-base"
+        "zun-base",
+        "tgtd"
     ],
     'oraclelinux+source': [
         "bifrost-base",
@@ -203,7 +206,8 @@ SKIPPED_IMAGES = {
         "tripleoclient",
         # TODO(jeffrey4l): remove tripleo-ui when following bug is fixed
         # https://bugs.launchpad.net/tripleo/+bug/1744215
-        "tripleo-ui"
+        "tripleo-ui",
+        "tgtd"
     ]
 }
 
