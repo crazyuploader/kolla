@@ -9,7 +9,7 @@ RUN cat /tmp/kolla_bashrc >> /etc/bash.bashrc
 ENV DEBIAN_FRONTEND noninteractive
 
 # Reducing disk footprint
-COPY dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footprint
+COPY apt/dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footprint
 
 {% block base_ubuntu_package_pre %}
 # Need apt-transport-https and ca-certificates before replacing sources.list or
@@ -26,14 +26,14 @@ COPY dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footpr
 
 {% block base_ubuntu_package_sources_list %}
 {% if base_distro == 'debian' or ( base_distro == 'ubuntu' and base_arch == 'x86_64' ) %}
-COPY sources.list.{{ base_distro }} /etc/apt/sources.list
+COPY apt/sources.list.{{ base_distro }} /etc/apt/sources.list
 {% else %}
-COPY sources.list.{{ base_distro }}.{{ base_arch }} /etc/apt/sources.list
+COPY apt/sources.list.{{ base_distro }}.{{ base_arch }} /etc/apt/sources.list
 {% endif %}
 {% endblock %}
 
 {% block base_ubuntu_package_apt_preferences %}
-COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
+COPY apt/apt_preferences.{{ base_distro }} /etc/apt/preferences
 {% endblock %}
 
 {% set base_apt_packages = [

@@ -12,7 +12,7 @@ RUN CURRENT_DISTRO_RELEASE=$(awk '{match($0, /[0-9]+/,version)}END{print version
 
 {% block base_yum_conf %}
 
-COPY yum.conf /etc/yum.conf
+COPY yum/yum.conf /etc/yum.conf
 {% endblock %}
 
 #### BEGIN REPO ENABLEMENT
@@ -47,7 +47,7 @@ COPY yum.conf /etc/yum.conf
 {% endif %}
 
 {%- for repo_file in base_yum_repo_files | customizable('yum_repo_files') %}
-COPY {{ repo_file }} /etc/yum.repos.d/{{ repo_file }}
+COPY yum/{{ repo_file }} /etc/yum.repos.d/{{ repo_file }}
 {%- endfor %}
 
 {{ macros.install_packages(base_yum_url_packages | customizable("yum_url_packages")) }}
@@ -138,7 +138,7 @@ RUN yum-config-manager --enable rhel-7-server-optional-rpms \
     {% if base_distro == 'oraclelinux' %}
 
 {% block base_oraclelinux_package_installation %}
-COPY oraclelinux-extras.repo /etc/yum.repos.d/oraclelinux-extras.repo
+COPY yum/oraclelinux-extras.repo /etc/yum.repos.d/oraclelinux-extras.repo
 RUN yum -y install \
         tar \
         yum-utils \
