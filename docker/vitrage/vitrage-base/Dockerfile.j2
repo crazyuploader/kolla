@@ -36,7 +36,9 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
         ] %}
 
 {{ macros.install_packages(vitrage_base_packages | customizable("packages")) }}
-RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
+RUN mkdir -p /var/www/cgi-bin/vitrage \
+    && cp -a /usr/lib/python2.7/site-packages/vitrage/api/app.wsgi /var/www/cgi-bin/vitrage/ \
+    && sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
 
     {% elif base_distro in ['debian', 'ubuntu'] %}
@@ -48,7 +50,9 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
         ] %}
 
 {{ macros.install_packages(vitrage_base_packages | customizable("packages")) }}
-RUN echo > /etc/apache2/ports.conf
+RUN mkdir -p /var/www/cgi-bin/vitrage \
+    && cp -a /usr/lib/python2.7/dist-packages/vitrage/api/app.wsgi /var/www/cgi-bin/vitrage/ \
+    && echo > /etc/apache2/ports.conf
 {% endif %}
 
 {% set vitrage_base_pip_packages = [
