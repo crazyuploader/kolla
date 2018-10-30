@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_d70afe1d",
+        "filename": "docker/zaqar/zaqar-base/Dockerfile.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2018-10-30T12:03:53Z",
+      "side": 1,
+      "message": "isnt this library installed with zaqar requirements? if not, is the client a requirement to make zaqar work?",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "40805006f89302158abc7d8d05cbfb54a07972b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_57202e9e",
+        "filename": "docker/zaqar/zaqar-base/zaqar_sudoers",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2018-10-30T12:03:53Z",
+      "side": 1,
+      "message": "why does it needs this part? the chowncan done at the base dockerfile as the same to /etc/zaqar (and should also be done in the rpm or .deb)",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 108
+      },
+      "revId": "40805006f89302158abc7d8d05cbfb54a07972b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_174f166a",
+        "filename": "docker/zaqar/zaqar-websocket/Dockerfile.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2018-10-30T12:03:53Z",
+      "side": 1,
+      "message": "not needed, already done at zaqar-base",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 41
+      },
+      "revId": "40805006f89302158abc7d8d05cbfb54a07972b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_57458e49",
+        "filename": "docker/zaqar/zaqar-websocket/Dockerfile.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2018-10-30T12:03:53Z",
+      "side": 1,
+      "message": "websocket installs the server package, is this expected?",
+      "range": {
+        "startLine": 12,
+        "startChar": 44,
+        "endLine": 12,
+        "endChar": 56
+      },
+      "revId": "40805006f89302158abc7d8d05cbfb54a07972b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_375492fd",
+        "filename": "docker/zaqar/zaqar-wsgi/Dockerfile.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2018-10-30T12:03:53Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 41
+      },
+      "revId": "40805006f89302158abc7d8d05cbfb54a07972b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_176876ba",
+        "filename": "docker/zaqar/zaqar-wsgi/Dockerfile.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2018-10-30T12:03:53Z",
+      "side": 1,
+      "message": "we run others services from apache mod_wsgi, not directly with uwsgi, could we standarize this with other services.\n\nCheck aodh as example\nhttps://github.com/openstack/kolla/blob/master/docker/aodh/aodh-base/Dockerfile.j2",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "40805006f89302158abc7d8d05cbfb54a07972b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_d7a67e0f",
+        "filename": "docker/zaqar/zaqar-wsgi/Dockerfile.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2018-10-30T12:03:53Z",
+      "side": 1,
+      "message": "given the previous comment, for apache based mod_wsgi, the wsgi file need to be copied to /var/www (this is done in the base image for source builds)\n\nhttps://github.com/openstack/kolla/blob/master/docker/aodh/aodh-base/Dockerfile.j2#L79",
+      "revId": "40805006f89302158abc7d8d05cbfb54a07972b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
