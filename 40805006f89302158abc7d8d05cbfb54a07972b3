@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "3f79a3b5_884a2758",
+        "filename": "docker/zaqar/zaqar-websocket/Dockerfile.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 22406
+      },
+      "writtenOn": "2018-10-30T14:32:11Z",
+      "side": 1,
+      "message": "yeah, I think image\u0027s name should be changed to zaqar-server. I will update in new patch.",
+      "parentUuid": "3f79a3b5_57458e49",
+      "range": {
+        "startLine": 12,
+        "startChar": 44,
+        "endLine": 12,
+        "endChar": 56
+      },
+      "revId": "40805006f89302158abc7d8d05cbfb54a07972b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f79a3b5_d7c8be4f",
         "filename": "docker/zaqar/zaqar-websocket/Dockerfile.j2",
         "patchSetId": 6
@@ -145,6 +169,30 @@
       "writtenOn": "2018-10-30T12:03:53Z",
       "side": 1,
       "message": "we run others services from apache mod_wsgi, not directly with uwsgi, could we standarize this with other services.\n\nCheck aodh as example\nhttps://github.com/openstack/kolla/blob/master/docker/aodh/aodh-base/Dockerfile.j2",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "40805006f89302158abc7d8d05cbfb54a07972b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_c8f25f6a",
+        "filename": "docker/zaqar/zaqar-wsgi/Dockerfile.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 22406
+      },
+      "writtenOn": "2018-10-30T14:32:11Z",
+      "side": 1,
+      "message": "I\u0027m not sure that we could run zaqar with mod_wsgi. Zaqar doesn\u0027t have wsgi-scripts yet. Here is the patchset [1] implement it and it hasn\u0027t merged yet.\n\nIMO, I prefer to keep using uwsgi. We can use mod_wsgi later. WDYT?\n\n[1] https://review.openstack.org/#/c/520596/3/setup.cfg",
+      "parentUuid": "3f79a3b5_176876ba",
       "range": {
         "startLine": 16,
         "startChar": 13,
