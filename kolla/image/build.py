@@ -93,6 +93,8 @@ SKIPPED_IMAGES = {
         "freezer-base",
         "karbor-base",
         "kuryr-base",
+        "masakari-base",
+        "masakari-monitors",
         "monasca-base",
         "monasca-thresh",
         "nova-mksproxy",
