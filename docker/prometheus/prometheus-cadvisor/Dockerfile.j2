@@ -12,7 +12,7 @@ ENV prometheus_cadvisor_version=0.27.4
 {% if base_arch in ['x86_64'] %}
 
 {% block prometheus_cadvisor_install %}
-RUN curl -ssL -o /opt/cadvisor https://github.com/google/cadvisor/releases/download/v${prometheus_cadvisor_version}/cadvisor && chmod 0755 /opt/cadvisor
+RUN curl -ssL -o /opt/cadvisor {{ macros.sub_url('https://github.com/google/cadvisor/releases/download/v${prometheus_cadvisor_version}/cadvisor') }} && chmod 0755 /opt/cadvisor
 {% endblock %}
 
 {% else %}

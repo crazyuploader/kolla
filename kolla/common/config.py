@@ -260,6 +260,8 @@ _CLI_OPTS = [
                 help=('Squash the image layers. WARNING: it will consume lots'
                       ' of disk IO. "docker-squash" tool is required, install'
                       ' it by "pip install docker-squash"')),
+    cfg.DictOpt('sub-url',
+                help='List of URL substitutions'),
 ]
 
 _BASE_OPTS = [

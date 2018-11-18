@@ -1,3 +1,11 @@
+{% macro sub_url(url) -%}
+{% if url in url_substitiutions -%}
+{{ url_substitiutions[url] }}
+{%- else -%}
+{{ url }}
+{%- endif %}
+{%- endmacro %}
+
 {% macro install_packages(packages) -%}
 {% if packages is defined and packages|length > 0 -%}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] -%}
@@ -85,7 +93,7 @@ RUN apt-get update \
     {% endif %}
 
     # TODO(mandre) check for file integrity instead of downloading from an HTTPS source
-    RUN curl -o /usr/bin/kubectl https://storage.googleapis.com/kubernetes-release/release/v1.5.4/bin/linux/${KUBE_ARCH}/kubectl \
+    RUN curl -o /usr/bin/kubectl {{ sub_url('https://storage.googleapis.com/kubernetes-release/release/v1.5.4/bin/linux/${KUBE_ARCH}/kubectl') }} \
         && chmod 755 /usr/bin/kubectl
 {% endmacro %}
 

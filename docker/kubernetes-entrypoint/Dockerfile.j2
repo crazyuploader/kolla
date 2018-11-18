@@ -3,8 +3,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block kubernetes_entrypoint_header %}{% endblock %}
 
+{% import "macros.j2" as macros with context %}
+
 {% block kubernetes_entrypoint_install_binary %}
-RUN curl -Lo /usr/local/bin/kubernetes-entrypoint https://github.com/stackanetes/kubernetes-entrypoint/releases/download/v0.1.1/kubernetes-entrypoint \
+RUN curl -Lo /usr/local/bin/kubernetes-entrypoint {{ macros.sub_url('https://github.com/stackanetes/kubernetes-entrypoint/releases/download/v0.1.1/kubernetes-entrypoint') }} \
     && chmod 755 /usr/local/bin/kubernetes-entrypoint
 {% endblock %}
 
