@@ -747,8 +747,8 @@ SOURCES = {
                      'zaqar-tempest-plugin-master.tar.gz')},
     'rally': {
         'type': 'url',
-        'location': ('$tarballs_base/rally/'
-                     'rally-master.tar.gz')},
+        'location': ('$tarballs_base/rally-openstack/'
+                     'rally-openstack-1.3.0.tar.gz')},
     'sahara-base': {
         'type': 'url',
         'location': ('$tarballs_base/sahara/'
