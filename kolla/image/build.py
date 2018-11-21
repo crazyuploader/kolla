@@ -724,7 +724,8 @@ class KollaWorker(object):
         except docker.errors.DockerException as e:
             self.dc = None
             if not conf.template_only:
-                raise e
+                LOG.error("Unable to connect to Docker, exiting")
+                sys.exit(1)
 
     def _get_images_dir(self):
         possible_paths = (
