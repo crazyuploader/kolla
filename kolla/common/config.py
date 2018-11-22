@@ -327,6 +327,10 @@ SOURCES = {
         'type': 'git',
         'reference': 'master',
         'location': ('https://github.com/pulp/crane.git')},
+    'cyborg-base': {
+        'type': 'url',
+        'location': ('$tarballs_base/cyborg/'
+                     'cyborg-master.tar.gz')},    
     'designate-base': {
         'type': 'url',
         'location': ('$tarballs_base/designate/'
@@ -1130,6 +1134,10 @@ USERS = {
     'tempest-user': {
         'uid': 42480,
         'gid': 42480,
+    },
+    'cyborg-user': {
+        'uid': 42481,
+        'gid': 42481,
     }
 }
 
