@@ -93,6 +93,7 @@ SKIPPED_IMAGES = {
         "solum-base",
         "vmtp",
         "zun-base",
+        "cyborg-base"
     ],
     'centos+source': [
         "ovsdpdk",
@@ -132,6 +133,7 @@ SKIPPED_IMAGES = {
         "vmtp",
         "zaqar",
         "zun-base",
+        "cyborg-base"
     ],
     'ubuntu+source': [
         "crane",
@@ -171,7 +173,8 @@ SKIPPED_IMAGES = {
         "vitrage-base",
         "vmtp",
         "zaqar",
-        "zun-base"
+        "zun-base",
+        "cyborg-base"
     ],
     'debian+source': [
         "crane",
@@ -195,7 +198,8 @@ SKIPPED_IMAGES = {
         "searchlight-base",
         "solum-base",
         "vmtp",
-        "zun-base"
+        "zun-base",
+        "cyborg-base"
     ],
     'oraclelinux+source': [
         "bifrost-base",
