@@ -1,0 +1,16 @@
+FROM {{ namespace }}/{{ image_prefix }}cyborg-base:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block cyborg_agent_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% set cyborg_agent_pip_packages = [
+    'cursive',
+    'python-glanceclient'
+] %}
+
+RUN {{ macros.install_pip(cyborg_agent_pip_packages | customizable("pip_packages")) }}
+
+{% block cyborg_agent_footer %}{% endblock %}
+{% block footer %}{% endblock %}
