@@ -81,6 +81,7 @@ SKIPPED_IMAGES = {
         "almanach-base",
         "bifrost-base",
         "blazar-base",
+        "cyborg",
         "dragonflow-base",
         "freezer-base",
         "karbor-base",
@@ -108,6 +109,7 @@ SKIPPED_IMAGES = {
         "cloudkitty-base",
         "congress-base",
         "crane",
+        "cyborg",
         "dragonflow-base",
         "ec2-api",
         "freezer-base",
@@ -136,6 +138,7 @@ SKIPPED_IMAGES = {
     ],
     'ubuntu+source': [
         "crane",
+        "cyborg"
         # There is no qdrouterd package for ubuntu bionic
         "qdrouterd",
         "tripleoclient",
@@ -150,6 +153,7 @@ SKIPPED_IMAGES = {
         "cloudkitty-base",
         "congress-base",
         "crane",
+        "cyborg",
         "dragonflow-base",
         "ec2-api",
         "freezer-base",
@@ -176,6 +180,7 @@ SKIPPED_IMAGES = {
     ],
     'debian+source': [
         "crane",
+        "cyborg"
         "sensu-base",
         "tripleoclient",
         "tripleo-ui"
@@ -185,6 +190,7 @@ SKIPPED_IMAGES = {
         "bifrost-base",
         "blazar-base",
         "crane",
+        "cyborg",
         "dragonflow-base",
         "freezer-base",
         "karbor-base",
@@ -200,6 +206,7 @@ SKIPPED_IMAGES = {
     ],
     'oraclelinux+source': [
         "bifrost-base",
+        "cyborg"
         "ovsdpdk",
         "tripleoclient",
         # TODO(jeffrey4l): remove tripleo-ui when following bug is fixed
