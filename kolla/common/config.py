@@ -296,7 +296,7 @@ SOURCES = {
     'bifrost-base': {
         'type': 'url',
         'location': ('$tarballs_base/bifrost/'
-                     'bifrost-5.1.1.tar.gz')},
+                     'bifrost-5.1.2.tar.gz')},
     'blazar-base': {
         'type': 'url',
         'location': ('$tarballs_base/blazar/'
@@ -686,7 +686,7 @@ SOURCES = {
     'tempest-plugin-ironic': {
         'type': 'url',
         'location': ('$tarballs_base/ironic-tempest-plugin/'
-                     'ironic-tempest-plugin-1.2.0.tar.gz')},
+                     'ironic-tempest-plugin-1.2.1.tar.gz')},
     'tempest-plugin-keystone': {
         'type': 'url',
         'location': ('$tarballs_base/keystone-tempest-plugin/'
