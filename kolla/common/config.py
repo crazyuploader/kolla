@@ -657,6 +657,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/panko/'
                      'panko-master.tar.gz')},
+    'puppet-tripleo': {
+        'type': 'url',
+        'location': ('$tarballs_base/puppet-tripleo/'
+                     'puppet-tripleo-master.tar.gz')},
     'tempest-plugin-tempest-conf': {
         'type': 'url',
         'location': ('$tarballs_base/python-tempestconf/'
