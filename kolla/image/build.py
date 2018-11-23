@@ -96,6 +96,7 @@ SKIPPED_IMAGES = {
     ],
     'centos+source': [
         "ovsdpdk",
+        "puppet-tripleo",
         "tripleoclient",
         # TODO(jeffrey4l): remove tripleo-ui when following bug is fixed
         # https://bugs.launchpad.net/tripleo/+bug/1744215
@@ -121,6 +122,7 @@ SKIPPED_IMAGES = {
         "nova-mksproxy",
         "novajoin-base",
         "octavia-base",
+        "puppet-tripleo",
         # There is no qdrouterd package for ubuntu bionic
         "qdrouterd",
         "searchlight-base",
@@ -137,6 +139,7 @@ SKIPPED_IMAGES = {
         "crane",
         # There is no qdrouterd package for ubuntu bionic
         "qdrouterd",
+        "puppet-tripleo",
         "tripleoclient",
         # TODO(jeffrey4l): remove tripleo-ui when following bug is fixed
         # https://bugs.launchpad.net/tripleo/+bug/1744215
@@ -162,6 +165,7 @@ SKIPPED_IMAGES = {
         "nova-mksproxy",
         "novajoin-base",
         "octavia-base",
+        "puppet-tripleo",
         "searchlight-base",
         "sensu-base",
         "solum-base",
@@ -176,6 +180,7 @@ SKIPPED_IMAGES = {
     'debian+source': [
         "crane",
         "sensu-base",
+        "puppet-tripleo",
         "tripleoclient",
         "tripleo-ui"
     ],
@@ -200,6 +205,7 @@ SKIPPED_IMAGES = {
     'oraclelinux+source': [
         "bifrost-base",
         "ovsdpdk",
+        "puppet-tripleo",
         "tripleoclient",
         # TODO(jeffrey4l): remove tripleo-ui when following bug is fixed
         # https://bugs.launchpad.net/tripleo/+bug/1744215

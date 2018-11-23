@@ -1,4 +1,4 @@
-FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
+FROM {{ namespace }}/{{ image_prefix }}puppet-tripleo:{{ tag }}
 LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
 
 {% block tripleoclient_header %}{% endblock %}
@@ -12,7 +12,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
                 'python-ipaddr',
                 'python-openstackclient',
                 'python-tripleoclient',
-                'puppet-tripleo',
                 'openstack-tripleo-validations',
                 'e2fsprogs',
                 'xfsprogs',
