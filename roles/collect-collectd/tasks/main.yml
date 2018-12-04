@@ -6,6 +6,9 @@
     mode: 0755
   become: true
 
+- name: get collectd journal log
+  shell: "journalctl -xeu collectd > {{ zuul.executor.log_root }}"
+
 - name: stop collectd service
   service:
     name: collectd
