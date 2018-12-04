@@ -5,7 +5,26 @@
     dest: /usr/local/bin/rrdtool_graph
     mode: 0755
   become: true
+  
+- name: generate logs folder
+  file:
+    path: "/tmp/collectd_logs"
+    state: directory
+  become: true
+  
+- name: get collectd journal log
+  shell: "journalctl -xeu collectd > /tmp/collectd_logs"
 
+- name: copy collectd log file
+  synchronize:
+    src: "/tmp/collectd_logs"
+    dest: "{{ zuul.executor.log_root }}"
+    mode: pull
+    copy_links: true
+    verify_host: true
+    rsync_opts:
+      - "--quiet"
+ 
 - name: stop collectd service
   service:
     name: collectd
