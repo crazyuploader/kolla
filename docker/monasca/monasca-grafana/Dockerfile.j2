@@ -20,6 +20,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'fontconfig',
         'rpm-build'
      ] %}
+
+    # enable epel to pull golang
+    {% if install_type != 'binary' or install_metatype != 'rdo' %}
+    && yum -y install \
+           https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm \
+    && rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-7 \
+    {% endif %}
+
 {% elif base_distro in ['debian', 'ubuntu'] %}
     {% set monasca_grafana_build_packages = [
         'golang',
