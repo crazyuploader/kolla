@@ -7,9 +7,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if install_type == 'binary' %}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
-        {% set mistral_executor_packages = ['openstack-mistral-executor'] %}
+        {% set mistral_executor_packages = [
+            'openstack-mistral-executor',
+            'ipmitool'
+        ] %}
     {% elif base_distro in ['debian', 'ubuntu'] %}
-        {% set mistral_executor_packages = ['mistral-executor'] %}
+        {% set mistral_executor_packages = [
+            'mistral-executor',
+            'ipmitool'
+        ] %}
     {% endif %}
 {{ macros.install_packages(mistral_executor_packages | customizable("packages")) }}
 
