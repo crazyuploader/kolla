@@ -13,10 +13,20 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set nova_base_packages = [
                 'bridge-utils',
                 'openstack-nova-common',
-                'openvswitch',
+                'openvswitch'
+        ] %}
+
+        {% if rpm_distro_python3 %}
+        {% set nova_base_packages = nova_base_packages + [
+                'python3-cinderclient',
+                'python3-keystoneclient'
+        ] %}
+        {% else %}
+        {% set nova_base_packages = nova_base_packages + [
                 'python-cinderclient',
                 'python-keystoneclient'
         ] %}
+        {% endif %}
 
         {% if base_arch == 'x86_64' %}
             {% set nova_base_packages = nova_base_packages + [
