@@ -38,7 +38,12 @@ RUN CURRENT_DISTRO_RELEASE=$(awk '{match($0, /[0-9]+/,version)}END{print version
         echo "Only release '{{ supported_distro_release }}' is supported on {{ base_distro }}"; false; \
     fi \
     && cat /tmp/kolla_bashrc >> /etc/bashrc \
-    && sed -i 's|^\(override_install_langs=.*\)|# \1|' /etc/yum.conf
+    && sed -i 's|^\(override_install_langs=.*\)|# \1|' \
+{% if distro_python3 %}
+    /etc/dnf/dnf.conf
+{% else %}
+    /etc/yum.conf
+{% endif %}
 
 {% block base_yum_conf %}
 
@@ -50,8 +55,12 @@ RUN CURRENT_DISTRO_RELEASE=$(awk '{match($0, /[0-9]+/,version)}END{print version
 {% endif %}
 {% endif %}
 
+{% if distro_python3 %}
+COPY dnf.conf /etc/dnf/dnf.conf
+{% else %}
 COPY yum.conf /etc/yum.conf
 RUN echo {{ centos_contentdir }} >> /etc/yum/vars/contentdir
+{% endif %}
 
 {% endblock %}
 
@@ -223,12 +232,21 @@ RUN yum -y install \
         'iproute',
         'iscsi-initiator-utils',
         'lvm2',
-        'python',
         'scsi-target-utils',
         'socat',
         'sudo',
         'which'
 ] %}
+{% if distro_python3 %}
+{% set base_centos_binary_packages = base_centos_binary_packages + [
+        'python3'
+] %}
+{% else %}
+{% set base_centos_binary_packages = base_centos_binary_packages + [
+        'python',
+] %}
+{% endif %}
+
 # Install base packages
 {{ macros.install_packages( base_centos_binary_packages | customizable("centos_binary_packages")) }}
     {% endif %}

@@ -10,10 +10,20 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
        {% set barbican_api_packages = [
                 'httpd',
                 'mod_ssl',
-                'mod_wsgi',
                 'openstack-barbican-api',
+       ] %}
+
+       {% if distro_python3 %}
+       {% set barbican_api_packages = barbican_api_packages + [
+                'python3-mod_wsgi',
+                'uwsgi-plugin-python3'
+       ] %}
+       {% else %}
+       {% set barbican_api_packages = barbican_api_packages + [
+                'python2-mod_wsgi',
                 'uwsgi-plugin-python'
        ] %}
+       {% endif %}
 
 {{ macros.install_packages(barbican_api_packages | customizable("packages")) }}
 
