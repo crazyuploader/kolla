@@ -8,10 +8,17 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
 
+        {% if distro_python3 %}
+        {% set neutron_server_packages = [
+            'openstack-neutron-vpnaas',
+            'python3-networking-generic-switch',
+        ] %}
+        {% else %}
         {% set neutron_server_packages = [
             'openstack-neutron-vpnaas',
             'python-networking-generic-switch',
         ] %}
+        {% endif %}
 
     {% elif base_package_type == 'deb' %}
 
