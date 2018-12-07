@@ -21,8 +21,17 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
             'mod_wsgi',
             'mod_ssl',
             'numactl',
+        ] %}
+
+        {% if rpm_distro_python3 %}
+        {% set zun_base_packages = zun_base_packages + [
+            'python3-ldappool'
+        ] %}
+        {% else %}
+        {% set zun_base_packages = zun_base_packages + [
             'python2-ldappool'
         ] %}
+        {% endif %}
 
 {{ macros.install_packages(zun_base_packages | customizable("packages")) }}
 RUN mkdir -p /var/www/cgi-bin/zun \

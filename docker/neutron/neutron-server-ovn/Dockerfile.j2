@@ -8,9 +8,28 @@ USER root
 {% import "macros.j2" as macros with context %}
 
 {% if install_type == 'binary' %}
+    {% if base_packaging_type == 'rpm' and base_distro != 'oraclelinux' %}
+        {% if rpm_distro_python3 %}
+
+    {% set neutron_server_ovn_packages = [
+        'python3-networking-ovn',
+    ] %}
+
+        {% else %}
+
     {% set neutron_server_ovn_packages = [
         'python-networking-ovn',
     ] %}
+
+        {% endif %}
+
+    {% else %}
+
+    {% set neutron_server_ovn_packages = [
+        'python-networking-ovn',
+    ] %}
+
+    {% endif %}
 
 {{ macros.install_packages(neutron_server_ovn_packages | customizable("packages")) }}
 

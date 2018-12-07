@@ -10,12 +10,23 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if install_type == 'binary' %}
     {% if base_packaging_type == 'rpm' %}
         {% set ceilometer_base_packages = [
-            'openstack-ceilometer-common',
+            'openstack-ceilometer-common'
+        ] %}
+        {% if rpm_distro_python3 %}
+        {% set ceilometer_base_packages = ceilometer_base_packages + [
+            'python3-panko',
+            'python3-gnocchiclient',
+            'python3-oslo-db',
+            'python3-tooz'
+         ] %}
+        {% else %}
+        {% set ceilometer_base_packages = ceilometer_base_packages + [
             'python-panko',
             'python-gnocchiclient',
             'python-oslo-db',
             'python-tooz'
          ] %}
+        {% endif %}
     {% elif base_packaging_type == 'deb' %}
         {% set ceilometer_base_packages = [
             'ceilometer-common',
