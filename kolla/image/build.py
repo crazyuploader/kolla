@@ -684,7 +684,7 @@ class KollaWorker(object):
                              conf.rpm_setup_config if repo_file is not None])
         self.rpm_setup = self.build_rpm_setup(rpm_setup_config)
 
-        rh_base = ['centos', 'oraclelinux', 'rhel']
+        rh_base = ['fedora', 'centos', 'oraclelinux', 'rhel']
         rh_type = ['source', 'binary', 'rdo', 'rhos']
         deb_base = ['ubuntu', 'debian']
         deb_type = ['source', 'binary']
@@ -704,6 +704,13 @@ class KollaWorker(object):
             self.base_package_type = 'rpm'
         elif self.base in deb_base:
             self.base_package_type = 'deb'
+
+        # these distros are rpm based with python 3
+        if self.base in rh_base and self.base_tag in ['28', '8']:
+            # TODO(aschultz): just switch the config setting
+            self.rpm_distro_python3 = True
+        else:
+            self.rpm_distro_python3 = self.conf.rpm_distro_python3
 
         if not ((self.base in rh_base and self.install_type in rh_type) or
                 (self.base in deb_base and self.install_type in deb_type)):
