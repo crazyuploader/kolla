@@ -10,10 +10,17 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if install_type == 'binary' %}
 
 {% if base_package_type == 'rpm' %}
+    {% if distro_python3 %}
+    {% set rally_packages = [
+        'openstack-rally',
+        'python3-os-testr'
+    ] %}
+    {% else %}
     {% set rally_packages = [
         'openstack-rally',
         'python-os-testr'
     ] %}
+    {% endif %}
 {% elif base_package_type == 'deb' %}
     {% set rally_packages = [
         'python-os-testr',
