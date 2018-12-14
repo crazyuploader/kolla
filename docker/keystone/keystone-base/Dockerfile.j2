@@ -33,9 +33,18 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
             'keystone',
             'libapache2-mod-auth-mellon',
             'libapache2-mod-auth-openidc',
-            'libapache2-mod-wsgi',
             'python-ldappool'
         ] %}
+
+        {% if base_distro in ['debian'] %}
+            {% set keystone_base_packages = keystone_base_packages + [
+                'libapache2-mod-wsgi'
+            ] %}
+        {% else %}
+            {% set keystone_base_packages = keystone_base_packages + [
+                'libapache2-mod-wsgi-py3'
+            ] %}
+        {% endif %}
 
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
 RUN mkdir -p /var/www/cgi-bin/keystone \

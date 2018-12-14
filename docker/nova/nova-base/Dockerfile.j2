@@ -36,8 +36,18 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
                 'bridge-utils',
                 'nova-common',
                 'openvswitch-switch',
-                'python-nova'
         ] %}
+
+        {% if base_distro in ['debian'] %}
+            {% set nova_base_packages = nova_base_packages + [
+                'python-nova'
+            ] %}
+        {% else %}
+            {% set nova_base_packages = nova_base_packages + [
+                'python3-nova'
+            ] %}
+        {% endif %}
+
         {% if base_arch == 'x86_64' %}
             {% set nova_base_packages = nova_base_packages + [
                 'ovmf'
