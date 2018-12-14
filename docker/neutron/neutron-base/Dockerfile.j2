@@ -41,7 +41,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'neutron-plugin-ml2',
             'neutron-server',
             'openvswitch-switch',
-            'python-networking-sfc',
+            'python3-networking-sfc',
             'python-openvswitch',
             'python-oslo.vmware'
         ] %}
@@ -59,11 +59,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
              # neutron_base_packages list after UCA fixed the issue.
              {% set neutron_base_packages = neutron_base_packages + [
                  'neutron-lbaas-common',
-                 'python-neutron-fwaas',
+                 'python3-neutron-fwaas',
              ] %}
 
         {% endif %}
-
+{{ macros.debian_haproxy_existing_user_fix() }}
     {% endif %}
 
 {{ macros.install_packages(neutron_base_packages | customizable("packages")) }}
