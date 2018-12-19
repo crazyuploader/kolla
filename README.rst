@@ -128,6 +128,7 @@ Kolla provides images to deploy the following infrastructure components:
 - `Collectd <https://collectd.org>`__,
   `InfluxDB <https://influxdata.com/time-series-platform/influxdb/>`__, and
   `Grafana <https://grafana.org>`__ for performance monitoring.
+- `Crone <https://cron-job.org>`__ It scheduled execution of your website and script.
 - `Elasticsearch <https://www.elastic.co/de/products/elasticsearch>`__ and
   `Kibana <https://www.elastic.co/products/kibana>`__ to search, analyze,
   and visualize log messages.
