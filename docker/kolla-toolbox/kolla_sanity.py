@@ -26,6 +26,9 @@ import traceback
 
 import shade
 
+from ansible.module_utils import basic
+from ansible.module_utils import openstack
+
 
 class SanityChecks(object):
     # TODO(pbourke): remove and replace with direct call to os_object
@@ -35,8 +38,8 @@ class SanityChecks(object):
 
 
 def main():
-    module = AnsibleModule(
-        argument_spec=openstack_full_argument_spec(
+    module = basic.AnsibleModule(
+        argument_spec=openstack.openstack_full_argument_spec(
             password=dict(required=True, type='str'),
             project=dict(required=True, type='str'),
             role=dict(required=True, type='str'),

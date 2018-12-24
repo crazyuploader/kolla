@@ -21,6 +21,7 @@ import sys
 
 import yaml
 
+from kolla.common import config
 
 # NOTE(SamYaple): Update the search path to prefer PROJECT_ROOT as the source
 #                 of packages to import if we are using local tools instead of
@@ -29,9 +30,6 @@ PROJECT_ROOT = os.path.abspath(os.path.join(
     os.path.dirname(os.path.realpath(__file__)), '..'))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
-
-
-from kolla.common import config
 
 
 logging.basicConfig(level=logging.INFO)

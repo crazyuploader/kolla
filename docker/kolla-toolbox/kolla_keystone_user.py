@@ -18,15 +18,18 @@ import traceback
 
 import shade
 
+from ansible.module_utils import basic
+from ansible.module_utils import openstack
+
 
 def main():
-    argument_spec = openstack_full_argument_spec(
+    argument_spec = openstack.openstack_full_argument_spec(
         password=dict(required=True, type='str'),
         project=dict(required=True, type='str'),
         role=dict(required=True, type='str'),
         user=dict(required=True, type='str')
     )
-    module = AnsibleModule(argument_spec)
+    module = basic.AnsibleModule(argument_spec)
 
     try:
         password = module.params.pop('password')

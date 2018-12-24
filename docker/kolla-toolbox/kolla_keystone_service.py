@@ -26,9 +26,12 @@ import traceback
 
 import shade
 
+from ansible.module_utils import basic
+from ansible.module_utils import openstack
+
 
 def main():
-    argument_spec = openstack_full_argument_spec(
+    argument_spec = openstack.openstack_full_argument_spec(
         description=dict(required=True, type='str'),
         service_name=dict(required=True, type='str'),
         service_type=dict(required=True, type='str'),
@@ -36,7 +39,7 @@ def main():
         interface=dict(required=True, type='str'),
         endpoint_region=dict(required=True, type='str')
     )
-    module = AnsibleModule(argument_spec)
+    module = basic.AnsibleModule(argument_spec)
 
     try:
         description = module.params.pop('description')
