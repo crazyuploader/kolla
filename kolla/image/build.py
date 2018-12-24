@@ -37,6 +37,14 @@ from oslo_config import cfg
 from requests import exceptions as requests_exc
 import six
 
+from kolla.common import config as common_config
+from kolla.common import task
+from kolla.common import utils
+from kolla import exception
+from kolla.template import filters as jinja_filters
+from kolla.template import methods as jinja_methods
+from kolla import version
+
 
 # NOTE(SamYaple): Update the search path to prefer PROJECT_ROOT as the source
 #                 of packages to import if we are using local tools instead of
@@ -45,14 +53,6 @@ PROJECT_ROOT = os.path.abspath(os.path.join(
     os.path.dirname(os.path.realpath(__file__)), '../..'))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
-
-from kolla.common import config as common_config
-from kolla.common import task
-from kolla.common import utils
-from kolla import exception
-from kolla.template import filters as jinja_filters
-from kolla.template import methods as jinja_methods
-from kolla import version
 
 
 LOG = utils.make_a_logger()

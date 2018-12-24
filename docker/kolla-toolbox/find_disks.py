@@ -17,6 +17,12 @@
 # This module has been relicensed from the source below:
 # https://github.com/SamYaple/yaodu/blob/master/ansible/library/ceph_osd_list
 
+import json
+import pyudev
+import re
+import subprocess  # nosec
+
+
 DOCUMENTATION = '''
 ---
 module: find_disks
@@ -73,11 +79,6 @@ EXAMPLES = '''
           name: 'swift_d' match_mode: 'prefix'
       register: swift_disks
 '''
-
-import json
-import pyudev
-import re
-import subprocess  # nosec
 
 
 PREFERRED_DEVICE_LINK_ORDER = [
