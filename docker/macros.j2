@@ -99,3 +99,10 @@ RUN apt-get update \
     {%- endif %}
 {%- endif %}
 {%- endmacro %}
+
+{% macro install_rabbitmq_plugins(plugins) -%}
+    ENV RABBITMQ_PLUGINS_DIR /usr/lib/rabbitmq/lib/rabbitmq_server-3.6.5/plugins/
+{% if plugins is defined and plugins|length > 0 -%}
+    RUN curl -o ${RABBITMQ_PLUGINS_DIR} https://github.com/deadtrickster/prometheus_rabbitmq_exporter/releases/download/v3.7.2.4/{{ plugins | join(' ') }}
+{%- endif %}
+{%- endmacro %}
