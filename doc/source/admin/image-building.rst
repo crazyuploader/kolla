@@ -144,6 +144,43 @@ The ``kolla-build.conf`` file could look like this:
    location = /tmp/ironic.tar.gz
    enabled = False
 
+If using the ``local`` source type, the ``--locals-base`` flag can be used to
+define a path prefix, which you can reference in the config.
+
+.. path etc/kolla/kolla-build.conf
+.. code-block:: ini
+
+  [DEFAULTS]
+  locals_base = /home/kolla/src
+
+  [heat-base]
+  type = local
+  location = $locals_base/heat
+
+To build RHEL containers, it is necessary to include registration with RHN
+of the container runtime operating system.To obtain a RHN
+username/password/pool id, contact Red Hat. Use a template's header block
+overrides file, add the following:
+
+.. code-block:: console
+
+   RUN subscription-manager register --user=<user-name> \
+   --password=<password> && subscription-manager attach --pool <pool-id>
+
+.. _dockerfile-customisation:
+
+Dockerfile Customisation
+========================
+
+As of the Newton release, the ``kolla-build`` tool provides a Jinja2 based
+mechanism which allows operators to customise the Dockerfiles used to generate
+Kolla images.
+
+This offers a lot of flexibility on how images are built, for example,
+installing extra packages as part of the build, tweaking settings, installing
+plugins, and numerous other capabilities. Some of these examples are described
+in more detail below.
+
 .. note::
 
    Note that the name of the section should exactly match the image name
