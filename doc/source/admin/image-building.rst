@@ -204,6 +204,19 @@ The ``etc/kolla/kolla-build.conf`` file looks like:
    type = local
    location = /tmp/ironic.tar.gz
 
+If using the ``locals`` source type, the ``--locals-base`` flag can be used to
+define a path prefix, which you can reference in the config.
+
+.. path etc/kolla/kolla-build.conf
+.. code-block:: ini
+
+  [DEFAULTS]
+  locals_base = /home/kolla/src
+
+  [heat-base]
+  type = local
+  location = $locals_base/heat
+
 To build RHEL containers, it is necessary to include registration with RHN
 of the container runtime operating system.To obtain a RHN
 username/password/pool id, contact Red Hat. Use a template's header block
@@ -571,4 +584,3 @@ variables that will be picked up from the user env:
 
 Also these variables could be overwritten using ``--build-args``, which have
 precedence.
-
