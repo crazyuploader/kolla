@@ -13,7 +13,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python-networking-generic-switch',
         ] %}
 
-    {% elif base_distro in ['debian', 'ubuntu'] %}
+    {% elif base_distro == 'ubuntu' %}
 
         {% set neutron_server_packages = [
             'neutron-lbaasv2-agent',
@@ -21,6 +21,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python-neutron-lbaas',
             'python-neutron-vpnaas'
         ] %}
+    {% elif base_distro == 'debian' %}
+
+        {% set neutron_server_packages = [
+            'neutron-lbaasv2-agent',
+            'neutron-lbaas-common',
+            'python3-neutron-dynamic-routing',
+            'python3-neutron-lbaas',
+            'python3-neutron-vpnaas',
+        ] %}
+
 
     {% endif %}
 

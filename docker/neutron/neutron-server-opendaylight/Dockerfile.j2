@@ -1,3 +1,5 @@
+{# opendaylight not available in debian #}
+{% if base_distro != 'debian' %}
 FROM {{ namespace }}/{{ image_prefix }}neutron-server:{{ tag }}
 LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
 
@@ -55,3 +57,4 @@ RUN if [ "$(ls /plugins)" ]; then \
 {% block footer %}{% endblock %}
 
 USER neutron
+{% endif %}

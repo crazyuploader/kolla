@@ -15,6 +15,7 @@ if [[ "$(whoami)" == 'root' ]]; then
         # Loading Apache2 ENV variables
         . /etc/apache2/envvars
         rm -rf /var/run/apache2/*
+        mkdir -p /var/run/apache2
     else
         rm -rf /var/run/httpd/* /run/httpd/* /tmp/httpd*
     fi

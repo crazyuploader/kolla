@@ -13,7 +13,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'mod_wsgi',
             'openstack-ironic-api'
         ] %}
-    {% elif base_distro in ['debian', 'ubuntu'] %}
+    {% elif base_distro == 'debian' %}
+        {% set ironic_api_packages = [
+            'apache2',
+            'ironic-api',
+            'python3-ironic',
+            'libapache2-mod-wsgi-py3'
+        ] %}
+    {% elif base_distro == 'ubuntu' %}
         {% set ironic_api_packages = [
             'apache2',
             'ironic-api',

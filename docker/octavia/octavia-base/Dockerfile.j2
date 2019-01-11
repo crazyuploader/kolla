@@ -12,7 +12,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set octavia_base_packages = [
             'openstack-octavia-common'
         ] %}
-    {% elif base_distro in ['debian', 'ubuntu'] %}
+    {% elif base_distro == 'debian' %}
+        {% set octavia_base_packages = [
+            'octavia-common'
+        ] %}
+    {% elif base_distro == 'ubuntu' %}
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
             && /bin/false
     {% endif %}

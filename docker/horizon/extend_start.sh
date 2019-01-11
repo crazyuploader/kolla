@@ -4,7 +4,9 @@ set -o errexit
 
 FORCE_GENERATE="${FORCE_GENERATE}"
 
-if [[ ${KOLLA_INSTALL_TYPE} == "binary" ]]; then
+if [[ ${KOLLA_BASE_DISTRO} == "debian" ]] && [[ ${KOLLA_INSTALL_TYPE} == "binary" ]]; then
+    SITE_PACKAGES="/usr/lib/python3/dist-packages"
+elif [[ ${KOLLA_INSTALL_TYPE} == "binary" ]]; then
     SITE_PACKAGES="/usr/lib/python2.7/site-packages"
 elif [[ ${KOLLA_INSTALL_TYPE} == "source" ]]; then
     SITE_PACKAGES="/var/lib/kolla/venv/lib/python2.7/site-packages"
@@ -13,6 +15,15 @@ fi
 if [[ ${KOLLA_INSTALL_TYPE} == "source" ]] && [[ ! -f ${SITE_PACKAGES}/openstack_dashboard/local/local_settings.py ]]; then
     ln -s /etc/openstack-dashboard/local_settings \
         ${SITE_PACKAGES}/openstack_dashboard/local/local_settings.py
+
+elif [[ ${KOLLA_BASE_DISTRO} == "debian" ]] && [[ ${KOLLA_INSTALL_TYPE} == "binary" ]] && [[ ! -f ${SITE_PACKAGES}/openstack_dashboard/local/local_settings.py ]]; then
+    ln -s /etc/openstack-dashboard/local_settings \
+        ${SITE_PACKAGES}/openstack_dashboard/local/local_settings.py
+fi
+
+if [[ -f /etc/openstack-dashboard/custom_local_settings ]] && [[ ! -f ${SITE_PACKAGES}/openstack_dashboard/local/custom_local_settings.py ]]; then
+    ln -s /etc/openstack-dashboard/custom_local_settings \
+        ${SITE_PACKAGES}/openstack_dashboard/local/custom_local_settings.py
 fi
 
 if [[ -f /etc/openstack-dashboard/custom_local_settings ]]; then
@@ -334,6 +345,10 @@ config_zun_dashboard
 if [[ "${KOLLA_BASE_DISTRO}" =~ debian|ubuntu ]]; then
     # Loading Apache2 ENV variables
     . /etc/apache2/envvars
+    if [[ "${KOLLA_BASE_DISTRO}" == debian ]]; then
+        APACHE_RUN_GROUP=horizon
+        APACHE_RUN_USER=horizon
+    fi
     rm -rf /var/run/apache2/*
 else
     rm -rf /var/run/httpd/* /run/httpd/* /tmp/httpd*
@@ -362,3 +377,5 @@ fi
 if [[ -f ${SITE_PACKAGES}/openstack_dashboard/local/.secret_key_store ]] && [[ $(stat -c %U ${SITE_PACKAGES}/openstack_dashboard/local/.secret_key_store) != "horizon" ]]; then
     chown horizon ${SITE_PACKAGES}/openstack_dashboard/local/.secret_key_store
 fi
+
+mkdir -p /var/run/apache2

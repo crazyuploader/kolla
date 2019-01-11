@@ -5,7 +5,18 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
-{{ macros.configure_user(name='horizon') }}
+{% if base_distro == "debian" and install_type == "binary" %}
+    {% set site_packages = "/usr/lib/python3/dist-packages" %}
+{% else %}
+    {% set site_packages = "/var/lib/kolla/venv/lib/python2.7/site-packages" %}
+{% endif %}
+
+{% if base_distro == 'debian' and install_type == 'binary' %}
+{#	 Debian package can't handle existing horizon user #}
+    {{ macros.debian_horizon_existing_user_fix() }}
+{% else %}
+    {{ macros.configure_user(name='horizon') }}
+{% endif %}
 
 {% if install_type == 'binary' %}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
@@ -48,8 +59,30 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
        done
 {% endblock %}
 
-    {% elif base_distro in ['debian', 'ubuntu'] %}
+    {% elif base_distro == 'debian' %}
         {% set horizon_packages = [
+                'apache2',
+                'gettext',
+                'libapache2-mod-wsgi-py3',
+                'locales',
+                'openstack-dashboard',
+                'tzdata'
+        ] %}
+{{ macros.install_packages(horizon_packages | customizable("packages")) }}
+
+        {% set horizon_plugins_packages = [
+                'python3-designate-dashboard',
+		        'python3-heat-dashboard',
+		        'python3-neutron-fwaas-dashboard',
+		        'python3-mysqldb',
+                'python3-manila-ui',
+                'python3-octavia-dashboard',
+                'python3-setuptools',
+        ] %}
+{{ macros.install_packages(horizon_plugins_packages | customizable("packages")) }}
+
+    {% elif base_distro == 'ubuntu' %}
+         {% set horizon_packages = [
                 'apache2',
                 'gettext',
                 'libapache2-mod-wsgi',
@@ -63,11 +96,14 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
                 'python-sahara-dashboard',
                 'python-trove-dashboard',
                 'tzdata'
-        ] %}
+         ] %}
 
 {{ macros.install_packages(horizon_packages | customizable("packages")) }}
+    {% endif %}
+
 
 {% block horizon_ubuntu_binary_setup %}
+{% if base_distro != 'debian' %}
 RUN echo > /etc/apache2/ports.conf \
     && sed -i 's|\(ServerTokens \)OS|\1Prod|' /etc/apache2/conf-available/security.conf \
     && ln -s ../mods-available/headers.load  /etc/apache2/mods-enabled/headers.load \
@@ -78,9 +114,24 @@ RUN echo > /etc/apache2/ports.conf \
     && for locale in /usr/lib/python2.7/site-packages/*/locale; do \
            (cd ${locale%/*} && /usr/bin/python /usr/bin/manage.py compilemessages) \
        done
+{% else %}
+RUN echo > /etc/apache2/ports.conf \
+    && sed -i 's|\(ServerTokens \)OS|\1Prod|' /etc/apache2/conf-available/security.conf \
+    && ln -s ../mods-available/headers.load  /etc/apache2/mods-enabled/headers.load \
+    && ln -s ../mods-available/expires.load  /etc/apache2/mods-enabled/expires.load \
+    && cp /usr/share/openstack-dashboard/openstack_dashboard/conf/*.json /etc/openstack-dashboard \
+    && cp /usr/share/openstack-dashboard/manage.py /usr/bin/manage.py \
+    && rm /etc/openstack-dashboard/local_settings.py \
+    && rm /usr/share/openstack-dashboard/openstack_dashboard/local/local_settings.py \
+    && ln -s /etc/openstack-dashboard/local_settings /usr/share/openstack-dashboard/openstack_dashboard/local/local_settings.py \
+    && rm /etc/apache2/sites-enabled/000-default.conf
+{#    && for locale in {{ site_packages }}/*/locale; do \#}
+{#           (cd ${locale%/*} && /usr/bin/python3 /usr/bin/manage.py compilemessages) \#}
+{#       done#}
+
+{% endif %}
 {% endblock %}
 
-    {% endif %}
 {% elif install_type == 'source' %}
     {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
 

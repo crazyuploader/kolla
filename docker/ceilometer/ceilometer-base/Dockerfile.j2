@@ -16,14 +16,21 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python-oslo-db',
             'python-tooz'
          ] %}
-    {% elif base_distro in ['debian', 'ubuntu'] %}
+    {% elif base_distro == 'ubuntu' %}
         {% set ceilometer_base_packages = [
             'ceilometer-common',
             'python-gnocchiclient',
             'python-panko',
             'python-pymongo'
          ] %}
-    {% endif %}
+     {% elif base_distro == 'debian' %}
+        {% set ceilometer_base_packages = [
+            'ceilometer-common',
+            'python3-gnocchiclient',
+            'python3-panko',
+            'python3-pymongo'
+         ] %}
+   {% endif %}
 
 {{ macros.install_packages(ceilometer_base_packages | customizable("packages")) }}
 

@@ -35,9 +35,17 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set nova_base_packages = [
                 'bridge-utils',
                 'nova-common',
-                'openvswitch-switch',
-                'python-nova'
+                'openvswitch-switch'
         ] %}
+        {% if base_distro == 'debian' %}
+            {% set nova_base_packages = nova_base_packages + [
+                'python3-nova'
+            ] %}
+        {% else %}
+            {% set nova_base_packages = nova_base_packages + [
+                'python-nova'
+            ] %}
+        {% endif %}
         {% if base_arch == 'x86_64' %}
             {% set nova_base_packages = nova_base_packages + [
                 'ovmf'
@@ -82,7 +90,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'iptables',
             'openssh-client',
             'openvswitch-switch',
-            'python-libvirt'
+            'python3-libvirt'
         ] %}
         {% if base_arch == 'x86_64' %}
             {% set nova_base_packages = nova_base_packages + [

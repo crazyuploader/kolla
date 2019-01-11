@@ -37,6 +37,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'ebtables',
         'libvirt-clients',
         'libvirt-daemon-system',
+        'policykit-1',
+        'libpam-systemd',
+        'systemd/stretch-backports',
+        'libsystemd0',
         'openvswitch-switch',
         'pm-utils',
         'qemu',
@@ -52,7 +56,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% if base_arch != "ppc64le" %}
         {% set nova_libvirt_packages = nova_libvirt_packages + [
             'dmidecode',
-            'xen-utils'
+            'udev/stretch-backports',
+            'xen-utils',
+            'xen-utils-common'
         ] %}
     {% endif %}
 
@@ -63,6 +69,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         ] %}
     {% endif %}
 {% endif %}
+
+{# fix systemd version problem #}
+RUN apt-get -y --allow-remove-essential remove libsystemd0
 
 {{ macros.install_packages(nova_libvirt_packages | customizable("packages")) }}
 

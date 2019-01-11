@@ -56,3 +56,4 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
 fi
 
 ARGS="-DFOREGROUND"
+mkdir -p /var/run/apache2

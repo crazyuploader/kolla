@@ -31,6 +31,16 @@
 {%- endif -%}
 {% endmacro %}
 
+{% macro install_pip3(packages, constraints = true) %}
+{%- if packages is sequence and packages|length > 0 -%}
+    pip3 --no-cache-dir install --upgrade{{ ' ' }}
+    {%- if constraints %}-c /requirements/upper-constraints.txt {% endif -%}
+    {{ packages | join(' ') }}
+{%- else -%}
+    true
+{%- endif -%}
+{% endmacro %}
+
 {% macro configure_user(name, groups=None, shell=None, homedir=None) %}
 {% set user=users[name] %}
 {%- if not homedir %}
@@ -72,6 +82,11 @@ RUN apt-get update \
 {% macro debian_opendaylight_existing_user_fix() %}
 {# NOTE(egonzalez): The postinst script breaks if the user 'odl' already exists #}
     {{ debian_fix_existing_user('opendaylight', 1) }}
+{% endmacro %}
+
+{% macro debian_horizon_existing_user_fix() %}
+{# NOTE(janvondra): The postinst script breaks if the user 'horizon' already exists #}
+    {{ debian_fix_existing_user('openstack-dashboard', 5) }}
 {% endmacro %}
 
 {% macro install_kubectl() %}

@@ -12,7 +12,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python-pymongo'
         ] %}
 
-    {% elif base_distro in ['debian', 'ubuntu'] %}
+    {% elif base_distro == 'debian' %}
+        {% set panko_api_packages = [
+            'panko-api',
+            'python3-panko',
+            'python3-pymongo'
+        ] %}
+    {% elif base_distro == 'ubuntu' %}
         {% set panko_api_packages = [
             'panko-api',
             'python-pymongo'

@@ -255,8 +255,10 @@ RUN yum -y install \
 {# endif for base_distro centos,oraclelinux,rhel #}
 {% elif base_distro in ['debian', 'ubuntu'] %}
 
+{% if base_distro == 'ubuntu' %}
 RUN if [ $(awk -F '=' '/DISTRIB_RELEASE/{print $2}' /etc/lsb-release) != "{{ supported_distro_release }}" ]; then \
         echo "Only release '{{ supported_distro_release }}' is supported on {{ base_distro }}"; false; fi
+{% endif %}
 
 # Customize PS1 bash shell
 RUN cat /tmp/kolla_bashrc >> /etc/bash.bashrc
@@ -275,8 +277,19 @@ COPY dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footpr
     'ca-certificates',
     'curl',
     'dirmngr',
-    'gnupg'
 ] %}
+
+{#Temporary fix for broken gnupg2 package#}
+{% if base_distro in ['debian'] %}
+    {% set base_ubuntu_package_pre_packages = base_ubuntu_package_pre_packages + [
+     'gnupg2=2.1.18-8~deb9u2',
+     'gnupg=2.1.18-8~deb9u2',
+     'dirmngr=2.1.18-8~deb9u2',
+     'gnupg-agent=2.1.18-8~deb9u2'] %}
+{% else %}
+    {% set base_ubuntu_package_pre_packages = base_ubuntu_package_pre_packages + [ 'gnupg' ] %}
+{% endif %}
+
 {{ macros.install_packages(base_ubuntu_package_pre_packages | customizable("base_ubuntu_package_pre_packages")) }}
 {% endblock %}
 
@@ -347,7 +360,12 @@ COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
     ] %}
     {% set remote_apt_keys = [
       'http://obs.linaro.org/ERP:/18.06/Debian_9/Release.key',
+      'https://dl.bintray.com/rabbitmq/Keys/rabbitmq-release-signing-key.asc',
+      'http://stretch-queens.debian.net/debian/dists/pubkey.gpg',
+      'https://packages.treasuredata.com/GPG-KEY-td-agent',
       'https://download.docker.com/linux/debian/gpg',
+      'https://download.ceph.com/keys/release.asc',
+      'https://repos.influxdata.com/influxdb.key',
       'https://packages.grafana.com/gpg.key'
     ] %}
     {% set base_apt_packages = base_apt_packages +

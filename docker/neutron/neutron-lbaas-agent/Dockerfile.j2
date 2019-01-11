@@ -17,8 +17,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'openstack-neutron-lbaas'
         ] %}
 
-    {% elif base_distro in ['debian', 'ubuntu'] %}
-
+    {% elif base_distro == 'debian' %}
+        {% set neutron_lbaas_agent_packages = [
+            'neutron-lbaas-common',
+            'neutron-lbaasv2-agent',
+            'python3-neutron-lbaas'
+        ] %}
+    {% elif base_distro == 'ubuntu' %}
         {% set neutron_lbaas_agent_packages = [
             'neutron-lbaas-common',
             'neutron-lbaasv2-agent',

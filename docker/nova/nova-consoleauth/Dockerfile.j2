@@ -12,11 +12,17 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'openstack-nova-console'
         ] %}
 
-    {% elif base_distro in ['debian', 'ubuntu'] %}
+    {% elif base_distro == 'ubuntu' %}
 
         {% set nova_consoleauth_packages = [
             'nova-consoleauth',
             'python-memcache'
+        ] %}
+    {% elif base_distro == 'debian' %}
+
+        {% set nova_consoleauth_packages = [
+            'nova-consoleauth',
+            'python3-memcache'
         ] %}
 
     {% endif %}

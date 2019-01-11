@@ -16,7 +16,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'redis',
         ] %}
 # Note(egonzalez): Ubuntu does not have tacker packages yet.
-    {% elif base_distro in ['debian', 'ubuntu'] %}
+    {% elif base_distro == 'debian' %}
+        {% set mistral_base_packages = [
+            'mistral-common',
+            'python3-mistral',
+            'redis-server'
+        ] %}
+    {% elif base_distro == 'ubuntu' %}
         {% set mistral_base_packages = [
             'mistral-common',
             'redis-server'

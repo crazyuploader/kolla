@@ -28,14 +28,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% elif base_distro in ['debian', 'ubuntu'] %}
 
    {% set ceph_base_packages = [
-        'btrfs-progs',
+        'btrfs-tools',
         'ceph',
         'ceph-mds',
         'e2fsprogs',
         'hdparm',
         'parted',
         'radosgw',
-        'xfsprogs'
+        'xfsprogs',
+        'uuid-runtime'
     ] %}
 
     {% if base_arch in ['x86_64'] %}

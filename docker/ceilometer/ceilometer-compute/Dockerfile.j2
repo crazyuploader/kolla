@@ -10,10 +10,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set ceilometer_compute_packages = [
             'openstack-ceilometer-compute',
          ] %}
-    {% elif base_distro in ['debian', 'ubuntu'] %}
+    {% elif base_distro == 'ubuntu' %}
         {% set ceilometer_compute_packages = [
             'ceilometer-agent-compute',
             'python-libvirt'
+         ] %}
+    {% elif base_distro == 'debian' %}
+        {% set ceilometer_compute_packages = [
+            'ceilometer-agent-compute',
+            'python3-libvirt'
          ] %}
     {% endif %}
 {{ macros.install_packages(ceilometer_compute_packages | customizable("packages")) }}

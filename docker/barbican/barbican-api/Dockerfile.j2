@@ -21,12 +21,21 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
 
     {% elif base_distro in ['debian', 'ubuntu'] %}
-        {% set barbican_api_packages = [
+	{% if base_distro == 'ubuntu' %}
+            {% set barbican_api_packages = [
+                    'apache2',
+                    'barbican-api',
+                    'libapache2-mod-wsgi',
+                    'uwsgi-plugin-python'
+            ] %}
+	{% elif base_distro == 'debian' %}
+            {% set barbican_api_packages = [
                 'apache2',
                 'barbican-api',
-                'libapache2-mod-wsgi',
-                'uwsgi-plugin-python'
-        ] %}
+                'libapache2-mod-wsgi-py3',
+                'uwsgi-plugin-python3'
+            ] %}
+	{% endif %}
 
 {{ macros.install_packages(barbican_api_packages | customizable("packages")) }}
 

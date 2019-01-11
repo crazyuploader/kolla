@@ -17,13 +17,21 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
                 'python-automaton',
                 'python-oslo-vmware'
         ] %}
-    {% elif base_distro in ['debian', 'ubuntu'] %}
+    {% elif base_distro == 'ubuntu' %}
         {% set cinder_base_packages = [
                 'ceph-common',
                 'cinder-common',
                 'lvm2',
                 'cryptsetup',
                 'python-oslo.vmware'
+        ] %}
+    {% elif base_distro == 'debian' %}
+        {% set cinder_base_packages = [
+                'ceph-common',
+                'cinder-common',
+                'lvm2',
+                'cryptsetup',
+		'python3-ceph',
         ] %}
     {% endif %}
 {{ macros.install_packages(cinder_base_packages | customizable("packages")) }}

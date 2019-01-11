@@ -23,25 +23,45 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
     {% elif base_distro in ['debian', 'ubuntu'] %}
-
-       {% set gnocchi_base_packages = [
-            'apache2',
-            'build-essential',
-            'gnocchi-common',
-            'libapache2-mod-wsgi',
-            'librados-dev',
-            'python-dev',
-            'python-ldappool',
-            'python-rados',
-            'python-setuptools'
-        ] %}
+       {% if base_distro == 'ubuntu' %}
+	       {% set gnocchi_base_packages = [
+		    'apache2',
+		    'build-essential',
+		    'gnocchi-common',
+		    'libapache2-mod-wsgi',
+		    'librados-dev',
+		    'python-dev',
+		    'python-ldappool',
+		    'python-rados',
+		    'python-setuptools'
+		] %}
+        {% elif base_distro == 'debian' %}
+	       {% set gnocchi_base_packages = [
+		    'apache2',
+		    'build-essential',
+		    'gnocchi-common',
+		    'libapache2-mod-wsgi-py3',
+		    'librados-dev',
+		    'python3-dev',
+		    'python3-ldappool',
+		    'python3-rados',
+		    'python3-setuptools',
+		    'python3-pip'
+		] %}
+	{% endif %}
         {% set gnocchi_base_pip_packages = [
             'cradox'
         ] %}
 
 {{ macros.install_packages(gnocchi_base_packages | customizable("packages")) }}
+
+       {% if base_distro == 'ubuntu' %}
 RUN {{ macros.install_pip(gnocchi_base_pip_packages | customizable("pip_packages"), constraints=false) }} \
     && truncate -s 0 /etc/apache2/ports.conf
+        {% elif base_distro == 'debian' %}
+RUN {{ macros.install_pip3(gnocchi_base_pip_packages | customizable("pip_packages"), constraints=false) }} \
+    && truncate -s 0 /etc/apache2/ports.conf
+        {% endif %}
 
     {% endif %}
 {% elif install_type == 'source' %}
