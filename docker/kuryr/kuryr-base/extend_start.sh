@@ -1,5 +1,6 @@
 #!/bin/bash
 
+# this is a test
 KURYR_LOG_DIR=/var/log/kolla/kuryr
 KURYR_DOCKER_PLUGINS_DIR=/usr/lib/docker/plugins/kuryr
 
