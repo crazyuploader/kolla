@@ -99,3 +99,10 @@ RUN apt-get update \
     {%- endif %}
 {%- endif %}
 {%- endmacro %}
+
+{# Copy paths from a previous image stage #}
+{% macro copy_from_build(*paths, from='build') -%}
+{%- for path in paths -%}
+COPY --from={{ from }} {{ path }} {{ path }}
+{%- endfor -%}
+{%- endmacro %}
