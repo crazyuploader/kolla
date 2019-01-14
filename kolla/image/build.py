@@ -88,6 +88,7 @@ SKIPPED_IMAGES = {
         "monasca-base",
         "monasca-thresh",
         "nova-mksproxy",
+        "openstack-base-source",
         "ovsdpdk",
         "searchlight-base",
         "solum-base",
@@ -121,6 +122,7 @@ SKIPPED_IMAGES = {
         "nova-mksproxy",
         "novajoin-base",
         "octavia-base",
+        "openstack-base-source",
         "placement-base",
         # There is no qdrouterd package for ubuntu bionic
         "qdrouterd",
@@ -163,6 +165,7 @@ SKIPPED_IMAGES = {
         "nova-mksproxy",
         "novajoin-base",
         "octavia-base",
+        "openstack-base-source",
         "searchlight-base",
         "sensu-base",
         "solum-base",
@@ -192,6 +195,7 @@ SKIPPED_IMAGES = {
         "monasca-base",
         "monasca-thresh",
         "nova-mksproxy",
+        "openstack-base-source",
         "ovsdpdk",
         "searchlight-base",
         "solum-base",
@@ -252,16 +256,16 @@ class DockerTask(task.Task):
 
 
 class Image(object):
-    def __init__(self, name, canonical_name, path, parent_name='',
-                 status=STATUS_UNPROCESSED, parent=None,
+    def __init__(self, name, canonical_name, path, parent_names=None,
+                 status=STATUS_UNPROCESSED, parents=None,
                  source=None, logger=None, docker_client=None):
         self.name = name
         self.canonical_name = canonical_name
         self.path = path
         self.status = status
-        self.parent = parent
+        self.parents = parents[:] if parents is not None else []
         self.source = source
-        self.parent_name = parent_name
+        self.parent_names = parent_names[:] if parent_names is not None else []
         if logger is None:
             logger = utils.make_a_logger(image_name=name)
         self.logger = logger
@@ -272,8 +276,8 @@ class Image(object):
 
     def copy(self):
         c = Image(self.name, self.canonical_name, self.path,
-                  logger=self.logger, parent_name=self.parent_name,
-                  status=self.status, parent=self.parent)
+                  logger=self.logger, parent_names=self.parent_names,
+                  status=self.status, parents=self.parents)
         if self.source:
             c.source = self.source.copy()
         if self.children:
@@ -288,10 +292,10 @@ class Image(object):
         return len(self.dc.images(name=self.canonical_name, quiet=True)) == 1
 
     def __repr__(self):
-        return ("Image(%s, %s, %s, parent_name=%s,"
-                " status=%s, parent=%s, source=%s)") % (
+        return ("Image(%s, %s, %s, parent_names=%s,"
+                " status=%s, parents=%s, source=%s)") % (
             self.name, self.canonical_name, self.path,
-            self.parent_name, self.status, self.parent, self.source)
+            self.parent_names, self.status, self.parents, self.source)
 
 
 class PushIntoQueueTask(task.Task):
@@ -532,12 +536,12 @@ class BuildTask(DockerTask):
         if image.status == STATUS_UNMATCHED:
             return
 
-        if (image.parent is not None and
-                image.parent.status in STATUS_ERRORS):
-            self.logger.error('Parent image error\'d with message "%s"',
-                              image.parent.status)
-            image.status = STATUS_PARENT_ERROR
-            return
+        for parent in image.parents:
+            if parent.status in STATUS_ERRORS:
+                self.logger.error('Parent image error\'d with message '
+                                  '"%s"', parent.status)
+                image.status = STATUS_PARENT_ERROR
+                return
 
         image.status = STATUS_BUILDING
         self.logger.info('Building')
@@ -570,7 +574,7 @@ class BuildTask(DockerTask):
                     additions_am)
 
         # Pull the latest image for the base distro only
-        pull = self.conf.pull if image.parent is None else False
+        pull = self.conf.pull if not image.parents else False
 
         buildargs = self.update_buildargs()
         try:
@@ -611,7 +615,9 @@ class BuildTask(DockerTask):
         image_tag = self.image.canonical_name
         image_id = self.dc.inspect_image(image_tag)['Id']
 
-        parent_history = self.dc.history(self.image.parent_name)
+        # Only the last parent is used in the final image.
+        real_parent_name = self.image.parent_names[-1]
+        parent_history = self.dc.history(real_parent_name)
         parent_last_layer = parent_history[0]['Id']
         self.logger.info('Parent lastest layer is: %s' % parent_last_layer)
 
@@ -957,6 +963,25 @@ class KollaWorker(object):
 
     def filter_images(self):
         """Filter which images to build."""
+
+        def _recursive_parent_match(image):
+            """Recursively match or skip all parents of an image.
+
+            For multi-stage images we need to include all parent images.
+            """
+            for parent in image.parents:
+                if parent.status in (STATUS_MATCHED, STATUS_SKIPPED):
+                    continue
+                if self.conf.skip_parents:
+                    parent.status = STATUS_SKIPPED
+                elif (self.conf.skip_existing and
+                      parent.in_docker_cache()):
+                    parent.status = STATUS_SKIPPED
+                else:
+                    parent.status = STATUS_MATCHED
+                LOG.debug('Image %s matched regex', parent.name)
+                _recursive_parent_match(parent)
+
         filter_ = list()
 
         if self.regex:
@@ -980,18 +1005,7 @@ class KollaWorker(object):
                     continue
                 if re.search(patterns, image.name):
                     image.status = STATUS_MATCHED
-                    while (image.parent is not None and
-                           image.parent.status not in (STATUS_MATCHED,
-                                                       STATUS_SKIPPED)):
-                        image = image.parent
-                        if self.conf.skip_parents:
-                            image.status = STATUS_SKIPPED
-                        elif (self.conf.skip_existing and
-                              image.in_docker_cache()):
-                            image.status = STATUS_SKIPPED
-                        else:
-                            image.status = STATUS_MATCHED
-                        LOG.debug('Image %s matched regex', image.name)
+                    _recursive_parent_match(image)
                 else:
                     image.status = STATUS_UNMATCHED
         else:
@@ -1102,7 +1116,7 @@ class KollaWorker(object):
             installation = dict()
             # NOTE(jeffrey4l): source is not needed when the type is None
             if self.conf._get('type', self.conf._get_group(section)) is None:
-                if image.parent_name is None:
+                if not image.parent_names:
                     LOG.debug('No source location found in section %s',
                               section)
             else:
@@ -1125,14 +1139,10 @@ class KollaWorker(object):
             canonical_name = (self.namespace + '/' + self.image_prefix +
                               image_name + ':' + self.tag)
             parent_search_pattern = re.compile(r'^FROM.*$', re.MULTILINE)
-            match = re.search(parent_search_pattern, content)
-            if match:
-                parent_name = match.group(0).split(' ')[1]
-            else:
-                parent_name = ''
-            del match
+            matches = re.findall(parent_search_pattern, content)
+            parent_names = [m.split(' ')[1] for m in matches]
             image = Image(image_name, canonical_name, path,
-                          parent_name=parent_name,
+                          parent_names=parent_names,
                           logger=utils.make_a_logger(self.conf, image_name),
                           docker_client=self.dc)
 
@@ -1186,8 +1196,8 @@ class KollaWorker(object):
             if image.status not in [STATUS_MATCHED]:
                 continue
             dot.node(image.name)
-            if image.parent is not None:
-                dot.edge(image.parent.name, image.name)
+            for parent in image.parents:
+                dot.edge(parent.name, image.name)
 
         with open(to_file, 'w') as f:
             f.write(dot.source)
@@ -1203,7 +1213,7 @@ class KollaWorker(object):
         for image in self.images:
             if image.status in [STATUS_MATCHED]:
                 match = True
-            if image.parent is None:
+            if not image.parents:
                 base = image
         if not match:
             print('Nothing matched!')
@@ -1234,9 +1244,9 @@ class KollaWorker(object):
 
         for parent_name, parent in sort_images.items():
             for image in sort_images.values():
-                if image.parent_name == parent_name:
+                if parent_name in image.parent_names:
                     parent.children.append(image)
-                    image.parent = parent
+                    image.parents.append(parent)
 
     def build_queue(self, push_queue):
         """Organizes Queue list.
@@ -1256,7 +1266,7 @@ class KollaWorker(object):
                 # were not matched in the first place... (not worth the
                 # effort to run them, if they won't be used anyway).
                 continue
-            if image.parent is None:
+            if not image.parents:
                 queue.put(BuildTask(self.conf, image, push_queue))
                 LOG.info('Added image %s to queue', image.name)
 

@@ -1,0 +1,38 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block openstack_base_source_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% if install_type == 'binary' %}
+
+# NOTE(mgoddard): This image is only required for source images.
+
+RUN echo '{{ install_type }} not supported for {{ image_name }} \
+    && /bin/false
+
+{% elif install_type == 'source' %}
+
+# TODO: Check whether any other runtime dependencies are required.
+
+    {% if base_distro in ['centos', 'oraclelinux', 'rhel'] %}
+        {% set openstack_base_source_packages = [
+            'iproute',
+            'openssl',
+        ] %}
+
+    {% elif base_distro in ['debian', 'ubuntu'] %}
+        {% set openstack_base_source_packages = [
+            'ca-certificates',
+        ] %}
+
+    {% endif %}
+
+{{ macros.install_packages(openstack_base_source_packages | customizable("packages")) }}
+
+ENV PATH /var/lib/kolla/venv/bin:$PATH
+
+{% endif %}
+
+{% block openstack_base_source_footer %}{% endblock %}
