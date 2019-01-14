@@ -99,3 +99,11 @@ RUN apt-get update \
     {%- endif %}
 {%- endif %}
 {%- endmacro %}
+
+{# Copy paths from a previous image stage #}
+{# Uses Jinja's special varargs and kwargs macro variables #}
+{% macro copy_from_build() -%}
+{% for path in varargs %}
+COPY --from={{ kwargs.get('from', 'build') }} {{ path }} {{ path }}
+{% endfor %}
+{%- endmacro %}

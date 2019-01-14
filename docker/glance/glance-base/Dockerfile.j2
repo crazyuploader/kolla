@@ -1,9 +1,30 @@
-FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
+{% import "macros.j2" as macros with context %}
+
+{% if install_type == 'source' %}
+
+FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }} as build
+
+ADD glance-base-archive /glance-base-source
+
+{% set glance_base_pip_packages = [
+    '/glance',
+    'glance_store[cinder,vmware,swift]'
+] %}
+
+RUN ln -s glance-base-source/* glance \
+    && {{ macros.install_pip(glance_base_pip_packages | customizable("pip_packages")) }} \
+    && mkdir -p /etc/glance \
+    && cp -r /glance/etc/* /etc/glance/ \
+    && chown -R glance: /etc/glance
+
+{% endif %}
+
+{% set from = "openstack-base" if install_type == "binary" else "openstack-base-source" %}
+
+FROM {{ namespace }}/{{ image_prefix }}{{ from }}:{{ tag }}
 LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
 
 {% block glance_base_header %}{% endblock %}
-
-{% import "macros.j2" as macros with context %}
 
 {{ macros.configure_user(name='glance') }}
 
@@ -28,6 +49,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.install_packages(glance_base_packages | customizable("packages")) }}
 
 {% elif install_type == 'source' %}
+
     {% set glance_base_packages = [
         'python-rados',
         'python-rbd'
@@ -35,18 +57,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.install_packages(glance_base_packages | customizable("packages")) }}
 
-ADD glance-base-archive /glance-base-source
-
-{% set glance_base_pip_packages = [
-    '/glance',
-    'glance_store[cinder,vmware,swift]'
-] %}
-
-RUN ln -s glance-base-source/* glance \
-    && {{ macros.install_pip(glance_base_pip_packages | customizable("pip_packages")) }} \
-    && mkdir -p /etc/glance \
-    && cp -r /glance/etc/* /etc/glance/ \
-    && chown -R glance: /etc/glance
+{{ macros.copy_from_build('/etc/glance', '/var/lib/kolla/venv') }}
 
 {% endif %}
 

@@ -25,24 +25,24 @@ from kolla.tests import base
 
 FAKE_IMAGE = build.Image(
     'image-base', 'image-base:latest',
-    '/fake/path', parent_name=None,
-    parent=None, status=build.STATUS_MATCHED)
+    '/fake/path', parent_names=[],
+    parents=[], status=build.STATUS_MATCHED)
 FAKE_IMAGE_CHILD = build.Image(
     'image-child', 'image-child:latest',
-    '/fake/path2', parent_name='image-base',
-    parent=FAKE_IMAGE, status=build.STATUS_MATCHED)
+    '/fake/path2', parent_names=['image-base'],
+    parents=[FAKE_IMAGE], status=build.STATUS_MATCHED)
 FAKE_IMAGE_CHILD_UNMATCHED = build.Image(
     'image-child-unmatched', 'image-child-unmatched:latest',
-    '/fake/path3', parent_name='image-base',
-    parent=FAKE_IMAGE, status=build.STATUS_UNMATCHED)
+    '/fake/path3', parent_names=['image-base'],
+    parents=[FAKE_IMAGE], status=build.STATUS_UNMATCHED)
 FAKE_IMAGE_CHILD_ERROR = build.Image(
     'image-child-error', 'image-child-error:latest',
-    '/fake/path4', parent_name='image-base',
-    parent=FAKE_IMAGE, status=build.STATUS_ERROR)
+    '/fake/path4', parent_names=['image-base'],
+    parents=[FAKE_IMAGE], status=build.STATUS_ERROR)
 FAKE_IMAGE_CHILD_BUILT = build.Image(
     'image-child-built', 'image-child-built:latest',
-    '/fake/path5', parent_name='image-base',
-    parent=FAKE_IMAGE, status=build.STATUS_BUILT)
+    '/fake/path5', parent_names=['image-base'],
+    parents=[FAKE_IMAGE], status=build.STATUS_BUILT)
 
 
 class TasksTest(base.TestCase):
@@ -54,7 +54,7 @@ class TasksTest(base.TestCase):
         self.image.path = self.useFixture(fixtures.TempDir()).path
         self.imageChild = FAKE_IMAGE_CHILD.copy()
         # NOTE(mandre) we want the local copy of FAKE_IMAGE as the parent
-        self.imageChild.parent = self.image
+        self.imageChild.parents = [self.image]
         self.imageChild.path = self.useFixture(fixtures.TempDir()).path
 
     @mock.patch('docker.version', '2.7.0')
@@ -274,7 +274,7 @@ class KollaWorkerTest(base.TestCase):
         image_built = FAKE_IMAGE_CHILD_BUILT.copy()
         # NOTE(mandre) we want the local copy of FAKE_IMAGE as the parent
         for i in [image_child, image_unmatched, image_error, image_built]:
-            i.parent = image
+            i.parents = [image]
 
         self.images = [image, image_child, image_unmatched,
                        image_error, image_built]
@@ -366,7 +366,8 @@ class KollaWorkerTest(base.TestCase):
         kolla.images = self.images
         kolla.filter_images()
 
-        self.assertEqual(build.STATUS_SKIPPED, kolla.images[1].parent.status)
+        for parent in kolla.images[1].parents:
+            self.assertEqual(build.STATUS_SKIPPED, parent.status)
 
     def test_without_profile(self):
         kolla = build.KollaWorker(self.conf)
