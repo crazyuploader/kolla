@@ -266,6 +266,9 @@ _BASE_OPTS = [
     cfg.StrOpt('maintainer',
                default='Kolla Project (https://launchpad.net/kolla)',
                help='Content of the maintainer label'),
+    cfg.BoolOpt('rpm_distro_python3', default=False,
+                help=('Enable this to use python3 packaging names. This '
+                      'should be enabled for RHEL 8+ based systems.')),
     cfg.ListOpt('rpm_setup_config', default=[DELOREAN, DELOREAN_DEPS],
                 help=('Comma separated list of .rpm or .repo file(s) '
                       'or URL(s) to install before building containers')),
