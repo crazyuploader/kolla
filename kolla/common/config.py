@@ -266,6 +266,10 @@ _BASE_OPTS = [
     cfg.StrOpt('maintainer',
                default='Kolla Project (https://launchpad.net/kolla)',
                help='Content of the maintainer label'),
+    cfg.StrOpt('base_package_type', default=None,
+               help=('Set the package type of the distro. If not set then '
+                     'the packaging type is set to "rpm" if a RHEL based '
+                     'distro and "deb" if a Debian based distro.')),
     cfg.BoolOpt('rpm_distro_python3', default=False,
                 help=('Enable this to use python3 packaging names. This '
                       'should be enabled for RHEL 8+ based systems.')),
