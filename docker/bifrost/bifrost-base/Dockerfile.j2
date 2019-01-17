@@ -41,8 +41,9 @@ RUN apt-get update && \
 {% else %}
 RUN echo " " && \
 {% endif %}
+{# ANSIBLE_GATHER_TIMEOUT is a workaround for https://github.com/ansible/ansible/issues/43884 #}
     bash -c './scripts/env-setup.sh && source ./env-vars && \
-    ansible-playbook -vvvv -i /bifrost/playbooks/inventory/target /bifrost/playbooks/install.yaml \
+    ANSIBLE_GATHER_TIMEOUT=30 ansible-playbook -vvvv -i /bifrost/playbooks/inventory/target /bifrost/playbooks/install.yaml \
     -e @/tmp/build_arg.yml && \
 {% if base_distro in ['debian', 'ubuntu'] %}
     apt-get clean && rm -rf /var/lib/apt/lists/*'
