@@ -22,6 +22,30 @@
       "revId": "ae1322ec10861678abe1137f3013030b34335bc7",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfdaf3ff_a68a10bc",
+        "filename": "docker/magnum/magnum-base/Dockerfile.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2019-01-18T10:32:19Z",
+      "side": 1,
+      "message": "Eduardo, you\u0027re correct, mistral is not available in rhel osp. The correct way to handle this would be to add the following instruction for rhel base_distro:\n\n  RUN echo \u0027{{ install_type }} not yet available for {{ base_distro }}\u0027 \\\n      \u0026\u0026 /bin/false\n\nRight now, magnum-base image builds for rhel (it doesn\u0027t install anything) then it fails to build magnum-api and magnum-conductor. This is not really a big deal though, since when building rhel images we\u0027re explicitly only building images for the supported services.",
+      "parentUuid": "bfdaf3ff_bbdea96a",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "ae1322ec10861678abe1137f3013030b34335bc7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
