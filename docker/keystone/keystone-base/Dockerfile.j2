@@ -17,7 +17,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'mod_wsgi',
             'openstack-keystone',
             'python2-ldappool',
-            'python-keystoneclient'
+            'python-keystoneclient',
+            'xmlsec1',
+            'xmlsec1-openssl',
+            'shibboleth'
         ] %}
 
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
@@ -34,7 +37,14 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
             'libapache2-mod-auth-mellon',
             'libapache2-mod-auth-openidc',
             'libapache2-mod-wsgi',
-            'python-ldappool'
+            'python-ldappool',
+            'xmlsec1',
+            'libapache2-mod-shib2',
+            'libshibsp-plugins',
+            'shibboleth-sp2-utils',
+            'libshibsp7',
+            'libxmltooling7',
+            'libcurl3'
         ] %}
 
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
@@ -53,7 +63,10 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
             'mod_auth_openidc',
             'mod_ssl',
             'mod_wsgi',
-            'python2-ldappool'
+            'python2-ldappool',
+            'xmlsec1',
+            'xmlsec1-openssl',
+            'shibboleth'
         ] %}
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
@@ -65,7 +78,14 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
             'libapache2-mod-auth-mellon',
             'libapache2-mod-auth-openidc',
             'libapache2-mod-wsgi',
-            'python-ldappool'
+            'python-ldappool',
+            'xmlsec1',
+            'libapache2-mod-shib2',
+            'libshibsp-plugins',
+            'shibboleth-sp2-utils',
+            'libshibsp7',
+            'libxmltooling7',
+            'libcurl3'
         ] %}
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
 RUN echo > /etc/apache2/ports.conf
