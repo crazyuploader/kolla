@@ -1,0 +1,35 @@
+FROM {{ namespace }}/{{ image_prefix }}keystone-base:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block keystone_shibboleth_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.configure_user(name='keystone', shell='/bin/bash') }}
+
+{% if base_package_type == 'rpm' %}
+    {% set keystone_shibboleth_packages = [
+        'shibboleth'
+    ] %}
+{% elif base_package_type == 'deb' %}
+    {% set keystone_shibboleth_packages = [
+        'libapache2-mod-shib2',
+        'libshibsp-plugins',
+        'shibboleth-sp2-utils',
+        'libshibsp7',
+        'libxmltooling7'
+    ] %}
+{% endif %}
+
+{{ macros.install_packages(keystone_shibboleth_packages | customizable("packages")) }}
+
+RUN ldconfig /opt/shibboleth/lib64 \
+    && mkdir -p /var/run/shibboleth \
+    && mkdir -p /var/log/shibboleth \
+    && chown -R keystone: /var/run/shibboleth \
+    && chown -R keystone: /var/log/shibboleth \
+    && chown -R keystone: /etc/shibboleth
+
+{% block keystone_shibboleth_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
