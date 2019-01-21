@@ -1,0 +1,19 @@
+FROM {{ namespace }}/{{ image_prefix }}keystone-base:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block keystone_shibboleth_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.configure_user(name='keystone', shell='/bin/bash') }}
+
+RUN ldconfig /opt/shibboleth/lib64 \
+    && mkdir -p /var/run/shibboleth \
+    && mkdir -p /var/log/shibboleth \
+    && chown -R keystone: /var/run/shibboleth \
+    && chown -R keystone: /var/log/shibboleth \
+    && chown -R keystone: /etc/shibboleth
+
+{% block keystone_shibboleth_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
