@@ -18,10 +18,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python2-ldappool'
         ] %}
 
+        {% if distro_python3 %}
+        {% set zaqar_pyver = '3.6' %}
+        {% else %}
+        {% set zaqar_pyver = '2.7' %}
+        {% endif %}
 {{ macros.install_packages(zaqar_base_packages | customizable("packages")) }} \
     && mkdir -p /var/www/cgi-bin/zaqar \
     && chown -R zaqar: /var/www/cgi-bin/zaqar \
-    && cp -a /usr/lib/python2.7/site-packages/zaqar/transport/wsgi/app.py /var/www/cgi-bin/zaqar/ \
+    && cp -a /usr/lib/python{{ zaqar_pyver }}/site-packages/zaqar/transport/wsgi/app.py /var/www/cgi-bin/zaqar/ \
     && sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
 
@@ -36,7 +41,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.install_packages(zaqar_base_packages | customizable("packages")) }} \
     && mkdir -p /var/www/cgi-bin/zaqar \
     && chown -R zaqar: /var/www/cgi-bin/zaqar \
-    && cp -a /usr/lib/python2.7/dist-packages/zaqar/transport/wsgi/app.py /var/www/cgi-bin/zaqar/ \
+    && cp -a /usr/lib/python{{ zaqar_pyver }}/dist-packages/zaqar/transport/wsgi/app.py /var/www/cgi-bin/zaqar/ \
     && echo > /etc/apache2/ports.conf
     {% endif %}
 
