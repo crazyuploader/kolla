@@ -7,10 +7,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
-       {% set heat_engine_packages = [
-            'python-barbicanclient',
-            'python-zaqarclient',
+        {% set heat_engine_packages = [
             'openstack-heat-engine'
+            'python-barbicanclient',
+            'python-zaqarclient'
         ] %}
     {% elif base_package_type == 'deb' %}
         {% set heat_engine_packages = ['heat-engine'] %}

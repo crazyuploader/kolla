@@ -10,7 +10,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
 
-       {% set panko_base_packages = [
+        {% set panko_base_packages = [
             'httpd',
             'mod_ssl',
             'mod_wsgi',
@@ -38,6 +38,7 @@ RUN echo > /etc/apache2/ports.conf
             'mod_wsgi',
             'python2-ldappool'
         ] %}
+
 {{ macros.install_packages(panko_base_packages | customizable("packages")) }}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf

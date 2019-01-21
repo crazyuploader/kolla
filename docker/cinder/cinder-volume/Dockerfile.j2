@@ -9,10 +9,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% set cinder_volume_packages = [
             'nfs-utils',
             'nvmetcli',
-            'python-rtslib',
             'scsi-target-utils',
             'sysfsutils',
             'targetcli'
+            'python-rtslib',
     ] %}
 {{ macros.install_packages(cinder_volume_packages | customizable("packages")) }}
 

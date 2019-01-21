@@ -53,8 +53,9 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
             'mod_auth_openidc',
             'mod_ssl',
             'mod_wsgi',
-            'python2-ldappool'
+            'python2-ldappool',
         ] %}
+
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf

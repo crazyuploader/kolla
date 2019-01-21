@@ -11,10 +11,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
         {% set vitrage_api_packages = [
             'httpd',
-            'mod_wsgi',
             'mod_ssl',
-            'python2-ldappool',
-            'openstack-vitrage-api'
+            'mod_wsgi',
+            'openstack-vitrage-api',
+            'python2-ldappool'
         ] %}
 
 {{ macros.install_packages(vitrage_api_packages | customizable("packages")) }}

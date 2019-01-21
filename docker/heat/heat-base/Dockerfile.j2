@@ -13,9 +13,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% set heat_base_packages = [
         'httpd',
         'mod_ssl',
-        'mod_wsgi',
-        'openstack-heat-common'
+        'openstack-heat-common',
+        'mod_wsgi'
     ] %}
+
 {{ macros.install_packages(heat_base_packages | customizable("packages")) }}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
@@ -38,6 +39,7 @@ RUN echo > /etc/apache2/ports.conf
         'mod_ssl',
         'mod_wsgi'
     ] %}
+
 {{ macros.install_packages(heat_base_packages | customizable("packages")) }}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf

@@ -11,8 +11,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set cloudkitty_api_packages = [
                 'httpd',
                 'mod_ssl',
-                'mod_wsgi',
                 'openstack-cloudkitty-api',
+                'mod_wsgi'
         ] %}
 {{ macros.install_packages(cloudkitty_api_packages | customizable("packages")) }}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \

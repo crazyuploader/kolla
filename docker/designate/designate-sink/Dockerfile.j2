@@ -8,7 +8,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
        {% set designate_sink_packages = [
-            'openstack-designate-sink',
+            'openstack-designate-sink'
             'python-designateclient'
         ] %}
     {% elif base_package_type == 'deb' %}

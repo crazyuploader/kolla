@@ -7,17 +7,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
-
         {% set tripleoclient_packages = [
+                'e2fsprogs',
+                'git',
+                'openssh-clients',
+                'openstack-tripleo-validations',
+                'puppet-tripleo',
                 'python-ipaddr',
                 'python-openstackclient',
                 'python-tripleoclient',
-                'puppet-tripleo',
-                'openstack-tripleo-validations',
-                'e2fsprogs',
-                'xfsprogs',
-                'openssh-clients',
-                'git'
+                'xfsprogs'
         ] %}
 
 {{ macros.install_packages(tripleoclient_packages | customizable("packages")) }}

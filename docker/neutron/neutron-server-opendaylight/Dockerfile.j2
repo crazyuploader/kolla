@@ -8,17 +8,21 @@ USER root
 {% import "macros.j2" as macros with context %}
 
 {% if install_type == 'binary' %}
+
+    {% if base_package_type == 'rpm' %}
+    {% set neutron_server_opendaylight_packages = [
+        'python-networking-odl',
+        'python-networking-bgpvpn',
+        'python-networking-l2gw',
+        'python-networking-bgpvpn-heat'
+    ] %}
+    {% else %}
     {% set neutron_server_opendaylight_packages = [
         'python-networking-odl',
         'python-networking-bgpvpn',
         'python-networking-l2gw'
     ] %}
-
-{% if base_distro in ['centos', 'rhel'] %}
-    {% set neutron_server_opendaylight_packages = neutron_server_opendaylight_packages + [
-        'python-networking-bgpvpn-heat'
-    ] %}
-{% endif %}
+    {% endif %}
 
 {{ macros.install_packages(neutron_server_opendaylight_packages | customizable("packages")) }}
 
