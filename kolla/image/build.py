@@ -689,14 +689,15 @@ class KollaWorker(object):
                              conf.rpm_setup_config if repo_file is not None])
         self.rpm_setup = self.build_rpm_setup(rpm_setup_config)
 
-        rh_base = ['centos', 'oraclelinux', 'rhel']
+        rh_base = ['fedora', 'centos', 'oraclelinux', 'rhel']
         rh_type = ['source', 'binary', 'rdo', 'rhos']
         deb_base = ['ubuntu', 'debian']
         deb_type = ['source', 'binary']
 
         if self.base in rh_base and self.base_tag.startswith('7'):
             self.conf.distro_python_version = "2.7"
-        elif self.base in rh_base and self.base_tag.startswith('8'):
+        elif self.base in rh_base and (self.base_tag.startswith('8') or
+                                       self.base_tag.startswith('28')):
             self.conf.distro_python_version = "3.6"
         else:
             # Assume worst
