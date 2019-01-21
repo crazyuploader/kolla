@@ -17,7 +17,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'mod_wsgi',
             'openstack-keystone',
             'python2-ldappool',
-            'python-keystoneclient'
+            'python-keystoneclient',
+            'xmlsec1',
+            'xmlsec1-openssl',
+            'shibboleth'
         ] %}
 
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
@@ -28,13 +31,16 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
     && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
 
     {% elif base_package_type == 'deb' %}
+RUN sudo sh install_libcurl3.sh
         {% set keystone_base_packages = [
             'apache2',
             'keystone',
             'libapache2-mod-auth-mellon',
             'libapache2-mod-auth-openidc',
             'libapache2-mod-wsgi',
-            'python-ldappool'
+            'python-ldappool',
+            'xmlsec1',
+	    'libapache2-mod-shib2'
         ] %}
 
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
@@ -53,19 +59,25 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
             'mod_auth_openidc',
             'mod_ssl',
             'mod_wsgi',
-            'python2-ldappool'
+            'python2-ldappool',
+            'xmlsec1',
+            'xmlsec1-openssl',
+            'shibboleth'
         ] %}
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
 
     {% elif base_package_type == 'deb' %}
+RUN sudo sh install_libcurl3.sh
         {% set keystone_base_packages = [
             'apache2',
             'libapache2-mod-auth-mellon',
             'libapache2-mod-auth-openidc',
             'libapache2-mod-wsgi',
-            'python-ldappool'
+            'python-ldappool',
+            'xmlsec1',
+	    'libapache2-mod-shib2'
         ] %}
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
 RUN echo > /etc/apache2/ports.conf
