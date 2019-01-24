@@ -51,7 +51,9 @@ RUN CURRENT_DISTRO_RELEASE=$(awk '{match($0, /[0-9]+/,version)}END{print version
 {% endif %}
 
 COPY yum.conf /etc/yum.conf
+{% if centos_contentdir != '' %>
 RUN echo {{ centos_contentdir }} >> /etc/yum/vars/contentdir
+{% endif %}
 
 {% endblock %}
 
