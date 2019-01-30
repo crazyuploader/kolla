@@ -60,6 +60,7 @@ COPY yum.conf /etc/yum.conf
  ] %}
 
 {% set base_yum_url_packages = [
+  'https://repo.percona.com/yum/percona-release-latest.noarch.rpm'
 ] %}
 
 {% set base_yum_repo_keys = [
@@ -73,7 +74,6 @@ COPY yum.conf /etc/yum.conf
         'influxdb.repo',
         'nfs_ganesha.repo',
         'opendaylight.repo',
-        'percona-release.repo',
         'rabbitmq_rabbitmq-server.repo',
         'td.repo'
     ] %}
@@ -83,7 +83,6 @@ COPY yum.conf /etc/yum.conf
         'https://packages.grafana.com/gpg.key',
         'https://repos.influxdata.com/influxdb.key',
         'https://packagecloud.io/gpg.key',
-        'https://www.percona.com/downloads/RPM-GPG-KEY-percona',
         'https://packages.treasuredata.com/GPG-KEY-td-agent'
     ] %}
 {% endif %}
