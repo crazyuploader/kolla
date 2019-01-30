@@ -15,10 +15,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
     {% set fluentd_packages = [
         'fluentd',
-        'gcc-c++',
         'hostname',
-        'make',
-        'ruby-devel',
         'rubygem-fluent-plugin-elasticsearch',
         'rubygem-fluent-plugin-grok-parser',
         'rubygem-fluent-plugin-kubernetes_metadata_filter',
@@ -26,15 +23,28 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'rubygem-fluent-plugin-secure-forward'
     ] %}
 
+    {% if install_type == 'source' %}
+    {% set fluentd_packages = fluentd_packages + [
+        'gcc-c++',
+        'make',
+        'ruby-devel',
+    ] %}
+    {% endif %}
+
 {% elif base_package_type == 'deb' %}
     {{ macros.configure_user(name='td-agent', groups='mysql') }}
     {% set fluentd_packages = [
-        'g++',
-        'make',
         'ruby',
-        'ruby-dev',
         'td-agent'
     ] %}
+
+    {% if install_type == 'source' %}
+    {% set fluentd_packages = fluentd_packages + [
+        'g++',
+        'make',
+        'ruby-dev',
+    ] %}
+    {% endif %}
 
 {% endif %}
 
@@ -57,6 +67,8 @@ RUN chmod 440 /etc/sudoers.d/kolla_fluentd_sudoers \
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
+
+{% if install_type == 'source' %}
 
 {% block fluentd_plugins_install %}
 
@@ -86,6 +98,7 @@ RUN tar -xvf /tmp/fluentd-monasca.tar.gz -C /tmp \
     && rm -rf /tmp/fluentd*
 
 {% endblock %}
+{% endif %}
 
 {% block fluentd_footer %}{% endblock %}
 {% block footer %}{% endblock %}
