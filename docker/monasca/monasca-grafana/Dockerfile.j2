@@ -5,6 +5,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{% if install_type == 'binary' %}
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+{% else %}
+
 {{ macros.configure_user(name='monasca', homedir='/usr/share/grafana') }}
 
 {% if base_package_type == 'rpm' %}
@@ -74,6 +79,8 @@ RUN grafana-cli plugins install monasca-datasource \
     && chmod 750 /etc/sudoers.d \
     && chmod 440 /etc/sudoers.d/kolla_grafana_sudoers \
     && chmod 755 /usr/local/bin/kolla_extend_start
+
+{% endif %}
 
 {% block monasca_grafana_footer %}{% endblock %}
 {% block footer %}{% endblock %}
