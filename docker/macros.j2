@@ -23,7 +23,7 @@
 
 {% macro install_pip(packages, constraints = true) %}
 {%- if packages is sequence and packages|length > 0 -%}
-    pip --no-cache-dir install --upgrade{{ ' ' }}
+    pip --no-cache-dir install  --no-use-pep517 --upgrade{{ ' ' }}
     {%- if constraints %}-c /requirements/upper-constraints.txt {% endif -%}
     {{ packages | join(' ') }}
 {%- else -%}
