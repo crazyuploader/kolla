@@ -48,13 +48,9 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
             'python3-rados',
             'python3-setuptools'
         ] %}
-        {% set gnocchi_base_pip_packages = [
-            'cradox'
-        ] %}
 
 {{ macros.install_packages(gnocchi_base_packages | customizable("packages")) }}
-RUN {{ macros.install_pip(gnocchi_base_pip_packages | customizable("pip_packages"), constraints=false, pip_version="pip3") }} \
-    && truncate -s 0 /etc/apache2/ports.conf
+RUN truncate -s 0 /etc/apache2/ports.conf
 
     {% endif %}
 {% elif install_type == 'source' %}
