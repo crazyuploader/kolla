@@ -30,16 +30,18 @@ RUN /bin/true
 
     {% if install_type == 'binary' %}
         {% set dind_packages = dind_packages + [
-             'python-setuptools'
+             'python-docker'
         ] %}
     {% endif %}
 {{ macros.install_packages(dind_packages | customizable("packages")) }}
 
+{% if install_type == 'source' %}
 {% set dind_pip_packages = [
     'docker'
 ] %}
 
 RUN {{ macros.install_pip(dind_pip_packages | customizable("pip_packages"), constraints = false) }}
+{% endif %}
 
 {% endif %}
 
