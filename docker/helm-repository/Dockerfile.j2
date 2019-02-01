@@ -11,6 +11,11 @@ ENV helm_version=2.3.0 \
 
 {% import "macros.j2" as macros with context %}
 
+{% if install_type == 'binary' %}
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+{% else %}
+
 {% if base_package_type == 'rpm' %}
     {% set helm_repo_packages = [
         'git',
@@ -56,6 +61,8 @@ USER helm
 RUN helm init --client-only
 
 CMD helm serve --address $helm_address:$helm_port --repo-path /helm-repo
+
+{% endif %}
 
 {% block helm_repository_footer %}{% endblock %}
 {% block footer %}{% endblock %}
