@@ -56,6 +56,7 @@ RUN rm -rf /var/lib/rabbitmq/* \
        rabbitmq_management
 
 
+{% if install_type == 'source' %}
     {% set rabbitmq_plugins = [
         'accept-0.3.3.ez',
         'prometheus-3.5.1.ez',
@@ -64,7 +65,8 @@ RUN rm -rf /var/lib/rabbitmq/* \
         'prometheus_rabbitmq_exporter-3.7.2.4.ez'
     ] %}
 
-{{ macros.install_rabbitmq_plugins(rabbitmq_plugins | customizable("plugins"), version="v3.7.2.4") }}
+{{ macros.install_rabbitmq_prometheus_plugins(rabbitmq_plugins | customizable("plugins"), version="v3.7.2.4") }}
+{% endif %}
 {% endblock %}
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
