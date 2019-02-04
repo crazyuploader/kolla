@@ -74,7 +74,7 @@ RUN apt-get update \
     {{ debian_fix_existing_user('opendaylight', 1) }}
 {% endmacro %}
 
-{% macro install_kubectl() %}
+{% macro install_kubectl_static_build() %}
     {% if base_arch == 'x86_64' %}
         ENV KUBE_ARCH=amd64
     {% elif base_arch == 'aarch64' %}

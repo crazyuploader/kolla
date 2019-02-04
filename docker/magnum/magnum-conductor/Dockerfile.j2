@@ -8,6 +8,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' and base_distro != 'rhel' %}
         {% set magnum_conductor_packages = [
+             'kubectl',
              'openstack-magnum-conductor'
          ] %}
     {% elif base_package_type == 'rpm' and base_distro == 'rhel' %}
@@ -15,13 +16,15 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
     && /bin/false
     {% elif base_package_type == 'deb' %}
         {% set magnum_conductor_packages = [
+             'kubectl',
              'magnum-conductor'
          ] %}
 
     {% endif %}
 {{ macros.install_packages(magnum_conductor_packages | customizable("packages")) }}
 
-{{ macros.install_kubectl() }}
+{% else %}
+{{ macros.install_kubectl_static_build() }}
 {% endif %}
 
 {% block magnum_conductor_footer %}{% endblock %}

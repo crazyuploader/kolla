@@ -11,11 +11,19 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
    'jq'
 ] %}
 
+{% if install_type == 'binary' %}
+{% set kubetoolbox_packages = kubetoolbox_packages + [
+   'kubectl',
+] %}
+{% endif %}
+
 {{ macros.install_packages(kubetoolbox_packages | customizable("packages")) }}
 
+{% if install_type == 'source' %}
 {% block kubetoolbox_install_kube_binary %}
-    {{ macros.install_kubectl() }}
+    {{ macros.install_kubectl_static_build() }}
 {% endblock %}
+{% endif %}
 
 {% block kubetoolbox_footer %}{% endblock %}
 {% block footer %}{% endblock %}

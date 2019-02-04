@@ -76,6 +76,7 @@ COPY gpg-keys/PERCONA-PACKAGING-KEY /etc/pki/rpm-gpg/PERCONA-PACKAGING-KEY
         'elasticsearch.repo',
         'grafana.repo',
         'influxdb.repo',
+        'kubernetes.repo',
         'nfs_ganesha.repo',
         'opendaylight.repo',
         'percona-release.repo',
@@ -90,7 +91,9 @@ COPY gpg-keys/PERCONA-PACKAGING-KEY /etc/pki/rpm-gpg/PERCONA-PACKAGING-KEY
         'https://packagecloud.io/gpg.key',
         'https://www.percona.com/downloads/RPM-GPG-KEY-percona',
         '/etc/pki/rpm-gpg/PERCONA-PACKAGING-KEY',
-        'https://packages.treasuredata.com/GPG-KEY-td-agent'
+        'https://packages.treasuredata.com/GPG-KEY-td-agent',
+        'https://packages.cloud.google.com/yum/doc/yum-key.gpg',
+        'https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg'
     ] %}
 {% endif %}
 
@@ -344,6 +347,7 @@ COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
     ] %}
     {% set remote_apt_keys = [
       'https://packagecloud.io/rabbitmq/rabbitmq-server/gpgkey',
+      'https://packages.cloud.google.com/apt/doc/apt-key.gpg',
       'https://packages.grafana.com/gpg.key'
     ] %}
 {% elif base_distro == 'debian' %}
@@ -354,6 +358,7 @@ COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
     {% set remote_apt_keys = [
       'http://obs.linaro.org/ERP:/18.06/Debian_9/Release.key',
       'https://download.docker.com/linux/debian/gpg',
+      'https://packages.cloud.google.com/apt/doc/apt-key.gpg',
       'https://packages.grafana.com/gpg.key'
     ] %}
     {% set base_apt_packages = base_apt_packages +
