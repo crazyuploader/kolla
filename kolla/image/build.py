@@ -139,6 +139,7 @@ SKIPPED_IMAGES = {
         # There is no qdrouterd package for ubuntu bionic
         "qdrouterd",
         "searchlight-base",
+        "skydive",
         "solum-base",
         "storm",
         "tacker-base",
@@ -187,6 +188,7 @@ SKIPPED_IMAGES = {
         "prometheus-base",
         "searchlight-base",
         "sensu-base",
+        "skydive",
         "solum-base",
         "storm",
         "tacker-base",

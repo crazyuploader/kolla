@@ -8,10 +8,17 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.configure_user(name='skydive') }}
 
 {% block skydive_install %}
+{% if install_type == 'binary' %}
+
 {% if base_package_type == 'rpm' %}
     {% set skydive_base_packages = ['skydive'] %}
 {{ macros.install_packages(skydive_base_packages | customizable("packages")) }}
 {% else %}
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+{% endif %}
+
+{% elif install_type == 'source' %}
     {% if base_arch != 'x86_64' %}
 RUN echo '{{ install_type }} on {{ base_distro }} not yet available on non x86_64 platforms' \
     && /bin/false
