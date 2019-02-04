@@ -177,6 +177,8 @@ Directories
 -  ``etc`` - Contains a reference etc directory structure which requires
    configuration of a small number of configuration variables to build
    docker images.
+-  ``kolla`` - Contains Python modules for kolla image build system.
+-  ``roles`` - Contains Ansible roles used in CI.
 -  ``tests`` - Contains functional testing tools.
 -  ``tools`` - Contains tools for interacting with the kolla repository.
 -  ``specs`` - Contains the Kolla communities key arguments about
