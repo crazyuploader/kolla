@@ -11,10 +11,17 @@ generate_templates () {
 }
 
 check_for_errors () {
-    regex=$1
-    # Look for all rendered Dockerfile. We don't care about kolla-toolbox.
-    find $tmpdir/docker -not -path "*kolla-toolbox*" -name Dockerfile -print0 |
-        xargs -0 egrep --color "$regex"
+    local regex=$1
+    # We don't care about kolla-toolbox image
+    local ignore_list="kolla-toolbox $2"
+    local ignore_path=()
+    for image in $ignore_list; do
+        ignore_path+=(-not -path "$tmpdir/docker/$image/*")
+    done
+    # Look for all rendered Dockerfile, minus the given ignore list
+    find $tmpdir/docker -name Dockerfile \
+        "${ignore_path[@]}" \
+        -print0 | xargs -0 egrep --color "$regex"
     # NOTE(mandre) grep returns status code of 1 if the expression isn't found
     # xargs returns with status 123 when the command invocation returns with an
     # exit status 1-125, this is what we should be looking for as our "everything
@@ -34,12 +41,12 @@ for distro in debian ubuntu centos rhel oraclelinux; do
     check_for_errors "npm .*install"
     check_for_errors "git .*clone"
     check_for_errors "wget"
-    check_for_errors "curl"
+    # base and logstash images have valid curl invocations
+    check_for_errors "curl .*(-o|--output) " "base logstash"
     rm -r $tmpdir
 done
 
 if [ $RES -eq 1 ]; then
     echo "ERROR Found forbidden instructions in binary image templates"
 fi
-# Let's not make it fail pep8 job for now
-#exit $RES
+exit $RES
