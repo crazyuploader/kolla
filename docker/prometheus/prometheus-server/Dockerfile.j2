@@ -3,6 +3,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block prometheus_server_header %}{% endblock %}
 
+{% if install_type == 'binary' %}
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+{% else %}
+
 {% block prometheus_server_repository_version %}
 ENV prometheus_version=1.7.1
 {% endblock %}
@@ -14,6 +19,7 @@ RUN curl -sSL -o /tmp/prometheus.tar.gz https://github.com/prometheus/prometheus
     && ln -s /opt/prometheus* /opt/prometheus \
     && mkdir -p /etc/prometheus /data
 {% endblock %}
+{% endif %}
 
 {% block prometheus_server_footer %}{% endblock %}
 {% block footer %}{% endblock %}

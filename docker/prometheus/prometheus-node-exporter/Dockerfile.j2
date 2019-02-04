@@ -3,6 +3,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block node_exporter_header %}{% endblock %}
 
+{% if install_type == 'binary' %}
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+{% else %}
+
 {% block node_exporter_repository_version %}
 ENV node_exporter_version=0.14.0
 {% endblock %}
@@ -13,6 +18,7 @@ RUN curl -sSL -o /tmp/node_exporter.tar.gz https://github.com/prometheus/node_ex
     && rm -f /tmp/node_exporter.tar.gz \
     && ln -s /opt/node_exporter* /opt/node_exporter
 {% endblock %}
+{% endif %}
 
 {% block node_exporter_footer %}{% endblock %}
 {% block footer %}{% endblock %}

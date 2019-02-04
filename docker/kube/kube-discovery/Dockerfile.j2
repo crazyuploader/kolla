@@ -5,6 +5,11 @@ ENV KUBERNETES_COMPONENT=kube-discovery
 
 {% block kube_discovery_header %}{% endblock %}
 
+{% if install_type == 'binary' %}
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+{% else %}
+
 {% block kube_discovery_install %}
 # To match upstream we load the binary to /usr/local/bin
 RUN true \
@@ -15,6 +20,7 @@ RUN true \
 # Clear any customisation by Kolla to entrypoint & command
 ENTRYPOINT []
 CMD []
+{% endif %}
 
 {% block kube_discovery_footer %}{% endblock %}
 {% block footer %}{% endblock %}

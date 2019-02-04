@@ -3,6 +3,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block prometheus_openstack_exporter_header %}{% endblock %}
 
+{% if install_type == 'binary' %}
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+{% else %}
+
 {% block prometheus_openstack_exporter_repository_version %}
 ENV prometheus_openstack_exporter_version=0.0.5
 {% endblock %}
@@ -13,6 +18,7 @@ RUN curl -sSL -o /tmp/prometheus_openstack_exporter.tar.gz https://github.com/Li
     && rm -f /tmp/prometheus_openstack_exporter.tar.gz \
     && ln -s /opt/openstack-exporter* /opt/openstack-exporter
 {% endblock %}
+{% endif %}
 
 {% block prometheus_openstack_exporter_footer %}{% endblock %}
 {% block footer %}{% endblock %}

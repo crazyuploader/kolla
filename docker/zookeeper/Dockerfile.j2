@@ -5,6 +5,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{% if install_type == 'binary' %}
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+{% else %}
+
 {{ macros.configure_user(name='zookeeper', homedir='/opt/zookeeper') }}
 
 {% if base_package_type == 'rpm' %}
@@ -31,6 +36,7 @@ RUN curl -sSL -o /tmp/zookeeper.tar.gz ${zookeeper_url} \
     && tar --strip 1 -xvf /tmp/zookeeper.tar.gz -C /opt/zookeeper \
     && rm -f /tmp/zookeeper.tar.gz
 {% endblock %}
+{% endif %}
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start

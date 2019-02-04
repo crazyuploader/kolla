@@ -3,6 +3,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 ENV KUBERNETES_COMPONENT=kube-proxy
 
+{% if install_type == 'binary' %}
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+{% else %}
+
 {% block kube_proxy_header %}{% endblock %}
 
 {% block kube_proxy_install %}
@@ -14,6 +19,7 @@ RUN true \
 # Clear any customisation by Kolla to entrypoint & command
 ENTRYPOINT []
 CMD []
+{% endif %}
 
 {% block kube_proxy_footer %}{% endblock %}
 {% block footer %}{% endblock %}

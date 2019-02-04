@@ -3,6 +3,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block haproxy_exporter_header %}{% endblock %}
 
+{% if install_type == 'binary' %}
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+{% else %}
+
 {% block haproxy_exporter_repository_version %}
 ENV haproxy_exporter_version=0.7.1
 {% endblock %}
@@ -13,6 +18,7 @@ RUN curl -sSL -o /tmp/haproxy_exporter.tar.gz https://github.com/prometheus/hapr
     && rm -f /tmp/haproxy_exporter.tar.gz \
     && ln -s /opt/haproxy_exporter* /opt/haproxy_exporter
 {% endblock %}
+{% endif %}
 
 {% block haproxy_exporter_footer %}{% endblock %}
 {% block footer %}{% endblock %}

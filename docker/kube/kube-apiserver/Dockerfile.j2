@@ -5,6 +5,11 @@ ENV KUBERNETES_COMPONENT=kube-apiserver
 
 {% block kube_apiserver_header %}{% endblock %}
 
+{% if install_type == 'binary' %}
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+{% else %}
+
 {% block kube_apiserver_install %}
 RUN true \
     && curl -L ${KUBERNETES_DOWNLOAD_ROOT}/${KUBERNETES_COMPONENT} -o /usr/bin/${KUBERNETES_COMPONENT} \
@@ -14,6 +19,7 @@ RUN true \
 # Clear any customisation by Kolla to entrypoint & command
 ENTRYPOINT []
 CMD []
+{% endif %}
 
 {% block kube_apiserver_footer %}{% endblock %}
 {% block footer %}{% endblock %}

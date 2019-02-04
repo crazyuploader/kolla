@@ -1,6 +1,11 @@
 FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
 LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
 
+{% if install_type == 'binary' %}
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+{% else %}
+
 ENV KUBERNETES_VERSION=v1.11.1
 
 {% if base_arch == 'x86_64' %}
@@ -13,6 +18,8 @@ RUN echo 'Kubernetes images not yet available for {{ base_arch }}' \
 {% endif %}
 
 ENV KUBERNETES_DOWNLOAD_ROOT=https://storage.googleapis.com/kubernetes-release/release/${KUBERNETES_VERSION}/bin/linux/${KUBE_ARCH}
+
+{% endif %}
 
 {% block kube_base_header %}{% endblock %}
 

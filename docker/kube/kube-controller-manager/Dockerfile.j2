@@ -7,6 +7,11 @@ ENV KUBERNETES_COMPONENT=kube-controller-manager
 
 {% import "macros.j2" as macros with context %}
 
+{% if install_type == 'binary' %}
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+{% else %}
+
 {% if base_package_type == 'rpm' %}
    {% set ceph_support_packages = [
         'ceph-common'
@@ -27,6 +32,7 @@ RUN true \
 # Clear any customisation by Kolla to entrypoint & command
 ENTRYPOINT []
 CMD []
+{% endif %}
 
 {% block kube_controller_manager_footer %}{% endblock %}
 {% block footer %}{% endblock %}
