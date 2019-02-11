@@ -7,10 +7,14 @@
         - kolla-ansible-centos-source
         - kolla-ansible-centos-binary
         - tripleo-build-containers-centos-7:
-            voting: false
+            voting: true
             files:
               - ^docker/.*$
               - ^kolla/.*$
+              - lower-constraints.txt
+              - requirements.txt
+              - setup.cfg
+              - setup.py
         - kolla-ansible-bifrost-centos-source:
             files: ^docker\/bifrost\/.*
     gate:
