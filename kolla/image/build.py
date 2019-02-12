@@ -697,6 +697,8 @@ class KollaWorker(object):
                              conf.rpm_setup_config if repo_file is not None])
         self.rpm_setup = self.build_rpm_setup(rpm_setup_config)
 
+        self.packages_replacement = self._merge_package_replacements(
+            self.conf.packages_replacement)
         rh_base = ['centos', 'oraclelinux', 'rhel']
         rh_type = ['source', 'binary', 'rdo', 'rhos']
         deb_base = ['ubuntu', 'debian']
@@ -942,7 +944,8 @@ class KollaWorker(object):
                       'distro_package_manager': self.distro_package_manager,
                       'rpm_setup': self.rpm_setup,
                       'build_date': build_date,
-                      'clean_package_cache': self.clean_package_cache}
+                      'clean_package_cache': self.clean_package_cache,
+                      'packages_replacement': self.packages_replacement}
             env = jinja2.Environment(  # nosec: not used to render HTML
                 loader=jinja2.FileSystemLoader(self.working_dir))
             env.filters.update(self._get_filters())
@@ -980,6 +983,21 @@ class KollaWorker(object):
             cont = re.sub(r'.*\{\%.*extends.*\n', '', cont)
             tpl_content += cont
         return {tpl_name: tpl_content}
+
+    def _merge_package_replacements(self, replacements):
+        def __merge_dict(a, b):
+            z = a.copy()
+            z.update(b)
+            return z
+
+        if not replacements:
+            return {}
+        with open(replacements[0], 'r') as f:
+            content = json.load(f)
+        for override in replacements[1:]:
+            with open(override, 'r') as f:
+                content = __merge_dict(content, json.load(f))
+        return content
 
     def find_dockerfiles(self):
         """Recursive search for Dockerfiles in the working directory."""
