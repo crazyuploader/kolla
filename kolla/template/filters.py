@@ -33,4 +33,17 @@ def customizable(context, val_list, call_type):
         for removal in context[name + "remove"]:
             if removal in val_list:
                 val_list.remove(removal)
-    return val_list
+
+    # support replacing value list
+    replace_dict = context.get(call_type + '_replacement', None)
+    if not replace_dict:
+        return val_list
+
+    new_list = []
+    for item in val_list:
+        if item in replace_dict:
+            if replace_dict.get(item):
+                new_list.append(replace_dict.get(item))
+        else:
+            new_list.append(item)
+    return new_list
