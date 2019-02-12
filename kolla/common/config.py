@@ -248,6 +248,8 @@ _CLI_OPTS = [
                help='Time in seconds after which any operation times out'),
     cfg.MultiOpt('template-override', types.String(),
                  help='Path to template override file'),
+    cfg.MultiOpt('packages-replacement', types.String(),
+                 help='Path to package replacement file'),
     cfg.MultiOpt('docker-dir', types.String(),
                  help='Path to additional docker file template directory',
                  short='D', default=[]),
