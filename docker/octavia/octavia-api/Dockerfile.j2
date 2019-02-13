@@ -8,7 +8,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
         {% set octavia_api_packages = [
-            'openstack-octavia-api'
+            'openstack-octavia-api',
+            'httpd',
+            'mod_ssl',
+            'mod_wsgi'
         ] %}
     {% elif base_package_type == 'deb' %}
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
