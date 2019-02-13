@@ -697,6 +697,8 @@ class KollaWorker(object):
         else:
             self.distro_python3 = False
 
+        self.yum_clean_cache = self.conf.yum_clean_cache
+
         # Determine base packaging type for use in Dockerfiles.
         if self.conf.base_package_type:
             self.base_package_type = self.conf.base_package_type
@@ -912,7 +914,8 @@ class KollaWorker(object):
                       'users': self.get_users(),
                       'distro_python3': self.distro_python3,
                       'rpm_setup': self.rpm_setup,
-                      'build_date': build_date}
+                      'build_date': build_date,
+                      'yum_clean_cache': self.yum_clean_cache}
             env = jinja2.Environment(  # nosec: not used to render HTML
                 loader=jinja2.FileSystemLoader(self.working_dir))
             env.filters.update(self._get_filters())
