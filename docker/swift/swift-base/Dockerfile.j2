@@ -22,7 +22,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         %}
     {% endif %}
 
-{{ macros.install_packages(swift_base_packages | customizable("packages")) }}
+RUN dnf -y module install python27:2.7 \
+    && {{ macros.install_packages(swift_base_packages | customizable("packages"), chain=True) }}
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
         {% set swift_base_packages = ['liberasurecode-devel','nmap-ncat'] %}

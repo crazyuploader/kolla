@@ -37,7 +37,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% endif %}
 {% endif %}
 
-{{ macros.install_packages(mariadb_packages | customizable("packages")) }}
+# WORKAROUND for RHBZ#1686818
+RUN dnf -y module enable mariadb:10.3:820190314153642:9edba152 \
+    && {{ macros.install_packages(mariadb_packages | customizable("packages"), chain=True) }}
 
 COPY mariadb_sudoers /etc/sudoers.d/kolla_mariadb_sudoers
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
