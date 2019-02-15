@@ -31,7 +31,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         ] %}
         {% endif %}
 
-{{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
+RUN dnf -y module enable mod_auth_openidc:2.3 \
+    && {{ macros.install_packages(keystone_base_packages | customizable("packages"), chain=True) }}
 RUN mkdir -p /var/www/cgi-bin/keystone \
     && cp -a /usr/bin/keystone-wsgi-public /var/www/cgi-bin/keystone/main \
     && cp -a /usr/bin/keystone-wsgi-admin /var/www/cgi-bin/keystone/admin \

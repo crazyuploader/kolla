@@ -10,7 +10,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% elif base_package_type == 'deb' %}
     {% set redis_packages = ['redis-server'] %}
 {% endif %}
-{{ macros.install_packages(redis_packages | customizable("packages")) }}
+RUN dnf -y module install redis:5 \
+    && {{ macros.install_packages(redis_packages | customizable("packages"), chain=True) }}
 
 {% block redis_footer %}{% endblock %}
 {% block footer %}{% endblock %}
