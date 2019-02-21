@@ -57,14 +57,11 @@ COPY yum.conf /etc/yum.conf
 
 #### BEGIN REPO ENABLEMENT
 
-# Workaround https://bugs.launchpad.net/kolla/+bug/1813906
-# https://jira.percona.com/browse/PT-1685
-COPY gpg-keys/PERCONA-PACKAGING-KEY /etc/pki/rpm-gpg/PERCONA-PACKAGING-KEY
-
 {% set base_yum_repo_files = [
  ] %}
 
 {% set base_yum_url_packages = [
+    'https://repo.percona.com/yum/percona-release-latest.noarch.rpm'
 ] %}
 
 {% set base_yum_repo_keys = [
@@ -78,7 +75,6 @@ COPY gpg-keys/PERCONA-PACKAGING-KEY /etc/pki/rpm-gpg/PERCONA-PACKAGING-KEY
         'influxdb.repo',
         'nfs_ganesha.repo',
         'opendaylight.repo',
-        'percona-release.repo',
         'rabbitmq_rabbitmq-server.repo',
         'td.repo'
     ] %}
@@ -88,8 +84,6 @@ COPY gpg-keys/PERCONA-PACKAGING-KEY /etc/pki/rpm-gpg/PERCONA-PACKAGING-KEY
         'https://packages.grafana.com/gpg.key',
         'https://repos.influxdata.com/influxdb.key',
         'https://packagecloud.io/gpg.key',
-        'https://www.percona.com/downloads/RPM-GPG-KEY-percona',
-        '/etc/pki/rpm-gpg/PERCONA-PACKAGING-KEY',
         'https://packages.treasuredata.com/GPG-KEY-td-agent'
     ] %}
 {% endif %}
@@ -105,6 +99,10 @@ COPY {{ repo_file }} /etc/yum.repos.d/{{ repo_file }}
     rpm --import {{ key }}
 {%- if not loop.last %} \{% endif %}
 {% endfor -%}
+
+{% block base_rpm_repo_enablement %}
+RUN yum-config-manager --disable percona\*
+{% endblock %}
 
     {% if install_metatype in ['rdo', 'mixed'] %}
 
