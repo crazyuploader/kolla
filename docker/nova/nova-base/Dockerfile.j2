@@ -11,12 +11,17 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% if base_package_type == 'rpm' %}
 
         {% set nova_base_packages = [
-                'bridge-utils',
                 'openstack-nova-common',
                 'openvswitch',
                 'python-cinderclient',
                 'python-keystoneclient'
         ] %}
+
+        {% if base_distro in ['centos', 'oraclelinux', 'rhel'] and base_distro_tag.startswith('7') %}
+            {% set nova_base_packages = nova_base_packages + [
+                'bridge-utils'
+            ] %}
+        {% endif %}
 
         {% if base_arch == 'x86_64' %}
             {% if base_distro in ['centos', 'oraclelinux', 'rhel'] and base_distro_tag.startswith('7') %}
@@ -61,9 +66,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% if base_package_type == 'rpm' %}
 
         {% set nova_base_packages = [
-                'bridge-utils',
                 'openvswitch'
         ] %}
+
+
+        {% if base_distro in ['centos', 'oraclelinux', 'rhel'] and base_distro_tag.startswith('7') %}
+            {% set nova_base_packages = nova_base_packages + [
+                'bridge-utils'
+            ] %}
+        {% endif %}
+
         {% if base_arch == 'x86_64' %}
             {% if base_distro in ['centos', 'oraclelinux', 'rhel'] and base_distro_tag.startswith('7') %}
                 {% set nova_base_packages = nova_base_packages + [
