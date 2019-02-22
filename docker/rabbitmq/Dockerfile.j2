@@ -23,11 +23,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'logrotate'
     ] %}
 
-    {% if base_distro == 'debian' %}
-         {% set rabbitmq_packages = rabbitmq_packages + [
-             'rabbitmq-server/stretch-backports'
-         ] %}
-    {% else %}
+    {% if base_distro == 'ubuntu' %}
          {% set rabbitmq_packages = rabbitmq_packages + [
              'rabbitmq-server=3.7.10-1',
          ] %}
