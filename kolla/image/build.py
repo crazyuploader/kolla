@@ -702,6 +702,14 @@ class KollaWorker(object):
         else:
             self.distro_python3 = False
 
+        if self.conf.distro_package_manager is not None:
+            pkg_mgr = self.conf.distro_package_manager
+        elif self.base in rh_base:
+            pkg_mgr = 'dnf' if self.base_tag in ['8'] else 'yum'
+        elif self.base in deb_base:
+            pkg_mgr = 'apt'
+        self.distro_package_manager = pkg_mgr
+
         # Determine base packaging type for use in Dockerfiles.
         if self.conf.base_package_type:
             self.base_package_type = self.conf.base_package_type
@@ -917,6 +925,7 @@ class KollaWorker(object):
                       'image_name': image_name,
                       'users': self.get_users(),
                       'distro_python3': self.distro_python3,
+                      'distro_package_manager': self.distro_package_manager,
                       'rpm_setup': self.rpm_setup,
                       'build_date': build_date}
             env = jinja2.Environment(  # nosec: not used to render HTML

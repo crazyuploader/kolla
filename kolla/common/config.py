@@ -270,6 +270,11 @@ _BASE_OPTS = [
                 help=('Enable this to force python3 packaging names. By '
                       'default this will try and determine the value of this '
                       'based on the base_distro and base_distro_tag.')),
+    cfg.BoolOpt('distro_package_manager', default=None,
+                help=('Use this parameter to override the default package '
+                      'manager used by kolla. For example, if you want to use '
+                      'yum on a system with dnf, set this to yum which will '
+                      'use yum command in the build process')),
     cfg.StrOpt('base_package_type', default=None,
                help=('Set the package type of the distro. If not set then '
                      'the packaging type is set to "rpm" if a RHEL based '
