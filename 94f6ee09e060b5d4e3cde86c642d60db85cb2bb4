@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fdfeff1_b0bebfab",
+        "filename": "docker/collectd/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2019-02-26T09:13:06Z",
+      "side": 1,
+      "message": "Looks like DNF has something similar: https://dnf-plugins-core.readthedocs.io/en/latest/config_manager.html\n\nWould an enable/disable repo macro be useful?",
+      "revId": "94f6ee09e060b5d4e3cde86c642d60db85cb2bb4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fdfeff1_d0a2639a",
+        "filename": "docker/macros.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2019-02-26T09:13:06Z",
+      "side": 1,
+      "message": "Does DNF use /var/cache/dnf?",
+      "range": {
+        "startLine": 4,
+        "startChar": 142,
+        "endLine": 4,
+        "endChar": 145
+      },
+      "revId": "94f6ee09e060b5d4e3cde86c642d60db85cb2bb4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fdfeff1_f07a0722",
+        "filename": "kolla/image/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2019-02-26T09:13:06Z",
+      "side": 1,
+      "message": "This came up in another review. I\u0027m concerned about relying too much on particular image tags. It\u0027s perfectly possible to have a base image with an arbitrary tag, and quite a common use case to include the minor version (e.g. 7.6.1810).\n\nAlso, while version 9 might seem like a long way off now, we should avoid needing to make changes when it arrives.\n\nThe compromise we came up (in a template) with was:\n\nbase_tag.startswith(\u00277\u0027)\n\nThis isn\u0027t exactly the height of version management, but at least supports minor versions and major versions after 8.\n\nPerhaps we can do better, for example providing (yet) another config option for the OS release, to decouple it from the tag. It could take a default value from the tag. We should probably improve the version comparison, providing something like Ansible\u0027s version_compare filter in the templates.",
+      "range": {
+        "startLine": 708,
+        "startChar": 12,
+        "endLine": 708,
+        "endChar": 64
+      },
+      "revId": "94f6ee09e060b5d4e3cde86c642d60db85cb2bb4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
