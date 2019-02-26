@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9fdfeff1_f5d2ecfc",
+        "filename": "docker/collectd/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 14985
+      },
+      "writtenOn": "2019-02-26T18:09:07Z",
+      "side": 1,
+      "message": "So in looking at this, the issue here is not so much the command as the lack of epel.  I can create a macro but it\u0027d fail here because there is no epel currently available for the dnf repos. The target for this was for the next python3 RHEL bits which won\u0027t have an epel initially (we\u0027ll have to wait for the next epel).  I guess we could update this to check if an \u0027epel\u0027 repo exists and only disable it if it does",
+      "parentUuid": "9fdfeff1_d5e1e82c",
+      "revId": "94f6ee09e060b5d4e3cde86c642d60db85cb2bb4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fdfeff1_d0a2639a",
         "filename": "docker/macros.j2",
         "patchSetId": 2
