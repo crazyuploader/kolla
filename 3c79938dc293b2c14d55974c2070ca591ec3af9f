@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9fdfeff1_9c837bcb",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 13039
+      },
+      "writtenOn": "2019-02-27T09:37:08Z",
+      "side": 1,
+      "message": "If we want to strip new lines from the rendered Dockerfile, we should make the change globally, and perhaps we should consider setting the trim_blocks and lstrip_blocks options?\n\nhttp://jinja.pocoo.org/docs/2.10/templates/#whitespace-control\n\nManually removing leading whitepaces for each jinja2 block will likely be quite painful and error prone. But even when using the above jinja2 options, we would then have to start using {%+ for block that rely on leading whitespaces. There\u0027s also a high risk of screwing things up.\n\nSo I\u0027m not even sure we want this. Our objective is to make the rendered Dockerfiles functionally correct. It would take some work to make them more beautiful to the eyes and that\u0027s not without risks.",
+      "parentUuid": "9fdfeff1_b9fb55bc",
+      "revId": "3c79938dc293b2c14d55974c2070ca591ec3af9f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fdfeff1_d9e41911",
         "filename": "docker/base/Dockerfile.j2",
         "patchSetId": 1
