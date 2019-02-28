@@ -610,14 +610,28 @@ class BuildTask(DockerTask):
         image_tag = self.image.canonical_name
         image_id = self.dc.inspect_image(image_tag)['Id']
 
-        parent_history = self.dc.history(self.image.parent_name)
-        parent_last_layer = parent_history[0]['Id']
-        self.logger.info('Parent lastest layer is: %s' % parent_last_layer)
+        history = self.dc.history(image_tag)
+        # Select only tagged layers from the history.
+        tagged = filter(lambda x: bool(x.get('Tags')), history)
+        # History is traversed top-to-bottom (most recent layer go first).
+        # The first element in 'tagged' list is current layer, so we need
+        # a second one.
+        try:
+            squash_from = tagged[1]
+        except IndexError:
+            squash_from = None
 
-        utils.squash(image_id, image_tag, from_layer=parent_last_layer,
-                     cleanup=self.conf.squash_cleanup,
-                     tmp_dir=self.conf.squash_tmp_dir)
-        self.logger.info('Image is squashed successfully')
+        if squash_from:
+            self.logger.info('Squashing from %s (tagged as: %s)' %
+                             (squash_from['Id'],
+                              ','.join(squash_from['Tags'])))
+            utils.squash(image_id, image_tag, from_layer=squash_from['Id'],
+                         cleanup=self.conf.squash_cleanup,
+                         tmp_dir=self.conf.squash_tmp_dir)
+            self.logger.info('Image squashed successfully')
+        else:
+            self.logger.warning("Can't find a layer in history that is "
+                                "tagged, refusing to squash")
 
 
 class WorkerThread(threading.Thread):
