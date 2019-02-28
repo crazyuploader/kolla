@@ -7,14 +7,25 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
-        {% set mistral_executor_packages = ['openstack-mistral-executor'] %}
+        {% set mistral_executor_packages = [
+            'mariadb',
+            'openstack-mistral-executor'
+        ] %}
     {% elif base_package_type == 'deb' %}
-        {% set mistral_executor_packages = ['mistral-executor'] %}
+        {% set mistral_executor_packages = [
+            'mistral-executor',
+            'mariadb-client'
+        ] %}
     {% endif %}
 {{ macros.install_packages(mistral_executor_packages | customizable("packages")) }}
 
 {% endif %}
-{% block mistral_executor_footer %}{% endblock %}
+
+{% block mistral_executor_footer %}
+COPY mistral_executor_sudoers /etc/sudoers.d/mistral_executor_sudoers
+RUN chmod 750 /etc/sudoers.d && chmod 640 /etc/sudoers.d/mistral_executor_sudoers
+{% endblock %}
+
 {% block footer %}{% endblock %}
 
 USER mistral
