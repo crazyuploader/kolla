@@ -45,12 +45,12 @@ def get_docker_squash_version():
     try:
         stdout = subprocess.check_output(  # nosec
             ['docker-squash', '--version'], stderr=subprocess.STDOUT)
-        return stdout.split()[0]
+        return stdout.split()[0].decode()
     except OSError as ex:
         if ex.errno == 2:
             LOG.error(('"docker-squash" command is not found.'
                        ' try to install it by "pip install docker-squash"'))
-        raise
+    return None
 
 
 def squash(old_image, new_image,
