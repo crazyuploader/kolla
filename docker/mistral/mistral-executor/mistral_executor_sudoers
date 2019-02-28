@@ -1,0 +1,11 @@
+# Allow changing ownership only for undercloud backup files
+# Note: for details see https://bugs.launchpad.net/tripleo/+bug/1812960
+Cmnd_Alias MISTRAL_CHOWN = /usr/bin/chown mistral. /var/tmp/undercloud-backup-*, \
+                           !/usr/bin/chown mistral. /var/tmp/undercloud-backup-* *, \
+                           !/usr/bin/chown mistral. /var/tmp/undercloud-backup-*..*
+
+# Allow only to make undercloud backup
+# Note: for details see https://bugs.launchpad.net/tripleo/+bug/1812960
+Cmnd_Alias MISTRAL_TAR = /usr/bin/tar --xattrs --ignore-failed-read -C / -cf /var/tmp/undercloud-backup-*
+
+%mistral  ALL=(ALL)  NOPASSWD: MISTRAL_CHOWN, MISTRAL_TAR
