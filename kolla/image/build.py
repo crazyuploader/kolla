@@ -610,14 +610,47 @@ class BuildTask(DockerTask):
         image_tag = self.image.canonical_name
         image_id = self.dc.inspect_image(image_tag)['Id']
 
-        parent_history = self.dc.history(self.image.parent_name)
-        parent_last_layer = parent_history[0]['Id']
-        self.logger.info('Parent lastest layer is: %s' % parent_last_layer)
+        squash_from = self._squash_from()
+        if squash_from:
+            self.logger.info('Squashing from: %s' % squash_from)
+            utils.squash(image_id, image_tag, from_layer=squash_from,
+                         cleanup=self.conf.squash_cleanup,
+                         tmp_dir=self.conf.squash_tmp_dir)
+            self.logger.info('Image squashed successfully')
+        else:
+            self.logger.warning("Can't find a layer in history that is "
+                                "tagged, refusing to squash")
 
-        utils.squash(image_id, image_tag, from_layer=parent_last_layer,
-                     cleanup=self.conf.squash_cleanup,
-                     tmp_dir=self.conf.squash_tmp_dir)
-        self.logger.info('Image is squashed successfully')
+    def _squash_from(self):
+        history = self.dc.history(self.image.parent_name)
+        if self.conf.squash_from is None:
+            return history[0]['Id']
+
+        key, value = self.conf.squash_from.split(':', 1)
+
+        if key == 'tag':
+            # Looking for an image with specific tag
+            for item in history:
+                tags = item.get('Tags')
+                if tags and value in tags:
+                    return item['Id']
+            return
+
+        if key == 'tag-index':
+            # Looking for an image by index
+            tagged = list(
+                reversed(filter(lambda x: bool(x.get('Tags')), history)))
+            tagged.insert(0, history[0])
+            try:
+                return tagged[int(value)]['Id']
+            except ValueError:
+                self.logger.error("Bad index (not an integer): '{}'"
+                                  .format(value))
+                raise
+            except IndexError:
+                self.logger.error("Bad index (out of range): '{}'"
+                                  .format(value))
+                raise
 
 
 class WorkerThread(threading.Thread):

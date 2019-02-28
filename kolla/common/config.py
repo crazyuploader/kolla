@@ -260,6 +260,14 @@ _CLI_OPTS = [
                 help=('Squash the image layers. WARNING: it will consume lots'
                       ' of disk IO. "docker-squash" tool is required, install'
                       ' it by "pip install docker-squash"')),
+    cfg.StrOpt('squash-from', default=None,
+               help=('From which image start squashing. This parameter is a'
+                     ' string of <key>:<value> format. <key> is either "tag"'
+                     ' or "tag-index". If "tag" is used then <value> should'
+                     ' be an existing image\'s tag. If "tag-index" is used '
+                     ' then <value> should be an integer which specifies an'
+                     ' index of an image in the list of all images with tags'
+                     ' found in history.'))
 ]
 
 _BASE_OPTS = [
