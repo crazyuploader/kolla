@@ -50,7 +50,7 @@ def get_docker_squash_version():
         if ex.errno == 2:
             LOG.error(('"docker-squash" command is not found.'
                        ' try to install it by "pip install docker-squash"'))
-        raise
+    return None
 
 
 def squash(old_image, new_image,
