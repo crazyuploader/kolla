@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fdfeff1_cac8f922",
+        "filename": "docker/cyborg/cyborg-agent/Dockerfile.j2",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2019-03-04T08:23:06Z",
+      "side": 1,
+      "message": "missing source install block and failure for binary builds, there are no packages for binary.\n\n{% if install_type \u003d\u003d \u0027binary\u0027 %}\n\nRUN echo \u0027{{ install_type }} not yet available for {{ base_distro }}\u0027  \\\n    \u0026\u0026 /bin/false\n\n{% elif install_type \u003d\u003d \u0027source\u0027 %}",
+      "revId": "55cf9e423dcd4095cd42083c7d763a7d6730daf9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
