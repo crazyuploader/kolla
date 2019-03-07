@@ -15,7 +15,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 RUN ln -sf /usr/share/openstack-tempest /tempest
 
     {% elif base_package_type == 'deb' %}
-        {% set tempest_packages = ['tempest'] %}
+        {% set tempest_packages = ['tempest', 'librdkafka-dev'] %}
 
 {{ macros.install_packages(tempest_packages | customizable("packages")) }}
 RUN ln -sf /var/lib/tempest /tempest
@@ -26,6 +26,13 @@ RUN ln -sf /var/lib/tempest /tempest
 
 ADD tempest-archive /tempest-source
 ADD plugins-archive /
+
+{% if base_package_type == 'deb' and base_arch not in ['x86_64'] %}
+    {% set tempest_source_packages = ['librdkafka-dev'] %}
+
+{{ macros.install_packages(tempest_source_packages | customizable("source_packages")) }}
+{% endif %}
+
 
 {% set tempest_pip_packages = [
     '/tempest'
