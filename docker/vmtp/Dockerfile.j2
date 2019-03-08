@@ -18,8 +18,10 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
     '/vmtp'
 ] %}
 
+# NOTE(hrw): functools32 is Python 2 - https://review.openstack.org/641973
 ADD vmtp-archive /vmtp-source
 RUN ln -s vmtp-source/* vmtp \
+    && sed -i "s/^\(functools32.*\)$/\1;python_version=='2.7'/g" vmtp/requirements.txt \
     && {{ macros.install_pip(vmtp_pip_packages | customizable("pip_packages")) }} \
     && mkdir -p /etc/vmtp \
     && chown -R vmtp: /etc/vmtp
