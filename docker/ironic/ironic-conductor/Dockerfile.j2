@@ -98,6 +98,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     'ironic-staging-drivers',
 ] %}
 
+# NOTE(hrw): mark UcsSdk as Python 2 only - https://review.openstack.org/641972
+RUN sed -i -e "s/^\(UcsSdk.*\)$/\1;python_version=='2.7'/g" /ironic/driver-requirements.txt
+
 RUN {{ macros.install_pip(ironic_conductor_pip_packages | customizable("pip_packages")) }}
 {% endif %}
 
