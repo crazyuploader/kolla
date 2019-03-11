@@ -511,6 +511,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/keystone/'
                      'keystone-master.tar.gz')},
+    'kolla-toolbox': {
+        'type': 'url',
+        'location': ('$tarballs_base/requirements/'
+                     'requirements-master.tar.gz')},
     'kuryr-base': {
         'type': 'url',
         'location': ('$tarballs_base/kuryr/'
