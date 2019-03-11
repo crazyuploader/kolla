@@ -62,17 +62,17 @@ RUN {{ macros.install_pip(kolla_toolbox_pip_virtualenv_packages|customizable("pi
 ENV PATH {{ virtualenv_path }}/bin:$PATH
 
 {% set kolla_toolbox_pip_packages = [
-        'ansible==2.2.0.0',
-        '"cmd2<0.9.0"',
+        'ansible==2.8.*',
+        'cmd2',
         'influxdb',
         'mysqlclient',
         'os-client-config==1.29.0',
-        'pbr==4.0.0',
+        'pbr',
         'pymongo',
-        'python-openstackclient==3.14.0',
+        'python-openstackclient',
         'pytz',
         'pyudev',
-        'shade==1.27.1'
+        'shade==1.27.2'
     ] %}
 
 RUN {{ macros.install_pip(kolla_toolbox_pip_packages | customizable("pip_packages"), constraints=false) }} \
