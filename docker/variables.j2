@@ -1,0 +1,10 @@
+{# This file contains common variables that can be used in templates by #}
+{# including this file. #}
+
+{% if base_package_type == 'rpm' %}
+{% if distro_python3 %}
+{% set python_rpm = 'python3' %}
+{% else %}
+{% set python_rpm = 'python' %}
+{% endif %}
+{% endif %}
