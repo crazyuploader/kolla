@@ -940,23 +940,29 @@ class KollaWorker(object):
                 os.path.relpath(path, self.working_dir),
                 template_name)
 
-            template = env.get_template(tpl_path)
-            if self.conf.template_override:
-                tpl_dict = self._merge_overrides(self.conf.template_override)
-                template_name = os.path.basename(list(tpl_dict.keys())[0])
-                values['parent_template'] = template
-                env = jinja2.Environment(  # nosec: not used to render HTML
-                    loader=jinja2.DictLoader(tpl_dict))
-                env.filters.update(self._get_filters())
-                env.globals.update(self._get_methods())
-                template = env.get_template(template_name)
-            content = template.render(values, env=os.environ)
-            content_path = os.path.join(path, 'Dockerfile')
-            with open(content_path, 'w') as f:
-                LOG.debug("Rendered %s into:", tpl_path)
-                LOG.debug(content)
-                f.write(content)
-                LOG.debug("Wrote it to %s", content_path)
+            try:
+                template = env.get_template(tpl_path)
+                if self.conf.template_override:
+                    tpl_dict = self._merge_overrides(
+                        self.conf.template_override)
+                    template_name = os.path.basename(list(tpl_dict.keys())[0])
+                    values['parent_template'] = template
+                    env = jinja2.Environment(  # nosec: not used to render HTML
+                        loader=jinja2.DictLoader(tpl_dict))
+                    env.filters.update(self._get_filters())
+                    env.globals.update(self._get_methods())
+                    template = env.get_template(template_name)
+                content = template.render(values, env=os.environ)
+                content_path = os.path.join(path, 'Dockerfile')
+                with open(content_path, 'w') as f:
+                    LOG.debug("Rendered %s into:", tpl_path)
+                    LOG.debug(content)
+                    f.write(content)
+                    LOG.debug("Wrote it to %s", content_path)
+            except jinja2.exceptions.TemplateSyntaxError as e:
+                LOG.error("Syntax error in template: %s" % e.name)
+                LOG.error(e.message)
+                return
 
     def _merge_overrides(self, overrides):
         tpl_name = os.path.basename(overrides[0])
