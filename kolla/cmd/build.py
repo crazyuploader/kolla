@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import jinja2
 import os
 import sys
 
@@ -25,16 +26,24 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 from kolla.image import build  # noqa
+from kolla.common import utils  # noqa
+
+LOG = utils.make_a_logger()
 
 
 def main():
-    statuses = build.run_build()
-    if statuses:
-        (bad_results, good_results, unmatched_results,
-         skipped_results) = statuses
-        if bad_results:
-            return 1
-    return 0
+    try:
+        statuses = build.run_build()
+        if statuses:
+            (bad_results, good_results, unmatched_results,
+             skipped_results) = statuses
+            if bad_results:
+                return 1
+        return 0
+    except jinja2.exceptions.TemplateSyntaxError as e:
+        LOG.error("Syntax error in template: %s" % e.name)
+        LOG.error(e.message)
+        return 1
 
 
 if __name__ == '__main__':
