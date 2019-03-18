@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fc1f717_d1045b17",
+        "filename": "docker/prometheus/prometheus-libvirt-exporter/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2019-03-18T11:05:25Z",
+      "side": 1,
+      "message": "Any reason not to use a tarball? The backbox exporter does this:\n\nRUN curl -sSL -o /tmp/blackbox_exporter.tar.gz https://github.com/prometheus/blackbox_exporter/releases/download/v${blackbox_exporter_version}/blackbox_exporter-${blackbox_exporter_version}.linux-{{debian_arch}}.tar.gz \\\n    \u0026\u0026 tar xvf /tmp/blackbox_exporter.tar.gz -C /opt/ \\\n    \u0026\u0026 rm -f /tmp/blackbox_exporter.tar.gz \\\n    \u0026\u0026 ln -s /opt/blackbox_exporter* /opt/blackbox_exporter\n\nI can\u0027t see anywhere else where we git clone in a dockerfile.",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 10
+      },
+      "revId": "956ba28007951d219854328ef267c4e438287c53",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
