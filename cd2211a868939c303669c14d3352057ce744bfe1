@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fc1f717_bbc3aeec",
+        "filename": "docker/sahara/sahara-base/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 19316
+      },
+      "writtenOn": "2019-03-18T10:01:04Z",
+      "side": 1,
+      "message": "why not append those plugins to the main sahara_base_pacakges variable, wont create 2 image layers merging them in a single RUN statement\n\n{% set sahara_base_packages \u003d sahara_base_packages + [\n\u0027python3-sahara-plugin-ambari\u0027,\n         \u0027python3-sahara-plugin-cdh\u0027,\n         \u0027python3-sahara-plugin-mapr\u0027,\n         \u0027python3-sahara-plugin-spark\u0027,\n         \u0027python3-sahara-plugin-storm\u0027,\n         \u0027python3-sahara-plugin-vanilla\u0027\n     ] %}",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 15
+      },
+      "revId": "cd2211a868939c303669c14d3352057ce744bfe1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
