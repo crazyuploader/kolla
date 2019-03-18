@@ -14,6 +14,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'hostname',
         'mariadb',
         'mariadb-server-galera',
+        'mariadb-server-utils',
         'mariadb-backup',
         'pv',
         'rsync',
@@ -52,5 +53,14 @@ RUN mkdir -p /var/run/mysqld && chown mysql /var/run/mysqld && chmod 755 /var/ru
 {% endif %}
 {% block mariadb_footer %}{% endblock %}
 {% block footer %}{% endblock %}
+
+{% block mariadb_entrypoint %}
+# NOTE(mgoddard): Override the dumb-init arguments to avoid passing
+# --single-child. This does not play well with mysqld_safe, which ignores
+# SIGTERM, meaning Docker needs to forcibly kill the container to stop it.
+# Without --single-child, the TERM signal is sent to all subprocesses,
+# including mysqld.
+ENTRYPOINT ["dumb-init", "--"]
+{% endblock %}
 
 USER mysql

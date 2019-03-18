@@ -23,8 +23,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block sensu_server_plugins_install %}
 
+# NOTE(mgoddard): mailer 4+ requires Ruby 2.3+, which is not available on
+# CentOS/RHEL7. See https://bugs.launchpad.net/kolla/+bug/1820594.
 {% set sensu_plugins = [
-    'mailer',
+    'mailer:3.0.0',
     'slack'
 ] %}
 
