@@ -9,8 +9,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% set rsyslog_packages = [
         'rsyslog-elasticsearch',
         'rsyslog-gnutls',
+        'rsyslog-gssapi',
+        'rsyslog-kafka',
         'rsyslog-mmjsonparse',
-        'rsyslog-mmnormalize'
+        'rsyslog-mmkubernetes',
+        'rsyslog-mmnormalize',
+        'rsyslog-relp'
     ] %}
 {% elif base_package_type == 'deb' %}
     {% set rsyslog_packages = [
