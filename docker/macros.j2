@@ -15,6 +15,14 @@
 {%- endif %}
 {%- endmacro %}
 
+{% macro rpm_security_update(cleanup) -%}
+{% if base_package_type == 'rpm' -%}
+    {{ distro_package_manager }} -y update --security --sec-severity=Important --sec-severity=Critical
+    {%- if cleanup %} \
+    && {{ distro_package_manager }} clean all && rm -rf /var/cache/{{ distro_package_manager }}{% endif %}
+{%- endif %}
+{%- endmacro %}
+
 {% macro sed(file='', expressions=[]) -%}
 {% if file != '' and expressions|length >0 %}
     RUN {% for expression in expressions %} sed -i "{{ file }}" -e "{{ expression }}" {% if not loop.last %} && {% endif %} {% endfor %}
