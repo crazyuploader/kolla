@@ -40,6 +40,7 @@ RELEASE_REPO = 'https://github.com/openstack/releases'
 TARGET = '.releases'
 
 SKIP_PROJECTS = {
+    'crane': 'Crane is not managed by openstack/releases project',
     'gnocchi-base': 'Gnocchi is not managed by openstack/releases project',
     'rally': 'Rally is not managed by openstack/releases project',
     'nova-novncproxy': ('nova-novncproxy is not managed by'
