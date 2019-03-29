@@ -70,6 +70,30 @@
       "revId": "317bc08e154b97c1d7b6c1aa852d9d122d18a2dc",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fc1f717_cd94a98f",
+        "filename": "docker/mariadb/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 8833
+      },
+      "writtenOn": "2019-03-29T12:05:08Z",
+      "side": 1,
+      "message": "I think I had this *wrong* understanding that these j2 templates have some kind of inheritance from override pov. Sorry I did not get your earlier point that the jinja overrides (with --template-override) are applied separately to the templates and cross Dockerfile.j2 overrides have no significance.\n\nMy intention is to override everything related to dumb-init by a single override block across base/other images.\n\nSo I guess we could use {% block dumb_init_installation %} (may be rename it) across files(?) for dumb-init related stuff, so  that when we override that, it would replace contents in all templates to nothing?",
+      "parentUuid": "5fc1f717_bfdce8e0",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "revId": "317bc08e154b97c1d7b6c1aa852d9d122d18a2dc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
