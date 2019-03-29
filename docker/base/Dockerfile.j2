@@ -426,7 +426,11 @@ RUN curl -sSL http://deb.debian.org/debian/pool/main/d/dumb-init/{{dumb_init_pac
 
 {% endif %}
 
+{% block dumb_init_entrypoint %}
+
 ENTRYPOINT ["dumb-init", "--single-child", "--"]
+
+{% endblock %}
 
 {% endblock %}
 
