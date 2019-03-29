@@ -1,0 +1,12 @@
+---
+features:
+  - |
+    Adds config option ``use_dumb_init``, which can
+    also be disabled with --nouse-dumb-init from cli
+    when building imges.
+upgrade:
+  - |
+    Removes ENTRYPOINT from ``dumb_init_installation``
+    jinja block in the base image. Overridding it to
+    install dumb-init by another method would not
+    require repeating the ENTRYPOINT again.
