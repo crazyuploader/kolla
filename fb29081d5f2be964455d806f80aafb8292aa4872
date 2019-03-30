@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5fc1f717_fb47d21d",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 8833
+      },
+      "writtenOn": "2019-03-30T11:24:15Z",
+      "side": 1,
+      "message": "Well it\u0027s intentional change. Someone overriding this block to install it from say rpm rather than source would not know (based on the block name) that ENTRYPOINT also has to be included.\n\nThe thing we added to mariadb template is backward  incompatible. So IMO, we should change this too.",
+      "parentUuid": "5fc1f717_a064b74a",
+      "range": {
+        "startLine": 429,
+        "startChar": 3,
+        "endLine": 429,
+        "endChar": 11
+      },
+      "revId": "fb29081d5f2be964455d806f80aafb8292aa4872",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fc1f717_605ecf77",
         "filename": "docker/mariadb/Dockerfile.j2",
         "patchSetId": 6
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "5fc1f717_1b45fe15",
+        "filename": "docker/mariadb/Dockerfile.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 8833
+      },
+      "writtenOn": "2019-03-30T11:24:15Z",
+      "side": 1,
+      "message": "What would they override it with? I thought that\u0027s only way you can use dumb-init with mariadb as per your earlier change?",
+      "parentUuid": "5fc1f717_605ecf77",
+      "revId": "fb29081d5f2be964455d806f80aafb8292aa4872",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fc1f717_00534b6e",
         "filename": "releasenotes/notes/add-use-dumb-init-config-option-26b47f6d97d7585c.yaml",
         "patchSetId": 6
@@ -53,6 +95,30 @@
       "writtenOn": "2019-03-30T08:58:20Z",
       "side": 1,
       "message": "nit: not just CLI, can be added in a config file also.",
+      "range": {
+        "startLine": 4,
+        "startChar": 9,
+        "endLine": 4,
+        "endChar": 12
+      },
+      "revId": "fb29081d5f2be964455d806f80aafb8292aa4872",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fc1f717_bb514adc",
+        "filename": "releasenotes/notes/add-use-dumb-init-config-option-26b47f6d97d7585c.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 8833
+      },
+      "writtenOn": "2019-03-30T11:24:15Z",
+      "side": 1,
+      "message": "Isn\u0027t every cli option a config option in kolla? This mentions cli config though. If you think this can be misleading I can change though.",
+      "parentUuid": "5fc1f717_00534b6e",
       "range": {
         "startLine": 4,
         "startChar": 9,
