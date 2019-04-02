@@ -25,5 +25,8 @@ RUN sed -ri 's/session(\s+)required(\s+)pam_loginuid.so/session\1optional\2pam_l
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
 
+COPY remote_fs /usr/local/bin/remote_fs
+RUN chmod 755 /usr/local/bin/remote_fs
+
 {% block nova_ssh_footer %}{% endblock %}
 {% block footer %}{% endblock %}
