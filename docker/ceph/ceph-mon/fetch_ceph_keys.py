@@ -51,6 +51,7 @@ def read_file(filename):
 
     return {'content': base64.b64encode(zlib.compress(raw_data)),
             'sha1': hashlib.sha1(raw_data).hexdigest(),
+            'sha256': hashlib.sha256(raw_data).hexdigest(),
             'filename': filename}
 
 
