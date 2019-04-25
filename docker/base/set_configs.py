@@ -336,6 +336,7 @@ def handle_permissions(config):
         owner = permission.get('owner')
         recurse = permission.get('recurse', False)
         perm = permission.get('perm')
+        exclude = permission.get('exclude', [])
 
         desired_user, desired_group = user_group(owner)
         uid = pwd.getpwnam(desired_user).pw_uid
@@ -371,9 +372,23 @@ def handle_permissions(config):
             if recurse and os.path.isdir(dest):
                 for root, dirs, files in os.walk(dest):
                     for dir_ in dirs:
-                        set_perms(os.path.join(root, dir_), uid, gid, perm)
+                        LOG.info("handle dir %s:" % os.path.join(root, dir_))
+                        flag = True
+                        for e in exclude:
+                            if os.path.join(root, dir_).find(e) != -1:
+                                flag = False
+                                break
+                        if flag:
+                            set_perms(os.path.join(root, dir_), uid, gid, perm)
                     for file_ in files:
-                        set_perms(os.path.join(root, file_), uid, gid, perm)
+                        LOG.info("handle file %s:" % os.path.join(root, file_))
+                        flag = True
+                        for e in exclude:
+                            if os.path.join(root, file_).find(e) != -1:
+                                flag = False
+                                break
+                        if flag:
+                            set_perms(os.path.join(root, file_), uid, gid, perm)
 
 
 def execute_config_strategy(config):
