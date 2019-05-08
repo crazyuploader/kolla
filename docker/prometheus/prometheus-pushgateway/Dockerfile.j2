@@ -1,0 +1,20 @@
+FROM {{ namespace }}/{{ image_prefix }}prometheus-base:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block prometheus_pushgateway_header %}{% endblock %}
+
+{% block prometheus_pushgateway_repository_version %}
+ENV pushgateway_version=0.8.0
+{% endblock %}
+
+{% block prometheus_pushgateway_install %}
+RUN curl -sSL -o /tmp/pushgateway.tar.gz https://github.com/prometheus/pushgateway/releases/download/v${pushgateway_version}/pushgateway-${pushgateway_version}.linux-{{debian_arch}}.tar.gz \
+    && tar xvf /tmp/pushgateway.tar.gz -C /opt/ \
+    && rm -f /tmp/pushgateway.tar.gz \
+    && ln -s /opt/pushgateway* /opt/pushgateway
+{% endblock %}
+
+{% block prometheus_pushgateway_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER prometheus
