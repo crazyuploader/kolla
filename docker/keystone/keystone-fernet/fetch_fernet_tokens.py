@@ -24,7 +24,12 @@ import json
 import os
 import sys
 
-TOKEN_PATH = '/etc/keystone/fernet-keys'
+# Adding nosec since this fails bandit:
+# >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: '/etc/keystone/fernet-keys'
+#    Severity: Low   Confidence: Medium
+#       Location: docker/keystone/keystone-fernet/fetch_fernet_tokens.py:27
+#          More Info: https://bandit.readthedocs.io/en/latest/plugins/b105_hardcoded_password_string.html
+TOKEN_PATH = '/etc/keystone/fernet-keys'  # nosec
 
 
 def json_exit(msg=None, failed=False, changed=False):
