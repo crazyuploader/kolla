@@ -107,7 +107,9 @@ COPY {{ repo_file }} /etc/yum.repos.d/{{ repo_file }}
 
 {% for key in base_yum_repo_keys | customizable('yum_repo_keys') %}
 {%- if loop.first %}RUN {% else %}    && {% endif -%}
-    rpm --import {{ key }}
+    TMPF=$(mktemp); \
+    curl -o ${TMPF} --retry 5 --retry-delay 7 {{ key }} && \
+    rpm --import ${TMPF}
 {%- if not loop.last %} \{% endif %}
 {% endfor -%}
 
