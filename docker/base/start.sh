@@ -9,6 +9,12 @@ sudo -E kolla_set_configs
 CMD=$(cat /run_command)
 ARGS=""
 
+# Several images fail because Apache2 lacks DefaultRuntimeDir directory.
+# So let make it globally.
+if [[ "${KOLLA_BASE_DISTRO}" =~ debian|ubuntu ]]; then
+    sudo install -d /var/run/apache2/
+fi
+
 if [[ ! "${!KOLLA_SKIP_EXTEND_START[@]}" ]]; then
     # Run additional commands if present
     . kolla_extend_start
