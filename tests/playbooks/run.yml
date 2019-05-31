@@ -12,6 +12,17 @@
     nodepool_oraclelinux_proxy: "http://{{ zuul_site_mirror_fqdn }}:8080/oraclelinux/"
     nodepool_percona_proxy: "http://{{ zuul_site_mirror_fqdn }}:8080/percona"
   tasks:
+    - debug: var=nodepool_mirror_host
+    - debug: var=ansible_architecture
+
+    # NOTE(hrw): mirror/centos/7/ for CentOS/x86-64
+    # NOTE(hrw): mirror/centos/altarch/7/ for CentOS/aarch64 and CentOS/ppc64le
+    - set_fact:
+        nodepool_mirror_host: "{{ zuul_site_mirror_fqdn }}/centos"
+      when: ansible_architecture == 'aarch64'
+
+    - debug: var=nodepool_mirror_host
+
     - name: generate kolla inventory file
       copy:
         dest: "{{ kolla_inventory_path }}"
