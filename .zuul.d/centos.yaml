@@ -42,7 +42,19 @@
       jobs:
         - kolla-publish-centos-source
         - kolla-publish-centos-binary
+    experimental:
+      jobs:
+        - kolla-build-centos-source-arm64
 
+- job:
+    name: kolla-build-centos-source-arm64
+    parent: kolla-base
+    nodeset: kolla-debian-arm64
+    voting: false
+    vars:
+      action: build
+      base_distro: centos
+      install_type: source
 - job:
     name: kolla-build-centos-binary
     parent: kolla-base

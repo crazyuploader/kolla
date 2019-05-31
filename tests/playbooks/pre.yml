@@ -6,6 +6,10 @@
       apt: name=dbus
       when: ansible_os_family == 'Debian'
 
+    - name: Install libffi for pip/ansible
+      apt: name=libffi-dev
+      when: ansible_os_family == 'Debian' and ansible_architecure == 'aarch64'
+
     - name: Install ansible
       pip:
         name: ansible
