@@ -6,6 +6,15 @@
       apt: name=dbus
       when: ansible_os_family == 'Debian'
 
+    - name: Install required headers (libffi, openssl) for pip/ansible
+      apt: 
+        name: "{{ packages }}"
+      vars:
+        packages:
+          - libffi-dev 
+          - libssl-dev
+      when: ansible_os_family == 'Debian' and ansible_architecture == 'aarch64'
+
     - name: Install ansible
       pip:
         name: ansible
