@@ -54,7 +54,10 @@ function setup_disk {
 # (SamYaple)TODO: Remove the path overriding
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
-. /etc/lsb-release
+# Not present in Debian
+if [ -e /etc/lsb-release ];then
+    . /etc/lsb-release
+fi
 
 # Setup Docker repo and add signing key
 sudo apt-get update
