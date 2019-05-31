@@ -18,10 +18,11 @@ RUN echo 'APT::Get::AllowUnauthenticated "true";' > /etc/apt/apt.conf.d/99allow-
 {% elif base_distro == 'centos' %}
 {% endraw %}
 
+{% if base_arch == 'x86_64' %}
 RUN sed -i -e "/^mirrorlist/d" \
         -e "s|^#baseurl=http://mirror.centos.org|baseurl=http://{{ nodepool_mirror_host }}|" \
         /etc/yum.repos.d/CentOS-Base.repo
-
+{% endif %}
 {% raw %}
 {% elif base_distro == 'oraclelinux' %}
 {% endraw %}
@@ -37,6 +38,7 @@ RUN sed -i -e "s|^baseurl=https://yum$ociregion.oracle.com/repo/OracleLinux|base
 {% if base_distro == "centos" %}
 {% endraw %}
 
+{% if base_arch == 'x86_64' %}
 RUN sed -i -e  "/^mirrorlist/d" \
         -e "/^metalink/d" \
         -e "s|^#baseurl=http://download.fedoraproject.org/pub|baseurl=http://{{ nodepool_mirror_host }}|g" \
@@ -48,6 +50,7 @@ RUN sed -i -e  "/^mirrorlist/d" \
         -e "s|^baseurl=https://cbs.centos.org/repos|baseurl={{ nodepool_cbs_centos_proxy }}|g" \
         -e "s|^baseurl=https://repo.percona.com|baseurl={{ nodepool_percona_proxy }}|g" \
         /etc/yum.repos.d/*.repo
+{% endif %}
 
 {% raw %}
 {% elif base_distro == "oraclelinux" %}
