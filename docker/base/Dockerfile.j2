@@ -183,7 +183,8 @@ RUN yum-config-manager --enable rhel-7-server-optional-rpms \
     {% if base_distro == 'oraclelinux' %}
 
 {% block base_oraclelinux_package_installation %}
-COPY oraclelinux-extras.repo /etc/yum.repos.d/oraclelinux-extras.repo
+## NOTE(yoctozepto): keep the original naming for consistency, this is in fact CentOS Extras repo
+COPY oraclelinux-extras.repo /etc/yum.repos.d/CentOS-Base.repo
 RUN {{ macros.install_packages( ['tar', 'yum-utils', 'https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm' ], chain=True, clean=False) }} \
     && rpm -Uvh --nodeps \
         http://mirror.centos.org/centos-7/7/extras/x86_64/Packages/centos-release-opstools-1-8.el7.noarch.rpm \
