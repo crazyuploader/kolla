@@ -9,6 +9,10 @@ if [[ $(stat -c %a "${LOG_PATH}") != "755" ]]; then
     chmod 755 "${LOG_PATH}"
 fi
 
+if [[ -d /var/lib/ironic-inspector/dhcp-hostsdir/ ]]; then
+    chown ironic-inspector:ironic-inspector /var/lib/ironic-inspector/dhcp-hostsdir/
+fi
+
 # Bootstrap and exit if KOLLA_BOOTSTRAP variable is set. This catches all cases
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
