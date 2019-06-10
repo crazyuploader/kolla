@@ -154,11 +154,18 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
     'yum-plugin-priorities'
 ] %}
 
+## NOTE(yoctozepto): created mostly for TripleO so that they can override it
+{% set base_centos_yum_repos_to_disable = [
+    'centos-ceph-nautilus',
+] -%}
+
 # centos-release-openstack-stein pulls in centos-release-ceph-nautilus,
 # which conflicts with upstream ceph packages. Disable the CentOS Ceph repo to
 # work around this.
 RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("centos_yum_repo_packages"), chain=True, clean=False) }} \
-    && yum-config-manager --disable centos-ceph-nautilus \
+{% for repo in base_centos_yum_repos_to_disable | customizable('centos_yum_repos_to_disable') -%}
+    && yum-config-manager --disable {{ repo }} \
+{% endfor -%}
 {% for key in base_centos_yum_repo_keys | customizable('centos_yum_repo_keys') -%}
     && rpm --import {{ key }} \
 {% endfor -%}
