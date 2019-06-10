@@ -9,7 +9,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if base_package_type == 'rpm' %}
 
-   {% set ceph_base_packages = [
+    {% set ceph_base_yum_repo_files = [
+        'ceph.repo'
+    ] %}
+
+    {% set ceph_base_packages = [
         'btrfs-progs',
         'ceph',
         'ceph-mgr-dashboard',
@@ -21,6 +25,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'smartmontools',
         'xfsprogs'
     ] %}
+
+    {%- for repo_file in ceph_base_yum_repo_files | customizable('yum_repo_files') %}
+COPY {{ repo_file }} /etc/yum.repos.d/{{ repo_file }}
+    {%- endfor %}
+
+# centos-release-openstack-stein pulls in centos-release-ceph-nautilus,
+# which conflicts with upstream ceph packages. Disable the CentOS Ceph repo to
+# work around this.
+RUN yum-config-manager --disable centos-ceph-nautilus
 
     {% if base_arch in ['aarch64', 'x86_64'] %}
         {% set ceph_base_packages = ceph_base_packages + [
