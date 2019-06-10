@@ -77,7 +77,6 @@ COPY gpg-keys/PERCONA-PACKAGING-KEY /etc/pki/rpm-gpg/PERCONA-PACKAGING-KEY
 
 {% if base_arch == 'x86_64' %}
     {% set base_yum_repo_files = [
-        'ceph.repo',
         'crane.repo',
         'elasticsearch.repo',
         'grafana.repo',
@@ -146,19 +145,17 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
     '/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Virtualization'
 ] %}
 
+## centos-release-openstack-stein may pull in centos-release-ceph-nautilus but let's be explicit
 {% set base_centos_yum_repo_packages = [
     'centos-release-openstack-stein',
+    'centos-release-ceph-nautilus',
     'centos-release-opstools',
     'centos-release-qemu-ev',
     'epel-release',
     'yum-plugin-priorities'
 ] %}
 
-# centos-release-openstack-stein pulls in centos-release-ceph-nautilus,
-# which conflicts with upstream ceph packages. Disable the CentOS Ceph repo to
-# work around this.
 RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("centos_yum_repo_packages"), chain=True, clean=False) }} \
-    && yum-config-manager --disable centos-ceph-nautilus \
 {% for key in base_centos_yum_repo_keys | customizable('centos_yum_repo_keys') -%}
     && rpm --import {{ key }} \
 {% endfor -%}
