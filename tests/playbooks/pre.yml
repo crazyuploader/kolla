@@ -1,13 +1,11 @@
 ---
 - hosts: all
-  become: true
   tasks:
-    - name: Install dbus for debian system
-      apt: name=dbus
-      when: ansible_os_family == 'Debian'
+    - name: Dump host info to logs (pre)
+      command: "{{ zuul.project.src_dir }}/tools/dump_info.sh"
+      chdir: "{{ zuul_output_dir }}/logs"
 
-    - name: Install ansible
-      pip:
-        name: ansible
-      when:
-        - inventory_hostname == "primary"
+    - name: Create dir for build logs
+      file:
+        path: "{{ zuul_output_dir }}/logs/build"
+        state: directory
