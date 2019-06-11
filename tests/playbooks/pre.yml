@@ -11,3 +11,17 @@
         name: ansible
       when:
         - inventory_hostname == "primary"
+
+    - name: Setup logging
+      shell:
+        cmd: |
+          mkdir logs
+          ln -s $(pwd)/logs /tmp/logs
+          mkdir -p /tmp/logs/build
+        executable: /bin/bash
+        chdir: "{{ zuul.project.src_dir }}"
+
+    - name: Log info about node (pre)
+      command: tools/dump_info.sh
+      args:
+        chdir: "{{ zuul.project.src_dir }}"

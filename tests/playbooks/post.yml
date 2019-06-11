@@ -1,6 +1,11 @@
 ---
 - hosts: all
   tasks:
+    - name: Log info about node (post)
+      command: tools/dump_info.sh
+      args:
+        chdir: "{{ zuul.project.src_dir }}"
+
     - shell:
         cmd: |
           set +o errexit
