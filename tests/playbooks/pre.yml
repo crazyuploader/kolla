@@ -1,13 +1,28 @@
 ---
 - hosts: all
-  become: true
   tasks:
     - name: Install dbus for debian system
       apt: name=dbus
       when: ansible_os_family == 'Debian'
+      become: true
 
     - name: Install ansible
       pip:
         name: ansible
       when:
         - inventory_hostname == "primary"
+      become: true
+
+    - name: Setup logging
+      shell:
+        cmd: |
+          mkdir logs
+          ln -s $(pwd)/logs /tmp/logs
+          mkdir -p /tmp/logs/build
+        executable: /bin/bash
+        chdir: "{{ zuul.project.src_dir }}"
+
+    - name: Log info about node (pre)
+      command: tools/dump_info.sh
+      args:
+        chdir: "{{ zuul.project.src_dir }}"
