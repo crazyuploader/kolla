@@ -950,6 +950,10 @@ USERS = {
     'proxysql-user': {
         'uid': 42487,
         'gid': 42487,
+    },
+    'ovn-user': {
+        'uid': 42488,
+        'gid': 42488,
     }
 }
 
