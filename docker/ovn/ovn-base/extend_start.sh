@@ -1,7 +1,13 @@
 #!/bin/bash
 
 if [[ ! -d "/run/ovn" ]]; then
-    mkdir -p /run/ovn
+    sudo mkdir -p /run/ovn
+fi
+if [[ $(stat -c %U:%G /run/ovn) != "ovn:kolla" ]]; then
+    sudo chown -R ovn:kolla /run/ovn
+fi
+if [[ $(stat -c %a /run/ovn) != "755" ]]; then
+    chmod 755 /run/ovn
 fi
 if [[ ! -d "/var/log/kolla/openvswitch" ]]; then
     mkdir -p /var/log/kolla/openvswitch

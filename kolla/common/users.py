@@ -342,8 +342,13 @@ USERS = {
         'uid': 42492,
         'gid': 42492,
     },
+<<<<<<< PATCH SET (5235b8 Drop root privileges for ovn)
+    'ovn-user': {
+        'uid': 42493,
+=======
     'hsmusers-user': {
         'uid': 42493,  # This is not used, but the group ID is required.
+>>>>>>> BASE      (466fbc Merge "rabbitmq: Improve healthcheck script output")
         'gid': 42493,
     }
 }
