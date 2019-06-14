@@ -88,3 +88,20 @@ latex_documents = [
 repository_name = 'openstack/kolla'
 bug_project = 'kolla'
 bug_tag = ''
+openstack_projects = [
+    'bifrost',
+    'cinder',
+    'designate',
+    'glance',
+    'ironic',
+    'keystone',
+    'kolla',
+    'kolla-ansible',
+    'manila',
+    'networking-sfc',
+    'neutron-vpnaas',
+    'neutron',
+    'nova',
+    'oslotest',
+    'swift',
+]
