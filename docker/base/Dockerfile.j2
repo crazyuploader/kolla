@@ -73,7 +73,7 @@ COPY yum.conf /etc/yum.conf
 
 {% if base_arch == 'x86_64' %}
     {% set base_yum_repo_files = [
-        'ceph.repo',
+        'ganesha.repo',
         'crane.repo',
         'elasticsearch.repo',
         'grafana.repo',
@@ -94,7 +94,7 @@ COPY yum.conf /etc/yum.conf
     ] %}
 {% elif base_arch == 'aarch64' %}
     {% set base_yum_repo_files = [
-        'ceph.repo',
+        'ganesha.repo',
     ] %}
 {% endif %}
 
@@ -153,7 +153,6 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
 # which conflicts with upstream ceph packages. Disable the CentOS Ceph repo to
 # work around this.
 RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("centos_yum_repo_packages"), chain=True, clean=False) }} \
-    && yum-config-manager --disable centos-ceph-nautilus \
 {% for key in base_centos_yum_repo_keys | customizable('centos_yum_repo_keys') -%}
     && rpm --import {{ key }} \
 {% endfor -%}
