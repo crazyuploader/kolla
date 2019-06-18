@@ -169,6 +169,8 @@ Kolla provides images to deploy the following infrastructure components:
 - `ZooKeeper <https://zookeeper.apache.org/>`__ as a centralized service for maintaining
   configuration information, naming, providing distributed synchronization, and providing
   group services.
+- `Kapacitor <https://www.docs.influxdata.com/kapacitor/>`__ as a a native data processing 
+  engine in the TICK Stack.
 
 Directories
 ===========

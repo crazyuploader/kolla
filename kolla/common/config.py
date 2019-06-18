@@ -124,6 +124,7 @@ _PROFILE_OPTS = [
                     'solum',
                     'tacker',
                     'telegraf',
+                    'kapacitor',
                     'trove',
                     'vitrage',
                     'zaqar',
@@ -1181,6 +1182,10 @@ USERS = {
     'qinling-user': {
         'uid': 42484,
         'gid': 42484,
+    },
+    'kapacitor-user': {
+        'uid': 42485,
+        'gid': 42485,
     }
 }
 
