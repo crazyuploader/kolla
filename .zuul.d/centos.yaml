@@ -19,7 +19,13 @@
         - kolla-ansible-bifrost-centos-source:
             files: ^docker\/bifrost\/.*
         - kolla-ansible-centos-source-ceph:
-            files: ^docker\/(ceph|cinder)\/.*
+            files: ^docker\/(ceph|cinder|glance)\/.*
+        - kolla-ansible-centos-source-upgrade-ceph:
+            files: ^docker\/(ceph|cinder|glance)\/.*
+        - kolla-ansible-centos-source-cinder-lvm:
+            files: ^docker\/(cinder|iscsid)\/.*
+        - kolla-ansible-centos-source-scenario-nfv:
+            files: ^docker\/(barbican|heat|mistral|redis|tacker)\/.*
     gate:
       jobs:
         - kolla-build-centos-source
