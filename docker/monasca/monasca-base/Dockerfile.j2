@@ -7,9 +7,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='monasca') }}
 
-{% if install_type == 'binary' %}
+{% if install_type == 'binary' or base_arch != 'x86_64' %}
 
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+RUN echo '{{ install_type }} not yet available for {{ base_distro }} on {{ base_arch }}' \
     && /bin/false
 
 {% elif install_type == 'source' %}
