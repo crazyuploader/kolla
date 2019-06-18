@@ -577,6 +577,7 @@ class BuildTask(DockerTask):
                                         nocache=not self.conf.cache,
                                         rm=True,
                                         decode=True,
+                                        squash=self.conf.squash,
                                         network_mode=self.conf.network_mode,
                                         pull=pull,
                                         forcerm=self.forcerm,
@@ -593,8 +594,6 @@ class BuildTask(DockerTask):
                             self.logger.error('%s', line)
                     return
 
-            if image.status != STATUS_ERROR and self.conf.squash:
-                self.squash()
         except docker.errors.DockerException:
             image.status = STATUS_ERROR
             self.logger.exception('Unknown docker error when building')
@@ -604,19 +603,6 @@ class BuildTask(DockerTask):
         else:
             image.status = STATUS_BUILT
             self.logger.info('Built')
-
-    def squash(self):
-        image_tag = self.image.canonical_name
-        image_id = self.dc.inspect_image(image_tag)['Id']
-
-        parent_history = self.dc.history(self.image.parent_name)
-        parent_last_layer = parent_history[0]['Id']
-        self.logger.info('Parent lastest layer is: %s' % parent_last_layer)
-
-        utils.squash(image_id, image_tag, from_layer=parent_last_layer,
-                     cleanup=self.conf.squash_cleanup,
-                     tmp_dir=self.conf.squash_tmp_dir)
-        self.logger.info('Image is squashed successfully')
 
 
 class WorkerThread(threading.Thread):
@@ -771,6 +757,14 @@ class KollaWorker(object):
                 LOG.error("Unable to connect to Docker, exiting")
                 LOG.info("Exception caught: {0}".format(e))
                 sys.exit(1)
+
+        try:
+            if self.conf.squash and self.dc.version()['Experimental']:
+                LOG.info("Image squash enabled")
+        except KeyError:
+            LOG.error("Experimental support in Docker required for image squash")
+            sys.exit(1)
+
 
     def _get_images_dir(self):
         possible_paths = (
@@ -1316,11 +1310,6 @@ def run_build():
 
     if conf.debug:
         LOG.setLevel(logging.DEBUG)
-
-    if conf.squash:
-        squash_version = utils.get_docker_squash_version()
-        LOG.info('Image squash is enabled and "docker-squash" version is %s',
-                 squash_version)
 
     kolla = KollaWorker(conf)
     kolla.setup_working_dir()

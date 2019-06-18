@@ -38,36 +38,3 @@ def make_a_logger(conf=None, image_name=None):
 
 
 LOG = make_a_logger()
-
-
-def get_docker_squash_version():
-
-    try:
-        stdout = subprocess.check_output(  # nosec
-            ['docker-squash', '--version'], stderr=subprocess.STDOUT)
-        return stdout.split()[0]
-    except OSError as ex:
-        if ex.errno == 2:
-            LOG.error(('"docker-squash" command is not found.'
-                       ' try to install it by "pip install docker-squash"'))
-        raise
-
-
-def squash(old_image, new_image,
-           from_layer=None,
-           cleanup=False,
-           tmp_dir=None):
-
-    cmds = ['docker-squash', '--tag', new_image, old_image]
-    if cleanup:
-        cmds += ['--cleanup']
-    if from_layer:
-        cmds += ['--from-layer', from_layer]
-    if tmp_dir:
-        cmds += ['--tmp-dir', tmp_dir]
-    try:
-        subprocess.check_output(cmds, stderr=subprocess.STDOUT)  # nosec
-    except subprocess.CalledProcessError as ex:
-        LOG.exception('Get error during squashing image: %s',
-                      ex.output)
-        raise
