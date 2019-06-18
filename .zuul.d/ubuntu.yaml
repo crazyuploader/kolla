@@ -10,7 +10,11 @@
         - kolla-ansible-ubuntu-source-zun:
             files: ^docker\/(zun|kuryr)\/.*
         - kolla-ansible-ubuntu-source-ceph:
-            files: ^docker\/(ceph|cinder)\/.*
+            files: ^docker\/(ceph|cinder|glance)\/.*
+        - kolla-ansible-ubuntu-source-upgrade-ceph:
+            files: ^docker\/(ceph|cinder|glance)\/.*
+        - kolla-ansible-ubuntu-source-cinder-lvm:
+            files: ^docker\/(cinder|glance|iscsid)\/.*
     gate:
       jobs:
         - kolla-build-ubuntu-source
