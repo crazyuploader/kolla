@@ -149,8 +149,9 @@ RUN ln -s horizon-source/* horizon \
            {{ macros.install_pip(horizon_plugins_pip_packages) }}; \
        fi \
     && for locale in  /var/lib/kolla/venv/lib/python{{distro_python_version}}/site-packages/*/locale; do \
-           (cd ${locale%/*} && /var/lib/kolla/venv/bin/python /var/lib/kolla/venv/bin/manage.py compilemessages) \
+           (cd ${locale%/*} && /var/lib/kolla/venv/bin/django-admin compilemessages) \
        done \
+    && mkdir -p /var/lib/kolla/venv/lib/python{{distro_python_version}}/site-packages/static \
     && chown -R horizon: /etc/openstack-dashboard /var/lib/kolla/venv/lib/python{{distro_python_version}}/site-packages/static
 
 {% endif %}
