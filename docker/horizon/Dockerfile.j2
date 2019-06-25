@@ -51,9 +51,8 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     && cp /usr/share/openstack-dashboard/manage.py /usr/bin/manage.py \
     && rm -f /usr/share/openstack-dashboard/openstack_dashboard/local/enabled/?[^_]*.py* \
     && rm -f /usr/lib/python{{ distro_python_version }}/site-packages/openstack_dashboard/local/enabled/?[^_]*.py* \
-    && for locale in /usr/lib/python{{ distro_python_version }}/site-packages/*/locale; do \
-           (cd ${locale%/*} && /usr/bin/{{ horizon_python }} /usr/bin/manage.py compilemessages) \
-       done
+    && cd /usr/lib/python{{distro_python_version}}/site-packages/ \
+    && /usr/bin/{{ horizon_python }} /usr/bin/manage.py compilemessages
 {% endblock %}
 
     {% elif base_package_type == 'deb' %}
@@ -148,9 +147,8 @@ RUN ln -s horizon-source/* horizon \
     && if [ "$(ls /plugins)" ]; then \
            {{ macros.install_pip(horizon_plugins_pip_packages) }}; \
        fi \
-    && for locale in  /var/lib/kolla/venv/lib/python{{distro_python_version}}/site-packages/*/locale; do \
-           (cd ${locale%/*} && /var/lib/kolla/venv/bin/python /var/lib/kolla/venv/bin/manage.py compilemessages) \
-       done \
+    && cd /var/lib/kolla/venv/lib/python{{distro_python_version}}/site-packages/ \
+    && /var/lib/kolla/venv/bin/python /var/lib/kolla/venv/bin/manage.py compilemessages \
     && chown -R horizon: /etc/openstack-dashboard /var/lib/kolla/venv/lib/python{{distro_python_version}}/site-packages/static
 
 {% endif %}
