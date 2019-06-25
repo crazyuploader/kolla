@@ -7,7 +7,7 @@ set -o errexit
 export PYTHONUNBUFFERED=1
 
 function setup_registry {
-    sudo mkdir /opt/kolla_registry
+    sudo mkdir -p /opt/kolla_registry
     sudo chmod -R 644 /opt/kolla_registry
     docker run -d -p 4000:5000 --restart=always -v /opt/kolla_registry/:/var/lib/registry --name registry registry:2
 }
