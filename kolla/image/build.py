@@ -346,7 +346,7 @@ class BuildTask(DockerTask):
             ])
         if self.image.children and self.success:
             for image in self.image.children:
-                if image.status == STATUS_UNMATCHED:
+                if image.status in (STATUS_UNMATCHED, STATUS_SKIPPED):
                     continue
                 followups.append(BuildTask(self.conf, image, self.push_queue))
         return followups
@@ -966,13 +966,29 @@ class KollaWorker(object):
                 else:
                     filter_ += self.conf.profiles[profile]
 
+        # Skip unsupported images
+        tag_element = r'(%s|%s|%s)' % (self.base,
+                                       self.install_type,
+                                       self.base_arch)
+        tag_re = re.compile(r'^%s(\+%s)*$' % (tag_element, tag_element))
+        skipped_images = set()
+        for set_tag in SKIPPED_IMAGES:
+            if tag_re.match(set_tag):
+                skipped_images.update(SKIPPED_IMAGES[set_tag])
+        if skipped_images:
+            for image in self.images:
+                if image.name in skipped_images:
+                    image.status = STATUS_SKIPPED
+
         if filter_:
             patterns = re.compile(r"|".join(filter_).join('()'))
             for image in self.images:
-                if image.status in (STATUS_MATCHED, STATUS_SKIPPED):
+                if image.status in (STATUS_MATCHED):
                     continue
                 if re.search(patterns, image.name):
                     image.status = STATUS_MATCHED
+                    if image.name in skipped_images:
+                        image.status = STATUS_SKIPPED
                     while (image.parent is not None and
                            image.parent.status not in (STATUS_MATCHED,
                                                        STATUS_SKIPPED)):
@@ -990,20 +1006,6 @@ class KollaWorker(object):
         else:
             for image in self.images:
                 image.status = STATUS_MATCHED
-
-        # Unmatch (skip) unsupported images
-        tag_element = r'(%s|%s|%s)' % (self.base,
-                                       self.install_type,
-                                       self.base_arch)
-        tag_re = re.compile(r'^%s(\+%s)*$' % (tag_element, tag_element))
-        skipped_images = set()
-        for set_tag in SKIPPED_IMAGES:
-            if tag_re.match(set_tag):
-                skipped_images.update(SKIPPED_IMAGES[set_tag])
-        if skipped_images:
-            for image in self.images:
-                if image.name in skipped_images:
-                    image.status = STATUS_UNMATCHED
 
     def summary(self):
         """Walk the dictionary of images statuses and print results."""
@@ -1063,11 +1065,11 @@ class KollaWorker(object):
                 })
 
         if self.image_statuses_skipped:
-            LOG.debug("================================")
-            LOG.debug("Images skipped due build options")
-            LOG.debug("================================")
+            LOG.info("================================")
+            LOG.info("Images skipped due build options")
+            LOG.info("================================")
             for name in sorted(self.image_statuses_skipped.keys()):
-                LOG.debug(name)
+                LOG.info(name)
                 results['skipped'].append({
                     'name': name,
                 })
