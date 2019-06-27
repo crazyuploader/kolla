@@ -81,6 +81,15 @@ STATUS_ERRORS = (STATUS_CONNECTION_ERROR, STATUS_PUSH_ERROR,
 # and can be omitted along with the + separator which means that component
 # is irrelevant. Otherwise all must match for skip to happen.
 SKIPPED_IMAGES = {
+    'aarch64': {
+        "kibana",
+        "monasca-grafana",
+        "opendaylight",
+        "prometheus-mtail",
+        "telegraf",
+        "xtrabackup",
+    },
+
     'source': {
         "tripleoclient",
     },
@@ -103,6 +112,12 @@ SKIPPED_IMAGES = {
         "zun-base",
     },
 
+    'source+aarch64': {
+        "cyborg-base",
+        "monasca-base",
+        "tempest",
+    },
+
     'centos': {
         "ovsdpdk",
     },
@@ -110,10 +125,26 @@ SKIPPED_IMAGES = {
         "ovsdpdk",
     },
     'debian': {
+        "mongodb",
+        "ovsdpdk",
+        "qdrouterd",
         "sensu-base",
     },
     'ubuntu': {
         "qdrouterd",  # There is no qdrouterd package for ubuntu bionic
+    },
+
+    'debian+aarch64': {
+        "bifrost-base",
+        "skydive-base",
+    },
+    'ubuntu+aarch64': {
+        "skydive-base",
+    },
+
+    'centos+aarch64': {
+        "elasticsearch",
+        "influxdb",
     },
 
     'debian+binary': {
@@ -154,6 +185,10 @@ SKIPPED_IMAGES = {
     },
     'ubuntu+source': {
         "cyborg-base",
+    },
+
+    'ubuntu+binary+aarch64': {
+        "sensu-base",
     },
 }
 
