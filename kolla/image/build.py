@@ -81,6 +81,33 @@ STATUS_ERRORS = (STATUS_CONNECTION_ERROR, STATUS_PUSH_ERROR,
 # and can be omitted along with the + separator which means that component
 # is irrelevant. Otherwise all must match for skip to happen.
 SKIPPED_IMAGES = {
+    'aarch64': {
+        "kibana",
+        "monasca-grafana",
+        "opendaylight",
+        "prometheus-mtail",
+        "telegraf",
+        "xtrabackup",
+    },
+    'source+aarch64': {
+        "cyborg-agent",
+        "monasca-base",
+        "tempest",
+    },
+    'centos+aarch64': {
+        "elasticsearch",
+        "influxdb",
+    },
+    'debian+aarch64': {
+        "bifrost-base",
+        "skydive-base",
+    },
+    'ubuntu+aarch64': {
+        "skydive-base",
+    },
+    'ubuntu+binary+aarch64': {
+        "sensu-base",
+    },
     'source': {
         "tripleoclient",
     },
@@ -110,6 +137,9 @@ SKIPPED_IMAGES = {
         "ovsdpdk",
     },
     'debian': {
+        "mongodb",
+        "ovsdpdk",
+        "qdrouterd",
         "sensu-base",
     },
     'ubuntu': {
