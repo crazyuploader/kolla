@@ -1,0 +1,11 @@
+FROM {{ namespace }}/{{ image_prefix }}hacluster-base:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block hacluster_base_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% set pacemaker_packages = ['pacemaker'] %}
+{{ macros.install_packages(pacemaker_packages | customizable("packages")) }}
+
+{% block hacluster_base_footer %}{% endblock %}
