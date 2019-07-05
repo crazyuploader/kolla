@@ -190,7 +190,7 @@ RUN {{ macros.rpm_security_update(clean_package_cache) }}
     {%- endif %}
     {# Endif for base_distro centos #}
 
-    {% if base_distro == 'rhel' %}
+    {% if base_distro == 'rhel' and base_distro_tag.startswith('7') %}
 
 {% block base_rhel_package_installation %}
 # Enable couple required repositories for all RHEL builds
