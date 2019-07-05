@@ -193,7 +193,7 @@ RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("cen
     {%- endif %}
     {# Endif for base_distro centos #}
 
-    {% if base_distro == 'rhel' %}
+    {% if base_distro == 'rhel' and base_distro_tag.startswith('7') %}
 
 {% block base_rhel_package_installation %}
 # Enable couple required repositories for all RHEL builds
