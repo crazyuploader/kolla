@@ -45,6 +45,29 @@
       "revId": "e3669b47bd56ebac4dabf9723e6f487c79fb93ba",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7faddb67_67b2f396",
+        "filename": "docker/neutron/neutron-server/extend_start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2019-07-11T14:21:04Z",
+      "side": 1,
+      "message": "This code has actually changed, although you can\u0027t see it here because the revert is based directly on the original patch from a few months ago. Here\u0027s what it looks like now:\n\n# Migrate database and exit if KOLLA_UPGRADE variable is set. This catches all cases\n# of the KOLLA_UPGRADE variable being set, including empty.\nif [[ \"${!KOLLA_UPGRADE[@]}\" ]]; then\n    if [[ \"${!NEUTRON_DB_EXPAND[@]}\" ]]; then\n        DB_ACTION\u003d\"--expand\"\n        echo \"Expanding database\"\n    fi  \n    if [[ \"${!NEUTRON_DB_CONTRACT[@]}\" ]]; then\n        DB_ACTION\u003d\"--contract\"\n        echo \"Contracting database\"\n    fi  \n\n    if [[ \"${!NEUTRON_ROLLING_UPGRADE_SERVICES[@]}\" ]]; then\n        for service in ${NEUTRON_ROLLING_UPGRADE_SERVICES}; do\n            neutron-db-manage --subproject $service upgrade $DB_ACTION\n        done\n    fi  \n    exit 0\nfi",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "e3669b47bd56ebac4dabf9723e6f487c79fb93ba",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
