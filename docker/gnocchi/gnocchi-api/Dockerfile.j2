@@ -17,6 +17,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.install_packages(gnocchi_api_packages | customizable("packages")) }}
 {% endif %}
 
+{% if install_type == 'binary' %}
+    {% if base_distro in ['ubuntu'] %}
+RUN rm -rf /etc/apache2/sites-enabled/gnocchi-api.conf /etc/apache2/sites-available/gnocchi-api.conf
+    {% endif %}
+{% endif %}
+
 COPY extend_start.sh /usr/local/bin/kolla_gnocchi_extend_start
 RUN chmod 755 /usr/local/bin/kolla_gnocchi_extend_start
 
