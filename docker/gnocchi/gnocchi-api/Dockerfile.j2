@@ -15,6 +15,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set gnocchi_api_packages = ['gnocchi-api'] %}
     {% endif %}
 {{ macros.install_packages(gnocchi_api_packages | customizable("packages")) }}
+# Ubuntu distro package will also create its own config file for gnocchi
+# , and it will get port conflict error on apache2 when container launches.
+# We have to delete default gnocchi config files and just use the file
+# pushed by kolla-ansible.
+    {% if base_distro in ['ubuntu'] %}
+RUN rm -rf /etc/apache2/sites-enabled/gnocchi-api.conf /etc/apache2/sites-available/gnocchi-api.conf
+    {% endif %}
 {% endif %}
 
 COPY extend_start.sh /usr/local/bin/kolla_gnocchi_extend_start
