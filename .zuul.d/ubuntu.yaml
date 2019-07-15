@@ -1,69 +1,69 @@
----
-- project:
-    check:
-      jobs:
-        - kolla-build-ubuntu-binary
-        - kolla-build-ubuntu-source
-        - kolla-ansible-ubuntu-source
-        - kolla-ansible-ubuntu-binary
-        - kolla-ansible-ubuntu-source-upgrade
-        - kolla-ansible-ubuntu-source-zun:
-            files: ^docker\/(base|zun|kuryr|openstack-base)\/.*
-        # Test rabbitmq and mariadb in multinode ceph jobs.
-        - kolla-ansible-ubuntu-source-ceph:
-            files: ^docker\/(base|ceph|cinder|glance|mariadb|openstack-base|rabbitmq)\/.*
-        - kolla-ansible-ubuntu-source-upgrade-ceph:
-            files: ^docker\/(base|ceph|cinder|glance|mariadb|openstack-base|rabbitmq)\/.*
-        - kolla-ansible-ubuntu-source-cinder-lvm:
-            files: ^docker\/(base|cinder|iscsid|openstack-base)\/.*
-        - kolla-ansible-ubuntu-source-ironic:
-            files: ^docker\/(base|dnsmasq|ironic|ironic-inspector|iscsid|openstack-base)\/.*
-    gate:
-      queue: kolla
-      jobs:
-        - kolla-build-ubuntu-source
-    periodic:
-      jobs:
-        - kolla-publish-ubuntu-source
-        - kolla-publish-ubuntu-binary
-    release:
-      jobs:
-        - kolla-publish-ubuntu-source
-        - kolla-publish-ubuntu-binary
-
-- job:
-    name: kolla-build-ubuntu-binary
-    parent: kolla-base
-    nodeset: kolla-ubuntu-bionic
-    voting: false
-    vars:
-      action: build
-      base_distro: ubuntu
-      install_type: binary
-
-- job:
-    name: kolla-publish-ubuntu-binary
-    parent: kolla-build-ubuntu-binary
-    post-run: tests/playbooks/publish.yml
-    vars:
-      publisher: true
-    secrets:
-      - kolla_dockerhub_creds
-
-- job:
-    name: kolla-build-ubuntu-source
-    parent: kolla-base
-    nodeset: kolla-ubuntu-bionic
-    vars:
-      action: build
-      base_distro: ubuntu
-      install_type: source
-
-- job:
-    name: kolla-publish-ubuntu-source
-    parent: kolla-build-ubuntu-source
-    post-run: tests/playbooks/publish.yml
-    vars:
-      publisher: true
-    secrets:
-      - kolla_dockerhub_creds
+#(hrw) ---
+#(hrw) - project:
+#(hrw)     check:
+#(hrw)       jobs:
+#(hrw)         - kolla-build-ubuntu-binary
+#(hrw)         - kolla-build-ubuntu-source
+#(hrw)         - kolla-ansible-ubuntu-source
+#(hrw)         - kolla-ansible-ubuntu-binary
+#(hrw)         - kolla-ansible-ubuntu-source-upgrade
+#(hrw)         - kolla-ansible-ubuntu-source-zun:
+#(hrw)             files: ^docker\/(base|zun|kuryr|openstack-base)\/.*
+#(hrw)         # Test rabbitmq and mariadb in multinode ceph jobs.
+#(hrw)         - kolla-ansible-ubuntu-source-ceph:
+#(hrw)             files: ^docker\/(base|ceph|cinder|glance|mariadb|openstack-base|rabbitmq)\/.*
+#(hrw)         - kolla-ansible-ubuntu-source-upgrade-ceph:
+#(hrw)             files: ^docker\/(base|ceph|cinder|glance|mariadb|openstack-base|rabbitmq)\/.*
+#(hrw)         - kolla-ansible-ubuntu-source-cinder-lvm:
+#(hrw)             files: ^docker\/(base|cinder|iscsid|openstack-base)\/.*
+#(hrw)         - kolla-ansible-ubuntu-source-ironic:
+#(hrw)             files: ^docker\/(base|dnsmasq|ironic|ironic-inspector|iscsid|openstack-base)\/.*
+#(hrw)     gate:
+#(hrw)       queue: kolla
+#(hrw)       jobs:
+#(hrw)         - kolla-build-ubuntu-source
+#(hrw)     periodic:
+#(hrw)       jobs:
+#(hrw)         - kolla-publish-ubuntu-source
+#(hrw)         - kolla-publish-ubuntu-binary
+#(hrw)     release:
+#(hrw)       jobs:
+#(hrw)         - kolla-publish-ubuntu-source
+#(hrw)         - kolla-publish-ubuntu-binary
+#(hrw)
+#(hrw) - job:
+#(hrw)     name: kolla-build-ubuntu-binary
+#(hrw)     parent: kolla-base
+#(hrw)     nodeset: kolla-ubuntu-bionic
+#(hrw)     voting: false
+#(hrw)     vars:
+#(hrw)       action: build
+#(hrw)       base_distro: ubuntu
+#(hrw)       install_type: binary
+#(hrw)
+#(hrw) - job:
+#(hrw)     name: kolla-publish-ubuntu-binary
+#(hrw)     parent: kolla-build-ubuntu-binary
+#(hrw)     post-run: tests/playbooks/publish.yml
+#(hrw)     vars:
+#(hrw)       publisher: true
+#(hrw)     secrets:
+#(hrw)       - kolla_dockerhub_creds
+#(hrw)
+#(hrw) - job:
+#(hrw)     name: kolla-build-ubuntu-source
+#(hrw)     parent: kolla-base
+#(hrw)     nodeset: kolla-ubuntu-bionic
+#(hrw)     vars:
+#(hrw)       action: build
+#(hrw)       base_distro: ubuntu
+#(hrw)       install_type: source
+#(hrw)
+#(hrw) - job:
+#(hrw)     name: kolla-publish-ubuntu-source
+#(hrw)     parent: kolla-build-ubuntu-source
+#(hrw)     post-run: tests/playbooks/publish.yml
+#(hrw)     vars:
+#(hrw)       publisher: true
+#(hrw)     secrets:
+#(hrw)       - kolla_dockerhub_creds

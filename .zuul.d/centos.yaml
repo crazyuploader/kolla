@@ -2,90 +2,101 @@
 - project:
     check:
       jobs:
-        - kolla-build-centos-binary
-        - kolla-build-centos-source
-        - kolla-ansible-centos-source
-        - kolla-ansible-centos-binary
-        - kolla-ansible-centos-source-upgrade
-        - tripleo-build-containers-centos-7:
-            voting: true
-            files:
-              - ^.zuul.d/centos.yaml$
-              - ^docker/.*$
-              - ^kolla/.*$
-              - ^requirements.txt$
-              - ^setup.cfg$
-              - ^setup.py$
-        - kolla-ansible-bifrost-centos-source:
-            files: ^docker\/(base|bifrost|openstack-base)\/.*
-        # Test rabbitmq & mariadb changes in multinode ceph jobs.
-        - kolla-ansible-centos-source-ceph:
-            files: ^docker\/(base|ceph|cinder|glance|mariadb|openstack-base|rabbitmq)\/.*
-        - kolla-ansible-centos-source-upgrade-ceph:
-            files: ^docker\/(base|ceph|cinder|glance|mariadb|openstack-base|rabbitmq)\/.*
-        - kolla-ansible-centos-source-cinder-lvm:
-            files: ^docker\/(base|cinder|iscsid|openstack-base)\/.*
-        - kolla-ansible-centos-source-scenario-nfv:
-            files: ^docker\/(base|barbican|heat|mistral|openstack-base|redis|tacker)\/.*
-        - kolla-ansible-centos-source-ironic:
-            files: ^docker\/(base|dnsmasq|ironic|ironic-inspector|iscsid|openstack-base)\/.*
-    gate:
-      queue: kolla
-      jobs:
-        - kolla-build-centos-source
-        - tripleo-build-containers-centos-7:
-            voting: true
-            files:
-              - ^.zuul.d/centos.yaml$
-              - ^docker/.*$
-              - ^kolla/.*$
-              - ^requirements.txt$
-              - ^setup.cfg$
-              - ^setup.py$
-    periodic:
-      jobs:
-        - kolla-publish-centos-source:
-            branches: ^(?!stable/ocata).*$
-        - kolla-publish-centos-binary:
-            branches: ^(?!stable/ocata).*$
-    release:
-      jobs:
-        - kolla-publish-centos-source
-        - kolla-publish-centos-binary
+#(hrw)         - kolla-build-centos-binary
+#(hrw)         - kolla-build-centos-source
+        - kolla-build-centos-source-arm64
+#(hrw)         - kolla-ansible-centos-source
+#(hrw)         - kolla-ansible-centos-binary
+#(hrw)         - kolla-ansible-centos-source-upgrade
+#(hrw)         - tripleo-build-containers-centos-7:
+#(hrw)             voting: true
+#(hrw)             files:
+#(hrw)               - ^.zuul.d/centos.yaml$
+#(hrw)               - ^docker/.*$
+#(hrw)               - ^kolla/.*$
+#(hrw)               - ^requirements.txt$
+#(hrw)               - ^setup.cfg$
+#(hrw)               - ^setup.py$
+#(hrw)         - kolla-ansible-bifrost-centos-source:
+#(hrw)             files: ^docker\/(base|bifrost|openstack-base)\/.*
+#(hrw)         # Test rabbitmq & mariadb changes in multinode ceph jobs.
+#(hrw)         - kolla-ansible-centos-source-ceph:
+#(hrw)             files: ^docker\/(base|ceph|cinder|glance|mariadb|openstack-base|rabbitmq)\/.*
+#(hrw)         - kolla-ansible-centos-source-upgrade-ceph:
+#(hrw)             files: ^docker\/(base|ceph|cinder|glance|mariadb|openstack-base|rabbitmq)\/.*
+#(hrw)         - kolla-ansible-centos-source-cinder-lvm:
+#(hrw)             files: ^docker\/(base|cinder|iscsid|openstack-base)\/.*
+#(hrw)         - kolla-ansible-centos-source-scenario-nfv:
+#(hrw)             files: ^docker\/(base|barbican|heat|mistral|openstack-base|redis|tacker)\/.*
+#(hrw)         - kolla-ansible-centos-source-ironic:
+#(hrw)             files: ^docker\/(base|dnsmasq|ironic|ironic-inspector|iscsid|openstack-base)\/.*
+#(hrw)     gate:
+#(hrw)       queue: kolla
+#(hrw)       jobs:
+#(hrw)         - kolla-build-centos-source
+#(hrw)         - tripleo-build-containers-centos-7:
+#(hrw)             voting: true
+#(hrw)             files:
+#(hrw)               - ^.zuul.d/centos.yaml$
+#(hrw)               - ^docker/.*$
+#(hrw)               - ^kolla/.*$
+#(hrw)               - ^requirements.txt$
+#(hrw)               - ^setup.cfg$
+#(hrw)               - ^setup.py$
+#(hrw)     periodic:
+#(hrw)       jobs:
+#(hrw)         - kolla-publish-centos-source:
+#(hrw)             branches: ^(?!stable/ocata).*$
+#(hrw)         - kolla-publish-centos-binary:
+#(hrw)             branches: ^(?!stable/ocata).*$
+#(hrw)     release:
+#(hrw)       jobs:
+#(hrw)         - kolla-publish-centos-source
+#(hrw)         - kolla-publish-centos-binary
+#(hrw)
+#(hrw) - job:
+#(hrw)     name: kolla-build-centos-binary
+#(hrw)     parent: kolla-base
+#(hrw)     nodeset: kolla-centos
+#(hrw)     voting: false
+#(hrw)     vars:
+#(hrw)       action: build
+#(hrw)       base_distro: centos
+#(hrw)       install_type: binary
+#(hrw)
+#(hrw) - job:
+#(hrw)     name: kolla-publish-centos-binary
+#(hrw)     parent: kolla-build-centos-binary
+#(hrw)     post-run: tests/playbooks/publish.yml
+#(hrw)     vars:
+#(hrw)       publisher: true
+#(hrw)     secrets:
+#(hrw)       - kolla_dockerhub_creds
+#(hrw)
+#(hrw) - job:
+#(hrw)     name: kolla-build-centos-source
+#(hrw)     parent: kolla-base
+#(hrw)     nodeset: kolla-centos
+#(hrw)     vars:
+#(hrw)       action: build
+#(hrw)       base_distro: centos
+#(hrw)       install_type: source
+#(hrw)
+#(hrw) - job:
+#(hrw)     name: kolla-publish-centos-source
+#(hrw)     parent: kolla-build-centos-source
+#(hrw)     post-run: tests/playbooks/publish.yml
+#(hrw)     vars:
+#(hrw)       publisher: true
+#(hrw)     secrets:
+#(hrw)       - kolla_dockerhub_creds
 
 - job:
-    name: kolla-build-centos-binary
+    name: kolla-build-centos-source-arm64
     parent: kolla-base
-    nodeset: kolla-centos
+    nodeset: kolla-debian-arm64
     voting: false
     vars:
       action: build
       base_distro: centos
-      install_type: binary
-
-- job:
-    name: kolla-publish-centos-binary
-    parent: kolla-build-centos-binary
-    post-run: tests/playbooks/publish.yml
-    vars:
-      publisher: true
-    secrets:
-      - kolla_dockerhub_creds
-
-- job:
-    name: kolla-build-centos-source
-    parent: kolla-base
-    nodeset: kolla-centos
-    vars:
-      action: build
-      base_distro: centos
       install_type: source
-
-- job:
-    name: kolla-publish-centos-source
-    parent: kolla-build-centos-source
-    post-run: tests/playbooks/publish.yml
-    vars:
-      publisher: true
-    secrets:
-      - kolla_dockerhub_creds
