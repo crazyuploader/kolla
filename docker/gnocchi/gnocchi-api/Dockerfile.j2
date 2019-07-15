@@ -13,8 +13,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         ] %}
     {% elif base_package_type == 'deb' %}
         {% set gnocchi_api_packages = ['gnocchi-api'] %}
+        {% set rm_def_conf = 'RUN rm -rf \
+           /etc/apache2/sites-enabled/gnocchi-api.conf \
+           /etc/apache2/sites-available/gnocchi-api.conf'
+         if base_distro in ['ubuntu'] %}
     {% endif %}
 {{ macros.install_packages(gnocchi_api_packages | customizable("packages")) }}
+{{ rm_def_conf }}
 {% endif %}
 
 COPY extend_start.sh /usr/local/bin/kolla_gnocchi_extend_start
