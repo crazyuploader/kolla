@@ -16,6 +16,47 @@
       "revId": "795d7f1b6a1c6d9ea344a6e03f04027a58e12ef9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7faddb67_c9a9517c",
+        "filename": "docker/gnocchi/gnocchi-api/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 30687
+      },
+      "writtenOn": "2019-07-16T08:54:43Z",
+      "side": 1,
+      "message": "\u003e This could be added on line 15, inside {% elif base_package_type \u003d\u003d\n \u003e \u0027deb\u0027 %}\n\nSorry I think I didn\u0027t get it.\nDo you mean:\n{elif base_package_type \u003d\u003d \u0027deb\u0027 %}\n{% set gnocchi_api_packages \u003d [\u0027gnocchi-api\u0027] %}\nRUN -rf \u003cdefault gnocchi wsgi file\u003e\n{% end if %}\n\nI tested but the result that the deletion is earlier than installation, and the files didn\u0027t remove.",
+      "parentUuid": "7faddb67_ce739715",
+      "revId": "795d7f1b6a1c6d9ea344a6e03f04027a58e12ef9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7faddb67_8ebd9fd9",
+        "filename": "docker/gnocchi/gnocchi-api/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 30687
+      },
+      "writtenOn": "2019-07-16T08:54:43Z",
+      "side": 1,
+      "message": "The deletion must after package install because the files created during installation. Unless we move L17 both into next line after L13 and L15.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 99
+      },
+      "revId": "795d7f1b6a1c6d9ea344a6e03f04027a58e12ef9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
