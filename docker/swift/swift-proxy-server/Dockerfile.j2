@@ -10,15 +10,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set swift_proxy_server_packages = [
             'openstack-swift-proxy'
         ] %}
-        {% if distro_python_version.startswith('3') %}
         {% set swift_proxy_server_packages = swift_proxy_server_packages + [
-            'python3-ceilometermiddleware'
+            'python2-ceilometermiddleware'
         ] %}
-        {% else %}
-        {% set swift_proxy_server_packages = swift_proxy_server_packages + [
-            'python-ceilometermiddleware'
-        ] %}
-        {% endif %}
     {% elif base_package_type == 'deb' %}
         {% set swift_proxy_server_packages = [
             'swift-proxy',
