@@ -52,6 +52,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% endif %}
     {% endif %}
 
+{% if distro_python_version.startswith('3') and base_distro_tag.startswith('8') %}
+RUN dnf -y module disable virt:rhel
+{% endif %}
+
 {{ macros.install_packages(nova_base_packages | customizable("packages")) }}
 
 {% elif install_type == 'source' %}
