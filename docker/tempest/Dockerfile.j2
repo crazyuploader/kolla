@@ -17,7 +17,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% endif %}
 
 {{ macros.install_packages(tempest_packages | customizable("packages")) }}
-RUN ln -sf /var/lib/tempest /tempest
+RUN ln -sf /var/lib/tempest /var/lib/tempest
 
 {% elif install_type == 'source' %}
 
