@@ -142,13 +142,15 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
 {% set base_centos_yum_repo_keys = [
     '/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-OpsTools',
     '/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Storage',
-    '/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Virtualization'
+    '/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Virtualization',
+    '/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-SCLo'
 ] %}
 
 {% set base_centos_yum_repo_packages = [
     'centos-release-ceph-nautilus',
     'centos-release-opstools',
     'centos-release-qemu-ev',
+    'centos-release-scl-rh',
     'epel-release',
     'yum-plugin-priorities'
 ] %}
@@ -183,6 +185,7 @@ RUN yum-config-manager --enable rhel-7-server-optional-rpms \
     && yum-config-manager --enable rhel-7-server-rhceph-2-osd-rpms \
     && yum-config-manager --enable rhel-7-server-rhceph-2-mon-rpms \
     && yum-config-manager --enable rhel-7-server-rhceph-2-tools-rpms \
+    && yum-config-manager --enable rhel-server-rhscl-7-rpms \
     && {{ macros.rpm_security_update(clean_package_cache) }}
 {% endblock %}
 
@@ -206,7 +209,7 @@ RUN {{ macros.install_packages( ['tar', 'yum-utils', 'https://dl.fedoraproject.o
     && rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-OpsTools \
     && rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Storage \
     && rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Virtualization \
-    && yum-config-manager --enable ol7_optional_latest ol7_addons \
+    && yum-config-manager --enable ol7_latest ol7_optional_latest ol7_addons software_collections \
     && {{ macros.install_packages( ['yum-plugin-priorities' ], chain=True, clean=False) }} \
     && {{ macros.rpm_security_update(clean_package_cache) }}
 {% endblock %}
