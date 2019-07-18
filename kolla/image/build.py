@@ -89,6 +89,8 @@ SKIPPED_IMAGES = {
         "prometheus-mtail",  # no aarch64 binary
         "telegraf",          # no binary package
         "xtrabackup",        # no binary package
+        "openstack-base"  # HRW
+
     },
 
     'source': {
@@ -377,7 +379,7 @@ class BuildTask(DockerTask):
             ])
         if self.image.children and self.success:
             for image in self.image.children:
-                if image.status == STATUS_UNMATCHED:
+                if image.status in (STATUS_UNMATCHED, STATUS_SKIPPED):
                     continue
                 followups.append(BuildTask(self.conf, image, self.push_queue))
         return followups
@@ -982,6 +984,31 @@ class KollaWorker(object):
         if not self.conf.work_dir:
             shutil.rmtree(self.temp_dir)
 
+    def check_for_skipping(self, skipped_images, image):
+
+        if image.name in skipped_images:
+            image.status = STATUS_SKIPPED
+        elif (image.parent is not None and
+              image.parent.name in skipped_images):
+            image.status = STATUS_SKIPPED
+            image.parent.status = STATUS_SKIPPED
+        elif (image.parent is not None and
+              image.parent.parent is not None and
+              image.parent.parent.name in skipped_images):
+            image.status = STATUS_SKIPPED
+            image.parent.status = STATUS_SKIPPED
+            image.parent.parent.status = STATUS_SKIPPED
+        elif (image.parent is not None and
+              image.parent.parent is not None and
+              image.parent.parent.parent is not None and
+              image.parent.parent.parent.name in skipped_images):
+            image.status = STATUS_SKIPPED
+            image.parent.status = STATUS_SKIPPED
+            image.parent.parent.status = STATUS_SKIPPED
+            image.parent.parent.parent.status = STATUS_SKIPPED
+
+        return image
+
     def filter_images(self):
         """Filter which images to build."""
         filter_ = list()
@@ -1000,32 +1027,7 @@ class KollaWorker(object):
                 else:
                     filter_ += self.conf.profiles[profile]
 
-        if filter_:
-            patterns = re.compile(r"|".join(filter_).join('()'))
-            for image in self.images:
-                if image.status in (STATUS_MATCHED, STATUS_SKIPPED):
-                    continue
-                if re.search(patterns, image.name):
-                    image.status = STATUS_MATCHED
-                    while (image.parent is not None and
-                           image.parent.status not in (STATUS_MATCHED,
-                                                       STATUS_SKIPPED)):
-                        image = image.parent
-                        if self.conf.skip_parents:
-                            image.status = STATUS_SKIPPED
-                        elif (self.conf.skip_existing and
-                              image.in_docker_cache()):
-                            image.status = STATUS_SKIPPED
-                        else:
-                            image.status = STATUS_MATCHED
-                        LOG.debug('Image %s matched regex', image.name)
-                else:
-                    image.status = STATUS_UNMATCHED
-        else:
-            for image in self.images:
-                image.status = STATUS_MATCHED
-
-        # Unmatch (skip) unsupported images
+        # Skip unsupported images
         tag_element = r'(%s|%s|%s)' % (self.base,
                                        self.install_type,
                                        self.base_arch)
@@ -1034,11 +1036,51 @@ class KollaWorker(object):
         for set_tag in SKIPPED_IMAGES:
             if tag_re.match(set_tag):
                 skipped_images.update(SKIPPED_IMAGES[set_tag])
-        if skipped_images:
-            for image in self.images:
-                if image.name in skipped_images:
-                    image.status = STATUS_UNMATCHED
 
+        print(skipped_images)
+        if filter_:
+            patterns = re.compile(r"|".join(filter_).join('()'))
+            for image in self.images:
+                print(f'HRW.1 {image.name}={image.status}')
+                image = self.check_for_skipping(skipped_images, image)
+                print(f'HRW.2 {image.name}={image.status}')
+                if image.status in STATUS_MATCHED:
+                    continue
+                if re.search(patterns, image.name):
+
+                    if image.status != STATUS_SKIPPED:
+                        image.status = STATUS_MATCHED
+                    while (image.parent is not None and
+                           image.parent.status not in (STATUS_MATCHED,
+                                                       STATUS_SKIPPED)):
+                        image = image.parent
+                        print(f'HRW.3 {image.name}={image.status}')
+                        if self.conf.skip_parents:
+                            image.parent.status = STATUS_SKIPPED
+                        elif (self.conf.skip_existing and
+                              image.in_docker_cache()):
+                            image.status = STATUS_SKIPPED
+                        else:
+                            if image.status != STATUS_SKIPPED:
+                                image.status = STATUS_MATCHED
+                            print(f'HRW.4 {image.name}={image.status}')
+                        LOG.debug('Image %s matched regex', image.name)
+                    print(f'HRW.5 {image.name}={image.status}')
+                else:
+                    image.status = STATUS_UNMATCHED
+                print(f'HRW.6 {image.name}={image.status}')
+                print('--')
+        else:
+            for image in self.images:
+                image = self.check_for_skipping(skipped_images, image)
+                if image.status != STATUS_SKIPPED:
+                    image.status = STATUS_MATCHED
+
+        for image in self.images:
+            print(f'HRW {image.name}={image.status}')
+
+        print('--')
+        sys.exit(1)
     def summary(self):
         """Walk the dictionary of images statuses and print results."""
         # For debug we print the logs again if the image error'd. This is to
@@ -1097,11 +1139,11 @@ class KollaWorker(object):
                 })
 
         if self.image_statuses_skipped:
-            LOG.debug("================================")
-            LOG.debug("Images skipped due build options")
-            LOG.debug("================================")
+            LOG.info("===================================")
+            LOG.info("Images skipped due to build options")
+            LOG.info("===================================")
             for name in sorted(self.image_statuses_skipped.keys()):
-                LOG.debug(name)
+                LOG.info(name)
                 results['skipped'].append({
                     'name': name,
                 })
