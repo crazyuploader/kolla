@@ -1000,13 +1000,47 @@ class KollaWorker(object):
                 else:
                     filter_ += self.conf.profiles[profile]
 
+        # skip unsupported images and their children
+        tag_element = r'(%s|%s|%s)' % (self.base,
+                                       self.install_type,
+                                       self.base_arch)
+        tag_re = re.compile(r'^%s(\+%s)*$' % (tag_element, tag_element))
+        skipped_images = set()
+        for set_tag in SKIPPED_IMAGES:
+            if tag_re.match(set_tag):
+                skipped_images.update(SKIPPED_IMAGES[set_tag])
+
+        if skipped_images:
+            for image in self.images:
+                if image.name in skipped_images:
+                    image.status = STATUS_SKIPPED
+                else:
+                    # let's check ancestors
+                    # if any of them is skipped then we mark it
+                    # and then mark image
+                    skip_image = False
+                    ancestor_image = image
+                    while (ancestor_image.parent is not None):
+                        ancestor_image = ancestor_image.parent
+                        if ancestor_image.name in skipped_images or \
+                           ancestor_image.status == STATUS_SKIPPED:
+                            skip_image = True
+                            ancestor_image.status = STATUS_SKIPPED
+                            break
+                    if skip_image:
+                        image.status = STATUS_SKIPPED
+
+# When we want to build subset of images then filter_ part jumps.
+# Otherwise we just mark everything to build.
+
         if filter_:
             patterns = re.compile(r"|".join(filter_).join('()'))
             for image in self.images:
-                if image.status in (STATUS_MATCHED, STATUS_SKIPPED):
+                if image.status in STATUS_MATCHED:
                     continue
                 if re.search(patterns, image.name):
-                    image.status = STATUS_MATCHED
+                    if image.status != STATUS_SKIPPED:
+                        image.status = STATUS_MATCHED
                     while (image.parent is not None and
                            image.parent.status not in (STATUS_MATCHED,
                                                        STATUS_SKIPPED)):
@@ -1017,27 +1051,17 @@ class KollaWorker(object):
                               image.in_docker_cache()):
                             image.status = STATUS_SKIPPED
                         else:
-                            image.status = STATUS_MATCHED
+                            if image.status != STATUS_SKIPPED:
+                                image.status = STATUS_MATCHED
                         LOG.debug('Image %s matched regex', image.name)
                 else:
+                    # we do not care if it is skipped or not as we did not
+                    # request it
                     image.status = STATUS_UNMATCHED
         else:
             for image in self.images:
-                image.status = STATUS_MATCHED
-
-        # Unmatch (skip) unsupported images
-        tag_element = r'(%s|%s|%s)' % (self.base,
-                                       self.install_type,
-                                       self.base_arch)
-        tag_re = re.compile(r'^%s(\+%s)*$' % (tag_element, tag_element))
-        skipped_images = set()
-        for set_tag in SKIPPED_IMAGES:
-            if tag_re.match(set_tag):
-                skipped_images.update(SKIPPED_IMAGES[set_tag])
-        if skipped_images:
-            for image in self.images:
-                if image.name in skipped_images:
-                    image.status = STATUS_UNMATCHED
+                if image.status != STATUS_SKIPPED:
+                    image.status = STATUS_MATCHED
 
     def summary(self):
         """Walk the dictionary of images statuses and print results."""
@@ -1097,11 +1121,11 @@ class KollaWorker(object):
                 })
 
         if self.image_statuses_skipped:
-            LOG.debug("================================")
-            LOG.debug("Images skipped due build options")
-            LOG.debug("================================")
+            LOG.info("===================================")
+            LOG.info("Images skipped due to build options")
+            LOG.info("===================================")
             for name in sorted(self.image_statuses_skipped.keys()):
-                LOG.debug(name)
+                LOG.info(name)
                 results['skipped'].append({
                     'name': name,
                 })
