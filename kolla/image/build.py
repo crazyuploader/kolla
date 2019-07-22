@@ -137,6 +137,7 @@ UNBUILDABLE_IMAGES = {
     'ubuntu': {
         "cyborg-base",
         "qdrouterd",  # There is no qdrouterd package for ubuntu bionic
+        "neutron-mlnx-agent",
     },
 
     'debian+aarch64': {
