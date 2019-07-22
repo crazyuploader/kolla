@@ -159,6 +159,7 @@ UNBUILDABLE_IMAGES = {
     'ubuntu': {
         "cyborg-base",
         "qdrouterd",  # There is no qdrouterd package for ubuntu bionic
+        "neutron-mlnx-agent",
     },
 
     'debian+aarch64': {
@@ -202,6 +203,7 @@ UNBUILDABLE_IMAGES = {
         "tripleoclient",
         "trove-base",
         "vitrage-base",
+        "neutron-mlnx-agent",
     },
 
     'ubuntu+binary': {
@@ -216,6 +218,7 @@ UNBUILDABLE_IMAGES = {
         "tripleoclient",
         "vitrage-base",
         "zaqar",
+        "neutron-mlnx-agent",
     },
 }
 
