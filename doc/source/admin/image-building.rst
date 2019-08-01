@@ -497,7 +497,7 @@ same directory as the base Dockerfile (``kolla/docker/base``):
 .. path kolla/docker/base
 .. code-block:: ini
 
-   rpm_setup_config = epel.repo,delorean.repo,delorean-deps.repo
+   rpm_setup_config = delorean.repo,delorean-deps.repo
 
 Ubuntu
 ------
