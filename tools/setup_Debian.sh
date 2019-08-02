@@ -87,4 +87,11 @@ fi
 
 sudo docker info
 
+# NOTE(hrw): Debian:buster is too fetch for OpenStack infra still ;(
+# buster-updates is still not mirrorred
+# see https://review.opendev.org/#/c/668157/
+if [[ ${distro_codename} == "buster" ]]; then
+	sed -i '/buster-updates/d' /etc/apt/sources.list
+fi
+
 echo "Completed $0."
