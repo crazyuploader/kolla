@@ -36,6 +36,8 @@ DISTRO_RELEASE = {
     'ubuntu': '18.04',
 }
 
+OPENSTACK_RELEASE = 'master'
+
 # This is noarch repository so we will use it on all architectures
 DELOREAN = \
     "https://trunk.rdoproject.org/centos7/current-passed-ci/delorean.repo"
@@ -239,6 +241,8 @@ _CLI_OPTS = [
                help='Format to write the final results in'),
     cfg.StrOpt('tarballs-base', default=TARBALLS_BASE,
                help='Base url to OpenStack tarballs'),
+    cfg.StrOpt('openstack_release', default=OPENSTACK_RELEASE.
+               help='OpenStack release for fetching tarballs'),
     cfg.StrOpt('type', short='t', default='binary',
                choices=INSTALL_TYPE_CHOICES,
                dest='install_type',
@@ -294,6 +298,8 @@ _BASE_OPTS = [
                help='Temporary directory to be used during squashing'),
     cfg.BoolOpt('clean_package_cache', default=True,
                 help='Clean all package cache.')
+    cfg.StrOpt('openstack-release', default=OPENSTACK_RELEASE,
+                help='OpenStack release to use for fetching source tarballs')
 ]
 
 
@@ -301,7 +307,7 @@ SOURCES = {
     'openstack-base': {
         'type': 'url',
         'location': ('$tarballs_base/requirements/'
-                     'requirements-master.tar.gz')},
+                     'requirements-$openstack_release.tar.gz')},
     'almanach-base': {
         'type': 'url',
         'location': ('$tarballs_base/almanach/'
