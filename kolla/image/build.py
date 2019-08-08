@@ -682,7 +682,7 @@ class KollaWorker(object):
         deb_type = ['source', 'binary']
 
         if self.base in rh_base and self.base_tag.startswith('7'):
-            self.conf.distro_python_version = "2.7"
+            self.conf.distro_python_version = "3.6"
         elif self.base in rh_base and self.base_tag.startswith('8'):
             self.conf.distro_python_version = "3.6"
         elif self.base in ['debian']:

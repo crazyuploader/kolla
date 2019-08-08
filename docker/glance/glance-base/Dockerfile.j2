@@ -42,9 +42,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
         {% if distro_python_version.startswith('3') %}
+        {# FIXME: No python3 packages on CentOS7 #}
         {% set glance_base_packages = [
-            'python3-rados',
-            'python3-rbd'
         ] %}
         {% else %}
         {% set glance_base_packages = [

@@ -79,17 +79,28 @@ RUN rm -f /etc/nova/nova-compute.conf
             'e2fsprogs',
             'genisoimage',
             'iscsi-initiator-utils',
-            'libvirt-python',
             'libosinfo',
             'nfs-utils',
             'openvswitch',
             'parted',
-            'python-libguestfs',
-            'python-rtslib',
             'qemu-img-ev',
             'sysfsutils',
             'targetcli'
         ] %}
+
+        {% if distro_python_version.startswith('3') %}
+        {# python3-libguestfs, python3-libvirt and python3-rtslib not available in CentOS7 #}
+        {# Add libvirt-devel to be able to build python module #}
+        {% set nova_compute_packages = nova_compute_packages + [
+            'libvirt-devel',
+        ] %}
+        {% else %}
+        {% set nova_compute_packages = nova_compute_packages + [
+            'libvirt-python',
+            'python-libguestfs',
+            'python-rtslib',
+        ] %}
+        {% endif %}
 
     {% elif base_package_type == 'deb' %}
 
@@ -125,7 +136,9 @@ RUN mkdir -p /etc/ceph
 
 {{ macros.install_packages(nova_compute_packages | customizable("packages")) }}
 
+{# libvirt-python not available in IUS #}
 {% set nova_compute_pip_packages = [
+        'libvirt-python',
         'oslo-vmware'
     ]
 %}
