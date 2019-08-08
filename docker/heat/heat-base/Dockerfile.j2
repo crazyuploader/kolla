@@ -43,7 +43,7 @@ RUN echo > /etc/apache2/ports.conf
         'mod_ssl',
     ] %}
     {% if distro_python_version.startswith('3') %}
-    {% set heat_base_packages = heat_base_packages + ['python3-mod_wsgi'] %}
+    {% set heat_base_packages = heat_base_packages + ['python36u-mod_wsgi'] %}
     {% else %}
     {% set heat_base_packages = heat_base_packages + ['mod_wsgi'] %}
     {% endif %}

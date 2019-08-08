@@ -114,7 +114,9 @@ RUN rm -f /etc/nova/nova-compute.conf
         ] %}
 
         {% if base_arch == "aarch64" %}
+            {# libvirt-python not available in IUS #}
             {% set nova_compute_packages = nova_compute_packages + [
+                'libvirt-python',
                 'qemu-efi'
             ] %}
         {% endif %}

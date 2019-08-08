@@ -6,7 +6,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% import "macros.j2" as macros with context %}
 
 {% if base_package_type == 'rpm' %}
-    {% set swift_rsyncd_packages = ['rsync'] %}
+    {% set swift_rsyncd_packages = ['rsync31u'] %}
 {% elif base_package_type == 'deb' %}
     {% set swift_rsyncd_packages = ['rsync'] %}
 {% endif %}

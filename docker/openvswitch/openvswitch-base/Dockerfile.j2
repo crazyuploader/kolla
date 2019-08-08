@@ -14,9 +14,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     ] %}
 
     {% if distro_python_version.startswith('3') %}
+    {# python3-netifaces and python3-openvswitch not available on CentOS7 #}
     {% set openvswitch_base_packages = openvswitch_base_packages + [
-        'python3-netifaces',
-        'python3-openvswitch'
     ] %}
     {% else %}
     {% set openvswitch_base_packages = openvswitch_base_packages + [
