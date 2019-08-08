@@ -12,8 +12,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     ] %}
 
     {% if distro_python_version.startswith('3') %}
+    {# python3-rtslib not available on CentOS #}
     {% set iscsid_packages = iscsid_packages + [
-        'python3-rtslib'
     ] %}
     {% else %}
     {% set iscsid_packages = iscsid_packages + [

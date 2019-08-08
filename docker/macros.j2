@@ -36,7 +36,7 @@
 {% if distro_python_version == '2.7' %}
     {% set python='python' %}
 {% else %}
-    {% set python='python3' %}
+    {% set python='python3.6' %}
 {% endif %}
 RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
     && {{python}} get-pip.py \
@@ -46,7 +46,7 @@ RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
 {% macro install_pip(packages, constraints = true, pip_version = pip) %}
 {%- if packages is sequence and packages|length > 0 -%}
 {%- if not pip_version -%}
-    {%- set pip_version = 'pip' -%}
+    {%- set pip_version = 'pip3.6' -%}
 {%- endif -%}
     {{ pip_version }} --no-cache-dir install --upgrade{{ ' ' }}
     {%- if constraints %}-c /requirements/upper-constraints.txt {% endif -%}
