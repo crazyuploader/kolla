@@ -45,7 +45,7 @@ RUN echo > /etc/apache2/ports.conf
             'mod_ssl',
         ] %}
         {% if distro_python_version.startswith('3') %}
-        {% set nova_api_packages = nova_api_packages + ['python3-mod_wsgi'] %}
+        {% set nova_api_packages = nova_api_packages + ['python36u-mod_wsgi'] %}
         {% else %}
         {% set nova_api_packages = nova_api_packages + ['mod_wsgi'] %}
         {% endif %}
