@@ -49,7 +49,7 @@ RUN mkdir -p /var/www/cgi-bin/cinder \
                 'mod_ssl',
         ] %}
         {% if distro_python_version.startswith('3') %}
-        {% set cinder_api_packages = cinder_api_packages + ['python3-mod_wsgi'] %}
+        {% set cinder_api_packages = cinder_api_packages + ['python36u-mod_wsgi'] %}
         {% else %}
         {% set cinder_api_packages = cinder_api_packages + ['mod_wsgi'] %}
         {% endif %}
