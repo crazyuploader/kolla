@@ -65,9 +65,9 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
             'mod_ssl',
         ] %}
         {% if distro_python_version.startswith('3') %}
+        {# python3-ldappool not available on CentOS7 #}
         {% set keystone_base_packages = keystone_base_packages + [
-            'python3-ldappool',
-            'python3-mod_wsgi'
+            'python36u-mod_wsgi'
         ] %}
         {% else %}
         {% set keystone_base_packages = keystone_base_packages + [

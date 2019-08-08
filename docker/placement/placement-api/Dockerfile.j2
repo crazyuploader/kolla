@@ -44,7 +44,7 @@ RUN truncate -s 0 /etc/apache2/ports.conf \
             'mod_ssl',
         ] %}
         {% if distro_python_version.startswith('3') %}
-        {% set placement_api_packages = placement_api_packages + ['python3-mod_wsgi'] %}
+        {% set placement_api_packages = placement_api_packages + ['python36u-mod_wsgi'] %}
         {% else %}
         {% set placement_api_packages = placement_api_packages + ['mod_wsgi'] %}
         {% endif %}
