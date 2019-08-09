@@ -5,28 +5,34 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{% set fluentd_user = 'fluentd' %}
+
 {% if base_package_type == 'rpm' %}
 
-    {{ macros.configure_user(name='fluentd', groups='mysql') }}
-# TODO:remove hostname package as it should be installed by the
-# fluentd dependencies.
-# hostname package is installed by default on CentOS/RHEL but not on
-# oraclelinux.
-
     {% set fluentd_packages = [
-        'fluentd',
         'gcc-c++',
-        'hostname',
         'make',
         'ruby-devel',
         'rubygem-fluent-plugin-elasticsearch',
         'rubygem-fluent-plugin-grok-parser',
         'rubygem-fluent-plugin-kubernetes_metadata_filter',
         'rubygem-fluent-plugin-rewrite-tag-filter',
-        'rubygem-fluent-plugin-secure-forward'
+        'rubygem-fluent-plugin-secure-forward',
     ] %}
 
+    {% if base_arch == 'x86_64' %}
+        {% set fluentd_user = 'td-agent' %}
+        {% set fluentd_packages = fluentd_packages + [
+            'td-agent'
+        ] %}
+    {% else %}
+        {% set fluentd_packages = fluentd_packages + [
+            'fluentd'
+        ] %}
+    {% endif %}
+
 {% elif base_package_type == 'deb' %}
+
     {% set fluentd_packages = [
         'g++',
         'make',
@@ -34,14 +40,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'ruby-dev',
     ] %}
     {% if base_arch == 'x86_64' %}
-        {{ macros.configure_user(name='td-agent', groups='mysql') }}
+        {% set fluentd_user = 'td-agent' %}
         {% set fluentd_packages = fluentd_packages + [
             'td-agent'
         ] %}
-    {% else %}
-        {{ macros.configure_user(name='fluentd', groups='mysql') }}
     {% endif %}
 
+    {{ macros.configure_user(name=fluentd_user, groups='mysql') }}
 {% endif %}
 
 {{ macros.install_packages(fluentd_packages | customizable("packages")) }}
@@ -55,20 +60,20 @@ RUN /usr/bin/gem install fluentd --no-rdoc --no-ri
 COPY rpm_fluentd_sudoers /etc/sudoers.d/kolla_fluentd_sudoers
 RUN chmod 440 /etc/sudoers.d/kolla_fluentd_sudoers \
     && mkdir -p /var/run/fluentd \
-    && chown -R fluentd: /etc/fluentd /var/run/fluentd
+    && chown -R {{ fluentd_user }}: /etc/fluentd /var/run/fluentd
 {% elif base_package_type == 'deb' %}
     {% if base_arch == 'x86_64' %}
 COPY fluentd_sudoers /etc/sudoers.d/kolla_fluentd_sudoers
 RUN chmod 440 /etc/sudoers.d/kolla_fluentd_sudoers \
     && sed -i -e "s/USER=td-agent/USER=root/" -e "s/GROUP=td-agent/GROUP=root/" /etc/init.d/td-agent \
     && rm -f /etc/td-agent/td-agent.conf \
-    && chown -R td-agent: /etc/td-agent
+    && chown -R {{ fluentd_user }}: /etc/td-agent
     {% else %}
 COPY rpm_fluentd_sudoers /etc/sudoers.d/kolla_fluentd_sudoers
 RUN chmod 440 /etc/sudoers.d/kolla_fluentd_sudoers \
     && mkdir -p /etc/fluentd \
     && mkdir -p /var/run/fluentd \
-    && chown -R fluentd: /etc/fluentd /var/run/fluentd
+    && chown -R {{ fluentd_user }}: /etc/fluentd /var/run/fluentd
     {% endif %}
 {% endif %}
 
@@ -108,8 +113,4 @@ RUN tar -xvf /tmp/fluentd-monasca.tar.gz -C /tmp \
 {% block fluentd_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 
-{% if base_package_type == 'rpm' or (base_package_type == 'deb' and base_arch != 'x86_64') %}
-USER fluentd
-{% elif base_package_type == 'deb' and base_arch == 'x86_64' %}
-USER td-agent
-{% endif %}
+USER {{ fluentd_user }}
