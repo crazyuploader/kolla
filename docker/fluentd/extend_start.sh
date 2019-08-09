@@ -17,6 +17,9 @@ fi
 if [ ! -d /var/log/kolla ]; then
     mkdir -p /var/log/kolla
 fi
+if [ ! -d /var/lib/${FLUENTD} ]; then
+   mkdir -p /var/lib/${FLUENTD}
+fi
 if [[ $(stat -c %U:%G /var/log/kolla) != "${USERGROUP}" ]]; then
     sudo chown ${USERGROUP} /var/log/kolla
 fi
