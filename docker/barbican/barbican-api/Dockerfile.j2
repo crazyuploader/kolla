@@ -46,6 +46,14 @@ RUN echo > /etc/apache2/ports.conf
 
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block barbican_api_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 COPY extend_start.sh /usr/local/bin/kolla_barbican_extend_start
 
 RUN chmod 755 /usr/local/bin/kolla_barbican_extend_start

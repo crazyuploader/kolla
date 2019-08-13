@@ -24,6 +24,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block nova_scheduler_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block nova_scheduler_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

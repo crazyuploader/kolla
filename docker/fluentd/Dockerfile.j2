@@ -105,6 +105,14 @@ RUN tar -xvf /tmp/fluentd-monasca.tar.gz -C /tmp \
 
 {% endblock %}
 
+{% if docker_healthchecks %}
+{% block fluentd_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block fluentd_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

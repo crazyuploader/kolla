@@ -39,6 +39,14 @@ RUN if [ "$(ls /plugins)" ]; then \
 
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block neutron_metadata_agent_ovn_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block neutron_metadata_agent_ovn_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

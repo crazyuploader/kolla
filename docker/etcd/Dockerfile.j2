@@ -21,6 +21,14 @@ RUN chmod 755 /usr/local/bin/kolla_extend_start \
     && chmod 750 /etc/sudoers.d \
     && chmod 440 /etc/sudoers.d/kolla_etcd_sudoers
 
+{% if docker_healthchecks %}
+{% block etcd_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block etcd_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

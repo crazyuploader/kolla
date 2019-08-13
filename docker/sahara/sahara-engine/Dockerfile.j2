@@ -27,6 +27,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.install_packages(sahara_engine_packages | customizable("packages")) }}
 
+{% if docker_healthchecks %}
+{% block sahara_engine_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block sahara_engine_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

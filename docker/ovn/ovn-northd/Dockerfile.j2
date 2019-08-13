@@ -18,5 +18,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% endif %}
 {{ macros.install_packages(ovn_northd_packages | customizable("packages")) }}
 
+{% if docker_healthchecks %}
+{% block ovn_northd_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block ovn_northd_footer %}{% endblock %}
 {% block footer %}{% endblock %}

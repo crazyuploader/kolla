@@ -21,6 +21,14 @@ RUN rm -rf /etc/apache2/sites-enabled/gnocchi-api.conf
     {% endif %}
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block gnocchi_api_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 COPY extend_start.sh /usr/local/bin/kolla_gnocchi_extend_start
 RUN chmod 755 /usr/local/bin/kolla_gnocchi_extend_start
 
