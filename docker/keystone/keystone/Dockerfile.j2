@@ -55,5 +55,13 @@ RUN if [ "$(ls /plugins)" ]; then \
 
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block keystone_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block keystone_footer %}{% endblock %}
 {% block footer %}{% endblock %}

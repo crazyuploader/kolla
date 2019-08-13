@@ -65,6 +65,14 @@ RUN truncate -s 0 /etc/apache2/ports.conf
     {% endif %}
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block placement_api_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 COPY extend_start.sh /usr/local/bin/kolla_placement_extend_start
 
 {% block placement_api_footer %}{% endblock %}

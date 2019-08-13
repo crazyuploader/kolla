@@ -14,6 +14,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.install_packages(sahara_api_packages | customizable("packages")) }}
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block sahara_api_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 COPY extend_start.sh /usr/local/bin/kolla_sahara_extend_start
 RUN chmod 755 /usr/local/bin/kolla_sahara_extend_start
 
