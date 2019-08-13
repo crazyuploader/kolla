@@ -16,6 +16,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block swift_container_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block swift_container_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

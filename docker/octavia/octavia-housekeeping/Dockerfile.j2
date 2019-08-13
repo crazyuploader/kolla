@@ -20,6 +20,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block octavia_housekeeping_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block octavia_housekeeping_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

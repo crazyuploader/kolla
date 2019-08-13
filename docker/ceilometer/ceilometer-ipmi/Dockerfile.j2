@@ -31,6 +31,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.install_packages(ceilometer_ipmi_packages | customizable("packages")) }}
 
+{% if docker_healthchecks %}
+{% block ceilometer_ipmi_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block ceilometer_ipmi_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

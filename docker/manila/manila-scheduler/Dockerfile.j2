@@ -17,6 +17,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% endif%}
 {% endif%}
 
+{% if docker_healthchecks %}
+{% block manila_scheduler_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block manila_scheduler_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

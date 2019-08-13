@@ -23,6 +23,14 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block tacker_server_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 COPY extend_start.sh /usr/local/bin/kolla_tacker_extend_start
 RUN chmod 755 /usr/local/bin/kolla_tacker_extend_start
 

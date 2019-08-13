@@ -31,6 +31,14 @@ RUN rm /etc/nova/nova-compute.conf
 
 {{ macros.install_packages(nova_compute_ironic_packages | customizable("packages")) }}
 
+{% if docker_healthchecks %}
+{% block nova_compute_ironic_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% endif %}
 
 {% block nova_compute_ironic_footer %}{% endblock %}

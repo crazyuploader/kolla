@@ -73,6 +73,14 @@ RUN mkdir -p /var/www/cgi-bin/cinder \
 
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block cinder_api_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 COPY extend_start.sh /usr/local/bin/kolla_cinder_extend_start
 RUN chmod 755 /usr/local/bin/kolla_cinder_extend_start \
     && chown -R cinder: /var/www/cgi-bin/cinder \

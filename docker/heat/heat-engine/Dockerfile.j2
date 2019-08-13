@@ -26,6 +26,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% endif %}
 {{ macros.install_packages(heat_engine_packages | customizable("packages")) }}
 
+{% if docker_healthchecks %}
+{% block heat_engine_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% endif %}
 {% block heat_engine_footer %}{% endblock %}
 {% block footer %}{% endblock %}
