@@ -465,6 +465,18 @@ ENTRYPOINT ["dumb-init", "--single-child", "--"]
 
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block healthcheck_installation %}
+
+COPY healthcheck_curl /usr/local/bin/healthcheck_curl
+COPY healthcheck_filemod /usr/local/bin/healthcheck_filemod
+COPY healthcheck_listen /usr/local/bin/healthcheck_listen
+COPY healthcheck_port /usr/local/bin/healthcheck_port
+COPY healthcheck_socket /usr/local/bin/healthcheck_socket
+
+{% endblock %}
+{% endif %}
+
 RUN touch /usr/local/bin/kolla_extend_start \
     && chmod 755 /usr/local/bin/kolla_start /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_set_configs /usr/local/bin/kolla_copy_cacerts \
     && chmod 440 /etc/sudoers \
