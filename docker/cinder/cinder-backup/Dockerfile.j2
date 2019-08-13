@@ -32,6 +32,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.install_packages(cinder_backup_packages | customizable("packages")) }}
 
+{% if docker_healthchecks %}
+{% block cinder_backup_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block cinder_backup_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

@@ -19,6 +19,14 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block octavia_health_manager_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block octavia_health_manager_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 
