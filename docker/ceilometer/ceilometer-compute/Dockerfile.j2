@@ -38,6 +38,14 @@ RUN {{ macros.install_pip(ceilometer_compute_pip_packages | customizable("pip_pa
 
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block ceilometer_compute_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block ceilometer_compute_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

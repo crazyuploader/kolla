@@ -102,6 +102,14 @@ RUN chmod 755 /usr/local/bin/kolla_extend_start \
     && chown -R collectd /etc/collectd* \
     && chown -R collectd /var/run/
 
+{% if docker_healthchecks %}
+{% block collectd_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block collectd_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 
