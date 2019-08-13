@@ -248,6 +248,8 @@ _CLI_OPTS = [
                       ' it by "pip install docker-squash"')),
     cfg.StrOpt('openstack-release', default=OPENSTACK_RELEASE,
                help='OpenStack release for building kolla-toolbox'),
+    cfg.BoolOpt('docker-healthchecks', default=True,
+                help='Add Kolla docker healthcheck scripts in the image')
 ]
 
 _BASE_OPTS = [
