@@ -15,6 +15,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.install_packages(mistral_event_engine_packages | customizable("packages")) }}
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block mistral_event_engine_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block mistral_event_engine_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

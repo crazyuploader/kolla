@@ -115,6 +115,14 @@ RUN curl -sSL $monasca_output_plugin_url -o /tmp/fluentd-monasca.tar.gz \
 
 {% endblock %}
 
+{% if docker_healthchecks %}
+{% block fluentd_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block fluentd_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

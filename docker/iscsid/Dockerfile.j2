@@ -32,6 +32,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.install_packages(iscsid_packages | customizable("packages"))  }}
 
+{% if docker_healthchecks %}
+{% block iscsid_healthcheck %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start \
     && rm /etc/iscsi/initiatorname.iscsi
