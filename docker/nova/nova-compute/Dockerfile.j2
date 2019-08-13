@@ -142,6 +142,14 @@ RUN {{ macros.install_pip(nova_compute_pip_packages | customizable("pip_packages
 
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block healthcheck_nova_compute %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 COPY extend_start.sh /usr/local/bin/kolla_nova_extend_start
 RUN chmod 755 /usr/local/bin/kolla_nova_extend_start \
     && rm -f /etc/machine-id

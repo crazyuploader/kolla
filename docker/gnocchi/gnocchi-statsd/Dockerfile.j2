@@ -10,6 +10,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.install_packages(gnocchi_statsd_packages | customizable("packages")) }}
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block healthcheck_gnocchi_statsd %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block gnocchi_statsd_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

@@ -65,6 +65,14 @@ CMD ["kolla_start"]
 {% endblock %}
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block healthcheck_mariadb %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block mariadb_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

@@ -16,6 +16,14 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 {% endif %}
 
+{% if docker_healthchecks %}
+{% block healthcheck_mistral_event_engine %}
+
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+
+{% endblock %}
+{% endif %}
+
 {% block mistral_event_engine_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 
