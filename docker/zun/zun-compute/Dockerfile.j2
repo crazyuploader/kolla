@@ -10,6 +10,12 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 {% endif %}
 
+{% set zun_compute_packages = [
+    'pciutils',
+] %}
+
+{{ macros.install_packages(zun_compute_packages | customizable("packages")) }}
+
 COPY zun_sudoers /etc/sudoers.d/kolla_zun_sudoers
 COPY extend_start.sh /usr/local/bin/kolla_zun_extend_start
 
