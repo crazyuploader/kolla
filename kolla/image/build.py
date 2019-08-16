@@ -130,9 +130,12 @@ UNBUILDABLE_IMAGES = {
     'debian': {
         "cyborg-base",
         "mongodb",
+        "opendaylight",      # no binary package
         "ovsdpdk",
         "qdrouterd",
         "sensu-base",
+        "telegraf",          # no binary package
+        "xtrabackup",        # no binary package
     },
     'ubuntu': {
         "cyborg-base",
