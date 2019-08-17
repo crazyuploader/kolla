@@ -79,7 +79,9 @@ RUN chmod 755 /usr/local/bin/kolla_extend_start
 {% block fluentd_plugins_install %}
 
 {% if base_package_type == 'deb' %}
+    # 'activesupport' 6.0.0 requires Ruby >= 2.5.0 while 'td-agent' embeds older version
     {% set fluentd_plugins = [
+        'activesupport:5.2.3',
         'fluent-plugin-elasticsearch',
         'fluent-plugin-grep',
         'fluent-plugin-grok-parser:2.1.4',
