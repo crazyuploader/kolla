@@ -7,12 +7,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='bifrost') }}
 
-{% if install_type == 'binary' %}
-
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' && /bin/false
-
-{% elif install_type == 'source' %}
-
 ENV VENV /var/lib/kolla/venv
 
 {% set bifrost_base_pip_packages = [
@@ -53,7 +47,6 @@ RUN echo " " && \
     yum clean all && rm -rf /var/yum/cache'
 {% endif %}
 {% endblock %}
-{% endif %}
 
 COPY bifrost_sudoers /etc/sudoers.d/kolla_bifrost_sudoers
 

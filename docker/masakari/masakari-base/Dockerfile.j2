@@ -7,37 +7,30 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='masakari') }}
 
-{% if install_type == 'binary' %}
+{% if base_package_type == 'rpm' %}
 
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
-    && /bin/false
-
-{% elif install_type == 'source' %}
-
-    {% if base_package_type == 'rpm' %}
-
-        {% set masakari_base_packages = [
-            'httpd',
-            'mod_ssl',
-        ] %}
-        {% if distro_python_version.startswith('3') %}
-        {% set masakari_base_packages = masakari_base_packages + [
-            'python3-ldappool',
-            'python3-mod_wsgi'
-        ] %}
-        {% else %}
-        {% set masakari_base_packages = masakari_base_packages + [
-            'mod_wsgi',
-            'python2-ldappool'
-        ] %}
-        {% endif %}
+    {% set masakari_base_packages = [
+        'httpd',
+        'mod_ssl',
+    ] %}
+    {% if distro_python_version.startswith('3') %}
+    {% set masakari_base_packages = masakari_base_packages + [
+        'python3-ldappool',
+        'python3-mod_wsgi'
+    ] %}
+    {% else %}
+    {% set masakari_base_packages = masakari_base_packages + [
+        'mod_wsgi',
+        'python2-ldappool'
+    ] %}
+    {% endif %}
 
 {{ macros.install_packages(masakari_base_packages | customizable("packages")) }}
 RUN mkdir -p /var/www/cgi-bin/masakari \
     && sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
 
-    {% elif base_package_type == 'deb' %}
+{% elif base_package_type == 'deb' %}
 
         {% set masakari_base_packages = [
             'apache2',
@@ -48,7 +41,7 @@ RUN mkdir -p /var/www/cgi-bin/masakari \
 {{ macros.install_packages(masakari_base_packages | customizable("packages")) }}
 RUN mkdir -p /var/www/cgi-bin/masakari \
     && echo > /etc/apache2/ports.conf
-    {% endif %}
+{% endif %}
 
 ADD masakari-base-archive /masakari-base-source
 
@@ -60,8 +53,6 @@ RUN ln -s masakari-base-source/* masakari \
     && {{ macros.install_pip(masakari_base_pip_packages | customizable("pip_packages")) }} \
     && mkdir -p /etc/masakari /var/www/cgi-bin/masakari \
     && chown -R masakari: /etc/masakari /var/www/cgi-bin/masakari
-
-{% endif %}
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 

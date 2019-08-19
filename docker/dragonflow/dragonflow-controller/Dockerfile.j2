@@ -3,13 +3,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block dragonflow_controller_header %}{% endblock %}
 
-{% if install_type == 'binary' %}
-
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
-    && /bin/false
-
-{% endif %}
-
 {% block dragonflow_controller_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

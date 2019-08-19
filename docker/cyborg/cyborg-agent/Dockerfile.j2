@@ -4,18 +4,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% block cyborg_agent_header %}{% endblock %}
 {% import "macros.j2" as macros with context %}
 
-{% if install_type == 'binary' %}
-
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}'  \
-    && /bin/false
-
-{% elif install_type == 'source' %}
-
 {% set cyborg_agent_pip_packages = [
     'cursive'
 ] %}
-
-{% endif %}
 
 RUN {{ macros.install_pip(cyborg_agent_pip_packages | customizable("pip_packages")) }} 
 
@@ -34,13 +25,12 @@ RUN curl -sSL -o /tmp/opae-libs.rpm ${opae_libs_rpm_url} \
     && yum -y install /tmp/opae-libs.rpm /tmp/opae-devel.rpm \
     && rm -f /tmp/opae-libs.rpm /tmp/opae-devel.rpm
 
-# NOTE(Bai Yongjun) Required packages are only supported Ubuntu16.04
-# Please check the details:https://github.com/OPAE/opae-sdk/releases/tag/1.1.0-2
 {% elif base_package_type == 'deb' %}
 
-RUN echo 'No supported packages' \
-    && /bin/false
+# NOTE(Bai Yongjun) Required packages are only supported Ubuntu16.04
+# Please check the details:https://github.com/OPAE/opae-sdk/releases/tag/1.1.0-2
 
 {% endif %}
+
 {% block cyborg_agent_footer %}{% endblock %}
 {% block footer %}{% endblock %}

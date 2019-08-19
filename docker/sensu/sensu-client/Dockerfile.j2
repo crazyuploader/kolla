@@ -48,9 +48,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'docker.io'
         ] %}
     {% endif %}
-{% else %}
-RUN echo '{{ image_name }} not yet available for {{ base_distro }}' \
-    && /bin/false
 {% endif %}
 
 {{ macros.install_packages(sensu_client_packages | customizable("packages")) }}

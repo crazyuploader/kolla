@@ -7,13 +7,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='dragonflow') }}
 
-{% if install_type == 'binary' %}
-
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
-    && /bin/false
-
-{% elif install_type == 'source' %}
-
 {% if base_package_type == 'rpm' %}
     {% set dragonflow_base_packages = [
        'zeromq-devel'
@@ -38,8 +31,6 @@ RUN ln -s dragonflow-base-source/* dragonflow \
     && mkdir -p /etc/dragonflow \
     && cp -r /dragonflow/etc/* /etc/dragonflow/ \
     && chown -R dragonflow: /etc/dragonflow
-
-{% endif %}
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 

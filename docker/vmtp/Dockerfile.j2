@@ -7,13 +7,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='vmtp') }}
 
-{% if install_type == 'binary' %}
-
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
-    && /bin/false
-
-{% elif install_type == 'source' %}
-
 {% set vmtp_pip_packages = [
     '/vmtp'
 ] %}
@@ -23,8 +16,6 @@ RUN ln -s vmtp-source/* vmtp \
     && {{ macros.install_pip(vmtp_pip_packages | customizable("pip_packages")) }} \
     && mkdir -p /etc/vmtp \
     && chown -R vmtp: /etc/vmtp
-
-{% endif %}
 
 COPY vmtp_sudoers /etc/sudoers.d/kolla_vmtp_sudoers
 RUN chmod 750 /etc/sudoers.d \

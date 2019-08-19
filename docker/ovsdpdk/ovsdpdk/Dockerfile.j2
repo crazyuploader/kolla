@@ -11,9 +11,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 #TODO(sean-k-mooney) create repo via open suse build system to package
 # for centos/oraclelinux/rhel distros.
 
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
-    && /bin/false
-
 {% elif base_package_type == 'deb' %}
 
 {% set ovs_dpdk_packages = [
