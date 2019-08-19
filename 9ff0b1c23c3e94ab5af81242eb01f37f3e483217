@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7faddb67_2ff814c2",
+        "filename": "docker/fluentd/Dockerfile.j2",
+        "patchSetId": 24
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2019-08-19T08:28:47Z",
+      "side": 1,
+      "message": "This is another plugin that I think should be removed - perhaps this one could wait until a later change. Currently we use it for parsing Apache logs, but there is a built in Apache parser, or a built in regexp parser that could be used rather than relying on this external Ruby Gem [1].\n\n[1] https://docs.fluentd.org/parser/regexp",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 46
+      },
+      "revId": "9ff0b1c23c3e94ab5af81242eb01f37f3e483217",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7faddb67_cfedc025",
+        "filename": "docker/fluentd/Dockerfile.j2",
+        "patchSetId": 24
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2019-08-19T08:28:47Z",
+      "side": 1,
+      "message": "Is this a relic from Kolla Kubernetes? It is an external plugin and it would be nice to remove it. If anyone is actually using it they can add it back via an image customisation.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 63
+      },
+      "revId": "9ff0b1c23c3e94ab5af81242eb01f37f3e483217",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7faddb67_0fb8b80e",
+        "filename": "docker/fluentd/Dockerfile.j2",
+        "patchSetId": 24
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2019-08-19T08:28:47Z",
+      "side": 1,
+      "message": "This is another external dependency that can go, it looks like it is built in from 0.14.12 [1].\n\n[1] https://github.com/tagomoris/fluent-plugin-secure-forward",
+      "range": {
+        "startLine": 30,
+        "startChar": 13,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "9ff0b1c23c3e94ab5af81242eb01f37f3e483217",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
