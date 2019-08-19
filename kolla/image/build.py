@@ -173,6 +173,10 @@ UNBUILDABLE_IMAGES = {
         "bifrost-base",
     },
 
+    'rhel+binary': {
+        'magnum-base',
+    },
+
     'ubuntu+binary': {
         "cloudkitty-base",
         "congress-base",

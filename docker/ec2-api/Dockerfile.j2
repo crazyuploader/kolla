@@ -14,11 +14,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'openstack-ec2-api'
         ] %}
 
-    {% elif base_package_type == 'deb' %}
-
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
-    && /bin/false
-
     {% endif %}
 
 {{ macros.install_packages(ec2_api_packages | customizable("packages")) }}

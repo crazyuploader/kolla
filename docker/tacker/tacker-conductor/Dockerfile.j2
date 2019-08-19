@@ -11,12 +11,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set tacker_conductor_packages = [
             'openstack-tacker'
         ] %}
-
-    {% elif base_package_type == 'deb' %}
-
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
-    && /bin/false
-
     {% endif %}
 
 {{ macros.install_packages(tacker_conductor_packages | customizable("packages")) }}

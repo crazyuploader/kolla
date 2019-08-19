@@ -5,40 +5,30 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
-{% if install_type == 'binary' %}
-    {% if base_package_type == 'rpm' %}
-        {% set tripleoclient_packages = [
-                'e2fsprogs',
-                'git',
-                'openssh-clients',
-                'openstack-tripleo-validations',
-                'puppet-tripleo',
-                'xfsprogs'
-        ] %}
+{% if base_package_type == 'rpm' %}
+    {% set tripleoclient_packages = [
+            'e2fsprogs',
+            'git',
+            'openssh-clients',
+            'openstack-tripleo-validations',
+            'puppet-tripleo',
+            'xfsprogs'
+    ] %}
 
-        {% if distro_python_version.startswith('3') %}
-        {% set tripleoclient_packages = tripleoclient_packages + [
-                'python3-openstackclient',
-                'python3-tripleoclient'
-        ] %}
-        {% else %}
-        {% set tripleoclient_packages = tripleoclient_packages + [
-                'python-ipaddr',
-                'python-openstackclient',
-                'python-tripleoclient'
-        ] %}
-        {% endif %}
-
-{{ macros.install_packages(tripleoclient_packages | customizable("packages")) }}
-
+    {% if distro_python_version.startswith('3') %}
+    {% set tripleoclient_packages = tripleoclient_packages + [
+            'python3-openstackclient',
+            'python3-tripleoclient'
+    ] %}
     {% else %}
-RUN echo 'tripleoclient not yet available for {{ base_distro }}' && /bin/false
+    {% set tripleoclient_packages = tripleoclient_packages + [
+            'python-ipaddr',
+            'python-openstackclient',
+            'python-tripleoclient'
+    ] %}
     {% endif %}
 
-{% elif install_type == 'source' %}
-
-
-RUN echo 'tripleoclient not yet available for {{ base_distro }} source installs' && /bin/false
+{{ macros.install_packages(tripleoclient_packages | customizable("packages")) }}
 
 {% endif %}
 

@@ -7,37 +7,30 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='qinling') }}
 
-{% if install_type == 'binary' %}
+{% if base_package_type == 'rpm' %}
 
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
-    && /bin/false
-
-{% elif install_type == 'source' %}
-
-    {% if base_package_type == 'rpm' %}
-
-        {% set qinling_base_packages = [
-            'httpd',
-            'mod_ssl',
-        ] %}
-        {% if distro_python_version.startswith('3') %}
-        {% set qinling_base_packages = qinling_base_packages + [
-            'python3-ldappool',
-            'python3-mod_wsgi'
-        ] %}
-        {% else %}
-        {% set qinling_base_packages = qinling_base_packages + [
-            'mod_wsgi',
-            'python2-ldappool'
-        ] %}
-        {% endif %}
+    {% set qinling_base_packages = [
+        'httpd',
+        'mod_ssl',
+    ] %}
+    {% if distro_python_version.startswith('3') %}
+    {% set qinling_base_packages = qinling_base_packages + [
+        'python3-ldappool',
+        'python3-mod_wsgi'
+    ] %}
+    {% else %}
+    {% set qinling_base_packages = qinling_base_packages + [
+        'mod_wsgi',
+        'python2-ldappool'
+    ] %}
+    {% endif %}
 
 {{ macros.install_packages(qinling_base_packages | customizable("packages")) }}
 RUN mkdir -p /var/www/cgi-bin/qinling \
     && sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
 
-    {% elif base_package_type == 'deb' %}
+{% elif base_package_type == 'deb' %}
 
         {% set qinling_base_packages = [
             'apache2',
@@ -48,7 +41,7 @@ RUN mkdir -p /var/www/cgi-bin/qinling \
 {{ macros.install_packages(qinling_base_packages | customizable("packages")) }}
 RUN mkdir -p /var/www/cgi-bin/qinling \
     && echo > /etc/apache2/ports.conf
-    {% endif %}
+{% endif %}
 
 ADD qinling-base-archive /qinling-base-source
 
@@ -62,8 +55,6 @@ RUN ln -s qinling-base-source/* qinling \
     && cp -r /qinling/etc/policy.json.sample /etc/qinling/policy.json \
     && cp /qinling/qinling/api/wsgi.py /var/www/cgi-bin/qinling \
     && chown -R qinling: /etc/qinling /var/www/cgi-bin/qinling
-
-{% endif %}
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 

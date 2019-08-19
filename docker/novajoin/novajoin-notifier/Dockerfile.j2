@@ -5,12 +5,5 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
-{% if install_type == 'binary' %}
-    {% if base_package_type != 'rpm' %}
-RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
-    && /bin/false
-    {% endif %}
-{% endif %}
-
 {% block novajoin_notifier_footer %}{% endblock %}
 {% block footer %}{% endblock %}
