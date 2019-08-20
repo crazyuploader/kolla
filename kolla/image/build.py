@@ -81,6 +81,7 @@ STATUS_ERRORS = (STATUS_CONNECTION_ERROR, STATUS_PUSH_ERROR,
 # '<distro>+<installation_type>+<arch>' where each component is optional
 # and can be omitted along with the + separator which means that component
 # is irrelevant. Otherwise all must match for skip to happen.
+# UNBUILDABLE_IMAGES_START
 UNBUILDABLE_IMAGES = {
     'aarch64': {
         "cyborg-base",       # no binary package
@@ -194,6 +195,7 @@ UNBUILDABLE_IMAGES = {
         "zaqar",
     },
 }
+# UNBUILDABLE_IMAGES_END
 
 
 class ArchivingError(Exception):
