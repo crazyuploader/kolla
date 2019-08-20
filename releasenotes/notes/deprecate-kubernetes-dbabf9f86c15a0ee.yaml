@@ -1,0 +1,20 @@
+---
+upgrade:
+  - |
+    Fluentd image no longer includes kubernetes_metadata_filter plugin.
+    It is not used by our downstreams (kolla-ansible, TripleO, OpenStack-Helm).
+    It can be installed by customizing fluentd_packages.
+deprecations:
+  - |
+    Kubernetes-related images are deprecated and will be removed during
+    the U cycle. They are not used by our downstreams (kolla-ansible, TripleO,
+    OpenStack-Helm).
+    They were used in the kolla-kubernetes project which has been retired
+    in the Rocky cycle.
+    The deprecated images include: helm-repository, kube-*,
+    kubernetes-entrypoint and kubetoolbox.
+    The install_kubectl macro is deprecated as well and, along with it,
+    the magnum-conductor image's kubectl command because it is of limited
+    usefulness being pinned to an old version. Magnum end-users use
+    an externally-provided kubectl anyway.
+    Please note this deprecation does not affect Magnum nor Qinling support.
