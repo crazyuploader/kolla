@@ -4,21 +4,15 @@
 # operations, we should review this script and remove any duplicate
 # operations. This is probably anything that isn't to do with the API.
 
-# Bootstrap and exit if KOLLA_BOOTSTRAP variable is set. This catches all cases
-# of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     nova-manage api_db sync
     nova-manage db sync
-    nova-manage db online_data_migrations
     exit 0
 fi
 
-if [[ "${!KOLLA_UPGRADE[@]}" ]]; then
-    nova-manage api_db sync
-    nova-manage db sync
-    exit 0
-fi
-
+# NOTE(dszumski): This transforms the database to the post upgrade format.
+# It should be invoked after everything else has been upgraded [1].
+# [1] https://docs.openstack.org/nova/latest/user/upgrade.html
 if [[ "${!KOLLA_OSM[@]}" ]]; then
     nova-manage db online_data_migrations
     exit 0
