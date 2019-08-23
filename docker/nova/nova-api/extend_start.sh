@@ -4,15 +4,13 @@
 # operations, we should review this script and remove any duplicate
 # operations. This is probably anything that isn't to do with the API.
 
-# Bootstrap and exit if KOLLA_BOOTSTRAP variable is set. This catches all cases
-# of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     nova-manage api_db sync
     nova-manage db sync
-    nova-manage db online_data_migrations
     exit 0
 fi
 
+# TODO(dszumski): Remove when https://review.opendev.org/#/c/678190/ is merged.
 if [[ "${!KOLLA_UPGRADE[@]}" ]]; then
     nova-manage api_db sync
     nova-manage db sync
