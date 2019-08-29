@@ -33,7 +33,7 @@ DISTRO_RELEASE = {
     'rhel': '7',
     'oraclelinux': '7',
     'debian': 'buster',
-    'ubuntu': '18.04',
+    'ubuntu': '19.04',
 }
 OPENSTACK_RELEASE = 'master'
 
