@@ -1,0 +1,16 @@
+---
+prelude: >
+    Use upstream MariaDB repo for Ubuntu - all architectures.
+issues:
+  - |
+    Neutron recently introduced a db migration that breaks on MariaDB 10.1,
+    but works on MariaDB 10.3 - https://review.opendev.org/#/c/677221/.
+    Most Devstack gates rely on PostGreSQL or MySQL 5.7 - which is not really
+    compatible with MariaDB 10.1.
+    On the other hand - CentOS RDO packages include MariaDB 10.3 -
+    this change will keep CentOS and Ubuntu Kolla images MariaDB version
+    in sync.
+upgrade:
+  - |
+    During a release upgrade - a database upgrade from older MariaDB releases
+    will be performed by kolla-ansible.
