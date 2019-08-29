@@ -585,9 +585,9 @@ SOURCES = {
         'location': ('$tarballs_base/murano/'
                      'murano-master.tar.gz')},
     'neutron-base': {
-        'type': 'url',
-        'location': ('$tarballs_base/neutron/'
-                     'neutron-master.tar.gz')},
+        'type': 'git',
+        'location': 'https://opendev.org/openstack/neutron',
+        'reference': '4f6b8bb3e55dfa564e87d90e4c1257d0153ef141'},
     'neutron-base-plugin-neutron-fwaas': {
         'type': 'url',
         'location': ('$tarballs_base/neutron-fwaas/'
