@@ -584,10 +584,13 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/murano/'
                      'murano-master.tar.gz')},
+    # FIXME(mgoddard): Pinning neutron to a specific commit as a workaround for
+    # https://bugs.launchpad.net/kolla/+bug/1841907.
+    # TODO(mgoddard): Revert to master once this bug has been addressed.
     'neutron-base': {
-        'type': 'url',
-        'location': ('$tarballs_base/neutron/'
-                     'neutron-master.tar.gz')},
+        'type': 'git',
+        'location': 'https://opendev.org/openstack/neutron',
+        'reference': '4f6b8bb3e55dfa564e87d90e4c1257d0153ef141'},
     'neutron-base-plugin-neutron-fwaas': {
         'type': 'url',
         'location': ('$tarballs_base/neutron-fwaas/'
