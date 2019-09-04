@@ -50,6 +50,8 @@ RUN /usr/sbin/update-rc.d -f ondemand remove; \
 
 {% set bifrost_deploy_packages = [
     'e2fsprogs'
+    'iptables',
+    'systemd-sysv',
 ] %}
 
 {{ macros.install_packages(bifrost_deploy_packages | customizable("packages")) }}
