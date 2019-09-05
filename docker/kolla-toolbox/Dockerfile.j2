@@ -4,7 +4,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% block kolla_toolbox_header %}{% endblock %}
 
 {% set virtualenv_path='/opt/ansible' %}
+{% if base_distro == 'debian' %}
+{% set os_client_config= virtualenv_path + '/lib/python2.7/site-packages/os_client_config/defaults.json' %}
+{% else %}
 {% set os_client_config= virtualenv_path + '/lib/python' + distro_python_version + '/site-packages/os_client_config/defaults.json' %}
+{% endif %}
 
 {% import "macros.j2" as macros with context %}
 
@@ -41,13 +45,28 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'libssl-dev',
         'libxslt1-dev',
         'mariadb-client',
-        'python3-dev'
      ] %}
+
+    {% if base_distro == 'debian' %}
+        {% set kolla_toolbox_packages = kolla_toolbox_packages + [
+            'python-dev'
+        ] %}
+    {% else %}
+        {% set kolla_toolbox_packages = kolla_toolbox_packages + [
+            'python3-dev'
+        ] %}
+    {% endif %}
 {% endif %}
 {{ macros.install_packages(kolla_toolbox_packages | customizable("packages")) }}
 
 {% block kolla_toolbox_source_install_python_pip %}
+{% if base_distro == 'debian' %}
+RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
+    && python get-pip.py \
+    && rm get-pip.py
+{% else %}
 {{ macros.get_pip() }}
+{% endif %}
 {% endblock %}
 
 {% set kolla_toolbox_pip_virtualenv_packages = [
@@ -59,6 +78,21 @@ RUN {{ macros.install_pip(kolla_toolbox_pip_virtualenv_packages|customizable("pi
 
 ENV PATH {{ virtualenv_path }}/bin:$PATH
 
+{% if base_distro == 'debian' %}
+{% set kolla_toolbox_pip_packages = [
+        'ansible==2.2.0.0',
+        '"cmd2<0.9.0"',
+        'influxdb',
+        'mysqlclient',
+        'os-client-config==1.29.0',
+        'pbr==4.0.0',
+        'pymongo',
+        'python-openstackclient==3.14.0',
+        'pytz',
+        'pyudev',
+        'shade==1.27.1'
+    ] %}
+{% else %}
 {% set kolla_toolbox_pip_packages = [
         'ansible==2.8.*',
         'cmd2',
@@ -72,6 +106,7 @@ ENV PATH {{ virtualenv_path }}/bin:$PATH
         'pyudev',
         'shade'
     ] %}
+{% endif %}
 
 RUN mkdir -p /requirements \
     && curl -sSL -o /requirements/upper-constraints.txt https://opendev.org/openstack/requirements/raw/branch/{{openstack_release}}/upper-constraints.txt \
