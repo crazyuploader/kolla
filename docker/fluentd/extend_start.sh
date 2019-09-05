@@ -26,3 +26,10 @@ fi
 if [[ $(stat -c %U:%G /var/lib/${FLUENTD}) != "${USERGROUP}" ]]; then
     sudo chown ${USERGROUP} /var/lib/${FLUENTD}
 fi
+if [ ! -d /var/run/fluentd ]; then
+    sudo mkdir -p /var/run/fluentd
+fi
+if [[ $(stat -c %U:%G /var/run/fluentd) != "${USERGROUP}" ]]; then
+    sudo chown ${USERGROUP} /var/run/fluentd
+fi
+
