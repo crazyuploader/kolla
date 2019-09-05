@@ -11,8 +11,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'openstack-octavia-housekeeping'
         ] %}
     {% elif base_package_type == 'deb' %}
+        {% if base_distro == 'debian' %}
+        {% set octavia_housekeeping_packages = [
+            'octavia-housekeeping'
+        ] %}
+        {% else %}
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
             && /bin/false
+        {% endif %}
     {% endif %}
 
 {{ macros.install_packages(octavia_housekeeping_packages | customizable("packages")) }}
