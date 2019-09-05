@@ -27,7 +27,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     ] %}
     {% if base_distro == 'debian' %}
         {% set mariadb_packages = mariadb_packages + [
-            'mariadb-server'
+            'mariadb-server',
+            'mariadb-backup'
         ] %}
     {% else %}
         {% set mariadb_packages = mariadb_packages + [
