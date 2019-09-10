@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "5faad753_41ccba60",
+        "filename": "docker/horizon/Dockerfile.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2019-09-10T08:30:56Z",
+      "side": 1,
+      "message": "Mark, ubuntu guys still using old ( and from my perspective of view ) layout ... so, yes in Ubuntu there are policy files ( and all python code is under /usr/share ...as symlink to /usr/lib ..)\n\nroot@ubuntu-eoan:/home/ubuntu# ls -la /usr/share/openstack-dashboard/openstack_dashboard/conf/\ntotal 68\ndrwxr-xr-x  3 root root  4096 Sep 10 08:12 .\ndrwxr-xr-x 20 root root  4096 Sep 10 08:15 ..\n-rw-r--r--  1 root root  8560 Aug  5 08:41 cinder_policy.json\n-rw-r--r--  1 root root  1388 Aug  5 08:41 glance_policy.json\n-rw-r--r--  1 root root 10144 Aug  5 08:41 keystone_policy.json\n-rw-r--r--  1 root root 12580 Aug  5 08:41 neutron_policy.json\ndrwxr-xr-x  2 root root  4096 Sep 10 08:12 nova_policy.d\n-rw-r--r--  1 root root 10202 Aug  5 08:41 nova_policy.json\n\nIn ubuntu openstack_dashboard is symlink to /usr/lib/python3/dist-packages/openstack_dashboard\n\nroot@ubuntu-eoan:/home/ubuntu# ls -la /usr/share/openstack-dashboard/\ntotal 36\ndrwxr-xr-x   4 root root  4096 Sep 10 08:15 .\ndrwxr-xr-x 126 root root  4096 Sep 10 08:12 ..\ndrwxr-xr-x   3 root root  4096 Sep 10 08:12 bin\n-rwxr-xr-x   1 root root   881 Sep  5 20:26 manage.py\nlrwxrwxrwx   1 root root    37 Sep 10 08:15 openstack_dashboard -\u003e /etc/alternatives/openstack_dashboard\n-rw-r--r--   1 root root 15549 Sep  5 20:26 settings.py\ndrwxr-xr-x  10 root root  4096 Sep 10 08:15 static\n\nroot@ubuntu-eoan:/home/ubuntu# ls -la /etc/alternatives/openstack_dashboard\nlrwxrwxrwx 1 root root 50 Sep 10 08:15 /etc/alternatives/openstack_dashboard -\u003e /usr/lib/python3/dist-packages/openstack_dashboard\n\nIn debian I reworked packages to have only static files and wsgi.py inside /usr/share... all python code is in usr/lib/...\n\nReason, why i\u0027ve done this in Debian was that from version to version we were adding the same patch which was adding sys.path.append(\"/usr/share/openstack-dashboard/\") to openstack_dashboard/wsgi/django.wsgi .... In debian this patch is not using anymore ... From my perspective of view it was a dirty hack\n\nIn debian it is now very clear.",
+      "parentUuid": "5faad753_eb0ef3e3",
+      "revId": "72e8dbc3ac9292ccd983f35e79c5af7957205053",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5faad753_4b5f1041",
         "filename": "docker/horizon/extend_start.sh",
         "patchSetId": 6
@@ -82,6 +100,24 @@
       "writtenOn": "2019-09-09T15:40:36Z",
       "side": 1,
       "message": "Does this really not exist for ubuntu?",
+      "revId": "72e8dbc3ac9292ccd983f35e79c5af7957205053",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5faad753_21565e5e",
+        "filename": "docker/octavia/octavia-api/Dockerfile.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2019-09-10T08:30:56Z",
+      "side": 1,
+      "message": "This of course exist in ubuntu, actually the first version of octavia-api was released by me in debian and ubuntu also.\n\nhttp://changelogs.ubuntu.com/changelogs/pool/universe/o/octavia/octavia_5.0.0~b2~git2019073019.f80f25e8-0ubuntu1/changelog",
+      "parentUuid": "5faad753_0bb7cfd7",
       "revId": "72e8dbc3ac9292ccd983f35e79c5af7957205053",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
