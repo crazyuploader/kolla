@@ -14,13 +14,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import traceback
-
-import shade
-
 from ansible.module_utils.basic import AnsibleModule
-from ansible.module_utils.openstack import openstack_full_argument_spec
+from ansible.module_utils.openstack import openstack_full_argument_spec, openstack_module_kwargs, openstack_cloud_from_module
 
+import traceback
 
 def main():
     argument_spec = openstack_full_argument_spec(
@@ -29,8 +26,15 @@ def main():
         role=dict(required=True, type='str'),
         user=dict(required=True, type='str')
     )
-    module = AnsibleModule(argument_spec)
 
+    module_kwargs = openstack_module_kwargs()
+    module = AnsibleModule(
+        argument_spec,
+        supports_check_mode=True,
+        **module_kwargs
+    )
+
+    sdk, cloud = openstack_cloud_from_module(module)
     try:
         password = module.params.pop('password')
         project_name = module.params.pop('project')
@@ -41,8 +45,6 @@ def main():
         project = None
         role = None
         user = None
-
-        cloud = shade.OperatorCloud(**module.params)
 
         for _project in cloud.search_projects():
             if _project.name == project_name:
@@ -71,18 +73,17 @@ def main():
                                      password=password,
                                      default_project=project,
                                      domain_id='default')
-        role_assignments = cloud.keystone_client.role_assignments
-        assignment = role_assignments.list(user=user,
-                                           project=project,
-                                           role=role)
+
+        assignment = cloud.list_role_assignments(filters={'user': user, 'project': project, 'role': role})
         if not assignment:
             changed = True
             cloud.grant_role(role,
                              user=user,
-                             project=project)
+                             project=project,
+                             wait=True)
 
         module.exit_json(changed=changed)
-    except Exception:
+    except sdk.exceptions.OpenStackCloudException:
         module.exit_json(failed=True, changed=True,
                          msg=repr(traceback.format_exc()))
 
