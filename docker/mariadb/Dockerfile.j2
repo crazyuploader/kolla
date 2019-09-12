@@ -23,19 +23,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% elif base_package_type == 'deb' %}
     {% set mariadb_packages = [
-        'expect'
+	'expect'
+	'mariadb-backup',
+	'mariadb-client',
+	'mariadb-server'
     ] %}
-    {% if base_distro == 'debian' %}
-        {% set mariadb_packages = mariadb_packages + [
-            'mariadb-server'
-        ] %}
-    {% else %}
-        {% set mariadb_packages = mariadb_packages + [
-            'mariadb-server',
-            'mariadb-client',
-            'mariadb-backup',
-        ] %}
-    {% endif %}
 {% endif %}
 
 {{ macros.install_packages(mariadb_packages | customizable("packages")) }}
