@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5faad753_f2921f4b",
+        "filename": "docker/kolla-toolbox/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2019-09-12T09:28:30Z",
+      "side": 1,
+      "message": "nit: these are in alphabetical order",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 21
+      },
+      "revId": "bdca7ec7c7d7818ba9a76b4ec1d6ea50ef065044",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5faad753_4d2832e1",
+        "filename": "docker/kolla-toolbox/kolla_keystone_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2019-09-12T09:28:30Z",
+      "side": 1,
+      "message": "Hmm, I looked at the code for the upstream os_keystone_endpoint module, and it has an undocumented endpoint_interface argument, which is actually what we want here. I updated another patch to try using it, let\u0027s see how it goes: https://review.opendev.org/587590",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "bdca7ec7c7d7818ba9a76b4ec1d6ea50ef065044",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5faad753_72f5cf82",
+        "filename": "docker/kolla-toolbox/kolla_keystone_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2019-09-12T09:28:30Z",
+      "side": 1,
+      "message": "An easy way to check that these can be different is to add an assertion like:\n\nassert interface \u003d\u003d \"internal\" or interface !\u003d module.params[\"endpoint_type\"]",
+      "revId": "bdca7ec7c7d7818ba9a76b4ec1d6ea50ef065044",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
