@@ -19,7 +19,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'libvirt-daemon-driver-lxc',
         'libvirt-daemon-driver-nwfilter',
         'openvswitch',
-        'trousers'
+        'trousers',
+        'OVMF'
     ] %}
     {% if base_distro in ['centos', 'oraclelinux'] %}
         {% set nova_libvirt_packages = nova_libvirt_packages + [
@@ -45,7 +46,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'python3-rbd',
         'qemu-block-extra',
         'qemu-system',
-        'trousers'
+        'trousers',
+        'ovmf'
     ] %}
 
     {% if base_arch == "aarch64" %}
@@ -77,6 +79,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if base_package_type == 'deb' %}
 
 RUN rm -f /etc/libvirt/qemu/networks/default.xml /etc/libvirt/qemu/networks/autostart/default.xml
+
+{% elif base_package_type == 'rpm' %}
+
+RUN ln -s /usr/share/OVMF/OVMF_CODE.secboot.fd /usr/share/OVMF/OVMF_CODE.fd
 
 {% endif %}
 
