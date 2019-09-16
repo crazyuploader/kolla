@@ -45,6 +45,30 @@
       "revId": "e08d5d3f6d75b4c02e44b63e59b10c08f52a388d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5faad753_150f6537",
+        "filename": "docker/bifrost/bifrost-deploy/Dockerfile.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 30911
+      },
+      "writtenOn": "2019-09-16T09:43:23Z",
+      "side": 1,
+      "message": "Ubuntu 14.04 should be the last supported release without systemd, so maybe we could just change the statement to something like:\n\n{% if base_distro \u003d\u003d \u0027ubuntu\u0027 and base_distro_tag \u003d\u003d \u002714.04\u0027) %}\n{# do the stuff from https://raw.githubusercontent.com/tianon/dockerfiles/4d24a12b54b75b3e0904d8a285900d88d3326361/sbin-init/ubuntu/upstart/14.04/Dockerfile #}\n{% else %}\n{# remove the unecessary systemd units #}\n{% endif %}",
+      "parentUuid": "5faad753_faf71658",
+      "range": {
+        "startLine": 10,
+        "startChar": 97,
+        "endLine": 10,
+        "endChar": 125
+      },
+      "revId": "e08d5d3f6d75b4c02e44b63e59b10c08f52a388d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
