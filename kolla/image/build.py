@@ -34,6 +34,7 @@ from distutils.version import StrictVersion
 import docker
 import git
 import jinja2
+from kolla.template.environment import RelativeEnvironment
 from oslo_config import cfg
 from requests import exceptions as requests_exc
 import six
@@ -934,7 +935,7 @@ class KollaWorker(object):
                       'rpm_setup': self.rpm_setup,
                       'build_date': build_date,
                       'clean_package_cache': self.clean_package_cache}
-            env = jinja2.Environment(  # nosec: not used to render HTML
+            env = RelativeEnvironment(  # nosec: not used to render HTML
                 loader=jinja2.FileSystemLoader(self.working_dir))
             env.filters.update(self._get_filters())
             env.globals.update(self._get_methods())
@@ -947,7 +948,7 @@ class KollaWorker(object):
                 tpl_dict = self._merge_overrides(self.conf.template_override)
                 template_name = os.path.basename(list(tpl_dict.keys())[0])
                 values['parent_template'] = template
-                env = jinja2.Environment(  # nosec: not used to render HTML
+                env = RelativeEnvironment(  # nosec: not used to render HTML
                     loader=jinja2.DictLoader(tpl_dict))
                 env.filters.update(self._get_filters())
                 env.globals.update(self._get_methods())
