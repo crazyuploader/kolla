@@ -70,6 +70,30 @@
       "revId": "2fb90a371ba3ef6e2a78d3298df757f1ef5a71a6",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_d003c90e",
+        "filename": "docker/nova/nova-compute/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2019-09-17T09:08:19Z",
+      "side": 1,
+      "message": "Six is only installed via pip for source images. This path is for binary.\n\nWe do have python2-six installed already, and installing python-six is a noop:\n\ndocker run -u root --rm -it kolla/centos-binary-nova-compute:master bash\n$ rpm -qf /usr/lib/python2.7/site-packages/six-1.12.0-py2.7.egg-info/\npython2-six-1.12.0-1.el7.noarch\n$ yum install python-six\nPackage python-six-1.9.0-2.el7.noarch is obsoleted by python2-six-1.12.0-1.el7.noarch which is already installed\nNothing to do",
+      "parentUuid": "3fa7e38b_3a131e69",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "2fb90a371ba3ef6e2a78d3298df757f1ef5a71a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
