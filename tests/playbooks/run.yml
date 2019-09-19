@@ -8,6 +8,8 @@
         src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tools/setup_{{ ansible_os_family }}.sh"
         dest: /tmp/setup.sh
         mode: 0755
+      environment:
+        DOCKER_REPOS_MIRROR_URL: "{{ nodepool_docker_proxy }}"
 
     - name: run node setup script
       shell: /tmp/setup.sh
