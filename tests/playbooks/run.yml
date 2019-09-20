@@ -3,6 +3,19 @@
   vars_files:
     - ../vars/zuul.yml
   tasks:
+    - debug: var=nodepool_centos_mirror
+    - debug: var=ansible_architecture
+
+    # NOTE(hrw): mirror/centos/7/ for CentOS/x86-64
+    # NOTE(hrw): mirror/centos/altarch/7/ for CentOS/aarch64 and CentOS/ppc64le
+    # NOTE(hrw): mirror/epel/7/ for all archs so we need separate var for CentOS mirror
+    - name: Set CentOS mirror for AArch64
+      set_fact:
+        nodepool_centos_mirror: "{{ zuul_site_mirror_fqdn }}/centos"
+      when: ansible_architecture == 'aarch64'
+
+    - debug: var=nodepool_centos_mirror
+
     - name: Run node setup script
       script: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tools/setup_{{ ansible_os_family }}.sh"
       become: true

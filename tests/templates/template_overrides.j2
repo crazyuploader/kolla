@@ -28,7 +28,7 @@ RUN echo 'APT::Get::AllowUnauthenticated "true";' > /etc/apt/apt.conf.d/99allow-
 
 RUN sed -i \
         -e "/^mirrorlist/ d" \
-        -e "s|^#baseurl=http://mirror.centos.org|baseurl=http://{{ nodepool_mirror_host }}|" \
+        -e "s|^#baseurl=http://mirror.centos.org|baseurl=http://{{ nodepool_centos_mirror }}|" \
         /etc/yum.repos.d/CentOS-*.repo \
     && sed -i \
         -e "s|http://download.opensuse.org|http://{{ nodepool_mirror_host }}/opensuse|" \
@@ -54,7 +54,7 @@ RUN sed -i \
 {% endraw %}
     && sed -i \
         -e "/^mirrorlist/ d" \
-        -e "s|^#baseurl=http://mirror.centos.org|baseurl=http://{{ nodepool_mirror_host }}|" \
+        -e "s|^#baseurl=http://mirror.centos.org|baseurl=http://{{ nodepool_centos_mirror }}|" \
         /etc/yum.repos.d/CentOS-*.repo \
     && sed -i \
         -e "/^metalink/ d" \
