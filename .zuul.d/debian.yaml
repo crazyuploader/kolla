@@ -13,3 +13,18 @@
       action: build
       base_distro: debian
       install_type: source
+
+- project:
+    experimental:
+      jobs:
+        - kolla-build-debian-source-aarch64
+
+- job:
+    name: kolla-build-debian-source-aarch64
+    parent: kolla-base
+    nodeset: kolla-debian-aarch64
+    voting: false
+    vars:
+      action: build
+      base_distro: debian
+      install_type: source
