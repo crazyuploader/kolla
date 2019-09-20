@@ -25,9 +25,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         ] %}
     {% endif %}
 
-{{ macros.install_packages(placement_base_packages | customizable("packages")) }} \
+{{ macros.install_packages(placement_base_packages | customizable("packages")) }}{% if base_distro in ['debian'] %} \
+    && cp /usr/share/placement-common/mysql-migrate-db.sh /opt/ \
+    && chmod 755 /opt/mysql-migrate-db.sh{% else %} \
     && cp /usr/share/placement/mysql-migrate-db.sh /opt/ \
-    && chmod 755 /opt/mysql-migrate-db.sh
+    && chmod 755 /opt/mysql-migrate-db.sh{% endif %}
 
 {% elif install_type == 'source' %}
 
