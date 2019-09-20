@@ -29,6 +29,7 @@
             files: ^docker\/(base|barbican|heat|mistral|openstack-base|redis|tacker)\/.*
         - kolla-ansible-centos-source-ironic:
             files: ^docker\/(base|dnsmasq|ironic|ironic-inspector|iscsid|openstack-base)\/.*
+        - kolla-build-centos-source-aarch64
     gate:
       queue: kolla
       jobs:
@@ -89,3 +90,13 @@
       publisher: true
     secrets:
       - kolla_dockerhub_creds
+
+- job:
+    name: kolla-build-centos-source-aarch64
+    parent: kolla-base
+    nodeset: kolla-debian-aarch64
+    voting: false
+    vars:
+      action: build
+      base_distro: centos
+      install_type: source
