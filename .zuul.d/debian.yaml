@@ -4,6 +4,7 @@
       jobs:
         - kolla-build-debian-source
         - kolla-build-debian-binary
+        - kolla-build-debian-source-aarch64
         - kolla-ansible-debian-source
     periodic:
       jobs:
@@ -17,6 +18,16 @@
     name: kolla-build-debian-source
     parent: kolla-base
     nodeset: kolla-debian-buster
+    voting: false
+    vars:
+      action: build
+      base_distro: debian
+      install_type: source
+
+- job:
+    name: kolla-build-debian-source-aarch64
+    parent: kolla-base
+    nodeset: kolla-debian-aarch64
     voting: false
     vars:
       action: build
