@@ -204,6 +204,10 @@ UNBUILDABLE_IMAGES = {
         "zaqar",
     },
 
+    'debian+source': {
+        "vmtp",             # broken by tabulate-0.8.4
+    },
+
     'ubuntu+binary': {
         "cloudkitty-base",
         "congress-base",
@@ -216,6 +220,10 @@ UNBUILDABLE_IMAGES = {
         "tripleoclient",
         "vitrage-base",
         "zaqar",
+    },
+
+    'ubuntu+source': {
+        "vmtp",             # broken by tabulate-0.8.4
     },
 }
 
