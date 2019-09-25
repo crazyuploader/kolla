@@ -217,6 +217,10 @@ UNBUILDABLE_IMAGES = {
         "vitrage-base",
         "zaqar",
     },
+
+    'ubuntu+source': {
+        "vmtp",             # broken by tabulate-0.8.4
+    },
 }
 
 
