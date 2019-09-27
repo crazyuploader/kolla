@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_c20b4e27",
+        "filename": "docker/horizon/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 28374
+      },
+      "writtenOn": "2019-09-27T15:05:51Z",
+      "side": 1,
+      "message": "python3-neutron-fwaas-dashboard is available since cosmic\nPackage python3-neutron-vpnaas-dashboard is available since disco",
+      "parentUuid": "3fa7e38b_e9630d41",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 51
+      },
+      "revId": "8ff7f1ef4ebba54d3e9b30f98e941ff180826c03",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_696e3d30",
         "filename": "docker/horizon/Dockerfile.j2",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_e57c5473",
+        "filename": "docker/horizon/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 28374
+      },
+      "writtenOn": "2019-09-27T15:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa7e38b_696e3d30",
+      "range": {
+        "startLine": 78,
+        "startChar": 17,
+        "endLine": 78,
+        "endChar": 43
+      },
+      "revId": "8ff7f1ef4ebba54d3e9b30f98e941ff180826c03",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_a9e755ac",
         "filename": "docker/horizon/Dockerfile.j2",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2019-09-24T08:43:57Z",
       "side": 1,
       "message": "If we do this for debian:\n\ncp /usr/share/openstack-dashboard/openstack_dashboard/policy/*.json /etc/openstack-dashboard\n\nthen we can avoid this change in kolla-ansible: https://review.opendev.org/#/c/680745/5/ansible/roles/horizon/templates/local_settings.j2@857.",
+      "range": {
+        "startLine": 91,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 99
+      },
+      "revId": "8ff7f1ef4ebba54d3e9b30f98e941ff180826c03",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_cb74c9d1",
+        "filename": "docker/horizon/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 28374
+      },
+      "writtenOn": "2019-09-27T15:05:51Z",
+      "side": 1,
+      "message": "It is not possible due to different structure of Debian packages.",
+      "parentUuid": "3fa7e38b_a9e755ac",
       "range": {
         "startLine": 91,
         "startChar": 7,
@@ -142,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_765338e3",
+        "filename": "docker/horizon/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 28374
+      },
+      "writtenOn": "2019-09-27T15:05:51Z",
+      "side": 1,
+      "message": "There must be disabled only plugins, that are not from openstack-dashboard and python3-django-horizon packages. These plugins are enabled dynamically by kolla_extend_start script on base of deployment configuration. On the other hand default plugins (from openstack-dashboard and python3-django-horizon) must stay enabled because kolla_extend_start will not enable them.\n\nThe way you proposed is not usable for Debian due to different package structure.",
+      "parentUuid": "3fa7e38b_9b117c55",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 120
+      },
+      "revId": "8ff7f1ef4ebba54d3e9b30f98e941ff180826c03",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_6b188774",
         "filename": "docker/horizon/extend_start.sh",
         "patchSetId": 2
@@ -153,6 +249,30 @@
       "writtenOn": "2019-09-23T09:27:52Z",
       "side": 1,
       "message": "I think it\u0027s removable per mgoddard\u0027s note. Just set the right python version. :-)",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 2
+      },
+      "revId": "8ff7f1ef4ebba54d3e9b30f98e941ff180826c03",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_9044bc48",
+        "filename": "docker/horizon/extend_start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 28374
+      },
+      "writtenOn": "2019-09-27T15:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa7e38b_6b188774",
       "range": {
         "startLine": 8,
         "startChar": 0,
@@ -200,6 +320,54 @@
       "side": 1,
       "message": "rm -f, no if",
       "parentUuid": "3fa7e38b_8b13835c",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 71
+      },
+      "revId": "8ff7f1ef4ebba54d3e9b30f98e941ff180826c03",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_854240aa",
+        "filename": "docker/horizon/extend_start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 28374
+      },
+      "writtenOn": "2019-09-27T15:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa7e38b_8b13835c",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 71
+      },
+      "revId": "8ff7f1ef4ebba54d3e9b30f98e941ff180826c03",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_2517cca6",
+        "filename": "docker/horizon/extend_start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 28374
+      },
+      "writtenOn": "2019-09-27T15:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa7e38b_c9bad16c",
       "range": {
         "startLine": 34,
         "startChar": 8,
@@ -271,6 +439,30 @@
       "side": 1,
       "message": "I mean there is literally nothing picking up these vars that I can see.",
       "parentUuid": "3fa7e38b_49a6e155",
+      "range": {
+        "startLine": 371,
+        "startChar": 4,
+        "endLine": 374,
+        "endChar": 6
+      },
+      "revId": "8ff7f1ef4ebba54d3e9b30f98e941ff180826c03",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_7d254908",
+        "filename": "docker/horizon/extend_start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 28374
+      },
+      "writtenOn": "2019-09-27T15:05:51Z",
+      "side": 1,
+      "message": "There were some problems with access rights. Debian Horizon packages have different structure than Ubuntu Horizon packages.",
+      "parentUuid": "3fa7e38b_a938b5ed",
       "range": {
         "startLine": 371,
         "startChar": 4,
