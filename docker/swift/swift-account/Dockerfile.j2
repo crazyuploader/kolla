@@ -9,7 +9,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% if base_package_type == 'rpm' %}
         {% set swift_acount_packages = ['openstack-swift-account'] %}
     {% elif base_package_type == 'deb' %}
-        {% set swift_acount_packages = ['swift-account'] %}
+        {% set swift_acount_packages = [
+            'rsync',
+            'swift-account',
+        ] %}
     {% endif %}
 
 {{ macros.install_packages(swift_acount_packages | customizable("packages")) }}

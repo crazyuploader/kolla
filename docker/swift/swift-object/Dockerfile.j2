@@ -9,7 +9,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% if base_package_type == 'rpm' %}
         {% set swift_object_packages = ['openstack-swift-object'] %}
     {% elif base_package_type == 'deb' %}
-        {% set swift_object_packages = ['swift-object'] %}
+        {% set swift_object_packages = [
+            'rsync',
+            'swift-object',
+        ] %}
     {% endif %}
 
 {{ macros.install_packages(swift_object_packages | customizable("packages")) }}
