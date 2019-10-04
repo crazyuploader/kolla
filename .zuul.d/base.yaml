@@ -43,11 +43,14 @@
       - name: primary
         label: debian-buster
 
+- semaphore:
+    name: kolla-publish-dockerhub
+    max: 4
+
 - job:
     name: kolla-base
     parent: base
     timeout: 10200
-    post-timeout: 7200
     pre-run: tests/playbooks/pre.yml
     run: tests/playbooks/run.yml
     post-run: tests/playbooks/post.yml
@@ -65,3 +68,14 @@
     extra-vars:
       kolla_logs_dir: "{{ zuul_output_dir }}/logs/kolla"
       kolla_build_logs_dir: "{{ kolla_logs_dir }}/build"
+
+- job:
+    name: kolla-publish
+    parent: kolla-base
+    post-run: tests/playbooks/publish.yml
+    post-timeout: 7200
+    semaphore: kolla-publish-dockerhub
+    vars:
+      publisher: true
+    secrets:
+      - kolla_dockerhub_creds
