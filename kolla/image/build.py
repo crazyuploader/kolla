@@ -1359,6 +1359,9 @@ class KollaWorker(object):
                     parent.children.append(image)
                     image.parent = parent
 
+        for image in self.images:
+            image.children.sort(key=lambda x: len(x.children), reverse=True)
+
     def build_queue(self, push_queue):
         """Organizes Queue list.
 
