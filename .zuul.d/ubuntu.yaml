@@ -34,38 +34,37 @@
         - kolla-publish-ubuntu-binary
 
 - job:
+    name: kolla-publish-ubuntu
+    parent: kolla-publish
+    nodeset: kolla-ubuntu-bionic
+    vars:
+      base_distro: ubuntu
+
+- job:
     name: kolla-build-ubuntu-binary
     parent: kolla-base
     nodeset: kolla-ubuntu-bionic
     voting: false
     vars:
-      action: build
       base_distro: ubuntu
       install_type: binary
 
 - job:
     name: kolla-publish-ubuntu-binary
-    parent: kolla-build-ubuntu-binary
-    post-run: tests/playbooks/publish.yml
+    parent: kolla-publish-ubuntu
     vars:
-      publisher: true
-    secrets:
-      - kolla_dockerhub_creds
+      install_type: binary
 
 - job:
     name: kolla-build-ubuntu-source
     parent: kolla-base
     nodeset: kolla-ubuntu-bionic
     vars:
-      action: build
       base_distro: ubuntu
       install_type: source
 
 - job:
     name: kolla-publish-ubuntu-source
-    parent: kolla-build-ubuntu-source
-    post-run: tests/playbooks/publish.yml
+    parent: kolla-publish-ubuntu
     vars:
-      publisher: true
-    secrets:
-      - kolla_dockerhub_creds
+      install_type: source

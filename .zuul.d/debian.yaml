@@ -18,7 +18,6 @@
     nodeset: kolla-debian-buster
     voting: false
     vars:
-      action: build
       base_distro: debian
       install_type: source
 
@@ -28,24 +27,24 @@
     nodeset: kolla-debian-buster
     voting: false
     vars:
-      action: build
       base_distro: debian
       install_type: binary
 
 - job:
-    name: kolla-publish-debian-binary
-    parent: kolla-build-debian-binary
-    post-run: tests/playbooks/publish.yml
+    name: kolla-publish-debian
+    parent: kolla-publish
+    nodeset: kolla-debian-buster
     vars:
-      publisher: true
-    secrets:
-      - kolla_dockerhub_creds
+      base_distro: debian
+
+- job:
+    name: kolla-publish-debian-binary
+    parent: kolla-publish-debian
+    vars:
+      install_type: binary
 
 - job:
     name: kolla-publish-debian-source
-    parent: kolla-build-debian-source
-    post-run: tests/playbooks/publish.yml
+    parent: kolla-publish-debian
     vars:
-      publisher: true
-    secrets:
-      - kolla_dockerhub_creds
+      install_type: source
