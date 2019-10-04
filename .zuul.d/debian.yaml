@@ -36,6 +36,7 @@
     name: kolla-publish-debian-binary
     parent: kolla-build-debian-binary
     post-run: tests/playbooks/publish.yml
+    timeout: 10800
     vars:
       publisher: true
     secrets:
@@ -45,6 +46,7 @@
     name: kolla-publish-debian-source
     parent: kolla-build-debian-source
     post-run: tests/playbooks/publish.yml
+    timeout: 10800
     vars:
       publisher: true
     secrets:
