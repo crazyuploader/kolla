@@ -189,6 +189,8 @@ RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("cen
 {% endfor -%}
     && /bin/true
 
+COPY train_rdo_rc.repo /etc/yum.repos.d/train_rdo_rc.repo
+
 {% block base_centos_repo_overrides_post_yum %}{% endblock %}
 
 RUN {{ macros.rpm_security_update(clean_package_cache) }}
