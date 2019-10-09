@@ -181,6 +181,7 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
 ] %}
 
 RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("centos_yum_repo_packages"), chain=True, clean=False) }} \
+COPY train_rdo_rc.repo /etc/yum.repos.d/train_rdo_rc.repo
 {% for repo in base_centos_yum_repos_to_disable | customizable('centos_yum_repos_to_disable') -%}
     && yum-config-manager --disable {{ repo }} \
 {% endfor -%}
