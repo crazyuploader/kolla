@@ -84,7 +84,7 @@ class TasksTest(base.TestCase):
     @mock.patch('docker.APIClient')
     def test_push_image_failure(self, mock_client):
         self.dc = mock_client
-        mock_client().push.side_effect = Exception
+        mock_client().push.side_effect = build.PushError('mock push failure')
         pusher = build.PushTask(self.conf, self.image)
         pusher.run()
         mock_client().push.assert_called_once_with(
@@ -97,7 +97,7 @@ class TasksTest(base.TestCase):
     @mock.patch('docker.APIClient')
     def test_push_image_failure_retry(self, mock_client):
         self.dc = mock_client
-        mock_client().push.side_effect = [Exception, []]
+        mock_client().push.side_effect = build.PushError('mock push failure')
         pusher = build.PushTask(self.conf, self.image)
         pusher.run()
         mock_client().push.assert_called_once_with(
@@ -106,6 +106,7 @@ class TasksTest(base.TestCase):
         self.assertEqual(build.STATUS_PUSH_ERROR, self.image.status)
 
         # Try again, this time without exception.
+        mock_client().push.side_effect = None
         pusher.reset()
         pusher.run()
         self.assertEqual(2, mock_client().push.call_count)
