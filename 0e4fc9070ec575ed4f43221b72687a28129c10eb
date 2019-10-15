@@ -45,6 +45,30 @@
       "revId": "0e4fc9070ec575ed4f43221b72687a28129c10eb",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_9542593d",
+        "filename": "kolla/image/build.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 24072
+      },
+      "writtenOn": "2019-10-15T10:45:31Z",
+      "side": 1,
+      "message": "current code:\n\nINFO:kolla.common.utils:Attempt number: 1 to run task: PushTask(base) \nINFO:kolla.common.utils.base:Trying to push the image\nERROR:kolla.common.utils.base:Get https://some.example.com:8432/v2/: dial tcp: lookup some.example.com: no such host\nINFO:kolla.common.utils:\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\nwith self.logger.exception():\n\nINFO:kolla.common.utils.base:Trying to push the image\nERROR:kolla.common.utils.base:Get https://some.example.com:8432/v2/: dial tcp: lookup some.example.com: no such host\nTraceback (most recent call last):\n  File \"/home/hrw/devel/kolla/kolla/kolla/image/build.py\", line 346, in run\n    self.push_image(image)\n  File \"/home/hrw/devel/kolla/kolla/kolla/image/build.py\", line 379, in push_image\n    raise PushError(response[\u0027errorDetail\u0027][\u0027message\u0027])\nkolla.image.build.PushError: Get https://some.example.com:8432/v2/: dial tcp: lookup some.example.com: no such host\nINFO:kolla.common.utils:\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n\nI do not want that traceback.",
+      "parentUuid": "3fa7e38b_0367164f",
+      "range": {
+        "startLine": 353,
+        "startChar": 24,
+        "endLine": 353,
+        "endChar": 29
+      },
+      "revId": "0e4fc9070ec575ed4f43221b72687a28129c10eb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
