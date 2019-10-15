@@ -34,7 +34,7 @@ def json_exit(msg=None, failed=False, changed=False):
     if type(msg) is not dict:
         msg = {'msg': str(msg)}
     msg.update({'failed': failed, 'changed': changed})
-    print(json.dumps(msg))
+    print(json.dumps(str(msg)))
     sys.exit()
 
 
