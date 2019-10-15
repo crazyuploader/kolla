@@ -29,12 +29,17 @@ import os
 import sys
 import zlib
 
+class Base64Encoder(json.JSONEncoder):
+    def default(self, o):
+        if isinstance(o, bytes):
+            return base64.b64encode(o).decode()
+        return json.JSONEncoder.default(self, o)
 
 def json_exit(msg=None, failed=False, changed=False):
     if type(msg) is not dict:
         msg = {'msg': str(msg)}
     msg.update({'failed': failed, 'changed': changed})
-    print(json.dumps(msg))
+    print(json.dumps(msg,cls=Base64Encoder))
     sys.exit()
 
 
