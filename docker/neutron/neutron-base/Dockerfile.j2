@@ -26,7 +26,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python3-networking-vmware-nsx',
             'python3-networking-baremetal',
             'python3-openvswitch',
-            'python3-oslo-vmware'
+            'python3-oslo-vmware',
+            'python3-networking-mlnx'
         ] %}
         {% else %}
         {% set neutron_base_packages = neutron_base_packages + [
@@ -34,7 +35,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python-networking-vmware-nsx',
             'python2-networking-baremetal',
             'python2-openvswitch',
-            'python2-oslo-vmware'
+            'python2-oslo-vmware',
+            'python2-networking-mlnx'
         ] %}
         {% endif %}
 
@@ -52,7 +54,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python3-networking-sfc',
             'python3-neutron-fwaas',
             'python3-openvswitch',
-            'python3-oslo.vmware'
+            'python3-oslo.vmware',
+            'python3-networking-mlnx'
         ] %}
         # FIXED(jeffrey4l): UCA rocky release is not include python-vmware-nsx
         # 13.0.0 package now.  add 'python-vmware-nsx' into
@@ -83,7 +86,8 @@ RUN mkdir -p /usr/share/neutron \
             'openvswitch',
             'python2-openvswitch',
             'radvd',
-            'uuid'
+            'uuid',
+            'networking-mlnx'
         ] %}
 
     {% elif base_package_type == 'deb' %}
@@ -103,7 +107,8 @@ RUN mkdir -p /usr/share/neutron \
             'openvswitch-switch',
             'python3-openvswitch',
             'radvd',
-            'uuid-runtime'
+            'uuid-runtime',
+            'networking-mlnx'
         ] %}
 
     {% endif %}
