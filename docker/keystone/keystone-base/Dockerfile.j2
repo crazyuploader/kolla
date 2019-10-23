@@ -14,7 +14,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'mod_auth_mellon',
             'mod_auth_openidc',
             'mod_ssl',
-            'openstack-keystone'
+            'openstack-keystone',
+            'xmlsec1',
+            'xmlsec1-openssl',
+            'shibboleth'
         ] %}
 
         {% if distro_python_version.startswith('3') %}
@@ -63,6 +66,9 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
             'mod_auth_mellon',
             'mod_auth_openidc',
             'mod_ssl',
+            'xmlsec1',
+            'xmlsec1-openssl',
+            'shibboleth'
         ] %}
         {% if distro_python_version.startswith('3') %}
         {% set keystone_base_packages = keystone_base_packages + [
