@@ -14,7 +14,7 @@ gpgcheck=1
 gpgkey=$DOCKER_REPOS_MIRROR_URL/centos/gpg
 EOF
 
-sudo yum -y install libffi-devel openssl-devel docker-ce btrfs-progs
+sudo yum -y install libffi-devel openssl-devel docker-ce btrfs-progs python3
 
 # Disable SELinux
 setenforce 0
