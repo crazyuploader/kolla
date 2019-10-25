@@ -53,6 +53,12 @@ if [[ "${!KOLLA_UPGRADE[@]}" ]]; then
     exit 0
 fi
 
+# This catches all cases of the KOLLA_BACKUP variable being set, including empty
+if [[ "${!KOLLA_BACKUP[@]}" ]]; then
+    /usr/local/bin/kolla_mariadb_backup.sh
+    exit 0
+fi
+
 if [[ "${!BOOTSTRAP_ARGS[@]}" ]]; then
     ARGS="${BOOTSTRAP_ARGS}"
 fi
