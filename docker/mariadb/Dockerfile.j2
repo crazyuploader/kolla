@@ -11,19 +11,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% set mariadb_packages = [
         'expect',
         'galera',
-        'hostname',
-        'mariadb',
-        'mariadb-backup',
-        'mariadb-server-galera',
-        'mariadb-server-utils',
-        'pv',
-        'rsync',
-        'tar'
+        'MariaDB-backup',
+        'MariaDB-client',
+        'MariaDB-server',
     ] %}
-
 {% elif base_package_type == 'deb' %}
     {% set mariadb_packages = [
         'expect',
+        'galera',
         'mariadb-backup',
         'mariadb-client',
         'mariadb-server'
