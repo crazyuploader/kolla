@@ -384,12 +384,18 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
 {% block base_ubuntu_package_installation %}
     {%- block base_ubuntu_package_key_installation %}
         {% for key in base_apt_keys | customizable('apt_keys') %}
-            {%- if loop.first %}RUN {% else %} && {% endif %}apt-key adv --no-tty --recv-keys --keyserver hkp://keyserver.ubuntu.com:80 {{ key }}
-            {%- if not loop.last %} \
-            {% endif -%}
+          {%- if loop.first %}RUN {% else %} && {% endif %}apt-key adv \
+            --no-tty \
+            --recv-keys \
+            --keyserver hkp://keyserver.ubuntu.com:80 \
+            {% if env.http_proxy %} --keyserver-options http-proxy={{ env.http_proxy }} \{% endif %}
+            {{ key }}
+          {%- if not loop.last %} \
+          {% endif -%}
         {% endfor %}
         {% for key in remote_apt_keys | customizable('remote_apt_keys') %}
-            {%- if loop.first %} RUN {% else %} && {% endif %}curl -L {{ key }} | apt-key add -
+        {%- if loop.first %} RUN {% else %} && {% endif %}curl -L {{ key }} \
+            | apt-key add {% if env.http_proxy %} --keyserver-options http-proxy={{ env.http_proxy }}{% endif %} -
             {%- if not loop.last %} \
             {% endif -%}
         {% endfor %}
