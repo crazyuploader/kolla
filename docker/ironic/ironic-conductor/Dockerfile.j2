@@ -45,16 +45,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python-sushy',
             'python2-ImcSdk',
             'systemd-python'
+            'qemu-img',
         ] %}
-        {% endif %}
-        {% if base_distro in ['centos'] %}
-            {% set ironic_conductor_packages = ironic_conductor_packages + [
-                'qemu-img-ev'
-            ] %}
-        {% else %}
-            {% set ironic_conductor_packages = ironic_conductor_packages + [
-                'qemu-img'
-            ] %}
         {% endif %}
     {% elif base_package_type == 'deb' %}
         # TODO(jeffrey4l): no python-dracclient, python-oneviewclient, UcsSdk,
