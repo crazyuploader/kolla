@@ -14,14 +14,12 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
     {% if base_package_type == 'rpm' %}
 
         {% set kuryr_libnetwork_packages = [
-            'bridge-utils',
             'openvswitch'
         ] %}
 
     {% elif base_package_type == 'deb' %}
 
         {% set kuryr_libnetwork_packages = [
-            'bridge-utils',
             'openvswitch-switch'
         ] %}
 
