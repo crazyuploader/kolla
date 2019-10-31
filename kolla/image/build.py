@@ -29,7 +29,6 @@ import tempfile
 import threading
 import time
 
-from distutils.version import LooseVersion
 from distutils.version import StrictVersion
 import docker
 import git
@@ -719,9 +718,7 @@ class KollaWorker(object):
         deb_base = ['ubuntu', 'debian']
         deb_type = ['source', 'binary']
 
-        if self.base in rh_base and self.base_tag.startswith('7'):
-            self.conf.distro_python_version = "2.7"
-        elif self.base in rh_base and self.base_tag.startswith('8'):
+        if self.base in rh_base:
             self.conf.distro_python_version = "3.6"
         elif self.base in ['debian']:
             self.conf.distro_python_version = "3.7"
@@ -734,10 +731,7 @@ class KollaWorker(object):
         if self.conf.distro_package_manager is not None:
             package_manager = self.conf.distro_package_manager
         elif self.base in rh_base:
-            if LooseVersion(self.base_tag) >= LooseVersion('8'):
-                package_manager = 'dnf'
-            else:
-                package_manager = 'yum'
+            package_manager = 'dnf'
         elif self.base in deb_base:
             package_manager = 'apt'
         self.distro_package_manager = package_manager

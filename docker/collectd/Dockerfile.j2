@@ -12,6 +12,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 ] %}
 
 {% if base_package_type == 'rpm' %}
+  {# TODO(aschultz): there are some missing packages here #}
   {% set collectd_packages = collectd_packages + [
       'collectd-apache',
       'collectd-bind',
@@ -31,41 +32,22 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
       'collectd-mysql',
       'collectd-netlink',
       'collectd-openldap',
+      'collectd-ovs_events',
+      'collectd-ovs_stats',
       'collectd-ping',
       'collectd-python',
       'collectd-sensors',
       'collectd-sensubility',
       'collectd-smart',
       'collectd-snmp',
+      'collectd-snmp_agent',
       'collectd-utils',
       'collectd-virt',
       'collectd-write_http',
       'collectd-write_kafka',
-      'collectd-write_prometheus'
-  ] %}
-
-  {% if distro_python_version.startswith('3') %}
-  {# TODO(aschultz): there are some missing packages here #}
-  {% set collectd_packages = collectd_packages + [
-      'collectd-ovs_events',
-      'collectd-ovs_stats',
-      'collectd-snmp_agent',
+      'collectd-write_prometheus',
       'python3-sqlalchemy-collectd'
   ] %}
-  {% else %}
-  {% set collectd_packages = collectd_packages + [
-      'collectd-amqp1',
-      'collectd-connectivity',
-      'collectd-ovs-events',
-      'collectd-ovs-stats',
-      'collectd-procevent',
-      'collectd-snmp-agent',
-      'collectd-sysevent',
-      'python-collectd-gnocchi',
-      'python2-collectd-rabbitmq-monitoring',
-      'python2-sqlalchemy-collectd'
-  ] %}
-  {% endif %}
 
   {% if base_arch in ['x86_64', 'ppc64le'] %}
       {% set collectd_packages = collectd_packages + [
@@ -74,19 +56,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
   {% endif %}
 
   {% if base_arch =='x86_64' %}
-    {% if distro_python_version.startswith('3') %}
       {# NOTE(aschultz): there are some missing packages here #}
       {% set collectd_packages = collectd_packages + [
         'collectd-hugepages',
       ] %}
-    {% else %}
-      {% set collectd_packages = collectd_packages + [
-        'collectd-hugepages',
-        'collectd-rdt',
-        'collectd-turbostat'
-      ] %}
-    {% endif %}
-
   {% endif %}
   {% if distro_package_manager == 'yum' %}
 # make sure, collectd is pulled from centos-opstools

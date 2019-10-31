@@ -9,11 +9,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
-        {% if distro_python_version.startswith('3') %}
         {% set horizon_python = 'python3' %}
-        {% else %}
-        {% set horizon_python = 'python2' %}
-        {% endif %}
         {% set horizon_packages = [
                 'gettext',
                 'httpd',
@@ -32,11 +28,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
                 'openstack-trove-ui',
                 'openstack-vitrage-ui'
         ] %}
-        {% if distro_python_version.startswith('3') %}
         {% set horizon_packages = horizon_packages + ['python3-mod_wsgi'] %}
-        {% else %}
-        {% set horizon_packages = horizon_packages + ['mod_wsgi'] %}
-        {% endif %}
 
 {{ macros.install_packages(horizon_packages | customizable("packages")) }}
 
@@ -114,11 +106,7 @@ RUN echo > /etc/apache2/ports.conf \
                 'httpd',
                 'mod_ssl',
         ] %}
-        {% if distro_python_version.startswith('3') %}
         {% set horizon_packages = horizon_packages + ['python3-mod_wsgi'] %}
-        {% else %}
-        {% set horizon_packages = horizon_packages + ['mod_wsgi'] %}
-        {% endif %}
 
 {{ macros.install_packages(horizon_packages | customizable("packages")) }}
 

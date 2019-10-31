@@ -18,10 +18,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'openstack-neutron',
             'openstack-neutron-fwaas',
             'openstack-neutron-ml2',
-            'openvswitch'
-        ] %}
-        {% if distro_python_version.startswith('3') %}
-        {% set neutron_base_packages = neutron_base_packages + [
+            'openvswitch',
             'python3-networking-sfc',
             'python3-networking-vmware-nsx',
             'python3-networking-baremetal',
@@ -29,16 +26,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python3-openvswitch',
             'python3-oslo-vmware'
         ] %}
-        {% else %}
-        {% set neutron_base_packages = neutron_base_packages + [
-            'python-networking-sfc',
-            'python-networking-vmware-nsx',
-            'python2-networking-baremetal',
-            'python2-networking-mlnx',
-            'python2-openvswitch',
-            'python2-oslo-vmware'
-        ] %}
-        {% endif %}
 
     {% elif base_package_type == 'deb' %}
 

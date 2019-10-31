@@ -23,12 +23,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'openstack-ironic-staging-drivers',
             'parted',
             'psmisc',
-            'util-linux',
-            'xfsprogs'
-        ] %}
-
-        {% if distro_python_version.startswith('3') %}
-        {% set ironic_conductor_packages = ironic_conductor_packages + [
             'python3dist\(ansible\)',
             'python3-dracclient',
             'python3-ironic-inspector-client',
@@ -36,31 +30,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python3-pysnmp',
             'python3-scciclient',
             'python3-sushy',
-            'python3-systemd'
+            'python3-systemd',
+            'qemu-img',
+            'shellinabox',
+            'util-linux',
+            'xfsprogs'
         ] %}
-        {% else %}
-        {% set ironic_conductor_packages = ironic_conductor_packages + [
-            'ansible',
-            'pysnmp',
-            'python-UcsSdk',
-            'python-dracclient',
-            'python-ironic-inspector-client',
-            'python-proliantutils',
-            'python-scciclient',
-            'python-sushy',
-            'python2-ImcSdk',
-            'systemd-python'
-        ] %}
-        {% endif %}
-        {% if distro_package_manager == 'dnf' or base_distro not in ['centos'] %}
-            {% set ironic_conductor_packages = ironic_conductor_packages + [
-                'qemu-img'
-            ] %}
-        {% else %}
-            {% set ironic_conductor_packages = ironic_conductor_packages + [
-                'qemu-img-ev'
-            ] %}
-        {% endif %}
     {% elif base_package_type == 'deb' %}
         # TODO(jeffrey4l): no python-dracclient, python-oneviewclient, UcsSdk,
         # ImcSdk package, python-sushy, ironic-staging-drivers
@@ -96,27 +71,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'ipmitool',
             'parted',
             'psmisc',
+            'qemu-img',
+            'shellinabox',
+            'systemd-udev',
             'util-linux',
             'xfsprogs',
         ] %}
-        {% if distro_python_version.startswith('3') %}
-        {% set ironic_conductor_packages = ironic_conductor_packages + [
-            'systemd-udev',
-        ] %}
-        {% else %}
-        {% set ironic_conductor_packages = ironic_conductor_packages + [
-            'systemd',
-        ] %}
-        {% endif %}
-        {% if distro_package_manager == 'dnf' or base_distro not in ['centos'] %}
-            {% set ironic_conductor_packages = ironic_conductor_packages + [
-                'qemu-img'
-            ] %}
-        {% else %}
-            {% set ironic_conductor_packages = ironic_conductor_packages + [
-                'qemu-img-ev'
-            ] %}
-        {% endif %}
     {% elif base_package_type == 'deb' %}
         {% set ironic_conductor_packages = [
             'bsdmainutils',
