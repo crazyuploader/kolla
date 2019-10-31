@@ -11,8 +11,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if base_package_type == 'rpm' %}
 
+    # FIXME(mgoddard): Removed ceph-common.
     {% set nova_libvirt_packages = [
-        'ceph-common',
         'cyrus-sasl-scram',
         'libguestfs',
         'libvirt-client',
@@ -33,6 +33,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% endif %}
     {% if distro_package_manager != 'dnf' %}
         {% set nova_libvirt_packages = nova_libvirt_packages + [
+            'ceph-common',
             'libvirt-daemon-driver-lxc',
         ] %}
     {% endif %}
