@@ -7,7 +7,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='glance') }}
 
+# FIXME(mgoddard): Removed ceph for CentOS.
+{% if base_package_type != 'rpm' %}
 {{ macros.enable_extra_repos(['ceph']) }}
+{% endif %}
 
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
@@ -43,10 +46,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
+        # FIXME(mgoddard): Removed python3-rados and python3-rbd.
         {% if distro_python_version.startswith('3') %}
         {% set glance_base_packages = [
-            'python3-rados',
-            'python3-rbd'
         ] %}
         {% else %}
         {% set glance_base_packages = [
