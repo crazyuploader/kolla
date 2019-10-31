@@ -58,10 +58,10 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
     {% endif %}
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
+        # FIXME(mgoddard): Removed mod_auth_openidc.
         {% set keystone_base_packages = [
             'httpd',
             'mod_auth_mellon',
-            'mod_auth_openidc',
             'mod_ssl',
         ] %}
         {% if distro_python_version.startswith('3') %}
