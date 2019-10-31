@@ -27,9 +27,9 @@ class MethodsTest(base.TestCase):
             'base_arch': 'x86_64',
             'base_distro': 'centos',
             'base_package_type': 'rpm',
-            'distro_package_manager': 'yum'
+            'distro_package_manager': 'dnf'
         }
 
         result = methods.enable_repos(template_vars, ['grafana'])
-        expectCmd = 'RUN yum-config-manager  --enable grafana'
+        expectCmd = 'RUN dnf config-manager  --enable grafana || true'
         self.assertEqual(expectCmd, result)

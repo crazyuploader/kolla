@@ -17,17 +17,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if base_package_type == 'rpm' %}
     {% set telegraf_packages = telegraf_packages + [
-        'collectd'
-    ] %}
-    {% if distro_python_version.startswith('3') %}
-    {% set telegraf_packages = telegraf_packages + [
+        'collectd',
         'python3-pip'
     ] %}
-    {% else %}
-    {% set telegraf_packages = telegraf_packages + [
-        'python2-pip'
-    ] %}
-    {% endif %}
 {% elif base_package_type == 'deb' %}
     {% set telegraf_packages = telegraf_packages + [
         'collectd-core',

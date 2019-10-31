@@ -23,18 +23,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'libvirt-daemon-config-nwfilter',
         'libvirt-daemon-driver-nwfilter',
         'openvswitch',
+        'qemu-kvm'
         'trousers'
     ] %}
-    {% if distro_package_manager == 'dnf' %}
-        {% set nova_libvirt_packages = nova_libvirt_packages + [
-            'qemu-kvm'
-        ] %}
-    {% else %}
-        {% set nova_libvirt_packages = nova_libvirt_packages + [
-            'libvirt-daemon-driver-lxc',
-            'qemu-kvm-ev'
-        ] %}
-    {% endif %}
 
 {% elif base_package_type == 'deb' %}
 

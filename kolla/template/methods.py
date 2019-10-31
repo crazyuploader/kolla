@@ -93,16 +93,11 @@ def enable_repos(context, reponames):
 
     base_distro = context.get('base_distro')
     base_arch = context.get('base_arch')
-    distro_package_manager = context.get('distro_package_manager')
 
     commands = ''
 
     if base_package_type == 'rpm':
-        # NOTE(hrw): we enable all repos with one call
-        if distro_package_manager == 'yum':
-            commands = 'yum-config-manager '
-        elif distro_package_manager == 'dnf':
-            commands = 'dnf config-manager '
+        commands = 'dnf config-manager '
 
     try:
         repo_list = repo_data['%s-%s' % (base_distro, base_arch)]
