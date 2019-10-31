@@ -5,7 +5,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+# FIXME(mgoddard): Remove ceph for CentOS8.
+{% if base_package_type != 'rpm' %}
 {{ macros.enable_extra_repos(['ceph']) }}
+{% endif %}
 
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
@@ -49,13 +52,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'systemd-python'
         ] %}
         {% endif %}
-        {% if base_distro in ['centos'] %}
+        {% if distro_package_manager == 'dnf' or base_distro not in ['centos'] %}
             {% set ironic_conductor_packages = ironic_conductor_packages + [
-                'qemu-img-ev'
+                'qemu-img'
             ] %}
         {% else %}
             {% set ironic_conductor_packages = ironic_conductor_packages + [
-                'qemu-img'
+                'qemu-img-ev'
             ] %}
         {% endif %}
     {% elif base_package_type == 'deb' %}
@@ -84,6 +87,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% endif %}
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
+        # FIXME(mgoddard): Removed shellinabox.
         {% set ironic_conductor_packages = [
             'dosfstools',
             'e2fsprogs',
@@ -92,8 +96,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'ipmitool',
             'parted',
             'psmisc',
-            'qemu-img-ev',
-            'shellinabox',
             'util-linux',
             'xfsprogs',
         ] %}
@@ -105,6 +107,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set ironic_conductor_packages = ironic_conductor_packages + [
             'systemd',
         ] %}
+        {% endif %}
+        {% if distro_package_manager == 'dnf' or base_distro not in ['centos'] %}
+            {% set ironic_conductor_packages = ironic_conductor_packages + [
+                'qemu-img'
+            ] %}
+        {% else %}
+            {% set ironic_conductor_packages = ironic_conductor_packages + [
+                'qemu-img-ev'
+            ] %}
         {% endif %}
     {% elif base_package_type == 'deb' %}
         {% set ironic_conductor_packages = [
