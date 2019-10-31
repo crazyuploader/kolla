@@ -5,7 +5,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+# FIXME(mgoddard): Removed ceph repo on CentOS 8.
+{% if distro_package_manager != 'dnf' %}
 {{ macros.enable_extra_repos(['ceph']) }}
+{% endif %}
 
 {% if install_type == 'binary' %}
 
@@ -15,11 +18,16 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 {% endif %}
 
 {% set zun_compute_packages = [
-    'ceph-common',
     'e2fsprogs',
     'pciutils',
     'xfsprogs',
 ] %}
+# FIXME(mgoddard): Remove ceph on CentOS.
+{% if base_package_type != 'rpm' %}
+{% set zun_compute_packages = zun_compute_packages + [
+    'ceph-common',
+] %}
+{% endif %}
 
 {{ macros.install_packages(zun_compute_packages | customizable("packages")) }}
 

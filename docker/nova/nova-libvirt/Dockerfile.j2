@@ -7,12 +7,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='nova', groups='qemu') }}
 
+# FIXME(mgoddard): Removed ceph repo on CentOS 8.
+{% if distro_package_manager != 'dnf' %}
 {{ macros.enable_extra_repos(['ceph']) }}
+{% endif %}
 
 {% if base_package_type == 'rpm' %}
 
+    # FIXME(mgoddard): Removed ceph-common.
     {% set nova_libvirt_packages = [
-        'ceph-common',
         'cyrus-sasl-scram',
         'libguestfs',
         'libvirt-client',

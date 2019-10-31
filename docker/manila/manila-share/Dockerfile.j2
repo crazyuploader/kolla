@@ -5,7 +5,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+# FIXME(mgoddard): Remove ceph on CentOS 8.
+{% if distro_package_manager != 'dnf' %}
 {{ macros.enable_extra_repos(['ceph']) }}
+{% endif %}
 
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
@@ -31,8 +34,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
+        # FIXME(mgoddard): Removed ceph-common.
         {% set manila_share_packages = [
-            'ceph-common',
             'sqlite'
         ] %}
     {% elif base_package_type == 'deb' %}
