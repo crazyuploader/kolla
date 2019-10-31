@@ -31,8 +31,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
+        # FIXME(mgoddard): Removed ceph-common.
         {% set manila_share_packages = [
-            'ceph-common',
             'sqlite'
         ] %}
     {% elif base_package_type == 'deb' %}
