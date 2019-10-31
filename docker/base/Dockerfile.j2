@@ -232,19 +232,11 @@ RUN yum-config-manager --enable rhel-7-server-optional-rpms \
         'lvm2',
         'ncurses',
         'procps-ng',
+        'python3',
         'socat',
         'sudo',
         'which'
 ] %}
-{% if distro_python_version.startswith('3') %}
-{% set base_centos_binary_packages = base_centos_binary_packages + [
-        'python3'
-] %}
-{% else %}
-{% set base_centos_binary_packages = base_centos_binary_packages + [
-        'python'
-] %}
-{% endif %}
 
 # Install base packages
 {{ macros.install_packages( base_centos_binary_packages | customizable("centos_binary_packages")) }}
@@ -421,10 +413,6 @@ RUN sed -ri '/-session(\s+)optional(\s+)pam_systemd.so/d' /etc/pam.d/system-auth
 {% endif %}
 
 COPY set_configs.py /usr/local/bin/kolla_set_configs
-{% if distro_python_version.startswith('3') %}
-RUN sed -i -e "s+#\!/usr/bin/env python+#\!/usr/bin/env python3+g" /usr/local/bin/kolla_set_configs
-{% endif %}
-
 COPY start.sh /usr/local/bin/kolla_start
 COPY copy_cacerts.sh /usr/local/bin/kolla_copy_cacerts
 COPY sudoers /etc/sudoers
