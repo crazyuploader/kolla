@@ -241,10 +241,18 @@ ENV DEBIAN_FRONTEND noninteractive
             'openssl-devel',
             'postgresql',
             'postgresql-devel',
-            'python-devel',
             'sqlite-devel',
             'zip'
         ] %}
+        {% if distro_python_version.startswith('3') %}
+            {% set openstack_base_packages = openstack_base_packages + [
+                'python3-devel',
+            ] %}
+        {% else %}
+            {% set openstack_base_packages = openstack_base_packages + [
+                'python-devel',
+            ] %}
+        {% endif %}
 
     {% elif base_package_type == 'deb' %}
         {% set openstack_base_packages = [
