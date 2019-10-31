@@ -13,20 +13,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
                 'ceph-common',
                 'lvm2',
                 'cryptsetup',
-                'openstack-cinder'
-        ] %}
-
-        {% if distro_python_version.startswith('3') %}
-        {% set cinder_base_packages = cinder_base_packages + [
+                'openstack-cinder',
                 'python3-automaton',
                 'python3-oslo-vmware'
         ] %}
-        {% else %}
-        {% set cinder_base_packages = cinder_base_packages + [
-                'python-automaton',
-                'python-oslo-vmware'
-        ] %}
-        {% endif %}
     {% elif base_package_type == 'deb' %}
         {% set cinder_base_packages = [
                 'ceph-common',
@@ -50,7 +40,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         ] %}
         {% if base_distro in ['centos'] %}
             {% set cinder_base_packages = cinder_base_packages + [
-                'qemu-img-ev'
+                'qemu-img'
             ] %}
         {% else %}
             {% set cinder_base_packages = cinder_base_packages + [

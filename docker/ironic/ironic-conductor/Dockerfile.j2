@@ -17,13 +17,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'openstack-ironic-staging-drivers',
             'parted',
             'psmisc',
-            'shellinabox',
-            'util-linux',
-            'xfsprogs'
-        ] %}
-
-        {% if distro_python_version.startswith('3') %}
-        {% set ironic_conductor_packages = ironic_conductor_packages + [
             'python3dist\(ansible\)',
             'python3-dracclient',
             'python3-ironic-inspector-client',
@@ -31,25 +24,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python3-pysnmp',
             'python3-scciclient',
             'python3-sushy',
-            'python3-systemd'
+            'python3-systemd',
+            'shellinabox',
+            'util-linux',
+            'xfsprogs'
         ] %}
-        {% else %}
-        {% set ironic_conductor_packages = ironic_conductor_packages + [
-            'ansible',
-            'pysnmp',
-            'python-UcsSdk',
-            'python-dracclient',
-            'python-ironic-inspector-client',
-            'python-proliantutils',
-            'python-scciclient',
-            'python-sushy',
-            'python2-ImcSdk',
-            'systemd-python'
-        ] %}
-        {% endif %}
         {% if base_distro in ['centos'] %}
             {% set ironic_conductor_packages = ironic_conductor_packages + [
-                'qemu-img-ev'
+                'qemu-img'
             ] %}
         {% else %}
             {% set ironic_conductor_packages = ironic_conductor_packages + [
@@ -92,18 +74,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'psmisc',
             'qemu-img-ev',
             'shellinabox',
+            'systemd-udev',
             'util-linux',
             'xfsprogs',
         ] %}
-        {% if distro_python_version.startswith('3') %}
-        {% set ironic_conductor_packages = ironic_conductor_packages + [
-            'systemd-udev',
-        ] %}
-        {% else %}
-        {% set ironic_conductor_packages = ironic_conductor_packages + [
-            'systemd',
-        ] %}
-        {% endif %}
     {% elif base_package_type == 'deb' %}
         {% set ironic_conductor_packages = [
             'bsdmainutils',
