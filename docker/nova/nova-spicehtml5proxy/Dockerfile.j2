@@ -8,9 +8,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
 
+        # FIXME(mgoddard): Removed spice-html5.
         {% set nova_spicehtml5proxy_packages = [
             'openstack-nova-spicehtml5proxy',
-            'spice-html5'
         ] %}
 
         {% if distro_python_version.startswith('3') %}
@@ -20,6 +20,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% else %}
         {% set nova_spicehtml5proxy_packages = nova_spicehtml5proxy_packages + [
             'numpy',
+            'spice-html5'
         ] %}
         {% endif %}
 
@@ -35,10 +36,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
 
+        # FIXME(mgoddard): Removed spice-html5.
         {% set nova_spicehtml5proxy_packages = [
-            'spice-html5'
         ] %}
-
         {% if distro_python_version.startswith('3') %}
         {% set nova_spicehtml5proxy_packages = nova_spicehtml5proxy_packages + [
             'python3-numpy',
@@ -46,6 +46,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% else %}
         {% set nova_spicehtml5proxy_packages = nova_spicehtml5proxy_packages + [
             'numpy',
+            'spice-html5'
         ] %}
         {% endif %}
 
