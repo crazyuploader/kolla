@@ -5,7 +5,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+# FIXME(mgoddard): Removed ceph repo.
+{% if base_package_type != 'rpm' %}
 {{ macros.enable_extra_repos(['ceph']) }}
+{% endif %}
 
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
@@ -76,21 +79,21 @@ RUN rm -f /etc/nova/nova-compute.conf
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
 
+        # FIXME(mgoddard): Removed ceph-common.
         {% set nova_compute_packages = [
-            'ceph-common',
             'device-mapper-multipath',
             'dosfstools',
             'e2fsprogs',
             'genisoimage',
             'iscsi-initiator-utils',
-            'libvirt-python',
             'libosinfo',
             'nfs-utils',
             'openvswitch',
             'parted',
-            'python-libguestfs',
-            'python-rtslib',
-            'qemu-img-ev',
+            'python3-libguestfs',
+            'python3-libvirt',
+            'python3-rtslib',
+            'qemu-img',
             'sysfsutils',
             'targetcli',
             'xfsprogs'
