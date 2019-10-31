@@ -16,20 +16,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'libvirt-client',
         'libvirt-daemon',
         'libvirt-daemon-config-nwfilter',
-        'libvirt-daemon-driver-lxc',
         'libvirt-daemon-driver-nwfilter',
         'openvswitch',
+        'qemu-kvm',
         'trousers'
     ] %}
-    {% if base_distro in ['centos'] %}
-        {% set nova_libvirt_packages = nova_libvirt_packages + [
-            'qemu-kvm-ev'
-        ] %}
-    {% else %}
-        {% set nova_libvirt_packages = nova_libvirt_packages + [
-            'qemu-kvm'
-        ] %}
-    {% endif %}
 
 {% elif base_package_type == 'deb' %}
 
