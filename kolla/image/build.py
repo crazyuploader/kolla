@@ -152,7 +152,6 @@ UNBUILDABLE_IMAGES = {
         "elasticsearch", # Missing elasticsearch repo
         "etcd",          # Missing etcd package
         "fluentd",       # Missing td-agent repo
-        "glance-base",   # Missing Ceph repo
         "gnocchi-base",  # Missing Ceph repo
         "hacluster-base", # Missing hacluster repo
         "ironic-conductor", # Missing shellinabox package
@@ -160,8 +159,6 @@ UNBUILDABLE_IMAGES = {
         "manila-share",  # Missing Ceph repo
         "mongodb",       # Missing mongodb and mongodb-server packages
         "monasca-grafana", # Using python2
-        "nova-compute",  # Missing Ceph repo
-        "nova-libvirt",  # Missing Ceph repo
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "opendaylight",  # Missing opendaylight repo
         "ovsdpdk",       # Not supported on CentOS
