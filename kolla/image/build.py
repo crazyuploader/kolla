@@ -140,6 +140,7 @@ UNBUILDABLE_IMAGES = {
 
     'centos': {
         "ovsdpdk",
+        "tgtd",          # No scsi-target-utils on CentOS 8.
     },
 
     'debian': {
