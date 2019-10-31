@@ -8,8 +8,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
 
+        # FIXME(mgoddard): Removed ceph-common.
         {% set nova_compute_packages = [
-            'ceph-common',
             'device-mapper-multipath',
             'e2fsprogs',
             'genisoimage',
@@ -35,6 +35,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python-libguestfs',
             'python-oslo-vmware',
             'python-rtslib'
+        ] %}
+        {% endif %}
+        {% if base_distro != 'centos' or distro_package_manager != 'dnf' %}
+        {% set nova_compute_packages = nova_compute_packages + [
+            'ceph-common',
         ] %}
         {% endif %}
 
@@ -74,8 +79,8 @@ RUN rm -f /etc/nova/nova-compute.conf
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
 
+        # FIXME(mgoddard): Removed ceph-common.
         {% set nova_compute_packages = [
-            'ceph-common',
             'device-mapper-multipath',
             'dosfstools',
             'e2fsprogs',

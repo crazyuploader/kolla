@@ -13,11 +13,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'openstack-glance'
         ] %}
         {% if distro_python_version.startswith('3') %}
+        # FIXME(mgoddard): Removed python3-rados and python3-rbd for CentOS 8.
         {% set glance_base_packages = glance_base_packages + [
             'python3-oslo-vmware',
-            'python3-rados',
-            'python3-rbd'
         ] %}
+            {% if base_distro != 'centos' %}
+            {% set glance_base_packages = glance_base_packages + [
+                'python3-rados',
+                'python3-rbd',
+            ] %}
+            {% endif %}
         {% else %}
         {% set glance_base_packages = glance_base_packages + [
             'python-oslo-vmware',
@@ -41,11 +46,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
+        # FIXME(mgoddard): Removed python3-rados and python3-rbd for CentOS 8.
         {% if distro_python_version.startswith('3') %}
         {% set glance_base_packages = [
-            'python3-rados',
-            'python3-rbd'
         ] %}
+            {% if base_distro != 'centos' %}
+            {% set glance_base_packages = glance_base_packages + [
+                'python3-rados',
+                'python3-rbd',
+            ] %}
+            {% endif %}
         {% else %}
         {% set glance_base_packages = [
             'python-rados',
