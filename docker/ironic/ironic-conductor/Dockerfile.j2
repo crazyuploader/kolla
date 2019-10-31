@@ -5,11 +5,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+# FIXME(mgoddard): Remove ceph for CentOS8.
+{% if distro_package_manager != 'dnf' %}
 {{ macros.enable_extra_repos(['ceph']) }}
+{% endif %}
 
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
         # TODO(Jeffrey4l): no python-oneviewclient
+        # FIXME(mgoddard): Removed shellinabox for CentOS 8.
         {% set ironic_conductor_packages = [
             'dosfstools',
             'e2fsprogs',
@@ -19,7 +23,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'openstack-ironic-staging-drivers',
             'parted',
             'psmisc',
-            'shellinabox',
             'util-linux',
             'xfsprogs'
         ] %}
@@ -84,6 +87,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% endif %}
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
+        # FIXME(mgoddard): Removed shellinabox for CentOS 8.
         {% set ironic_conductor_packages = [
             'dosfstools',
             'e2fsprogs',
@@ -92,7 +96,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'ipmitool',
             'parted',
             'psmisc',
-            'shellinabox',
             'util-linux',
             'xfsprogs',
         ] %}

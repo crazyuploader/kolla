@@ -7,12 +7,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='cinder') }}
 
+# FIXME(mgoddard): Removed ceph on CentOS 8.
+{% if distro_package_manager != 'dnf' %}
 {{ macros.enable_extra_repos(['ceph']) }}
+{% endif %}
 
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
+        # FIXME(mgoddard): Removed ceph-common on CentOS 8.
         {% set cinder_base_packages = [
-                'ceph-common',
                 'lvm2',
                 'cryptsetup',
                 'openstack-cinder'
@@ -27,6 +30,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set cinder_base_packages = cinder_base_packages + [
                 'python-automaton',
                 'python-oslo-vmware'
+        ] %}
+        {% endif %}
+        {% if distro_package_manager == 'yum' %}
+        {% set cinder_base_packages = cinder_base_packages + [
+                'ceph-common',
         ] %}
         {% endif %}
     {% elif base_package_type == 'deb' %}
@@ -44,9 +52,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.install_packages(cinder_base_packages | customizable("packages")) }}
 
 {% elif install_type == 'source' %}
+    # FIXME(mgoddard): Remove ceph-common on CentOS.
     {% if base_package_type == 'rpm' %}
         {% set cinder_base_packages = [
-                'ceph-common',
                 'lvm2',
                 'cryptsetup',
         ] %}
@@ -58,6 +66,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             {% set cinder_base_packages = cinder_base_packages + [
                  'qemu-img-ev'
             ] %}
+        {% endif %}
+        {% if distro_package_manager == 'yum' %}
+        {% set cinder_base_packages = cinder_base_packages + [
+                'ceph-common',
+        ] %}
         {% endif %}
     {% elif base_package_type == 'deb' %}
         {% set cinder_base_packages = [
