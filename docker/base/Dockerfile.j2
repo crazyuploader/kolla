@@ -85,43 +85,49 @@ RUN {{ macros.install_packages(base_centos_language_packages | customizable("cen
 ] %}
 
 {% if base_arch == 'x86_64' %}
+    # FIXME(mgoddard): Removed:
+    # - crmsh.repo
+    # - elasticsearch.repo
+    # - opendaylight.repo
+    # - td.repo
     {% set base_yum_repo_files = [
-        'crmsh.repo',
-        'elasticsearch.repo',
         'grafana.repo',
         'influxdb.repo',
-        'opendaylight.repo',
         'rabbitmq_rabbitmq-server.repo',
-        'td.repo'
     ] %}
 
+    # FIXME(mgoddard): Removed:
+    # - https://artifacts.elastic.co/GPG-KEY-elasticsearch
+    # - https://packages.treasuredata.com/GPG-KEY-td-agent
     {% set base_yum_repo_keys = [
-        'https://artifacts.elastic.co/GPG-KEY-elasticsearch',
         'https://packages.grafana.com/gpg.key',
         'https://repos.influxdata.com/influxdb.key',
         'https://packagecloud.io/gpg.key',
-        'https://packages.treasuredata.com/GPG-KEY-td-agent'
     ] %}
 {% elif base_arch == 'aarch64' %}
+    # FIXME(mgoddard): Removed:
+    # - elasticsearch.repo
     {% set base_yum_repo_files = [
-        'elasticsearch.repo',
         'grafana.repo',
-        'rabbitmq_rabbitmq-server.repo'
+        'rabbitmq_rabbitmq-server.repo',
     ] %}
 
+    # FIXME(mgoddard): Removed:
+    # - https://artifacts.elastic.co/GPG-KEY-elasticsearch
     {% set base_yum_repo_keys = [
-        'https://artifacts.elastic.co/GPG-KEY-elasticsearch',
         'https://packages.grafana.com/gpg.key',
         'https://packagecloud.io/gpg.key',
     ] %}
 {% elif base_arch == 'ppc64le' %}
+    # FIXME(mgoddard): Removed:
+    # - elasticsearch.repo
     {% set base_yum_repo_files = [
-        'elasticsearch.repo',
-        'rabbitmq_rabbitmq-server.repo'
+        'rabbitmq_rabbitmq-server.repo',
     ] %}
 
+    # FIXME(mgoddard): Removed:
+    # - https://artifacts.elastic.co/GPG-KEY-elasticsearch
     {% set base_yum_repo_keys = [
-        'https://artifacts.elastic.co/GPG-KEY-elasticsearch',
         'https://packagecloud.io/gpg.key',
     ] %}
 {% endif %}
@@ -181,16 +187,18 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
 {% endif %}
 {% endblock %}
 
+# FIXME(mgoddard): Removed:
+# - /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-OpsTools
+# - /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Storage
+# - /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Virtualization
 {% set base_centos_yum_repo_keys = [
-    '/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-OpsTools',
-    '/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Storage',
-    '/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Virtualization'
 ] %}
 
+# FIXME(mgoddard): Removed:
+# - centos-release-ceph-nautilus
+# - centos-release-opstools
+# - centos-release-qemu-ev
 {% set base_centos_yum_repo_packages = [
-    'centos-release-ceph-nautilus',
-    'centos-release-opstools',
-    'centos-release-qemu-ev',
     'epel-release',
 ] %}
 
@@ -208,11 +216,12 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
     ] %}
 {% endif %}
 
+# FIXME(mgoddard): Removed:
+# - centos-ceph-nautilus
+# - centos-nfs-ganesha28
+# - centos-qemu-ev
+# - influxdb
 {% set base_centos_yum_repos_to_disable = [
-    'centos-ceph-nautilus',
-    'centos-nfs-ganesha28',
-    'centos-qemu-ev',
-    'influxdb'
 ] %}
 
 RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("centos_yum_repo_packages"), chain=True, clean=False) }} \
