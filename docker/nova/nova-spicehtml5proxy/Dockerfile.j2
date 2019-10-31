@@ -35,9 +35,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
 
+        # FIXME(mgoddard): Removed spice-html5.
         {% set nova_spicehtml5proxy_packages = [
-            'numpy',
-            'spice-html5'
+            'python3-numpy',
         ] %}
 
     {% elif base_package_type == 'deb' %}
