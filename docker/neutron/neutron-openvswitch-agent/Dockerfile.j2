@@ -9,6 +9,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% if base_package_type == 'rpm' %}
 
         {% set neutron_openvswitch_agent_packages = [
+            'iptables',
             'openstack-neutron-openvswitch',
             'openvswitch'
         ] %}
@@ -18,6 +19,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set neutron_openvswitch_agent_packages = [
             'neutron-openvswitch-agent',
             'openvswitch-switch'
+        ] %}
+
+    {% endif %}
+{% elif install_type == 'source' %}
+    {% if base_package_type == 'rpm' %}
+
+        {% set neutron_openvswitch_agent_packages = [
+            'iptables',
         ] %}
 
     {% endif %}
