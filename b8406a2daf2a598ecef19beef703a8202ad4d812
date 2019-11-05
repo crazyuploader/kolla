@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_de40cc37",
+        "filename": "docker/swift/swift-base/swift_sudoers",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2019-11-05T12:52:12Z",
+      "side": 1,
+      "message": "I think this will allow any command starting with \u0027/bin/chown swift\\:swift /srv/node/\u0027 to be executed, which could lead to a security hole.\n\nAfter shell globbing, the resulting command will actually be something like this IIUC:\n\n/bin/chown swift\\:swift /srv/node/x /srv/node/y /srv/node/z\n\nhttps://blog.compass-security.com/2012/10/dangerous-sudoers-entries-part-4-wildcards/",
+      "range": {
+        "startLine": 3,
+        "startChar": 61,
+        "endLine": 3,
+        "endChar": 62
+      },
+      "revId": "b8406a2daf2a598ecef19beef703a8202ad4d812",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
