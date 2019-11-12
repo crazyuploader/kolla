@@ -14,6 +14,11 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 {% elif install_type == 'source' %}
 
+{% if base_package_type == 'rpm' and base_distro_tag.startswith('7') %}
+RUN echo 'CentOS 7 uses Python 2 while searchlight uses Python 3.' \
+    && /bin/false
+{% endif %}
+
 ADD searchlight-base-archive /searchlight-base-source
 
 {% set searchlight_base_pip_packages = [
