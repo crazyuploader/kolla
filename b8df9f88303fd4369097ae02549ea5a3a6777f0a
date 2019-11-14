@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_ad377e4b",
+        "filename": "docker/ovn/ovn-nb-db-server/start_nb_db_server.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 10237
+      },
+      "writtenOn": "2019-11-14T10:37:21Z",
+      "side": 1,
+      "message": "ovn-ctl takes care of that and there are default values [1]\n\nFrom tripleo point of view, I honestly don\u0027t see a need to configure these paths.\nDo you think this would be required for k-a ?\n\nLet me know if you think it needs to be supported.\n\nIf it needs to be supported, I think it can be support something like this\n\ni.e user/deployment tool need to call this script with the same arguments which ovn-ctl expects.  Like\n\n\"start_nb_db_server.sh --ovn-nb-logfile\u003d/var/log/ovn/foo.log --db-nb-port\u003d6789 --with-dbdir\u003d/etc/foo/ovn/ ...\"\n\nAnd this script will internally invoke ovn-ctl with the same args.\n\n\n[1] - https://github.com/ovn-org/ovn/blob/master/utilities/ovn-ctl#L665",
+      "parentUuid": "3fa7e38b_f0b5547f",
+      "revId": "b8df9f88303fd4369097ae02549ea5a3a6777f0a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_9052e034",
         "filename": "docker/ovn/ovn-sb-db-server/Dockerfile.j2",
         "patchSetId": 6
