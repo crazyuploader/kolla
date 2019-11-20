@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_3493875e",
+        "filename": "docker/elasticsearch/elasticsearch-curator/Dockerfile.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2019-11-20T17:58:41Z",
+      "side": 1,
+      "message": "Thanks, missed that change",
+      "parentUuid": "3fa7e38b_b94a1580",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 43
+      },
+      "revId": "e08951d1a6c1a88dadc11c7ead0b7ac512c29c0a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_993ab9e3",
         "filename": "docker/elasticsearch/elasticsearch-curator/Dockerfile.j2",
         "patchSetId": 4
@@ -59,6 +83,24 @@
       "writtenOn": "2019-11-20T14:41:45Z",
       "side": 1,
       "message": "only available as pip packages? So maybe we should fail the -binary build with a message that there are no binary packages available?",
+      "revId": "e08951d1a6c1a88dadc11c7ead0b7ac512c29c0a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_94aa7b81",
+        "filename": "docker/elasticsearch/elasticsearch-curator/Dockerfile.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2019-11-20T17:58:41Z",
+      "side": 1,
+      "message": "I don\u0027t think the non-OpenStack images differentiate between source and binary?\n\nThere are packages, at least rpms we could use form the elastic repo. Is there a reason why we would prefer those over pip?",
+      "parentUuid": "3fa7e38b_993ab9e3",
       "revId": "e08951d1a6c1a88dadc11c7ead0b7ac512c29c0a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -82,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_94dcbb45",
+        "filename": "docker/elasticsearch/elasticsearch-curator/Dockerfile.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2019-11-20T17:58:41Z",
+      "side": 1,
+      "message": "Unfortunately the \u0027cron\u0027 image contains logrotate. We could split the \u0027cron\u0027 image in two and then make this inherit from the part which contains only cron. Is it worth it?",
+      "parentUuid": "3fa7e38b_f9288d98",
+      "revId": "e08951d1a6c1a88dadc11c7ead0b7ac512c29c0a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_5909a12e",
         "filename": "docker/elasticsearch/elasticsearch-curator/extend_start.sh",
         "patchSetId": 4
@@ -93,6 +153,24 @@
       "writtenOn": "2019-11-20T14:41:45Z",
       "side": 1,
       "message": "if [[ $(stat -c %a /var/log/kolla/elasticsearch) !\u003d \"755\" ]]; then\n    chmod 755 /var/log/kolla/elasticsearch\nfi",
+      "revId": "e08951d1a6c1a88dadc11c7ead0b7ac512c29c0a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e38b_940efbe1",
+        "filename": "docker/elasticsearch/elasticsearch-curator/extend_start.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2019-11-20T17:58:41Z",
+      "side": 1,
+      "message": "The log folder permissions are handled in the Kolla Ansible patch",
+      "parentUuid": "3fa7e38b_5909a12e",
       "revId": "e08951d1a6c1a88dadc11c7ead0b7ac512c29c0a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
