@@ -6,15 +6,25 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% import "macros.j2" as macros with context %}
 
 {% block skydive_agent_install %}
-{% if base_package_type == 'rpm' %}
-    {% set skydive_agent_packages = [
-        'openvswitch',
-        'skydive-agent'
-    ] %}
-{% elif base_package_type == 'deb' %}
-    {% set skydive_agent_packages = ['openvswitch-common'] %}
+
+{% if base_arch == 'x86_64' %}
+    {% if install_type == 'binary' %}
+        {% if base_package_type == 'rpm' %}
+            {% set skydive_agent_packages = [
+                'openvswitch',
+                'skydive-agent'
+            ] %}
+            {{ macros.install_packages(skydive_agent_packages | customizable("packages")) }}
+        {% else %}
+            RUN echo '{{ install_type }} on {{ base_distro }} not yet available' \
+            && /bin/false
+        {% endif %}
+    {% endif %}
+{% else %}
+    RUN echo '{{ install_type }} on {{ base_distro }} not yet available on non x86_64 platforms' \
+    && /bin/false
 {% endif %}
-{{ macros.install_packages(skydive_agent_packages | customizable("packages")) }}
+
 {% endblock %}
 
 {% block skydive_agent_footer %}{% endblock %}
