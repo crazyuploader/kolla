@@ -9,40 +9,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block rabbitmq_install %}
 {% if base_package_type == 'rpm' %}
-# NOTE(mandre) Remove rabbitmq-server pinning once package dependencies are met
-# https://bugs.launchpad.net/kolla/+bug/1814233
     {% set rabbitmq_packages = [
-        'erlang-hipe',
         'hostname',
-        'rabbitmq-server-3.7.10'
+        'rabbitmq-server-3.7.*',
     ] %}
 
 {% elif base_package_type == 'deb' %}
     {% set rabbitmq_packages = [
-        'erlang-nox',
-        'logrotate'
+        'logrotate',
+        'rabbitmq-server=3.7.*',
     ] %}
-
-    {% if base_distro == 'debian' %}
-         {% set rabbitmq_packages = rabbitmq_packages + [
-             'rabbitmq-server',
-         ] %}
-    {% else %}
-         {% set rabbitmq_packages = rabbitmq_packages + [
-             'rabbitmq-server=3.7.10-1',
-         ] %}
-    {% endif %}
-
-    {% if base_arch == 'aarch64' %}
-         {% set rabbitmq_packages = rabbitmq_packages + [
-             'erlang-base',
-         ] %}
-    {% else %}
-         {% set rabbitmq_packages = rabbitmq_packages + [
-             'erlang-base-hipe',
-         ] %}
-
-    {% endif %}
 
 {% endif %}
 
