@@ -12,6 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import os
+import yaml
+
 
 def debian_package_install(packages, clean_package_cache=True):
     """Jinja utility method for building debian-based package install command.
@@ -64,3 +67,44 @@ def debian_package_install(packages, clean_package_cache=True):
 
     # return the list of commands
     return ' && '.join(cmds)
+
+
+def enable_repos(reponames, base_package_type, base_distro, base_arch):
+    """NOTE(hrw): we need to handle CentOS, Debian and Ubuntu with one macro.
+
+    Repo names have to be simple names mapped to proper ones.  So 'ceph' ==
+    'centos-ceph-nautilus' for CentOS, UCA for Ubuntu (enabled by default) and
+    something else for Debian.
+    """
+    repofile = os.path.dirname(os.path.realpath(__file__)) + '/../repos.yaml'
+    with open(repofile, 'r') as repos_file:
+        repo_data = {}
+        for name, params in yaml.safe_load(repos_file).items():
+            repo_data[name] = params
+
+    commands = ''
+    if base_package_type == 'rpm':
+        # NOTE(hrw): we enable all repos at once
+        commands = 'yum-config-manager '
+        repo_list = repo_data['centos']
+    elif base_package_type == 'deb' and base_distro == 'debian':
+        repo_list = repo_data['debian']
+    elif base_package_type == 'deb' and base_distro == 'ubuntu':
+        repo_list = repo_data['ubuntu']
+
+    for repo in reponames:
+        try:
+            if base_package_type == 'rpm':
+                commands += (' --enable %s' %
+                             repo_list[repo])
+            elif base_package_type == 'deb':
+                commands += ('echo "%s" >/etc/apt/sources.list.d/%s.list; ' %
+                             (repo_list[repo], repo))
+
+        except KeyError:
+            pass
+
+    if commands:
+        commands = 'RUN %s' % commands
+
+    return commands
