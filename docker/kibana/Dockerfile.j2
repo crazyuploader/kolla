@@ -5,6 +5,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{% if base_package_type == 'rpm' %}
+{% set kibana_centos_yum_repos_to_enable = [
+    'elasticsearch-kibana-logstash-5.x',
+] %}
+
+{{ macros.enable_yum_repos(kibana_centos_yum_repos_to_enable) }}
+
+{% endif %}
 {{ macros.configure_user(name='kibana') }}
 
 {% set kibana_packages = ['kibana'] %}

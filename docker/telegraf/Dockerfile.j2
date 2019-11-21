@@ -17,6 +17,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% set telegraf_packages = telegraf_packages + [
         'collectd'
     ] %}
+    {% set telegraf_centos_yum_repos_to_enable = [
+        'influxdb',
+    ] %}
+
+    {{ macros.enable_yum_repos(telegraf_centos_yum_repos_to_enable) }}
+
     {% if distro_python_version.startswith('3') %}
     {% set telegraf_packages = telegraf_packages + [
         'python3-pip'

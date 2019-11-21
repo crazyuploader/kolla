@@ -9,6 +9,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if base_package_type == 'rpm' %}
 
+{% set ceph_centos_yum_repos_to_enable = [
+    'centos-ceph-nautilus',
+    'centos-nfs-ganesha28',
+] %}
+
+{{ macros.enable_yum_repos(ceph_centos_yum_repos_to_enable) }}
+
    {% set ceph_base_packages = [
         'btrfs-progs',
         'ceph',

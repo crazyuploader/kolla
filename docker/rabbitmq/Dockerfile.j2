@@ -17,6 +17,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'rabbitmq-server-3.7.10'
     ] %}
 
+    {% set rabbitmq_centos_yum_repos_to_enable = [
+       'rabbitmq_rabbitmq-server',
+    ] %}
+
+    {{ macros.enable_yum_repos(rabbitmq_centos_yum_repos_to_enable) }}
+
 {% elif base_package_type == 'deb' %}
     {% set rabbitmq_packages = [
         'erlang-nox',
