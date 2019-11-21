@@ -18,7 +18,6 @@ import os
 import re
 import subprocess  # nosec
 import sys
-
 import yaml
 
 
@@ -93,20 +92,7 @@ def load_all_info(openstack_release):
             for project in latest_release['projects']:
                 project_name = project['repo'].split('/')[-1]
 
-                if 'tarball-base' in project:
-                    tarball_base = project['tarball-base']
-                elif 'repository-settings' in info:
-                    try:
-                        repo = project['repo']
-                        repository_settings = info['repository-settings'][repo]
-                        tarball_base = repository_settings['tarball-base']
-                    except KeyError:
-                        tarball_base = project_name
-
-                projects[project_name] = {'latest_version': latest_version,
-                                          'tarball_base': tarball_base}
-                projects[tarball_base] = {'latest_version': latest_version,
-                                          'tarball_base': tarball_base}
+                projects[project_name] = {'latest_version': latest_version}
 
     return projects
 
@@ -122,7 +108,10 @@ def main():
                         help='Whether update independent projects')
     parser.add_argument('--check', '-c',
                         default=False, action='store_true',
-                        help='Run without update config.py file')
+                        help='Run without update sources file')
+    parser.add_argument('--master', '-m',
+                        default=False, action='store_true',
+                        help='Reset OpenStack projects to master')
     conf = parser.parse_args(sys.argv[1:])
 
     if not conf.openstack_release:
@@ -139,12 +128,12 @@ def main():
     projects = load_all_info(openstack_release=conf.openstack_release)
     independents_projects = load_all_info(openstack_release='_independent')
 
-    with open(os.path.join(PROJECT_ROOT, 'kolla/common/config.py')) as f:
-        config_py = f.read()
+    sources_file = os.path.join(PROJECT_ROOT, 'kolla/common/sources.yaml')
+    config_sources = yaml.safe_load(open(sources_file))
 
-    for key in sorted(config.SOURCES):
+    for key in sorted(config_sources):
         independent_project = False
-        value = config.SOURCES[key]
+        value = config_sources[key]
         if key in SKIP_PROJECTS:
             LOG.info('%s is skipped: %s', key, SKIP_PROJECTS[key])
             continue
@@ -157,16 +146,20 @@ def main():
         else:
             raise ValueError('Can not parse "%s"' % filename)
 
-        if project_name == "requirements":
+        # NOTE(hrw) requirements-stable-train.tar.gz went to 'else' block
+        if project_name.startswith("requirements"):
             # Use the stable branch for requirements.
-            latest_tag = "stable-{}".format(conf.openstack_release)
-            tarball_base = project_name
+            if project_name.endswith('-stable'):
+                latest_tag = "{}".format(conf.openstack_release)
+            else:
+                latest_tag = "stable-{}".format(conf.openstack_release)
         elif project_name in projects:
-            latest_tag = projects[project_name]['latest_version']
-            tarball_base = projects[project_name]['tarball_base']
+            if conf.master:
+                latest_tag = 'master'
+            else:
+                latest_tag = projects[project_name]['latest_version']
         elif project_name in independents_projects:
             latest_tag = independents_projects[project_name]['latest_version']
-            tarball_base = independents_projects[project_name]['tarball_base']
             independent_project = True
         else:
             LOG.warning('Can not find %s project release',
@@ -179,18 +172,16 @@ def main():
                             ' manually. Possible need upgrade from %s to %s',
                             project_name, old_tag, latest_tag)
                 continue
-            LOG.info('Update %s from %s to %s %s', project_name, old_tag,
-                     tarball_base, latest_tag)
-            # starting "'" to replace whole filenames not partial ones
-            # so nova does not change blazar-nova
-            old_str = "'{}-{}".format(project_name, old_tag)
-            new_str = "'{}-{}".format(tarball_base, latest_tag)
-            config_py = config_py.replace(old_str, new_str)
+            LOG.info('Update %s from %s to %s', project_name, old_tag,
+                     latest_tag)
+            config_sources[key]['location'] = location.replace(old_tag,
+                                                               latest_tag)
 
     if not conf.check:
-        with open(os.path.join(PROJECT_ROOT, 'kolla/common/config.py'),
+        with open(os.path.join(PROJECT_ROOT, 'kolla/common/sources.yaml'),
                   'w') as f:
-            f.write(config_py)
+            f.write('---\n')
+            f.write(yaml.dump(config_sources))
 
 
 if __name__ == '__main__':
