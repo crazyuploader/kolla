@@ -7,6 +7,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='gnocchi') }}
 
+{% if base_package_type == 'rpm' %}
+    {% set ceph_centos_yum_repos_to_enable = [
+        'centos-ceph-nautilus',
+    ] %}
+{{ macros.enable_yum_repos(ceph_centos_yum_repos_to_enable) }}
+{% endif %}
+
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
 

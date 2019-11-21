@@ -14,6 +14,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'java-1.8.0-openjdk-headless',
         'opendaylight',
     ] %}
+
+    {% set opendaylight_centos_yum_repos_to_enable = [
+        'opendaylight',
+    ] %}
+
+    {{ macros.enable_yum_repos(opendaylight_centos_yum_repos_to_enable) }}
+
 {% elif base_package_type == 'deb' %}
 
     {% if base_distro == 'debian' %}

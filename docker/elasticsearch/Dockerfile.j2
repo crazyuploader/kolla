@@ -8,6 +8,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.configure_user(name='elasticsearch', shell='/bin/bash', homedir='/usr/share/elasticsearch') }}
 
 {% if base_package_type == 'rpm' %}
+
+{% set elasticsearch_centos_yum_repos_to_enable = [
+    'elasticsearch-kibana-logstash-5.x',
+] %}
+
+{{ macros.enable_yum_repos(elasticsearch_centos_yum_repos_to_enable) }}
+
     {% set elasticsearch_packages = [
         'elasticsearch',
         'java-1.8.0-openjdk-headless',

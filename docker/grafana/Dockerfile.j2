@@ -7,6 +7,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% set grafana_packages = ['grafana'] %}
 
+{% if base_package_type == 'rpm' %}
+{% set grafana_centos_yum_repos_to_enable = [
+    'grafana',
+] %}
+
+{{ macros.enable_yum_repos(grafana_centos_yum_repos_to_enable) }}
+
+{% endif %}
+
 {% if base_arch not in ['aarch64', 'x86_64'] %}
 
 RUN echo 'There are no Grafana external repositories for {{ base_arch }}' \

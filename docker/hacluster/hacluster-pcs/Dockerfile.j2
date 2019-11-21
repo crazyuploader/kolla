@@ -5,6 +5,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{% if base_package_type == 'rpm' %}
+{% set hacluster_pcs_centos_yum_repos_to_enable = [
+    'network_ha-clustering_Stable',
+] %}
+
+{{ macros.enable_yum_repos(hacluster_pcs_centos_yum_repos_to_enable) }}
+
+{% endif %}
+
+
 {% set hacluster_pcs_packages = ['pcs','crmsh'] %}
 {{ macros.install_packages(hacluster_pcs_packages | customizable("packages")) }}
 

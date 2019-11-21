@@ -118,3 +118,11 @@ RUN apt-get update \
     {% endfor %}
 {%- endif %}
 {%- endmacro %}
+
+{% macro enable_yum_repos(repos) %}
+
+{%- for repo in repos %}
+    {%- if loop.first %}RUN {% else %} && {% endif %} yum-config-manager --enable {{ repo }} {% if not loop.last %}  {% endif -%}
+{% endfor -%}
+
+{% endmacro %}
