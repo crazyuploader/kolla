@@ -78,6 +78,7 @@ COPY yum.conf /etc/yum.conf
         'influxdb.repo',
         'opendaylight.repo',
         'rabbitmq_rabbitmq-server.repo',
+        'rabbitmq_rabbitmq-erlang.repo',
         'td.repo'
     ] %}
 
@@ -86,6 +87,7 @@ COPY yum.conf /etc/yum.conf
         'https://packages.grafana.com/gpg.key',
         'https://repos.influxdata.com/influxdb.key',
         'https://packagecloud.io/gpg.key',
+        'https://dl.bintray.com/rabbitmq/Keys/rabbitmq-release-signing-key.asc',
         'https://packages.treasuredata.com/GPG-KEY-td-agent'
     ] %}
 {% elif base_arch == 'aarch64' %}
@@ -361,8 +363,10 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
     ] %}
     {% set remote_apt_keys = [
       'https://packagecloud.io/rabbitmq/rabbitmq-server/gpgkey',
+      'https://dl.bintray.com/rabbitmq/Keys/rabbitmq-release-signing-key.asc',
       'https://packages.grafana.com/gpg.key',
-      'https://repos.influxdata.com/influxdb.key'
+      'https://repos.influxdata.com/influxdb.key',
+      'http://obs.linaro.org/home:/marcin.juszkiewicz/ubuntu-bionic/Release.key',
     ] %}
 {% elif base_distro == 'debian' %}
     {% set base_apt_keys = [
@@ -373,6 +377,9 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
       'https://packages.grafana.com/gpg.key',
       'http://buster-train.debian.net/debian/dists/pubkey.gpg',
       'https://packages.treasuredata.com/GPG-KEY-td-agent',
+      'https://packagecloud.io/rabbitmq/rabbitmq-server/gpgkey',
+      'https://dl.bintray.com/rabbitmq/Keys/rabbitmq-release-signing-key.asc',
+      'http://obs.linaro.org/home:/marcin.juszkiewicz/debian-buster/Release.key',
     ] %}
     {% set base_apt_packages = base_apt_packages +
       ['sudo',]
