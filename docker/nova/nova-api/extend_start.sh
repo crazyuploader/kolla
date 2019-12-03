@@ -1,5 +1,7 @@
 #!/bin/bash
 
+. /usr/local/bin/kolla_functions
+
 # TODO(dszumski): When Nova Conductor in Kolla Ansible supports triggering DB
 # operations, we should review this script and remove any duplicate
 # operations. This is probably anything that isn't to do with the API.
@@ -26,14 +28,7 @@ fi
 
 # Assume the service runs on top of Apache when user is root
 if [[ "$(whoami)" == 'root' ]]; then
-    # NOTE(pbourke): httpd will not clean up after itself in some cases which
-    # results in the container not being able to restart. (bug #1489676, 1557036)
-    if [[ "${KOLLA_BASE_DISTRO}" =~ debian|ubuntu ]]; then
-        # Loading Apache2 ENV variables
-        . /etc/apache2/envvars
-        install -d /var/run/apache2/
-        rm -rf /var/run/apache2/*
-    else
-        rm -rf /var/run/httpd/* /run/httpd/* /tmp/httpd*
-    fi
+    kolla_apache_cleanup
 fi
+
+kolla_apache_logs_symlink nova
