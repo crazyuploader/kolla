@@ -29,6 +29,9 @@ if [[ $(stat -c %a ${KEYSTONE_LOG_DIR}) != "755" ]]; then
     chmod 755 ${KEYSTONE_LOG_DIR}
 fi
 
+#Update /etc/httpd/logs symlink to log to /var/log/kolla/keystone
+rm -f /etc/httpd/logs && ln -sf /var/log/kolla/keystone /etc/httpd/logs
+
 EXTRA_KEYSTONE_MANAGE_ARGS=${EXTRA_KEYSTONE_MANAGE_ARGS-}
 # Upgrade and exit if KOLLA_UPGRADE variable is set. This catches all cases
 # of the KOLLA_UPGRADE variable being set, including empty.
