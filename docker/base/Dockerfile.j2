@@ -390,6 +390,7 @@ RUN apt-get update \
     && apt-get -y upgrade \
     && apt-get -y dist-upgrade \
     && apt-get -y install --no-install-recommends \
+    {% if base_distro == 'debian' %} -t stretch-backports {% endif %} \
     {%- for package in base_apt_packages | customizable('apt_packages') %}
         {{ package }} \
     {%- endfor %}
