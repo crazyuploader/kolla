@@ -16,7 +16,6 @@ import os
 import yaml
 
 from jinja2 import contextfunction
-from jinja2.runtime import Undefined
 
 
 def debian_package_install(packages, clean_package_cache=True):
@@ -88,21 +87,23 @@ def enable_repos(context, reponames):
 
     # TODO(hrw): add checks for isinstance() and raise proper exception
     base_package_type = context.get('base_package_type')
-    if isinstance(base_package_type, Undefined):
-        raise
-
     base_distro = context.get('base_distro')
     base_arch = context.get('base_arch')
     distro_package_manager = context.get('distro_package_manager')
+
+    # NOTE(hrw): if something is wrong with template variables
+    if base_package_type is None or base_distro is None or base_arch is None \
+       or (base_package_type == 'rpm' and distro_package_manager is None):
+        return ''
 
     commands = ''
 
     if base_package_type == 'rpm':
         # NOTE(hrw): we enable all repos with one call
         if distro_package_manager == 'yum':
-            commands = 'yum-config-manager '
+            commands = 'yum-config-manager'
         elif distro_package_manager == 'dnf':
-            commands = 'dnf config-manager '
+            commands = 'dnf config-manager'
 
     try:
         repo_list = repo_data['%s-%s' % (base_distro, base_arch)]
