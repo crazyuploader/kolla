@@ -16,7 +16,6 @@ import os
 import yaml
 
 from jinja2 import contextfunction
-from jinja2.runtime import Undefined
 
 
 def debian_package_install(packages, clean_package_cache=True):
@@ -86,23 +85,12 @@ def enable_repos(context, reponames):
         for name, params in yaml.safe_load(repos_file).items():
             repo_data[name] = params
 
-    # TODO(hrw): add checks for isinstance() and raise proper exception
     base_package_type = context.get('base_package_type')
-    if isinstance(base_package_type, Undefined):
-        raise
-
     base_distro = context.get('base_distro')
     base_arch = context.get('base_arch')
     distro_package_manager = context.get('distro_package_manager')
 
     commands = ''
-
-    if base_package_type == 'rpm':
-        # NOTE(hrw): we enable all repos with one call
-        if distro_package_manager == 'yum':
-            commands = 'yum-config-manager '
-        elif distro_package_manager == 'dnf':
-            commands = 'dnf config-manager '
 
     try:
         repo_list = repo_data['%s-%s' % (base_distro, base_arch)]
@@ -116,12 +104,24 @@ def enable_repos(context, reponames):
                 commands += ' --enable %s' % repo_list[repo]
             elif base_package_type == 'deb':
                 commands += 'echo "%s" ' % repo_list[repo]
-                commands += '>/etc/apt/sources.list.d/%s.list; ' % repo
+                commands += '>/etc/apt/sources.list.d/%s.list && ' % repo
         except KeyError:
             pass
         # NOTE(hrw): tripleo builds have empty repolist
         except TypeError:
             pass
+
+    if base_package_type == 'rpm' and repo_list is not None and commands:
+        # NOTE(hrw): if repo_list is None then we have no repos defined
+        # if commands is empty then no are repos to enable
+        # otherwise we need to add command to handle repositories
+        if distro_package_manager == 'yum':
+            commands = 'yum-config-manager %s' % commands
+        elif distro_package_manager == 'dnf':
+            commands = 'dnf config-manager %s' % commands
+    elif base_package_type == 'deb':
+        # NOTE(hrw): Debian commands end with '&&'
+        commands = commands[0:-4]
 
     if commands:
         commands = "RUN %s" % commands
