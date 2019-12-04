@@ -219,6 +219,11 @@ UNBUILDABLE_IMAGES = {
         "zaqar",
         "neutron-mlnx-agent",
     },
+
+    # NOTE(hrw): tripleo-build-containers-rhel-8-master job
+    'rhel': {
+        "neutron-mlnx-agent",
+    },
 }
 
 
