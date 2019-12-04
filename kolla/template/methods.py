@@ -16,7 +16,6 @@ import os
 import yaml
 
 from jinja2 import contextfunction
-from jinja2.runtime import Undefined
 
 
 def debian_package_install(packages, clean_package_cache=True):
@@ -86,23 +85,12 @@ def enable_repos(context, reponames):
         for name, params in yaml.safe_load(repos_file).items():
             repo_data[name] = params
 
-    # TODO(hrw): add checks for isinstance() and raise proper exception
     base_package_type = context.get('base_package_type')
-    if isinstance(base_package_type, Undefined):
-        raise
-
     base_distro = context.get('base_distro')
     base_arch = context.get('base_arch')
     distro_package_manager = context.get('distro_package_manager')
 
     commands = ''
-
-    if base_package_type == 'rpm':
-        # NOTE(hrw): we enable all repos with one call
-        if distro_package_manager == 'yum':
-            commands = 'yum-config-manager '
-        elif distro_package_manager == 'dnf':
-            commands = 'dnf config-manager '
 
     try:
         repo_list = repo_data['%s-%s' % (base_distro, base_arch)]
@@ -110,13 +98,22 @@ def enable_repos(context, reponames):
         # NOTE(hrw): Fallback to distro list
         repo_list = repo_data[base_distro]
 
+    # NOTE(hrw): if repo_list is None then we have nothing to do
+    # so no need to set commands as there would be nothin added
+    if base_package_type == 'rpm' and repo_list is not None:
+        # NOTE(hrw): we enable all repos with one call
+        if distro_package_manager == 'yum':
+            commands = 'yum-config-manager'
+        elif distro_package_manager == 'dnf':
+            commands = 'dnf config-manager'
+
     for repo in reponames:
         try:
             if base_package_type == 'rpm':
                 commands += ' --enable %s' % repo_list[repo]
             elif base_package_type == 'deb':
                 commands += 'echo "%s" ' % repo_list[repo]
-                commands += '>/etc/apt/sources.list.d/%s.list; ' % repo
+                commands += '>/etc/apt/sources.list.d/%s.list && ' % repo
         except KeyError:
             pass
         # NOTE(hrw): tripleo builds have empty repolist
@@ -125,5 +122,9 @@ def enable_repos(context, reponames):
 
     if commands:
         commands = "RUN %s" % commands
+
+    # NOTE(hrw): Debian commands end with '&&'
+    if base_package_type == 'deb':
+        commands = commands[0:-4]
 
     return commands
