@@ -7,25 +7,39 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if base_package_type == 'rpm' %}
 
-    {% set neutron_mlnx_agent_packages = [
-        'libvirt-python',
-        'python-ethtool',
-    ] %}
+    {% if distro_python_version.startswith('3') %}
+        {% set neutron_mlnx_agent_packages = [
+            'python3-libvirt',
+            'python3-ethtool',
+        ] %}
+    {% else %}
+        {% set neutron_mlnx_agent_packages = [
+            'libvirt-python',
+            'python-ethtool',
+        ] %}
+    {% endif %}
 
 {% elif base_package_type == 'deb' %}
 
     {% set neutron_mlnx_agent_packages = [
-        'python-libvirt',
-        'python-ethtool',
+        'python3-libvirt',
+        'python3-ethtool',
     ] %}
 
 {% endif %}
 
 {% if install_type == 'binary' %}
 
-    {% set neutron_mlnx_agent_packages = neutron_mlnx_agent_packages + [
-        'python-networking-mlnx'
-    ] %}
+    {% if distro_python_version.startswith('3') %}
+        {% set neutron_mlnx_agent_packages = neutron_mlnx_agent_packages + [
+            'python3-networking-mlnx'
+        ] %}
+    {% else %}
+        {% set neutron_mlnx_agent_packages = neutron_mlnx_agent_packages + [
+            'python-networking-mlnx'
+        ] %}
+    {% endif %}
+
 
 {{ macros.install_packages(neutron_mlnx_agent_packages | customizable("packages")) }}
 
