@@ -153,12 +153,16 @@ UNBUILDABLE_IMAGES = {
         "opendaylight",  # no binary package
         "ovsdpdk",
         "qdrouterd",
+        "senlin-conductor", # no binary package
+        "senlin-health-manager", # no binary package
         "sensu-base",
         "telegraf",      # no binary package
     },
     'ubuntu': {
         "cyborg-base",
         "qdrouterd",  # There is no qdrouterd package for ubuntu bionic
+        "senlin-conductor", # no binary package
+        "senlin-health-manager", # no binary package
     },
 
     'debian+aarch64': {
