@@ -58,6 +58,7 @@ ADD plugins-archive /
 
 RUN if [ "$(ls /plugins)" ]; then \
         sed -i 's|^ceilometer===.*$||g' requirements/upper-constraints.txt \
+        {{ macros.remove_plugins_because_centos7_is_py2(['networking-bgpvpn']) }} \
         && {{ macros.install_pip(neutron_server_opendaylight_plugins_pip_packages) }}; \
     fi
 

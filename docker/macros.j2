@@ -97,3 +97,13 @@ RUN usermod --append --home {{ homedir }} --groups kolla {{ name }} \
 {{ enable_repos(repos) }}
 
 {% endmacro %}
+
+{% macro remove_plugins_because_centos7_is_py2(plugins_to_remove) -%}
+
+    {% if base_package_type == 'rpm' and base_distro_tag.startswith('7') %}
+	{% for plugin in plugins_to_remove %}
+            && rm -rf /plugins/{{ plugin }}* \
+	{% endfor %}
+    {% endif %}
+
+{%- endmacro %}
