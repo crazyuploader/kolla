@@ -205,6 +205,14 @@ UNBUILDABLE_IMAGES = {
     },
 }
 
+# NOTE(hrw): all non-infra images and their children
+BINARY_SOURCE_IMAGES = [
+    'monasca-thresh',
+    'kolla-toolbox',
+    'openstack-base',
+    'openvswitch-netcontrold'
+]
+
 
 class ArchivingError(Exception):
     pass
@@ -764,6 +772,7 @@ class KollaWorker(object):
             sys.exit(1)
 
         self.image_prefix = self.base + '-' + self.install_type + '-'
+        self.infra_image_prefix = self.base + '-infra-'
 
         self.regex = conf.regex
         self.image_statuses_bad = dict()
@@ -946,6 +955,7 @@ class KollaWorker(object):
                       'supported_distro_release': supported_distro_release,
                       'install_metatype': self.install_metatype,
                       'image_prefix': self.image_prefix,
+                      'infra_image_prefix': self.infra_image_prefix,
                       'install_type': self.install_type,
                       'namespace': self.namespace,
                       'openstack_release': self.openstack_release,
@@ -1014,6 +1024,14 @@ class KollaWorker(object):
         """Remove temp files."""
         if not self.conf.work_dir:
             shutil.rmtree(self.temp_dir)
+
+    def change_install_type(self, image, old_type, new_type):
+        image.canonical_name = image.canonical_name.replace(old_type, new_type)
+        if image.children:
+            for tmp_image in image.children:
+                tmp_image.parent_name = tmp_image.parent_name.replace(
+                    f'/{self.base}-{old_type}-',
+                    '/{self.base}-{new_type)-')
 
     def filter_images(self):
         """Filter which images to build."""
@@ -1095,6 +1113,24 @@ class KollaWorker(object):
             for image in self.images:
                 if image.status != STATUS_UNBUILDABLE:
                     image.status = STATUS_MATCHED
+
+        for image in self.images:
+            is_infra = True
+            if image.name in BINARY_SOURCE_IMAGES:
+                # keep as is
+                is_infra = False
+            else:
+                # let's check ancestors if any of them is binary/source
+                ancestor_image = image
+                while (ancestor_image.parent is not None):
+                    ancestor_image = ancestor_image.parent
+                    if ancestor_image.name in BINARY_SOURCE_IMAGES:
+                        is_infra = False
+                        break
+
+            if is_infra:
+                self.change_install_type(image, self.install_type, 'infra')
+                pass
 
         # Next, mark any skipped images.
         for image in self.images:
@@ -1354,7 +1390,8 @@ class KollaWorker(object):
 
         for parent_name, parent in sort_images.items():
             for image in sort_images.values():
-                if image.parent_name == parent_name:
+                if (image.parent_name == parent_name or image.parent_name ==
+                        parent_name.replace(self.install_type, 'infra')):
                     parent.children.append(image)
                     image.parent = parent
 
