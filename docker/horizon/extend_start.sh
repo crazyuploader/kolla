@@ -37,6 +37,7 @@ if [[ -f /etc/openstack-dashboard/custom_local_settings ]]; then
     fi
 
     if [[ ! -L ${CUSTOM_SETTINGS_FILE} ]]; then
+        mkdir -p $(dirname ${CUSTOM_SETTINGS_FILE})
         ln -s /etc/openstack-dashboard/custom_local_settings ${CUSTOM_SETTINGS_FILE}
     fi
 fi
