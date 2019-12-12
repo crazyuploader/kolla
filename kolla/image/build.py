@@ -240,6 +240,14 @@ UNBUILDABLE_IMAGES = {
     },
 }
 
+# NOTE(hrw): all non-infra images and their children
+BINARY_SOURCE_IMAGES = [
+    'kolla-toolbox',
+    'monasca-thresh',
+    'openstack-base',
+    'openvswitch-netcontrold'
+]
+
 
 class ArchivingError(Exception):
     pass
@@ -315,6 +323,13 @@ class Image(object):
         if self.additions:
             c.additions = list(self.additions)
         return c
+
+    def change_install_type(self, old_type, new_type):
+        self.canonical_name = self.canonical_name.replace(old_type, new_type)
+        if self.children:
+            for image in self.children:
+                image.parent_name = image.parent_name.replace(old_type,
+                                                              new_type)
 
     def in_docker_cache(self):
         return len(self.dc.images(name=self.canonical_name, quiet=True)) == 1
@@ -1107,6 +1122,24 @@ class KollaWorker(object):
                     if not build_image:
                         image.status = STATUS_UNBUILDABLE
 
+        for image in self.images:
+            is_infra = True
+            if image.name in BINARY_SOURCE_IMAGES:
+                # keep as is
+                is_infra = False
+            else:
+                # let's check ancestors if any of them is binary/source
+                ancestor_image = image
+                while (ancestor_image.parent is not None):
+                    ancestor_image = ancestor_image.parent
+                    if ancestor_image.name in BINARY_SOURCE_IMAGES:
+                        is_infra = False
+                        break
+
+            if is_infra:
+                image.change_install_type(self.install_type, 'infra')
+                pass
+
         # When we want to build a subset of images then filter_ part kicks in.
         # Otherwise we just mark everything buildable as matched for build.
 
@@ -1259,6 +1292,21 @@ class KollaWorker(object):
                 self.image_statuses_unmatched,
                 self.image_statuses_skipped,
                 self.image_statuses_unbuildable)
+
+    def rewrite_dockerfiles(self):
+        rfrom = r'FROM .*/.*:.*'
+        for image in self.images:
+            # NOTE(hrw) ugly rewrite of Dockerfile to use proper parent
+            with open(image.path + '/Dockerfile', 'r') as dfile:
+                rto = f'FROM {image.parent_name}'
+                dockerfile = re.sub(rfrom, rto, dfile.read())
+                dfile.close()
+                with open(image.path + '/Dockerfile', 'w') as dfile:
+                    LOG.debug(f"New content of {image.path}/Dockerfile")
+                    LOG.debug(dockerfile)
+                    dfile.write(dockerfile)
+                    dfile.close()
+                    LOG.debug(f"Wrote it to {image.path}/Dockerfile")
 
     def build_image_list(self):
         def process_source_installation(image, section):
@@ -1475,6 +1523,8 @@ def run_build():
     if conf.list_dependencies:
         kolla.list_dependencies()
         return
+
+    kolla.rewrite_dockerfiles()
 
     push_queue = six.moves.queue.Queue()
     queue = kolla.build_queue(push_queue)
