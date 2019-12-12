@@ -205,6 +205,14 @@ UNBUILDABLE_IMAGES = {
     },
 }
 
+# NOTE(hrw): all non-infra images and their children
+BINARY_SOURCE_IMAGES = [
+    'monasca-thresh',
+    'kolla-toolbox',
+    'openstack-base',
+    'openvswitch-netcontrold'
+]
+
 
 class ArchivingError(Exception):
     pass
@@ -280,6 +288,13 @@ class Image(object):
         if self.additions:
             c.additions = list(self.additions)
         return c
+
+    def change_install_type(self, old_type, new_type):
+        self.canonical_name = self.canonical_name.replace(old_type, new_type)
+        if self.children:
+            for image in self.children:
+                image.parent_name = image.parent_name.replace(old_type,
+                                                              new_type)
 
     def in_docker_cache(self):
         return len(self.dc.images(name=self.canonical_name, quiet=True)) == 1
@@ -958,7 +973,8 @@ class KollaWorker(object):
                       'distro_package_manager': self.distro_package_manager,
                       'rpm_setup': self.rpm_setup,
                       'build_date': build_date,
-                      'clean_package_cache': self.clean_package_cache}
+                      'clean_package_cache': self.clean_package_cache,
+                      'infra': self.conf.infra}
             env = jinja2.Environment(  # nosec: not used to render HTML
                 loader=jinja2.FileSystemLoader(self.working_dir))
             env.filters.update(self._get_filters())
@@ -1066,6 +1082,24 @@ class KollaWorker(object):
                             break
                     if not build_image:
                         image.status = STATUS_UNBUILDABLE
+
+        for image in self.images:
+            is_infra = True
+            if image.name in BINARY_SOURCE_IMAGES:
+                # keep as is
+                is_infra = False
+            else:
+                # let's check ancestors if any of them is binary/source
+                ancestor_image = image
+                while (ancestor_image.parent is not None):
+                    ancestor_image = ancestor_image.parent
+                    if ancestor_image.name in BINARY_SOURCE_IMAGES:
+                        is_infra = False
+                        break
+
+            if is_infra:
+                image.change_install_type(self.install_type, 'infra')
+                pass
 
         # When we want to build a subset of images then filter_ part kicks in.
         # Otherwise we just mark everything buildable as matched for build.
@@ -1216,6 +1250,21 @@ class KollaWorker(object):
                 self.image_statuses_unmatched,
                 self.image_statuses_skipped,
                 self.image_statuses_unbuildable)
+
+    def rewrite_dockerfiles(self):
+        rfrom = r'FROM .*/.*:.*'
+        for image in self.images:
+            with open(image.path + '/Dockerfile', 'r') as dfile:
+                dockerfile = dfile.read()
+                dfile.close()
+
+                # change parent name
+                rto = f'FROM {image.parent_name}'
+                dockerfile = re.sub(rfrom, rto, dockerfile)
+
+                with open(image.path + '/Dockerfile', 'w') as dfile:
+                    dfile.write(dockerfile)
+                    dfile.close()
 
     def build_image_list(self):
         def process_source_installation(image, section):
@@ -1406,6 +1455,9 @@ def run_build():
     kolla.build_image_list()
     kolla.find_parents()
     kolla.filter_images()
+
+    if conf.infra:
+        kolla.rewrite_dockerfiles()
 
     if conf.template_only:
         for image in kolla.images:
