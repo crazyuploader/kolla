@@ -33,7 +33,7 @@ if [[ $? != 0 ]]; then
 fi
 
 changed=$(echo "${keystone_bootstrap}" | awk '
-    /Key repository is already initialized/ {count++}
+    /Promoted key 0 to be the primary/ {count++}
     END {
         if (count == 1) changed="true"; else changed="false"
         print changed
