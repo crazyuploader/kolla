@@ -1,4 +1,4 @@
-FROM {{ namespace }}/{{ image_prefix }}openvswitch-base:{{ tag }}
+FROM {{ namespace }}/{{ infra_image_prefix }}openvswitch-base:{{ tag }}
 {% block labels %}
 LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
 {% endblock %}
@@ -6,6 +6,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% block openvswitch_netcontrold_header %}{% endblock %}
 
 {% import "macros.j2" as macros with context %}
+
+{{ macros.add_binary_source_envs() }}
 
 {% if install_type == 'binary' %}
 
