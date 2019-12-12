@@ -15,6 +15,11 @@ elif [[ ${KOLLA_INSTALL_TYPE} == "source" ]]; then
     SITE_PACKAGES="/var/lib/kolla/venv/lib/python${KOLLA_DISTRO_PYTHON_VERSION}/site-packages"
 fi
 
+echo "KOLLA_INSTALL_TYPE=${KOLLA_INSTALL_TYPE}"
+echo "SITE_PACKAGES=${SITE_PACKAGES}"
+echo "KOLLA_BASE_DISTRO=${KOLLA_BASE_DISTRO}"
+echo "KOLLA_DISTRO_PYTHON_VERSION=${KOLLA_DISTRO_PYTHON_VERSION}"
+
 if [[ -f "/var/lib/kolla/venv/bin/python" ]]; then
     MANAGE_PY="/var/lib/kolla/venv/bin/python /var/lib/kolla/venv/bin/manage.py"
 else
@@ -37,6 +42,7 @@ if [[ -f /etc/openstack-dashboard/custom_local_settings ]]; then
     fi
 
     if [[ ! -L ${CUSTOM_SETTINGS_FILE} ]]; then
+        mkdir -p $(dirname ${CUSTOM_SETTINGS_FILE})
         ln -s /etc/openstack-dashboard/custom_local_settings ${CUSTOM_SETTINGS_FILE}
     fi
 fi
