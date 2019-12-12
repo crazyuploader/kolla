@@ -32,10 +32,12 @@ if [[ $? != 0 ]]; then
     fail_json "${keystone_bootstrap}"
 fi
 
+# NOTE(mnasiadka): if fernet repo is already initialized return
+# changed false
 changed=$(echo "${keystone_bootstrap}" | awk '
     /Key repository is already initialized/ {count++}
     END {
-        if (count == 1) changed="true"; else changed="false"
+        if (count == 1) changed="false"; else changed="true"
         print changed
     }'
 )
