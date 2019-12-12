@@ -214,6 +214,9 @@ UNBUILDABLE_IMAGES = {
     },
 }
 
+# NOTE(hrw): all non-infra images and their children
+BINARY_SOURCE_IMAGES = ['openstack-base']
+
 
 class ArchivingError(Exception):
     pass
@@ -289,6 +292,13 @@ class Image(object):
         if self.additions:
             c.additions = list(self.additions)
         return c
+
+    def change_install_type(self, old_type, new_type):
+        self.canonical_name = self.canonical_name.replace(old_type, new_type)
+        if self.children:
+            for image in self.children:
+                image.parent_name = image.parent_name.replace(old_type,
+                                                              new_type)
 
     def in_docker_cache(self):
         return len(self.dc.images(name=self.canonical_name, quiet=True)) == 1
@@ -591,6 +601,16 @@ class BuildTask(DockerTask):
 
         buildargs = self.update_buildargs()
         try:
+            # NOTE(hrw) ugly rewrite of Dockerfile to use proper parent
+            with open(image.path + '/Dockerfile', 'r') as dfile:
+                dfile.readline()
+                dockerfile = "FROM %s\n" % image.parent_name
+                dockerfile += dfile.read()
+                dfile.close()
+                with open(image.path + '/Dockerfile', 'w') as dfile:
+                    dfile.write(dockerfile)
+                    dfile.close()
+
             for stream in self.dc.build(path=image.path,
                                         tag=image.canonical_name,
                                         nocache=not self.conf.cache,
@@ -1069,6 +1089,24 @@ class KollaWorker(object):
                             break
                     if not build_image:
                         image.status = STATUS_UNBUILDABLE
+
+        for image in self.images:
+            is_infra = True
+            if image.name in BINARY_SOURCE_IMAGES:
+                # keep as is
+                is_infra = False
+            else:
+                # let's check ancestors if any of them is binary/source
+                ancestor_image = image
+                while (ancestor_image.parent is not None):
+                    ancestor_image = ancestor_image.parent
+                    if ancestor_image.name in BINARY_SOURCE_IMAGES:
+                        is_infra = False
+                        break
+
+            if is_infra:
+                image.change_install_type(self.install_type, 'infra')
+                pass
 
         # When we want to build a subset of images then filter_ part kicks in.
         # Otherwise we just mark everything buildable as matched for build.
