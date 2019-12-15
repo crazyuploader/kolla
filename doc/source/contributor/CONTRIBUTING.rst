@@ -37,15 +37,23 @@ for learning, understanding and testing the `Gerrit Workflow
 Adding a release note
 =====================
 
-All new features should have a documented release note.  To add a release note
-run the following command:
+We require release notes for ``features`` and ``fixes``.
+``TrivialFix`` changes and changes to just docs or CI should `not` provide a
+release note.
+If the proposed change affects behaviour in a non-backwards compatible way or
+generally changes something impactful, it requires an ``upgrade`` release
+note.
+``Deprecations`` are also tracked using release notes - such changes generally
+consist of only the commit message and the release note.
+Other release note types should be applied using common sense.
+``Prelude`` is filled in by the PTL before each release or RC.
+In case of doubt, the core team will let you know what is required.
+
+To add a release note, run the following command:
 
 .. code-block:: console
 
-   tox -e venv -- reno new <feature-being-added>
-
-Typically in this project we do not add release notes for bug fixes. Upgrade
-notes can be extremely helpful for operators so these are encouraged.
+   tox -e venv -- reno new <summary-line-with-dashes>
 
 Adding a new service
 ====================
