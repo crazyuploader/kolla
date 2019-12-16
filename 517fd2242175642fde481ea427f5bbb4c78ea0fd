@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "3fa7e38b_76b1aee0",
+        "filename": "kolla/template/methods.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2019-12-16T11:11:12Z",
+      "side": 1,
+      "message": "You just said they don\u0027t modify it, so it can\u0027t be empty :)\n\nI think what is happening is that for RHEL8, the entry in repos.yaml is empty (which means None in YAML). That\u0027s why we get a TypeError. If we change it to this we could drop the TypeError handling:\n\nrhel: {}\n\nTripleo are probably not testing CentOS 8 yet, but I expect that when they do they will have a problem here because dnf config-manager --enable requires the repo to exist.",
+      "parentUuid": "3fa7e38b_a4e993e4",
+      "range": {
+        "startLine": 100,
+        "startChar": 24,
+        "endLine": 100,
+        "endChar": 42
+      },
+      "revId": "517fd2242175642fde481ea427f5bbb4c78ea0fd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa7e38b_13f46f86",
         "filename": "kolla/template/methods.py",
         "patchSetId": 5
