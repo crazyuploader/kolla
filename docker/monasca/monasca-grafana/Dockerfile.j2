@@ -50,6 +50,8 @@ ARG monasca_grafana_url=https://github.com/monasca/grafana/archive/$monasca_graf
 {% block monasca_grafana_install %}
 # NOTE(mgoddard): Pinning rake because rake 13.0.0 depends on Ruby 2.2, and CentOS 7 only provides
 # Ruby 2.0.
+# NOTE(yoctozepto): Update npm to the latest version to avoid issues with metadata parsing.
+# NPM installs itself in /usr/local/bin which is not in the PATH.
 RUN gem install rake:"~>12" fpm \
     && curl -sSL -o /tmp/monasca-grafana.tgz ${monasca_grafana_url} \
     && mkdir -p ${monasca_grafana_build_path} \
@@ -57,7 +59,8 @@ RUN gem install rake:"~>12" fpm \
     && rm -f /tmp/monasca-grafana.tgz \
     && cd ${monasca_grafana_build_path} \
     && go run build.go setup \
-    && npm install \
+    && npm install npm@latest -g \
+    && /usr/local/bin/npm install \
     && go run build.go build package \
     && mv ${monasca_grafana_build_path}/dist /grafana_pkgs \
     && rm -rf /grafana
