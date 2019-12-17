@@ -64,3 +64,65 @@ def debian_package_install(packages, clean_package_cache=True):
 
     # return the list of commands
     return ' && '.join(cmds)
+
+
+@contextfunction
+def enable_repos(context, reponames):
+    """NOTE(hrw): we need to handle CentOS, Debian and Ubuntu with one macro.
+
+    Repo names have to be simple names mapped to proper ones.  So 'ceph' ==
+    'centos-ceph-nautilus' for CentOS, UCA for Ubuntu (enabled by default) and
+    something else for Debian.
+    Distro/arch are not required to have all entries - we ignore missing ones.
+    """
+    repofile = os.path.dirname(os.path.realpath(__file__)) + '/repos.yaml'
+    with open(repofile, 'r') as repos_file:
+        repo_data = {}
+        for name, params in yaml.safe_load(repos_file).items():
+            repo_data[name] = params
+
+    base_package_type = context.get('base_package_type')
+    base_distro = context.get('base_distro')
+    base_arch = context.get('base_arch')
+    distro_package_manager = context.get('distro_package_manager')
+
+    # TODO(mgoddard): Remove this when CentOS 7 support is no longer present.
+    if base_distro == 'centos' and distro_package_manager == 'dnf':
+        base_distro = 'centos8'
+
+    commands = ''
+
+    try:
+        repo_list = repo_data['%s-%s' % (base_distro, base_arch)]
+    except KeyError:
+        # NOTE(hrw): Fallback to distro list
+        repo_list = repo_data[base_distro]
+
+    for repo in reponames:
+        try:
+            if base_package_type == 'rpm':
+                commands += ' --enable %s' % repo_list[repo]
+            elif base_package_type == 'deb':
+                commands += 'echo "%s" ' % repo_list[repo]
+                commands += '>/etc/apt/sources.list.d/%s.list && ' % repo
+        except KeyError:
+            # NOTE(hrw): we ignore missing repositories for a given
+            # distro/arch
+            pass
+
+    if base_package_type == 'rpm' and commands:
+        # NOTE(hrw): if commands is empty then no repos are enabled
+        # otherwise we need to add command to handle repositories
+        if distro_package_manager == 'yum':
+            commands = 'yum-config-manager %s' % commands
+        elif distro_package_manager == 'dnf':
+            # NOTE(hrw) dnf errors out if we enable unknown repo
+            commands = 'dnf config-manager %s || true' % commands
+    elif base_package_type == 'deb':
+        # NOTE(hrw): Debian commands end with '&&'
+        commands = commands[0:-4]
+
+    if commands:
+        commands = "RUN %s" % commands
+
+    return commands

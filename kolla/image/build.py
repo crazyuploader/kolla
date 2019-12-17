@@ -144,9 +144,37 @@ UNBUILDABLE_IMAGES = {
         "ovsdpdk",
     },
 
-    # NOTE(mgoddard): Mark all images unbuildable for CentOS 8.
+    # NOTE(mgoddard): Mark images with missing dependencies as unbuildable for
+    # CentOS 8.
     'centos8': {
-        "base",
+        "ceph-base",             # Missing Ceph repo
+        "cinder-base",           # Missing Ceph repo
+        "collectd",              # Missing collectd-ping and
+                                 # collectd-sensubility packages
+        "elasticsearch",         # Missing elasticsearch repo
+        "glance-base",           # Missing Ceph repo
+        "gnocchi-base",          # Missing Ceph repo
+        "hacluster-base",        # Missing hacluster repo
+        "ironic-conductor",      # Missing shellinabox package
+        "kibana",                # Missing elasticsearch repo
+        "manila-share",          # Missing Ceph repo
+        "mongodb",               # Missing mongodb and mongodb-server packages
+        "monasca-grafana",       # Using python2
+        "nova-compute",          # Missing Ceph repo
+        "nova-libvirt",          # Missing Ceph repo
+        "nova-spicehtml5proxy",  # Missing spicehtml5 package
+        "opendaylight",          # Missing opendaylight repo
+        "ovsdpdk",               # Not supported on CentOS
+        "sensu-base",            # Missing sensu package
+        "tgtd",                  # Not supported on CentOS 8
+    },
+
+    'centos8+source': {
+        "bifrost-base",          # Bifrost does not support CentOS 8
+        "cyborg-agent",          # opae-sdk does not support CentOS 8
+        "freezer-base",          # Missing package trickle
+        "masakari-monitors",     # Missing hacluster repo
+        "zun-compute",           # Missing Ceph repo
     },
 
     'debian': {
