@@ -5,15 +5,23 @@
         - kolla-build-debian-source
         - kolla-build-debian-binary
         - kolla-ansible-debian-source
+        # FIXME(hrw): move back publish jobs where they should be
+        # this is to test does it work properly
+        - kolla-publish-debian-source-multiarch-x86_64
+        - kolla-publish-debian-source-multiarch
     check-arm64:
       jobs:
         - kolla-build-debian-source-aarch64
+        # FIXME(hrw): move back publish job where it should be
+        # this is to test does it work properly
+        - kolla-publish-debian-source-multiarch-aarch64
     periodic:
       jobs:
-        - kolla-publish-debian-source
+        - kolla-publish-debian-source-multiarch-aarch64
+        - kolla-publish-debian-source-multiarch-x86_64
+        - kolla-publish-debian-source-multiarch
     release:
       jobs:
-        - kolla-publish-debian-source
         - kolla-publish-debian-binary
 
 - job:
@@ -56,10 +64,27 @@
       - kolla_dockerhub_creds
 
 - job:
-    name: kolla-publish-debian-source
+    name: kolla-publish-debian-source-multiarch-x86_64
     parent: kolla-build-debian-source
     post-run: tests/playbooks/publish.yml
+    # vars:
+    #   publisher: true
+    secrets:
+      - kolla_dockerhub_creds
+
+- job:
+    name: kolla-publish-debian-source-multiarch-aarch64
+    parent: kolla-publish-debian-source-multiarch-x86_64
+    nodeset: kolla-debian-buster-aarch64
+
+- job:
+    name: kolla-publish-debian-source-multiarch
+    parent: base
+    run: tests/playbooks/publish-multiarch.yml
     vars:
       publisher: true
     secrets:
       - kolla_dockerhub_creds
+    dependencies:
+      - kolla-publish-debian-source-multiarch-aarch64
+      - kolla-publish-debian-source-multiarch-x86_64
