@@ -107,5 +107,8 @@ class BuildTestDebianSource(BuildTest, base.BaseTestCase):
 
     def setUp(self):
         super(BuildTestDebianSource, self).setUp()
+        # NOTE(hrw): need to add handling of stable branches
+        tag = 'master-%s' % os.uname()[4]
         self.build_args.extend(["--base", "debian",
+                                "--tag", tag,
                                 "--type", "source"])
