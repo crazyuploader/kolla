@@ -603,6 +603,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/neutron-dynamic-routing/'
                      'neutron-dynamic-routing-${openstack_branch}.tar.gz')},
+    'neutron-metadata-agent-ovn-plugin-networking-ovn': {
+        'type': 'url',
+        'location': ('$tarballs_base/networking-ovn/'
+                     'networking-ovn-${openstack_branch}.tar.gz')},
     'neutron-server-opendaylight-plugin-networking-odl': {
         'type': 'url',
         'location': ('$tarballs_base/networking-odl/'
@@ -619,6 +623,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/networking-sfc/'
                      'networking-sfc-${openstack_branch}.tar.gz')},
+    'neutron-server-plugin-networking-ovn': {
+        'type': 'url',
+        'location': ('$tarballs_base/networking-ovn/'
+                     'networking-ovn-${openstack_branch}.tar.gz')},
     'neutron-server-plugin-neutron-dynamic-routing': {
         'type': 'url',
         'location': ('$tarballs_base/neutron-dynamic-routing/'
@@ -627,18 +635,14 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/vmware-nsxlib/'
                      'vmware-nsxlib-${openstack_branch}.tar.gz')},
-    'neutron-vpnaas-agent': {
-        'type': 'url',
-        'location': ('$tarballs_base/neutron-vpnaas/'
-                     'neutron-vpnaas-${openstack_branch}.tar.gz')},
     'neutron-server-ovn-plugin-networking-ovn': {
         'type': 'url',
         'location': ('$tarballs_base/networking-ovn/'
                      'networking-ovn-${openstack_branch}.tar.gz')},
-    'neutron-metadata-agent-ovn-plugin-networking-ovn': {
+    'neutron-vpnaas-agent': {
         'type': 'url',
-        'location': ('$tarballs_base/networking-ovn/'
-                     'networking-ovn-${openstack_branch}.tar.gz')},
+        'location': ('$tarballs_base/neutron-vpnaas/'
+                     'neutron-vpnaas-${openstack_branch}.tar.gz')},
     'nova-base': {
         'type': 'url',
         'location': ('$tarballs_base/nova/'
