@@ -631,7 +631,7 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/neutron-vpnaas/'
                      'neutron-vpnaas-${openstack_branch}.tar.gz')},
-    'neutron-server-ovn-plugin-networking-ovn': {
+    'neutron-server-plugin-networking-ovn': {
         'type': 'url',
         'location': ('$tarballs_base/networking-ovn/'
                      'networking-ovn-${openstack_branch}.tar.gz')},

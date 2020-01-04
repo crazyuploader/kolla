@@ -13,10 +13,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
         {% if distro_python_version.startswith('3') %}
         {% set neutron_server_packages = neutron_server_packages + [
+            'python3-networking-ovn',
             'python3-networking-generic-switch'
         ] %}
         {% else %}
         {% set neutron_server_packages = neutron_server_packages + [
+            'python-networking-ovn',
             'python-networking-generic-switch'
         ] %}
         {% endif %}
@@ -25,6 +27,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
         {% set neutron_server_packages = [
             'python3-neutron-dynamic-routing',
+            'python3-networking-ovn',
             'python3-neutron-vpnaas'
         ] %}
 
