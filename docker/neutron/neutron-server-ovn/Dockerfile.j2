@@ -40,6 +40,9 @@ RUN if [ "$(ls /plugins)" ]; then \
 
 {% endif %}
 
+COPY extend_start.sh /usr/local/bin/kolla_neutron_extend_start
+RUN chmod 755 /usr/local/bin/kolla_neutron_extend_start
+
 {% block neutron_server_ovn_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 
