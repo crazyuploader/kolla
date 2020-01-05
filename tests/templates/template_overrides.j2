@@ -87,7 +87,7 @@ RUN sed -i \
 
 RUN sed -i -e "s|http://deb.debian.org|http://{{ nodepool_mirror_host }}|" \
         -e "s|http://security.debian.org|http://{{ nodepool_mirror_host }}|" \
-        /etc/apt/sources.list
+        -e "s|http://ports.ubuntu.com|http://{{ nodepool_mirror_host }}/ubuntu-ports|" \
 
 {% raw %}
 {% elif base_distro == "ubuntu" %}
