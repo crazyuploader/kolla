@@ -157,7 +157,10 @@ ADD plugins-archive /
     '/plugins/*'
 ] %}
 
+# NOTE(hrw) to install horizon from unpacked path we can not have it mentioned in upper-constraints.
+# But we need it for horizon plugins.
 RUN ln -s horizon-source/* horizon \
+    && sed -i /horizon===16/d /requirements/upper-constraints.txt \
     && {{ macros.install_pip(horizon_pip_packages | customizable("pip_packages")) }} \
     && mkdir -p /etc/openstack-dashboard \
     && cp -r /horizon/openstack_dashboard/conf/* /etc/openstack-dashboard/ \
