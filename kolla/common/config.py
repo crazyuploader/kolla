@@ -24,7 +24,7 @@ BASE_ARCH = ['x86_64', 'ppc64le', 'aarch64']
 DEFAULT_BASE_TAGS = {
     'centos': '7',
     'rhel': '7',
-    'debian': '10',
+    'debian': 'buster-backports',
     'ubuntu': '18.04',
 }
 DISTRO_RELEASE = {

@@ -387,7 +387,11 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
             {% endif -%}
         {% endfor %}
     {% endblock %}
-RUN apt-get update \
+# NOTE(hrw) We define Debian buster-backports in our sources.list file so it
+# can be overriden for CI. So need to remove in-image definition.
+# -f used to not fail on Ubuntu
+RUN rm -f /etc/apt/sources.list.d/backports.list \
+    && apt-get update \
     && apt-get -y install locales \
     && sed -e "s/# $LANG UTF-8/$LANG UTF-8/g" /etc/locale.gen -i \
     && locale-gen "$LANG" \
