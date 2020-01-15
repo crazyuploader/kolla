@@ -155,7 +155,7 @@ UNBUILDABLE_IMAGES = {
         "fluentd",               # Missing td-agent repo
         "glance-base",           # Missing Ceph repo
         "gnocchi-base",          # Missing Ceph repo
-        "hacluster-base",        # Missing hacluster repo
+        "hacluster-pcs",         # Missing crmsh package
         "ironic-conductor",      # Missing shellinabox package
         "kibana",                # Missing elasticsearch repo
         "manila-share",          # Missing Ceph repo
@@ -175,7 +175,6 @@ UNBUILDABLE_IMAGES = {
         "bifrost-base",          # Bifrost does not support CentOS 8
         "cyborg-agent",          # opae-sdk does not support CentOS 8
         "freezer-base",          # Missing package trickle
-        "masakari-monitors",     # Missing hacluster repo
         "zun-compute",           # Missing Ceph repo
     },
 
