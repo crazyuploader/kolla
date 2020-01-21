@@ -17,7 +17,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     ] %}
     {% if distro_package_manager == 'dnf' %}
         {% set rabbitmq_packages = rabbitmq_packages + [
-            'rabbitmq-server-3.7.*'
+            'rabbitmq-server'
         ] %}
     {% else %}
         # NOTE(mandre) Remove rabbitmq-server pinning once package dependencies are met
