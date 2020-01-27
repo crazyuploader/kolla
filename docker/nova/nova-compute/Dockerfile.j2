@@ -7,6 +7,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.enable_extra_repos(['ceph']) }}
 
+# FIXME(mnasiadka): Remove when CentOS Storage SIG repo is available for CentOS 8
+{% if distro_package_manager == 'dnf' %}
+
+    {{ macros.enable_extra_repos(['ceph-noarch']) }}
+    {{ macros.enable_extra_repos(['ceph-el8']) }}
+    {{ macros.enable_extra_repos(['ceph-lab-extras']) }}
+
+{% endif %}
+
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
 
