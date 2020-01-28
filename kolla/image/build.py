@@ -549,6 +549,11 @@ class BuildTask(DockerTask):
 
         self.logger.debug('Processing')
 
+        if self.conf.skip_existing and image.in_docker_cache():
+            image.status = STATUS_BUILT
+            self.logger.info('Skipping %s, it already exists' % image.name)
+            return
+
         if image.status in [STATUS_SKIPPED, STATUS_UNBUILDABLE]:
             self.logger.info('Skipping %s' % image.name)
             return
