@@ -140,7 +140,7 @@ UNBUILDABLE_IMAGES = {
     },
 
     'centos': {
-        "ovsdpdk",
+        "ovsdpdk-base",
     },
 
     # NOTE(mgoddard): Mark all images unbuildable for CentOS 8.
@@ -155,7 +155,7 @@ UNBUILDABLE_IMAGES = {
         "monasca-grafana",  # FIXME(hrw): some ssl issues to fix
         "mongodb",
         "opendaylight",  # no binary package
-        "ovsdpdk",
+        "ovsdpdk-base",
         "qdrouterd",
         "sensu-base",
         "telegraf",      # no binary package

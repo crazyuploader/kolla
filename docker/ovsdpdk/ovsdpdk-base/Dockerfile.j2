@@ -2,9 +2,9 @@ FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
 LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
 
 {% import "macros.j2" as macros with context %}
-{% block ovsdpdk_header %}{% endblock %}
+{% block ovsdpdk_base_header %}{% endblock %}
 
-{% block ovsdpdk_install %}
+{% block ovsdpdk_base_install %}
 
 {% if base_package_type == 'rpm' %}
 
@@ -31,5 +31,5 @@ RUN update-alternatives --set ovs-vswitchd /usr/lib/openvswitch-switch-dpdk/ovs-
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
 
-{% block ovsdpdk_footer %}{% endblock %}
+{% block ovsdpdk_base_footer %}{% endblock %}
 {% block footer %}{% endblock %}
