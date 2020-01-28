@@ -119,7 +119,6 @@ UNBUILDABLE_IMAGES = {
         "monasca-base",
         "monasca-thresh",
         "nova-mksproxy",
-        "openvswitch-netcontrold",
         "qinling-base",
         "searchlight-base",
         "solum-base",
@@ -194,6 +193,7 @@ UNBUILDABLE_IMAGES = {
         "neutron-server-opendaylight",
         "nova-serialproxy",
         "novajoin-base",
+        "openvswitch-netcontrold",
         "senlin-conductor",  # no binary package
         "senlin-health-manager",  # no binary package
         "tacker-base",
@@ -209,6 +209,7 @@ UNBUILDABLE_IMAGES = {
         "heat-all",
         "ironic-neutron-agent",
         "novajoin-base",
+        "openvswitch-netcontrold",
         "rally",
         "senlin-conductor",  # no binary package
         "senlin-health-manager",  # no binary package

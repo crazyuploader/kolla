@@ -5,10 +5,22 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{% block openvswitch_netcontrold_release_version %}
+ENV openvswitch_netcontrold_version=1.0.13
+ENV openvswitch_netcontrold_sha1sum=e5ca7e44af517e979bcf5d683e9995d0c9b40638
+{% endblock %}
+
 {% if install_type == 'binary' %}
 
+{% if base_package_type == 'rpm' %}
+RUN curl -sSL -o /tmp/netcontrold.rpm https://github.com/netcontrold/netcontrold-py/releases/download/v${openvswitch_netcontrold_version}/netcontrold-${openvswitch_netcontrold_version}.noarch.rpm \
+    && echo "${openvswitch_netcontrold_sha1sum} /tmp/netcontrold.rpm" | sha1sum -c \
+    && yum -y install /tmp/netcontrold.rpm \
+    && rm -f /tmp/netcontrold.rpm
+{% else %}
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
     && /bin/false
+{% endif %}
 
 {% elif install_type == 'source' %}
 
