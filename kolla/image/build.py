@@ -119,7 +119,6 @@ UNBUILDABLE_IMAGES = {
         "monasca-base",
         "monasca-thresh",
         "nova-mksproxy",
-        "openvswitch-netcontrold",
         "qinling-base",
         "searchlight-base",
         "solum-base",
@@ -155,6 +154,7 @@ UNBUILDABLE_IMAGES = {
         "monasca-grafana",  # FIXME(hrw): some ssl issues to fix
         "mongodb",
         "opendaylight",  # no binary package
+        "openvswitch-netcontrold",
         "ovsdpdk",
         "qdrouterd",
         "sensu-base",
@@ -162,6 +162,7 @@ UNBUILDABLE_IMAGES = {
     },
     'ubuntu': {
         "cyborg-base",
+        "openvswitch-netcontrold",
         "qdrouterd",  # There is no qdrouterd package for ubuntu bionic
     },
 
