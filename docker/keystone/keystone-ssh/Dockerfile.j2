@@ -18,8 +18,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'rsync'
     ] %}
 
+# NOTE(mgoddard): The centos:8 image contains a /run/nologin file, which
+# prevents SSH access to it.
 RUN mkdir -p /var/run/sshd \
-    && chmod 0755 /var/run/sshd
+    && chmod 0755 /var/run/sshd \
+    && rm -f /run/nologin
 
 {% endif %}
 {{ macros.install_packages(keystone_ssh_packages | customizable("packages")) }}
