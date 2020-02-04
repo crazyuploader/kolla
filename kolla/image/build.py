@@ -150,7 +150,7 @@ UNBUILDABLE_IMAGES = {
         "collectd",              # Missing collectd-ping and
                                  # collectd-sensubility packages
         "elasticsearch",         # Missing elasticsearch repo
-        "hacluster-base",        # Missing hacluster repo
+        "hacluster-pcs",         # Missing crmsh package
         "kibana",                # Missing elasticsearch repo
         "mongodb",               # Missing mongodb and mongodb-server packages
         "monasca-grafana",       # Using python2
