@@ -1,21 +1,4 @@
 ---
-- project:
-    check:
-      jobs:
-        - kolla-build-debian-source
-        - kolla-build-debian-binary
-        - kolla-ansible-debian-source
-    check-arm64:
-      jobs:
-        - kolla-build-debian-source-aarch64
-    periodic:
-      jobs:
-        - kolla-publish-debian-source
-    release:
-      jobs:
-        - kolla-publish-debian-source
-        - kolla-publish-debian-binary
-
 - job:
     name: kolla-build-debian-source
     parent: kolla-base
