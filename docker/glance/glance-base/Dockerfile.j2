@@ -17,23 +17,31 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
         {% set glance_base_packages = [
+            'httpd',
+            'mod_ssl',
             'openstack-glance'
         ] %}
         {% if distro_python_version.startswith('3') %}
         {% set glance_base_packages = glance_base_packages + [
+            'python3-mod_wsgi',
             'python3-oslo-vmware',
             'python3-rados',
             'python3-rbd'
         ] %}
         {% else %}
         {% set glance_base_packages = glance_base_packages + [
+            'mod_wsgi',
             'python-oslo-vmware',
             'python-rados',
             'python-rbd'
         ] %}
         {% endif %}
+{{ macros.install_packages(glance_base_packages | customizable("packages")) }}
+RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
+    && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
     {% elif base_package_type == 'deb' %}
         {% set glance_base_packages = [
+            'apache2',
             'glance',
             'python3-os-brick',
             'python3-oslo.vmware',
@@ -42,31 +50,43 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python3-rados',
             'python3-rbd'
         ] %}
-    {% endif %}
-
 {{ macros.install_packages(glance_base_packages | customizable("packages")) }}
+RUN echo > /etc/apache2/ports.conf
+    {% endif %}
 
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
-        {% if distro_python_version.startswith('3') %}
         {% set glance_base_packages = [
+            'httpd',
+            'mod_ssl',
+        ] %}}
+        {% if distro_python_version.startswith('3') %}
+        {% set glance_base_packages = glance_base_packages + [
             'python3-rados',
-            'python3-rbd'
+            'python3-rbd'，
+            'python3-mod_wsgi'
         ] %}
         {% else %}
-        {% set glance_base_packages = [
+        {% set glance_base_packages = glance_base_packages + [
             'python-rados',
-            'python-rbd'
+            'python-rbd',
+            'mod_wsgi'
         ] %}
         {% endif %}
+{{ macros.install_packages(glance_base_packages | customizable("packages")) }}
+RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
+    && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
+
     {% elif base_package_type == 'deb' %}
         {% set glance_base_packages = [
+            'apache2',
             'python3-rados',
             'python3-rbd'
         ] %}
-    {% endif %}
 
 {{ macros.install_packages(glance_base_packages | customizable("packages")) }}
+RUN echo > /etc/apache2/ports.conf
+    {% endif %}
 
 ADD glance-base-archive /glance-base-source
 
