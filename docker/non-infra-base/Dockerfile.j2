@@ -1,0 +1,9 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block non_infra_base_header %}{% endblock %}
+
+ENV KOLLA_INSTALL_TYPE={{ install_type }} \
+    KOLLA_INSTALL_METATYPE={{ install_metatype }} \
+
+{% block non_infra_base_footer %}{% endblock %}
