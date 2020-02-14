@@ -1,84 +1,95 @@
-=================
-How To Contribute
-=================
+============================
+So You Want to Contribute...
+============================
 
-Basics
-======
+For general information on contributing to OpenStack, please check out the
+`contributor guide <https://docs.openstack.org/contributors/>`_ to get started.
+It covers all the basics that are common to all OpenStack projects: the
+accounts you need, the basics of interacting with our Gerrit review system,
+how we communicate as a community, etc.
 
-#. Our source code is hosted on `OpenDev Kolla Git
-   <https://opendev.org/openstack/kolla/>`_. Bugs should be filed on
-   `launchpad <https://bugs.launchpad.net/kolla>`_.
+Below will cover the more project specific information you need to get started
+with Kolla.
 
-#. Please follow OpenStack `Gerrit Workflow
-   <https://docs.openstack.org/infra/manual/developers.html#development-workflow>`__
-   to contribute to Kolla.
+Communication
+~~~~~~~~~~~~~~
+.. This would be a good place to put the channel you chat in as a project; when/
+   where your meeting is, the tags you prepend to your ML threads, etc.
 
-#. Note the branch you're proposing changes to. ``master`` is the current focus
-   of development. Kolla project has a strict policy of only allowing backports
-   in ``stable/branch``, unless when not applicable. A bug in a
-   ``stable/branch`` will first have to be fixed in ``master``.
+IRC Channel
+    ``#openstack-kolla`` (irclogs_)
 
-#. Please file a `blueprint of kolla <https://blueprints.launchpad.net/kolla>`__
-   for any significant code change and a bug
-   for any significant bug fix.  See how to reference a bug or a blueprint in
-   the `commit message <https://wiki.openstack.org/wiki/GitCommitMessages>`_.
-   For simple changes, contributors may optionally add the text "TrivialFix" to
-   the commit message footer to indicate to reviewers a bug is not required.
+Mailing list(prefix subjects with ``[kolla]``)
+    http://lists.openstack.org/pipermail/openstack-discuss/
 
-#. We use a `whiteboard <https://etherpad.openstack.org/p/KollaWhiteBoard>`__
-   to keep track of CI gate status, release status, stable backports, planning
-   and feature development status.
+Weekly Meetings
+    Bi-weekly, on Wednesdays at 08:00 UTC on odd weeks in the
+    ``#openstack-kolla`` IRC channel (`meetings logs`_)
 
-Please use the existing sandbox repository, available at `sandbox
-<https://opendev.org/openstack-dev/sandbox>`_,
-for learning, understanding and testing the `Gerrit Workflow
-<https://docs.openstack.org/infra/manual/developers.html#development-workflow>`_.
+Meeting Agenda
+    https://wiki.openstack.org/wiki/Meetings/Kolla
 
-Adding a release note
-=====================
+Whiteboard
+    Keep track of CI gate status, release status, stable backports,
+    planning and feature development status.
+    https://etherpad.openstack.org/p/KollaWhiteBoard
 
-Kolla uses the following release notes sections:
+.. _irclogs: http://eavesdrop.openstack.org/irclogs/%23openstack-kolla/
+.. _meetings logs:  http://eavesdrop.openstack.org/meetings/kolla/
 
-- ``features`` --- for new features or functionality; these should ideally
-  refer to the blueprint being implemented;
-- ``fixes`` --- for fixes closing bugs; these must refer to the bug being
-  closed;
-- ``upgrade`` --- for notes relevant when upgrading from previous version;
-  these should ideally be added only between major versions; required when
-  the proposed change affects behaviour in a non-backwards compatible way or
-  generally changes something impactful;
-- ``deprecations`` --- to track deprecated features; relevant changes may
-  consist of only the commit message and the release note;
-- ``prelude`` --- filled in by the PTL before each release or RC.
+Contacting the Core Team
+~~~~~~~~~~~~~~~~~~~~~~~~~
+.. This section should list the core team, their irc nicks, emails, timezones
+   etc. If all this info is maintained elsewhere (i.e. a wiki), you can link
+   to that instead of enumerating everyone here.
 
-Other release note types may be applied per common sense.
-Each change should include a release note unless being a ``TrivialFix``
-change or affecting only docs or CI. Such changes should `not` include
-a release note to avoid confusion.
-Remember release notes are mostly for end users which, in case of Kolla,
-are OpenStack administrators/operators.
-In case of doubt, the core team will let you know what is required.
++-----------------------+---------------+------------------------------------+
+| Name                  | IRC           | Email                              |
++=======================+===============+====================================+
+| `Christian Berendt`_  | berendt       | berendt@betacloud-solutions.de     |
++-----------------------+---------------+------------------------------------+
+| `Dincer Celik`_       | osmanlicilegi | hello@dincercelik.com              |
++-----------------------+---------------+------------------------------------+
+| `Eduardo Gonzalez`_   | egonzalez     | dabarren@gmail.com                 |
++-----------------------+---------------+------------------------------------+
+| `Jeffrey Zhang`_      | Jeffrey4l     | jeffrey.zhang@99cloud.net          |
++-----------------------+---------------+------------------------------------+
+| `Marcin Juszkiewicz`_ | hrw           | marcin.juszkiewicz@linaro.org      |
++-----------------------+---------------+------------------------------------+
+| `Mark Goddard (PTL)`_ | mgoddard      | mark@stackhpc.com                  |
++-----------------------+---------------+------------------------------------+
+| `Michal Nasiadka`_    | mnasiadka     | mnasiadka@gmail.com                |
++-----------------------+---------------+------------------------------------+
+| `Radoslaw Piliszek`_  | yoctozepto    | radoslaw.piliszek@gmail.com        |
++-----------------------+---------------+------------------------------------+
+| `Surya Prakash`_      | spsurya       | singh.surya64mnnit@gmail.com       |
++-----------------------+---------------+------------------------------------+
+| `caoyuan`_            | caoyuan       | cao.yuan@99cloud.net               |
++-----------------------+---------------+------------------------------------+
 
-To add a release note, run the following command:
+.. _Christian Berendt: https://launchpad.net/~berendt
+.. _Dincer Celik: https://launchpad.net/~osmanlicilegi
+.. _Eduardo Gonzalez: https://launchpad.net/~egonzalez90
+.. _Jeffrey Zhang: https://launchpad.net/~jeffrey4l
+.. _Marcin Juszkiewicz: https://launchpad.net/~hrw
+.. _Mark Goddard (PTL): https://launchpad.net/~mgoddard
+.. _Michal Nasiadka: https://launchpad.net/~mnasiadka
+.. _Radoslaw Piliszek: https://launchpad.net/~yoctozepto
+.. _Surya Prakash: https://launchpad.net/~confisurya
+.. _caoyuan: https://launchpad.net/~caoi-yuan
 
-.. code-block:: console
+New Feature Planning
+~~~~~~~~~~~~~~~~~~~~
+.. This section is for talking about the process to get a new feature in. Some
+   projects use blueprints, some want specs, some want both! Some projects
+   stick to a strict schedule when selecting what new features will be reviewed
+   for a release.
 
-   tox -e venv -- reno new <summary-line-with-dashes>
-
-All release notes can be inspected by browsing ``releasenotes/notes``
-directory.
-
-To generate release notes in HTML format in ``releasenotes/build``, run:
-
-.. code-block:: console
-
-   tox -e releasenotes
-
-Note this requires the release note to be tracked by ``git`` so you
-have to at least add it to the ``git``'s staging area.
+New feature will be discussed via IRC or ML (with [kolla] prefix).
+Kolla team uses blueprints in `Launchpad`_ to manage the new features.
 
 Adding a new service
-====================
+~~~~~~~~~~~~~~~~~~~~
 
 Kolla aims to both containerise and deploy all services within the OpenStack
 ecosystem. This is a constantly moving target as the ecosystem grows, so these
@@ -134,3 +145,82 @@ is as follows:
 
    The generic footer block ``{% block footer %}{% endblock %}`` should not be
    included in base images (for example, glance-base).
+
+.. _Launchpad: https://blueprints.launchpad.net/kolla
+
+Task Tracking
+~~~~~~~~~~~~~~
+.. This section is about where you track tasks- launchpad? storyboard? is there
+   more than one launchpad project? what's the name of the project group
+   in storyboard?
+
+We track our tasks in Launchpad
+
+   https://bugs.launchpad.net/kolla
+
+Reporting a Bug
+~~~~~~~~~~~~~~~
+.. Pretty self explanatory section, link directly to where people should report bugs for
+   your project.
+
+You found an issue and want to make sure we are aware of it? You can do so
+`HERE`_.
+
+.. _HERE: https://bugs.launchpad.net/kolla
+
+Getting Your Patch Merged
+~~~~~~~~~~~~~~~~~~~~~~~~~
+.. This section should have info about what it takes to get something merged. Do
+   you require one or two +2's before +W? Do some of your repos require unit
+   test changes with all patches? etc.
+
+All changes proposed to Kolla require two +2 votes from core reviewers before
++W. We also require a release note on most changes, Kolla uses the following
+release notes sections:
+
+- ``features`` --- for new features or functionality; these should ideally
+  refer to the blueprint being implemented;
+- ``fixes`` --- for fixes closing bugs; these must refer to the bug being
+  closed;
+- ``upgrade`` --- for notes relevant when upgrading from previous version;
+  these should ideally be added only between major versions; required when
+  the proposed change affects behaviour in a non-backwards compatible way or
+  generally changes something impactful;
+- ``deprecations`` --- to track deprecated features; relevant changes may
+  consist of only the commit message and the release note;
+- ``prelude`` --- filled in by the PTL before each release or RC.
+
+Other release note types may be applied per common sense.
+Each change should include a release note unless being a ``TrivialFix``
+change or affecting only docs or CI. Such changes should `not` include
+a release note to avoid confusion.
+Remember release notes are mostly for end users which, in case of Kolla,
+are OpenStack administrators/operators.
+In case of doubt, the core team will let you know what is required.
+
+To add a release note, run the following command:
+
+.. code-block:: console
+
+   tox -e venv -- reno new <summary-line-with-dashes>
+
+All release notes can be inspected by browsing ``releasenotes/notes``
+directory.
+
+To generate release notes in HTML format in ``releasenotes/build``, run:
+
+.. code-block:: console
+
+   tox -e releasenotes
+
+Note this requires the release note to be tracked by ``git`` so you
+have to at least add it to the ``git``'s staging area.
+
+Project Team Lead Duties
+------------------------
+.. this section is where you can put PTL specific duties not already listed in
+   the common PTL guide (linked below)  or if you already have them written
+   up elsewhere, you can link to that doc here.
+
+All common PTL duties are enumerated here in the `PTL guide <https://docs.openstack.org/project-team-guide/ptl.html>`_.
+Kolla specific PTL duties are listed in `Kolla PTL guide <https://docs.openstack.org/kolla/latest/contributor/ptl-guide.html>`_.
