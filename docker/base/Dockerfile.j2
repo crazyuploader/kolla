@@ -1,5 +1,5 @@
 FROM {{ base_image }}:{{ base_distro_tag }}
-LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% block header %}LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"{% endblock %}
 
 {% block base_lang %}
 # NOTE(yoctozepto): use a UTF-8 (Unicode) locale like standard image installs do
