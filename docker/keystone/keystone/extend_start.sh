@@ -1,5 +1,17 @@
 #!/bin/bash
 
+# Create credential encryption default directory
+KEYSTONE_ENCRYPTION_DIR="/etc/keystone/credential-keys"
+if [[ ! -d "${KEYSTONE_ENCRYPTION_DIR}" ]]; then
+    mkdir -p ${KEYSTONE_ENCRYPTION_DIR}
+fi
+if [[ $(stat -c %U:%G ${KEYSTONE_ENCRYPTION_DIR}) != "keystone:keystone" ]]; then
+    chown keystone:keystone ${KEYSTONE_ENCRYPTION_DIR}
+fi
+if [[ $(stat -c %a ${KEYSTONE_ENCRYPTION_DIR}) != "770" ]]; then
+    chmod 770 ${KEYSTONE_ENCRYPTION_DIR}
+fi
+
 # Create log dir for Keystone logs
 KEYSTONE_LOG_DIR="/var/log/kolla/keystone"
 if [[ ! -d "${KEYSTONE_LOG_DIR}" ]]; then
