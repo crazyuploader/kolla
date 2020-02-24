@@ -51,17 +51,6 @@ RUN sed -i \
 {% endraw %}
 
 {% raw %}
-{% if distro_package_manager == 'yum' %}
-{% endraw %}
-# FIXME(mgoddard): No CentOS8 RDO repos mirrored yet.
-RUN sed -i \
-        -e "s|https://trunk.rdoproject.org|{{ nodepool_rdo_proxy }}|g" \
-        /etc/yum.repos.d/delorean*.repo
-{% raw %}
-{% endif %}
-{% endraw %}
-
-{% raw %}
 {% endblock %}
 
 {% block base_centos_repo_overrides_post_yum %}

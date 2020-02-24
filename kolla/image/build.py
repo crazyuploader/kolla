@@ -158,7 +158,7 @@ UNBUILDABLE_IMAGES = {
         "helm-repository",       # Dropped in master
         "kibana",                # Missing elasticsearch repo
         "kube-base",             # Dropped in master
-        "kubernetes-entrypoint", # Dropped in master
+        "kubernetes-entrypoint",  # Dropped in master
         "kubetoolbox",           # Dropped in master
         "mongodb",               # Missing mongodb and mongodb-server packages
         "monasca-grafana",       # Using python2
