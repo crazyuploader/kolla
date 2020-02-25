@@ -5,6 +5,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+# Exclude collectd packages from epel repo, so collect is pulled from RDO
+{% if base_distro == 'centos' and base_distro_tag.startswith('8') %}
+RUN dnf config-manager --save --setopt epel.exclude=collectd* || true
+{% endif %}
+
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
 
