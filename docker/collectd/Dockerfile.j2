@@ -58,6 +58,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
       'collectd-connectivity',
       'collectd-ovs-events',
       'collectd-ovs-stats',
+      'collectd-pcie-errors',
       'collectd-procevent',
       'collectd-snmp-agent',
       'collectd-sysevent',
@@ -77,7 +78,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% if distro_python_version.startswith('3') %}
       {# NOTE(aschultz): there are some missing packages here #}
       {% set collectd_packages = collectd_packages + [
-        'collectd-hugepages',
+        'collectd-hugepages'
       ] %}
     {% else %}
       {% set collectd_packages = collectd_packages + [
