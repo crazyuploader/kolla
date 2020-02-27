@@ -20,7 +20,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'mariadb-server-utils',
         'pv',
         'rsync',
-        'tar'
+        'tar',
+        'xinetd'
     ] %}
 
 {% elif base_package_type == 'deb' %}
@@ -28,7 +29,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'expect',
         'mariadb-backup',
         'mariadb-client',
-        'mariadb-server'
+        'mariadb-server',
+        'xinetd'
     ] %}
 {% endif %}
 
