@@ -95,7 +95,7 @@ def load_all_info(openstack_release):
                 latest_release = info['releases'][-2]
                 latest_version = latest_release['version']
             for project in latest_release['projects']:
-                project_name = project['repo'].split('/')[-1]
+                proj_name = project['repo'].split('/')[-1]
 
                 if 'tarball-base' in project:
                     tarball_base = project['tarball-base']
@@ -105,12 +105,25 @@ def load_all_info(openstack_release):
                         repository_settings = info['repository-settings'][repo]
                         tarball_base = repository_settings['tarball-base']
                     except KeyError:
-                        tarball_base = project_name
+                        tarball_base = proj_name
 
-                projects[project_name] = {'latest_version': latest_version,
-                                          'tarball_base': tarball_base}
-                projects[tarball_base] = {'latest_version': latest_version,
-                                          'tarball_base': tarball_base}
+                # NOTE(hrw): there are yaml files with multiple projects
+                # and there are mistakes like mistral/mistral-dashboard 9.0.1
+                # in train
+                try:
+                    if projects[proj_name]['latest_version'] < latest_version:
+                        projects[proj_name] = {'latest_version':
+                                               latest_version, 'tarball_base':
+                                               tarball_base}
+                        projects[tarball_base] = {'latest_version':
+                                                  latest_version,
+                                                  'tarball_base': tarball_base}
+
+                except KeyError:
+                    projects[proj_name] = {'latest_version': latest_version,
+                                           'tarball_base': tarball_base}
+                    projects[tarball_base] = {'latest_version': latest_version,
+                                              'tarball_base': tarball_base}
 
     return projects
 
