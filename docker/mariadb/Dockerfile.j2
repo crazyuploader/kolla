@@ -20,7 +20,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'mariadb-server-utils',
         'pv',
         'rsync',
-        'tar'
+        'tar',
+        'xinetd'
     ] %}
 
 {% elif base_package_type == 'deb' %}
@@ -28,7 +29,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'expect',
         'mariadb-backup',
         'mariadb-client',
-        'mariadb-server'
+        'mariadb-server',
+        'xinetd'
     ] %}
 {% endif %}
 
@@ -44,6 +46,8 @@ RUN chmod 755 /usr/local/bin/kolla_extend_start \
     && rm -rf /var/lib/mysql/*
 
 {% if base_package_type == 'deb' %}
+RUN curl -sSL -o /usr/bin/clustercheck https://raw.githubusercontent.com/olafz/percona-clustercheck/master/clustercheck \
+    && chmod 755 /usr/bin/clustercheck
 RUN mkdir -p /var/run/mysqld && chown mysql /var/run/mysqld && chmod 755 /var/run/mysqld
 {% endif %}
 
