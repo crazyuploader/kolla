@@ -1,0 +1,9 @@
+---
+fixes:
+  - |
+    Fix kolla_toolbox_pip_virtualenv_package customisation. The rule for
+    customisation is ``<image_name>_<call_type>_<override/append/remove>``,
+    and the ``call_type`` parameter in filter should be the same as the suffix
+    of ``kolla_toolbox_pip_virtualenv_package``. This also make
+    ``kolla_toolbox_pip_packages`` can't be overrode in template override.
+    `LP#1865119 <https://launchpad.net/bugs/1865119>`__
