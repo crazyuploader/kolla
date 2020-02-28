@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "1fa4df85_92c99079",
+        "filename": "docker/kolla-toolbox/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2020-02-28T10:06:51Z",
+      "side": 1,
+      "message": "I tested the following and it worked:\n\n$ cat \u003c\u003c EOF \u003e to.j2\n{% extends parent_template %}\n{% set kolla_toolbox_pip_packages_append \u003d [\u0027foo\u0027] %}\nEOF\n\n$ python tools/build.py --template-only kolla-toolbox --template-override to.j2\n\nI know it doesn\u0027t follow the pattern, but if someone has worked around it we should try not to break them - especially on stable branches.",
+      "parentUuid": "1fa4df85_b28ccc7f",
+      "range": {
+        "startLine": 75,
+        "startChar": 64,
+        "endLine": 75,
+        "endChar": 103
+      },
+      "revId": "80ebdd297a3ce61fc7dec45ea763e3fe60e1ec72",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fa4df85_12a5a004",
         "filename": "docker/kolla-toolbox/Dockerfile.j2",
         "patchSetId": 2
