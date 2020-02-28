@@ -72,7 +72,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'virtualenv'
     ] %}
 
-RUN {{ macros.install_pip(kolla_toolbox_pip_virtualenv_packages|customizable("pip_packages"), constraints=false) }} \
+# TODO(Xing Zhang) Remove the wrong pip_packages filter in the next release.
+# https://bugs.launchpad.net/kolla/+bug/1865119
+RUN {{ macros.install_pip(kolla_toolbox_pip_virtualenv_packages|customizable("pip_packages")|customizable("pip_virtualenv_packages"), constraints=false) }} \
     && virtualenv --system-site-packages {{ virtualenv_path }}
 
 ENV PATH {{ virtualenv_path }}/bin:$PATH
