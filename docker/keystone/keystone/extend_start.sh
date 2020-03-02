@@ -46,5 +46,3 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
 fi
 
 . /usr/local/bin/kolla_httpd_setup
-
-ARGS="-DFOREGROUND"
