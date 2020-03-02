@@ -47,4 +47,6 @@ fi
 
 . /usr/local/bin/kolla_httpd_setup
 
-ARGS="-DFOREGROUND"
+if [[ ${USE_HTTPD:-1} -eq 1 ]]; then
+    ARGS="-DFOREGROUND"
+fi
