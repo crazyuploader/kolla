@@ -16,7 +16,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'mod_auth_mellon',
             'mod_auth_openidc',
             'mod_ssl',
-            'openstack-keystone'
+            'openstack-keystone',
+            'uwsgi'
         ] %}
 
         {% if distro_python_version.startswith('3') %}
@@ -107,7 +108,8 @@ RUN echo > /etc/apache2/ports.conf
 ADD keystone-base-archive /keystone-base-source
 
 {% set keystone_base_pip_packages = [
-    '/keystone'
+    '/keystone',
+    'uwsgi'
 ] %}
 
 RUN ln -s keystone-base-source/* keystone \
