@@ -16,7 +16,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'mod_auth_mellon',
             'mod_auth_openidc',
             'mod_ssl',
-            'openstack-keystone'
+            'openstack-keystone',
+            'uwsgi'
         ] %}
 
         {% if distro_python_version.startswith('3') %}
@@ -35,6 +36,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if distro_package_manager == 'dnf' %}
 RUN dnf module enable mod_auth_openidc -y
+{% if base_distro == 'rhel' and base_tag.startswith('8')  %}
+RUN dnf install https://extras.getpagespeed.com/release-el8-latest.rpm -y --skip-broken
+{% endif %}
 {% endif %}
 
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
@@ -84,6 +88,9 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
 
 {% if distro_package_manager == 'dnf' %}
 RUN dnf module enable mod_auth_openidc -y
+{% if base_distro == 'rhel' and base_tag.startswith('8') %}
+RUN dnf install https://extras.getpagespeed.com/release-el8-latest.rpm -y --skip-broken
+{% endif %}
 {% endif %}
 
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
@@ -107,7 +114,8 @@ RUN echo > /etc/apache2/ports.conf
 ADD keystone-base-archive /keystone-base-source
 
 {% set keystone_base_pip_packages = [
-    '/keystone'
+    '/keystone',
+    'uwsgi'
 ] %}
 
 RUN ln -s keystone-base-source/* keystone \
