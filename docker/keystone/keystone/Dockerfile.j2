@@ -20,6 +20,7 @@ RUN chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_keystone_bo
         {% if distro_python_version.startswith('3') %}
         {% set keystone_packages = keystone_packages + [
             'python3-requests-kerberos'
+
         ] %}
         {% else %}
         {% set keystone_packages = keystone_packages + [
@@ -59,3 +60,4 @@ RUN if [ "$(ls /plugins)" ]; then \
 
 {% block keystone_footer %}{% endblock %}
 {% block footer %}{% endblock %}
+``
