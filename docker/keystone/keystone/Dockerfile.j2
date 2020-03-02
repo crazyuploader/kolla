@@ -20,16 +20,20 @@ RUN chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_keystone_bo
         {% if distro_python_version.startswith('3') %}
         {% set keystone_packages = keystone_packages + [
             'python3-requests-kerberos'
+            'uwsgi-plugin-python3'
+
         ] %}
         {% else %}
         {% set keystone_packages = keystone_packages + [
             'python-requests-kerberos'
+            'uwsgi-plugin-python'
         ] %}
         {% endif %}
     {% elif base_package_type == 'deb' %}
         {% set keystone_packages = [
             'libapache2-mod-auth-gssapi',
             'python3-requests-kerberos',
+            'uwsgi-plugin-python3'
         ] %}
     {% endif %}
 {{ macros.install_packages(keystone_packages | customizable("packages")) }}
