@@ -16,7 +16,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'mod_auth_mellon',
             'mod_auth_openidc',
             'mod_ssl',
-            'openstack-keystone'
+            'openstack-keystone',
+            'uwsgi'
         ] %}
 
         {% if distro_python_version.startswith('3') %}
@@ -34,7 +35,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% endif %}
 
 {% if distro_package_manager == 'dnf' %}
-RUN dnf module enable mod_auth_openidc -y
+RUN dnf module enable mod_auth_openidc uwsgi -y
 {% endif %}
 
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
@@ -83,7 +84,7 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
         {% endif %}
 
 {% if distro_package_manager == 'dnf' %}
-RUN dnf module enable mod_auth_openidc -y
+RUN dnf module enable mod_auth_openidc uwsgi -y
 {% endif %}
 
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
@@ -107,7 +108,8 @@ RUN echo > /etc/apache2/ports.conf
 ADD keystone-base-archive /keystone-base-source
 
 {% set keystone_base_pip_packages = [
-    '/keystone'
+    '/keystone',
+    'uwsgi'
 ] %}
 
 RUN ln -s keystone-base-source/* keystone \

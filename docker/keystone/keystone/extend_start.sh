@@ -45,6 +45,8 @@ if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     exit 0
 fi
 
-. /usr/local/bin/kolla_httpd_setup
 
-ARGS="-DFOREGROUND"
+if [[ ${USE_HTTPD:-1} -eq 1 ]]; then
+    . /usr/local/bin/kolla_httpd_setup
+    ARGS="-DFOREGROUND"
+fi
