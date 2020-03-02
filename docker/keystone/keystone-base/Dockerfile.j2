@@ -16,14 +16,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'mod_auth_mellon',
             'mod_auth_openidc',
             'mod_ssl',
-            'openstack-keystone'
+            'openstack-keystone',
+            'uwsgi'
         ] %}
 
         {% if distro_python_version.startswith('3') %}
         {% set keystone_base_packages = keystone_base_packages + [
             'python3-keystoneclient',
             'python3-ldappool',
-            'python3-mod_wsgi'
+            'python3-mod_wsgi',
         ] %}
         {% else %}
         {% set keystone_base_packages = keystone_base_packages + [
@@ -68,17 +69,17 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
             'httpd',
             'mod_auth_mellon',
             'mod_auth_openidc',
-            'mod_ssl',
+            'mod_ssl'
         ] %}
         {% if distro_python_version.startswith('3') %}
         {% set keystone_base_packages = keystone_base_packages + [
             'python3-ldappool',
-            'python3-mod_wsgi'
+            'python3-mod_wsgi',
         ] %}
         {% else %}
         {% set keystone_base_packages = keystone_base_packages + [
             'mod_wsgi',
-            'python2-ldappool'
+            'python2-ldappool',
         ] %}
         {% endif %}
 
@@ -107,7 +108,8 @@ RUN echo > /etc/apache2/ports.conf
 ADD keystone-base-archive /keystone-base-source
 
 {% set keystone_base_pip_packages = [
-    '/keystone'
+    '/keystone',
+    'uwsgi'
 ] %}
 
 RUN ln -s keystone-base-source/* keystone \
