@@ -306,8 +306,8 @@ SOURCES = {
                      'barbican-${openstack_branch}.tar.gz')},
     'bifrost-base': {
         'type': 'url',
-        'location': ('$tarballs_base/bifrost/'
-                     'bifrost-${openstack_branch}.tar.gz')},
+        'location': ('https://github.com/stackhpc/bifrost'),
+        'reference': 'centos8-wip'},
     'blazar-base': {
         'type': 'url',
         'location': ('$tarballs_base/blazar/'
