@@ -119,9 +119,12 @@ RUN ln -s keystone-base-source/* keystone \
     && chown -R keystone: /etc/keystone /var/www/cgi-bin/keystone
 {% endblock %}
 
+RUN /var/lib/kolla/venv/bin/pip install --no-deps -U git+https://github.com/markgoddard/oslo.cache@bug/1866008#egg=oslo.cache
+
 {% endif %}
 
 RUN chown -R keystone: /var/www/cgi-bin/keystone \
     && chmod 755 /var/www/cgi-bin/keystone/*
+
 
 {% block keystone_base_footer %}{% endblock %}
