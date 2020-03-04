@@ -293,9 +293,9 @@ _BASE_OPTS = [
 
 SOURCES = {
     'openstack-base': {
-        'type': 'url',
-        'location': ('$tarballs_base/requirements/'
-                     'requirements-${openstack_branch}.tar.gz')},
+        'type': 'git',
+        'location': 'https://opendev.org/openstack/keystone',
+        'reference': 'ea42244642c3c091cb4f70917ae8d79af217b6af'},
     'aodh-base': {
         'type': 'url',
         'location': ('$tarballs_base/aodh/'
