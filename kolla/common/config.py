@@ -322,9 +322,9 @@ SOURCES = {
         'location': ('$tarballs_base/barbican/'
                      'barbican-9.0.0.tar.gz')},
     'bifrost-base': {
-        'type': 'url',
-        'location': ('$tarballs_base/bifrost/'
-                     'bifrost-7.1.1.tar.gz')},
+        'type': 'git',
+        'location': '/home/zuul/src/opendev.org/openstack/bifrost',
+        'reference': 'stable/train'},
     'blazar-base': {
         'type': 'url',
         'location': ('$tarballs_base/blazar/'
