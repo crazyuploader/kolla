@@ -294,8 +294,8 @@ _BASE_OPTS = [
 SOURCES = {
     'openstack-base': {
         'type': 'url',
-        'location': ('$tarballs_base/requirements/'
-                     'requirements-${openstack_branch}.tar.gz')},
+        'location': 'https://github.com/markgoddard/oslo.cache',
+        'reference': 'bug/1866008'},
     'aodh-base': {
         'type': 'url',
         'location': ('$tarballs_base/aodh/'
