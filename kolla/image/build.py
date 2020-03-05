@@ -138,6 +138,10 @@ UNBUILDABLE_IMAGES = {
         "ovsdpdk",
     },
 
+    'centos+source': {
+        "tempest",       # patrole requires Python 3
+    },
+
     # NOTE(mgoddard): Mark images with missing dependencies as unbuildable for
     # CentOS 8.
     'centos8': {
