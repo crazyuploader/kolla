@@ -16,15 +16,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% set rabbitmq_packages = [
         'hostname',
     ] %}
-    {% if distro_package_manager == 'dnf' %}
-        {% set rabbitmq_packages = rabbitmq_packages + [
             'rabbitmq-server-3.8.*'
-        ] %}
-    {% else %}
-        {% set rabbitmq_packages = rabbitmq_packages + [
             'rabbitmq-server-3.8.*'
-        ] %}
-    {% endif %}
 
 {% elif base_package_type == 'deb' %}
     {% set rabbitmq_packages = [
