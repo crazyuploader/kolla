@@ -4,8 +4,8 @@
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
     heat-manage db_sync
-    CURRENT_HEAT_DOMAIN_NAME=$(openstack domain list | grep heat | awk '{print $4}')
-
+    CURRENT_HEAT_DOMAIN_NAME=$(openstack domain list -f value -c Name | grep "^heat_user_domain$")
+ 
     if [[ "heat_user_domain" != "$CURRENT_HEAT_DOMAIN_NAME" ]]; then
         openstack domain create heat_user_domain
         openstack user create --domain heat_user_domain heat_domain_admin --password ${HEAT_DOMAIN_ADMIN_PASSWORD}
