@@ -41,9 +41,8 @@ DELOREAN = \
     "https://trunk.rdoproject.org/centos7/current-passed-ci/delorean.repo"
 DELOREAN_DEPS = "https://trunk.rdoproject.org/centos7/delorean-deps.repo"
 DELOREAN_CENTOS8 = "https://trunk.rdoproject.org/centos8-train/" \
-    "consistent/delorean.repo"
-DELOREAN_DEPS_CENTOS8 = "https://trunk.rdoproject.org/centos8-train/" \
-    "delorean-deps.repo"
+    "puppet-passed-ci/delorean.repo"
+DELOREAN_DEPS_CENTOS8 = "http://38.145.34.66/delorean-deps-c8train.repo"
 
 INSTALL_TYPE_CHOICES = ['binary', 'source', 'rdo', 'rhos']
 
