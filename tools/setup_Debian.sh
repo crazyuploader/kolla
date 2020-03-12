@@ -16,6 +16,14 @@ curl -fsSL $DOCKER_REPOS_MIRROR_URL/${distro_id}/gpg | sudo apt-key add -
 sudo apt-get update
 sudo apt-get -y install --no-install-recommends docker-ce
 
+sudo tee /etc/docker/daemon.json << EOF
+{
+  "ipv6": true
+}
+EOF
+
+sudo systemctl restart docker
+
 sudo docker info
 
 echo "Completed $0."

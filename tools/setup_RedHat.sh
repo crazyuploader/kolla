@@ -14,6 +14,12 @@ EOF
 
 sudo dnf -y install docker-ce
 
+sudo tee /etc/docker/daemon.json << EOF
+{
+  "ipv6": true
+}
+EOF
+
 sudo systemctl start docker
 sudo docker info
 
