@@ -3,16 +3,64 @@
   vars_files:
     - ../vars/zuul.yml
   tasks:
-    - name: Run node setup script
-      script: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tools/setup_{{ ansible_os_family }}.sh"
+    - name: Add key for Docker repository
+      apt_key:
+        id: 9DC858229FC7DD38854AE2D88D81803C0EBFCD88
+        url: "https://download.docker.com/linux/debian/gpg"
+        state: present
       become: true
-      environment:
-        DOCKER_REPOS_MIRROR_URL: "{{ nodepool_docker_proxy }}"
+      when: ansible_os_family == "Debian"
 
-    - name: changing permission of Docker socket to 666
+    - name: Add Docker APT repository
+      apt_repository:
+        repo: "deb https://download.docker.com/linux/{{ ansible_distribution | lower }} {{ ansible_distribution_release }} stable"
+        state: present
+      become: true
+      when: ansible_os_family == "Debian"
+
+    - name: Add Docker YUM repository
+      yum_repository:
+        name: docker
+        description: "Docker CE upstream repo"
+        baseurl: "{{ nodepool_docker_proxy }}/centos/7/$basearch/stable"
+        enabled: yes
+        gpgcheck: yes
+        gpgkey: "{{ nodepool_docker_proxy }}/centos/gpg"
+        # module_hotfixes: True
+      become: true
+      when: ansible_os_family == "RedHat"
+
+    - name: Install Docker
+      package:
+        name: docker-ce
+      become: true
+
+    - name: Install Python2 setuptools and virtualenv modules
+      package:
+        name:
+          - python-setuptools
+          - python-virtualenv
+      become: true
+      when: ansible_os_family == "Debian"
+
+    - name: Install Python virtualenv command
+      package:
+        name:
+          - virtualenv
+      become: true
+      when: ansible_os_family == "Debian"
+
+    - name: Install Python3 setuptools and virtualenv 
+      package:
+        name:
+          - python3-setuptools
+          - python3-virtualenv
+      become: true
+
+    - name: changing permission of Docker socket to world writable
       file:
         path: /run/docker.sock
-        mode: 666
+        mode: 0666
       become: true
 
     - name: Ensure /etc/kolla exists
@@ -32,7 +80,14 @@
         src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/template_overrides.j2"
         dest: /etc/kolla/template_overrides.j2
 
-    - name: Run tox
-      command: tox -e {{ action }}-{{ base_distro }}{{ base_tag | default('') }}-{{ install_type }}
+    - name: Install kolla
+      pip:
+        name: .
+        chdir: "{{ zuul.project.src_dir }}"
+        virtualenv: "{{ zuul.executor.src_root }}/virtualenv"
+        virtualenv_python: python3
+
+    - name: Run kolla-build
+      command: bash -c "source '{{ zuul.executor.src_root }}/virtualenv/bin/activate' && kolla-build"
       args:
         chdir: "{{ zuul.project.src_dir }}"
