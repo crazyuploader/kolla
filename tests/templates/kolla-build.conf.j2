@@ -6,6 +6,11 @@ namespace = kolla
 {% set tag_suffix = '-centos8' if ansible_distribution | lower == 'centos' and base_tag | default == 8 else '' %}
 tag = {{ (zuul.tag if zuul.pipeline == "release" else zuul.branch | basename) ~ tag_suffix }}
 {% endif %}
+base = {{ base_distro }}
+{% if base_tag %}
+base_tag = {{ base_tag | default('') }}
+{% endif %}
+install_type = {{ install_type }}
 push = false
 logs_dir = {{ kolla_build_logs_dir }}
 template_override = /etc/kolla/template_overrides.j2
