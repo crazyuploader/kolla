@@ -12,7 +12,7 @@
     - name: changing permission of Docker socket to 666
       file:
         path: /run/docker.sock
-        mode: 666
+        mode: 0666
       become: true
 
     - name: Ensure /etc/kolla exists
@@ -32,7 +32,13 @@
         src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/template_overrides.j2"
         dest: /etc/kolla/template_overrides.j2
 
-    - name: Run tox
-      command: tox -e {{ action }}-{{ base_distro }}{{ base_tag | default('') }}-{{ install_type }}
+    - name: Install kolla
+      pip:
+        name: .
+        chdir: "{{ zuul.project.src_dir }}"
+        virtualenv: "{{ zuul.executor.work_root }}/virtualenv"
+
+    - name: Run kolla-build
+      command: bash -c "source '{{ zuul.executor.work_root }}/virtualenv/bin/activate' && kolla-build"
       args:
         chdir: "{{ zuul.project.src_dir }}"
