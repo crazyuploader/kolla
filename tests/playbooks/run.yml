@@ -32,7 +32,12 @@
         src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/template_overrides.j2"
         dest: /etc/kolla/template_overrides.j2
 
-    - name: Run tox
-      command: tox -e {{ action }}-{{ base_distro }}-{{ install_type }}
-      args:
+    - name: Install kolla
+      pip:
+        name: .
         chdir: "{{ zuul.project.src_dir }}"
+        virtualenv: "{{ virtualenv_path }}"
+        virtualenv_python: python3
+
+    - name: Run kolla-build
+      command: "{{ virtualenv_path }}/bin/kolla-build"
