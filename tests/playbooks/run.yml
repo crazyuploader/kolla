@@ -3,16 +3,55 @@
   vars_files:
     - ../vars/zuul.yml
   tasks:
-    - name: Run node setup script
-      script: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tools/setup_{{ ansible_os_family }}.sh"
-      become: true
-      environment:
-        DOCKER_REPOS_MIRROR_URL: "{{ nodepool_docker_proxy }}"
+    - name: Configure Docker repo for Debian/Ubuntu
+      block:
+        - name: Add key for Docker repository
+          apt_key:
+            id: 9DC858229FC7DD38854AE2D88D81803C0EBFCD88
+            url: "https://download.docker.com/linux/debian/gpg"
+            state: present
 
-    - name: changing permission of Docker socket to 666
+        - name: Add Docker APT repository
+          apt_repository:
+            repo: "deb https://download.docker.com/linux/{{ ansible_distribution | lower }} {{ ansible_distribution_release }} stable"
+            state: present
+      when: ansible_os_family == "Debian"
+      become: true
+
+    - name: Configure Docker repo for CentOS
+      block:
+        - name: Add Docker YUM repository
+          yum_repository:
+            name: docker
+            description: "Docker CE upstream repo"
+            baseurl: "{{ nodepool_docker_proxy }}/centos/7/$basearch/stable"
+            enabled: yes
+            gpgcheck: yes
+            gpgkey: "{{ nodepool_docker_proxy }}/centos/gpg"
+            # module_hotfixes: True  # enabled below
+
+        - name: Enable module_hotfixes in Docker YUM repository
+          lineinfile:
+            path: /etc/yum.repos.d/docker.repo
+            line: 'module_hotfixes=True'
+      when: ansible_os_family == "RedHat"
+      become: true
+
+    - name: Install Docker
+      package:
+        name: docker-ce
+      become: true
+
+    - name: Ensure Docker service is started
+      service:
+        name: docker
+        state: started
+      become: true
+
+    - name: Ensure Docker socket is world-writable
       file:
         path: /run/docker.sock
-        mode: 666
+        mode: 0666
       become: true
 
     - name: Ensure /etc/kolla exists
