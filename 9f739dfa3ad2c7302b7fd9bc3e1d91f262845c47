@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fa4df85_9adc5919",
+        "filename": "kolla/image/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2020-03-16T11:31:02Z",
+      "side": 1,
+      "message": "I think this code should apply to every image, and *should* handle your case.\n\nHowever, looking at this loop it doesn\u0027t seem quite right in a few ways to me. It seems quite stateful, and dependent upon the order of the images as to whether they are matched, skipped, or unmatched.\n\nIt also ignores the skip_parents and skip_existing flags if no filter is applied (L1137).\n\nThis patch addresses a related issue: https://review.opendev.org/#/c/697831",
+      "range": {
+        "startLine": 1112,
+        "startChar": 0,
+        "endLine": 1115,
+        "endChar": 53
+      },
+      "revId": "9f739dfa3ad2c7302b7fd9bc3e1d91f262845c47",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
