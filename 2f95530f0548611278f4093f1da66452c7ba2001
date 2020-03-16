@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1fa4df85_97d3cfd5",
+        "filename": "kolla/image/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2020-03-16T14:28:40Z",
+      "side": 1,
+      "message": "On L1087 we set all children of unbuildable images to unbuildable, so we can\u0027t get here with an unbuildable parent.",
+      "parentUuid": "1fa4df85_373bfbd1",
+      "revId": "2f95530f0548611278f4093f1da66452c7ba2001",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fa4df85_3740db35",
         "filename": "kolla/image/build.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2020-03-16T14:05:19Z",
       "side": 1,
       "message": "This changes the behavior of skip_existing, which used to only apply to parents that would be built in a chain. How is it possible now to force a new build of a given image if a prior version exists in the cache?",
+      "revId": "2f95530f0548611278f4093f1da66452c7ba2001",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fa4df85_57feb738",
+        "filename": "kolla/image/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2020-03-16T14:28:40Z",
+      "side": 1,
+      "message": "It applied to all images when a filter is in use, see L1120 and L1131 in the original file. The change in behaviour is that skip-existing and skip-parent now apply also when no filter is in use.",
+      "parentUuid": "1fa4df85_3740db35",
       "revId": "2f95530f0548611278f4093f1da66452c7ba2001",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
