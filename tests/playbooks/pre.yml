@@ -17,3 +17,10 @@
       file:
         path: "{{ kolla_build_logs_dir }}"
         state: directory
+
+    - name: Ensure tox is installed
+      vars:
+        tox_package: "{{ 'tox' if ansible_os_family == 'Debian' else 'python3-tox' }}"
+      package:
+        name: "{{ tox_package }}"
+      become: true
