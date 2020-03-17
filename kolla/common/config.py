@@ -305,9 +305,9 @@ SOURCES = {
         'location': ('$tarballs_base/barbican/'
                      'barbican-${openstack_branch}.tar.gz')},
     'bifrost-base': {
-        'type': 'url',
-        'location': ('$tarballs_base/bifrost/'
-                     'bifrost-${openstack_branch}.tar.gz')},
+        'type': 'git',
+        'location': 'https://review.opendev.org/openstack/bifrost',
+        'reference': 'refs/changes/04/713504/1'},
     'blazar-base': {
         'type': 'url',
         'location': ('$tarballs_base/blazar/'
