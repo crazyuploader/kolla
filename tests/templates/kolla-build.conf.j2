@@ -3,6 +3,8 @@ debug = true
 {% if publisher %}
 namespace = kolla
 tag = {{ (zuul.tag if zuul.pipeline == "release" else zuul.branch | basename) }}
+{% else %}
+clean_package_cache = False
 {% endif %}
 push = false
 logs_dir = {{ kolla_build_logs_dir }}
