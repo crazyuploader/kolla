@@ -52,7 +52,7 @@ RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
 {%- if not pip_version -%}
     {%- set pip_version = 'pip' -%}
 {%- endif -%}
-    {{ pip_version }} --no-cache-dir install --upgrade{{ ' ' }}
+    {{ pip_version }} --no-cache-dir --no-binary :all: install --upgrade{{ ' ' }}
     {%- if constraints %}-c /requirements/upper-constraints.txt {% endif -%}
     {{ packages | join(' ') }}
 {%- else -%}
