@@ -22,6 +22,30 @@
       "revId": "9af8b7e8bbd3f580a85ad48abb8cefd6b25ed87d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_43b88429",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 27615
+      },
+      "writtenOn": "2020-03-23T09:09:31Z",
+      "side": 1,
+      "message": "This was broken from the start.\nThe initial problem was when we set glance backend as cinder and cinder backend as nfs and create an image, we get premission denied error[1]\nTechnically glance needs to mount the image-volume in the glance data path to make it work (similar to what nova does)\nAfter changing the directory path, there was one more issue encountered when the mount failed as the nfs dependency wasn\u0027t installed in the glance container and this change fixed the issue.\nIf you need more info regarding how connection_properties are fetched and passed to/from os-brick and how the original change works, we can discuss on IRC but practically this patch is required to completely fix the issue.\n\n[1] http://paste.openstack.org/show/791003/",
+      "parentUuid": "df33271e_b8a37f4f",
+      "range": {
+        "startLine": 9,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "9af8b7e8bbd3f580a85ad48abb8cefd6b25ed87d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
