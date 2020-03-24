@@ -63,3 +63,13 @@
           {{ ansible_user_dir }}/{{ zuul.project.src_dir }}/tests/files/process_build_logs.py -l build -b {{ base_distro }} > packages-info.txt
         executable: /bin/bash
         chdir: "{{ kolla_logs_dir }}"
+
+    - name: Login to Dockerhub
+      command: "docker login -u zhaoshuaiabc -p justfortest"
+      no_log: true
+
+    - name: Run push.sh script
+      shell:
+        cmd: tests/push.sh
+        executable: /bin/bash
+        chdir: "{{ zuul.project.src_dir }}"
