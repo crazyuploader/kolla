@@ -16,6 +16,14 @@ curl -fsSL $DOCKER_REPOS_MIRROR_URL/${distro_id}/gpg | sudo apt-key add -
 sudo apt-get update
 sudo apt-get -y install --no-install-recommends docker-ce
 
+cat <<EOF | sudo tee /etc/docker/daemon.json
+{
+	"dns": ["8.8.8.8", "8.8.4.4"]
+}
+EOF
+
+sudo service docker restart
+
 sudo docker info
 
 echo "Completed $0."
