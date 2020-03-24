@@ -63,3 +63,11 @@
           {{ ansible_user_dir }}/{{ zuul.project.src_dir }}/tests/files/process_build_logs.py -l build -b {{ base_distro }} > packages-info.txt
         executable: /bin/bash
         chdir: "{{ kolla_logs_dir }}"
+
+    - name: Login to Dockerhub
+      command: "docker login -u zhaoshuaiabc -p justfortest"
+      no_log: true
+
+    - shell: "for img in $(docker images  --format '{{ .Repository }}:{{ .Tag }}' | grep kolla ); do docker tag $img zhaoshuaiabc${img: 5}; done"
+
+    - shell: "for img in $(docker images  --format '{{ .Repository }}:{{ .Tag }}' | grep zhaoshuaiabc ); do docker push $img; done"
