@@ -16,7 +16,7 @@
 
 import traceback
 
-import shade
+import openstack
 
 from ansible.module_utils.basic import AnsibleModule
 from ansible.module_utils.openstack import openstack_full_argument_spec
@@ -27,7 +27,9 @@ def main():
         password=dict(required=True, type='str', no_log=True),
         project=dict(required=True, type='str'),
         role=dict(required=True, type='str'),
-        user=dict(required=True, type='str')
+        user=dict(required=True, type='str'),
+        cloud=dict(required=False, type='raw'),
+        auth=dict(default=None, type='dict', no_log=True)
     )
     module = AnsibleModule(argument_spec)
 
@@ -42,7 +44,8 @@ def main():
         role = None
         user = None
 
-        cloud = shade.OperatorCloud(**module.params)
+        cloud = openstack.connect(cloud=module.params['cloud'],
+                                  auth=module.params['auth'])
 
         for _project in cloud.search_projects():
             if _project.name == project_name:
@@ -58,26 +61,26 @@ def main():
 
         if not project:
             changed = True
-            project = cloud.create_project(project_name,
+            project = cloud.create_project(name=project_name,
                                            domain_id='default')
 
         if not role:
             changed = True
-            role = cloud.create_role(role_name)
+            role = cloud.create_role(name=role_name)
 
         if not user:
             changed = True
-            user = cloud.create_user(user_name,
+            user = cloud.create_user(name=user_name,
                                      password=password,
                                      default_project=project,
                                      domain_id='default')
-        role_assignments = cloud.keystone_client.role_assignments
-        assignment = role_assignments.list(user=user,
-                                           project=project,
-                                           role=role)
+        assignment = cloud.list_role_assignments(filters={'user': user,
+                                                          'role': role,
+                                                          'project': project})
+
         if not assignment:
             changed = True
-            cloud.grant_role(role,
+            cloud.grant_role(name_or_id=role,
                              user=user,
                              project=project)
 

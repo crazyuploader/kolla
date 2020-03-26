@@ -24,7 +24,7 @@
 
 import traceback
 
-import shade
+import openstack
 
 from ansible.module_utils.basic import AnsibleModule
 from ansible.module_utils.openstack import openstack_full_argument_spec
@@ -38,7 +38,9 @@ def main():
         url=dict(required=True, type='str'),
         interface=dict(required=True, type='str'),
         endpoint_region=dict(required=True, type='str'),
-        endpoint_type=dict(type='str')
+        endpoint_type=dict(type='str'),
+        cloud=dict(required=False, type='raw'),
+        auth=dict(default=None, type='dict', no_log=True)
     )
     module = AnsibleModule(argument_spec)
 
@@ -54,41 +56,43 @@ def main():
         service = None
         endpoint = None
 
-        cloud = shade.operator_cloud(**module.params)
+        cloud = openstack.connect(cloud=module.params['cloud'],
+                                  auth=module.params['auth'],
+                                  interface=interface)
 
-        for _service in cloud.keystone_client.services.list():
+        for _service in cloud.list_services():
             if _service.type == service_type:
                 service = _service
                 service_description = getattr(service, 'description', None)
                 if service.name != service_name or \
                         service_description != description:
                     changed = True
-                    cloud.keystone_client.services.update(
-                        service,
+                    cloud.update_service(
+                        name_or_id=service,
                         name=service_name,
                         description=description)
                 break
         else:
             changed = True
-            service = cloud.keystone_client.services.create(
+            service = cloud.create_service(
                 name=service_name,
                 service_type=service_type,
                 description=description)
 
-        for _endpoint in cloud.keystone_client.endpoints.list():
+        for _endpoint in cloud.list_endpoints():
             if _endpoint.service_id == service.id and \
                     _endpoint.interface == interface and \
                     _endpoint.region == endpoint_region:
                 endpoint = _endpoint
                 if endpoint.url != url:
                     changed = True
-                    cloud.keystone_client.endpoints.update(
-                        endpoint, url=url)
+                    cloud.update_endpoint(
+                        endpoint_id=_endpoint.id, url=url)
                 break
         else:
             changed = True
-            cloud.keystone_client.endpoints.create(
-                service=service.id,
+            cloud.create_endpoint(
+                service_name_or_id=service.name,
                 url=url,
                 interface=interface,
                 region=endpoint_region)
