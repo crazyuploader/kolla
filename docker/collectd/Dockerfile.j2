@@ -27,9 +27,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
       'collectd-dbi',
       'collectd-disk',
       'collectd-dns',
+      'collectd-dpdk_telemetry',
       'collectd-generic-jmx',
       'collectd-ipmi',
       'collectd-log_logstash',
+      'collectd-logparser',
       'collectd-mcelog',
       'collectd-memcachec',
       'collectd-mysql',
@@ -78,6 +80,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
       ] %}
   {% endif %}
 
+{% endif %}
+
+{% if base_distro in ['centos', 'rhel'] %}
+  {% if distro_package_manager == 'dnf' %}
+# make sure, collectd is pulled from centos-opstools
+RUN dnf config-manager --disablerepo epel
+  {% endif %}
 {% endif %}
 
 {{ macros.install_packages(collectd_packages | customizable("packages")) }}
