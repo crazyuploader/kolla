@@ -16,6 +16,24 @@
       "revId": "e9efdb8d20ed82d00f47220e2f0625ef8606ca53",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df33271e_0116e6f1",
+        "filename": "docker/collectd/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 31539
+      },
+      "writtenOn": "2020-03-31T07:48:28Z",
+      "side": 1,
+      "message": "I tested suggested change:\n\n{% if base_distro in [\u0027centos\u0027, \u0027rhel\u0027] %}\n  # make sure, collectd is pulled from centos-opstools\n  RUN yum-config-manager --disable epel\n{% endif %}\n\nUsing command:\n\nsudo python3 tools/build.py -b centos --base-tag 8 -t source collectd |\u0026 tee C8disableepel.txt\n\nAnd got error:\n\nINFO:kolla.common.utils.collectd:Step 4/8 : RUN yum-config-manager --disable epel\nINFO:kolla.common.utils.collectd: ---\u003e Running in 27fcd4c6ab7c\nINFO:kolla.common.utils.collectd:/bin/sh: yum-config-manager: command not found\nINFO:kolla.common.utils.collectd:\nINFO:kolla.common.utils.collectd:Removing intermediate container 27fcd4c6ab7c\nERROR:kolla.common.utils.collectd:Error\u0027d with the following message\nERROR:kolla.common.utils.collectd:The command \u0027/bin/sh -c yum-config-manager --disable epel\u0027 returned a non-zero code: 127\n\n\nSince C7 isn\u0027t supported anymore, should I use \"RUN dnf config-manager --disablerepo epel\" instead? It works for build described above. Maybe with additional \"{% if distro_package_manager \u003d\u003d \u0027dnf\u0027 %}\"?",
+      "parentUuid": "df33271e_b625c20b",
+      "revId": "e9efdb8d20ed82d00f47220e2f0625ef8606ca53",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
