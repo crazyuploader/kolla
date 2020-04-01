@@ -1,19 +1,8 @@
 ---
 - project:
-    check:
+    check-arm64:
       jobs:
-        - kolla-build-debian-source
-        - kolla-build-debian-binary
-        - kolla-ansible-debian-source
-    periodic:
-      jobs:
-        - kolla-publish-debian-source
-        - kolla-publish-debian-source-aarch64
-    release:
-      jobs:
-        - kolla-publish-debian-source
-        - kolla-publish-debian-source-aarch64
-        - kolla-publish-debian-binary
+        - kolla-build-debian-source-aarch64
 
 - job:
     name: kolla-build-debian-source
@@ -57,3 +46,13 @@
     name: kolla-publish-debian-source-aarch64
     parent: kolla-publish-debian-source
     nodeset: kolla-debian-buster-aarch64
+
+- job:
+    name: kolla-build-debian-source-aarch64
+    parent: kolla-base
+    nodeset: kolla-debian-buster-aarch64
+    voting: false
+    vars:
+      action: build
+      base_distro: debian
+      install_type: source
