@@ -292,6 +292,10 @@ _BASE_OPTS = [
 
 
 SOURCES = {
+    'kolla-toolbox': {
+        'type': 'url',
+        'location': ('$tarballs_base/requirements/'
+                     'requirements-${openstack_branch}.tar.gz')},
     'openstack-base': {
         'type': 'url',
         'location': ('$tarballs_base/requirements/'
