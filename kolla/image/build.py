@@ -230,6 +230,9 @@ UNBUILDABLE_IMAGES = {
     },
 }
 
+# NOTE(hrw): images which need source archive even for binary build
+SOURCES_EVEN_FOR_BINARY = ['kolla-toolbox']
+
 
 class ArchivingError(Exception):
     pass
@@ -578,7 +581,8 @@ class BuildTask(DockerTask):
             if image.status in STATUS_ERRORS:
                 return
 
-        if self.conf.install_type == 'source':
+        if (self.install_type == 'source' or
+                image.name in SOURCES_EVEN_FOR_BINARY):
             try:
                 plugins_am = make_an_archive(image.plugins, 'plugins')
             except ArchivingError:
@@ -1288,7 +1292,8 @@ class KollaWorker(object):
                           logger=utils.make_a_logger(self.conf, image_name),
                           docker_client=self.dc)
 
-            if self.install_type == 'source':
+            if (self.install_type == 'source' or
+               image.name in SOURCES_EVEN_FOR_BINARY):
                 # NOTE(jeffrey4l): register the opts if the section didn't
                 # register in the kolla/common/config.py file
                 if image.name not in self.conf._groups:
