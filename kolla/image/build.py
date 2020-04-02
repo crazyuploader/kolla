@@ -78,6 +78,12 @@ STATUS_ERRORS = (STATUS_CONNECTION_ERROR, STATUS_PUSH_ERROR,
 
 
 SKIPPED_IMAGES = {
+    'binary': [
+        "monasca-grafana", # Image build broken
+    ],
+    'source': [
+        "monasca-grafana", # Image build broken
+    ],
     'centos+binary': [
         "almanach-base",
         "bifrost-base",
