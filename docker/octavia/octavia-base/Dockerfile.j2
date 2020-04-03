@@ -12,11 +12,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
         {% set octavia_base_packages = [
-            'openstack-octavia-common'
+            'openstack-octavia-common',
+            'python3-ovn-octavia-provider'
         ] %}
     {% elif base_package_type == 'deb' %}
         {% set octavia_base_packages = [
-            'octavia-common'
+            'octavia-common',
+            'python3-ovn-octavia-provider'
         ] %}
     {% endif %}
 
@@ -29,8 +31,15 @@ ADD octavia-base-archive /octavia-base-source
     '/octavia'
 ] %}
 
+{% set octavia_base_plugins_pip_packages = [
+    '/plugins/*'
+] %}
+
 RUN ln -s /octavia-base-source/* octavia \
     && {{ macros.install_pip(octavia_base_pip_packages | customizable("pip_packages")) }} \
+    && if [ "$(ls /plugins)" ]; then \
+        {{ macros.install_pip(octavia_base_plugins_pip_packages) }} \
+       fi \
     && mkdir -p /etc/octavia \
     && cp -r /octavia/etc/* /etc/octavia/ \
     && chown -R octavia: /etc/octavia
