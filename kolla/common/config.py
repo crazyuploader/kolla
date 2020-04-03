@@ -654,6 +654,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/octavia/'
                      'octavia-${openstack_branch}.tar.gz')},
+    'octavia-base-plugin-ovn-octavia-provider': {
+        'type': 'url'
+        'location': ('$tarballs_base/ovn-octavia-provider/'
+                     'ovn-octavia-provider-${openstack_branch}.tar.gz')},
     'panko-base': {
         'type': 'url',
         'location': ('$tarballs_base/panko/'
