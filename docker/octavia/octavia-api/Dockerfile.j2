@@ -10,6 +10,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
         {% set octavia_api_packages = [
+            'openstack-octavia-api',
+            'python3-ovn-octavia-provider',
             'httpd',
             'mod_ssl',
             'openstack-octavia-api',
@@ -18,6 +20,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% elif base_package_type == 'deb' %}
         {% set octavia_api_packages = [
             'octavia-api',
+            'python3-ovn-octavia-provider',
             'apache2',
             'libapache2-mod-wsgi-py3'
         ] %}
@@ -38,6 +41,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         ] %}
     {% endif %}
 
+ADD plugins-archive /
+RUN if [ "$(ls /plugins)" ]; then \
+        {{ macros.install_pip(octavia_base_plugins_pip_packages) }} ; \
+    fi
 {% endif %}
 
 {{ macros.install_packages(octavia_api_packages | customizable("packages")) }}
