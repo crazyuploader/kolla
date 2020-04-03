@@ -594,6 +594,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/networking-sfc/'
                      'networking-sfc-${openstack_branch}.tar.gz')},
+    'neutron-base-plugin-ovn-octavia-provider': {
+        'type': 'url'
+        'location': ('$tarballs_base/ovn-octavia-provider/'
+                     'ovn-octavia-provider-${openstack_branch}.tar.gz')},
     'neutron-base-plugin-vmware-nsx': {
         'type': 'url',
         'location': ('$tarballs_base/vmware-nsx/'
