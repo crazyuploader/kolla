@@ -28,7 +28,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'parted',
             'sysfsutils',
             'targetcli',
-            'xfsprogs'
+            'xfsprogs',
+            'ndctl'
         ] %}
 
         {% if distro_python_version.startswith('3') %}
@@ -70,7 +71,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python3-rtslib-fb',
             'sysfsutils',
             'targetcli-fb',
-            'xfsprogs'
+            'xfsprogs',
+            'ndctl'
         ] %}
 
 {{ macros.install_packages(nova_compute_packages | customizable("packages")) }}
@@ -94,7 +96,8 @@ RUN rm -f /etc/nova/nova-compute.conf
             'parted',
             'sysfsutils',
             'targetcli',
-            'xfsprogs'
+            'xfsprogs',
+            'ndctl'
         ] %}
         {% if distro_python_version.startswith('3') %}
         {% set nova_compute_packages = nova_compute_packages + [
@@ -139,7 +142,8 @@ RUN rm -f /etc/nova/nova-compute.conf
             'python3-rtslib-fb',
             'qemu-utils',
             'targetcli-fb',
-            'xfsprogs'
+            'xfsprogs',
+            'ndctl'
         ] %}
 
         {% if base_arch == "aarch64" %}
