@@ -21,6 +21,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'e2fsprogs',
             'genisoimage',
             'iscsi-initiator-utils',
+            'ndctl',
             'nfs-utils',
             'nvme-cli',
             'openstack-nova-compute',
@@ -72,6 +73,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'targetcli-fb',
             'xfsprogs'
         ] %}
+        {% if base_arch == "amd64" or base_distro_tag.startswith('19.04') %}
+            {% set nova_compute_packages = nova_compute_packages + [
+                'ndctl'
+            ] %}
+        {% endif %}
 
 {{ macros.install_packages(nova_compute_packages | customizable("packages")) }}
 
@@ -89,6 +95,7 @@ RUN rm -f /etc/nova/nova-compute.conf
             'genisoimage',
             'iscsi-initiator-utils',
             'libosinfo',
+            'ndctl',
             'nfs-utils',
             'openvswitch',
             'parted',
@@ -145,6 +152,11 @@ RUN rm -f /etc/nova/nova-compute.conf
         {% if base_arch == "aarch64" %}
             {% set nova_compute_packages = nova_compute_packages + [
                 'qemu-efi'
+            ] %}
+        {% endif %}
+        {% if base_arch == "amd64" or base_distro_tag.startswith('19.04') %}
+            {% set nova_compute_packages = nova_compute_packages + [
+                'ndctl'
             ] %}
         {% endif %}
 
