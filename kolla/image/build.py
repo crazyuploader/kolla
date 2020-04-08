@@ -101,6 +101,7 @@ UNBUILDABLE_IMAGES = {
     },
 
     'source': {
+        "sensu-base",
         "tripleoclient",
     },
     'binary': {
@@ -117,6 +118,7 @@ UNBUILDABLE_IMAGES = {
         "openvswitch-netcontrold",
         "qinling-base",
         "searchlight-base",
+        "sensu-base",
         "solum-base",
         "vmtp",
         "zun-base",
