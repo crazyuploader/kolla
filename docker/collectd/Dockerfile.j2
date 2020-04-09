@@ -74,6 +74,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
       {# NOTE(aschultz): there are some missing packages here #}
       {% set collectd_packages = collectd_packages + [
         'collectd-hugepages',
+        'collectd-rdt',
       ] %}
     {% else %}
       {% set collectd_packages = collectd_packages + [
