@@ -15,6 +15,17 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.install_packages(kibana_packages | customizable("packages")) }}
 
+# NOTE(hrw): upstream package ships x86_64 binaries for NodeJS. On other
+# architectures we install NodeJS from distro and remove binaries.
+
+{% if base_arch != 'x86_64' and base_distro in ['debian', 'ubuntu'] %}
+
+    {{ macros.install_packages('nodejs') }}
+
+RUN rm -rf /usr/share/kibana/node
+
+{% endif %}
+
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
 
