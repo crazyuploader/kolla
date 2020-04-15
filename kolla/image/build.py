@@ -141,9 +141,7 @@ UNBUILDABLE_IMAGES = {
     # NOTE(mgoddard): Mark images with missing dependencies as unbuildable for
     # CentOS 8.
     'centos8': {
-        "elasticsearch",         # Missing elasticsearch repo
         "hacluster-pcs",         # Missing crmsh package
-        "kibana",                # Missing elasticsearch repo
         "mongodb",               # Missing mongodb and mongodb-server packages
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "opendaylight",          # Missing opendaylight repo
