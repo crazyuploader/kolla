@@ -1,0 +1,24 @@
+FROM {{ namespace }}/{{ image_prefix }}glance-base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block glance_stunnel_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% if base_package_type == 'rpm' %}
+    {% set glance_stunnel_packages = ['stunnel'] %}
+{% elif base_package_type == 'deb' %}
+    {% set glance_stunnel_packages = [
+        'stunnel'
+    ] %}
+{% endif %}
+
+{{ macros.install_packages(glance_stunnel_packages | customizable("packages")) }}
+
+
+{% block glance_stunnel_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER glance
