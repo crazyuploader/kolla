@@ -19,6 +19,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'systemd-sysv'
         ] %}
         {% if distro_python_version.startswith('3') %}
+
+#           'python3-sqlalchemy-collectd',
         {% set openstack_base_packages = openstack_base_packages + [
             'python3-PyYAML',
             'python3-alembic',
@@ -86,7 +88,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python3-routes',
             'python3-saharaclient',
             'python3-sqlalchemy',
-            'python3-sqlalchemy-collectd',
             'python3-sqlparse',
             'python3-swiftclient',
             'python3-sysv_ipc',
