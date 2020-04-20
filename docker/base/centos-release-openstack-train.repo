@@ -1,0 +1,25 @@
+# Temporary file until centos-release-openstack-train package lands
+# All those repos are defined by one package:
+# https://koji.mbox.centos.org/koji/rpminfo?rpmID=133723
+
+[centos-ceph-nautilus]
+name=Ceph packages for $basearch
+baseurl=http://mirror.centos.org/centos/8/storage/$basearch/ceph-nautilus/
+enabled=1
+gpgcheck=0
+type=rpm-md
+
+[centos-openstack-train]
+name=OpenStack Train packages for $basearch
+baseurl=http://mirror.centos.org/centos/8/cloud/$basearch/openstack-train/
+enabled=1
+gpgcheck=0
+type=rpm-md
+
+[centos-advanced-virtualization]
+name=Advanced virtualization packages for $basearch
+baseurl=http://mirror.centos.org/centos/8/virt/$basearch/advanced-virtualization
+enabled=1
+gpgcheck=0
+type=rpm-md
+module_hotfixes=1
