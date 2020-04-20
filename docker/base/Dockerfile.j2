@@ -235,8 +235,17 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
     ] %}
 # FIXME(mnasiadka): Replace with CentOS Storage SIG packages when avail
 {% else %}
+
+    # NOTE(hrw): We use RabbitMQ 3.8 repo for Erlang 22.x
+    {% set base_centos_yum_repo_packages = base_centos_yum_repo_packages + [
+        'centos-release-nfs-ganesha28',
+        'centos-release-rabbitmq-38',
+    ] %}
 COPY ceph.repo /etc/yum.repos.d/
 {% endif %}
+
+{% set base_centos_yum_repos_to_disable = [
+] %}
 
 {% if distro_package_manager == 'dnf' %}
     # We need 'dnf-plugins-core' for 'dnf config-manager'
@@ -247,14 +256,16 @@ COPY ceph.repo /etc/yum.repos.d/
         'HighAvailability',
         'PowerTools'
     ] %}
+    {% set base_centos_yum_repos_to_disable = [
+        'epel',
+        'epel-modular',
+    ] %}
 {% else %}
     {% set base_centos_yum_repo_packages = base_centos_yum_repo_packages + [
         'yum-plugin-priorities',
     ] %}
 {% endif %}
 
-{% set base_centos_yum_repos_to_disable = [
-] %}
 
 RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("centos_yum_repo_packages"), chain=True, clean=False) }} \
 {%- for repo in base_centos_yum_repos_to_enable | customizable('centos_yum_repos_to_enable') %}

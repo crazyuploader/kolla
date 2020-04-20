@@ -25,9 +25,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'openvswitch'
         ] %}
         {% if distro_python_version.startswith('3') %}
+#           'python3-networking-vmware-nsx',
         {% set neutron_base_packages = neutron_base_packages + [
             'python3-networking-sfc',
-            'python3-networking-vmware-nsx',
             'python3-networking-baremetal',
             'python3-openvswitch',
             'python3-oslo-vmware'
