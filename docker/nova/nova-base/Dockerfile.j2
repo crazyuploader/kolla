@@ -7,6 +7,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='nova', groups='qemu') }}
 
+{% if base_package_type == 'rpm' and base_distro_tag.startswith('8') %}
+
+RUN dnf module disable virt -y
+
+{% endif %}
+
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
 
