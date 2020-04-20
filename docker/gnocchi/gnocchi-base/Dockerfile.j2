@@ -16,8 +16,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'mod_ssl',
         ] %}
         {% if distro_python_version.startswith('3') %}
+        # NOTE(hrw): for some reason boto3 (and it's deps) are only in x86-64 repo
+        # https://bugzilla.redhat.com/show_bug.cgi?id=1827092 filled
         {% set gnocchi_base_packages = gnocchi_base_packages + [
-            'python3-boto3',
+            'http://mirror.centos.org/centos/8/HighAvailability/x86_64/os/Packages/python3-boto3-1.6.1-2.el8.noarch.rpm',
+            'http://mirror.centos.org/centos/8/HighAvailability/x86_64/os/Packages/python3-botocore-1.9.1-2.el8.noarch.rpm',
+            'http://mirror.centos.org/centos/8/HighAvailability/x86_64/os/Packages/python3-s3transfer-0.1.13-1.el8.noarch.rpm',
             'python3-cradox',
             'python3-ldappool',
             'python3-mod_wsgi'
