@@ -87,8 +87,6 @@ RUN {{ macros.install_packages(base_centos_language_packages | customizable("cen
         'elasticsearch.repo',
         'grafana.repo',
         'influxdb.repo',
-        'rabbitmq_rabbitmq-server.repo',
-        'rabbitmq_rabbitmq-erlang.repo',
         'td.repo',
     ] %}
     # FIXME(mgoddard): Not available for CentOS 8 yet.
@@ -105,7 +103,6 @@ RUN {{ macros.install_packages(base_centos_language_packages | customizable("cen
 {% elif base_arch == 'aarch64' %}
     {% set base_yum_repo_files = [
         'grafana.repo',
-        'rabbitmq_rabbitmq-server.repo',
         'rabbitmq_rabbitmq-erlang-aarch64.repo',
     ] %}
     # FIXME(mgoddard): Not available for CentOS 8 yet.
@@ -124,7 +121,6 @@ RUN {{ macros.install_packages(base_centos_language_packages | customizable("cen
     #
 {% elif base_arch == 'ppc64le' %}
     {% set base_yum_repo_files = [
-        'rabbitmq_rabbitmq-server.repo',
     ] %}
     # FIXME(mgoddard): Not available for CentOS 8 yet.
     #
@@ -197,6 +193,7 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
 
 {% set base_centos_yum_repo_packages = [
     'centos-release-opstools',
+    'centos-release-rabbitmq-38',
     'epel-release',
 ] %}
 # FIXME(mgoddard): Not available for CentOS 8 yet.
@@ -214,9 +211,14 @@ COPY ceph.repo /etc/yum.repos.d/
     'PowerTools'
 ] %}
 
+
+# FIXME(hrw): 'messaging' is 'centos-rabbitmq-38' added by Delorean repo file.
+# To drop once we branch and move out of Delorean to 'centos-release-openstack-ussuri'.
 {% set base_centos_yum_repos_to_disable = [
     'centos-ceph-nautilus',
     'centos-nfs-ganesha28',
+    'centos-rabbitmq-38',
+    'messaging',
 ] %}
 
 {% if base_arch == 'x86_64' %}
