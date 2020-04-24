@@ -38,8 +38,7 @@ OPENSTACK_RELEASE = 'master'
 # This is noarch repository so we will use it on all architectures
 DELOREAN = "https://trunk.rdoproject.org/centos8-master/" \
     "consistent/delorean.repo"
-DELOREAN_DEPS = "https://trunk.rdoproject.org/centos8-master/" \
-    "delorean-deps.repo"
+DELOREAN_DEPS = "http://38.145.34.66/delorean-deps.repo"
 
 INSTALL_TYPE_CHOICES = ['binary', 'source', 'rdo', 'rhos']
 
