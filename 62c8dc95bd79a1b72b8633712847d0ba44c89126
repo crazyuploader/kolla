@@ -22,6 +22,30 @@
       "revId": "62c8dc95bd79a1b72b8633712847d0ba44c89126",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f493fa4_cdd4fe4a",
+        "filename": "docker/base/apt_preferences.debian",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 24072
+      },
+      "writtenOn": "2020-04-30T08:35:00Z",
+      "side": 1,
+      "message": "ovn-host has \u003d\u003d dependency on openvswitch. Kolla tries to install ovs from buster-backports and fail:\n\nINFO:kolla.common.utils.ovn-controller:The following packages have unmet dependencies:                                                                                                                                                           \nINFO:kolla.common.utils.ovn-controller: ovn-host : Depends: openvswitch-common (\u003d 2.10.0+2018.08.28+git.8ca7c82b7d+ds1-12+deb10u1) but 2.13.0+dfsg1-11~bpo10+1 is to be installed                                                                \nINFO:kolla.common.utils.ovn-controller:            Depends: openvswitch-switch (\u003d 2.10.0+2018.08.28+git.8ca7c82b7d+ds1-12+deb10u1) but 2.13.0+dfsg1-11~bpo10+1 is to be installed   \n\nSo we say here: install version it wants so we can continue work.",
+      "parentUuid": "1f493fa4_74d497e9",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "62c8dc95bd79a1b72b8633712847d0ba44c89126",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
