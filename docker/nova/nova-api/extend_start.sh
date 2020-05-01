@@ -1,5 +1,15 @@
 #!/bin/bash
 
+if [[ ! -d "/var/log/kolla/nova" ]]; then
+    mkdir -p /var/log/kolla/nova
+fi
+if [[ $(stat -c %U:%G /var/log/kolla/nova) != "nova:kolla" ]]; then
+    chown -R nova:kolla /var/log/kolla/nova
+fi
+if [[ $(stat -c %a /var/log/kolla/nova) != "755" ]]; then
+    chmod 755 /var/log/kolla/nova
+fi
+
 # TODO(dszumski): When Nova Conductor in Kolla Ansible supports triggering DB
 # operations, we should review this script and remove any duplicate
 # operations. This is probably anything that isn't to do with the API.
