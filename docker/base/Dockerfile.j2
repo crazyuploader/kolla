@@ -214,9 +214,14 @@ COPY ceph.repo /etc/yum.repos.d/
     'PowerTools'
 ] %}
 
+# FIXME(hrw): drop 'opstools' entry once RDO updates delorean-deps.repo
+# https://review.rdoproject.org/r/#/c/27151/
 {% set base_centos_yum_repos_to_disable = [
     'centos-ceph-nautilus',
     'centos-nfs-ganesha28',
+    'centos-opstools',
+    'messaging-rabbitmq',
+    'opstools',
 ] %}
 
 {% if base_arch == 'x86_64' %}
