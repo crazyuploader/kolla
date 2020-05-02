@@ -223,6 +223,12 @@ COPY ceph.repo /etc/yum.repos.d/
     {% set base_centos_yum_repos_to_disable = base_centos_yum_repos_to_disable + [
         'influxdb',
     ] %}
+{% elif base_arch == 'aarch64' %}
+    # FIXME(hrw): until CentOS 8.2 there is no Erlang and no RabbitMQ for AArch64
+    # RDO delorean-deps.repo has [messaging-rabbitmq] enabled so we need to disable it
+    {% set base_centos_yum_repos_to_disable = base_centos_yum_repos_to_disable + [
+        'messaging-rabbitmq',
+    ] %}
 {% endif %}
 
 RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("centos_yum_repo_packages"), chain=True, clean=False) }} \
