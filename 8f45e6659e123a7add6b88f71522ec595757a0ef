@@ -22,6 +22,30 @@
       "revId": "8f45e6659e123a7add6b88f71522ec595757a0ef",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f493fa4_45a88776",
+        "filename": "docker/nova/nova-base/extend_start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 30810
+      },
+      "writtenOn": "2020-05-04T19:09:57Z",
+      "side": 1,
+      "message": "Yes. If this is missing, deployment fails with: Permission denied: \u0027/var/log/kolla/nova/nova-manage.log\u0027\n\nHere\u0027s the full failure:\nTraceback (most recent call last):\n  File \\\"/var/lib/kolla/venv/bin/nova-manage\\\", line 8, in \u003cmodule\u003e\n    sys.exit(main())\n  File \\\"/var/lib/kolla/venv/lib/python3.6/site-packages/nova/cmd/manage.py\\\", line 2764, in main\n    logging.setup(CONF, \\\"nova\\\")\n  File \\\"/var/lib/kolla/venv/lib/python3.6/site-packages/oslo_log/log.py\\\", line 273, in setup\n    _setup_logging_from_conf(conf, product_name, version)\n  File \\\"/var/lib/kolla/venv/lib/python3.6/site-packages/oslo_log/log.py\\\", line 381, in _setup_logging_from_conf\n    filelog \u003d file_handler(logpath)\n  File \\\"/usr/lib/python3.6/logging/handlers.py\\\", line 437, in __init__\n    logging.FileHandler.__init__(self, filename, mode, encoding, delay)\n  File \\\"/usr/lib/python3.6/logging/__init__.py\\\", line 1032, in __init__\n    StreamHandler.__init__(self, self._open())\n  File \\\"/usr/lib/python3.6/logging/__init__.py\\\", line 1061, in _open\n    return open(self.baseFilename, self.mode, encoding\u003dself.encoding)\nPermissionError: [Errno 13] Permission denied: \u0027/var/log/kolla/nova/nova-manage.log\u0027",
+      "parentUuid": "1f493fa4_4a126bb6",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 2
+      },
+      "revId": "8f45e6659e123a7add6b88f71522ec595757a0ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
