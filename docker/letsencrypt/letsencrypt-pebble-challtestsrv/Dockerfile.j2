@@ -1,0 +1,24 @@
+FROM {{ namespace }}/{{ image_prefix }}letsencrypt-base:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}"
+
+{% block letsencrypt_pebble_challtestsrvheader %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.configure_user(name='letsencrypt', homedir='/opt/letsencrypt') }}
+
+{% block pebble_challtestsrv_version %}
+ENV pebble_challtestsrv_version=2.3.1
+ENV pebble_challtestsrv_url=https://github.com/letsencrypt/pebble/releases/download/v${pebble_challtestsrv_version}/pebble-challtestsrv_linux-amd64
+{% endblock %}
+
+{% block pebble_challtestsrv_install %}
+RUN curl -o /opt/letsencrypt/pebble_challtestsrv_linux-amd64 ${pebble_challtestsrv_url}
+RUN chmod 700 /opt/letsencrypt/pebble_challtestsrv_linux-amd64
+{% endblock %}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start
+
+{% block letsencrypt_pebble_challtestsrvfooter %}{% endblock %}
+{% block footer %}{% endblock %}
