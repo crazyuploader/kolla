@@ -1,0 +1,17 @@
+FROM {{ namespace }}/{{ infra_image_prefix }}openstack-base:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}"
+
+{% block letsencrypt_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+{% set letsencrypt_packages = [
+    'certbot',
+    'python3-certbot-apache'
+] %}
+{{ macros.install_packages(letsencrypt_packages | customizable("packages")) }}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start
+
+{% block letsencrypt_footer %}{% endblock %}
+{% block footer %}{% endblock %}
