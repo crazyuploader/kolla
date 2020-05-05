@@ -142,6 +142,30 @@
       "revId": "8f45e6659e123a7add6b88f71522ec595757a0ef",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f493fa4_8e68d0ba",
+        "filename": "docker/nova/nova-base/extend_start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 30810
+      },
+      "writtenOn": "2020-05-05T22:57:52Z",
+      "side": 1,
+      "message": "The reason for the permission failure is:\n1.  First the nova role is executed, so nova-api container is created and executes \"nova-manage db sync\", creating the nova-manage.log file with root user (due to change in nova-api dockerfile)\n2. Then nova-cells role is executed, which in turn starts nova-conductor which executes \"nova-manage db sync\" with \"nova\" user, causing the failure. \n\nhaving nova-base execute:\nif [[ $(stat -c %U:%G /var/log/kolla/nova) !\u003d \"nova:kolla\" ]]; then\n    chown -R nova:kolla /var/log/kolla/nova\nfi\n\nfixes this after \"nova-manage db sync\" is executed as root.\n\nOpen to alternate suggestions though.",
+      "parentUuid": "1f493fa4_5ae686ea",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 2
+      },
+      "revId": "8f45e6659e123a7add6b88f71522ec595757a0ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
