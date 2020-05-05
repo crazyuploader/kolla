@@ -94,6 +94,30 @@
       "revId": "8f45e6659e123a7add6b88f71522ec595757a0ef",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f493fa4_e6aa6217",
+        "filename": "docker/nova/nova-base/extend_start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 30810
+      },
+      "writtenOn": "2020-05-05T18:42:01Z",
+      "side": 1,
+      "message": "The failure occurs at:\n\n+++ nova-manage db sync --local_cell\nTraceback (most recent call last):\n  File \\\"/var/lib/kolla/venv/bin/nova-manage\\\", line 8, in \u003cmodule\u003e\n    sys.exit(main())\n\nwhich is executed by kolla by docker/nova/nova-conductor/extend_start.sh\n \nCinder kolla has code similar to this in cinder-volume/extend_start.sh\n\nif [[ $(stat -c %U:%G /etc/iscsi) !\u003d \"cinder:kolla\" ]]; then\n    sudo chown -R cinder:kolla /etc/iscsi\nfi\n\nfull failure  output:\nTASK [nova-cell : Running Nova cell bootstrap container] *********************************************************************************\nfatal: [os1.gresearchoss.io]: FAILED! \u003d\u003e {\"changed\": false, \"msg\": \"Container exited with non-zero return code 1\", \"rc\": 1, \"stderr\": \"+ sudo -E kolla_set_configs\nINFO:__main__:Loading config file at /var/lib/kolla/config_files/config.json\nINFO:__main__:Validating config file\nINFO:__main__:Kolla config strategy set to: COPY_ALWAYS\nINFO:__main__:Copying service configuration files\nINFO:__main__:Copying /var/lib/kolla/config_files/nova.conf to /etc/nova/nova.conf\nINFO:__main__:Setting permission for /etc/nova/nova.conf\nINFO:__main__:Writing out command to execute\nINFO:__main__:Setting permission for /var/log/kolla/nova\n++ cat /run_command\n+ CMD\u003dfalse\n+ ARGS\u003d\n+ sudo kolla_copy_cacerts\n+ [[ ! -n \u0027\u0027 ]]\n+ . kolla_extend_start\n++ [[ ! -d /var/log/kolla/nova ]]\n+++ stat -c %a /var/log/kolla/nova\n++ [[ 2755 !\u003d \\\\7\\\\5\\\\5 ]]\n++ chmod 755 /var/log/kolla/nova\n++ . /usr/local/bin/kolla_nova_extend_start\n+++ [[ -n \u0027\u0027 ]]\n+++ [[ -n 0 ]]\n+++ nova-manage db sync --local_cell\nTraceback (most recent call last):\n  File \\\"/var/lib/kolla/venv/bin/nova-manage\\\", line 8, in \u003cmodule\u003e",
+      "parentUuid": "1f493fa4_6103e910",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 2
+      },
+      "revId": "8f45e6659e123a7add6b88f71522ec595757a0ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
