@@ -118,6 +118,30 @@
       "revId": "8f45e6659e123a7add6b88f71522ec595757a0ef",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f493fa4_5ae686ea",
+        "filename": "docker/nova/nova-base/extend_start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 30491
+      },
+      "writtenOn": "2020-05-05T19:11:14Z",
+      "side": 1,
+      "message": "Yeah, but it\u0027s for iscsi. AFAIS, both Nova and Cinder have the same logic as far as logs are concerned so it needs some tracing when the dirs/files get created and under what users. Could it be that Nova drops its privileges before it runs the bootstrap and Cinder does not (still weird but would explain this)? We don\u0027t want to block this change but introducing more weirdness into Kolla does not help in maintaining.",
+      "parentUuid": "1f493fa4_e6aa6217",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 2
+      },
+      "revId": "8f45e6659e123a7add6b88f71522ec595757a0ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
