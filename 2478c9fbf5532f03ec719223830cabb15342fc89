@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1f493fa4_447d096d",
+        "filename": "docker/ironic/ironic-pxe/extend_start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 22997
+      },
+      "writtenOn": "2020-05-06T02:40:01Z",
+      "side": 1,
+      "message": "For ironic doc[1], it use distros provided grub efi so it need to create grub.cfg dir as distros. Kolla generates grub efi itself now, but maybe we should use distros\u0027 grub efi instead like ironic doc. Anyway, changing grub.cfg dir will also need to Synchronous change kolla-ansible[2] , if we want to change it I prefer a separate patch for it.\n\n[1]: https://docs.openstack.org/ironic/latest/install/configure-pxe.html#uefi-pxe-grub-setup\n[2]: \nhttps://github.com/openstack/kolla-ansible/blob/0a1ccc2612240ff15c255eeafc67f56835278adf/ansible/roles/ironic/templates/ironic-pxe.json.j2#L1",
+      "parentUuid": "1f493fa4_769ad213",
+      "range": {
+        "startLine": 18,
+        "startChar": 68,
+        "endLine": 18,
+        "endChar": 72
+      },
+      "revId": "2478c9fbf5532f03ec719223830cabb15342fc89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f493fa4_c7333a61",
         "filename": "docker/ironic/ironic-pxe/extend_start.sh",
         "patchSetId": 2
