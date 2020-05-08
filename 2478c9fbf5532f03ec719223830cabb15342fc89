@@ -188,6 +188,30 @@
       "revId": "2478c9fbf5532f03ec719223830cabb15342fc89",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f493fa4_d930b2a1",
+        "filename": "docker/ironic/ironic-pxe/extend_start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 22997
+      },
+      "writtenOn": "2020-05-08T01:28:43Z",
+      "side": 1,
+      "message": "No, we can\u0027t. Different arch has different efi executable format[1]. Syslinux only support x86 legacy BIOS boot mode. And for UEFI grub boot mode, current ironic supports multiarch bare metal provisioning via options \"xxx_by_arch\"[2] if we use neutron dhcp provider, e.g.:\n\npxe_bootfile_name_by_arch\u003daarch64:grubaa64.efi,ppc64:bootppc64\npxe_config_template_by_arch\u003daarch64:pxe_grubaa64_config.template,ppc64:pxe_ppc64_config.template\n \n\n[1]: see --format option, https://www.systutorials.com/docs/linux/man/1-grub2-mkimage/\n[2]: https://docs.openstack.org/ironic/latest/install/configure-pxe.html#pxe-multi-architecture-setup",
+      "parentUuid": "1f493fa4_cb72b8ad",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "2478c9fbf5532f03ec719223830cabb15342fc89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
