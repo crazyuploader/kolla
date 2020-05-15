@@ -9,10 +9,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if base_package_type == 'rpm' %}
     {% set ironic_pxe_packages = [
+        'grub2-efi-*64',
         'httpd',
         'ipxe-bootimgs',
         'mod_ssl',
         'python3-mod_wsgi',
+        'shim-*64',
         'tftp-server',
     ] %}
 
@@ -22,23 +24,17 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         ] %}
     {% endif %}
 
-    {% if base_arch == 'aarch64' %}
-ENV ironic_arch=aarch64
-        {% set ironic_pxe_packages = ironic_pxe_packages + [
-            'grub2-efi',
-            'grub2-efi-aa64-modules'
-        ] %}
-    {% endif %}
-
 {{ macros.install_packages(ironic_pxe_packages | customizable("packages")) }}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
 {% elif base_package_type == 'deb' %}
     {% set ironic_pxe_packages = [
         'apache2',
+        'grub-efi-*64-signed',
         'ipxe',
         'libapache2-mod-wsgi-py3',
         'pxelinux',
+        'shim-signed',
         'syslinux-common',
         'tftpd-hpa'
     ] %}
@@ -46,11 +42,6 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     {% if base_arch == 'x86_64' %}
         {% set ironic_pxe_packages = ironic_pxe_packages + [
             'syslinux'
-        ] %}
-    {% elif base_arch == 'aarch64' %}
-ENV ironic_arch=aarch64
-        {% set ironic_pxe_packages = ironic_pxe_packages + [
-            'grub-efi-arm64'
         ] %}
     {% endif %}
 
