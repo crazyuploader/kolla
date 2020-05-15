@@ -9,24 +9,18 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if base_package_type == 'rpm' %}
     {% set ironic_pxe_packages = [
+        'grub2-efi',
         'httpd',
         'ipxe-bootimgs',
         'mod_ssl',
         'python3-mod_wsgi',
+        'shim',
         'tftp-server',
     ] %}
 
     {% if base_arch == 'x86_64' %}
         {% set ironic_pxe_packages = ironic_pxe_packages + [
             'syslinux-tftpboot'
-        ] %}
-    {% endif %}
-
-    {% if base_arch == 'aarch64' %}
-ENV ironic_arch=aarch64
-        {% set ironic_pxe_packages = ironic_pxe_packages + [
-            'grub2-efi',
-            'grub2-efi-aa64-modules'
         ] %}
     {% endif %}
 
@@ -39,18 +33,19 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
         'ipxe',
         'libapache2-mod-wsgi-py3',
         'pxelinux',
+        'shim-signed',
         'syslinux-common',
         'tftpd-hpa'
     ] %}
 
     {% if base_arch == 'x86_64' %}
         {% set ironic_pxe_packages = ironic_pxe_packages + [
+            'grub-efi-amd64-signed',
             'syslinux'
         ] %}
     {% elif base_arch == 'aarch64' %}
-ENV ironic_arch=aarch64
         {% set ironic_pxe_packages = ironic_pxe_packages + [
-            'grub-efi-arm64'
+            'grub-efi-arm64-signed'
         ] %}
     {% endif %}
 
