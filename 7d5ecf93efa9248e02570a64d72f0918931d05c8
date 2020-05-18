@@ -22,6 +22,30 @@
       "revId": "7d5ecf93efa9248e02570a64d72f0918931d05c8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff570b3c_038a6d68",
+        "filename": "docker/cyborg/cyborg-base/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 30356
+      },
+      "writtenOn": "2020-05-18T16:01:33Z",
+      "side": 1,
+      "message": "thanks for your review\nbut I think the chown is needed, kolla-ansible will set the permissions[1] when copy configs and the other images chowned too, such as nova or cinder [2]\n\n[1]: https://github.com/openstack/kolla-ansible/blob/master/ansible/roles/cyborg/templates/cyborg-api.json.j2#L26\n\n[2]: https://github.com/openstack/kolla/blob/master/docker/cinder/cinder-base/Dockerfile.j2#L68",
+      "parentUuid": "ff570b3c_0ef2a270",
+      "range": {
+        "startLine": 28,
+        "startChar": 46,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "7d5ecf93efa9248e02570a64d72f0918931d05c8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
