@@ -96,7 +96,6 @@ _PROFILE_OPTS = [
                     'aodh',
                     'blazar',
                     'cloudkitty',
-                    'congress',
                     'designate',
                     'ec2-api',
                     'freezer',
@@ -318,10 +317,6 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/cinder/'
                      'cinder-${openstack_branch}.tar.gz')},
-    'congress-base': {
-        'type': 'url',
-        'location': ('$tarballs_base/congress/'
-                     'congress-${openstack_branch}.tar.gz')},
     'cloudkitty-base': {
         'type': 'url',
         'location': ('$tarballs_base/cloudkitty/'
@@ -367,10 +362,6 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/blazar-dashboard/'
                      'blazar-dashboard-${openstack_branch}.tar.gz')},
-    'horizon-plugin-congress-dashboard': {
-        'type': 'url',
-        'location': ('$tarballs_base/congress-dashboard/'
-                     'congress-dashboard-${openstack_branch}.tar.gz')},
     'horizon-plugin-cloudkitty-dashboard': {
         'type': 'url',
         'location': ('$tarballs_base/cloudkitty-dashboard/'
@@ -676,10 +667,6 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/cinder-tempest-plugin/'
                      'cinder-tempest-plugin-master.tar.gz')},
-    'tempest-plugin-congress': {
-        'type': 'url',
-        'location': ('$tarballs_base/congress-tempest-plugin/'
-                     'congress-tempest-plugin-master.tar.gz')},
     'tempest-plugin-ec2api': {
         'type': 'url',
         'location': ('$tarballs_base/ec2api-tempest-plugin/'
@@ -877,10 +864,6 @@ USERS = {
     'collectd-user': {
         'uid': 42409,
         'gid': 42409,
-    },
-    'congress-user': {
-        'uid': 42410,
-        'gid': 42410,
     },
     'designate-user': {
         'uid': 42411,
