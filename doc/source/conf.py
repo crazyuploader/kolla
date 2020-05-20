@@ -37,7 +37,6 @@ source_suffix = '.rst'
 master_doc = 'index'
 
 # General information about the project.
-project = u'kolla'
 copyright = u'2013-present, OpenStack Foundation'
 
 # The version info for the project you're documenting, acts as replacement for
@@ -74,7 +73,7 @@ html_theme_options = {
 }
 
 # Output file base name for HTML help builder.
-htmlhelp_basename = '%sdoc' % project
+htmlhelp_basename = 'kolladoc'
 
 # Must set this variable to include year, month, day, hours, and minutes.
 html_last_updated_fmt = '%Y-%m-%d %H:%M'
@@ -84,8 +83,8 @@ html_last_updated_fmt = '%Y-%m-%d %H:%M'
 # [howto/manual]).
 latex_documents = [
     ('index',
-     'doc-%s.tex' % project,
-     u'%s Documentation' % project,
+     'doc-kolla.tex'
+     u'kolla Documentation'
      u'OpenStack Foundation', 'manual'),
 ]
 
@@ -93,9 +92,10 @@ latex_documents = [
 latex_use_xindy = False
 
 # openstackdocstheme options
-repository_name = 'openstack/kolla'
-bug_project = 'kolla'
-bug_tag = ''
+openstackdocs_repo_name = 'openstack/kolla'
+openstackdocs_pdf_link = True
+openstackdocs_bug_project = 'kolla'
+openstackdocs_bug_tag = ''
 openstack_projects = [
     'kolla-ansible',
     'oslotest',
