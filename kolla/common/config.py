@@ -96,7 +96,6 @@ _PROFILE_OPTS = [
                     'aodh',
                     'blazar',
                     'cloudkitty',
-                    'congress',
                     'designate',
                     'ec2-api',
                     'freezer',
@@ -318,10 +317,6 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/cinder/'
                      'cinder-${openstack_branch}.tar.gz')},
-    'congress-base': {
-        'type': 'url',
-        'location': ('$tarballs_base/openstack/congress/'
-                     'congress-${openstack_branch}.tar.gz')},
     'cloudkitty-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/cloudkitty/'
@@ -367,10 +362,13 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/blazar-dashboard/'
                      'blazar-dashboard-${openstack_branch}.tar.gz')},
+<<<<<<< HEAD
     'horizon-plugin-congress-dashboard': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/congress-dashboard/'
                      'congress-dashboard-${openstack_branch}.tar.gz')},
+=======
+>>>>>>> 1fd9a00... Remove the congress images since it has been retired
     'horizon-plugin-cloudkitty-dashboard': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/cloudkitty-dashboard/'
@@ -676,10 +674,13 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/cinder-tempest-plugin/'
                      'cinder-tempest-plugin-master.tar.gz')},
+<<<<<<< HEAD
     'tempest-plugin-congress': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/congress-tempest-plugin/'
                      'congress-tempest-plugin-master.tar.gz')},
+=======
+>>>>>>> 1fd9a00... Remove the congress images since it has been retired
     'tempest-plugin-ec2api': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/ec2api-tempest-plugin/'
@@ -874,7 +875,7 @@ USERS = {
         'uid': 42409,
         'gid': 42409,
     },
-    'congress-user': {
+    'congress-user': {  # unused user (congress dropped)
         'uid': 42410,
         'gid': 42410,
     },
