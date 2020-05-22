@@ -11,6 +11,9 @@ RUN echo registry={{ nodepool_npmjs_proxy }} > /etc/npmrc \
     && mkdir -p /usr/etc \
     && ln -s /etc/npmrc /usr/etc/npmrc
 
+# NOTE(hrw): Use wheels from infra mirror
+COPY /etc/pip.conf /etc/
+
 {% raw %}
 {% if base_distro in ['debian', 'ubuntu'] %}
 {% endraw %}
