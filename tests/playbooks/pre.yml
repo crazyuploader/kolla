@@ -38,6 +38,13 @@
       when:
         ansible_os_family == "Debian"
 
+    # NOTE(hrw): on CI we may use wheels from infra mirror but better not publish that
+    - name: Install infra's pip.conf to use in images
+      copy:
+        src: /etc/pip.conf
+        dest: "{{ zuul.project.src_dir }}/docker/base/"
+      when: not publisher
+
     - name: Install kolla
       pip:
         name: .
