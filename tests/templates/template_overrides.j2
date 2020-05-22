@@ -4,8 +4,11 @@
 {% block base_header %}
 {% endraw %}
 
-ENV PIP_INDEX_URL {{ nodepool_pypi_mirror }}
+# NOTE(hrw): we want wheel mirror to be used first as there are binary wheels present
+# pypi mirror is used as a fallback. Otherwise we fetch tarball and build.
 ENV PIP_TRUSTED_HOST {{ nodepool_mirror_host }}
+ENV PIP_INDEX_URL {{ nodepool_wheel_mirror }}
+ENV PIP_EXTRA_INDEX_URL {{ nodepool_pypi_mirror }}
 
 RUN echo registry={{ nodepool_npmjs_proxy }} > /etc/npmrc \
     && mkdir -p /usr/etc \
