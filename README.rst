@@ -45,10 +45,13 @@ project. The three deliverables that make up the Kolla project are:
 ================   =========================================================
 Deliverable        Repository
 ================   =========================================================
+kayobe             https://opendev.org/openstack/kayobe
 kolla              https://opendev.org/openstack/kolla
 kolla-ansible      https://opendev.org/openstack/kolla-ansible
-kolla-cli          https://opendev.org/openstack/kolla-cli
 ================   =========================================================
+
+The project `kolla-cli <https://opendev.org/openstack/kolla-cli>`__ is deprecated
+since the Ussuri release and will not be maintained in the future.
 
 The `Docker images <https://docs.docker.com/storage/storagedriver/>`__
 are built by the Kolla project maintainers. A detailed process for
