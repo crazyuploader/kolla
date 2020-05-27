@@ -15,4 +15,15 @@ find docker -name Dockerfile.j2 -print0 |
 find docker -name Dockerfile.j2 -print0 |
     xargs -0 tools/validate-indentation.sh || RES=1
 
+curl -sSL -o /tmp/hadolint https://github.com/hadolint/hadolint/releases/download/v2.12.0/hadolint-Linux-x86_64
+chmod +x /tmp/hadolint
+
+TMPDIR=$(mktemp -d)
+for DISTRO in centos debian rocky ubuntu; do
+        echo "hadolint: Linting ${DISTRO}"
+        mkdir -p ${TMPDIR}/${DISTRO}-${TYPE}
+        tools/build.py --template-only --work-dir=${TMPDIR}/${DISTRO}
+        find ${TMPDIR}/${DISTRO} -name "Dockerfile" -exec /tmp/hadolint --config .hadolint.yaml {} + || RES=1
+done
+
 exit $RES
