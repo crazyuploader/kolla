@@ -187,6 +187,7 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
 {% endblock %}
 
 {% set base_centos_yum_repo_keys = [
+    '/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Cloud',
     '/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-OpsTools',
 ] %}
 # FIXME(mgoddard): Not available for CentOS 8 yet.
@@ -196,6 +197,7 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
 #
 
 {% set base_centos_yum_repo_packages = [
+    'centos-release-openstack-ussuri',
     'centos-release-opstools',
     'epel-release',
 ] %}
