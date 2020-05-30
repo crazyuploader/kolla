@@ -134,6 +134,8 @@ RUN ln -s neutron-base-source/* neutron \
         done; \
     fi
 
+RUN /var/lib/kolla/venv/bin/pip install --no-deps -U git+https://review.opendev.org/openstack/neutron@d10fbf5bc9834aa16e17bd7e9552452a8123d7ad
+
 {% endif %}
 
 COPY neutron_sudoers /etc/sudoers.d/kolla_neutron_sudoers
