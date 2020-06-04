@@ -92,9 +92,17 @@ RUN echo > /etc/apache2/ports.conf \
     && for locale in /usr/lib/python3/dist-packages/*/locale; do \
            (cd ${locale%/*} && /usr/bin/django-admin compilemessages) \
        done {% if install_type == 'binary' and base_distro == 'debian' %} \
-    && find /etc/openstack-dashboard/enabled/ -type f | grep -Ev \
-    `dpkg -L openstack-dashboard python3-django-horizon | \
-    grep '/etc/openstack-dashboard/enabled/' | sed 's/\.py/.*.py/g' |xargs -l1 basename | xargs | tr ' ' '|'` | xargs rm
+    && if [ -e /etc/openstack-dashboard/enabled ]; then \
+           rm -rf /etc/openstack-dashboard/enabled/*; \
+        fi \
+    && if [ -e /etc/openstack-dashboard/local_settings.d ]; then \
+           rm -rf /etc/openstacki-dashboard/local_settings.d/*; \
+       fi \
+    && if [ -e /etc/openstack-dashboard/policy ]; then \
+           policy_files_link="$(dpkg -L python3-django-horizon | grep '/usr/lib/python.*packages/openstack_dashboard/local$')/conf"; \
+           rm $policy_files_link; \
+           mv /etc/openstack-dashboard/policy $policy_files_link; \
+       fi
     {% endif %}
 {% endblock %}
 
