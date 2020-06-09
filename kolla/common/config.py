@@ -64,7 +64,6 @@ _PROFILE_OPTS = [
                     'mariadb',
                     'memcached',
                     'mongodb',
-                    'opendaylight',
                     'openvswitch',
                     'ptp',
                     'qdrouterd',
