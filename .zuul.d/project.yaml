@@ -7,3 +7,10 @@
       - publish-openstack-docs-pti
       - release-notes-jobs-python3
       - periodic-stable-jobs
+    check:
+      jobs:
+        - openstack-tox-linters
+    gate:
+      queue: kolla
+      jobs:
+        - openstack-tox-linters
