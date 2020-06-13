@@ -744,6 +744,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/zaqar-tempest-plugin/'
                      'zaqar-tempest-plugin-master.tar.gz')},
+    'tempest-plugin-tripleo-common': {
+        'type': 'url',
+        'location': ('$tarballs_base/tripleo-common-tempest-plugin/'
+                     'tripleo-common-tempest-plugin-master.tar.gz')},
     'rally': {
         'type': 'url',
         'location': ('$tarballs_base/rally/'
