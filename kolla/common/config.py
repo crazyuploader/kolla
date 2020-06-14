@@ -63,7 +63,6 @@ _PROFILE_OPTS = [
                     'logstash',
                     'mariadb',
                     'memcached',
-                    'mongodb',
                     'opendaylight',
                     'openvswitch',
                     'ptp',
@@ -953,10 +952,6 @@ USERS = {
     'monasca-user': {
         'uid': 42431,
         'gid': 42431,
-    },
-    'mongodb-user': {
-        'uid': 42432,
-        'gid': 65534,
     },
     'murano-user': {
         'uid': 42433,
