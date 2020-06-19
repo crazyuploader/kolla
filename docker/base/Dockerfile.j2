@@ -430,7 +430,7 @@ COPY curlrc /root/.curlrc
 
 {% block dumb_init_installation %}
 
-RUN curl -sSL https://github.com/Yelp/dumb-init/releases/download/v1.2.2/dumb-init_1.2.2_{{debian_arch}} -o /usr/local/bin/dumb-init \
+{{ macros.fetch_url("https://github.com/Yelp/dumb-init/releases/download/v1.2.2/dumb-init_1.2.2_{{debian_arch}}", "/usr/local/bin/dumb-init") }} \
     && chmod +x /usr/local/bin/dumb-init
 
 {% endblock %}
