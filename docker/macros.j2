@@ -89,3 +89,8 @@ RUN usermod --append --home {{ homedir }} --groups kolla {{ name }} \
 {{ handle_repos(repos, 'disable') }}
 
 {% endmacro %}
+
+{% macro fetch_url(url, save_path, chain=False) -%}
+{% if not chain -%} RUN {% endif -%}
+curl -sSLf {{ url }} -o {{ save_path }}
+{%- endmacro %}

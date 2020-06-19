@@ -45,7 +45,7 @@ COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
 ENV logstash_rpm_url=https://download.elastic.co/logstash/logstash/packages/centos/logstash-2.4.1.noarch.rpm
 ENV logstash_rpm_sha1sum=68c5e78c3d941f06f77d638c0756b6aea715bec5
-RUN curl -sSL -o /tmp/logstash.rpm ${logstash_rpm_url} \
+{{ macros.fetch_url(logstash_rpm_url, "/tmp/logstash.rpm") }} \
     && echo "${logstash_rpm_sha1sum} /tmp/logstash.rpm" | sha1sum -c \
     && dnf -y install /tmp/logstash.rpm \
     && rm -f /tmp/logstash.rpm
@@ -54,7 +54,7 @@ RUN curl -sSL -o /tmp/logstash.rpm ${logstash_rpm_url} \
 
 ENV logstash_deb_url=https://download.elastic.co/logstash/logstash/packages/debian/logstash-2.4.1_all.deb
 ENV logstash_deb_sha1sum=7ba3b174a3ef48a7d0945d9b5c7f12c5005abb47
-RUN curl -sSL -o /tmp/logstash.deb ${logstash_deb_url} \
+{{ macros.fetch_url(logstash_deb_url, "/tmp/logstash.deb") }} \
     && echo "${logstash_deb_sha1sum} /tmp/logstash.deb" | sha1sum -c \
     && apt install /tmp/logstash.deb \
     && rm -f /tmp/logstash.deb
