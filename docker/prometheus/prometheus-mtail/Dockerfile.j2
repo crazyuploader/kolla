@@ -18,7 +18,7 @@ ARG prometheus_mtail_url=https://github.com/google/mtail/releases/download/${pro
 {% endblock %}
 
 {% block prometheus_mtail_install %}
-RUN curl -sSL -o /opt/mtail ${prometheus_mtail_url} \
+{{ macros.fetch_url(prometheus_mtail_url, "/opt/mtail") }} \
     && chmod +x /opt/mtail
 {% endblock %}
 
