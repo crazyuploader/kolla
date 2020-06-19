@@ -5,6 +5,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block prometheus_mtail_header %}{% endblock %}
 
+{% import "macros.j2" as macros with context %}
+
 {% if base_arch not in ['x86_64'] %}
 
 RUN echo 'There are no mtail binaries for {{ base_arch }}' \
@@ -18,7 +20,7 @@ ARG prometheus_mtail_url=https://github.com/google/mtail/releases/download/${pro
 {% endblock %}
 
 {% block prometheus_mtail_install %}
-RUN curl -sSL -o /opt/mtail ${prometheus_mtail_url} \
+{{ macros.fetch_url(prometheus_mtail_url, "/opt/mtail") }} \
     && chmod +x /opt/mtail
 {% endblock %}
 
