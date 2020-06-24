@@ -21,7 +21,6 @@ import sys
 
 import yaml
 
-
 # NOTE(SamYaple): Update the search path to prefer PROJECT_ROOT as the source
 #                 of packages to import if we are using local tools instead of
 #                 pip installed kolla tools
@@ -146,9 +145,9 @@ def main():
     with open(os.path.join(PROJECT_ROOT, 'kolla/common/config.py')) as f:
         config_py = f.read()
 
-    for key in sorted(config.SOURCES):
+    for key in sorted(config.sources.SOURCES):
         independent_project = False
-        value = config.SOURCES[key]
+        value = config.sources.SOURCES[key]
         if key in SKIP_PROJECTS:
             LOG.info('%s is skipped: %s', key, SKIP_PROJECTS[key])
             continue
