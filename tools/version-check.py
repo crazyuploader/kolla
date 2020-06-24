@@ -21,7 +21,6 @@ import sys
 
 import yaml
 
-
 # NOTE(SamYaple): Update the search path to prefer PROJECT_ROOT as the source
 #                 of packages to import if we are using local tools instead of
 #                 pip installed kolla tools
@@ -126,7 +125,7 @@ def main():
                         help='Whether update independent projects')
     parser.add_argument('--check', '-c',
                         default=False, action='store_true',
-                        help='Run without update config.py file')
+                        help='Run without update sources.py file')
     conf = parser.parse_args(sys.argv[1:])
 
     if not conf.openstack_release:
@@ -143,12 +142,12 @@ def main():
     projects = load_all_info(openstack_release=conf.openstack_release)
     independents_projects = load_all_info(openstack_release='_independent')
 
-    with open(os.path.join(PROJECT_ROOT, 'kolla/common/config.py')) as f:
-        config_py = f.read()
+    with open(os.path.join(PROJECT_ROOT, 'kolla/common/sources.py')) as f:
+        sources_py = f.read()
 
-    for key in sorted(config.SOURCES):
+    for key in sorted(config.sources.SOURCES):
         independent_project = False
-        value = config.SOURCES[key]
+        value = config.sources.SOURCES[key]
         if key in SKIP_PROJECTS:
             LOG.info('%s is skipped: %s', key, SKIP_PROJECTS[key])
             continue
@@ -189,12 +188,12 @@ def main():
             # so nova does not change blazar-nova
             old_str = "'{}-{}".format(project_name, old_tag)
             new_str = "'{}-{}".format(tarball_base, latest_tag)
-            config_py = config_py.replace(old_str, new_str)
+            sources_py = sources_py.replace(old_str, new_str)
 
     if not conf.check:
-        with open(os.path.join(PROJECT_ROOT, 'kolla/common/config.py'),
+        with open(os.path.join(PROJECT_ROOT, 'kolla/common/sources.py'),
                   'w') as f:
-            f.write(config_py)
+            f.write(sources_py)
 
 
 if __name__ == '__main__':
