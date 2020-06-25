@@ -41,7 +41,7 @@ DELOREAN = "https://trunk.rdoproject.org/centos8-master/" \
 DELOREAN_DEPS = "https://trunk.rdoproject.org/centos8-master/" \
     "delorean-deps.repo"
 
-INSTALL_TYPE_CHOICES = ['binary', 'source', 'rdo', 'rhos']
+INSTALL_TYPE_CHOICES = ['binary', 'source', 'rdo', 'rhos', 'infra']
 
 # TODO(mandre) check for file integrity instead of downloading from an HTTPS
 # source
