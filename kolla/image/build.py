@@ -720,9 +720,9 @@ class KollaWorker(object):
         self.rpm_setup = self.build_rpm_setup(rpm_setup_config)
 
         rh_base = ['centos', 'rhel']
-        rh_type = ['source', 'binary', 'rdo', 'rhos']
+        rh_type = ['source', 'binary', 'rdo', 'rhos', 'infra']
         deb_base = ['ubuntu', 'debian']
-        deb_type = ['source', 'binary']
+        deb_type = ['source', 'binary', 'infra']
 
         if self.base in rh_base:
             self.conf.distro_python_version = "3.6"
@@ -758,7 +758,7 @@ class KollaWorker(object):
                 '{} is unavailable for {}'.format(self.install_type, self.base)
             )
 
-        if self.install_type == 'binary':
+        if self.install_type in ['binary', 'infra']:
             self.install_metatype = 'rdo'
         elif self.install_type == 'source':
             self.install_metatype = 'mixed'
@@ -1084,24 +1084,6 @@ class KollaWorker(object):
                     if not build_image:
                         image.status = STATUS_UNBUILDABLE
 
-        for image in self.images:
-            is_infra = True
-            if image.name in BINARY_SOURCE_IMAGES:
-                # keep as is
-                is_infra = False
-            else:
-                # let's check ancestors if any of them is binary/source
-                ancestor_image = image
-                while (ancestor_image.parent is not None):
-                    ancestor_image = ancestor_image.parent
-                    if ancestor_image.name in BINARY_SOURCE_IMAGES:
-                        is_infra = False
-                        break
-
-            if is_infra:
-                image.change_install_type(self.install_type, 'infra')
-                pass
-
         # When we want to build a subset of images then filter_ part kicks in.
         # Otherwise we just mark everything buildable as matched for build.
 
@@ -1130,6 +1112,35 @@ class KollaWorker(object):
             for image in self.images:
                 if image.status != STATUS_UNBUILDABLE:
                     image.status = STATUS_MATCHED
+
+        for image in self.images:
+            is_infra = True
+            if image.name in BINARY_SOURCE_IMAGES:
+                # keep as is
+                is_infra = False
+            else:
+                # let's check ancestors if any of them is binary/source
+                ancestor_image = image
+                while (ancestor_image.parent is not None):
+                    ancestor_image = ancestor_image.parent
+                    if ancestor_image.name in BINARY_SOURCE_IMAGES:
+                        is_infra = False
+                        break
+
+            if is_infra:
+                image.change_install_type(self.install_type, 'infra')
+                pass
+
+            # NOTE(hrw): skip all unwanted images:
+            # - type = infra -> all non-infra skipped
+            # - type = binary/source -> all infra skipped unless --infra arg
+            if (
+                (not is_infra and self.install_type == 'infra') or
+                (is_infra and self.install_type != 'infra'
+                 and not self.conf.infra)
+            ):
+                print(f'HRW: {image.name} Skipped')
+                image.status = STATUS_SKIPPED
 
         # Next, mark any skipped images.
         for image in self.images:

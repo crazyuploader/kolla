@@ -10,6 +10,9 @@ base = {{ base_distro }}
 base_tag = {{ base_tag }}
 {% endif %}
 install_type = {{ install_type }}
+{% if install_type != 'infra' %}
+noinfra = true
+{% endif %}
 push = false
 logs_dir = {{ kolla_build_logs_dir }}
 template_override = /etc/kolla/template_overrides.j2
