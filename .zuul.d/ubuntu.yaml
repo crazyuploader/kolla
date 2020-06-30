@@ -4,7 +4,9 @@
       jobs:
         - kolla-build-ubuntu-binary
         - kolla-build-ubuntu-source
-        - kolla-ansible-ubuntu-source
+        - kolla-ansible-ubuntu-source:
+            vars:
+              kolla_python_version: 3.8
         - kolla-ansible-ubuntu-binary
         - kolla-ansible-ubuntu-source-upgrade
         # Test rabbitmq and mariadb in multinode ceph jobs.
@@ -49,7 +51,7 @@
 - job:
     name: kolla-build-ubuntu-binary
     parent: kolla-base
-    nodeset: kolla-ubuntu-bionic
+    nodeset: kolla-ubuntu-focal
     voting: false
     vars:
       base_distro: ubuntu
@@ -67,7 +69,7 @@
 - job:
     name: kolla-build-ubuntu-source
     parent: kolla-base
-    nodeset: kolla-ubuntu-bionic
+    nodeset: kolla-ubuntu-focal
     vars:
       base_distro: ubuntu
       install_type: source
@@ -75,7 +77,7 @@
 - job:
     name: kolla-build-ubuntu-source-aarch64
     parent: kolla-build-ubuntu-source
-    nodeset: kolla-ubuntu-bionic-aarch64
+    nodeset: kolla-ubuntu-focal-aarch64
     voting: false
 
 - job:
