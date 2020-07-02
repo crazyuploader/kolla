@@ -128,8 +128,6 @@ The various container sets are composed in more detail as follows:
 
   * glance-controller
 
-    * glance-registry
-
   * nova-controller
 
     * nova-conductor
