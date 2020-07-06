@@ -105,7 +105,6 @@ UNBUILDABLE_IMAGES = {
         "kuryr-base",
         "masakari-base",
         "monasca-base",
-        "monasca-thresh",
         "nova-mksproxy",
         "openvswitch-netcontrold",
         "qinling-base",
