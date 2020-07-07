@@ -252,7 +252,9 @@ _CLI_OPTS = [
     cfg.BoolOpt('quiet', short='q', default=False,
                 help='Do not print image logs'),
     cfg.BoolOpt('enable-unbuildable', default=False,
-                help='Enable images marked as unbuildable')
+                help='Enable images marked as unbuildable'),
+    cfg.BoolOpt('infra-rename', default=False,
+                help='Rename infrastructure images to infra')
 ]
 
 _BASE_OPTS = [
