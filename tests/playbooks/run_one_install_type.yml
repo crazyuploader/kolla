@@ -1,0 +1,23 @@
+---
+- name: Set type of build
+  set_fact:
+    install_type: "{{ item }}"
+
+- name: Template kolla-build.conf
+  template:
+    src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/kolla-build.conf.j2"
+    dest: /etc/kolla/kolla-build.conf
+
+- name: Template template_overrides.j2
+  template:
+    src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/template_overrides.j2"
+    dest: /etc/kolla/template_overrides.j2
+
+- name: Create directory for logs
+  file:
+    path: "{{ kolla_build_logs_dir }}/{{ install_type }}"
+    state: directory
+    mode: '0755'
+
+- name: Run kolla-build
+  command: "{{ virtualenv_path }}/bin/kolla-build"
