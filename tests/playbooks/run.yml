@@ -14,6 +14,7 @@
       include_tasks: run_one_install_type.yml
       vars:
         install_types:
+          - "infra"
           - "{{ '' if (base_distro == 'debian' and ansible_architecture != 'x86_64') else 'binary' }}"
           - "source"
       loop: "{{ install_types|reject('equalto', '')|list }}"
