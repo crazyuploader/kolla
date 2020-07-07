@@ -697,9 +697,9 @@ class KollaWorker(object):
         self.rpm_setup = self.build_rpm_setup(rpm_setup_config)
 
         rh_base = ['centos', 'rhel']
-        rh_type = ['source', 'binary', 'rdo', 'rhos']
+        rh_type = ['source', 'binary', 'infra', 'rdo', 'rhos']
         deb_base = ['ubuntu', 'debian']
-        deb_type = ['source', 'binary']
+        deb_type = ['source', 'binary', 'infra']
 
         if self.base in rh_base:
             self.conf.distro_python_version = "3.6"
@@ -735,7 +735,7 @@ class KollaWorker(object):
                 '{} is unavailable for {}'.format(self.install_type, self.base)
             )
 
-        if self.install_type == 'binary':
+        if self.install_type in ['binary', 'infra']:
             self.install_metatype = 'rdo'
         elif self.install_type == 'source':
             self.install_metatype = 'mixed'
@@ -1117,6 +1117,17 @@ class KollaWorker(object):
                 self.change_install_type(image, self.install_type, 'infra')
                 pass
 
+            # NOTE(hrw): skip all unwanted images:
+            # - type = infra -> all non-infra skipped
+            # - type = binary/source -> all infra skipped unless --infra arg
+            # 'base' image can not be skipped
+            if (
+                (self.install_type == 'infra' and not is_infra) or
+                (self.install_type != 'infra' and is_infra
+                 and not self.conf.infra and image.name != 'base')
+            ):
+                image.status = STATUS_SKIPPED
+
         # Next, mark any skipped images.
         for image in self.images:
             if image.status != STATUS_MATCHED:
@@ -1375,7 +1386,8 @@ class KollaWorker(object):
 
         for parent_name, parent in sort_images.items():
             for image in sort_images.values():
-                if image.parent_name == parent_name:
+                if (image.parent_name == parent_name or image.parent_name ==
+                        parent_name.replace(self.install_type, 'infra')):
                     parent.children.append(image)
                     image.parent = parent
 
