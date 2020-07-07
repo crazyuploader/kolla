@@ -15,11 +15,6 @@
       args:
         chdir: "{{ kolla_logs_dir }}"
 
-    - name: Create dir for kolla build logs
-      file:
-        path: "{{ kolla_build_logs_dir }}"
-        state: directory
-
     - name: Install Python3 setuptools and family
       package:
         name:
