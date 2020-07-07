@@ -2,8 +2,7 @@
 - project:
     check:
       jobs:
-        - kolla-build-centos8-binary
-        - kolla-build-centos8-source
+        - kolla-build-centos8
         - kolla-ansible-centos8-source
         - kolla-ansible-centos8-binary
         - kolla-ansible-centos8-source-upgrade
@@ -42,34 +41,31 @@
             files: ^docker/nova/
     check-arm64:
       jobs:
-        - kolla-build-centos8-source-aarch64
+        - kolla-build-centos8-aarch64
     gate:
       queue: kolla
       jobs:
-        - kolla-build-centos8-source
+        - kolla-build-centos8
         - kolla-ansible-centos8-source
         - kolla-ansible-centos8-source-upgrade
     periodic:
       jobs:
-        - kolla-publish-centos8-source
-        - kolla-publish-centos8-binary
+        - kolla-publish-centos8
     release:
       jobs:
-        - kolla-publish-centos8-source
-        - kolla-publish-centos8-binary
+        - kolla-publish-centos8
 
 - job:
-    name: kolla-build-centos8-binary
+    name: kolla-build-centos8
     parent: kolla-base
     nodeset: kolla-centos8
     voting: false
     vars:
       base_distro: centos
-      install_type: binary
 
 - job:
-    name: kolla-publish-centos8-binary
-    parent: kolla-build-centos8-binary
+    name: kolla-publish-centos8
+    parent: kolla-build-centos8
     post-run: tests/playbooks/publish.yml
     vars:
       publisher: true
@@ -77,24 +73,7 @@
       - kolla_dockerhub_creds
 
 - job:
-    name: kolla-build-centos8-source
-    parent: kolla-base
-    nodeset: kolla-centos8
-    vars:
-      base_distro: centos
-      install_type: source
-
-- job:
-    name: kolla-build-centos8-source-aarch64
-    parent: kolla-build-centos8-source
+    name: kolla-build-centos8-aarch64
+    parent: kolla-build-centos8
     nodeset: kolla-centos8-aarch64
     voting: false
-
-- job:
-    name: kolla-publish-centos8-source
-    parent: kolla-build-centos8-source
-    post-run: tests/playbooks/publish.yml
-    vars:
-      publisher: true
-    secrets:
-      - kolla_dockerhub_creds
