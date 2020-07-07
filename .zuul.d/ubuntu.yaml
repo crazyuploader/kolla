@@ -2,8 +2,7 @@
 - project:
     check:
       jobs:
-        - kolla-build-ubuntu-binary
-        - kolla-build-ubuntu-source
+        - kolla-build-ubuntu
         - kolla-ansible-ubuntu-source
         - kolla-ansible-ubuntu-binary
         - kolla-ansible-ubuntu-source-upgrade
@@ -30,34 +29,31 @@
             files: ^docker/(base|elasticsearch|grafana|kibana|prometheus)/
     check-arm64:
       jobs:
-        - kolla-build-ubuntu-source-aarch64
+        - kolla-build-ubuntu-aarch64
     gate:
       queue: kolla
       jobs:
-        - kolla-build-ubuntu-source
+        - kolla-build-ubuntu
         - kolla-ansible-ubuntu-source
         - kolla-ansible-ubuntu-source-upgrade
     periodic:
       jobs:
-        - kolla-publish-ubuntu-source
-        - kolla-publish-ubuntu-binary
+        - kolla-publish-ubuntu
     release:
       jobs:
-        - kolla-publish-ubuntu-source
-        - kolla-publish-ubuntu-binary
+        - kolla-publish-ubuntu
 
 - job:
-    name: kolla-build-ubuntu-binary
+    name: kolla-build-ubuntu
     parent: kolla-base
     nodeset: kolla-ubuntu-bionic
     voting: false
     vars:
       base_distro: ubuntu
-      install_type: binary
 
 - job:
-    name: kolla-publish-ubuntu-binary
-    parent: kolla-build-ubuntu-binary
+    name: kolla-publish-ubuntu
+    parent: kolla-build-ubuntu
     post-run: tests/playbooks/publish.yml
     vars:
       publisher: true
@@ -65,24 +61,7 @@
       - kolla_dockerhub_creds
 
 - job:
-    name: kolla-build-ubuntu-source
-    parent: kolla-base
-    nodeset: kolla-ubuntu-bionic
-    vars:
-      base_distro: ubuntu
-      install_type: source
-
-- job:
-    name: kolla-build-ubuntu-source-aarch64
-    parent: kolla-build-ubuntu-source
+    name: kolla-build-ubuntu-aarch64
+    parent: kolla-build-ubuntu
     nodeset: kolla-ubuntu-bionic-aarch64
     voting: false
-
-- job:
-    name: kolla-publish-ubuntu-source
-    parent: kolla-build-ubuntu-source
-    post-run: tests/playbooks/publish.yml
-    vars:
-      publisher: true
-    secrets:
-      - kolla_dockerhub_creds
