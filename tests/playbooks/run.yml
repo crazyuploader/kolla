@@ -10,15 +10,12 @@
         mode: 0777
       become: true
 
-    - name: Template kolla-build.conf
-      template:
-        src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/kolla-build.conf.j2"
-        dest: /etc/kolla/kolla-build.conf
-
-    - name: Template template_overrides.j2
-      template:
-        src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/template_overrides.j2"
-        dest: /etc/kolla/template_overrides.j2
-
-    - name: Run kolla-build
-      command: "{{ virtualenv_path }}/bin/kolla-build"
+    - name: Run build of one image type at time
+      include_tasks: run_one_install_type.yml
+      vars:
+        install_types:
+          - "{{ '' if (base_distro == 'debian' and ansible_architecture != 'x86_64') else 'binary' }}"
+          - "source"
+      loop: "{{ install_types|reject('equalto', '')|list }}"
+      loop_control:
+        loop_var: install_type
