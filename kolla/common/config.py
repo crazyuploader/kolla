@@ -823,9 +823,10 @@ SOURCES = {
         'location': ('$tarballs_base/swift/'
                      'swift-2.23.1.tar.gz')},
     'tacker-base': {
-        'type': 'url',
-        'location': ('$tarballs_base/tacker/'
-                     'tacker-2.0.1.tar.gz')},
+        'type': 'git',
+        'reference': 'refs/changes/94/740894/1',
+        'location': 'https://review.opendev.org/openstack/tacker',
+    },
     'tacker-base-plugin-networking-sfc': {
         'type': 'url',
         'location': ('$tarballs_base/networking-sfc/'
