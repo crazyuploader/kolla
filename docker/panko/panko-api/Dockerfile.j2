@@ -21,6 +21,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
     {% endif %}
 {{ macros.install_packages(panko_api_packages | customizable("packages")) }}
+{% elif install_type == 'source' %}
+
+    {% set panko_api_packages = [
+    ] %}
+{{ macros.install_packages(panko_api_packages | customizable("packages")) }}
 {% endif %}
 
 COPY extend_start.sh /usr/local/bin/kolla_panko_extend_start
