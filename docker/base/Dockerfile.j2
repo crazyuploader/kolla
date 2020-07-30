@@ -381,7 +381,7 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
         ] %}
     {% endif %}
     {% set base_apt_packages = base_apt_packages +
-      ['sudo',]
+          ['sudo',]
     %}
 {% endif %}
 
@@ -452,6 +452,28 @@ RUN touch /usr/local/bin/kolla_extend_start \
     && chown :kolla /var/log/kolla \
     && chmod 2775 /var/log/kolla \
     && rm -f /tmp/kolla_bashrc
+
+{% if base_package_type == 'rpm' %}
+    {% set base_api_packages = [
+        'httpd',
+        'mod_ssl',
+        'python3-mod_wsgi'
+] %}
+
+{{ macros.install_packages(base_api_packages | customizable("packages")) }}
+
+RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
+&& sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
+{% elif base_package_type == 'deb' %}
+    {% set base_api_packages = [
+        'apache2',
+        'libapache2-mod-wsgi-py3'
+    ] %}
+
+{{ macros.install_packages(base_api_packages | customizable("packages")) }}
+
+RUN echo > /etc/apache2/ports.conf
+{% endif %}
 
 {% block base_footer %}{% endblock %}
 CMD ["kolla_start"]
