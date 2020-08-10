@@ -11,6 +11,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% if base_package_type == 'rpm' %}
 
         {% set neutron_linuxbridge_agent_packages = [
+            'bridge-utils',
             'ebtables',
             'openstack-neutron-linuxbridge'
         ] %}
@@ -18,6 +19,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% elif base_package_type == 'deb' %}
 
         {% set neutron_linuxbridge_agent_packages = [
+            'bridge-utils',
             'ebtables',
             'neutron-linuxbridge-agent'
         ] %}
@@ -27,6 +29,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% elif install_type == 'source' %}
 
     {% set neutron_linuxbridge_agent_packages = [
+        'bridge-utils',
         'ebtables'
     ] %}
 
