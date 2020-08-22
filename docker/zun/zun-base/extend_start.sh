@@ -1,5 +1,6 @@
 #!/bin/bash
 
+#test
 if [[ ! -d "/var/log/kolla/zun" ]]; then
     mkdir -p /var/log/kolla/zun
 fi
