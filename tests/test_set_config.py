@@ -11,7 +11,7 @@
 # limitations under the License.
 
 import copy
-import imp
+import importlib
 import json
 import os.path
 import sys
@@ -25,7 +25,7 @@ set_configs_file = os.path.abspath(
     os.path.join(this_dir, '..',
                  'docker', 'base', 'set_configs.py'))
 
-set_configs = imp.load_source('set_configs', set_configs_file)
+set_configs = importlib.load_module(set_configs_file)
 
 
 class LoadFromFile(base.BaseTestCase):
