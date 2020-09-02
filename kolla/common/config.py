@@ -349,7 +349,7 @@ SOURCES = {
     'glance-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/glance/'
-                     'glance-20.0.0.tar.gz')},
+                     'glance-20.0.1.tar.gz')},
     'gnocchi-base': {
         'type': 'git',
         'reference': '4.3.4',
@@ -478,7 +478,7 @@ SOURCES = {
     'ironic-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/ironic/'
-                     'ironic-15.0.0.tar.gz')},
+                     'ironic-15.0.1.tar.gz')},
     'ironic-inspector': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/ironic-inspector/'
@@ -506,7 +506,7 @@ SOURCES = {
     'manila-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/manila/'
-                     'manila-10.0.0.tar.gz')},
+                     'manila-10.0.1.tar.gz')},
     'masakari-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/masakari/'
@@ -526,7 +526,7 @@ SOURCES = {
     'monasca-agent': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/monasca-agent/'
-                     'monasca-agent-3.0.1.tar.gz')},
+                     'monasca-agent-3.0.2.tar.gz')},
     'monasca-api': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/monasca-api/'
@@ -559,7 +559,7 @@ SOURCES = {
     'neutron-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/neutron/'
-                     'neutron-16.0.0.tar.gz')},
+                     'neutron-16.1.0.tar.gz')},
     'neutron-base-plugin-neutron-fwaas': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/neutron-fwaas/'
@@ -627,7 +627,7 @@ SOURCES = {
     'nova-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/nova/'
-                     'nova-21.0.0.tar.gz')},
+                     'nova-21.1.0.tar.gz')},
     'nova-base-plugin-blazar': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/blazar-nova/'
@@ -647,7 +647,7 @@ SOURCES = {
     'octavia-api-plugin-ovn-octavia-provider': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/ovn-octavia-provider/'
-                     'ovn-octavia-provider-0.1.0.tar.gz')},
+                     'ovn-octavia-provider-0.1.2.tar.gz')},
     'panko-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/panko/'
