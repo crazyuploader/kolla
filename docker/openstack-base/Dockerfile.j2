@@ -197,6 +197,8 @@ ENV DEBIAN_FRONTEND noninteractive
 {{ macros.install_packages(openstack_base_packages | customizable("packages")) }}
 
 {% block source_install_python_pip %}
+# NOTE(mnasiadka): Work around setuptools>50 - https://github.com/pypa/setuptools/issues/2353
+ENV SETUPTOOLS_USE_DISTUTILS stdlib
 {{ macros.get_pip() }}
 {% endblock %}
 
