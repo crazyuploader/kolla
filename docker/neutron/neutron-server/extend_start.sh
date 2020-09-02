@@ -37,3 +37,5 @@ if [[ "${!KOLLA_UPGRADE[@]}" ]]; then
     fi
     exit 0
 fi
+
+. /usr/local/bin/kolla_httpd_setup
