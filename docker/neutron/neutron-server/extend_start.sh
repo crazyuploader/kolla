@@ -34,3 +34,5 @@ if [[ "${!KOLLA_UPGRADE[@]}" ]]; then
     neutron-db-manage --subproject neutron upgrade $DB_ACTION
     exit 0
 fi
+
+. /usr/local/bin/kolla_httpd_setup
