@@ -39,7 +39,7 @@ OPENSTACK_RELEASE = 'master'
 DELOREAN = "https://trunk.rdoproject.org/centos8-master/" \
     "consistent/delorean.repo"
 DELOREAN_DEPS = "https://trunk.rdoproject.org/centos8-master/" \
-    "delorean-deps.repo"
+    "delorean-deps-test.repo"
 
 INSTALL_TYPE_CHOICES = ['binary', 'source', 'rdo', 'rhos']
 
