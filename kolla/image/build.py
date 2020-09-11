@@ -86,6 +86,8 @@ UNBUILDABLE_IMAGES = {
     },
 
     'binary': {
+        "adjutant-base",
+        "adjutant-api",
         "bifrost-base",
         "blazar-base",
         "cyborg-base",
