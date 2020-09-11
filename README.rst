@@ -68,6 +68,7 @@ OpenStack services
 
 Kolla provides images to deploy the following OpenStack projects:
 
+- `Adjutant <https://docs.openstack.org/adjutant/latest/>`__
 - `Aodh <https://docs.openstack.org/aodh/latest/>`__
 - `Barbican <https://docs.openstack.org/barbican/latest/>`__
 - `Bifrost <https://docs.openstack.org/bifrost/latest/>`__
