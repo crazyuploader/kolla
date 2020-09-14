@@ -32,16 +32,10 @@
 {% endif %}
 {%- endmacro %}
 
-{% macro get_pip() %}
-RUN curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py \
-    && python3 get-pip.py \
-    && rm get-pip.py
-{% endmacro %}
-
 {% macro install_pip(packages, constraints = true, pip_version = pip) %}
 {%- if packages is sequence and packages|length > 0 -%}
-{%- if not pip_version -%}
-    {%- set pip_version = 'pip' -%}
+{%- if not pip_version and distro_python_version.startswith('3') -%}
+    {%- set pip_version = 'pip3' -%}
 {%- endif -%}
     {{ pip_version }} --no-cache-dir install --upgrade{{ ' ' }}
     {%- if constraints %}-c /requirements/upper-constraints.txt {% endif -%}
