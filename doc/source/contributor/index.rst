@@ -14,6 +14,7 @@ We welcome everyone to join our project!
 
    contributing
    adding-a-new-image
+   genconfig
    release-notes
    running-tests
    bug-triage

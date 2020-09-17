@@ -2,41 +2,14 @@
 Building Container Images
 =========================
 
-Firstly, ensure kolla is installed or ready for development.
-
-Then the :command:`kolla-build` command is responsible for building
-Docker images.
-
-.. note::
-
-   When developing Kolla it can be useful to build images using files located in
-   a local copy of Kolla. Use the ``tools/build.py`` script instead of
-   :command:`kolla-build` command in all below instructions.
-
-Generating kolla-build.conf
-===========================
-
-Install tox and generate the build configuration. The build configuration is
-designed to hold advanced customizations when building images.
-
-If you have already cloned the Kolla Git repository to the ``kolla`` folder,
-generate the ``kolla-build.conf`` file using the following steps.
-
-If you don't, you can also run ``kolla-build`` without a
-``kolla-build.conf`` or with the file you find in the ``etc_examples``
-folder of the Kolla pip package. But you should only do that for
-testing purposes, if at all.
+Firstly, ensure kolla is installed.
 
 .. code-block:: console
 
-   pip install tox
-   cd kolla/
-   tox -e genconfig
+   python3 -m pip install kolla
 
-The location of the generated configuration file is
-``etc/kolla/kolla-build.conf``, it can also be copied to ``/etc/kolla``. The
-default location is one of ``/etc/kolla/kolla-build.conf`` or
-``etc/kolla/kolla-build.conf``.
+Then the :command:`kolla-build` command is available for building
+Docker images.
 
 Building kolla images
 =====================
@@ -47,12 +20,6 @@ In general, images are built like this:
 
    kolla-build
 
-* For development, run:
-
-.. code-block:: console
-
-    python tools/build.py
-
 By default, the above command would build all images based on CentOS image.
 
 The operator can change the base distro with the ``-b`` option:
@@ -61,13 +28,7 @@ The operator can change the base distro with the ``-b`` option:
 
    kolla-build -b ubuntu
 
-* For development, run:
-
-.. code-block:: console
-
-    python tools/build.py -b ubuntu
-
-There are following distros available for building images:
+There are following distros (bases) available for building images:
 
 - centos
 - debian
@@ -78,11 +39,6 @@ See the :ref:`support matrix <support-matrix-base-images>` for information on
 supported base image distribution versions and supported images on each
 distribution.
 
-.. warning::
-
-   Fedora images are deprecated since Newton and will be removed
-   in the future.
-
 It is possible to build only a subset of images by specifying them on the
 command line:
 
@@ -90,14 +46,8 @@ command line:
 
    kolla-build keystone
 
-* For development, run:
-
-.. code-block:: console
-
-    python tools/build.py keystone
-
 In this case, the build script builds all images whose name contains the
-``keystone`` string along with their dependencies.
+``keystone`` string, along with their parents.
 
 Multiple names may be specified on the command line:
 
@@ -105,23 +55,18 @@ Multiple names may be specified on the command line:
 
    kolla-build keystone nova
 
-* For development, run:
+Each string is actually a regular expression so one can do:
 
 .. code-block:: console
 
-    python tools/build.py keystone nova
+   kolla-build ^nova-
 
-The set of images built can be defined as a profile in the ``profiles`` section
-of ``kolla-build.conf``. Later, profile can be specified by ``--profile`` CLI
-argument or ``profile`` option in ``kolla-build.conf``. Kolla provides some
-pre-defined profiles:
+The set of images to build can be defined as a profile in the ``profiles``
+section of ``kolla-build.conf``.
+Later, profile can be specified by ``--profile`` CLI argument or ``profile``
+option in ``kolla-build.conf``.
 
-- ``infra`` infrastructure-related images
-- ``main`` core OpenStack images
-- ``aux`` auxiliary images such as trove, magnum, ironic
-- ``default`` minimal set of images for a working deploy
-
-For example, since Magnum requires Heat, add the following profile to
+For example, since Magnum requires Heat, one could add the following profile to
 ``profiles`` section in ``kolla-build.conf``:
 
 .. path /etc/kolla/kolla-build.conf
@@ -130,13 +75,14 @@ For example, since Magnum requires Heat, add the following profile to
    [profiles]
    magnum = magnum,heat
 
-These images can be built using command line:
+These images could then be built using command line:
 
 .. code-block:: console
 
    kolla-build --profile magnum
 
-Or put following line to ``DEFAULT`` section in ``kolla-build.conf`` file:
+Or putting the following line in the ``DEFAULT`` section in
+``kolla-build.conf`` file:
 
 .. path /etc/kolla/kolla-build.conf
 .. code-block:: ini
@@ -165,27 +111,21 @@ Build OpenStack from source
 When building images, there are two methods of the OpenStack install. One is
 ``binary``. Another is ``source``. The ``binary`` means that OpenStack will be
 installed from apt/dnf. And the ``source`` means that OpenStack will be
-installed from source code. The default method of the OpenStack install is
+installed from upstream sources. The default method of the OpenStack install is
 ``binary``. It can be changed to ``source`` using the ``-t`` option:
 
 .. code-block:: console
 
    kolla-build -t source
 
-* For development, run:
-
-.. code-block:: console
-
-    python tools/build.py -t source
-
 The locations of OpenStack source code are written in
 ``etc/kolla/kolla-build.conf``.
-Now the source type supports ``url``, ``git``, and ``local``. The location of
+The source type supports ``url``, ``git``, and ``local``. The location of
 the ``local`` source type can point to either a directory containing the source
 code or to a tarball of the source. The ``local`` source type permits to make
 the best use of the Docker cache.
 
-The ``etc/kolla/kolla-build.conf`` file looks like:
+The ``etc/kolla/kolla-build.conf`` file could look like this:
 
 .. path etc/kolla/kolla-build.conf
 .. code-block:: ini
@@ -207,29 +147,18 @@ The ``etc/kolla/kolla-build.conf`` file looks like:
    type = local
    location = /tmp/ironic.tar.gz
 
-To build RHEL containers, it is necessary to include registration with RHN
-of the container runtime operating system.To obtain a RHN
-username/password/pool id, contact Red Hat. Use a template's header block
-overrides file, add the following:
-
-.. code-block:: console
-
-   RUN subscription-manager register --user=<user-name> \
-   --password=<password> && subscription-manager attach --pool <pool-id>
-
 .. _dockerfile-customisation:
 
 Dockerfile Customisation
 ========================
 
-As of the Newton release, the ``kolla-build`` tool provides a Jinja2 based
+The ``kolla-build`` tool provides a Jinja2-based
 mechanism which allows operators to customise the Dockerfiles used to generate
 Kolla images.
 
-This offers a lot of flexibility on how images are built, for example,
-installing extra packages as part of the build, tweaking settings, installing
-plugins, and numerous other capabilities. Some of these examples are described
-in more detail below.
+This offers a lot of flexibility on how images are built, for example:
+installing extra packages as part of the build, tweaking settings or installing
+plugins. Examples of these are described in more detail below.
 
 .. note::
 
@@ -238,18 +167,13 @@ in more detail below.
 Generic Customisation
 ---------------------
 
-Anywhere the line ``{% block ... %}`` appears may be modified. The Kolla
-community have added blocks throughout the Dockerfiles where we think they will
-be useful, however, operators are free to submit more if the ones provided are
-inadequate.
-
 The following is an example of how an operator would modify the setup steps
 within the Horizon Dockerfile.
 
 First, create a file to contain the customisations, for example:
-``template-overrides.j2``. In this place the following:
+``template-overrides.j2``. In it place the following:
 
-.. code-block:: console
+.. code-block:: jinja
 
    {% extends parent_template %}
 
@@ -264,15 +188,9 @@ Then rebuild the horizon image, passing the ``--template-override`` argument:
 
    kolla-build --template-override template-overrides.j2 horizon
 
-* For development, run:
-
-.. code-block:: console
-
-    python tools/build.py --template-override template-overrides.j2 horizon
-
 .. note::
 
-   The above example will replace all contents from the original block. Hence
+   The above example will replace all contents of the original block. Hence,
    in many cases one may want to copy the original contents of the block before
    making changes.
 
@@ -284,18 +202,15 @@ Package Customisation
 
 Packages installed as part of an image build can be overridden, appended to,
 and deleted. Taking the Horizon example, the following packages are installed
-as part of a binary install type build:
+as part of a binary install type build (among others):
 
 * ``openstack-dashboard``
-* ``httpd``
-* ``python2-mod_wsgi`` or ``python3-mod_wsgi``
-* ``mod_ssl``
-* ``gettext``
+* ``openstack-magnum-ui``
 
 To add a package to this list, say, ``iproute``, first create a file,
-for example, ``template-overrides.j2``. In this place the following:
+for example, ``template-overrides.j2``. In it place the following:
 
-.. code-block:: console
+.. code-block:: jinja
 
    {% extends parent_template %}
 
@@ -307,12 +222,6 @@ Then rebuild the horizon image, passing the ``--template-override`` argument:
 .. code-block:: console
 
    kolla-build --template-override template-overrides.j2 horizon
-
-* For development, run:
-
-.. code-block:: console
-
-    python tools/build.py --template-override template-overrides.j2 horizon
 
 Alternatively ``template_override`` can be set in ``kolla-build.conf``.
 
@@ -328,6 +237,15 @@ append
 
 remove
     Remove a package from the default list.
+
+To remove a package from that list, say ``openstack-magnum-ui``, one would do:
+
+.. code-block:: jinja
+
+   {% extends parent_template %}
+
+   # Horizon
+   {% set horizon_packages_remove = ['openstack-magnum-ui'] %}
 
 Using a different base image
 ----------------------------
@@ -353,7 +271,7 @@ modifications to every Dockerfile.
 For example, to add the ``networking-cisco`` plugin to the ``neutron_server``
 image, one may want to add the following to the ``template-override`` file:
 
-.. code-block:: console
+.. code-block:: jinja
 
    {% extends parent_template %}
 
@@ -407,7 +325,7 @@ structure:
 
 The template now becomes:
 
-.. code-block:: console
+.. code-block:: jinja
 
    {% block neutron_server_footer %}
    ADD plugins-archive /
@@ -472,7 +390,7 @@ feature for binary build type.
 
 The template now becomes:
 
-.. code-block:: console
+.. code-block:: jinja
 
    {% block neutron_server_footer %}
    ADD additions-archive /
@@ -483,7 +401,8 @@ Custom Repos
 ------------
 
 Red Hat
--------
+^^^^^^^
+
 The build method allows the operator to build containers from custom repos.
 The repos are accepted as a list of comma separated values and can be in the
 form of ``.repo``, ``.rpm``, or a url. See examples below.
@@ -504,32 +423,14 @@ same directory as the base Dockerfile (``kolla/docker/base``):
    rpm_setup_config = epel.repo,delorean.repo,delorean-deps.repo
 
 Ubuntu
-------
+^^^^^^^
+
 For Debian based images, additional apt sources may be added to the build as
 follows:
 
 .. code-block:: ini
 
    apt_sources_list = custom.list
-
-Known issues
-============
-
-#. Mirrors are unreliable.
-
-   Some of the mirrors Kolla uses can be unreliable. As a result occasionally
-   some containers fail to build. To rectify build problems, the build tool
-   will automatically attempt three retries of a build operation if the first
-   one fails. The retry count is modified with the ``--retries`` option.
-
-Kolla-ansible with Local Registry
----------------------------------
-
-To make kolla-ansible pull images from a local registry, set
-``"docker_registry"`` to ``"172.22.2.81:4000"`` in
-``"/etc/kolla/globals.yml"``. Make sure Docker is allowed to pull images from
-insecure registry. See :kolla-ansible-doc:`Docker Insecure Registry
-<user/multinode.html#deploy-a-registry>`.
 
 Building behind a proxy
 -----------------------
@@ -542,14 +443,14 @@ visible in the layers of the image.
 
 To set the proxy settings, we can add this to the template's header block:
 
-.. code-block:: ini
+.. code-block:: docker
 
    ENV http_proxy=https://evil.corp.proxy:80
    ENV https_proxy=https://evil.corp.proxy:80
 
 To unset the proxy settings, we can add this to the template's footer block:
 
-.. code-block:: ini
+.. code-block:: docker
 
    ENV http_proxy=""
    ENV https_proxy=""
@@ -559,7 +460,7 @@ environment variables. If the host system proxy parameters match the ones
 going to be used, no other input parameters will be needed. These are the
 variables that will be picked up from the user env:
 
-.. code-block:: ini
+.. code-block:: docker
 
    HTTP_PROXY, http_proxy, HTTPS_PROXY, https_proxy, FTP_PROXY,
    ftp_proxy, NO_PROXY, no_proxy
@@ -567,3 +468,25 @@ variables that will be picked up from the user env:
 Also these variables could be overwritten using ``--build-args``, which have
 precedence.
 
+RHEL containers
+---------------
+
+To build RHEL containers, it is necessary to include registration with RHN
+of the container runtime operating system.To obtain a RHN
+username/password/pool id, contact Red Hat. Use a template's header block
+overrides file, add the following:
+
+.. code-block:: docker
+
+   RUN subscription-manager register --user=<user-name> \
+   --password=<password> && subscription-manager attach --pool <pool-id>
+
+Known issues
+============
+
+#. Mirrors are unreliable.
+
+   Some of the mirrors Kolla uses can be unreliable. As a result occasionally
+   some containers fail to build. To rectify build problems, the build tool
+   will automatically attempt three retries of a build operation if the first
+   one fails. The retry count is modified with the ``--retries`` option.
