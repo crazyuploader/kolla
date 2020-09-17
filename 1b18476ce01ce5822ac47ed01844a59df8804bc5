@@ -49,6 +49,54 @@
     },
     {
       "key": {
+        "uuid": "9f560f44_5ee49c3c",
+        "filename": "docker/macros.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 32398
+      },
+      "writtenOn": "2020-09-17T10:25:15Z",
+      "side": 1,
+      "message": "Since the introduction of PY3 version as the main version on CentOS/Ubuntu, they distinctly install them using python3.X release and named pip with a version in order to avoid collision on systems still using PY2.7 such as CentOS 7.x and at least until 1 january 2021.\n\nSo I just decided to keep the pip_version and call that one as someone can decide (for whatever obscure reason) to stick with a specific 3.6 or 3.7.3 for instance.",
+      "parentUuid": "9f560f44_54bda200",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "1b18476ce01ce5822ac47ed01844a59df8804bc5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f560f44_3e8a8863",
+        "filename": "docker/macros.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 32398
+      },
+      "writtenOn": "2020-09-17T10:25:15Z",
+      "side": 1,
+      "message": "Yep for now, but I do prefer to get a way for the futur to quickly update if we ever have specifics such as 4.x or 3.Y fixed etc.",
+      "parentUuid": "9f560f44_7484265e",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "1b18476ce01ce5822ac47ed01844a59df8804bc5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f560f44_1495ea88",
         "filename": "docker/macros.j2",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2020-09-17T08:52:36Z",
       "side": 1,
       "message": "it should call the desired python with `-m pip` rather than this",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "1b18476ce01ce5822ac47ed01844a59df8804bc5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f560f44_5e52dcdf",
+        "filename": "docker/macros.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 32398
+      },
+      "writtenOn": "2020-09-17T10:25:15Z",
+      "side": 1,
+      "message": "I\u0027ve just keep what was used before in previous release and didn\u0027t changed that for a direct module call because I didn\u0027t wanted to have a long change discussion over this patch that rather focus on the python/pip installation process.\n\nOf course I could propose a second change later on but I think that if we force the module usage it will imply a lot of pain for those that want to stick with a specific version.",
+      "parentUuid": "9f560f44_1495ea88",
       "range": {
         "startLine": 40,
         "startChar": 7,
