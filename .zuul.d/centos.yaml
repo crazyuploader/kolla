@@ -4,6 +4,7 @@
       jobs:
         - kolla-build-centos8-binary
         - kolla-build-centos8-source
+        - kolla-build-centos8-source-infra
         - kolla-ansible-centos8-source
         - kolla-ansible-centos8-binary
         - kolla-ansible-centos8-source-upgrade
@@ -78,6 +79,12 @@
     vars:
       base_distro: centos
       install_type: source
+
+- job:
+    name: kolla-build-centos8-source-infra
+    parent: kolla-build-centos8-source
+    vars:
+      infra_rename: true
 
 - job:
     name: kolla-build-centos8-source-aarch64
