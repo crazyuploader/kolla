@@ -15,7 +15,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python3-zaqarclient'
         ] %}
     {% elif base_package_type == 'deb' %}
-        {% set heat_engine_packages = ['heat-engine'] %}
+        {% set heat_engine_packages = [
+            'heat-engine',
+            'python3-vitrageclient',
+            'python3-zunclient'
+        ] %}
     {% endif %}
 {{ macros.install_packages(heat_engine_packages | customizable("packages")) }}
 
