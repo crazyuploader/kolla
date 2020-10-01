@@ -92,7 +92,7 @@ RENAME_PROJECTS = {
 }
 
 RE_DEFAULT_BRANCH = re.compile('^defaultbranch=stable/(.*)')
-RE_FILENAME = re.compile('(?P<project_name>.*)-(?P<tag>[^-]*).tar.gz')
+RE_FILENAME = re.compile('(?P<project_name>.*?)-(?P<stable>stable-)?(?P<tag>[^-]*).tar.gz')
 
 
 def update_releases_repo():
@@ -202,21 +202,22 @@ def main():
         filename = os.path.basename(location)
         match = RE_FILENAME.match(filename)
         if match:
-            project_name, old_tag = match.groups()
+            project_name, _, old_tag = match.groups()
         else:
             raise ValueError('Can not parse "%s"' % filename)
 
-        if (project_name == "requirements" or
-                (not conf.versioned_releases and
-                 project_name not in ALWAYS_USE_VERSION_PROJECTS)):
-            # Use the stable branch for requirements.
-            latest_tag = "stable-{}".format(conf.openstack_release)
-            tarball_base = project_name
-            if project_name in RENAME_PROJECTS:
-                tarball_base = RENAME_PROJECTS[project_name]
-        elif project_name in projects:
-            latest_tag = projects[project_name]['latest_version']
-            tarball_base = projects[project_name]['tarball_base']
+        if project_name in projects or project_name == "requirements":
+            if project_name in projects:
+                tarball_base = projects[project_name]['tarball_base']
+            if (project_name == "requirements" or
+                    (not conf.versioned_releases and
+                     project_name not in ALWAYS_USE_VERSION_PROJECTS)):
+                # Use the stable branch for requirements.
+                latest_tag = "stable-{}".format(conf.openstack_release)
+                if project_name in RENAME_PROJECTS:
+                    tarball_base = RENAME_PROJECTS[project_name]
+            else:
+                latest_tag = projects[project_name]['latest_version']
         elif project_name in independents_projects:
             latest_tag = independents_projects[project_name]['latest_version']
             tarball_base = independents_projects[project_name]['tarball_base']
