@@ -6,23 +6,31 @@ set -o pipefail
 # Execute a full backup
 backup_full() {
     echo "Taking a full backup"
+    HISTORY_NAME=$(date +%d-%m-%Y)
     mariabackup \
         --defaults-file=/etc/mysql/my.cnf \
         --backup \
         --stream=xbstream \
-        --history=$(date +%d-%m-%Y) | gzip > \
+        --history=$HISTORY_NAME | gzip > \
         $BACKUP_DIR/mysqlbackup-$(date +%d-%m-%Y-%s).qp.xbc.xbs.gz
+    echo $HISTORY_NAME > $BACKUP_DIR/history_name
 }
 
 # Execute an incremental backup
 backup_incremental() {
     echo "Taking an incremental backup"
+    if [ -r $BACKUP_DIR/history_name ]; then
+        HISTORY_NAME=$(cat $BACKUP_DIR/history_name)
+    fi
+    if [ -z $HISTORY_NAME]; then
+        HISTORY_NAME=$(date +%d-%m-%Y)
+    fi
     mariabackup \
         --defaults-file=/etc/mysql/my.cnf \
         --backup \
         --stream=xbstream \
-        --incremental-history-name=$(date +%d-%m-%Y) \
-        --history=$(date +%d-%m-%Y) | gzip > \
+        --incremental-history-name=$HISTORY_NAME \
+        --history=$HISTORY_NAME | gzip > \
         $BACKUP_DIR/incremental-$(date +%H)-mysqlbackup-$(date +%d-%m-%Y-%s).qp.xbc.xbs.gz
 }
 
