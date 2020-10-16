@@ -46,7 +46,6 @@ SKIP_PROJECTS = {
                                       'openstack/releases project (need to '
                                       'check PyPI, they sync major versions '
                                       'with neutron)',
-    'rally': 'Rally is not managed by openstack/releases project',
 }
 
 # NOTE(hrw): those projects we take as they are they may have just one old
@@ -66,18 +65,19 @@ ALWAYS_USE_VERSION_PROJECTS = {
     'monasca-tempest-plugin',
     'murano-tempest-plugin',
     'neutron-tempest-plugin',
-    'python-tempestconf',
-    'rally-openstack',
-    'telemetry_tempest_plugin',
-    'patrole',
-    'trove_tempest_plugin',
-    'vitrage-tempest-plugin',
-    'watcher-tempest-plugin',
-    'zaqar_tempest_plugin',
     'nova-mksproxy',
     'novajoin',
+    'patrole',
+    'python-tempestconf',
+    'rally',
+    'rally-plugin-openstack',
+    'telemetry_tempest_plugin',
     'tempest',
+    'trove_tempest_plugin',
+    'vitrage-tempest-plugin',
     'vmtp',
+    'watcher-tempest-plugin',
+    'zaqar_tempest_plugin',
 }
 
 # NOTE(hrw): those projects have different names for release tarballs (first
@@ -165,7 +165,7 @@ def main():
                         default=get_default_branch(),
                         help='OpenStack release name')
     parser.add_argument('--include-independent', '-i',
-                        default=False, action='store_true',
+                        default=True, action='store_true',
                         help='Whether update independent projects')
     parser.add_argument('--check', '-c',
                         default=False, action='store_true',
