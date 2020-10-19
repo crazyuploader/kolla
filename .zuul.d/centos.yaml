@@ -45,6 +45,39 @@
             files: ^docker\/(base|dnsmasq|ironic|ironic-inspector|iscsid|openstack-base)\/.*
         - kolla-ansible-centos8-source-swift:
             files: ^docker/(base|openstack-base|glance|swift)/
+<<<<<<< HEAD   (f3704f Install RabbitMQ repo key on Ubuntu and Debian)
+=======
+        - kolla-ansible-centos8-source-mariadb:
+            files: ^docker/(base|mariadb)/
+        - kolla-ansible-centos8-source-masakari:
+            files: ^docker/(base|masakari)/
+        - kolla-ansible-centos8-source-ovn:
+            files: ^docker/(base|neutron|openstack-base|openvswitch|ovn)/
+        - kolla-ansible-centos8-source-prometheus-efk:
+            files: ^docker/(base|elasticsearch|grafana|kibana|prometheus)/
+        - kolla-ansible-centos8-source-kvm:
+            files: ^docker/nova/
+    check-arm64:
+      jobs:
+        - kolla-build-centos8-source-aarch64
+    gate:
+      queue: kolla
+      jobs:
+        - kolla-build-centos8-source
+        - kolla-ansible-centos8-source
+        - kolla-ansible-centos8-source-upgrade
+    periodic:
+      jobs:
+        - kolla-publish-centos8-source
+        - kolla-publish-centos8-binary
+    release:
+      jobs:
+        - kolla-publish-centos8-source
+        - kolla-publish-centos8-binary
+    experimental:
+      jobs:
+        - kolla-build-no-infra-wheels-centos8-source
+>>>>>>> CHANGE (7c7da7 Sync k-a-ovn CI trigger between ubuntu and centos)
 
 - job:
     name: kolla-build-centos8-binary
