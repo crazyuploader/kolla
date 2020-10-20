@@ -645,10 +645,11 @@ class KollaWorkerTest(base.TestCase):
 
     def test_summary(self):
         kolla = build.KollaWorker(self.conf)
+        status = build.Status.NONE
         kolla.images = self.images
-        kolla.image_statuses_good['good'] = None
-        kolla.image_statuses_bad['bad'] = None
-        kolla.image_statuses_unmatched['unmatched'] = None
+        kolla.image_statuses_good['good'] = status
+        kolla.image_statuses_bad['bad'] = status
+        kolla.image_statuses_unmatched['unmatched'] = status
         results = kolla.summary()
         self.assertIsNone(results['failed'][0]['status'])
 
