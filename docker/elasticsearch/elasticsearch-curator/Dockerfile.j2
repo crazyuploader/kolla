@@ -7,33 +7,23 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{{ macros.enable_extra_repos(['elasticsearch-curator']) }}
+
 {% if base_package_type == 'rpm' %}
     {% set elasticsearch_curator_packages = [
         'cronie',
-        'python3-pip',
+        'elasticsearch-curator',
     ] %}
 {% elif base_package_type == 'deb' %}
     {% set elasticsearch_curator_packages = [
         'cron',
-        'python3-pip',
-        'python3-setuptools',
-        'python3-wheel'
+        'elasticsearch-curator',
     ] %}
 {% endif %}
 
 {{ macros.install_packages(elasticsearch_curator_packages | customizable("packages")) }}
 
 {{ macros.configure_user(name='elasticsearch') }}
-
-{% set elasticsearch_curator_pip_packages = [
-    'elasticsearch-curator'
-] %}
-
-{# FIXME: Revert the boto installations once we figure this issue out #}
-RUN {{ macros.install_pip(['"boto3<1.16"', '"botocore<1.19"'], constraints=false) }} \
-    && {{ macros.install_pip(elasticsearch_curator_pip_packages | customizable("pip_packages"), constraints=false) }} \
-    && mkdir -p /etc/elasticsearch-curator \
-    && chown -R elasticsearch: /etc/elasticsearch-curator
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
