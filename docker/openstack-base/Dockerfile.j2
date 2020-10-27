@@ -139,6 +139,11 @@ ENV DEBIAN_FRONTEND noninteractive
             'python3-troveclient',
             'python3-zake',
         ] %}
+        {% if base_distro == 'debian' %}
+            {% set openstack_base_packages = openstack_base_packages + [
+                    'python3-fluent-logger',
+            ] %}
+        {% endif %}
     {% endif %}
 
 {{ macros.install_packages(openstack_base_packages | customizable("packages")) }}
@@ -227,6 +232,7 @@ ENV DEBIAN_FRONTEND noninteractive
         'elasticsearch',
         'eventlet',
         'fasteners',
+        'fluent-logger',
         'funcsigs',
         'futurist',
         'gnocchiclient',
