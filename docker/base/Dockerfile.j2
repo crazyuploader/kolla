@@ -85,6 +85,7 @@ COPY dnf.conf /etc/dnf/dnf.conf
         'https://repos.influxdata.com/influxdb.key',
         'https://www.rabbitmq.com/rabbitmq-release-signing-key.asc',
         'https://packages.treasuredata.com/GPG-KEY-td-agent',
+        'https://git.centos.org/rpms/centos-release-openstack/raw/2cdca07a1db5cf0418b2b8e78d6c2b1a2deea125/f/SOURCES/RPM-GPG-KEY-CentOS-SIG-Cloud',
     ] %}
 {% elif base_arch == 'aarch64' %}
     {% set base_yum_repo_files = [
@@ -183,15 +184,21 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
 {% set base_centos_yum_repo_keys = [
     '/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-OpsTools',
     '/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Storage',
+    '/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Cloud',
 ] %}
 # FIXME(mgoddard): Not available for CentOS 8 yet.
 #
 #   '/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Virtualization',
 #
 
+# FIXME(mnasiadka): Remove adv virt, ceph, nfv-ovs and rabbitmq-38 repos
+#                   once centos-release-openstack-victoria package is out
 {% set base_centos_yum_repo_packages = [
-    'centos-release-opstools',
+    'centos-release-advanced-virtualization',
     'centos-release-ceph-nautilus',
+    'centos-release-nfv-openvswitch',
+    'centos-release-rabbitmq-38',
+    'centos-release-opstools',
     'epel-release',
 ] %}
 
@@ -219,6 +226,9 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
     ] %}
 {% endif %}
 
+RUN curl -sSLf https://git.centos.org/rpms/centos-release-openstack/raw/c8-sig-cloud-openstack-victoria/f/SOURCES/RPM-GPG-KEY-CentOS-SIG-Cloud \
+    -o /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Cloud
+ADD rdo.repo /etc/yum.repos.d/CentOS-OpenStack-Victoria.repo
 RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("centos_yum_repo_packages"), chain=True, clean=False) }}
 
 {%- for repo in base_centos_yum_repos_to_enable | customizable('centos_yum_repos_to_enable') %} && dnf config-manager --enable {{ repo }} {% endfor -%}
