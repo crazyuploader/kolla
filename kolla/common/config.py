@@ -217,7 +217,7 @@ _CLI_OPTS = [
                choices=INSTALL_TYPE_CHOICES,
                dest='install_type',
                help=('The method of the OpenStack install.')),
-    cfg.IntOpt('threads', short='T', default=8, min=1,
+    cfg.IntOpt('threads', short='T', default=1, min=1,
                help=('The number of threads to use while building.'
                      ' (Note: setting to one will allow real time'
                      ' logging)')),
