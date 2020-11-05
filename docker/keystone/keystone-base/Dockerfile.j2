@@ -9,13 +9,18 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='keystone') }}
 
+{{ macros.enable_extra_repos(['shibboleth']) }}
+
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
         {% set keystone_base_packages = [
             'mod_auth_mellon',
             'mod_auth_openidc',
             'openstack-keystone',
-            'python3-ldappool'
+            'python3-ldappool',
+            'xmlsec1',
+            'xmlsec1-openssl',
+            'shibboleth'
         ] %}
 
 RUN dnf module enable mod_auth_openidc -y
@@ -30,7 +35,10 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
             'keystone',
             'libapache2-mod-auth-mellon',
             'libapache2-mod-auth-openidc',
-            'python3-ldappool'
+            'python3-ldappool',
+            'libxmlsec1',
+            'libxmlsec1-openssl',
+            'shibboleth'
         ] %}
 
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
@@ -47,6 +55,9 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
             'mod_auth_mellon',
             'mod_auth_openidc',
             'openldap-devel',
+            'xmlsec1',
+            'xmlsec1-openssl',
+            'shibboleth'
         ] %}
 
 RUN dnf module enable mod_auth_openidc -y
@@ -58,6 +69,9 @@ RUN dnf module enable mod_auth_openidc -y
             'libapache2-mod-auth-openidc',
             'libldap2-dev',
             'libsasl2-dev',
+            'libxmlsec1',
+            'libxmlsec1-openssl',
+            'shibboleth'
         ] %}
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
     {% endif %}

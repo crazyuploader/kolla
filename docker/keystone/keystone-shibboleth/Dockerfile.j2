@@ -1,0 +1,16 @@
+FROM {{ namespace }}/{{ image_prefix }}keystone-base:{{ tag }}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+{% block keystone_shibboleth_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.sed( file="/etc/shibboleth/shibd.logger",
+               expressions=["s/\/var\/log/\/var\/log\/kolla\/keystone/g"])
+}}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start
+
+{% block keystone_shibboleth_footer %}{% endblock %}
+{% block footer %}{% endblock %}
