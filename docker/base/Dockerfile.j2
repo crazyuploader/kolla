@@ -75,6 +75,7 @@ COPY dnf.conf /etc/dnf/dnf.conf
         'rabbitmq_rabbitmq-server.repo',
         'rabbitmq_rabbitmq-erlang.repo',
         'td.repo',
+        'shibboleth.repo'
     ] %}
     # FIXME(mgoddard): Not available for CentOS 8 yet.
     #   'crmsh.repo',
@@ -85,6 +86,7 @@ COPY dnf.conf /etc/dnf/dnf.conf
         'https://repos.influxdata.com/influxdb.key',
         'https://www.rabbitmq.com/rabbitmq-release-signing-key.asc',
         'https://packages.treasuredata.com/GPG-KEY-td-agent',
+        'https://download.opensuse.org/repositories/security:/shibboleth/CentOS_8/repodata/repomd.xml.key'
     ] %}
 {% elif base_arch == 'aarch64' %}
     {% set base_yum_repo_files = [
@@ -356,6 +358,7 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
       'https://www.rabbitmq.com/rabbitmq-release-signing-key.asc',
       'https://packages.grafana.com/gpg.key',
       'https://repos.influxdata.com/influxdb.key',
+      'https://pkg.switch.ch/switchaai/SWITCHaai-swdistrib.gpg'
     ] %}
     {% if base_arch == 'aarch64' %}
         {% set remote_apt_keys = remote_apt_keys + [
@@ -374,6 +377,7 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
       'https://repos.influxdata.com/influxdb.key',
       'https://obs.linaro.org/repos/home:/marcin.juszkiewicz/debian-buster/Release.key',
       'https://www.rabbitmq.com/rabbitmq-release-signing-key.asc',
+      'https://pkg.switch.ch/switchaai/SWITCHaai-swdistrib.gpg'
     ] %}
     {% if base_arch == 'aarch64' %}
         {% set remote_apt_keys = remote_apt_keys + [
