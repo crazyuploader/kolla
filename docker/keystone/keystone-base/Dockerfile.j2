@@ -15,7 +15,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'mod_auth_mellon',
             'mod_auth_openidc',
             'openstack-keystone',
-            'python3-ldappool'
+            'python3-ldappool',
+            'xmlsec1',
+            'xmlsec1-openssl',
+            'shibboleth'
         ] %}
 
 RUN dnf module enable mod_auth_openidc -y
@@ -47,6 +50,9 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
             'mod_auth_mellon',
             'mod_auth_openidc',
             'openldap-devel',
+            'xmlsec1',
+            'xmlsec1-openssl',
+            'shibboleth'
         ] %}
 
 RUN dnf module enable mod_auth_openidc -y
