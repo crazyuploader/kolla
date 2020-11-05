@@ -15,7 +15,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'mod_auth_mellon',
             'mod_auth_openidc',
             'openstack-keystone',
-            'python3-ldappool'
+            'python3-ldappool',
+            'xmlsec1',
+            'xmlsec1-openssl',
+            'shibboleth'
         ] %}
 
 RUN dnf module enable mod_auth_openidc -y
@@ -26,6 +29,10 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
     && cp -a /usr/bin/keystone-wsgi-admin /var/www/cgi-bin/keystone/admin
 
     {% elif base_package_type == 'deb' %}
+RUN curl --fail --remote-name https://pkg.switch.ch/switchaai/ubuntu/dists/bionic/main/binary-all/misc/switchaai-apt-source_1.0.0ubuntu1_all.deb
+RUN apt install -y ./switchaai-apt-source_1.0.0ubuntu1_all.deb
+RUN apt update -y
+RUN apt install -y --install-recommends shibboleth
         {% set keystone_base_packages = [
             'keystone',
             'libapache2-mod-auth-mellon',
@@ -47,12 +54,19 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
             'mod_auth_mellon',
             'mod_auth_openidc',
             'openldap-devel',
+            'xmlsec1',
+            'xmlsec1-openssl',
+            'shibboleth'
         ] %}
 
 RUN dnf module enable mod_auth_openidc -y
 
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
     {% elif base_package_type == 'deb' %}
+RUN curl --fail --remote-name https://pkg.switch.ch/switchaai/ubuntu/dists/bionic/main/binary-all/misc/switchaai-apt-source_1.0.0ubuntu1_all.deb
+RUN apt install -y ./switchaai-apt-source_1.0.0ubuntu1_all.deb
+RUN apt update -y
+RUN apt install -y --install-recommends shibboleth
         {% set keystone_base_packages = [
             'libapache2-mod-auth-mellon',
             'libapache2-mod-auth-openidc',
