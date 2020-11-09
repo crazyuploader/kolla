@@ -6,6 +6,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 # headers or footers used have the right context.
 USER root
 
+# FIXME: remove
+RUN cat /etc/yum.repos.d/* || true
+
 {% block neutron_infoblox_ipam_agent_header %}{% endblock %}
 
 {% import "macros.j2" as macros with context %}
