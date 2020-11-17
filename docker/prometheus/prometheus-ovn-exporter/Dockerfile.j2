@@ -1,0 +1,25 @@
+FROM {{ namespace }}/{{ infra_image_prefix }}prometheus-base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block prometheus_ovn_exporter_header %}{% endblock %}
+
+{% block prometheus_ovn_exporter_repository_version %}
+ENV prometheus_ovn_exporter_version=1.0.2
+ENV prometheus_ovn_exporter_url=https://github.com/forward53/ovn_exporter/releases/download/v${prometheus_ovn_exporter_version}/ovn-exporter-${prometheus_ovn_exporter_version}.linux-{{debian_arch}}.tar.gz
+ENV prometheus_ovn_exporter_sha256sum=dcde38ff6642431bd7c97cf9dd479866da360aa7d51d02445ce409f3d7b00e0f8a1635788044f5bf8a4ddb32cbc50ec5a72625d818a6007190ed5b4750c18f5a
+{% endblock %}
+
+{% block prometheus_ovn_exporter_install %}
+RUN curl -sSLf -o /tmp/prometheus_ovn_exporter.tar.gz https://github.com/forward53/ovn_exporter/releases/download/v${prometheus_ovn_exporter_version}/ovn-exporter-${prometheus_ovn_exporter_version}.linux-{{debian_arch}}.tar.gz \
+    && echo "${prometheus_ovn_exporter_sha512sum} /tmp/prometheus_ovn_exporter.tar.gz" | sha512sum -c \
+    && tar xvf /tmp/prometheus_ovn_exporter.tar.gz -C /opt/ \
+    && rm -f /tmp/prometheus_ovn_exporter.tar.gz \
+    && ln -s /opt/ovn-exporter* /opt/ovn-exporter
+{% endblock %}
+
+{% block prometheus_ovn_exporter_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER prometheus
