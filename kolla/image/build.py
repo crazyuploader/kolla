@@ -83,6 +83,7 @@ UNBUILDABLE_IMAGES = {
         "bifrost-base",      # someone need to get upstream working first
         "prometheus-mtail",  # no aarch64 binary
         "skydive-base",      # no aarch64 binary
+        "prometheus-ovn-exporter",    # no aarch64 binary
     },
 
     'binary': {
