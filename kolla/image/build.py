@@ -83,6 +83,7 @@ UNBUILDABLE_IMAGES = {
         "monasca-grafana",   # no phantomJS on aarch64
         "prometheus-mtail",  # no aarch64 binary
         "skydive-base",      # no aarch64 binary
+        "prometheus-ovn-exporter",    # no aarch64 binary
     },
 
     'ppc64le': {
@@ -93,6 +94,7 @@ UNBUILDABLE_IMAGES = {
         "skydive-base",      # no ppc64le binaries
         "telegraf",          # no binary package
         "xtrabackup",        # no binary package
+        "prometheus-ovn-exporter",    # no ppc64le binary
     },
 
     'binary': {
