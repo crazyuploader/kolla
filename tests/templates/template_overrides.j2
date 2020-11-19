@@ -135,5 +135,9 @@ RUN sed -i -e "s|http://{{ nodepool_mirror_host }}/ubuntu/|mirror://mirrors.ubun
 {% raw %}
 {% endif %}
 {% endif %}
+# Testing.
+{% import "macros.j2" as macros with context %}
+RUN {{ macros.install_packages(['git']) }}
+RUN {{ macros.install_pip(['virtualenv']) }}
 {% endblock %}
 {% endraw %}
