@@ -140,6 +140,9 @@ UNBUILDABLE_IMAGES = {
         "ovsdpdk",               # Not supported on CentOS
         "sensu-base",            # Dropped by CentOS
         "tgtd",                  # Not supported on CentOS 8
+        "aodh", # testing
+        "barbican", # testing
+        "ceilometer", # testing
     },
 
     'debian': {
