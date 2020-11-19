@@ -129,6 +129,9 @@ UNBUILDABLE_IMAGES = {
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "ovsdpdk",               # Not supported on CentOS
         "tgtd",                  # Not supported on CentOS 8
+        "aodh", # testing
+        "barbican", # testing
+        "ceilometer", # testing
     },
 
     'debian': {
