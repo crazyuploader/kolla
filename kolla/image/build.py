@@ -168,6 +168,9 @@ UNBUILDABLE_IMAGES = {
         "rabbitmq-3.7.24",       # Required only for CentOS 7 to 8 migration
         "sensu-base",            # Missing sensu package
         "tgtd",                  # Not supported on CentOS 8
+        "aodh", # testing
+        "barbican", # testing
+        "ceilometer", # testing
     },
 
     'centos8+source': {
