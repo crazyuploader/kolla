@@ -135,5 +135,17 @@ RUN sed -i -e "s|http://{{ nodepool_mirror_host }}/ubuntu/|mirror://mirrors.ubun
 {% raw %}
 {% endif %}
 {% endif %}
+# Testing.
+{% if base_package_type == 'rpm' %}
+RUN cat /etc/yum.repos.d/*
+RUN dnf -y clean all
+RUN dnf -y install git
+{% else %}
+RUN cat /etc/apt/sources.list
+RUN apt clean && rm -rf /var/lib/apt/lists/*
+RUN apt -y update
+RUN apt -y install git
+{% endif %}
+RUN pip3 install virtualenv
 {% endblock %}
 {% endraw %}
