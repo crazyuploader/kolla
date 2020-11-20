@@ -21,7 +21,7 @@ from jinja2 import contextfunction
 def debian_package_install(packages, clean_package_cache=True):
     """Jinja utility method for building debian-based package install command.
 
-    apt-get is not capable of installing .deb files from a URL and the
+    APT is not capable of installing .deb files from a URL and the
     template logic to construct a series of steps to install regular packages
     from apt repos as well as .deb files that need to be downloaded, manually
     installed, and cleaned up is complicated. This method will construct the
@@ -47,14 +47,14 @@ def debian_package_install(packages, clean_package_cache=True):
         else:
             reg_packages.append(package)
 
-    # handle the apt-get install
+    # handle the apt install
     if reg_packages:
-        cmds.append('apt-get update')
-        cmds.append('apt-get -y install --no-install-recommends {}'.format(
+        cmds.append('apt update')
+        cmds.append('apt -y install --no-install-recommends {}'.format(
             ' '.join(reg_packages)
         ))
         if clean_package_cache:
-            cmds.append('apt-get clean')
+            cmds.append('apt clean')
             cmds.append('rm -rf /var/lib/apt/lists/*')
 
     # handle URL packages
