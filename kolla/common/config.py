@@ -62,6 +62,7 @@ _PROFILE_OPTS = [
                     'kolla-toolbox',
                     'logstash',
                     'mariadb',
+                    'maxscale',
                     'memcached',
                     'openvswitch',
                     'ptp',
@@ -141,6 +142,7 @@ _PROFILE_OPTS = [
                     'keepalived',
                     'keystone',
                     'mariadb',
+                    'maxscale',
                     'memcached',
                     'neutron',
                     'nova-',
@@ -1129,7 +1131,11 @@ USERS = {
     'masakari-user': {
         'uid': 42485,
         'gid': 42485,
-    }
+    },
+    'maxscale-user': {
+        'uid': 42486,
+        'gid': 42486,
+    },
 }
 
 
