@@ -1,0 +1,28 @@
+FROM {{ namespace }}/{{ infra_image_prefix }}base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block maxscale_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.enable_extra_repos(['maxscale']) }}
+
+{% set maxscale_packages = [
+    'maxscale',
+] %}
+
+{{ macros.configure_user(name='maxscale') }}
+{{ macros.install_packages(maxscale_packages | customizable("packages")) }}
+
+RUN mkdir -p /var/lib/kolla/maxscale \
+    && chown -R maxscale: /var/lib /run
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start
+
+{% block maxscale_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER maxscale
