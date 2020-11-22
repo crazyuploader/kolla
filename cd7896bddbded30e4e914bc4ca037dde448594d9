@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cbcc20f2_d89c72d2",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2020-11-22T20:01:16Z",
+      "side": 1,
+      "message": "If I remove that two marked keys I am getting this : \n\nINFO:kolla.common.utils.maxscale:warning: /var/cache/dnf/mariadb-maxscale-6035761828dca86f/packages/maxscale-2.5.5-1.rhel.8.x86_64.rpm: Header V4 RSA/SHA512 Signature, key ID e3c94f49: NOKEY\nINFO:kolla.common.utils.maxscale:\nINFO:kolla.common.utils.maxscale:MariaDB MaxScale                                 18 kB/s | 3.0 kB     00:00    \nINFO:kolla.common.utils.maxscale:GPG key at https://downloads.mariadb.com/MaxScale/MariaDB-MaxScale-GPG-KEY (0x28C12247) is already installed\nINFO:kolla.common.utils.maxscale:The GPG keys listed for the \"MariaDB MaxScale\" repository are already installed but they are not correct for this package.\nINFO:kolla.common.utils.maxscale:Check that the correct key URLs are configured for this repository.. Failing package is: maxscale-2.5.5-1.rhel.8.x86_64\nINFO:kolla.common.utils.maxscale: GPG Keys are configured as: https://downloads.mariadb.com/MaxScale/MariaDB-MaxScale-GPG-KEY\nINFO:kolla.common.utils.maxscale:\nINFO:kolla.common.utils.maxscale:The downloaded packages were saved in cache until the next successful transaction.\nINFO:kolla.common.utils.maxscale:You can remove cached packages by executing \u0027dnf clean packages\u0027.\nINFO:kolla.common.utils.maxscale:Error: GPG check FAILED\n\nIf I am using https://downloads.mariadb.com/Tools/MariaDB-Enterprise-GPG-KEY , everything is OK, for debian/ubuntu also only one key is too enough.",
+      "parentUuid": "1db176c4_fbd2b2b3",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 0
+      },
+      "revId": "cd7896bddbded30e4e914bc4ca037dde448594d9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "081b9980_e96d8f73",
         "filename": "docker/base/Dockerfile.j2",
         "patchSetId": 1
