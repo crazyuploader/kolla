@@ -1,6 +1,11 @@
 ---
 - hosts: all
   tasks:
+    - name: Ensure docker python SDK is installed
+      pip:
+        name: "docker"
+        state: present
+
     - name: List all containers
       docker_host_info:
         images: yes
