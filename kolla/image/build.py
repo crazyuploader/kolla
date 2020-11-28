@@ -108,7 +108,6 @@ UNBUILDABLE_IMAGES = {
         "monasca-thresh",
         "nova-mksproxy",
         "qinling-base",
-        "searchlight-base",
         "solum-base",
         "vmtp",
         "zun-base",
