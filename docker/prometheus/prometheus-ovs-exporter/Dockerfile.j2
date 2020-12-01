@@ -1,0 +1,22 @@
+FROM {{ namespace }}/{{ infra_image_prefix }}prometheus-base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block prometheus_ovs_exporter_header %}{% endblock %}
+
+{% block prometheus_ovs_exporter_repository_version %}
+ENV ovs_exporter_version=1.0.2
+{% endblock %}
+
+{% block prometheus_ovs_exporter_install %}
+RUN curl -sSL -o /tmp/ovs_exporter.tar.gz https://github.com/greenpau/ovs_exporter/releases/download/v${ovs_exporter_version}/ovs-exporter-${ovs_exporter_version}.linux-{{debian_arch}}.tar.gz \
+    && tar xvf /tmp/ovs_exporter.tar.gz -C /opt/ \
+    && rm -f /tmp/ovs_exporter.tar.gz \
+    && ln -s /opt/ovs_exporter* /opt/ovs_exporter
+{% endblock %}
+
+{% block prometheus_ovs_exporter_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER prometheus
