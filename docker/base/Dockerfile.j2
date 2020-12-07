@@ -232,6 +232,14 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
     'epel-release',
 ] %}
 
+# We need 'dnf-plugins-core' for 'dnf config-manager'
+{% set base_centos_yum_repo_packages = base_centos_yum_repo_packages + [
+    'dnf-plugins-core'
+] %}
+{% set base_centos_yum_repos_to_enable = [
+    'powertools',
+] %}
+
 {% set base_centos_yum_repos_to_disable = [
 ] %}
 
