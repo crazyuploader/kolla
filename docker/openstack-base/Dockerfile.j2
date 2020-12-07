@@ -148,6 +148,7 @@ ENV DEBIAN_FRONTEND noninteractive
 
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
+{{ macros.enable_extra_repos(['powertools']) }}
         {% set openstack_base_packages = [
             'gcc',
             'gcc-c++',
