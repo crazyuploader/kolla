@@ -19,6 +19,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'genisoimage',
             'iscsi-initiator-utils',
             'ndctl',
+            'daxio',
             'nfs-utils',
             'nvme-cli',
             'openstack-nova-compute',
@@ -64,7 +65,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% if base_distro == 'debian' or
             (base_distro == 'ubuntu' and base_arch == 'x86_64') %}
             {% set nova_compute_packages = nova_compute_packages + [
-                'ndctl'
+                'ndctl',
+                'daxio'
             ] %}
         {% endif %}
 
@@ -85,6 +87,7 @@ RUN rm -f /etc/nova/nova-compute.conf
             'iscsi-initiator-utils',
             'libosinfo',
             'ndctl',
+            'daxio',
             'nfs-utils',
             'openvswitch',
             'parted',
@@ -131,7 +134,8 @@ RUN rm -f /etc/nova/nova-compute.conf
         {% if base_distro == 'debian' or
             (base_distro == 'ubuntu' and base_arch == 'x86_64') %}
             {% set nova_compute_packages = nova_compute_packages + [
-                'ndctl'
+                'ndctl',
+                'daxio'
             ] %}
         {% endif %}
 
