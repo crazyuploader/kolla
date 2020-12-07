@@ -1,0 +1,14 @@
+FROM {{ namespace }}/{{ infra_image_prefix }}base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% set test_packages = [
+    'some-not-existing-package',
+] %}
+
+{{ macros.install_packages(test_packages | customizable("packages")) }}
+
+{% block footer %}{% endblock %}
