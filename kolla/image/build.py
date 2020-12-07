@@ -190,6 +190,17 @@ UNBUILDABLE_IMAGES = {
     },
 }
 
+TIER2_IMAGES = {
+    'binary': {
+        "monasca-grafana",
+        "test",
+    },
+    'source': {
+        "monasca-grafana",
+        "test",
+    },
+}
+
 # NOTE(hrw): all non-infra images and their children
 BINARY_SOURCE_IMAGES = [
     'kolla-toolbox',
@@ -767,6 +778,7 @@ class KollaWorker(object):
         self.image_statuses_unmatched = dict()
         self.image_statuses_skipped = dict()
         self.image_statuses_unbuildable = dict()
+        self.image_statuses_tier2 = dict()
         self.maintainer = conf.maintainer
         self.distro_python_version = conf.distro_python_version
 
@@ -1046,6 +1058,11 @@ class KollaWorker(object):
                                        self.install_type,
                                        self.base_arch)
         tag_re = re.compile(r'^%s(\+%s)*$' % (tag_element, tag_element))
+        self.tier2_images = set()
+        for set_tag in TIER2_IMAGES:
+            if tag_re.match(set_tag):
+                self.tier2_images.update(TIER2_IMAGES[set_tag])
+
         unbuildable_images = set()
 
         if not self.conf.enable_unbuildable:
@@ -1161,12 +1178,19 @@ class KollaWorker(object):
                     'name': name,
                 })
 
-        if self.image_statuses_bad:
+        if self.image_statuses_bad or self.image_statuses_tier2:
             LOG.info("===========================")
             LOG.info("Images that failed to build")
             LOG.info("===========================")
-            for name, status in sorted(self.image_statuses_bad.items()):
-                LOG.error('%s Failed with status: %s', name, status.value)
+            all_bad_statuses = self.image_statuses_bad.copy()
+            all_bad_statuses.update(self.image_statuses_tier2)
+            for name, status in sorted(all_bad_statuses.items()):
+                if name in self.image_statuses_tier2:
+                    LOG.error('%s Failed with status: %s (safe to ignore)',
+                              name, status.value)
+                else:
+                    LOG.error('%s Failed with status: %s', name, status.value)
+
                 results['failed'].append({
                     'name': name,
                     'status': status.value,
@@ -1219,12 +1243,14 @@ class KollaWorker(object):
                 self.image_statuses_good,
                 self.image_statuses_unmatched,
                 self.image_statuses_skipped,
-                self.image_statuses_unbuildable]):
+                self.image_statuses_unbuildable,
+                self.image_statuses_tier2]):
             return (self.image_statuses_bad,
                     self.image_statuses_good,
                     self.image_statuses_unmatched,
                     self.image_statuses_skipped,
-                    self.image_statuses_unbuildable)
+                    self.image_statuses_unbuildable,
+                    self.image_statuses_tier2)
         for image in self.images:
             if image.status == Status.BUILT:
                 self.image_statuses_good[image.name] = image.status
@@ -1235,12 +1261,16 @@ class KollaWorker(object):
             elif image.status == Status.UNBUILDABLE:
                 self.image_statuses_unbuildable[image.name] = image.status
             else:
-                self.image_statuses_bad[image.name] = image.status
+                if image.name in self.tier2_images:
+                    self.image_statuses_tier2[image.name] = image.status
+                else:
+                    self.image_statuses_bad[image.name] = image.status
         return (self.image_statuses_bad,
                 self.image_statuses_good,
                 self.image_statuses_unmatched,
                 self.image_statuses_skipped,
-                self.image_statuses_unbuildable)
+                self.image_statuses_unbuildable,
+                self.image_statuses_tier2)
 
     def build_image_list(self):
         def process_source_installation(image, section):
