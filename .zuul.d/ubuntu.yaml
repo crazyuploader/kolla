@@ -4,9 +4,45 @@
       jobs:
         - kolla-build-ubuntu-binary
         - kolla-build-ubuntu-source
+<<<<<<< HEAD   (10b267 [CI] Stop testing lower-constraints)
         - kolla-ansible-ubuntu-source
         - kolla-ansible-ubuntu-binary
         - kolla-ansible-ubuntu-source-upgrade
+=======
+        - kolla-ansible-ubuntu-source:
+            vars:
+              kolla_python_version: 3.8
+        - kolla-ansible-ubuntu-binary:
+            vars:
+              kolla_python_version: 3.8
+        - kolla-ansible-ubuntu-source-upgrade:
+            vars:
+              kolla_python_version: 3.8
+    check-arm64:
+      jobs:
+        - kolla-build-ubuntu-source-aarch64
+    gate:
+      queue: kolla
+      jobs:
+        - kolla-build-ubuntu-source
+        - kolla-ansible-ubuntu-source:
+            vars:
+              kolla_python_version: 3.8
+        - kolla-ansible-ubuntu-source-upgrade:
+            vars:
+              kolla_python_version: 3.8
+    periodic:
+      jobs:
+        - kolla-publish-ubuntu-source
+        - kolla-publish-ubuntu-binary
+    release:
+      jobs:
+        - kolla-publish-ubuntu-source
+        - kolla-publish-ubuntu-binary
+    experimental:
+      jobs:
+        - kolla-build-no-infra-wheels-ubuntu-source
+>>>>>>> CHANGE (2a1ea2 [CI] Slim down)
         # Test rabbitmq and mariadb in multinode ceph jobs.
         - kolla-ansible-ubuntu-source-ceph-ansible:
             files: ^docker\/(base|cinder|glance|mariadb|openstack-base|rabbitmq)\/.*
@@ -18,6 +54,7 @@
             files: ^docker\/(base|dnsmasq|ironic|ironic-inspector|iscsid|openstack-base)\/.*
         - kolla-ansible-ubuntu-source-swift:
             files: ^docker/(base|openstack-base|glance|swift)/
+<<<<<<< HEAD   (10b267 [CI] Stop testing lower-constraints)
     check-arm64:
       jobs:
         - kolla-build-ubuntu-source-aarch64
@@ -35,6 +72,34 @@
       jobs:
         - kolla-publish-ubuntu-source
         - kolla-publish-ubuntu-binary
+=======
+            vars:
+              kolla_python_version: 3.8
+        - kolla-ansible-ubuntu-source-mariadb:
+            files: ^docker/(base|mariadb)/
+            vars:
+              kolla_python_version: 3.8
+        - kolla-ansible-ubuntu-source-masakari:
+            files: ^docker/(base|masakari|openstack-base)/
+            vars:
+              kolla_python_version: 3.8
+        - kolla-ansible-ubuntu-source-linuxbridge:
+            files: ^docker/(base|neutron|openstack-base)/
+            vars:
+              kolla_python_version: 3.8
+        - kolla-ansible-ubuntu-source-ovn:
+            files: ^docker/(base|neutron|openstack-base|openvswitch|ovn)/
+            vars:
+              kolla_python_version: 3.8
+        - kolla-ansible-ubuntu-source-prometheus-efk:
+            files: ^docker/(base|elasticsearch|grafana|kibana|prometheus)/
+            vars:
+              kolla_python_version: 3.8
+        - kolla-ansible-ubuntu-source-kvm:
+            files: ^docker/nova/
+            vars:
+              kolla_python_version: 3.8
+>>>>>>> CHANGE (2a1ea2 [CI] Slim down)
 
 - job:
     name: kolla-build-ubuntu-binary
