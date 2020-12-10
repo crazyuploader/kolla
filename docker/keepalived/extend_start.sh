@@ -1,6 +1,5 @@
 #!/bin/bash
 
 # Workaround for bug #1485079
-if [ -f /run/keepalived.pid ]; then
-    rm /run/keepalived.pid
-fi
+# Workaround for bug #1907543
+rm -rf /run/keepalived.pid /run/checkers.pid /run/vrrp.pid
