@@ -14,9 +14,19 @@
       queue: kolla
       jobs:
         - kolla-build-ubuntu-source
+<<<<<<< HEAD   (e54f95 [CI] Slim down)
         - kolla-ansible-ubuntu-source
         - kolla-ansible-ubuntu-source-upgrade
     periodic:
+=======
+        - kolla-ansible-ubuntu-source:
+            vars:
+              kolla_python_version: 3.8
+        - kolla-ansible-ubuntu-source-upgrade:
+            vars:
+              kolla_python_version: 3.8
+    periodic-weekly:
+>>>>>>> CHANGE (a055d3 Publish weekly)
       jobs:
         - kolla-publish-ubuntu-source
         - kolla-publish-ubuntu-binary
