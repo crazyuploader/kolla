@@ -190,8 +190,12 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
 #   '/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Virtualization',
 #
 
+# NOTE(hrw): this needs to be reverted once this package lands in official
+# repository
+COPY centos-release-openstack-victoria-1-1.el8.noarch.rpm /tmp/
+
 {% set base_centos_yum_repo_packages = [
-    'centos-release-openstack-victoria',
+    '/tmp/centos-release-openstack-victoria-1-1.el8.noarch.rpm',
     'centos-release-opstools',
     'epel-release',
 ] %}
@@ -201,7 +205,7 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
     'dnf-plugins-core'
 ] %}
 {% set base_centos_yum_repos_to_enable = [
-    'PowerTools',
+    'powertools',
 ] %}
 
 {% set base_centos_yum_repos_to_disable = [
