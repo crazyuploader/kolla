@@ -1,8 +1,14 @@
 ---
 - project:
     templates:
-      - openstack-python3-wallaby-jobs
-      - check-requirements
       - publish-openstack-docs-pti
-      - release-notes-jobs-python3
-      - periodic-stable-jobs
+    gate:
+      jobs:
+        - kolla-test-login
+
+- job:
+    name: kolla-test-login
+    parent: kolla-base
+    run: tests/playbooks/login.yml
+    secrets:
+      - kolla_dockerhub_creds
