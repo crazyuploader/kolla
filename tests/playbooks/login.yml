@@ -1,0 +1,20 @@
+---
+- hosts: all
+  tasks:
+    - name: Ensure docker python SDK is installed
+      become: true
+      pip:
+        name: "docker"
+        state: present
+
+    - name: Debug username
+      debug:
+        var: kolla_dockerhub_creds.user
+
+    - name: Login to Dockerhub
+      docker_login:
+        username: "{{ kolla_dockerhub_creds.user }}"
+        password: "{{ kolla_dockerhub_creds.password }}"
+    
+    - name: Fail
+      fail:
