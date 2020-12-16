@@ -389,5 +389,15 @@ RUN touch /usr/local/bin/kolla_extend_start \
     && chmod 2775 /var/log/kolla \
     && rm -f /tmp/kolla_bashrc
 
+{% block base_pip_conf %}
+# NB: this is the constant variable name used in the installation scripts in the
+# parent images (bifrost-* for example) and some Dockerfiles (kolla-toolbox).
+
+ENV UPPER_CONSTRAINTS_FILE=https://releases.openstack.org/constraints/upper/{{ openstack_release }}
+
+# the variables like PIP_INDEX_URL, PIP_EXTRA_INDEX_URL, PIP_TRUSTED_HOST and
+# all other PIP_* should be also defined here.
+{% endblock %}
+
 {% block base_footer %}{% endblock %}
 CMD ["kolla_start"]
