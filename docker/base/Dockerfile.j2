@@ -76,6 +76,7 @@ COPY dnf.conf /etc/dnf/dnf.conf
         'elasticsearch.repo',
         'grafana.repo',
         'influxdb.repo',
+        'proxysql.repo',
         'rabbitmq_rabbitmq-server.repo',
         'rabbitmq_rabbitmq-erlang.repo',
         'td.repo',
@@ -89,11 +90,13 @@ COPY dnf.conf /etc/dnf/dnf.conf
         'https://repos.influxdata.com/influxdb.key',
         'https://github.com/rabbitmq/signing-keys/releases/download/2.0/rabbitmq-release-signing-key.asc',
         'https://packages.treasuredata.com/GPG-KEY-td-agent',
+        'https://repo.proxysql.com/ProxySQL/repo_pub_key',
     ] %}
 {% elif base_arch == 'aarch64' %}
     {% set base_yum_repo_files = [
         'elasticsearch.repo',
         'grafana.repo',
+        'proxysql.repo',
         'rabbitmq_rabbitmq-server.repo',
         'td.repo',
     ] %}
@@ -101,6 +104,7 @@ COPY dnf.conf /etc/dnf/dnf.conf
     {% set base_yum_repo_keys = [
         'https://packages.grafana.com/gpg.key',
         'https://github.com/rabbitmq/signing-keys/releases/download/2.0/rabbitmq-release-signing-key.asc',
+        'https://repo.proxysql.com/ProxySQL/repo_pub_key',
     ] %}
     # FIXME(mgoddard): Not available for CentOS 8 yet.
     #
@@ -321,6 +325,7 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
     {# F1656F24C74CD1D8                         -- MariaDB Signing Key <signing-key@mariadb.org> #}
     {# F77F1EDA57EBB1CC                         -- Launchpad RabbitMQ Erlang PPA key #}
     {# F6609E60DC62814E                         -- PackageCloud RabbitMQ repository key #}
+    {# 1448BF693CA600C799EB935804A562FB79953B49 -- rene cannnao (Proxysql Repository) <rene.cannao@gmail.com> #}
     {% set base_apt_keys = [
       '391A9AA2147192839E9DB0315EDB1B62EC4926EA',
       '46095ACC8548582C1A2699A9D27D666CD88E42B4',
@@ -332,6 +337,7 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
       'F1656F24C74CD1D8',
       'F77F1EDA57EBB1CC',
       'F6609E60DC62814E',
+      '1448BF693CA600C799EB935804A562FB79953B49',
     ] %}
     {% set remote_apt_keys = [
       'https://packages.grafana.com/gpg.key',
@@ -342,6 +348,7 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
       '46095ACC8548582C1A2699A9D27D666CD88E42B4',
       'F77F1EDA57EBB1CC',
       'F6609E60DC62814E',
+      '1448BF693CA600C799EB935804A562FB79953B49',
     ] %}
     {% set remote_apt_keys = [
       'https://download.docker.com/linux/debian/gpg',
