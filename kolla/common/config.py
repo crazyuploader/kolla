@@ -64,6 +64,7 @@ _PROFILE_OPTS = [
                     'mariadb',
                     'memcached',
                     'openvswitch',
+                    'proxysql',
                     'ptp',
                     'qdrouterd',
                     'rabbitmq',
@@ -142,6 +143,7 @@ _PROFILE_OPTS = [
                     'neutron',
                     'nova-',
                     'placement',
+                    'proxysql',
                     'openvswitch',
                     'rabbitmq',
                 ],
@@ -1090,7 +1092,11 @@ USERS = {
     'masakari-user': {
         'uid': 42485,
         'gid': 42485,
-    }
+    },
+    'proxysql-user': {
+        'uid': 42486,
+        'gid': 42486,
+    },
 }
 
 
