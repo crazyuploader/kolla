@@ -1,9 +1,11 @@
+<<<<<<< HEAD   (817af1 Merge "CI: revert to public package mirrors after build" int)
 FROM {{ namespace }}/{{ image_prefix }}storm:{{ tag }}
+=======
+FROM {{ namespace }}/{{ infra_image_prefix }}storm-base:{{ tag }}
+>>>>>>> CHANGE (db7dfe Add a storm-base image)
 {% block labels %}
 LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
 {% endblock %}
-
-USER root
 
 {% block monasca_thresh_header %}{% endblock %}
 
