@@ -3,7 +3,7 @@ FROM {{ namespace }}/{{ infra_image_prefix }}base:{{ tag }}
 LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
 {% endblock %}
 
-{% block storm %}{% endblock %}
+{% block storm_base_header %}{% endblock %}
 
 {% import "macros.j2" as macros with context %}
 
@@ -35,7 +35,7 @@ ENV storm_pkg_sha512sum=0a1120b8df7b22edc75f0a412d625841f72f3fb8e9ff5d413d510908
 {% endblock %}
 
 {% block storm_install %}
-RUN curl -sSL -o /tmp/storm.tgz ${storm_url} \
+RUN curl -o /tmp/storm.tgz ${storm_url} \
     && echo "${storm_pkg_sha512sum} /tmp/storm.tgz" | sha512sum -c \
     && tar --strip 1 -xvf /tmp/storm.tgz -C /opt/storm \
     && rm -f /tmp/storm.tgz
@@ -52,7 +52,4 @@ ENV PYTHON={{ '/usr/bin/python' ~ distro_python_version }}
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
 
-{% block storm_footer %}{% endblock %}
-{% block footer %}{% endblock %}
-
-USER storm
+{% block storm_base_footer %}{% endblock %}
