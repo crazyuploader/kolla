@@ -1,7 +1,10 @@
+<<<<<<< HEAD   (3e020f Fix Freezer & Cyborg API startup on CentOS)
 FROM {{ namespace }}/{{ image_prefix }}storm:{{ tag }}
+=======
+FROM {{ namespace }}/{{ image_prefix }}storm-base:{{ tag }}
+{% block labels %}
+>>>>>>> CHANGE (5cf4af Add a storm-base image)
 LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
-
-USER root
 
 {% block monasca_thresh_header %}{% endblock %}
 
