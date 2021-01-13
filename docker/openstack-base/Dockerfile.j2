@@ -53,6 +53,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python3-mimeparse',
             'python3-mistralclient',
             'python3-mod_wsgi',
+            'python3-msgpack',
             'python3-muranoclient',
             'python3-neutronclient',
             'python3-novaclient',
@@ -124,6 +125,7 @@ ENV DEBIAN_FRONTEND noninteractive
             'python3-manilaclient',
             'python3-memcache',
             'python3-mistralclient',
+            'python3-msgpack',
             'python3-muranoclient',
             'python3-mysqldb',
             'python3-openstackclient',
@@ -241,6 +243,7 @@ ENV DEBIAN_FRONTEND noninteractive
         'kombu',
         'logutils',
         'monotonic',
+        'msgpack',
         'mysqlclient',
         'netaddr',
         'netifaces',
@@ -321,6 +324,8 @@ RUN ln -s openstack-base-source/* /requirements \
     && virtualenv --system-site-packages /var/lib/kolla/venv
 
 ENV PATH /var/lib/kolla/venv/bin:$PATH
+
+RUN pip install --upgrade pip && pip install --upgrade setuptools wheel
 
 RUN {{ macros.install_pip(openstack_base_pip_packages | customizable("pip_packages")) }}
 
