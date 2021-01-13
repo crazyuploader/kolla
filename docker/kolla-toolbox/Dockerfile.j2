@@ -76,7 +76,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 RUN mkdir -p /requirements \
     && curl -o /requirements/upper-constraints.txt https://releases.openstack.org/constraints/upper/{{ openstack_release }} \
     && {{ macros.install_pip(kolla_toolbox_pip_virtualenv_packages | customizable("pip_virtualenv_packages")) }} \
-    && virtualenv --system-site-packages {{ virtualenv_path }}
+    && virtualenv --system-site-packages {{ virtualenv_path }} \
+    && {{ macros.install_pip(['pip', 'wheel', 'setuptools']) }}
 {% endblock %}
 
 ENV PATH {{ virtualenv_path }}/bin:$PATH
