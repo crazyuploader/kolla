@@ -83,6 +83,18 @@
         name: docker-ce
       become: true
 
+    - name: Configure docker infra proxy
+      copy:
+        dest: /etc/systemd/system/docker.service.d/http-proxy.conf
+        content: |
+          [Service]
+          Environment="HTTP_PROXY=http://{{ nodepool_mirror_host }}:8082"
+          Environment="HTTPS_PROXY=http://{{ nodepool_mirror_host }}:8082"
+
+    - name: Reload systemd
+      systemd:
+        daemon_reload: yes
+
     - name: Ensure Docker service is started
       service:
         name: docker
