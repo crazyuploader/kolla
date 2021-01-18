@@ -78,6 +78,7 @@ See the :ref:`support matrix <support-matrix-base-images>` for information on
 supported base image distribution versions and supported images on each
 distribution.
 
+<<<<<<< HEAD   (3e020f Fix Freezer & Cyborg API startup on CentOS)
 The Train ``9.1.0`` release supports both CentOS 7 and 8 base container images.
 The default is to use CentOS 7. CentOS 8 may be used as follows:
 
@@ -98,6 +99,8 @@ following options:
    Fedora images are deprecated since Newton and will be removed
    in the future.
 
+=======
+>>>>>>> CHANGE (0b73f6 docs: drop Fedora info, mark Ubuntu one as Debian / Ubuntu)
 It is possible to build only a subset of images by specifying them on the
 command line:
 
@@ -518,8 +521,8 @@ same directory as the base Dockerfile (``kolla/docker/base``):
 
    rpm_setup_config = epel.repo,delorean.repo,delorean-deps.repo
 
-Ubuntu
-------
+Debian / Ubuntu
+---------------
 For Debian based images, additional apt sources may be added to the build as
 follows:
 
