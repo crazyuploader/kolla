@@ -164,6 +164,7 @@ UNBUILDABLE_IMAGES = {
         "cloudkitty-base",
         "ironic-neutron-agent",
         "nova-serialproxy",
+        "octavia-driver-agent",  # no binary package
         "senlin-conductor",  # no binary package
         "senlin-health-manager",  # no binary package
         "tacker-base",
