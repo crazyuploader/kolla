@@ -615,7 +615,15 @@ SOURCES = {
     'octavia-api-plugin-ovn-octavia-provider': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/ovn-octavia-provider/'
+<<<<<<< HEAD   (f72a4b Make kolla_set_configs open files in binary mode)
                      'ovn-octavia-provider-stable-victoria.tar.gz')},
+=======
+                     'ovn-octavia-provider-${openstack_branch}.tar.gz')},
+    'octavia-driver-agent-plugin-ovn-octavia-provider': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/ovn-octavia-provider/'
+                     'ovn-octavia-provider-${openstack_branch}.tar.gz')},
+>>>>>>> CHANGE (785fe5 Add octavia-driver-agent)
     'panko-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/panko/'
