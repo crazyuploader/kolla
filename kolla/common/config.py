@@ -24,13 +24,13 @@ BASE_ARCH = ['x86_64', 'ppc64le', 'aarch64']
 DEFAULT_BASE_TAGS = {
     'centos': '8',
     'rhel': '8',
-    'debian': '10',
+    'debian': 'bullseye',
     'ubuntu': '20.04',
 }
 DISTRO_RELEASE = {
     'centos': '8',
     'rhel': '8',
-    'debian': '10',
+    'debian': 'testing',
     'ubuntu': '20.04',
 }
 OPENSTACK_RELEASE = 'master'
