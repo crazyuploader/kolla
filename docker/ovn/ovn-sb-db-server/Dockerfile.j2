@@ -12,7 +12,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'openvswitch-ovn-central',
     ] %}
 
-{% elif base_package_type == 'deb' %}
+{# NOTE(hrw): on Debian ovn-central is provided by openvswitch-common in ovn-base #}
+{% elif base_distro == 'ubuntu' %}
     {% set ovn_sb_db_server_packages = [
         'ovn-central',
     ] %}
