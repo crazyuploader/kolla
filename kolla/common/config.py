@@ -30,7 +30,7 @@ DEFAULT_BASE_TAGS = {
 DISTRO_RELEASE = {
     'centos': '8',
     'rhel': '8',
-    'debian': '10',
+    'debian': 'testing',
     'ubuntu': '20.04',
 }
 OPENSTACK_RELEASE = 'master'

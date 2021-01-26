@@ -19,8 +19,8 @@ RUN echo registry={{ nodepool_npmjs_proxy }} > /etc/npmrc \
 {% endraw %}
 
 # NOTE(hrw): Debian 'buster' and Ubuntu 18.04 refuse to use unsigned repos
-RUN echo 'APT::Get::AllowUnauthenticated "true";' > /etc/apt/apt.conf.d/99allow-unauthenticated \
- && echo 'Acquire::AllowInsecureRepositories "true";' > /etc/apt/apt.conf.d/99allow-insecure-repos
+# RUN echo 'APT::Get::AllowUnauthenticated "true";' > /etc/apt/apt.conf.d/99allow-unauthenticated \
+#  && echo 'Acquire::AllowInsecureRepositories "true";' > /etc/apt/apt.conf.d/99allow-insecure-repos
 
 {% raw %}
 {% endif %}
@@ -68,9 +68,9 @@ RUN sed -i \
 {% if base_distro == "debian" %}
 {% endraw %}
 
-RUN sed -i -e "s|http://deb.debian.org|http://{{ nodepool_mirror_host }}|" \
-        -e "s|http://security.debian.org|http://{{ nodepool_mirror_host }}|" \
-        /etc/apt/sources.list
+# RUN sed -i -e "s|http://deb.debian.org|http://{{ nodepool_mirror_host }}|" \
+#         -e "s|http://security.debian.org|http://{{ nodepool_mirror_host }}|" \
+#         /etc/apt/sources.list
 
 {% raw %}
 {% elif base_distro == "ubuntu" %}
@@ -122,9 +122,9 @@ RUN rm -f /etc/apt/apt.conf.d/99allow-unauthenticated /etc/apt/apt.conf.d/99allo
 {% raw %}
 {% if base_distro == "debian" %}
 {% endraw %}
-RUN sed -i -e "s|http://{{ nodepool_mirror_host }}|http://deb.debian.org|" \
-        -e "s|http://{{ nodepool_mirror_host }}|http://security.debian.org|" \
-        /etc/apt/sources.list
+# RUN sed -i -e "s|http://{{ nodepool_mirror_host }}|http://deb.debian.org|" \
+#         -e "s|http://{{ nodepool_mirror_host }}|http://security.debian.org|" \
+#         /etc/apt/sources.list
 {% raw %}
 {% elif base_distro == "ubuntu" %}
 {% endraw %}
