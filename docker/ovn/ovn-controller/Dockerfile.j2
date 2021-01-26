@@ -12,7 +12,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'openvswitch-ovn-host'
     ] %}
 
-{% elif base_package_type == 'deb' %}
+{# NOTE(hrw): ovn-host is provided by openvswitch-common in ovn-base #}
+{% elif base_distro == 'ubuntu' %}
     {% set ovn_controller_packages = [
         'ovn-host'
     ] %}
