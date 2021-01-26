@@ -5,21 +5,21 @@
         - kolla-build-centos-binary
         - kolla-build-centos-source
         - kolla-ansible-centos-source
-        - kolla-ansible-centos-binary
-        - kolla-ansible-centos-source-upgrade
-        - tripleo-build-containers-centos-7:
-            # FIXME(yoctozepto): set to voting when TripleO CI is fixed
-            voting: false
-            files:
-              - ^docker/.*$
-              - ^kolla/.*$
-              - ^requirements.txt$
-              - ^setup.cfg$
-              - ^setup.py$
-        - kolla-ansible-bifrost-centos-source:
-            files: ^docker\/bifrost\/.*
-        - kolla-ansible-centos-source-ceph:
-            files: ^docker\/(ceph|cinder)\/.*
+        # - kolla-ansible-centos-binary
+        # - kolla-ansible-centos-source-upgrade
+        # - tripleo-build-containers-centos-7:
+        # -   # FIXME(yoctozepto): set to voting when TripleO CI is fixed
+        # -   voting: false
+        # -   files:
+        # -     - ^docker/.*$
+        # -     - ^kolla/.*$
+        # -     - ^requirements.txt$
+        # -     - ^setup.cfg$
+        # -     - ^setup.py$
+        # - kolla-ansible-bifrost-centos-source:
+        # -   files: ^docker\/bifrost\/.*
+        # - kolla-ansible-centos-source-ceph:
+        # -   files: ^docker\/(ceph|cinder)\/.*
     gate:
       queue: kolla
       jobs:
