@@ -56,7 +56,7 @@
 - job:
     name: kolla-build-centos8-binary
     parent: kolla-base
-    nodeset: kolla-centos8
+    nodeset: kolla-centos8-stream
     voting: false
     vars:
       base_distro: centos
@@ -74,7 +74,7 @@
 - job:
     name: kolla-build-centos8-source
     parent: kolla-base
-    nodeset: kolla-centos8
+    nodeset: kolla-centos8-stream
     vars:
       base_distro: centos
       install_type: source
@@ -82,7 +82,7 @@
 - job:
     name: kolla-build-centos8-source-aarch64
     parent: kolla-build-centos8-source
-    nodeset: kolla-centos8-aarch64
+    nodeset: kolla-centos8-stream-aarch64
     voting: false
 
 - job:
@@ -97,7 +97,7 @@
 - job:
     name: kolla-build-no-infra-wheels-centos8-source
     parent: kolla-build-no-infra-wheels-base
-    nodeset: kolla-centos8
+    nodeset: kolla-centos8-stream
     vars:
       base_distro: centos
       install_type: source
