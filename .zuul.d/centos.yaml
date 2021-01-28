@@ -2,14 +2,16 @@
 - project:
     check:
       jobs:
-        - kolla-build-centos8-binary
-        - kolla-build-centos8-source
-        - kolla-ansible-centos8-source
-        - kolla-ansible-centos8-binary
-        - kolla-ansible-centos8-source-upgrade
+        #- kolla-build-centos8-binary
+        #- kolla-build-centos8-source
+        - kolla-build-centos8s-binary
+        - kolla-build-centos8s-stream
+        #- kolla-ansible-centos8-source
+        #- kolla-ansible-centos8-binary
+        #- kolla-ansible-centos8-source-upgrade
     check-arm64:
       jobs:
-        - kolla-build-centos8-source-aarch64
+        #- kolla-build-centos8-source-aarch64
     gate:
       queue: kolla
       jobs:
@@ -65,6 +67,16 @@
     vars:
       base_distro: centos
       install_type: binary
+      
+- job:
+    name: kolla-build-centos8s-binary
+    parent: kolla-base
+    nodeset: kolla-centos8-stream
+    voting: false
+    vars:
+      base_distro: centos
+      base_tag: stream8
+      install_type: binary
 
 - job:
     name: kolla-publish-centos8-binary-dockerhub
@@ -95,11 +107,26 @@
     vars:
       base_distro: centos
       install_type: source
+      
+- job:
+    name: kolla-build-centos8s-source
+    parent: kolla-base
+    nodeset: kolla-centos8-stream
+    vars:
+      base_distro: centos
+      base_tag: stream8
+      install_type: source
 
 - job:
     name: kolla-build-centos8-source-aarch64
     parent: kolla-build-centos8-source
     nodeset: kolla-centos8-aarch64
+    voting: false
+
+- job:
+    name: kolla-build-centos8s-source-aarch64
+    parent: kolla-build-centos8s-source
+    nodeset: kolla-centos8-stream-aarch64
     voting: false
 
 - job:
