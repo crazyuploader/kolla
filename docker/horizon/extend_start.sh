@@ -305,10 +305,15 @@ config_vitrage_dashboard
 config_watcher_dashboard
 config_zun_dashboard
 
-if settings_changed; then
-    ${MANAGE_PY} collectstatic --noinput --clear
-    ${MANAGE_PY} compress --force
-    settings_bundle | md5sum > $HASH_PATH
+if [[ ${KOLLA_BASE_DISTRO} == "centos" ]] && [[ ${KOLLA_INSTALL_TYPE} == "binary" ]]; then
+    # NOTE(hrw): RDO package runs those on start so we do not need to
+    echo ''
+else
+    if settings_changed; then
+        ${MANAGE_PY} collectstatic --noinput --clear
+        ${MANAGE_PY} compress --force
+        settings_bundle | md5sum > $HASH_PATH
+    fi
 fi
 
 # NOTE(sbezverk) since Horizon is now storing logs in its own location, /var/log/horizon
