@@ -3,12 +3,15 @@
   vars_files:
     - ../vars/zuul.yml
   vars:
-    tag_suffix: "{{ '-aarch64' if ansible_architecture == 'aarch64' else '' }}"
+    arch_suffix: "{{ '-aarch64' if ansible_architecture == 'aarch64' else '' }}"
+    tag_suffix: "{{ '-centos8' if ansible_distribution | lower == 'centos' and base_tag == 'stream8' else '' }}"
     kolla_build_config:
       DEFAULT:
         debug: true
         logs_dir: "{{ kolla_build_logs_dir }}"
         base: "{{ base_distro }}"
+        base_image: "{{ 'quay.io/centos/centos' if base_tag == 'stream8' else omit }}"
+        base_tag: "{{ base_tag }}"
         install_type: "{{ install_type }}"
         template_override: /etc/kolla/template_overrides.j2
         # NOTE(yoctozepto): to avoid issues with IPv6 not enabled in the docker daemon
@@ -27,7 +30,7 @@
         kolla_publisher_config:
           DEFAULT:
             namespace: "{{ kolla_namespace }}"
-            tag: "{{ (zuul.tag if zuul.pipeline == 'release' else zuul.branch | basename) ~ tag_suffix }}"
+            tag: "{{ (zuul.tag if zuul.pipeline == 'release' else zuul.branch | basename) ~ arch_suffix ~ tag_suffix }}"
       set_fact:
         kolla_build_config: "{{ kolla_build_config | combine(kolla_publisher_config, recursive=True) }}"
       when:
