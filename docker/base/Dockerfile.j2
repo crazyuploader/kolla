@@ -143,8 +143,15 @@ RUN if [[ -e /etc/yum.repos.d/rabbitmq_rabbitmq-server.repo ]]; then \
     'glibc-all-langpacks'
 ] %}
 
-RUN {{ macros.install_packages(base_centos_language_packages | customizable("centos_language_packages"), chain=True, clean=False) }} \
-    && {{ macros.rpm_security_update(clean_package_cache) }}
+{{ macros.install_packages(base_centos_language_packages | customizable("centos_language_packages")) }}
+
+{% endblock %}
+
+{% block base_centos_move_to_stream %}
+
+RUN {{ macros.install_packages(['centos-release-stream'], chain=True, clean=False) }} \
+    && dnf swap centos-{linux,stream}-repos -y \
+    && dnf clean all
 
 {% endblock %}
 
