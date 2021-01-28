@@ -148,6 +148,15 @@ RUN {{ macros.install_packages(base_centos_language_packages | customizable("cen
 
 {% endblock %}
 
+{% block base_centos_move_to_stream %}
+
+RUN dnf install centos-release-stream -y \
+    && dnf swap centos-{linux,stream}-repos -y \
+    && dnf distro-sync -y \
+    && dnf clean all -y
+
+{% endblock %}
+
 {{ macros.install_packages(base_yum_url_packages | customizable("yum_url_packages")) }}
 
 {% for key in base_yum_repo_keys | customizable('yum_repo_keys') %}
