@@ -133,6 +133,30 @@ RUN if [[ -e /etc/yum.repos.d/rabbitmq_rabbitmq-server.repo ]]; then \
     fi
 {% endif %}
 
+{% block base_centos_move_to_stream %}
+
+{% set base_centos_stream_packages = [
+    'http://mirror.centos.org/centos/8-stream/BaseOS/' + base_arch + '/os/Packages/centos-gpg-keys-8-2.el8.noarch.rpm',
+    'http://mirror.centos.org/centos/8-stream/BaseOS/' + base_arch + '/os/Packages/centos-stream-repos-8-2.el8.noarch.rpm',
+] %}
+
+{# 
+
+NOTE(hrw): ubi8 is RHEL8 image but [1] says that it is now base for CentOS 8
+Stream images too. So we need to add CentOS 8 Stream GPG keys, repos, replace
+'release' package and drop subscription manager.
+
+1. https://wiki.centos.org/FAQ/CentOSStream#What_artifacts_are_built.3F
+
+ #}
+RUN {{ macros.install_packages(base_centos_stream_packages, chain=True, clean=False) }} \
+    && rm -f /etc/dnf/protected.d/redhat-release.conf \
+    && dnf swap -y redhat-release centos-release-stream \
+    && dnf remove -y subscription-manager dnf-plugin-subscription-manager \
+    && dnf clean all -y
+
+{% endblock %}
+
 {% block base_centos_repo_overrides_post_copy %}{% endblock %}
 
 # Install what is needed for en_US.UTF-8
@@ -143,8 +167,7 @@ RUN if [[ -e /etc/yum.repos.d/rabbitmq_rabbitmq-server.repo ]]; then \
     'glibc-all-langpacks'
 ] %}
 
-RUN {{ macros.install_packages(base_centos_language_packages | customizable("centos_language_packages"), chain=True, clean=False) }} \
-    && {{ macros.rpm_security_update(clean_package_cache) }}
+{{ macros.install_packages(base_centos_language_packages | customizable("centos_language_packages")) }}
 
 {% endblock %}
 
