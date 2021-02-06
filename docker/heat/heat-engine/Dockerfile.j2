@@ -11,8 +11,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% if base_package_type == 'rpm' %}
         {% set heat_engine_packages = [
             'openstack-heat-engine',
-            'python3-barbicanclient',
-            'python3-zaqarclient'
+            'python3-barbicanclient'
         ] %}
     {% elif base_package_type == 'deb' %}
         {# TODO(mnasiadka): Remove extra clients once bug 1893935 is solved in UCA #}
