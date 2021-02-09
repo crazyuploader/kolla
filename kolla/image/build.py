@@ -102,6 +102,106 @@ SKIPPED_IMAGES = {
         "helm-repository",
         "mongodb",
         "ovsdpdk",
+<<<<<<< HEAD   (cde47e CI: Use Docker proxy for pulls + Ruby fixes + get_pip)
+=======
+    },
+
+    # NOTE(mgoddard): Mark images with missing dependencies as unbuildable for
+    # CentOS 8.
+    'centos8': {
+        "almanach-base",         # Dropped in master
+        "ceph-base",             # Missing Ceph repo
+        "dind",                  # Dropped in master
+        "dragonflow-base",       # Dropped in master
+        "elasticsearch",         # Missing elasticsearch repo
+        "hacluster-pcs",         # Missing crmsh package
+        "helm-repository",       # Dropped in master
+        "kibana",                # Missing elasticsearch repo
+        "kube-base",             # Dropped in master
+        "kubernetes-entrypoint",  # Dropped in master
+        "kubetoolbox",           # Dropped in master
+        "mongodb",               # Missing mongodb and mongodb-server packages
+        "nova-spicehtml5proxy",  # Missing spicehtml5 package
+        "opendaylight",          # Missing opendaylight repo
+        "ovsdpdk",               # Not supported on CentOS
+        "rabbitmq-3.7.24",       # Required only for CentOS 7 to 8 migration
+        "sensu-base",            # Missing sensu package
+        "tgtd",                  # Not supported on CentOS 8
+    },
+
+    'centos8+source': {
+        "cyborg-agent",          # opae-sdk does not support CentOS 8
+    },
+
+    'debian': {
+        "bifrost-base",  # tries to install 'mysql-server' which is not in
+                         # Debian 'buster'
+        "cyborg-base",
+        "elasticsearch6",   # Only required for CentOS 8 migration.
+        "logstash6",        # Only required for CentOS 8 migration.
+        "kibana6",          # Only required for CentOS 8 migration.
+        "monasca-grafana",  # FIXME(hrw): some ssl issues to fix
+        "mongodb",
+        "opendaylight",  # no binary package
+        "ovsdpdk",
+        "qdrouterd",
+        "rabbitmq-3.7.24",  # Required only for CentOS 7 to 8 migration
+        "sensu-base",
+        "telegraf",      # no binary package
+    },
+    'ubuntu': {
+        "cyborg-base",
+        "elasticsearch6",   # Only required for CentOS 8 migration.
+        "logstash6",        # Only required for CentOS 8 migration.
+        "kibana6",          # Only required for CentOS 8 migration.
+        "qdrouterd",  # There is no qdrouterd package for ubuntu bionic
+        "rabbitmq-3.7.24",  # Required only for CentOS 7 to 8 migration
+        "sensu-base",       # upstream dropped Ubuntu repositories
+    },
+
+    'debian+aarch64': {
+        "skydive-base",  # no binary package
+    },
+    'ubuntu+aarch64': {
+        "skydive-base",  # no binary package
+    },
+
+    'debian+ppc64le': {
+        "skydive-base",  # no binary package
+    },
+    'ubuntu+ppc64le': {
+        "skydive-base",  # no binary package
+    },
+
+    'centos+aarch64': {
+        "elasticsearch",  # no binary package
+        "fluentd",        # no binary package
+        "gnocchi-base",   # no python3-boto3 package in HA
+        "hacluster-pcs",  # no binary package
+        "influxdb",       # no binary package
+        "kibana",         # no binary package
+        "kolla-toolbox",  # no erlang package
+        "rabbitmq",       # no erlang package
+        "mongodb",        # no binary package
+    },
+
+    'centos+ppc64le': {
+        "hacluster-pcs",  # no binary package
+        "influxdb",       # no binary package
+        "kibana",         # no binary package
+        "mongodb",        # no binary package
+    },
+
+    'debian+binary': {
+        "cloudkitty-base",
+        "ec2-api",
+        "heat-all",
+        "ironic-neutron-agent",
+        "neutron-server-opendaylight",
+        "nova-serialproxy",
+        "novajoin-base",
+        "tacker-base",
+>>>>>>> CHANGE (dc018f sensu: drop Ubuntu support)
         "tripleoclient",
         # TODO(jeffrey4l): remove tripleo-ui when following bug is fixed
         # https://bugs.launchpad.net/tripleo/+bug/1744215
