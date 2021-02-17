@@ -24,3 +24,17 @@
         name: "{{ item.RepoTags.0 }}"
         push: yes
       loop: "{{ docker_host_info.images }}"
+
+    # NOTE(mgoddard): Publish images daily with a 'master' tag, and weekly with
+    # a 'master-weekly' tag. This provides a more stable set of images for use
+    # in CI, and allows us to more easily work around Dockerhub pull limits.
+    - name: Push built container images with a weekly tag (master branch, on Sundays)
+      docker_image:
+        name: "{{ item.RepoTags.0 }}"
+        repository: "{{ item.RepoTags.0 }}-weekly"
+        push: yes
+      loop: "{{ docker_host_info.images }}"
+      when:
+        - zuul.branch == 'master'
+        # FIXME(mgoddard): uncomment when this code has been verified.
+        # - ansible_date_time.weekday == 'Sunday'
