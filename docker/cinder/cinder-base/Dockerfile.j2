@@ -15,8 +15,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% if base_package_type == 'rpm' %}
         {% set cinder_base_packages = [
                 'ceph-common',
-                'lvm2',
                 'cryptsetup',
+                'lsscsi',
+                'lvm2',
                 'openstack-cinder',
                 'python3-automaton',
                 'python3-oslo-vmware'
@@ -25,8 +26,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set cinder_base_packages = [
                 'ceph-common',
                 'cinder-common',
-                'lvm2',
                 'cryptsetup',
+                'lsscsi',
+                'lvm2',
                 'python3-cephfs',
                 'python3-oslo.vmware',
                 'python3-rados',
@@ -40,14 +42,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set cinder_base_packages = [
                 'ceph-common',
                 'cryptsetup',
+                'lsscsi',
                 'lvm2',
                 'qemu-img'
         ] %}
     {% elif base_package_type == 'deb' %}
         {% set cinder_base_packages = [
                 'ceph-common',
-                'lvm2',
                 'cryptsetup',
+                'lsscsi',
+                'lvm2',
                 'python3-cephfs',
                 'python3-rados',
                 'python3-rbd',
