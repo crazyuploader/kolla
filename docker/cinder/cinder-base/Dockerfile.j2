@@ -19,7 +19,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
                 'cryptsetup',
                 'openstack-cinder',
                 'python3-automaton',
-                'python3-oslo-vmware'
+                'python3-oslo-vmware',
+                'lsscsi'
         ] %}
     {% elif base_package_type == 'deb' %}
         {% set cinder_base_packages = [
@@ -30,7 +31,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
                 'python3-cephfs',
                 'python3-oslo.vmware',
                 'python3-rados',
-                'python3-rbd'
+                'python3-rbd',
+                'lsscsi'
         ] %}
     {% endif %}
 {{ macros.install_packages(cinder_base_packages | customizable("packages")) }}
@@ -41,7 +43,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
                 'ceph-common',
                 'cryptsetup',
                 'lvm2',
-                'qemu-img'
+                'qemu-img',
+                'lsscsi'
         ] %}
     {% elif base_package_type == 'deb' %}
         {% set cinder_base_packages = [
@@ -51,7 +54,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
                 'python3-cephfs',
                 'python3-rados',
                 'python3-rbd',
-                'qemu-utils'
+                'qemu-utils',
+                'lsscsi'
         ] %}
     {% endif %}
 {{ macros.install_packages(cinder_base_packages | customizable("packages")) }}
