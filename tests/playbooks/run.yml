@@ -15,7 +15,12 @@
         # and since we don't need isolated networks here, use host networking
         network_mode: host
         work_dir: "{{ kolla_work_dir }}"
+        tag: master
   tasks:
+
+    - import_role:
+        name: use-buildset-registry
+
     - name: Ensure /etc/kolla exists
       file:
         path: /etc/kolla
@@ -43,4 +48,19 @@
         dest: /etc/kolla/template_overrides.j2
 
     - name: Run kolla-build
-      command: "{{ virtualenv_path }}/bin/kolla-build"
+      command: "{{ virtualenv_path }}/bin/kolla-build ^cron ^fluentd ^glance ^haproxy ^keepalived ^keystone ^kolla-toolbox ^mariadb ^memcached ^neutron ^nova- ^openvswitch ^rabbitmq ^horizon ^chrony ^heat ^placement"
+
+    # Push each image.
+    - name: Push image to buildset registry
+      when: buildset_registry is defined
+      include_tasks: push.yml
+      loop: "{{ docker_images }}"
+      loop_control:
+        loop_var: zj_image
+
+# Not required: push-to-intermediate-registry does it.
+#    - name: Return images to zuul
+#      include_tasks: _return-image.yml
+#      loop: "{{ docker_images }}"
+#      loop_control:
+#        loop_var: zj_image
