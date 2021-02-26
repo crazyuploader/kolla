@@ -3,7 +3,7 @@
   vars_files:
     - ../vars/zuul.yml
   vars:
-    tag_suffix: "{{ '-aarch64' if ansible_architecture == 'aarch64' else '' }}"
+    aio_profile: "{% for image in docker_images %}^{{ image.repository | regex_replace('^kolla/', '') }}${% if not loop.last %},{% endif %}{% endfor %}"
     kolla_build_config:
       DEFAULT:
         debug: true
@@ -15,7 +15,16 @@
         # and since we don't need isolated networks here, use host networking
         network_mode: host
         work_dir: "{{ kolla_work_dir }}"
+        tag: "{{ docker_image_tag }}"
+        profile: aio
+      profiles:
+        aio: "{{ aio_profile }}"
   tasks:
+
+    # This role configures Docker to use the buildset registry.
+    - import_role:
+        name: use-buildset-registry
+
     - name: Ensure /etc/kolla exists
       file:
         path: /etc/kolla
@@ -28,7 +37,6 @@
         kolla_publisher_config:
           DEFAULT:
             namespace: kolla
-            tag: "{{ (zuul.tag if zuul.pipeline == 'release' else zuul.branch | basename) ~ tag_suffix }}"
       set_fact:
         kolla_build_config: "{{ kolla_build_config | combine(kolla_publisher_config, recursive=True) }}"
       when:
@@ -44,3 +52,11 @@
 
     - name: Run kolla-build
       command: "{{ virtualenv_path }}/bin/kolla-build"
+
+    # Push each image in docker_images to the buildset registry.
+    - name: Push image to buildset registry
+      when: buildset_registry is defined
+      include_tasks: push.yml
+      loop: "{{ docker_images }}"
+      loop_control:
+        loop_var: zj_image
