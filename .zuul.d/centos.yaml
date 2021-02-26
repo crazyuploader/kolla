@@ -2,14 +2,11 @@
 - project:
     check:
       jobs:
-        - kolla-build-centos8-binary
+        - opendev-buildset-registry
         - kolla-build-centos8-source
         - kolla-ansible-centos8-source
-        - kolla-ansible-centos8-binary
-        - kolla-ansible-centos8-source-upgrade
-    check-arm64:
-      jobs:
-        - kolla-build-centos8-source-aarch64
+        # - kolla-build-ubuntu-source
+        # - test-opendev-docker
     gate:
       queue: kolla
       jobs:
@@ -55,6 +52,18 @@
             files: ^docker/nova/
 
 - job:
+    name: test-opendev-docker
+    parent: opendev-build-docker-image
+    dependencies:
+      - name: opendev-buildset-registry
+    nodeset: kolla-ubuntu-focal
+    vars:
+      zuul_work_dir: src/opendev.org/openstack/kolla
+      docker_images:
+        - context: "test-opendev-docker"
+          repository: kolla/test-opendev-docker
+
+- job:
     name: kolla-build-centos8-binary
     parent: kolla-base
     nodeset: kolla-centos8
@@ -79,6 +88,146 @@
     vars:
       base_distro: centos
       install_type: source
+      docker_images:
+        - context: "."
+          repository: kolla/centos-source-base
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-neutron-dhcp-agent
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-neutron-openvswitch-agent
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-neutron-metadata-agent
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-nova-novncproxy
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-nova-ssh
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-nova-conductor
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-nova-scheduler
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-nova-api
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-keystone-ssh
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-keystone
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-keystone-fernet
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-placement-api
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-heat-api
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-heat-api-cfn
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-heat-engine
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-horizon
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-kolla-toolbox
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-openvswitch-db-server
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-openvswitch-vswitchd
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-mariadb-server
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-mariadb-clustercheck
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-nova-libvirt
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-cron
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-memcached
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-haproxy
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-fluentd
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-chrony
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-rabbitmq
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-keepalived
+          tags:
+            - master
+        - context: "."
+          repository: kolla/centos-source-neutron-server
+          tags:
+            - master
+      docker_mirror_base_url: "{{ _docker_mirror_base_url | default('') }}"
+
+# opendev-build-docker-image seems to support only ubuntu.
+- job:
+    name: kolla-build-ubuntu-source
+    parent: kolla-base
+    nodeset: kolla-ubuntu-focal
+    vars:
+      base_distro: ubuntu
+      install_type: source
+      docker_images:
+        - context: "."
+          repository: kolla/ubuntu-source-base
+          tags:
+            - master
 
 - job:
     name: kolla-build-centos8-source-aarch64
