@@ -15,7 +15,11 @@
         # and since we don't need isolated networks here, use host networking
         network_mode: host
         work_dir: "{{ kolla_work_dir }}"
+  roles:
+    - use-buildset-registry
+    - build-docker-image
   tasks:
+
     - name: Ensure /etc/kolla exists
       file:
         path: /etc/kolla
@@ -43,4 +47,10 @@
         dest: /etc/kolla/template_overrides.j2
 
     - name: Run kolla-build
-      command: "{{ virtualenv_path }}/bin/kolla-build"
+      command: "{{ virtualenv_path }}/bin/kolla-build ^base"
+
+    - name: Return images to zuul
+      include_tasks: _return-image.yml
+      loop: "{{ docker_images }}"
+      loop_control:
+        loop_var: zj_image

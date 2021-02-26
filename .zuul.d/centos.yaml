@@ -2,14 +2,8 @@
 - project:
     check:
       jobs:
-        - kolla-build-centos8-binary
+        - opendev-buildset-registry
         - kolla-build-centos8-source
-        - kolla-ansible-centos8-source
-        - kolla-ansible-centos8-binary
-        - kolla-ansible-centos8-source-upgrade
-    check-arm64:
-      jobs:
-        - kolla-build-centos8-source-aarch64
     gate:
       queue: kolla
       jobs:
@@ -79,6 +73,9 @@
     vars:
       base_distro: centos
       install_type: source
+      docker_images:
+        - context: "."
+          repository: kolla/centos-source-base
 
 - job:
     name: kolla-build-centos8-source-aarch64
