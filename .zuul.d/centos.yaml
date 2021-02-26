@@ -2,14 +2,10 @@
 - project:
     check:
       jobs:
-        - kolla-build-centos8-binary
+        - opendev-buildset-registry
+        - kolla-build-ubuntu-source
         - kolla-build-centos8-source
-        - kolla-ansible-centos8-source
-        - kolla-ansible-centos8-binary
-        - kolla-ansible-centos8-source-upgrade
-    check-arm64:
-      jobs:
-        - kolla-build-centos8-source-aarch64
+        - test-opendev-docker
     gate:
       queue: kolla
       jobs:
@@ -55,6 +51,19 @@
             files: ^docker/nova/
 
 - job:
+    name: test-opendev-docker
+    parent: opendev-build-docker-image
+    dependencies:
+      - name: opendev-buildset-registry
+    nodeset: kolla-ubuntu-focal
+    vars:
+      zuul_work_dir: src/opendev.org/openstack/kolla
+      docker_images:
+        - context: "."
+          path: test-opendev-docker
+          repository: kolla/test-opendev-docker
+
+- job:
     name: kolla-build-centos8-binary
     parent: kolla-base
     nodeset: kolla-centos8
@@ -79,6 +88,26 @@
     vars:
       base_distro: centos
       install_type: source
+      docker_images:
+        - context: "."
+          repository: kolla/centos-source-base
+          tags:
+            - master
+      docker_mirror_base_url: "{{ _docker_mirror_base_url | default('') }}"
+
+# opendev-build-docker-image seems to support only ubuntu.
+- job:
+    name: kolla-build-ubuntu-source
+    parent: kolla-base
+    nodeset: kolla-ubuntu-focal
+    vars:
+      base_distro: ubuntu
+      install_type: source
+      docker_images:
+        - context: "."
+          repository: kolla/ubuntu-source-base
+          tags:
+            - master
 
 - job:
     name: kolla-build-centos8-source-aarch64
