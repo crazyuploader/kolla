@@ -2,14 +2,14 @@
 - project:
     check:
       jobs:
-        - kolla-build-centos8-binary
+        # Run a buildset registry to be used by other jobs in the pipeline.
+        - opendev-buildset-registry
+        # This one will build images and push them to the buildset and
+        # intermediate registries.
         - kolla-build-centos8-source
+        # This one pull pull images from the intermediate registry via the
+        # buildset registry, and use them in testing.
         - kolla-ansible-centos8-source
-        - kolla-ansible-centos8-binary
-        - kolla-ansible-centos8-source-upgrade
-    check-arm64:
-      jobs:
-        - kolla-build-centos8-source-aarch64
     gate:
       queue: kolla
       jobs:
@@ -79,6 +79,116 @@
     vars:
       base_distro: centos
       install_type: source
+      # This variable is used by the Zuul roles to define the images that are
+      # pushed and pulled to/from the buildset and intermediate registries.
+      # They end up as artifacts on the job.
+      docker_images:
+        - repository: kolla/centos-source-base
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-chrony
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-cron
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-fluentd
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-glance-api
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-haproxy
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-heat-api
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-heat-api-cfn
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-heat-engine
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-horizon
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-keepalived
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-keystone
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-keystone-fernet
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-keystone-ssh
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-kolla-toolbox
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-mariadb-clustercheck
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-mariadb-server
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-memcached
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-neutron-dhcp-agent
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-neutron-l3-agent
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-neutron-metadata-agent
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-neutron-openvswitch-agent
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-neutron-server
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-nova-api
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-nova-compute
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-nova-conductor
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-nova-libvirt
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-nova-novncproxy
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-nova-scheduler
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-nova-ssh
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-openstack-base
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-openvswitch-db-server
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-openvswitch-vswitchd
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-placement-api
+          tags:
+            - "{{ docker_image_tag }}"
+        - repository: kolla/centos-source-rabbitmq
+          tags:
+            - "{{ docker_image_tag }}"
+      docker_mirror_base_url: "{{ _docker_mirror_base_url | default('') }}"
 
 - job:
     name: kolla-build-centos8-source-aarch64

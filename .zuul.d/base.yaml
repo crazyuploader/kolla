@@ -63,13 +63,21 @@
 
 - job:
     name: kolla-base
-    parent: base
+    # https://opendev.org/opendev/base-jobs/src/commit/9cb192eba62b2bfc7e0cf1d06d07a669182bbaee/zuul.d/jobs.yaml#L180
+    # This parent causes the job to pull images from the intermediate registry
+    # to the buildset registry in the pre phase.  It will also start a buildset
+    # registry if one is not detected.
+    parent: opendev-build-docker-image
+    dependencies:
+      # This causes the job to start after the opendev-buildset-registry has
+      # run and hits zuul pause.
+      - name: opendev-buildset-registry
     timeout: 10800
     post-timeout: 10800
     pre-run: tests/playbooks/pre.yml
     run: tests/playbooks/run.yml
     post-run: tests/playbooks/post.yml
-    attempts: 5
+    attempts: 1
     irrelevant-files:
       - ^.*\.rst$
       - ^doc/.*
@@ -85,6 +93,8 @@
     vars:
       publisher: false
       ansible_python_interpreter: python3
+      docker_image_tag_suffix: "{{ '-aarch64' if ansible_architecture == 'aarch64' else '' }}"
+      docker_image_tag: "{{ (zuul.tag if publisher and zuul.pipeline == 'release' else zuul.branch | basename) ~ docker_image_tag_suffix }}"
     extra-vars:
       kolla_logs_dir: "{{ zuul_output_dir }}/logs/kolla"
       kolla_build_logs_dir: "{{ kolla_logs_dir }}/build"
