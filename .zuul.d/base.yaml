@@ -63,7 +63,9 @@
 
 - job:
     name: kolla-base
-    parent: base
+    parent: opendev-build-docker-image
+    #dependencies:
+    #  - name: opendev-buildset-registry
     timeout: 10800
     post-timeout: 10800
     pre-run: tests/playbooks/pre.yml

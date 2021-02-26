@@ -2,14 +2,9 @@
 - project:
     check:
       jobs:
-        - kolla-build-centos8-binary
+        - opendev-buildset-registry
         - kolla-build-centos8-source
-        - kolla-ansible-centos8-source
-        - kolla-ansible-centos8-binary
-        - kolla-ansible-centos8-source-upgrade
-    check-arm64:
-      jobs:
-        - kolla-build-centos8-source-aarch64
+        - test-opendev-docker
     gate:
       queue: kolla
       jobs:
@@ -55,6 +50,19 @@
             files: ^docker/nova/
 
 - job:
+    name: test-opendev-docker
+    parent: opendev-build-docker-image
+    dependencies:
+      - name: opendev-buildset-registry
+    nodeset: kolla-centos8
+    vars:
+      zuul_work_dir: src/opendev.org/openstack/kolla
+      docker_images:
+        - context: "."
+          path: test-opendev-docker
+          repository: kolla/test-opendev-docker
+
+- job:
     name: kolla-build-centos8-binary
     parent: kolla-base
     nodeset: kolla-centos8
@@ -79,6 +87,9 @@
     vars:
       base_distro: centos
       install_type: source
+      docker_images:
+        - context: "."
+          repository: kolla/centos-source-base
 
 - job:
     name: kolla-build-centos8-source-aarch64
