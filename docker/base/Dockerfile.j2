@@ -491,7 +491,8 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
     {% set remote_apt_keys = [
       'https://packagecloud.io/rabbitmq/rabbitmq-server/gpgkey',
       'https://packages.grafana.com/gpg.key',
-      'https://repos.influxdata.com/influxdb.key'
+      'https://repos.influxdata.com/influxdb.key',
+      'https://artifacts.elastic.co/GPG-KEY-elasticsearch',
     ] %}
 {% elif base_distro == 'debian' %}
     {% set base_apt_keys = [
