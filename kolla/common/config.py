@@ -717,6 +717,14 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/networking-sfc/'
                      'networking-sfc-${openstack_branch}.tar.gz')},
+    'tacker-base-plugin-tosca-parser': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/tosca-parser/'
+                     'tosca-parser-${openstack_branch}.tar.gz')},
+    'tacker-base-plugin-heat-translator': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/heat-translator/'
+                     'heat-translator-${openstack_branch}.tar.gz')},
     'tempest': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/tempest/'

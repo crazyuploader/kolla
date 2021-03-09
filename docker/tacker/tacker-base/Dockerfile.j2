@@ -14,7 +14,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% if base_package_type == 'rpm' %}
         {% set tacker_base_packages = [
             'openstack-tacker-common',
-            'python3-networking-sfc'
+            'python3-networking-sfc',
+            'python-tosca-parser',
+            'heat-translator'
         ] %}
 
     {% elif base_package_type == 'deb' %}
