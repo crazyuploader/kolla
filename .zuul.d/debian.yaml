@@ -1,26 +1,11 @@
 ---
 - project:
-    check:
-      jobs:
-        - kolla-build-debian-source
-        - kolla-build-debian-binary
-        - kolla-ansible-debian-source
-    check-arm64:
-      jobs:
-        - kolla-build-debian-source-aarch64
-        - kolla-ansible-debian-source-aarch64
-    periodic-weekly:
-      jobs:
-        - kolla-publish-debian-source
-        - kolla-publish-debian-source-aarch64
-    release:
+    gate:
+      queue: kolla-quay
       jobs:
         - kolla-publish-debian-source
         - kolla-publish-debian-source-aarch64
         - kolla-publish-debian-binary
-    experimental:
-      jobs:
-        - kolla-build-no-infra-wheels-debian-source
 
 - job:
     name: kolla-build-debian-source
@@ -52,7 +37,7 @@
     vars:
       publisher: true
     secrets:
-      - kolla_dockerhub_creds
+      - kolla_quay_io_creds
 
 - job:
     name: kolla-publish-debian-source
@@ -61,7 +46,7 @@
     vars:
       publisher: true
     secrets:
-      - kolla_dockerhub_creds
+      - kolla_quay_io_creds
 
 - job:
     name: kolla-publish-debian-source-aarch64
