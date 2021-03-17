@@ -1,5 +1,6 @@
 ---
 - project:
+<<<<<<< HEAD   (097ff3 Merge "rabbitmq: bump Erlang requirements to v23 in Debian" )
     check:
       jobs:
         - kolla-build-ubuntu-binary
@@ -10,16 +11,23 @@
     check-arm64:
       jobs:
         - kolla-build-ubuntu-source-aarch64
+=======
+>>>>>>> CHANGE (03f794 [WIP] quay.io)
     gate:
+<<<<<<< HEAD   (097ff3 Merge "rabbitmq: bump Erlang requirements to v23 in Debian" )
       queue: kolla
       jobs:
         - kolla-build-ubuntu-source
         - kolla-ansible-ubuntu-source
         - kolla-ansible-ubuntu-source-upgrade
     periodic-weekly:
+=======
+      queue: kolla-quay
+>>>>>>> CHANGE (03f794 [WIP] quay.io)
       jobs:
         - kolla-publish-ubuntu-source
         - kolla-publish-ubuntu-binary
+<<<<<<< HEAD   (097ff3 Merge "rabbitmq: bump Erlang requirements to v23 in Debian" )
     release:
       jobs:
         - kolla-publish-ubuntu-source
@@ -37,6 +45,8 @@
             files: ^docker\/(base|dnsmasq|ironic|ironic-inspector|iscsid|openstack-base)\/.*
         - kolla-ansible-ubuntu-source-swift:
             files: ^docker/(base|openstack-base|glance|swift)/
+=======
+>>>>>>> CHANGE (03f794 [WIP] quay.io)
 
 - job:
     name: kolla-build-ubuntu-binary
@@ -54,7 +64,7 @@
     vars:
       publisher: true
     secrets:
-      - kolla_dockerhub_creds
+      - kolla_quay_io_creds
 
 - job:
     name: kolla-build-ubuntu-source
@@ -77,4 +87,16 @@
     vars:
       publisher: true
     secrets:
+<<<<<<< HEAD   (097ff3 Merge "rabbitmq: bump Erlang requirements to v23 in Debian" )
       - kolla_dockerhub_creds
+=======
+      - kolla_quay_io_creds
+
+- job:
+    name: kolla-build-no-infra-wheels-ubuntu-source
+    parent: kolla-build-no-infra-wheels-base
+    nodeset: kolla-ubuntu-focal
+    vars:
+      base_distro: ubuntu
+      install_type: source
+>>>>>>> CHANGE (03f794 [WIP] quay.io)

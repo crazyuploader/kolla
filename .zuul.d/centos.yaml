@@ -1,25 +1,11 @@
 ---
 - project:
-    check:
-      jobs:
-        - kolla-build-centos8-binary
-        - kolla-build-centos8-source
-        - kolla-ansible-centos8-source
-        - kolla-ansible-centos8-binary
-        - kolla-ansible-centos8-source-upgrade
-    check-arm64:
-      jobs:
-        - kolla-build-centos8-source-aarch64
     gate:
-      queue: kolla
-      jobs:
-        - kolla-build-centos8-source
-        - kolla-ansible-centos8-source
-        - kolla-ansible-centos8-source-upgrade
-    periodic-weekly:
+      queue: kolla-quay
       jobs:
         - kolla-publish-centos8-source
         - kolla-publish-centos8-binary
+<<<<<<< HEAD   (097ff3 Merge "rabbitmq: bump Erlang requirements to v23 in Debian" )
     release:
       jobs:
         - kolla-publish-centos8-source
@@ -41,6 +27,8 @@
             files: ^docker\/(base|dnsmasq|ironic|ironic-inspector|iscsid|openstack-base)\/.*
         - kolla-ansible-centos8-source-swift:
             files: ^docker/(base|openstack-base|glance|swift)/
+=======
+>>>>>>> CHANGE (03f794 [WIP] quay.io)
 
 - job:
     name: kolla-build-centos8-binary
@@ -58,7 +46,7 @@
     vars:
       publisher: true
     secrets:
-      - kolla_dockerhub_creds
+      - kolla_quay_io_creds
 
 - job:
     name: kolla-build-centos8-source
@@ -81,4 +69,16 @@
     vars:
       publisher: true
     secrets:
+<<<<<<< HEAD   (097ff3 Merge "rabbitmq: bump Erlang requirements to v23 in Debian" )
       - kolla_dockerhub_creds
+=======
+      - kolla_quay_io_creds
+
+- job:
+    name: kolla-build-no-infra-wheels-centos8-source
+    parent: kolla-build-no-infra-wheels-base
+    nodeset: kolla-centos8
+    vars:
+      base_distro: centos
+      install_type: source
+>>>>>>> CHANGE (03f794 [WIP] quay.io)

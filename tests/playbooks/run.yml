@@ -10,10 +10,26 @@
         mode: 0777
       become: true
 
+<<<<<<< HEAD   (097ff3 Merge "rabbitmq: bump Erlang requirements to v23 in Debian" )
     - name: Template kolla-build.conf
       template:
         src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/kolla-build.conf.j2"
         dest: /etc/kolla/kolla-build.conf
+=======
+    - name: Add publisher config
+      vars:
+        kolla_publisher_config:
+          DEFAULT:
+            namespace: openstack.kolla
+            tag: "{{ (zuul.tag if zuul.pipeline == 'release' else zuul.branch | basename) ~ tag_suffix }}"
+      set_fact:
+        kolla_build_config: "{{ kolla_build_config | combine(kolla_publisher_config, recursive=True) }}"
+      when:
+        - publisher
+
+    - import_role:
+        name: kolla-build-config
+>>>>>>> CHANGE (03f794 [WIP] quay.io)
 
     - name: Template template_overrides.j2
       template:
