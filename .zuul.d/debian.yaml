@@ -1,27 +1,27 @@
 ---
-- project:
-    check:
-      jobs:
-        - kolla-build-debian-source
-        - kolla-build-debian-binary
-        - kolla-ansible-debian-source
-    check-arm64:
-      jobs:
-        - kolla-build-debian-source-aarch64
-        - kolla-ansible-debian-source-aarch64
-    # NOTE(mgoddard): This can be switched to periodic to revert to daily publishing.
-    periodic-weekly:
-      jobs:
-        - kolla-publish-debian-source
-        - kolla-publish-debian-source-aarch64
-    release:
-      jobs:
-        - kolla-publish-debian-source
-        - kolla-publish-debian-source-aarch64
-        - kolla-publish-debian-binary
-    experimental:
-      jobs:
-        - kolla-build-no-infra-wheels-debian-source
+# - project:
+#     check:
+#       jobs:
+#         - kolla-build-debian-source
+#         - kolla-build-debian-binary
+#         - kolla-ansible-debian-source
+#     check-arm64:
+#       jobs:
+#         - kolla-build-debian-source-aarch64
+#         - kolla-ansible-debian-source-aarch64
+#     # NOTE(mgoddard): This can be switched to periodic to revert to daily publishing.
+#     periodic-weekly:
+#       jobs:
+#         - kolla-publish-debian-source
+#         - kolla-publish-debian-source-aarch64
+#     release:
+#       jobs:
+#         - kolla-publish-debian-source
+#         - kolla-publish-debian-source-aarch64
+#         - kolla-publish-debian-binary
+#     experimental:
+#       jobs:
+#         - kolla-build-no-infra-wheels-debian-source
 
 - job:
     name: kolla-build-debian-source
