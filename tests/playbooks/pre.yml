@@ -57,13 +57,24 @@
       # NOTE(mnasiadka): pip 8.x delivered with EPEL has problems installing
       # zipp and configparser
       become: true
-      command: "pip install --upgrade pip"
+      command: "pip install --upgrade pip<21"
 
     - name: Ensure tox is installed
       pip:
         name: tox
         virtualenv: "{{ ansible_user_dir }}/tox-venv"
       become: true
+
+    # NOTE(yoctozepto): For installing Docker Ansible module on Ubuntu.
+    - name: Install Python3 modules
+      become: true
+      package:
+        name:
+          - python3-pip
+          - python3-setuptools
+          - python3-wheel
+      when:
+        - ansible_distribution == "Ubuntu"
 
     - name: Ensure /etc/docker exists
       become: true

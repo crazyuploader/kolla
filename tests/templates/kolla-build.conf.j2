@@ -1,7 +1,7 @@
 [DEFAULT]
 debug = true
 {% if publisher %}
-namespace = kolla
+namespace = openstack.kolla
 {# NOTE(hrw): we do not publish centos images for aarch64 so can just override #}
 {% if ansible_architecture == 'aarch64' %}
 {% set tag_suffix = '-aarch64' %}
