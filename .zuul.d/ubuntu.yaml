@@ -1,5 +1,6 @@
 ---
 - project:
+<<<<<<< HEAD   (29f875 Merge "Drop lower-constraints" into stable/train)
     check:
       jobs:
         - kolla-build-ubuntu-binary
@@ -7,16 +8,14 @@
         - kolla-ansible-ubuntu-source
         - kolla-ansible-ubuntu-binary
         - kolla-ansible-ubuntu-source-upgrade
+=======
+>>>>>>> CHANGE (38e190 [WIP] quay.io)
     gate:
-      queue: kolla
-      jobs:
-        - kolla-build-ubuntu-source
-        - kolla-ansible-ubuntu-source
-        - kolla-ansible-ubuntu-source-upgrade
-    periodic-weekly:
+      queue: kolla-quay
       jobs:
         - kolla-publish-ubuntu-source
         - kolla-publish-ubuntu-binary
+<<<<<<< HEAD   (29f875 Merge "Drop lower-constraints" into stable/train)
     release:
       jobs:
         - kolla-publish-ubuntu-source
@@ -32,6 +31,8 @@
             files: ^docker\/(base|cinder|etcd|iscsid|kuryr|openstack-base|zun)\/.*
         - kolla-ansible-ubuntu-source-ironic:
             files: ^docker\/(base|dnsmasq|ironic|ironic-inspector|iscsid|openstack-base)\/.*
+=======
+>>>>>>> CHANGE (38e190 [WIP] quay.io)
 
 - job:
     name: kolla-build-ubuntu-binary
@@ -50,7 +51,7 @@
     vars:
       publisher: true
     secrets:
-      - kolla_dockerhub_creds
+      - kolla_quay_io_creds
 
 - job:
     name: kolla-build-ubuntu-source
@@ -68,4 +69,12 @@
     vars:
       publisher: true
     secrets:
-      - kolla_dockerhub_creds
+      - kolla_quay_io_creds
+
+- job:
+    name: kolla-build-no-infra-wheels-ubuntu-source
+    parent: kolla-build-no-infra-wheels-base
+    nodeset: kolla-ubuntu-focal
+    vars:
+      base_distro: ubuntu
+      install_type: source

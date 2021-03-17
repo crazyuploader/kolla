@@ -1,6 +1,7 @@
 [DEFAULT]
 debug = true
 {% if publisher %}
+<<<<<<< HEAD   (29f875 Merge "Drop lower-constraints" into stable/train)
 namespace = kolla
 {# NOTE(hrw): we do not publish centos images for aarch64 so can just override #}
 {% if ansible_architecture == 'aarch64' %}
@@ -9,6 +10,10 @@ namespace = kolla
 {# TODO(mgoddard): Remove tag_suffix when CentOS 7 is no longer supported. #}
 {% set tag_suffix = '-centos8' if ansible_distribution | lower == 'centos' and base_tag | default == 8 else '' %}
 {% endif %}
+=======
+namespace = openstack.kolla
+{% set tag_suffix = '-aarch64' if ansible_architecture == 'aarch64' else '' %}
+>>>>>>> CHANGE (38e190 [WIP] quay.io)
 tag = {{ (zuul.tag if zuul.pipeline == "release" else zuul.branch | basename) ~ tag_suffix }}
 {% endif %}
 push = false

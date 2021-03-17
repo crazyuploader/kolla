@@ -1,5 +1,6 @@
 ---
 - project:
+<<<<<<< HEAD   (29f875 Merge "Drop lower-constraints" into stable/train)
     check:
       jobs:
         - kolla-build-debian-source
@@ -10,6 +11,10 @@
         - kolla-publish-debian-source
         - kolla-publish-debian-source-aarch64
     release:
+=======
+    gate:
+      queue: kolla-quay
+>>>>>>> CHANGE (38e190 [WIP] quay.io)
       jobs:
         - kolla-publish-debian-source
         - kolla-publish-debian-source-aarch64
@@ -42,7 +47,7 @@
     vars:
       publisher: true
     secrets:
-      - kolla_dockerhub_creds
+      - kolla_quay_io_creds
 
 - job:
     name: kolla-publish-debian-source
@@ -51,7 +56,7 @@
     vars:
       publisher: true
     secrets:
-      - kolla_dockerhub_creds
+      - kolla_quay_io_creds
 
 - job:
     name: kolla-publish-debian-source-aarch64

@@ -1,5 +1,6 @@
 ---
 - project:
+<<<<<<< HEAD   (29f875 Merge "Drop lower-constraints" into stable/train)
     check:
       jobs:
         - kolla-build-centos-binary
@@ -19,7 +20,10 @@
               - ^requirements.txt$
               - ^setup.cfg$
               - ^setup.py$
+=======
+>>>>>>> CHANGE (38e190 [WIP] quay.io)
     gate:
+<<<<<<< HEAD   (29f875 Merge "Drop lower-constraints" into stable/train)
       queue: kolla
       jobs:
         - kolla-build-centos-source
@@ -36,11 +40,15 @@
               - ^setup.cfg$
               - ^setup.py$
     periodic-weekly:
+=======
+      queue: kolla-quay
+>>>>>>> CHANGE (38e190 [WIP] quay.io)
       jobs:
         - kolla-publish-centos-source
         - kolla-publish-centos-binary
         - kolla-publish-centos8-source
         - kolla-publish-centos8-binary
+<<<<<<< HEAD   (29f875 Merge "Drop lower-constraints" into stable/train)
     release:
       jobs:
         - kolla-publish-centos-source
@@ -70,6 +78,8 @@
             files: ^docker\/(base|dnsmasq|ironic|ironic-inspector|iscsid|openstack-base)\/.*
         - kolla-ansible-centos8-source-ironic:
             files: ^docker\/(base|dnsmasq|ironic|ironic-inspector|iscsid|openstack-base)\/.*
+=======
+>>>>>>> CHANGE (38e190 [WIP] quay.io)
 
 - job:
     name: kolla-build-centos-binary
@@ -94,7 +104,7 @@
     vars:
       publisher: true
     secrets:
-      - kolla_dockerhub_creds
+      - kolla_quay_io_creds
 
 - job:
     name: kolla-publish-centos8-binary
@@ -124,6 +134,7 @@
     vars:
       publisher: true
     secrets:
+<<<<<<< HEAD   (29f875 Merge "Drop lower-constraints" into stable/train)
       - kolla_dockerhub_creds
 
 - job:
@@ -131,3 +142,6 @@
     parent: kolla-publish-centos-source
     vars:
       base_tag: 8
+=======
+      - kolla_quay_io_creds
+>>>>>>> CHANGE (38e190 [WIP] quay.io)
