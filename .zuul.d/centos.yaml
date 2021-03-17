@@ -16,14 +16,31 @@
         - kolla-build-centos8-source
         - kolla-ansible-centos8-source
         - kolla-ansible-centos8-source-upgrade
+<<<<<<< HEAD   (302f4a base: configure curl before first use)
+=======
+    periodic:
+      jobs:
+        - kolla-publish-centos8s-source-quay
+        - kolla-publish-centos8s-binary-quay
+>>>>>>> CHANGE (10d8f0 [CI] Publish images to quay.io on a daily basis)
     periodic-weekly:
       jobs:
+<<<<<<< HEAD   (302f4a base: configure curl before first use)
         - kolla-publish-centos8-source
         - kolla-publish-centos8-binary
+=======
+        - kolla-publish-centos8s-source-dockerhub
+        - kolla-publish-centos8s-binary-dockerhub
+>>>>>>> CHANGE (10d8f0 [CI] Publish images to quay.io on a daily basis)
     release:
       jobs:
+<<<<<<< HEAD   (302f4a base: configure curl before first use)
         - kolla-publish-centos8-source
         - kolla-publish-centos8-binary
+=======
+        - kolla-publish-centos8s-source-dockerhub
+        - kolla-publish-centos8s-binary-dockerhub
+>>>>>>> CHANGE (10d8f0 [CI] Publish images to quay.io on a daily basis)
     experimental:
       jobs:
         - kolla-build-no-infra-wheels-centos8-source
@@ -63,16 +80,38 @@
       install_type: binary
 
 - job:
+<<<<<<< HEAD   (302f4a base: configure curl before first use)
     name: kolla-publish-centos8-binary
     parent: kolla-build-centos8-binary
+=======
+    name: kolla-publish-centos8s-binary-dockerhub
+    parent: kolla-build-centos8s-binary
+>>>>>>> CHANGE (10d8f0 [CI] Publish images to quay.io on a daily basis)
     post-run: tests/playbooks/publish.yml
     vars:
       publisher: true
+      kolla_registry: dockerhub
+      kolla_namespace: kolla
     secrets:
       - kolla_dockerhub_creds
 
 - job:
+<<<<<<< HEAD   (302f4a base: configure curl before first use)
     name: kolla-build-centos8-source
+=======
+    name: kolla-publish-centos8s-binary-quay
+    parent: kolla-build-centos8s-binary
+    post-run: tests/playbooks/publish.yml
+    vars:
+      publisher: true
+      kolla_registry: quay.io
+      kolla_namespace: openstack.kolla
+    secrets:
+      - kolla_quay_io_creds
+
+- job:
+    name: kolla-build-centos8s-source
+>>>>>>> CHANGE (10d8f0 [CI] Publish images to quay.io on a daily basis)
     parent: kolla-base
     nodeset: kolla-centos8
     vars:
@@ -86,16 +125,38 @@
     voting: false
 
 - job:
+<<<<<<< HEAD   (302f4a base: configure curl before first use)
     name: kolla-publish-centos8-source
     parent: kolla-build-centos8-source
+=======
+    name: kolla-publish-centos8s-source-dockerhub
+    parent: kolla-build-centos8s-source
+>>>>>>> CHANGE (10d8f0 [CI] Publish images to quay.io on a daily basis)
     post-run: tests/playbooks/publish.yml
     vars:
       publisher: true
+      kolla_registry: dockerhub
+      kolla_namespace: kolla
     secrets:
       - kolla_dockerhub_creds
 
 - job:
+<<<<<<< HEAD   (302f4a base: configure curl before first use)
     name: kolla-build-no-infra-wheels-centos8-source
+=======
+    name: kolla-publish-centos8s-source-quay
+    parent: kolla-build-centos8s-source
+    post-run: tests/playbooks/publish.yml
+    vars:
+      publisher: true
+      kolla_registry: quay.io
+      kolla_namespace: openstack.kolla
+    secrets:
+      - kolla_quay_io_creds
+
+- job:
+    name: kolla-build-no-infra-wheels-centos8s-source
+>>>>>>> CHANGE (10d8f0 [CI] Publish images to quay.io on a daily basis)
     parent: kolla-build-no-infra-wheels-base
     nodeset: kolla-centos8
     vars:
