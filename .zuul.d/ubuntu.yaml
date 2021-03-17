@@ -2,30 +2,33 @@
 - project:
     check:
       jobs:
-        - kolla-build-ubuntu-binary
-        - kolla-build-ubuntu-source
-        - kolla-ansible-ubuntu-source:
-            vars:
-              kolla_python_version: 3.8
-        - kolla-ansible-ubuntu-binary:
-            vars:
-              kolla_python_version: 3.8
-        - kolla-ansible-ubuntu-source-upgrade:
-            vars:
-              kolla_python_version: 3.8
-    check-arm64:
-      jobs:
-        - kolla-build-ubuntu-source-aarch64
+        - openstack-tox-pep8
+    #     - kolla-build-ubuntu-binary
+    #     - kolla-build-ubuntu-source
+    #     - kolla-ansible-ubuntu-source:
+    #         vars:
+    #           kolla_python_version: 3.8
+    #     - kolla-ansible-ubuntu-binary:
+    #         vars:
+    #           kolla_python_version: 3.8
+    #     - kolla-ansible-ubuntu-source-upgrade:
+    #         vars:
+    #           kolla_python_version: 3.8
+    # check-arm64:
+    #   jobs:
+    #     - kolla-build-ubuntu-source-aarch64
     gate:
       queue: kolla
       jobs:
-        - kolla-build-ubuntu-source
-        - kolla-ansible-ubuntu-source:
-            vars:
-              kolla_python_version: 3.8
-        - kolla-ansible-ubuntu-source-upgrade:
-            vars:
-              kolla_python_version: 3.8
+        - kolla-publish-ubuntu-source
+        - kolla-publish-ubuntu-binary
+        # - kolla-build-ubuntu-source
+        # - kolla-ansible-ubuntu-source:
+        #     vars:
+        #       kolla_python_version: 3.8
+        # - kolla-ansible-ubuntu-source-upgrade:
+        #     vars:
+        #       kolla_python_version: 3.8
     # NOTE(mgoddard): This can be switched to periodic to revert to daily publishing.
     periodic-weekly:
       jobs:
@@ -100,7 +103,7 @@
     vars:
       publisher: true
     secrets:
-      - kolla_dockerhub_creds
+      - kolla_quay_io_creds
 
 - job:
     name: kolla-build-ubuntu-source
@@ -123,7 +126,7 @@
     vars:
       publisher: true
     secrets:
-      - kolla_dockerhub_creds
+      - kolla_quay_io_creds
 
 - job:
     name: kolla-build-no-infra-wheels-ubuntu-source
