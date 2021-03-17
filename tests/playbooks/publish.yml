@@ -11,16 +11,21 @@
       docker_host_info:
         images: yes
         images_filters:
-          reference: "kolla/*"
+          reference: "openstack.kolla/*"
       register: docker_host_info
 
-    - name: Login to Dockerhub
+    - name: Login to quay.io
       docker_login:
-        username: "{{ kolla_dockerhub_creds.user | trim }}"
-        password: "{{ kolla_dockerhub_creds.password | trim }}"
+        registry: quay.io
+        username: "{{ kolla_quay_io_creds.username | trim }}"
+        password: "{{ kolla_quay_io_creds.password | trim }}"
 
     - name: Push built container images
       docker_image:
         name: "{{ item.RepoTags.0 }}"
         push: yes
+        registry: "quay.io/{{ item.RepoTags.0 }}"
+        source: local
       loop: "{{ docker_host_info.images }}"
+
+    - fail:
