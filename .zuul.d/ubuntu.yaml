@@ -23,11 +23,34 @@
         - kolla-ansible-ubuntu-source-upgrade:
             vars:
               kolla_python_version: 3.8
-    # NOTE(mgoddard): This can be switched to periodic to revert to daily publishing.
+    periodic:
+      jobs:
+        - kolla-publish-ubuntu-source:
+            vars:
+              kolla_registry: quay.io
+              kolla_namespace: openstack.kolla
+            secrets:
+              - kolla_quay_io_creds
+        - kolla-publish-ubuntu-binary:
+            vars:
+              kolla_registry: quay.io
+              kolla_namespace: openstack.kolla
+            secrets:
+              - kolla_quay_io_creds
     periodic-weekly:
       jobs:
-        - kolla-publish-ubuntu-source
-        - kolla-publish-ubuntu-binary
+        - kolla-publish-ubuntu-source:
+            vars:
+              kolla_registry: dockerhub
+              kolla_namespace: kolla
+            secrets:
+              - kolla_dockerhub_creds
+        - kolla-publish-ubuntu-binary:
+            vars:
+              kolla_registry: dockerhub
+              kolla_namespace: kolla
+            secrets:
+              - kolla_dockerhub_creds
     release:
       jobs:
         - kolla-publish-ubuntu-source
@@ -96,8 +119,6 @@
     post-run: tests/playbooks/publish.yml
     vars:
       publisher: true
-    secrets:
-      - kolla_dockerhub_creds
 
 - job:
     name: kolla-build-ubuntu-source
@@ -113,8 +134,6 @@
     post-run: tests/playbooks/publish.yml
     vars:
       publisher: true
-    secrets:
-      - kolla_dockerhub_creds
 
 - job:
     name: kolla-build-no-infra-wheels-ubuntu-source
