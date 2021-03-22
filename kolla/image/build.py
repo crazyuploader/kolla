@@ -173,6 +173,7 @@ UNBUILDABLE_IMAGES = {
 
     'ubuntu+binary': {
         "cloudkitty-base",
+        "horizon",                # LP #1925081
         "ironic-neutron-agent",
         "rally",
         "senlin-conductor",  # no binary package
