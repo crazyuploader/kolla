@@ -1,0 +1,14 @@
+FROM {{ namespace }}/{{ infra_image_prefix }}base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block unbound_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% set unbound_packages = ['unbound'] %}
+{{ macros.install_packages(unbound_packages| customizable("packages")) }}
+
+{% block unbound_footer %}{% endblock %}
+{% block footer %}{% endblock %}
