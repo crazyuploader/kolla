@@ -81,7 +81,6 @@ LOG = utils.make_a_logger()
 UNBUILDABLE_IMAGES = {
     'aarch64': {
         "bifrost-base",      # someone need to get upstream working first
-        "monasca-grafana",   # no phantomJS on aarch64
         "prometheus-mtail",  # no aarch64 binary
         "skydive-base",      # no aarch64 binary
     },
@@ -89,7 +88,6 @@ UNBUILDABLE_IMAGES = {
     'ppc64le': {
         "elasticsearch",     # no binary package
         "grafana",           # no binary package
-        "monasca-grafana",   # no phantomJS
         "prometheus-base",   # no ppc64le binaries
         "skydive-base",      # no ppc64le binaries
         "telegraf",          # no binary package
@@ -131,7 +129,6 @@ UNBUILDABLE_IMAGES = {
     'debian': {
         "bifrost-base",  # tries to install 'mysql-server' which is not in
                          # Debian 'buster'
-        "monasca-grafana",  # FIXME(hrw): some ssl issues to fix
         "ovsdpdk",
         "qdrouterd",
     },
