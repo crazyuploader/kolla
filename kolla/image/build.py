@@ -123,6 +123,8 @@ UNBUILDABLE_IMAGES = {
 
     'centos': {
         "hacluster-pcs",         # Missing crmsh package
+        "monasca-grafana",       # cannot find main module, but found vendor/vendor.json
+                                 # in /grafana/src/github.com/grafana/grafana
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "ovsdpdk",               # Not supported on CentOS
         "tgtd",                  # Not supported on CentOS 8
