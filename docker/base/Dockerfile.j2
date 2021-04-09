@@ -194,9 +194,13 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
 #   '/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Virtualization',
 #
 
+# FIXME(hrw): rdo-release-wallaby will be replaced with centos-release-openstack-wallaby
 {% set base_centos_yum_repo_packages = [
+    'centos-release-advanced-virtualization',
     'centos-release-opstools',
     'centos-release-ceph-nautilus',
+    'centos-release-rabbitmq-38',
+    'https://rdoproject.org/repos/openstack-wallaby/rdo-release-wallaby.el8.rpm',
     'epel-release',
 ] %}
 
@@ -207,10 +211,15 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
 {% set base_centos_yum_repos_to_enable = [
 ] %}
 
+# FIXME(hrw): entries not starting with 'centos-' need to go away - they are from rdo-release-wallaby package
 {% set base_centos_yum_repos_to_disable = [
+    'advanced-virtualization',
+    'ceph-nautilus',
+    'centos-advanced-virtualization',
     'centos-ceph-nautilus',
     'centos-opstools',
     'centos-rabbitmq-38',
+    'centos-nfv-openvswitch'
 ] %}
 
 {% if base_arch == 'x86_64' %}

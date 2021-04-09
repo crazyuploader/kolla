@@ -7,6 +7,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{{ macros.enable_extra_repos(['openvswitch']) }}
 {{ macros.configure_user(name='neutron') }}
 
 {% if install_type == 'binary' %}
@@ -23,7 +24,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python3-networking-baremetal',
             'python3-networking-mlnx',
             'python3-networking-sfc',
-            'python3-networking-vmware-nsx',
             'python3-openvswitch',
             'python3-oslo-vmware'
         ] %}
