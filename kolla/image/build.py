@@ -688,8 +688,8 @@ class KollaWorker(object):
                              conf.rpm_setup_config if repo_file is not None])
         self.rpm_setup = self.build_rpm_setup(rpm_setup_config)
 
-        rh_base = ['centos', 'rhel']
-        rh_type = ['source', 'binary', 'rdo', 'rhos']
+        rh_base = ['centos']
+        rh_type = ['source', 'binary']
         deb_base = ['ubuntu', 'debian']
         deb_type = ['source', 'binary']
 
@@ -725,21 +725,6 @@ class KollaWorker(object):
                 (self.base in deb_base and self.install_type in deb_type)):
             raise exception.KollaMismatchBaseTypeException(
                 '{} is unavailable for {}'.format(self.install_type, self.base)
-            )
-
-        if self.install_type == 'binary':
-            self.install_metatype = 'rdo'
-        elif self.install_type == 'source':
-            self.install_metatype = 'mixed'
-        elif self.install_type == 'rdo':
-            self.install_type = 'binary'
-            self.install_metatype = 'rdo'
-        elif self.install_type == 'rhos':
-            self.install_type = 'binary'
-            self.install_metatype = 'rhos'
-        else:
-            raise exception.KollaUnknownBuildTypeException(
-                'Unknown install type'
             )
 
         if (self.install_type == 'binary' and self.base == 'debian' and
@@ -934,7 +919,6 @@ class KollaWorker(object):
                       'debian_arch': self.debian_arch,
                       'docker_healthchecks': self.docker_healthchecks,
                       'supported_distro_release': supported_distro_release,
-                      'install_metatype': self.install_metatype,
                       'image_prefix': self.image_prefix,
                       'infra_image_prefix': self.infra_image_prefix,
                       'install_type': self.install_type,
