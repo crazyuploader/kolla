@@ -19,7 +19,6 @@ Distribution  Default base Default base tag
 ============= ============ ================
 CentOS 8      centos       8
 Debian Buster debian       10
-RHEL 8        rhel         8
 Ubuntu Focal  ubuntu       20.04
 ============= ============ ================
 
