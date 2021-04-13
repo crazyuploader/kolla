@@ -16,6 +16,25 @@ RUN echo registry={{ nodepool_npmjs_proxy }} > /etc/npmrc \
 
 {% raw %}
 {% if base_distro in ['debian', 'ubuntu'] %}
+
+{% if base_distro == "debian" %}
+{% endraw %}
+
+RUN sed -i -e "s|http://deb.debian.org|http://{{ nodepool_mirror_host }}|" \
+        -e "s|http://security.debian.org|http://{{ nodepool_mirror_host }}|" \
+        /etc/apt/sources.list
+
+{% raw %}
+{% elif base_distro == "ubuntu" %}
+{% endraw %}
+
+RUN sed -i -e "s|mirror://mirrors.ubuntu.com/mirrors.txt|http://{{ nodepool_mirror_host }}/ubuntu/|" \
+        -e "s|http://ubuntu-cloud.archive.canonical.com/ubuntu|http://{{ nodepool_mirror_host }}/ubuntu-cloud-archive|" \
+        -e "s|http://ports.ubuntu.com|http://{{ nodepool_mirror_host }}/ubuntu-ports|" \
+        /etc/apt/sources.list
+
+{% raw %}
+{% endif %}
 {% endraw %}
 
 # NOTE(hrw): Debian since 'buster' and Ubuntu since 18.04 refuse to use unsigned repos
@@ -62,27 +81,6 @@ RUN sed -i \
         -e "s|^#baseurl=https://download.fedoraproject.org/pub|baseurl=http://{{ nodepool_mirror_host }}|" \
         /etc/yum.repos.d/epel*.repo
 {%- raw -%}
-{% endblock %}
-
-{% block base_debian_after_sources_list %}
-{% if base_distro == "debian" %}
-{% endraw %}
-
-RUN sed -i -e "s|http://deb.debian.org|http://{{ nodepool_mirror_host }}|" \
-        -e "s|http://security.debian.org|http://{{ nodepool_mirror_host }}|" \
-        /etc/apt/sources.list
-
-{% raw %}
-{% elif base_distro == "ubuntu" %}
-{% endraw %}
-
-RUN sed -i -e "s|mirror://mirrors.ubuntu.com/mirrors.txt|http://{{ nodepool_mirror_host }}/ubuntu/|" \
-        -e "s|http://ubuntu-cloud.archive.canonical.com/ubuntu|http://{{ nodepool_mirror_host }}/ubuntu-cloud-archive|" \
-        -e "s|http://ports.ubuntu.com|http://{{ nodepool_mirror_host }}/ubuntu-ports|" \
-        /etc/apt/sources.list
-
-{% raw %}
-{% endif %}
 {% endblock %}
 
 {# Revert to upstream mirrors after build is complete #}
