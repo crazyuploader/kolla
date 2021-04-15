@@ -1,5 +1,6 @@
 [rabbitmq_rabbitmq-server]
 name=rabbitmq_rabbitmq-server
+<<<<<<< HEAD   (56a570 base: configure curl before first use)
 baseurl=https://packagecloud.io/rabbitmq/rabbitmq-server/el/$releasever/$basearch
 # NOTE(mgoddard): rabbitmq-server 3.7 packages are not signed. Previously
 # repo_gpgcheck was set to 1, but this breaks DNF which does not seem to accept
@@ -11,3 +12,8 @@ gpgkey=https://packagecloud.io/rabbitmq/rabbitmq-server/gpgkey
 sslverify=1
 sslcacert=/etc/pki/tls/certs/ca-bundle.crt
 metadata_expire=300
+=======
+baseurl=https://packagecloud.io/rabbitmq/rabbitmq-server/el/8/$basearch
+gpgcheck=1
+enabled=0
+>>>>>>> CHANGE (c366a5 rabbitmq: Move to packagecloud)
