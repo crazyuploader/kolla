@@ -27,6 +27,23 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'openssl-devel',
         'python-devel'
      ] %}
+<<<<<<< HEAD   (1bc50e Fix url for get_pip macro)
+=======
+    {% if distro_package_manager == 'dnf' %}
+        {% set kolla_toolbox_packages = kolla_toolbox_packages + [
+            'erlang-22.*',
+            'python3-devel',
+            'rabbitmq-server-3.7.*'
+        ] %}
+    {% else %}
+        # NOTE(mandre) Remove rabbitmq-server pinning once package dependencies are met
+        # https://bugs.launchpad.net/kolla/+bug/1814233
+        {% set kolla_toolbox_packages = kolla_toolbox_packages + [
+            'python-devel',
+            'rabbitmq-server-3.7.10'
+        ] %}
+    {% endif %}
+>>>>>>> CHANGE (c9b0e2 rabbitmq: Move to packagecloud)
 
 {% elif base_package_type == 'deb' %}
     {% set kolla_toolbox_packages = [

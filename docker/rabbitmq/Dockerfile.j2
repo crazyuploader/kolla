@@ -16,6 +16,22 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'hostname',
         'rabbitmq-server-3.7.10'
     ] %}
+<<<<<<< HEAD   (1bc50e Fix url for get_pip macro)
+=======
+    {% if distro_package_manager == 'dnf' %}
+        {% set rabbitmq_packages = rabbitmq_packages + [
+            'erlang-22.*',
+            'rabbitmq-server-3.7.*'
+        ] %}
+    {% else %}
+        # NOTE(mandre) Remove rabbitmq-server pinning once package dependencies are met
+        # https://bugs.launchpad.net/kolla/+bug/1814233
+        {% set rabbitmq_packages = rabbitmq_packages + [
+            'erlang-hipe',
+            'rabbitmq-server-3.7.10'
+        ] %}
+    {% endif %}
+>>>>>>> CHANGE (c9b0e2 rabbitmq: Move to packagecloud)
 
 {% elif base_package_type == 'deb' %}
     {% set rabbitmq_packages = [
