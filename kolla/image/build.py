@@ -748,6 +748,11 @@ class KollaWorker(object):
                      "due to lack of packages for other architectures.")
             sys.exit(1)
 
+        if (self.base == 'ubuntu' and self.base_arch == 'aarch64'):
+            LOG.info("Building images using Ubuntu distribution is not "
+                     "supported for AArch64 architecture.")
+            sys.exit(1)
+
         self.image_prefix = self.base + '-' + self.install_type + '-'
         if self.conf.infra_rename:
             self.infra_image_prefix = self.base + '-infra-'
