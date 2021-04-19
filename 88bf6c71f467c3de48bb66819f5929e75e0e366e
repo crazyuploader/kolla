@@ -22,6 +22,30 @@
       "revId": "88bf6c71f467c3de48bb66819f5929e75e0e366e",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4fe0be4_88702cbc",
+        "filename": "docker/rabbitmq/healthcheck_rabbitmq",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 31506
+      },
+      "writtenOn": "2021-04-19T09:23:41Z",
+      "side": 1,
+      "message": "\u003e nit: with set -e you don\u0027t need these.\n\nI read the document linked below, The command’s exit status indicates the health status of the container, so I use || exit 1 to standardize\n0: success-the container is healthy and ready for use\n1: unhealthy-the container is not working correctly\n2: reserved-do not use this exit code\n\nhttps://docs.docker.com/engine/reference/builder/",
+      "parentUuid": "0234b85a_ce12bdd0",
+      "range": {
+        "startLine": 5,
+        "startChar": 29,
+        "endLine": 5,
+        "endChar": 38
+      },
+      "revId": "88bf6c71f467c3de48bb66819f5929e75e0e366e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": true
     }
   ]
 }
