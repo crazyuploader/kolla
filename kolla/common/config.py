@@ -337,7 +337,7 @@ SOURCES = {
                      'glance-${openstack_branch}.tar.gz')},
     'gnocchi-base': {
         'type': 'git',
-        'reference': 'master',
+        'reference': '4.4.0',
         'location': ('https://github.com/gnocchixyz/'
                      'gnocchi.git')},
     'heat-base': {
@@ -588,19 +588,19 @@ SOURCES = {
     'tempest-plugin-cinder': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/cinder-tempest-plugin/'
-                     'cinder-tempest-plugin-master.tar.gz')},
+                     'cinder-tempest-plugin-1.4.0.tar.gz')},
     'tempest-plugin-ec2api': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/ec2api-tempest-plugin/'
-                     'ec2api-tempest-plugin-master.tar.gz')},
+                     'ec2api-tempest-plugin-1.2.1.tar.gz')},
     'tempest-plugin-heat': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/heat-tempest-plugin/'
-                     'heat-tempest-plugin-master.tar.gz')},
+                     'heat-tempest-plugin-1.2.0.tar.gz')},
     'tempest-plugin-ironic': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/ironic-tempest-plugin/'
-                     'ironic-tempest-plugin-master.tar.gz')},
+                     'ironic-tempest-plugin-2.2.0.tar.gz')},
     'tempest-plugin-keystone': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/keystone-tempest-plugin/'
@@ -612,7 +612,7 @@ SOURCES = {
     'tempest-plugin-manila': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/manila-tempest-plugin/'
-                     'manila-tempest-plugin-master.tar.gz')},
+                     'manila-tempest-plugin-1.4.0.tar.gz')},
     'tempest-plugin-mistral': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/mistral-tempest-plugin/'
@@ -620,19 +620,19 @@ SOURCES = {
     'tempest-plugin-monasca': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/monasca-tempest-plugin/'
-                     'monasca-tempest-plugin-master.tar.gz')},
+                     'monasca-tempest-plugin-2.2.1.tar.gz')},
     'tempest-plugin-murano': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/murano-tempest-plugin/'
-                     'murano-tempest-plugin-master.tar.gz')},
+                     'murano-tempest-plugin-2.2.0.tar.gz')},
     'tempest-plugin-neutron': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/neutron-tempest-plugin/'
-                     'neutron-tempest-plugin-master.tar.gz')},
+                     'neutron-tempest-plugin-1.4.0.tar.gz')},
     'tempest-plugin-patrole': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/patrole/'
-                     'patrole-master.tar.gz')},
+                     'patrole-0.12.0.tar.gz')},
     'tempest-plugin-telemetry': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/telemetry-tempest-plugin/'
@@ -644,11 +644,11 @@ SOURCES = {
     'tempest-plugin-vitrage': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/vitrage-tempest-plugin/'
-                     'vitrage-tempest-plugin-master.tar.gz')},
+                     'vitrage-tempest-plugin-5.3.0.tar.gz')},
     'tempest-plugin-watcher': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/watcher-tempest-plugin/'
-                     'watcher-tempest-plugin-master.tar.gz')},
+                     'watcher-tempest-plugin-2.2.0.tar.gz')},
     'rally': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/rally/'
@@ -708,7 +708,7 @@ SOURCES = {
     'tempest': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/tempest/'
-                     'tempest-master.tar.gz')},
+                     'tempest-27.0.0.tar.gz')},
     'trove-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/trove/'
