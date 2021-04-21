@@ -6,9 +6,9 @@
         - kolla-build-centos8-source
         - kolla-build-centos8s-binary
         - kolla-build-centos8s-source
-        - kolla-ansible-centos8-source
-        - kolla-ansible-centos8-binary
-        - kolla-ansible-centos8-source-upgrade
+        - kolla-ansible-centos8s-source
+        - kolla-ansible-centos8s-binary
+        - kolla-ansible-centos8s-source-upgrade
     check-arm64:
       jobs:
         - kolla-build-centos8-source-aarch64
@@ -16,9 +16,15 @@
     gate:
       queue: kolla
       jobs:
+<<<<<<< HEAD   (19cba4 Add support for CentOS 8 Stream)
         - kolla-build-centos8-source
         - kolla-ansible-centos8-source
         - kolla-ansible-centos8-source-upgrade
+=======
+        - kolla-build-centos8s-source
+        - kolla-ansible-centos8s-source
+        - kolla-ansible-centos8s-source-upgrade
+>>>>>>> CHANGE (b64fd1 CentOS Stream: update kolla-ansible Zuul jobs)
     periodic:
       jobs:
         - kolla-publish-centos8-source-quay
@@ -33,31 +39,36 @@
         - kolla-publish-centos8-binary-dockerhub
     experimental:
       jobs:
+<<<<<<< HEAD   (19cba4 Add support for CentOS 8 Stream)
         - kolla-build-no-infra-wheels-centos8-source
         - kolla-ansible-centos8-source-bifrost:
+=======
+        - kolla-build-no-infra-wheels-centos8s-source
+        - kolla-ansible-centos8s-source-bifrost:
+>>>>>>> CHANGE (b64fd1 CentOS Stream: update kolla-ansible Zuul jobs)
             files: ^docker\/(base|bifrost|openstack-base)\/.*
         # Test rabbitmq & mariadb changes in multinode ceph jobs.
-        - kolla-ansible-centos8-source-ceph-ansible:
+        - kolla-ansible-centos8s-source-cephadm:
             files: ^docker\/(base|cinder|glance|mariadb|openstack-base|rabbitmq)\/.*
-        - kolla-ansible-centos8-source-upgrade-ceph-ansible:
+        - kolla-ansible-centos8s-source-upgrade-cephadm:
             files: ^docker\/(base|cinder|glance|mariadb|openstack-base|rabbitmq)\/.*
-        - kolla-ansible-centos8-source-zun:
+        - kolla-ansible-centos8s-source-zun:
             files: ^docker\/(base|cinder|etcd|iscsid|kuryr|openstack-base|zun)\/.*
-        - kolla-ansible-centos8-source-scenario-nfv:
+        - kolla-ansible-centos8s-source-scenario-nfv:
             files: ^docker\/(base|barbican|heat|mistral|openstack-base|redis|tacker)\/.*
-        - kolla-ansible-centos8-source-ironic:
+        - kolla-ansible-centos8s-source-ironic:
             files: ^docker\/(base|dnsmasq|ironic|ironic-inspector|iscsid|openstack-base)\/.*
-        - kolla-ansible-centos8-source-swift:
+        - kolla-ansible-centos8s-source-swift:
             files: ^docker/(base|openstack-base|glance|swift)/
-        - kolla-ansible-centos8-source-mariadb:
+        - kolla-ansible-centos8s-source-mariadb:
             files: ^docker/(base|mariadb)/
-        - kolla-ansible-centos8-source-masakari:
+        - kolla-ansible-centos8s-source-masakari:
             files: ^docker/(base|masakari)/
-        - kolla-ansible-centos8-source-ovn:
+        - kolla-ansible-centos8s-source-ovn:
             files: ^docker/(base|neutron|openstack-base|openvswitch|ovn)/
-        - kolla-ansible-centos8-source-prometheus-efk:
+        - kolla-ansible-centos8s-source-prometheus-efk:
             files: ^docker/(base|elasticsearch|grafana|kibana|prometheus)/
-        - kolla-ansible-centos8-source-kvm:
+        - kolla-ansible-centos8s-source-kvm:
             files: ^docker/nova/
 
 - job:
