@@ -2,17 +2,7 @@
 - project:
     check:
       jobs:
-        - kolla-build-ubuntu-binary
         - kolla-build-ubuntu-source
-        - kolla-ansible-ubuntu-source:
-            vars:
-              kolla_python_version: 3.8
-        - kolla-ansible-ubuntu-binary:
-            vars:
-              kolla_python_version: 3.8
-        - kolla-ansible-ubuntu-source-upgrade:
-            vars:
-              kolla_python_version: 3.8
     gate:
       queue: kolla
       jobs:
