@@ -33,6 +33,13 @@ DISTRO_RELEASE = {
     'debian': 'testing/unstable',
     'ubuntu': '20.04',
 }
+# NOTE(hrw): has to fit PRETTY_NAME in /etc/os-release
+DISTRO_PRETTY_NAME = {
+    'centos': 'CentOS Stream 8',
+    'rhel': 'Red Hat Enterprise Linux 8',
+    'debian': 'Debian GNU/Linux 10 (buster)',
+    'ubuntu': 'Ubuntu 20.04',
+}
 OPENSTACK_RELEASE = 'wallaby'
 
 # This is noarch repository so we will use it on all architectures
