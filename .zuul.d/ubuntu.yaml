@@ -35,11 +35,15 @@
       jobs:
         - kolla-build-no-infra-wheels-ubuntu-source
         # Test rabbitmq and mariadb in multinode ceph jobs.
-        - kolla-ansible-ubuntu-source-ceph-ansible:
+        - kolla-ansible-ubuntu-source-cephadm:
             files: ^docker\/(base|cinder|glance|mariadb|openstack-base|rabbitmq)\/.*
+<<<<<<< HEAD   (2397ae Merge "centos: switch to RDO final release of Wallaby" into )
             vars:
               kolla_python_version: 3.8
         - kolla-ansible-ubuntu-source-upgrade-ceph-ansible:
+=======
+        - kolla-ansible-ubuntu-source-upgrade-cephadm:
+>>>>>>> CHANGE (84add5 [CI] Fix Ubuntu cephadm jobs names)
             files: ^docker\/(base|cinder|glance|mariadb|openstack-base|rabbitmq)\/.*
             vars:
               kolla_python_version: 3.8
