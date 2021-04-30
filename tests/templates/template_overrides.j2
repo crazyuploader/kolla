@@ -13,6 +13,7 @@ RUN echo registry={{ nodepool_npmjs_proxy }} > /etc/npmrc \
     && ln -s /etc/npmrc /usr/etc/npmrc
 
 {% raw %}
+<<<<<<< HEAD   (afa1e2 CI: use Debian/Ubuntu mirrors in base image)
 {% if base_distro == 'ubuntu' %}
 {% endraw %}
 
@@ -22,6 +23,8 @@ RUN echo 'APT::Get::AllowUnauthenticated "true";' > /etc/apt/apt.conf.d/99allow-
 
 {% raw %}
 {% endif %}
+=======
+>>>>>>> CHANGE (4a4823 [CI] Trust only infra mirrors)
 {% endblock %}
 
 {% block base_centos_repo_overrides_post_copy %}
@@ -76,16 +79,22 @@ RUN sed -i \
 {% if base_distro == "debian" %}
 {% endraw %}
 
-RUN sed -i -e "s|http://deb.debian.org|http://{{ nodepool_mirror_host }}|" \
-        -e "s|http://security.debian.org|http://{{ nodepool_mirror_host }}|" \
+RUN sed -i -e "s|http://deb.debian.org|[trusted=yes] http://{{ nodepool_mirror_host }}|" \
+        -e "s|http://security.debian.org|[trusted=yes] http://{{ nodepool_mirror_host }}|" \
         /etc/apt/sources.list
 
 {% raw %}
 {% elif base_distro == "ubuntu" %}
 {% endraw %}
 
+<<<<<<< HEAD   (afa1e2 CI: use Debian/Ubuntu mirrors in base image)
 RUN sed -i -e "s|http://archive.ubuntu.com|http://{{ nodepool_mirror_host }}|" \
         -e "s|http://ubuntu-cloud.archive.canonical.com/ubuntu|http://{{ nodepool_mirror_host }}/ubuntu-cloud-archive|" \
+=======
+RUN sed -i -e "s|mirror://mirrors.ubuntu.com/mirrors.txt|[trusted=yes] http://{{ nodepool_mirror_host }}/ubuntu/|" \
+        -e "s|http://ubuntu-cloud.archive.canonical.com/ubuntu|[trusted=yes] http://{{ nodepool_mirror_host }}/ubuntu-cloud-archive|" \
+        -e "s|http://ports.ubuntu.com|[trusted=yes] http://{{ nodepool_mirror_host }}/ubuntu-ports|" \
+>>>>>>> CHANGE (4a4823 [CI] Trust only infra mirrors)
         /etc/apt/sources.list
 
 {% raw %}
@@ -134,13 +143,29 @@ RUN sed -i \
 {% raw %}
 {% endif %}
 {% elif base_package_type == 'deb' %}
+<<<<<<< HEAD   (afa1e2 CI: use Debian/Ubuntu mirrors in base image)
 {% endraw %}
 RUN rm -f /etc/apt/apt.conf.d/99allow-unauthenticated /etc/apt/apt.conf.d/99allow-insecure-repos
 {% raw %}
 {% if base_distro == "ubuntu" %}
+=======
+{% if base_distro == "debian" %}
+>>>>>>> CHANGE (4a4823 [CI] Trust only infra mirrors)
 {% endraw %}
+<<<<<<< HEAD   (afa1e2 CI: use Debian/Ubuntu mirrors in base image)
 RUN sed -i -e "s|http://{{ nodepool_mirror_host }}/ubuntu-cloud-archive|http://ubuntu-cloud.archive.canonical.com/ubuntu|" \
         -e "s|http://{{ nodepool_mirror_host }}|http://archive.ubuntu.com|" \
+=======
+RUN sed -i -e "s|\[trusted=yes\] http://{{ nodepool_mirror_host }}|http://deb.debian.org|" \
+        -e "s|\[trusted=yes\] http://{{ nodepool_mirror_host }}|http://security.debian.org|" \
+        /etc/apt/sources.list
+{% raw %}
+{% elif base_distro == "ubuntu" %}
+{% endraw %}
+RUN sed -i -e "s|\[trusted=yes\] http://{{ nodepool_mirror_host }}/ubuntu/|mirror://mirrors.ubuntu.com/mirrors.txt|" \
+        -e "s|\[trusted=yes\] http://{{ nodepool_mirror_host }}/ubuntu-cloud-archive|http://ubuntu-cloud.archive.canonical.com/ubuntu|" \
+        -e "s|\[trusted=yes\] http://{{ nodepool_mirror_host }}/ubuntu-ports|http://ports.ubuntu.com|" \
+>>>>>>> CHANGE (4a4823 [CI] Trust only infra mirrors)
         /etc/apt/sources.list
 {% raw %}
 {% endif %}
