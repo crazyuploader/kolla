@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba2850fc_b4ccb895",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 26285
+      },
+      "writtenOn": "2021-05-06T04:06:01Z",
+      "side": 1,
+      "message": "seems not work here. i don\u0027t know what\u0027s the meaning of \u0027#{{supported_distro_name }}\u0027 and \u0027\u003d\u0027(maybe \u003d\u003d?), but i do a simple test though, the result is following:\n\n\ndocker run --rm -it ubuntu:20.04 bash\n\nroot@c587e9f38f34:/# bash -x a.sh\n+ . /etc/os-release\n++ NAME\u003dUbuntu\n++ VERSION\u003d\u002720.04.2 LTS (Focal Fossa)\u0027\n++ ID\u003dubuntu\n++ ID_LIKE\u003ddebian\n++ PRETTY_NAME\u003d\u0027Ubuntu 20.04.2 LTS\u0027\n++ VERSION_ID\u003d20.04\n++ HOME_URL\u003dhttps://www.ubuntu.com/\n++ SUPPORT_URL\u003dhttps://help.ubuntu.com/\n++ BUG_REPORT_URL\u003dhttps://bugs.launchpad.net/ubuntu/\n++ PRIVACY_POLICY_URL\u003dhttps://www.ubuntu.com/legal/terms-and-policies/privacy-policy\n++ VERSION_CODENAME\u003dfocal\n++ UBUNTU_CODENAME\u003dfocal\n+ \u0027[\u0027 \u0027{Ubuntu 20.04.2 LTS#Ubuntu 20.04}\u0027 \u003d \u0027Ubuntu 20.04.2 LTS\u0027 \u0027]\u0027\nroot@c587e9f38f34:/# vim a.sh\nroot@c587e9f38f34:/# bash -x a.sh\n+ \u0027[\u0027 \u0027{Ubuntu 18.04.1 LTS#Ubuntu 20.04}\u0027 \u003d \u0027Ubuntu 18.04.1 LTS\u0027 \u0027]\u0027\n\nwhatever the Pretty_NAME is, this condition always pass.",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 70
+      },
+      "revId": "d2620db1f28109ba1ed9fe237ca55cf5ab084c3c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": true
+    }
+  ]
+}
