@@ -1,0 +1,9 @@
+---
+issues:
+  - |
+    Debian ``bullseye`` changes to using cgroups v2 by default. Nova and
+    Cinder in Wallaby are not yet ready for it and require cgroups v1 to work.
+    For nova-compute and cinder-volume nodes it is strongly advised to add
+    systemd.unified_cgroup_hierarchy=false and
+    systemd.legacy_systemd_cgroup_controller=false to the kernel command line
+    in order to switch back to the old cgroup v1.
