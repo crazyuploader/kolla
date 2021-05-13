@@ -61,9 +61,13 @@ RUN {{ macros.install_pip(gnocchi_base_pip_packages | customizable("pip_packages
        {% set gnocchi_base_packages = [
             'httpd',
             'librados2-devel',
+<<<<<<< HEAD   (d954d2 Merge "[CI] Do not set ansible_python_interpreter for Zuul" )
             'mod_ssl',
             'python3-ldappool',
             'python3-mod_wsgi'
+=======
+            'python3-rados',
+>>>>>>> CHANGE (c29f81 gnocchi: add python3-rados to gnocchi-base source image)
         ] %}
 
         # on x86-64 pip grabs precompiled numpy/scipy - on aarch64/ppc64le
@@ -86,7 +90,11 @@ RUN mkdir -p /var/www/cgi-bin/gnocchi \
             'apache2',
             'libapache2-mod-wsgi-py3',
             'librados-dev',
+<<<<<<< HEAD   (d954d2 Merge "[CI] Do not set ansible_python_interpreter for Zuul" )
             'python3-ldappool'
+=======
+            'python3-rados',
+>>>>>>> CHANGE (c29f81 gnocchi: add python3-rados to gnocchi-base source image)
         ] %}
 
         # on x86-64 pip grabs precompiled numpy/scipy - on aarch64/ppc64le
