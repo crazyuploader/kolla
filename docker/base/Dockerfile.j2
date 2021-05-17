@@ -259,15 +259,8 @@ COPY dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footpr
 {% endblock %}
 
 {% block base_ubuntu_package_sources_list %}
-{% if base_distro == 'debian' or ( base_distro == 'ubuntu' and base_arch == 'x86_64' ) %}
-COPY sources.list.{{ base_distro }} /etc/apt/sources.list
-{% else %}
-COPY sources.list.{{ base_distro }}.{{ base_arch }} /etc/apt/sources.list
-{% endif %}
 COPY sources.list /etc/apt/sources.list.d/kolla-custom.list
 {% endblock %}
-
-{% block base_debian_after_sources_list %}{% endblock %}
 
 {# install Debian Openstack repos - they are not mirrored on CI #}
 {% if base_distro == 'debian' %}
@@ -279,7 +272,20 @@ RUN apt update \
  && apt --purge autoremove -y \
  && apt clean
 
+{# install Ubuntu Openstack repos and disable non-free repositories #}
+{% elif base_distro == 'ubuntu' %}
+
+RUN sed -i -e "/multiverse$/d" -e "s/main restricted$/main/g" /etc/apt/sources.list \
+ && apt update \
+ && apt install -y --no-install-recommends software-properties-common \
+ && add-apt-repository cloud-archive:xena \
+ && apt purge -y software-properties-common \
+ && apt --purge autoremove -y \
+ && apt clean
+
 {% endif %}
+
+{% block base_debian_after_sources_list %}{% endblock %}
 
 {% block base_ubuntu_package_apt_preferences %}
 COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
