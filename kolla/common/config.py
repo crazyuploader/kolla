@@ -122,7 +122,6 @@ _PROFILE_OPTS = [
                 help='Aux Images'),
     cfg.ListOpt('default',
                 default=[
-                    'chrony',
                     'cron',
                     'kolla-toolbox',
                     'fluentd',
@@ -760,7 +759,7 @@ USERS = {
         'uid': 42405,
         'gid': 42405,
     },
-    'chrony-user': {
+    'chrony-user': {  # unused user (chrony dropped)
         'uid': 42406,
         'gid': 42406,
     },
