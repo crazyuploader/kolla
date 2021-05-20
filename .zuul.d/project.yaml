@@ -1,8 +1,8 @@
 ---
 - project:
-    templates:
-      - openstack-python3-xena-jobs
-      - check-requirements
-      - publish-openstack-docs-pti
-      - release-notes-jobs-python3
-      - periodic-stable-jobs
+    check:
+      jobs:
+        - kolla-ansible-ubuntu-source-upgrade:
+            voting: true
+        - kolla-ansible-ubuntu-source-upgrade-cephadm:
+            voting: true
