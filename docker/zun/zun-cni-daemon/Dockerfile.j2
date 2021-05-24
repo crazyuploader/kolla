@@ -36,9 +36,16 @@ COPY zun_sudoers /etc/sudoers.d/kolla_zun_sudoers
 RUN chmod 750 /etc/sudoers.d \
     && chmod 640 /etc/sudoers.d/kolla_zun_sudoers
 
-RUN curl -o /tmp/cni-plugins-v0.7.1.tgz https://github.com/containernetworking/plugins/releases/download/v0.7.1/cni-plugins-amd64-v0.7.1.tgz \
-    && tar -C /opt -xzvf /tmp/cni-plugins-v0.7.1.tgz ./loopback \
-    && rm -f /tmp/cni-plugins-v0.7.1.tgz
+{% set zun_cni_plugins_github = {
+    'repo': 'containernetworking/plugins',
+    'release_tag': 'v0.7.1',
+    'output': '/tmp/cni-plugins.tgz',
+    'sha512sum': '02ba740e7eea26a5e6aa03eb54e0a237fdeb960afae037e9de8ab325e76f304f6cd081db3d1d6c9ebdb045cec0534ad434921665cbfe1e5e6d98966974842ab6'
+    } %}
+
+{{ macros.github_download_release_tarball(zun_cni_plugins_github) }} \
+    && tar -C /opt -xzvf /tmp/cni-plugins.tgz ./loopback \
+    && rm -f /tmp/cni-plugins.tgz
 
 {% block zun_cni_daemon_footer %}{% endblock %}
 {% block footer %}{% endblock %}
