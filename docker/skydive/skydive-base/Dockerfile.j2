@@ -16,7 +16,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 RUN echo 'image on {{ base_distro }} is not yet available on non x86_64 platforms' \
     && /bin/false
 {% else %}
-RUN curl -o /usr/bin/skydive "https://github.com/skydive-project/skydive/releases/download/v0.26.0/skydive" \
+ARG github_repo='skydive-project/skydive'
+ARG github_release='v0.27.0'
+ARG github_asset='skydive'
+ARG github_output='/usr/bin/skydive'
+ARG github_sha512sum='6304104ec6fa033bab9effccca229cb9a084ce965ca1f2e0edfc3196fb259c0cc0cdb67d0bac685adc7ed9f2ebd8cd46284c210d41e0c2b1d1b86ef80a5287bb'
+RUN {{ macros.github_download_asset('$github_repo', '$github_release', '$github_asset', '$github_output', '$github_sha512sum') }} \
     && chmod +x /usr/bin/skydive
 {% endif %}
 
