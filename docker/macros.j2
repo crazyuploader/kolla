@@ -85,3 +85,13 @@ RUN usermod --append --home {{ homedir }} --groups kolla {{ name }} \
 ENV KOLLA_INSTALL_TYPE={{ install_type }} \
     KOLLA_INSTALL_METATYPE={{ install_metatype }}
 {% endmacro %}
+
+{% macro github_download_tarball(source) -%}
+RUN export url=$(curl https://api.github.com/repos/{{ source['repo'] }}/releases/tags/{{ source['release_tag'] }} | grep -Po '"tarball_url": "\K.*?(?=")'); \
+    curl -o {{ source['output'] }} ${url} && echo "{{ source['sha512sum'] }} {{ source['output'] }}" | sha512sum -c
+{%- endmacro %}
+
+{% macro github_download_asset(source) -%}
+RUN export url=$(curl https://api.github.com/repos/{{ source['repo'] }}/releases/tags/{{ source['release_tag'] }} | grep -Po '"browser_download_url": "\K.*{{ source['file'] }}?(?=")'); \
+    curl -o {{ source['output'] }} ${url} && echo "{{ source['sha512sum'] }} {{ source['output'] }}" | sha512sum -c
+{%- endmacro %}
