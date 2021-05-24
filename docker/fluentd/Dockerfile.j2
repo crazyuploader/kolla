@@ -104,10 +104,14 @@ RUN ln -s /bin/mkdir /usr/bin/mkdir
 
 {% block fluentd_monasca_plugin_install %}
 # Build and install Fluentd output plugin for Monasca API
-ARG monasca_output_plugin_tag=1.0.2
-ARG monasca_output_plugin_url=https://github.com/monasca/fluentd-monasca/archive/$monasca_output_plugin_tag.tar.gz
+{% set fluentd_monasca_plugin_github = {
+    'repo': 'monasca/fluentd-monasca',
+    'tag': '1.0.2',
+    'output': '/tmp/fluentd-monasca.tar.gz',
+    'sha512sum': 'b2963c92a65dc1479bf202adc434e7abde1be35eecff64a9e48e63c0d123de3cc0488383cdd24c398f13de8d37c01eaa0ba06bdac43d0c0d2588a1fc346a9a36'
+    } %}
 
-RUN curl $monasca_output_plugin_url -o /tmp/fluentd-monasca.tar.gz \
+{{ macros.github_download_tag_tarball(fluentd_monasca_plugin_github) }} \
     && tar -xvf /tmp/fluentd-monasca.tar.gz -C /tmp \
     && cd /tmp/fluentd-monasca-* \
 {%- if fluentd_user == 'fluentd' %}
