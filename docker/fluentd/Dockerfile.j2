@@ -120,6 +120,10 @@ RUN curl $monasca_output_plugin_url -o /tmp/fluentd-monasca.tar.gz \
 
 {% endblock %}
 
+COPY fluentd-tsv-logger.py /fluentd-tsv-logger.py
+RUN chmod 700 /fluentd-tsv-logger.py \
+    && chown {{ fluentd_user }}: /fluentd-tsv-logger.py
+
 {% block fluentd_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 
