@@ -244,7 +244,8 @@ RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("cen
         'sudo',
         'tar',
         'util-linux-user',
-        'which'
+        'which',
+        'dumb-init'
 ] %}
 
 # Install base packages
@@ -320,8 +321,9 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
    'python3-pip',
    'socat',
    'sudo',
-   'tgt']
-%}
+   'tgt',
+   'dumb-init'
+] %}
 
 {% if base_distro == 'ubuntu' %}
     {# 391A9AA2147192839E9DB0315EDB1B62EC4926EA -- Canonical Cloud Archive Signing Key <ftpmaster@canonical.com> #}
@@ -402,11 +404,15 @@ COPY sudoers /etc/sudoers
 
 {% if use_dumb_init %}
 
+{% block dumb_init_version %}
+ENV dumb_init_version=1.2.2
+{% endblock %}
+
 {% block dumb_init_installation %}
-
-RUN curl https://github.com/Yelp/dumb-init/releases/download/v1.2.2/dumb-init_1.2.2_{{debian_arch}} -o /usr/local/bin/dumb-init \
+{% if install_type == 'source' %}
+RUN curl https://github.com/Yelp/dumb-init/releases/download/v${dumb_init_version}/dumb-init_${dumb_init_version}_{{debian_arch}} -o /usr/local/bin/dumb-init \
     && chmod +x /usr/local/bin/dumb-init
-
+{% endif %}
 {% endblock %}
 
 ENTRYPOINT ["dumb-init", "--single-child", "--"]
