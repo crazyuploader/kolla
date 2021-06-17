@@ -330,6 +330,11 @@ RUN yum-config-manager --enable rhel-7-server-optional-rpms \
     {% if install_type == 'binary' %}
 {% set base_centos_binary_packages = [
         'ca-certificates',
+<<<<<<< HEAD   (fa53a6 Fix _get_images_dir when pip-installed with --user)
+=======
+        'curl',
+        'dumb-init',
+>>>>>>> CHANGE (5940d1 Improve offline build scenario.)
         'findutils',
         'iproute',
         'iscsi-initiator-utils',
@@ -458,6 +463,7 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
 {% set base_apt_packages = [
    'apt-utils',
    'curl',
+   'dumb-init',
    'gawk',
    'iproute2',
    'kmod',
@@ -469,8 +475,8 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
    'python3-pip',
    'socat',
    'sudo',
-   'tgt']
-%}
+   'tgt'
+] %}
 
 {% set base_compiler_packages = [
     'build-essential'
@@ -575,6 +581,7 @@ COPY httpd_setup.sh /usr/local/bin/kolla_httpd_setup
 COPY sudoers /etc/sudoers
 
 {% if use_dumb_init %}
+<<<<<<< HEAD   (fa53a6 Fix _get_images_dir when pip-installed with --user)
 
 {% block dumb_init_installation %}
 {% if base_arch == 'x86_64' %}
@@ -598,8 +605,9 @@ RUN curl -sSL http://deb.debian.org/debian/pool/main/d/dumb-init/{{dumb_init_pac
 {% endif %}
 {% endblock %}
 
+=======
+>>>>>>> CHANGE (5940d1 Improve offline build scenario.)
 ENTRYPOINT ["dumb-init", "--single-child", "--"]
-
 {% endif %}
 
 RUN touch /usr/local/bin/kolla_extend_start \
