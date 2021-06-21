@@ -8,7 +8,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% import "macros.j2" as macros with context %}
 
 {% block prometheus_cadvisor_repository_version %}
-ENV prometheus_cadvisor_version=0.35.0
+ENV prometheus_cadvisor_version=0.38.7
 {% endblock %}
 
 {% if base_arch in ['x86_64'] %}
@@ -24,7 +24,7 @@ RUN curl -o /opt/cadvisor https://github.com/google/cadvisor/releases/download/v
         {% set cadvisor_packages = [
              'libjs-bootstrap',
              'libjs-jquery',
-             'https://snapshot.debian.org/archive/debian/20180503T060640Z/pool/main/c/cadvisor/cadvisor_0.27.1+dfsg2-1_arm64.deb'
+             'https://snapshot.debian.org/archive/debian/20210601T022916Z/pool/main/c/cadvisor/cadvisor_0.38.7+ds1-2+b3_amd64.deb'
         ] %}
 
 {{ macros.install_packages(cadvisor_packages | customizable("packages")) }}
