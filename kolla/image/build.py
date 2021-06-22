@@ -160,14 +160,16 @@ UNBUILDABLE_IMAGES = {
     },
 
     'debian+binary': {
-        "cloudkitty-base",       # no support in Dockerfile
         "nova-serialproxy",      # no binary package
         "tacker-base",           # no binary package
     },
 
     'ubuntu+binary': {
+<<<<<<< HEAD   (3567cf ironic-neutron-agent: enable for Debuntu binary)
         "cloudkitty-base",
         "rally",
+=======
+>>>>>>> CHANGE (11b445 Allow build debian/ubuntu-binary cloudkitty images)
         "senlin-conductor",  # no binary package
         "senlin-health-manager",  # no binary package
         "tacker-base",
