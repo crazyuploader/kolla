@@ -138,7 +138,6 @@ UNBUILDABLE_IMAGES = {
     },
 
     'debian+binary': {
-        "cloudkitty-base",       # no support in Dockerfile
         "ironic-neutron-agent",  # no support in Dockerfile
         "nova-serialproxy",      # no binary package
         "tacker-base",           # no binary package

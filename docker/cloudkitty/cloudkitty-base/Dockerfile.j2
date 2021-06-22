@@ -18,8 +18,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
     {% elif base_package_type == 'deb' %}
 
+        {% if base_distro == 'debian' %}
+        {% set cloudkitty_base_packages = [
+                'cloudkitty-common',
+        ] %}
+        {% else %}
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
     && /bin/false
+        {% endif %}
 
     {% endif %}
 
