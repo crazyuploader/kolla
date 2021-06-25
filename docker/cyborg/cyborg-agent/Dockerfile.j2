@@ -23,7 +23,7 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}'  \
 
 {{ macros.install_packages(cyborg_agent_packages | customizable("packages")) }}
 
-RUN {{ macros.install_pip(cyborg_agent_pip_packages | customizable("pip_packages")) }} 
+RUN {{ macros.install_pip(cyborg_agent_pip_packages | customizable("pip_packages")) }}
 
 {% if base_package_type == 'rpm' %}
 
