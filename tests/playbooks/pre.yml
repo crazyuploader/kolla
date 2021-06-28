@@ -53,9 +53,30 @@
       when:
         ansible_os_family == "Debian"
 
+<<<<<<< HEAD   (fa53a6 Fix _get_images_dir when pip-installed with --user)
     - name: Upgrade pip to latest version
       # NOTE(mnasiadka): pip 8.x delivered with EPEL has problems installing
       # zipp and configparser
+=======
+    - name: Create virtualenv
+      command: python3 -m virtualenv {{ virtualenv_path }} --python python3
+
+    - name: Install kolla
+      command: "{{ virtualenv_path }}/bin/python -m pip install {{ zuul.project.src_dir }}"
+
+    - name: Configure Docker repo for Debian/Ubuntu
+      block:
+        - name: Add key for Docker APT repository
+          apt_key:
+            url: "{{ nodepool_docker_proxy }}/{{ ansible_distribution | lower }}/gpg"
+            state: present
+
+        - name: Add Docker APT repository
+          apt_repository:
+            repo: "deb {{ nodepool_docker_proxy }}/{{ ansible_distribution | lower }} {{ ansible_distribution_release }} stable"
+            state: present
+      when: ansible_os_family == "Debian"
+>>>>>>> CHANGE (ce988a [CI] Do not set ansible_python_interpreter for Zuul)
       become: true
       command: "pip install --upgrade pip"
 
