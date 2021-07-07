@@ -9,6 +9,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='masakari') }}
 
+RUN groupadd --system haclient --gid 189 \
+    && useradd --system --gid 189 --uid 189 \
+       --shell {% if base_distro in ['debian','ubuntu'] %}/usr/sbin/nologin{% else %}/sbin/nologin{% endif %} \
+       --comment "Cluster user" \
+       --home {% if base_distro in ['debian','ubuntu'] %}/var/lib/pacemaker{% else %}/home/hacluster{% endif %} hacluster
+
 {% if install_type == 'binary' %}
 
     {% if base_package_type == 'rpm' %}
