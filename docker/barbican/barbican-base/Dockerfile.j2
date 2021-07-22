@@ -44,6 +44,7 @@ RUN ln -s barbican-base-source/* barbican \
 
 {% endif %}
 
+RUN pip freeze
 COPY barbican_sudoers /etc/sudoers.d/kolla_barbican_sudoers
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
