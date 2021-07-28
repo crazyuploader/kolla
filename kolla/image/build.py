@@ -884,6 +884,7 @@ class KollaWorker(object):
                     'uid': user.uid,
                     'gid': user.gid,
                     'group': user.group,
+                    'home': user.home,
                 }
         return ret
 
