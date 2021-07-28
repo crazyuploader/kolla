@@ -1021,6 +1021,21 @@ USERS = {
     'masakari-user': {
         'uid': 42485,
         'gid': 42485,
+    },
+    'hacluster-user': {
+        'uid': 42486,
+        'gid': 42486,
+        'group': 'haclient',
+    },
+    'tcpdump-user': {
+        'uid': 42487,
+        'gid': 42487,
+        'home': '/nonexistent',
+    },
+    'messagebus-user': {
+        'uid': 42488,
+        'gid': 42488,
+        'home': '/nonexistent',
     }
 }
 
