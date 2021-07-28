@@ -257,7 +257,8 @@ RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("cen
 # enlarge 'system users' range so 'haproxy' package will not complain
 # see https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=939470
 RUN cat /tmp/kolla_bashrc >> /etc/bash.bashrc \
-    && sed -i -e s/LAST_SYSTEM_UID=999/LAST_SYSTEM_UID=59999/g /etc/adduser.conf
+    && sed -i -e s/LAST_SYSTEM_UID=999/LAST_SYSTEM_UID=59999/g \
+              -e s/LAST_SYSTEM_GID=999/LAST_SYSTEM_GID=59999/g /etc/adduser.conf
 
 # This will prevent questions from being asked during the install
 ENV DEBIAN_FRONTEND noninteractive
