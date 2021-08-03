@@ -22,6 +22,30 @@
       "revId": "1119f7401a728a3ee97cf9af0e2d467bb67cda6f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f40eefcd_8b3f78a0",
+        "filename": "docker/mariadb/mariadb-arbitrator/extend_start.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2021-08-03T09:32:47Z",
+      "side": 1,
+      "message": "Well, kolla image is executed via kolla-ansible, so yes, if not defined in hostvars, MARIADB_SHARD_ID is defined by kolla-ansible to some default value (implemented but not merged https://review.opendev.org/c/openstack/kolla-ansible/+/780811)\n\nNormally you would have only /etc/garbd/gardb.cfg, but in https://review.opendev.org/c/openstack/kolla-ansible/+/766952 (doc https://review.opendev.org/c/openstack/kolla-ansible/+/792882), mariadb was reworked to support \"shards\", so you can give some ID to group of mariadb servers and can have several clusters separately which is usefull for example to split load to galeras ..per service (if proxysql used).\n\nMariadb-arbitrator in kolla and kolla-ansible is implemented in way you can have one server as arbitrator for all clusters (different name of garbd config, and different port, calculated from id in some third geo-location), or you can have arbitrator per host, or you will not use arbitrator and you will remain in original solution with 3 mariadb nodes per cluster - based on hostvars defined in inventory.",
+      "parentUuid": "6023d2ac_fbbdeff7",
+      "range": {
+        "startLine": 15,
+        "startChar": 35,
+        "endLine": 15,
+        "endChar": 51
+      },
+      "revId": "1119f7401a728a3ee97cf9af0e2d467bb67cda6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": true
     }
   ]
 }
