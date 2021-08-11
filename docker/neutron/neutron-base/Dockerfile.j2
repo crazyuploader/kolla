@@ -27,6 +27,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python3-oslo-vmware'
         ] %}
 
+RUN mkdir -p /etc/neutron \
+    && ln -s /usr/share/neutron/api-paste.ini /etc/neutron/api-paste.ini
+
     {% elif base_package_type == 'deb' %}
 
         {% set neutron_base_packages = [
