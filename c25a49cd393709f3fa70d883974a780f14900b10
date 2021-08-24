@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a044ee0c_58089c5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 32398
+      },
+      "writtenOn": "2021-08-24T14:32:34Z",
+      "side": 1,
+      "message": "This is only valid if your containers are based on bash as shell terminals, for instance official Prometheus container use a binary endpoint directly leading to braces madness on vars substitution.\n\nThere is a visual benefit to get expansion used everywhere and as it doesn\u0027t bring any pitfall we should keep it.",
+      "parentUuid": "45c0fab4_0cd07012",
+      "range": {
+        "startLine": 10,
+        "startChar": 56,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "c25a49cd393709f3fa70d883974a780f14900b10",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b980ac5_60f342c8",
         "filename": "docker/fluentd/Dockerfile.j2",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "this is needed for support at least, the engineer can see the version of the plugin and the url  in runtime. BTW, the another one and the only one place where ARG is used - the prometheus-mtail container. all the other containers, for example zookeeper, kafka and all the prometheus uses ENV already.",
       "parentUuid": "1b980ac5_60f342c8",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 118
+      },
+      "revId": "c25a49cd393709f3fa70d883974a780f14900b10",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b28d48_dd58b242",
+        "filename": "docker/fluentd/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 32398
+      },
+      "writtenOn": "2021-08-24T14:32:34Z",
+      "side": 1,
+      "message": "ARG should be used everywhere instead of ENV, we shouldn\u0027t keep useless variables at runtime, even for engineers.\n\nIf your engineers want to get the info they can have it from opendev repos.",
+      "parentUuid": "ebebc4f0_a7663d98",
       "range": {
         "startLine": 107,
         "startChar": 0,
