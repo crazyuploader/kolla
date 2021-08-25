@@ -25,6 +25,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.configure_user(name='elasticsearch') }}
 
 {% set elasticsearch_curator_pip_packages = [
+    # NOTE(parallax): here pin due to bug https://bugs.launchpad.net/kolla/+bug/1941073
+    'elasticsearch==7.13.4',
     'elasticsearch-curator'
 ] %}
 
