@@ -254,10 +254,12 @@ COPY dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footpr
 {% block base_ubuntu_package_pre %}
 # curl and ca-certificates to fetch remote keys via http
 # gnupg to fetch keys directly from keyserver
+# ubuntu-cloud-keyring to install UCA packages
 {% set base_ubuntu_package_pre_packages = [
     'ca-certificates',
     'curl',
-    'gnupg'
+    'gnupg',
+    'ubuntu-cloud-keyring'
 ] %}
 {{ macros.install_packages(base_ubuntu_package_pre_packages | customizable("base_ubuntu_package_pre_packages")) }}
 {% endblock %}
