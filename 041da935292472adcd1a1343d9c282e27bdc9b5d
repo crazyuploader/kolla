@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8d429008_42b480e0",
+        "filename": "docker/elasticsearch/elasticsearch-curator/Dockerfile.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2021-08-30T14:32:16Z",
+      "side": 1,
+      "message": "Is it good idea to pin to specific version ? I am asking because 7.14.0 has in release note this: \n\n\"Added check that client is connected to an Elasticsearch cluster. If the client isn’t connected to a supported Elasticsearch cluster the UnsupportedProductError exception will be raised.\"\n\nWhen I check a code (https://github.com/elastic/elasticsearch-py/blob/v7.14.0/elasticsearch/transport.py#L677) there is 7.14.0+ supported (and there are some more checks)\n\nVersion, build_flavor, x-elastic-product etc ... :\n\nhttps://github.com/elastic/elasticsearch-py/blob/v7.14.0/elasticsearch/transport.py#L633-L681\n\nKolla image reporting \n\n* Connected to 192.168.205.11 (192.168.205.11) port 9200 (#0)\n\u003e GET / HTTP/1.1\n\u003e Host: 192.168.205.11:9200\n\u003e User-Agent: curl/7.68.0\n\u003e Accept: */*\n\u003e \n* Mark bundle as not supporting multiuse\n\u003c HTTP/1.1 200 OK\n\u003c content-type: application/json; charset\u003dUTF-8\n\u003c content-length: 536\n\u003c \n{\n  \"name\" : \"192.168.205.11\",\n  \"cluster_name\" : \"kolla_logging\",\n  \"cluster_uuid\" : \"mg0k-R6LQGGhlovgrbTRMA\",\n  \"version\" : {\n    \"number\" : \"7.10.2\",\n    \"build_flavor\" : \"oss\",\n    \"build_type\" : \"deb\",\n    \"build_hash\" : \"747e1cc71def077253878a59143c1f785afa92b9\",\n    \"build_date\" : \"2021-01-13T00:42:12.435326Z\",\n    \"build_snapshot\" : false,\n    \"lucene_version\" : \"8.7.0\",\n    \"minimum_wire_compatibility_version\" : \"6.8.0\",\n    \"minimum_index_compatibility_version\" : \"6.0.0-beta1\"\n  },\n  \"tagline\" : \"You Know, for Search\"\n}\n\n\n\nI\u0027m not saying this is bad ..I am just confused, because don\u0027t know how to solve this to future \nDoes it mean that we will have to use old library ? Until they will support oss version (If they will of course) ?\n\nFor now this makes sense for me and giving +1.",
+      "revId": "041da935292472adcd1a1343d9c282e27bdc9b5d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c48a5eb3_b9c1f9b8",
         "filename": "releasenotes/notes/fix-elasticsearch-curator-7876896ebbd41ad3.yaml",
         "patchSetId": 4
