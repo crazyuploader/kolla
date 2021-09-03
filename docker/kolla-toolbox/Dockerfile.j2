@@ -82,7 +82,7 @@ RUN mkdir -p /requirements \
 ENV PATH {{ virtualenv_path }}/bin:$PATH
 
 {% set kolla_toolbox_pip_packages = [
-        'ansible==2.10.*',
+        'ansible-core==2.11.*',
         'cmd2',
         'influxdb',
         'mysqlclient',
@@ -104,11 +104,14 @@ ENV ANSIBLE_LIBRARY /usr/share/ansible:$ANSIBLE_LIBRARY
 
 COPY find_disks.py /usr/share/ansible/
 COPY ansible.cfg /var/lib/ansible/.ansible.cfg
-RUN chmod 644 /usr/share/ansible/find_disks.py \
+RUN chown ansible:ansible /var/lib/ansible/.ansible.cfg \
+    && chmod 644 /usr/share/ansible/find_disks.py \
               /var/lib/ansible/.ansible.cfg
 
 COPY ansible_sudoers /etc/sudoers.d/kolla_ansible_sudoers
 RUN chmod 440 /etc/sudoers.d/kolla_ansible_sudoers
+
+ENV ANSIBLE_CONFIG /var/lib/ansible/.ansible.cfg
 
 {% block kolla_toolbox_footer %}{% endblock %}
 {% block footer %}{% endblock %}
