@@ -17,6 +17,7 @@ Package: erlang*
 Pin: version 1:23.*
 Pin-Priority: 1000
 
+<<<<<<< HEAD   (d2e8eb [CI] Fix periodic publish of centos8 images)
 # We do not want packages from this repo
 Package: *
 Pin: release o=obs://private/home:marcin.juszkiewicz/debian-buster
@@ -51,3 +52,9 @@ Pin-Priority: 700
 Package: libpmem1 libndctl6 libdaxctl1 pmdk-tools libpmemblk1 libpmemlog1 libpmemobj1 libpmempool1 liburing1 libfdt1
 Pin: release n=buster-backports
 Pin-Priority: 700
+=======
+# FIXME(mgoddard): Pinning to 4.0.* to avoid bug 1930867.
+Package: td-agent*
+Pin: version 4.0.*
+Pin-Priority: 1000
+>>>>>>> CHANGE (1ec1d8 Pin td-agent to 4.0.* also on Debian)
