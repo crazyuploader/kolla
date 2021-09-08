@@ -16,6 +16,24 @@
       "revId": "88f1e32aa997b2b8c3627cd4b2128402262fdef4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25a51253_3f3bd879",
+        "filename": "docker/kolla-toolbox/extend_start.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 22629
+      },
+      "writtenOn": "2021-09-08T09:08:11Z",
+      "side": 1,
+      "message": "Yes it is, config.json only changes permissions of files on startup, on first startup - the file is not there. So first kolla_toolbox module invocation creates ansible.log using ansible user as owner and 644, and then rabbitmq-service roles uses rabbitmq user - and it fails ;-)\nWe could make a change in the kolla startup scripts to create an empty file if it doesn\u0027t exist and set proper permissions - we could get rid of this type of scripts baked in the images.",
+      "parentUuid": "e94f6108_278086b4",
+      "revId": "88f1e32aa997b2b8c3627cd4b2128402262fdef4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": true
     }
   ]
 }
