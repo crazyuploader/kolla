@@ -25,9 +25,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% elif install_type == 'source' %}
 
-        {% set nova_novncproxy_packages = [
-            'novnc'
-        ] %}
+{# NOTE: Copy vnc_lite.html as vnc_auto.html just like CentOS Cloud SIG does #}
+{#       https://git.centos.org/rpms/novnc/blob/c9s-sig-cloud-openstack-xena/f/SPECS/novnc.spec#_32 #}
+RUN curl https://github.com/novnc/noVNC/archive/refs/tags/v1.2.0.tar.gz -o /tmp/novnc.tar.gz \
+    && mkdir -p /usr/share/novnc \
+    && tar -zxf /tmp/novnc.tar.gz --strip-components=1 -C /usr/share/novnc \
+    && cp /usr/share/novnc/vnc_lite.html /usr/share/novnc/vnc_auto.html
 
 {% endif %}
 
