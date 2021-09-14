@@ -117,6 +117,15 @@ UNBUILDABLE_IMAGES = {
         "qdrouterd",
     },
 
+    'rocky': {
+        "bifrost-base",   # Not supported on Rocky Linux
+        "hacluster-pcs",  # crmsh package missing
+        "ovsdpdk",        # Not supported on Rocky Linux
+        "swift-base",     # liberasurecoding-devel package missing
+        "tgtd",           # Not supported on Rocky Linux
+        "qdrouterd",      # qdrouterd packages missing
+    },
+
     'ubuntu': {
         "qdrouterd",  # There is no qdrouterd package for ubuntu bionic
     },
@@ -661,6 +670,16 @@ class KollaWorker(object):
             self.conf.distro_python_version = "3.9"
             self.distro_package_manager = 'apt'
             self.base_package_type = 'deb'
+        elif self.base in ['rocky']:
+            self.conf.distro_python_version = "3.6"
+            self.distro_package_manager = 'dnf'
+            self.base_package_type = 'rpm'
+            # No delorean for Rocky Linux
+            self.rpm_setup = []
+            # Only source builds supported on Rocky Linux
+            if self.install_type == 'binary':
+                LOG.error("install_type binary for Rocky Linux is not supported")
+                sys.exit(1)
         elif self.base in ['ubuntu']:
             self.conf.distro_python_version = "3.8"
             self.distro_package_manager = 'apt'

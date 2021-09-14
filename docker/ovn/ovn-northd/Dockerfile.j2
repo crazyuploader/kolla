@@ -8,9 +8,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% import "macros.j2" as macros with context %}
 
 {% if base_package_type == 'rpm' %}
-    {% set ovn_northd_packages = [
-        'openvswitch-ovn-central',
-    ] %}
+    {% if base_distro == 'rocky' %}
+        {% set ovn_northd_packages = [
+            'ovn-2021-central',
+        ] %}
+    {% else %}
+        {% set ovn_northd_packages = [
+            'openvswitch-ovn-central',
+        ] %}
+    {% endif %}
 
 {% elif base_package_type == 'deb' %}
     {% set ovn_northd_packages = [
