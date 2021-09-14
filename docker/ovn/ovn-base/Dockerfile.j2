@@ -8,9 +8,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% import "macros.j2" as macros with context %}
 
 {% if base_package_type == 'rpm' %}
-    {% set ovn_base_packages = [
-        'openvswitch-ovn-common',
-    ] %}
+    {% if base_distro == 'rocky' %}
+        {% set ovn_base_packages = [
+            'ovn-2021',
+        ] %}
+    {% else %}
+        {% set ovn_base_packages = [
+            'openvswitch-ovn-common',
+        ] %}
+    {% endif %}
 
 {% elif base_distro in ['debian'] %}
     # NOTE(hrw): 'ovn-common' is provided by 'openvswitch-common'
