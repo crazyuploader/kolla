@@ -32,7 +32,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
 
-        {% set manila_base_packages = ['openvswitch'] %}
+        {% if base_distro == 'rocky' %}
+            {% set manila_base_packages = ['openvswitch2.13'] %}
+        {% else %}
+            {% set manila_base_packages = ['openvswitch'] %}
+        {% endif %}
 
     {% elif base_package_type == 'deb' %}
 
