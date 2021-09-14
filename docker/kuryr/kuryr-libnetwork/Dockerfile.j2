@@ -17,9 +17,15 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
 
-        {% set kuryr_libnetwork_packages = [
-            'openvswitch'
-        ] %}
+        {% if base_distro == 'rocky' %}
+            {% set kuryr_libnetwork_packages = [
+                'openvswitch2.13'
+            ] %}
+        {% else %}
+            {% set kuryr_libnetwork_packages = [
+                'openvswitch'
+            ] %}
+        {% endif %}
 
     {% elif base_package_type == 'deb' %}
 
