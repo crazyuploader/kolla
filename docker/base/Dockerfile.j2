@@ -144,8 +144,6 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
 
 {% block base_centos_repo_overrides_post_rpm %}{% endblock %}
 
-    {% if base_distro == 'centos' %}
-
 {% block base_centos_gpg_key_import %}
 {% endblock %}
 
@@ -156,9 +154,7 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
     'centos-release-advanced-virtualization',
     'centos-release-ceph-pacific',
     'centos-release-nfv-extras',
-    'centos-release-nfv-openvswitch',
     'centos-release-opstools',
-    'centos-release-rabbitmq-38',
     'epel-release',
 ] %}
 
@@ -173,14 +169,10 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
 # to go away - they are from delorean or rdo-release-wallaby package
 # https://review.rdoproject.org/r/c/rdo-infra/ansible-role-dlrn/+/33241
 {% set base_centos_yum_repos_to_disable = [
-    'advanced-virtualization',
     'centos-nfv-extras',
-    'centos-nfv-ovs',
     'centos-advanced-virtualization',
     'centos-ceph-pacific',
-    'centos-nfv-openvswitch',
     'centos-opstools',
-    'centos-rabbitmq-38',
     'epel',
     'epel-modular',
 ] %}
@@ -189,6 +181,22 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
     {% set base_centos_yum_repos_to_disable = base_centos_yum_repos_to_disable + [
         'influxdb',
     ] %}
+{% endif %}
+
+{% if base_distro == 'centos' %}
+
+    {% set base_centos_yum_repo_packages = base_centos_yum_repo_packages + [
+        'centos-release-nfv-openvswitch',
+        'centos-release-rabbitmq-38',
+    ] %}
+
+    {% set base_centos_yum_repos_to_disable = [
+        'advanced-virtualization',
+        'centos-nfv-ovs',
+        'centos-nfv-openvswitch',
+        'centos-rabbitmq-38',
+    ] %}
+
 {% endif %}
 
 RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("centos_yum_repo_packages"), chain=True, clean=False) }}
@@ -201,9 +209,6 @@ RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("cen
 {% block base_centos_repo_overrides_post_yum %}{% endblock -%}
     && {{ macros.rpm_security_update(clean_package_cache) }}
 
-    {%- endif %}
-    {# Endif for base_distro centos #}
-
 #### END REPO ENABLEMENT
 
 {# We are back to the basic if conditional here which is:
@@ -214,7 +219,6 @@ RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("cen
 {% set base_centos_packages = [
         'ca-certificates',
         'curl',
-        'dumb-init',
         'findutils',
         'hostname',
         'iproute',
@@ -232,8 +236,23 @@ RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("cen
         'which'
 ] %}
 
+{% if base_distro == 'centos' %}
+    {% set base_centos_packages = base_centos_packages + [
+            'dumb-init',
+    ] %}
+{% endif %}
+
 # Install base packages
 {{ macros.install_packages( base_centos_packages | customizable("centos_packages") | customizable("centos_binary_packages") | customizable("centos_source_packages") ) }}
+
+{% if base_distro == 'rocky' %}
+{% block dumb_init_installation %}
+
+RUN curl https://github.com/Yelp/dumb-init/releases/download/v1.2.5/dumb-init_1.2.5_x86_64 -o /usr/local/bin/dumb-init \
+    && chmod +x /usr/local/bin/dumb-init
+
+{% endblock %}
+{% endif %}
 
 {# endif for base_package_type rpm #}
 {% elif base_package_type == 'deb' %}
@@ -357,7 +376,7 @@ RUN apt-get update \
 {# endif base_package_type deb #}
 {% endif %}
 
-{% if base_distro == 'centos' %}
+{% if base_distro in ['centos','rocky'] %}
 RUN sed -ri '/-session(\s+)optional(\s+)pam_systemd.so/d' /etc/pam.d/system-auth \
     && sed -ri '/^[^#]/ s/systemd//g' /etc/nsswitch.conf
 {% endif %}

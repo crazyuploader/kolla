@@ -14,10 +14,15 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
-
-        {% set zun_cni_daemon_packages = [
-            'openvswitch'
-        ] %}
+        {% if base_distro == 'rocky' %}
+            {% set zun_cni_daemon_packages = [
+                'openvswitch2.13'
+            ] %}
+        {% else %}
+            {% set zun_cni_daemon_packages = [
+                'openvswitch'
+            ] %}
+        {% endif %}
 
     {% elif base_package_type == 'deb' %}
 
