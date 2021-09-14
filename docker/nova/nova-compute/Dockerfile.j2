@@ -94,7 +94,6 @@ RUN rm -f /etc/nova/nova-compute.conf
             'libosinfo',
             'ndctl',
             'nfs-utils',
-            'openvswitch',
             'parted',
             'python3-libguestfs',
             'python3-libvirt',
@@ -104,6 +103,16 @@ RUN rm -f /etc/nova/nova-compute.conf
             'targetcli',
             'xfsprogs'
         ] %}
+
+        {% if base_distro == 'rocky' %}
+            {% set nova_compute_packages = nova_compute_packages + [
+                'openvswitch2.13'
+            ] %}
+        {% else %}
+            {% set nova_compute_packages = nova_compute_packages + [
+                'openvswitch'
+            ] %}
+        {% endif %}
 
         # NOTE(hrw): daxio is part of pmdk which is x86-64 only in CentOS 8
         {% if base_arch == 'x86_64' %}
