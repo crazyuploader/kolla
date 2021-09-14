@@ -117,6 +117,15 @@ UNBUILDABLE_IMAGES = {
         "qdrouterd",
     },
 
+    'rocky': {
+        "bifrost-base",   # Not supported on Rocky Linux
+        "hacluster-pcs",  # crmsh package missing
+        "ovsdpdk",        # Not supported on Rocky Linux
+        "swift-base",     # liberasurecoding-devel package missing
+        "tgtd",           # Not supported on Rocky Linux
+        "qdrouterd",      # qdrouterd packages missing
+    },
+
     'ubuntu': {
         "qdrouterd",  # There is no qdrouterd package for ubuntu bionic
     },
@@ -652,6 +661,7 @@ class KollaWorker(object):
         rpm_setup_config = ([repo_file for repo_file in
                              conf.rpm_setup_config if repo_file is not None])
         self.rpm_setup = self.build_rpm_setup(rpm_setup_config)
+        self.rpm_openvswitch_version = conf.rpm_openvswitch_version
 
         if self.base in ['centos']:
             self.conf.distro_python_version = "3.6"
@@ -661,6 +671,18 @@ class KollaWorker(object):
             self.conf.distro_python_version = "3.9"
             self.distro_package_manager = 'apt'
             self.base_package_type = 'deb'
+        elif self.base in ['rocky']:
+            self.conf.distro_python_version = "3.6"
+            self.distro_package_manager = 'dnf'
+            self.base_package_type = 'rpm'
+            # No delorean for Rocky Linux
+            self.rpm_setup = []
+            self.rpm_openvswitch_version = '2.13'
+            # Only source builds supported on Rocky Linux
+            if self.install_type == 'binary':
+                LOG.error('install_type binary for Rocky Linux'
+                          'is not supported')
+                sys.exit(1)
         elif self.base in ['ubuntu']:
             self.conf.distro_python_version = "3.8"
             self.distro_package_manager = 'apt'
@@ -885,7 +907,8 @@ class KollaWorker(object):
                       'distro_package_manager': self.distro_package_manager,
                       'rpm_setup': self.rpm_setup,
                       'build_date': build_date,
-                      'clean_package_cache': self.clean_package_cache}
+                      'clean_package_cache': self.clean_package_cache,
+                      'rpm_openvswitch_version': self.rpm_openvswitch_version}
             env = jinja2.Environment(  # nosec: not used to render HTML
                 loader=jinja2.FileSystemLoader(self.working_dir))
             env.filters.update(self._get_filters())
