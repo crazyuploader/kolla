@@ -9,12 +9,31 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='etcd') }}
 
-{% if base_package_type == 'rpm' %}
-    {% set etcd_packages = ['etcd'] %}
-{% elif base_package_type == 'deb' %}
-    {% set etcd_packages = ['etcd'] %}
-{% endif %}
+{# NOTE(mnasiadka): No etcd packages on Rocky Linux #}
+{% if base_distro == 'rocky' %}
+
+{% block etcd_version %}
+ARG etcd_version=v3.5.0
+ARG etcd_url=https://storage.googleapis.com/etcd/${etcd_version}/etcd-${etcd_version}-linux-amd64.tar.gz
+ARG etcd_sha512=2df2e0589bb1f9c7fdbddc8405e212b0fd666bb286bbc8a6fdafc69cd2e1a456a5cb6440814a82703f5ec542a952dab0e091cb66baf0b3f21cd2a40cea9ac967
+{% endblock %}
+
+RUN curl -o /tmp/etcd.tar.gz ${etcd_url} \
+    && echo "${etcd_sha512} /tmp/etcd.tar.gz" | sha512sum -c \
+    && tar xzf /tmp/etcd.tar.gz --wildcards "etcd*" -C /usr/local/bin \
+    && rm -f /tmp/etcd.tar.gz
+
+{% else %}
+
+    {% if base_package_type == 'rpm' %}
+        {% set etcd_packages = ['etcd'] %}
+    {% elif base_package_type == 'deb' %}
+        {% set etcd_packages = ['etcd'] %}
+    {% endif %}
+
 {{ macros.install_packages(etcd_packages | customizable("packages")) }}
+
+{% endif %}
 
 COPY etcd_sudoers /etc/sudoers.d/kolla_etcd_sudoers
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
