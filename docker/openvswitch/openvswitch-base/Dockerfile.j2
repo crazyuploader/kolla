@@ -14,11 +14,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if base_package_type == 'rpm' %}
     {% set openvswitch_base_packages = [
         'libibverbs',
-        'openvswitch',
+        'openvswitch' + rpm_openvswitch_version,
         'python3-netifaces',
-        'python3-openvswitch',
-        'tcpdump'
+        'python3-openvswitch' + rpm_openvswitch_version,
+        'tcpdump',
     ] %}
+
 {% elif base_package_type == 'deb' %}
     {% set openvswitch_base_packages = [
         'openvswitch-switch',
