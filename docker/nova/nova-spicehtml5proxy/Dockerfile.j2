@@ -33,8 +33,19 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
         {% set nova_spicehtml5proxy_packages = [
             'python3-numpy',
-            'spice-html5'
         ] %}
+
+        {% if base_distro == 'rocky' %}    
+RUN curl https://github.com/freedesktop/spice-html5/archive/refs/tags/spice-html5-0.2.2.tar.gz -o /tmp/spice-html5.tar.gz \
+    && mkdir -p /tmp/spice-html5-source \
+    && tar zxf /tmp/spice-html5.tar.gz -C /tmp/spice-html5-source \
+    && mkdir -p /usr/share/spice-html5 \
+    && mv -f /tmp/spice-html5-source/spice-html5-spice-html5-*/src/* /usr/share/spice-html5
+        {% else %}
+            {% set nova_spicehtml5proxy_packages = nova_spicehtml5proxy_packages + [
+                'spice-html5'
+            ] %}
+        {% endif %}
 
     {% elif base_package_type == 'deb' %}
 

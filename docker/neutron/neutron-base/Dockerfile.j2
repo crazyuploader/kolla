@@ -70,11 +70,21 @@ RUN mkdir -p /usr/share/neutron \
             'iputils',
             'keepalived',
             'net-tools',
-            'openvswitch',
-            'python3-openvswitch',
             'radvd',
             'uuid'
         ] %}
+
+        {% if base_distro == 'rocky' %}
+            {% set neutron_base_packages = neutron_base_packages + [
+                'openvswitch2.13',
+                'python3-openvswitch2.13'
+            ] %}
+        {% else %}
+            {% set neutron_base_packages = neutron_base_packages + [
+                'openvswitch',
+                'python3-openvswitch'
+            ] %}
+        {% endif %}
 
     {% elif base_package_type == 'deb' %}
 

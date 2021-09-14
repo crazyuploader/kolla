@@ -19,7 +19,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.install_packages(barbican_base_packages | customizable("packages")) }}
 
 {% elif install_type == 'source' %}
-    {% if base_package_type == 'rpm' %}
+    {# NOTE(mnasiadka): Rocky doesn't deliver uwsgi-plugin-python3 rpm and #}
+    {#                  will build that during pip install                 #}
+    {% if base_package_type == 'rpm' and base_distro != 'rocky' %}
         {% set barbican_base_packages = ['uwsgi-plugin-python3'] %}
     {% elif base_package_type == 'deb' %}
         {% set barbican_base_packages = ['uwsgi-plugin-python3'] %}
