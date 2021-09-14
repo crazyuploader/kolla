@@ -25,9 +25,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% elif install_type == 'source' %}
 
-        {% set nova_novncproxy_packages = [
-            'novnc'
-        ] %}
+RUN curl https://github.com/novnc/noVNC/archive/refs/tags/v1.2.0.tar.gz -o /tmp/novnc.tar.gz \
+    && mkdir -p /usr/share/novnc \
+    && tar -zxf /tmp/novnc.tar.gz -C /usr/share/novnc
 
 {% endif %}
 

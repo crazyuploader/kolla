@@ -117,6 +117,14 @@ UNBUILDABLE_IMAGES = {
         "qdrouterd",
     },
 
+    'rocky': {
+        "hacluster-pcs", # crmsh package missing
+        "ovsdpdk",       # Not supported on Rocky Linux
+        "telegraf",      # Missing collectd packages
+        "tgtd",          # Not supported on Rocky Linux
+        "qdrouterd",     # Missing qdrouterd packages
+    },
+
     'ubuntu': {
         "qdrouterd",  # There is no qdrouterd package for ubuntu bionic
     },
@@ -661,6 +669,10 @@ class KollaWorker(object):
             self.conf.distro_python_version = "3.9"
             self.distro_package_manager = 'apt'
             self.base_package_type = 'deb'
+        elif self.base in ['rocky']:
+            self.conf.distro_python_version = "3.6"
+            self.distro_package_manager = 'dnf'
+            self.base_package_type = 'rpm'
         elif self.base in ['ubuntu']:
             self.conf.distro_python_version = "3.8"
             self.distro_package_manager = 'apt'
