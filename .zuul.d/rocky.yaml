@@ -1,0 +1,25 @@
+---
+- project:
+    check:
+      jobs:
+        - kolla-build-rocky-source
+    gate:
+      queue: kolla
+      jobs:
+        - kolla-build-rocky-source
+
+- job:
+    name: kolla-build-rocky-source
+    parent: kolla-base
+    nodeset: kolla-centos8-stream
+    vars:
+      base_distro: rocky
+      install_type: source
+
+- job:
+    name: kolla-build-no-infra-wheels-rocky-source
+    parent: kolla-build-no-infra-wheels-base
+    nodeset: kolla-centos8-stream
+    vars:
+      base_distro: rocky
+      install_type: source

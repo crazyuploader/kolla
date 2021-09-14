@@ -360,7 +360,7 @@ class KollaWorkerTest(base.TestCase):
         self.mock_client = patcher.start()
 
     def test_supported_base_type(self):
-        build_base = ['centos', 'debian', 'ubuntu']
+        build_base = ['centos', 'debian', 'rocky', 'ubuntu']
         build_type = ['source', 'binary']
 
         for base_distro, install_type in itertools.chain(
@@ -369,8 +369,11 @@ class KollaWorkerTest(base.TestCase):
             if base_distro == 'debian' and install_type == 'binary':
                 self.conf.set_override('base_arch', 'x86_64')
             self.conf.set_override('install_type', install_type)
-            # should no exception raised
-            build.KollaWorker(self.conf)
+            if base_distro == 'rocky' and install_type == 'binary':
+                self.assertRaises(SystemExit, build.KollaWorker, self.conf)
+            else:
+                # should no exception be raised
+                build.KollaWorker(self.conf)
 
     def test_build_image_list_adds_plugins(self):
 
