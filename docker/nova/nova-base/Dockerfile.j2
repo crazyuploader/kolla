@@ -15,7 +15,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
         {% set nova_base_packages = [
                 'openstack-nova-common',
-                'openvswitch'
+                'openvswitch' + rpm_openvswitch_version
         ] %}
 
         {% if base_arch == 'x86_64' %}
@@ -53,8 +53,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% if base_package_type == 'rpm' %}
 
         {% set nova_base_packages = [
-                'openvswitch'
+            'openvswitch' + rpm_openvswitch_version
         ] %}
+
         {% if base_arch == 'x86_64' %}
             {% set nova_base_packages = nova_base_packages + [
                 'edk2-ovmf'

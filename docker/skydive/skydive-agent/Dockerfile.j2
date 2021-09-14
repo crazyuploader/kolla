@@ -11,7 +11,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if base_package_type == 'rpm' %}
 
-    {% set skydive_agent_packages = ['openvswitch'] %}
+        {% set skydive_agent_packages = [
+            'openvswitch' + rpm_openvswitch_version
+        ] %}
 
 {% elif base_package_type == 'deb' %}
 
