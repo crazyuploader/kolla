@@ -16,6 +16,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.enable_extra_repos(['rabbitmq', 'erlang', 'openvswitch', 'powertools']) }}
 
+{# NOTE(mnasiadka): no RDO for Rocky, crudini needs to come from EPEL #}
+{% if base_distro == 'rocky' %}
+{{ macros.enable_extra_repos(['epel']) }}
+{% endif %}
+
 {% if base_package_type == 'rpm' %}
 
     {% set kolla_toolbox_packages = [
@@ -32,9 +37,18 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'mariadb-devel',
         'openssh-clients',
         'openssl-devel',
-        'openvswitch',
         'python3-devel',
         ] %}
+
+    {% if base_distro == 'rocky' %}
+        {% set kolla_toolbox_packages = kolla_toolbox_packages + [
+            'openvswitch2.13'
+            ] %}
+    {% else %}
+        {% set kolla_toolbox_packages = kolla_toolbox_packages + [
+            'openvswitch'
+            ] %}
+    {% endif %}
 
     {% if base_arch == 'aarch64' %}
         {% set kolla_toolbox_packages = kolla_toolbox_packages + [
