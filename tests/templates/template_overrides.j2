@@ -93,7 +93,7 @@ RUN if [ -f /usr/etc/npmrc ]; then \
     && rm -f /etc/npmrc
 
 {% raw %}
-{% if base_package_type == 'rpm' %}
+{% if base_package_type == 'rpm' and base_distro == 'centos' %}
 {% endraw %}
 RUN sed -i \
         -e "s|^#\(mirrorlist.*\)|\1|" \

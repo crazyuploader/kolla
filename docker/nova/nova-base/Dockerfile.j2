@@ -52,9 +52,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
 
-        {% set nova_base_packages = [
-                'openvswitch'
-        ] %}
+        {% if base_distro == 'rocky' %}
+            {% set nova_base_packages = [
+                'openvswitch2.13'
+            ] %}
+        {% else %}
+            {% set nova_base_packages = [
+                    'openvswitch'
+            ] %}
+        {% endif %}
+
         {% if base_arch == 'x86_64' %}
             {% set nova_base_packages = nova_base_packages + [
                 'edk2-ovmf'
