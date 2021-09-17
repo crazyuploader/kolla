@@ -614,6 +614,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/trove/'
                      'trove-${openstack_branch}.tar.gz')},
+    'venus-base': {
+        'type': 'url',
+        'location': ('$tarballs_base/inspur/venus/'
+                     'venus-${openstack_branch}.tar.gz')},
     'vitrage-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/vitrage/'
@@ -944,6 +948,10 @@ USERS = {
         'uid': 42486,
         'gid': 42486,
         'group': 'haclient',
+    },
+    'venus-user': {
+        'uid': 42487,
+        'gid': 42487,
     }
 }
 
