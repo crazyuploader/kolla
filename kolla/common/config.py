@@ -304,6 +304,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/cinder/'
                      'cinder-${openstack_branch}.tar.gz')},
+    'cinder-volume': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/cinderlib/'
+                     'cinderlib-${openstack_branch}.tar.gz')},
     'cloudkitty-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/cloudkitty/'
