@@ -137,6 +137,7 @@ _PROFILE_OPTS = [
                     'proxysql',
                     'openvswitch',
                     'rabbitmq',
+                    'skyline'
                 ],
                 help='Default images'),
 ]
@@ -596,6 +597,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/senlin/'
                      'senlin-${openstack_branch}.tar.gz')},
+    # 'skyline': {
+    #     'type': 'url',
+    #     'location': ('$tarballs_base/openstack/skyline/'
+    #                  'skyline-${openstack_branch}.tar.gz')},
     'solum-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/solum/'
@@ -950,6 +955,10 @@ USERS = {
     'proxysql-user': {
         'uid': 42487,
         'gid': 42487,
+    },
+    'skyline-user': {
+        'uid': 42488,
+        'gid': 42488,
     }
 }
 
