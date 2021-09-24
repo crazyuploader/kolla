@@ -1,0 +1,32 @@
+FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block skyline_base_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.configure_user(name='skyline') }}
+
+{% set skyline_base_packages = [
+    'nginx',
+    'traceroute',
+    'vim',
+    'wget'
+] %}
+
+{% if base_package_type == 'rpm' %}
+    {% set skyline_base_packages = skyline_base_packages + [
+    ] %}
+{% elif base_package_type == 'deb' %}
+    {% set skyline_base_packages = skyline_base_packages + [
+        'iputils-ping',
+        'locales-all',
+        'ssl-cert'
+    ] %}
+{% endif %}
+
+{{ macros.install_packages(skyline_base_packages | customizable("packages")) }}
+
+{% block skyline_base_footer %}{% endblock %}
