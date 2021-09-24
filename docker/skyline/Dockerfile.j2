@@ -1,0 +1,118 @@
+{% if install_type == 'source' %}
+
+FROM node:erbium AS builder
+
+ADD skyline-archive /skyline-source
+
+RUN ln -s skyline-source/* skyline \
+    && mkdir -p /skyline-console/ \
+    && cp -r skyline/libs/skyline-console /skyline-console/ \
+    && cd /skyline-console \
+    && yarn install \
+    && rm -rf /skyline-console/skyline_console/static \
+    && yarn run build
+
+{% endif %}
+
+FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block skyline_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.configure_user(name='skyline') }}
+
+{% set skyline_packages = [
+            'nginx',
+            'traceroute',
+            'vim',
+            'wget',
+] %}
+
+{% if install_type == 'binary' %}
+    {% if base_package_type == 'rpm' %}
+
+        {% set skyline_packages = skyline_packages + [
+        ] %}
+
+    {% elif base_package_type == 'deb' %}
+
+        {% set skyline_packages = skyline_packages + [
+            'iputils-ping',
+            'locales-all',
+            'ssl-cert'
+        ] %}
+
+    {% endif %}
+
+{{ macros.install_packages(skyline_packages | customizable("packages")) }}
+
+{% set skyline_pip_packages = [
+    'skyline-apiserver',
+    'skyline-nginx',
+    'skyline-config',
+    'skyline-console',
+    'skyline-log',
+    'skyline-policy-manager'
+] %}
+
+RUN {{ macros.install_pip(skyline_pip_packages | customizable("pip_packages")， constraints = false) }}
+
+{% elif install_type == 'source' %}
+    {% if base_package_type == 'rpm' %}
+
+        {% set skyline_packages = skyline_packages + [
+        ] %}
+
+    {% elif base_package_type == 'deb' %}
+
+        {% set skyline_packages = skyline_packages + [
+            'iputils-ping',
+            'locales-all',
+            'ssl-cert'
+        ] %}
+
+        {% if base_arch == 'x86_64' %}
+            {% set skyline_packages = skyline_packages + [
+            ] %}
+        {% elif base_arch == 'aarch64' %}
+            {% set skyline_packages = skyline_packages + [
+            ] %}
+        {% endif %}
+
+    {% endif %}
+
+{{ macros.install_packages(skyline_packages | customizable("packages")) }}
+
+ENV LANG C.UTF-8
+ENV LC_ALL C.UTF-8
+
+ADD skyline-archive /skyline-source
+
+COPY --from=builder /skyline-console/skyline_console/static /skyline/libs/skyline-console/skyline_console/static
+
+RUN export LANG=C.UTF-8 \
+    && ln -s skyline-source/* skyline \
+    && mkdir -p /etc/skyline/ \
+    && cp -r skyline/etc/skyline.yaml.sample /etc/skyline/skyline.yaml \
+    && cp -r skyline/etc/gunicorn.py /etc/skyline/gunicorn.py \
+    && pip install poetry!=1.1.8 \
+    && poetry config virtualenvs.create false \
+    && mkdir -p /etc/skyline /var/log/skyline/ /var/lib/skyline \
+    && cd /skyline \
+    && poetry install
+
+EXPOSE 443
+
+{% endif %}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start
+
+{% block skyline_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER skyline
