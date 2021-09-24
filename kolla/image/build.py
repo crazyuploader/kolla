@@ -108,6 +108,7 @@ UNBUILDABLE_IMAGES = {
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "ovsdpdk",               # Not supported on CentOS
         "tgtd",                  # Not supported on CentOS 8
+        "skyline",               # no source package
     },
 
     'debian': {
@@ -115,10 +116,12 @@ UNBUILDABLE_IMAGES = {
                          # Debian 'buster'
         "ovn-base",      # needs more checking
         "qdrouterd",
+        "skyline",       # no source package
     },
 
     'ubuntu': {
         "qdrouterd",  # There is no qdrouterd package for ubuntu bionic
+        "skyline",    # no source package
     },
 
     'ubuntu+aarch64': {
