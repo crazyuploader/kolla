@@ -136,6 +136,7 @@ _PROFILE_OPTS = [
                     'proxysql',
                     'openvswitch',
                     'rabbitmq',
+                    'skyline'
                 ],
                 help='Default images'),
 ]
@@ -600,6 +601,30 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/senlin/'
                      'senlin-${openstack_branch}.tar.gz')},
+    'skyline-plugin-log': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/skyline-apiserver/'
+                     'skyline-log-${openstack_branch}.tar.gz')},
+    'skyline-plugin-console': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/skyline-console/'
+                     'skyline-console-${openstack_branch}.tar.gz')},
+    'skyline-plugin-config': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/skyline-apiserver/'
+                     'skyline-config-${openstack_branch}.tar.gz')},
+    'skyline-plugin-policy-manager': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/skyline-apiserver/'
+                     'skyline-policy-manager-${openstack_branch}.tar.gz')},
+    'skyline-plugin-apiserver': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/skyline-apiserver/'
+                     'skyline-apiserver-${openstack_branch}.tar.gz')},
+    'skyline-plugin-nginx': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/skyline-apiserver/'
+                     'skyline-nginx-${openstack_branch}.tar.gz')},
     'solum-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/solum/'
@@ -946,6 +971,10 @@ USERS = {
     'proxysql-user': {
         'uid': 42487,
         'gid': 42487,
+    },
+    'skyline-user': {
+        'uid': 42488,
+        'gid': 42488,
     }
 }
 
