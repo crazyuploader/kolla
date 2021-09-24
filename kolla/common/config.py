@@ -135,6 +135,7 @@ _PROFILE_OPTS = [
                     'placement',
                     'openvswitch',
                     'rabbitmq',
+                    'skyline'
                 ],
                 help='Default images'),
 ]
@@ -594,6 +595,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/senlin/'
                      'senlin-${openstack_branch}.tar.gz')},
+    'skyline': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/skyline/'
+                     'skyline-${openstack_branch}.tar.gz')},
     'solum-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/solum/'
@@ -944,6 +949,10 @@ USERS = {
         'uid': 42486,
         'gid': 42486,
         'group': 'haclient',
+    },
+    'skyline-user': {
+        'uid': 42487,
+        'gid': 42487,
     }
 }
 
