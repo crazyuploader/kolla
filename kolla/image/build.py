@@ -25,6 +25,92 @@ from kolla.image.kolla_worker import KollaWorker
 from kolla.image.utils import LOG
 from kolla.image.utils import Status
 from oslo_config import cfg
+from requests import exceptions as requests_exc
+
+
+# NOTE(SamYaple): Update the search path to prefer PROJECT_ROOT as the source
+#                 of packages to import if we are using local tools instead of
+#                 pip installed kolla tools
+PROJECT_ROOT = os.path.abspath(os.path.join(
+    os.path.dirname(os.path.realpath(__file__)), '../..'))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+from kolla.common import config as common_config  # noqa
+from kolla.common import task  # noqa
+from kolla.common import utils  # noqa
+from kolla import exception  # noqa
+from kolla.template import filters as jinja_filters  # noqa
+from kolla.template import methods as jinja_methods  # noqa
+from kolla import version  # noqa
+
+
+class Status(Enum):
+    CONNECTION_ERROR = 'connection_error'
+    PUSH_ERROR = 'push_error'
+    ERROR = 'error'
+    PARENT_ERROR = 'parent_error'
+    BUILT = 'built'
+    BUILDING = 'building'
+    UNMATCHED = 'unmatched'
+    MATCHED = 'matched'
+    UNPROCESSED = 'unprocessed'
+    SKIPPED = 'skipped'
+    UNBUILDABLE = 'unbuildable'
+
+
+# All error status constants.
+STATUS_ERRORS = (Status.CONNECTION_ERROR, Status.PUSH_ERROR,
+                 Status.ERROR, Status.PARENT_ERROR)
+
+LOG = utils.make_a_logger()
+
+# The dictionary of unbuildable images supports keys in the format:
+# '<distro>+<arch>' where each component is optional and can be omitted along
+# with the + separator which means that component is irrelevant. Otherwise all
+# must match for skip to happen.
+UNBUILDABLE_IMAGES = {
+    'aarch64': {
+        "bifrost-base",      # someone need to get upstream working first
+        "monasca-base",      # 'confluent-kafka' requires newer libfdkafka-dev
+                             # than distributions have
+        "prometheus-msteams",  # no aarch64 binary
+        "prometheus-mtail",  # no aarch64 binary
+        "skydive-base",      # no aarch64 binary
+    },
+
+    'centos': {
+        "hacluster-pcs",         # Missing crmsh package
+        "nova-spicehtml5proxy",  # Missing spicehtml5 package
+        "ovsdpdk",               # Not supported on CentOS
+        "skyline",               # Not supported on CentOS
+        "tgtd",                  # Not supported on CentOS 8
+    },
+
+    'debian': {
+    },
+
+    'ubuntu': {
+        "collectd",              # Missing collectd-core package
+        "monasca-base",          # Requires new librdkafka, no wheels py3.10
+        "telegraf",              # Missing collectd-core package
+    },
+
+    'ubuntu+aarch64': {
+        "barbican-base",  # https://github.com/unbit/uwsgi/issues/2434
+        "kibana",         # no binary package
+    },
+
+    'centos+aarch64': {
+        "influxdb",       # no binary package
+        "kibana",         # no binary package
+        "telegraf",       # no binary package
+    },
+}
+
+
+class ArchivingError(Exception):
+    pass
 
 
 @contextlib.contextmanager
