@@ -92,6 +92,7 @@ UNBUILDABLE_IMAGES = {
         "hacluster-pcs",         # Missing crmsh package
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "ovsdpdk",               # Not supported on CentOS
+        "skyline",               # Not supported on CentOS
         "tgtd",                  # Not supported on CentOS 8
     },
 
