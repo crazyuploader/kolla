@@ -108,6 +108,7 @@ UNBUILDABLE_IMAGES = {
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "ovsdpdk",               # Not supported on CentOS
         "tgtd",                  # Not supported on CentOS 8
+        "skyline-base",
     },
 
     'debian': {
@@ -134,11 +135,13 @@ UNBUILDABLE_IMAGES = {
 
     "centos+binary": {
         "masakari-base",
+        "skyline-base",
     },
 
     'debian+binary': {
         "nova-serialproxy",      # no binary package
         "tacker-base",           # no binary package
+        "skyline-base",
     },
 
     'ubuntu+binary': {
@@ -147,6 +150,7 @@ UNBUILDABLE_IMAGES = {
         "tacker-base",
         "vitrage-base",
         "neutron-mlnx-agent",
+        "skyline-base",
     },
 }
 
