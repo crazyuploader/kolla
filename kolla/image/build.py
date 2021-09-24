@@ -95,6 +95,7 @@ UNBUILDABLE_IMAGES = {
         "monasca-thresh",
         "solum-base",
         "zun-base",
+        "skyline-base",
     },
 
     'source': {
@@ -106,10 +107,12 @@ UNBUILDABLE_IMAGES = {
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "ovsdpdk",               # Not supported on CentOS
         "tgtd",                  # Not supported on CentOS 8
+        "skyline-base",
     },
 
     'debian': {
         "qdrouterd",     # no qdrouterd package in Debian bullseye
+        "skyline-base",
     },
 
     'ubuntu': {
