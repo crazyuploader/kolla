@@ -1,0 +1,43 @@
+FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block skyline_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.configure_user(name='skyline') }}
+
+{% if install_type == 'source' %}
+    {% if base_package_type == 'deb' %}
+
+        {% set skyline_packages = [
+            'nginx',
+            'traceroute',
+            'iputils-ping',
+            'locales-all',
+            'ssl-cert'
+        ] %}
+
+{{ macros.install_packages(skyline_packages | customizable("packages")) }}
+
+    {% endif %}
+
+ADD plugins-archive /
+
+{% set skyline_pip_packages = [
+    '/plugins/*',
+] %}
+
+RUN if [ "$(ls /plugins)" ]; then \
+        {{ macros.install_pip(skyline_pip_packages | customizable("pip_packages"), constraints = false) }}; \
+    fi
+
+{% endif %}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 755 /usr/local/bin/kolla_extend_start
+
+{% block skyline_footer %}{% endblock %}
+{% block footer %}{% endblock %}
