@@ -96,6 +96,7 @@ UNBUILDABLE_IMAGES = {
         "solum-base",
         "vmtp",
         "zun-base",
+        "skyline-base",
     },
 
     'source+aarch64': {
@@ -108,6 +109,7 @@ UNBUILDABLE_IMAGES = {
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "ovsdpdk",               # Not supported on CentOS
         "tgtd",                  # Not supported on CentOS 8
+        "skyline-base",
     },
 
     'debian': {
@@ -115,6 +117,7 @@ UNBUILDABLE_IMAGES = {
                          # Debian 'buster'
         "ovn-base",      # needs more checking
         "qdrouterd",
+        "skyline-base",
     },
 
     'ubuntu': {
