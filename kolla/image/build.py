@@ -94,6 +94,7 @@ SKIPPED_IMAGES = {
         "nova-mksproxy",
         "ovsdpdk",
         "searchlight-base",
+        "skyline",
         "solum-base",
         "vmtp",
         "zun-base",
@@ -102,6 +103,7 @@ SKIPPED_IMAGES = {
         "helm-repository",
         "mongodb",
         "ovsdpdk",
+        "skyline",
         "tripleoclient",
         # TODO(jeffrey4l): remove tripleo-ui when following bug is fixed
         # https://bugs.launchpad.net/tripleo/+bug/1744215
@@ -151,6 +153,7 @@ SKIPPED_IMAGES = {
         # There is no qdrouterd package for ubuntu bionic
         "qdrouterd",
         "sensu-base",
+        "skyline",
         "tripleoclient",
         # TODO(jeffrey4l): remove tripleo-ui when following bug is fixed
         # https://bugs.launchpad.net/tripleo/+bug/1744215
@@ -180,6 +183,7 @@ SKIPPED_IMAGES = {
         "octavia-base",
         "searchlight-base",
         "sensu-base",
+        "skyline",
         "solum-base",
         "tacker-base",
         "tripleoclient",
@@ -194,6 +198,7 @@ SKIPPED_IMAGES = {
         "cyborg-base",
         "helm-repository",
         "sensu-base",
+        "skyline",
         "tripleoclient",
         "tripleo-ui"
     ],
@@ -215,6 +220,7 @@ SKIPPED_IMAGES = {
         "ovsdpdk",
         "rsyslog",
         "searchlight-base",
+        "skyline",
         "solum-base",
         "tripleoclient",
         "vmtp",
@@ -226,6 +232,7 @@ SKIPPED_IMAGES = {
         "mongodb",
         "ovsdpdk",
         "rsyslog",
+        "skyline",
         "tripleoclient",
         # TODO(jeffrey4l): remove tripleo-ui when following bug is fixed
         # https://bugs.launchpad.net/tripleo/+bug/1744215

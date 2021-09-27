@@ -805,6 +805,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/senlin/'
                      'senlin-7.0.0.tar.gz')},
+    'skyline': {
+        'type': 'url',
+        'location': ('$tarballs_base/skyline/'
+                     'skyline.tar.gz')},
     'solum-base': {
         'type': 'url',
         'location': ('$tarballs_base/solum/'
@@ -1186,6 +1190,10 @@ USERS = {
     'cyborg-user': {
         'uid': 42483,
         'gid': 42483,
+    },
+    'skyline': {
+        'uid': 42484,
+        'gid': 42484,
     }
 }
 
