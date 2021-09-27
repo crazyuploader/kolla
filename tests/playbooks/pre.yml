@@ -57,7 +57,7 @@
       # NOTE(mnasiadka): pip 8.x delivered with EPEL has problems installing
       # zipp and configparser
       become: true
-      command: "pip install --upgrade pip"
+      command: "pip install --upgrade pip==20.*"
 
     - name: Ensure tox is installed
       pip:
