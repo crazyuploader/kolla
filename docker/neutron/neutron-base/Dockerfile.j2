@@ -36,6 +36,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'net-tools',
             'radvd',
             'neutron-plugin-ml2',
+            'neutron-common',
             'neutron-server',
             'openvswitch-switch',
             'python3-networking-sfc',
@@ -128,5 +129,7 @@ RUN chmod 750 /etc/sudoers.d \
     && chmod 440 /etc/sudoers.d/kolla_neutron_sudoers \
     && touch /usr/local/bin/kolla_neutron_extend_start \
     && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_neutron_extend_start
+
+{{ macros.default_policy_cleanup('/etc/neutron') }}
 
 {% block neutron_base_footer %}{% endblock %}

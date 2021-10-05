@@ -40,4 +40,6 @@ COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN touch /usr/local/bin/kolla_senlin_extend_start \
     && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_senlin_extend_start
 
+{{ macros.default_policy_cleanup('/etc/senlin') }}
+
 {% block senlin_base_footer %}{% endblock %}
