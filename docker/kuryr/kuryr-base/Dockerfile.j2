@@ -34,4 +34,6 @@ RUN ln -s kuryr-base-source/* kuryr-base \
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
 
+{{ macros.default_policy_cleanup('/etc/kuryr') }}
+
 {% block kuryr_base_footer %}{% endblock %}
