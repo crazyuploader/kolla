@@ -36,4 +36,6 @@ RUN chmod 750 /etc/sudoers.d \
     && touch /usr/local/bin/kolla_cyborg_extend_start \
     && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_cyborg_extend_start
 
+{{ macros.configure_policy_dir('/etc/cyborg', 'cyborg') }}
+
 {% block cyborg_footer %}{% endblock %}

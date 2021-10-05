@@ -84,3 +84,7 @@ RUN usermod --append --home {{ homedir }} --groups kolla {{ name }} \
 {% macro add_binary_source_envs() %}
 ENV KOLLA_INSTALL_TYPE={{ install_type }}
 {% endmacro %}
+
+{% macro configure_policy_dir(config_path, owner) -%}
+    RUN mkdir -p {{ config_path }}/policy.d && chown {{ owner }}: {{ config_path }}/policy.d
+{%- endmacro %}

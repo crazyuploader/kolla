@@ -23,6 +23,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% elif base_package_type == 'deb' %}
         {% set glance_base_packages = [
             'glance',
+            'glance-common',
             'python3-boto3',
             'python3-os-brick',
             'python3-oslo.vmware',
@@ -79,5 +80,7 @@ RUN chmod 750 /etc/sudoers.d \
     && chmod 440 /etc/sudoers.d/kolla_glance_sudoers \
     && touch /usr/local/bin/kolla_glance_extend_start \
     && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_glance_extend_start
+
+{{ macros.configure_policy_dir('/etc/glance', 'glance') }}
 
 {% block glance_base_footer %}{% endblock %}

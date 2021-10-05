@@ -74,4 +74,6 @@ COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN touch /usr/local/bin/kolla_placement_extend_start \
     && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_placement_extend_start
 
+{{ macros.configure_policy_dir('/etc/placement', 'placement') }}
+
 {% block placement_base_footer %}{% endblock %}
