@@ -1,0 +1,23 @@
+FROM {{ namespace }}/{{ infra_image_prefix }}prometheus-base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block prometheus_ovs_exporter_header %}{% endblock %}
+
+{% block prometheus_ovs_exporter_repository_version %}
+ENV prometheus_ovs_exporter_version=0.0.2
+ENV prometheus_ovs_exporter_url=https://github.com/osism/openvswitch_exporter/releases/download/v${prometheus_ovs_exporter_version}/openvswitch_exporter_${prometheus_ovs_exporter_version}_Linux_{{base_arch}}.tar.gz
+{% endblock %}
+
+{% block prometheus_ovs_exporter_install %}
+RUN curl -sSLf -o /tmp/prometheus_ovs_exporter.tar.gz ${prometheus_ovs_exporter_url} \
+    && tar xvf /tmp/prometheus_ovs_exporter.tar.gz -C /opt/ \
+    && rm -f /tmp/prometheus_ovs_exporter.tar.gz \
+    && ln -s /opt/openvswitch_exporter* /opt/ovs-exporter
+{% endblock %}
+
+{% block prometheus_ovs_exporter_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER prometheus
