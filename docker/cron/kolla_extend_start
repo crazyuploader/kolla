@@ -1,0 +1,16 @@
+#!/bin/bash -x
+
+current_logrotate_cron_path=$(find /etc/cron* -name logrotate)
+current_logrotate_schedule=$(echo "${current_logrotate_cron_path}" | awk -F '.' '{print $NF}')
+
+if [[ ! -z "${KOLLA_LOGROTATE_SCHEDULE}" ]]; then
+    if [[ "${KOLLA_LOGROTATE_SCHEDULE}" =~ hourly|daily|weekly|monthly ]]; then
+	if [[ "${KOLLA_LOGROTATE_SCHEDULE}" != "${current_logrotate_schedule}" ]]; then
+            mv $current_logrotate_cron_path /etc/cron.${KOLLA_LOGROTATE_SCHEDULE}/
+            echo "[i] Cron file for logrotate was moved to /etc/cron.${KOLLA_LOGROTATE_SCHEDULE}/logrotate."
+	fi
+    else
+        echo "[i] KOLLA_LOGROTATE_SCHEDULE not properly set, supporting hourly|daily|weekly|monthly."
+        echo "[i] Cron for logrotate is currently set to: ${current_logrotate_schedule}."
+    fi
+fi
