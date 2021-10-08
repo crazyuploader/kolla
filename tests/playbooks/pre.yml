@@ -53,11 +53,13 @@
       when:
         ansible_os_family == "Debian"
 
-    - name: Upgrade pip to latest version
+    - name: Upgrade pip to latest supported version
       # NOTE(mnasiadka): pip 8.x delivered with EPEL has problems installing
       # zipp and configparser
+      # NOTE(priteau): pip 21 dropped Python 2 compatibility, pip 8.1.2
+      # packaged in CentOS 7 fails to detect that they cannot be installed.
       become: true
-      command: "pip install --upgrade pip"
+      command: "pip install --upgrade 'pip<21.0'"
 
     - name: Ensure tox is installed
       pip:
