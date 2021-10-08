@@ -104,9 +104,12 @@ UNBUILDABLE_IMAGES = {
     },
 
     'source': {
+        "gnocchi-base",      # Broken by setuptools_scm
         "helm-repository",   # chart repository is gone
         "kuryr-libnetwork",  # Could not find a version that satisfies the
                              # requirement jsonschema>=2.6.0,<3.0.0
+        "monasca-grafana",   # Broken, removed in master
+        "sensu-base",        # Broken by Ruby versioning issues
         "tripleoclient",
     },
     'binary': {
