@@ -17,7 +17,7 @@ if $UPDATE_ALTERNATIVES --query iptables; then
     # NOTE(yoctozepto): Kolla-Ansible does not always set KOLLA_LEGACY_IPTABLES;
     # the workaround below ensures it gets set to `false` in such cases to fix
     # this code under `set -o nounset`.
-    KOLLA_LEGACY_IPTABLES=${KOLLA_LEGACY_IPTABLES-false}
+    KOLLA_LEGACY_IPTABLES=${KOLLA_LEGACY_IPTABLES:-false}
 
     if [[ $KOLLA_LEGACY_IPTABLES == "true" ]]; then
         sudo $UPDATE_ALTERNATIVES --set iptables /usr/sbin/iptables-legacy
