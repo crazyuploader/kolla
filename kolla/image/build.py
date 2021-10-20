@@ -111,8 +111,6 @@ UNBUILDABLE_IMAGES = {
     },
 
     'debian': {
-        "bifrost-base",  # tries to install 'mysql-server' which is not in
-                         # Debian 'buster'
         "ovn-base",      # needs more checking
         "qdrouterd",
     },
