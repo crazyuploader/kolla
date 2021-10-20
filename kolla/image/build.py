@@ -79,12 +79,6 @@ LOG = utils.make_a_logger()
 # and can be omitted along with the + separator which means that component
 # is irrelevant. Otherwise all must match for skip to happen.
 UNBUILDABLE_IMAGES = {
-    'aarch64': {
-        "bifrost-base",      # someone need to get upstream working first
-        "prometheus-mtail",  # no aarch64 binary
-        "skydive-base",      # no aarch64 binary
-    },
-
     'binary': {
         "bifrost-base",
         "blazar-base",
@@ -105,6 +99,10 @@ UNBUILDABLE_IMAGES = {
         "tgtd",                  # Not supported on CentOS 8
     },
 
+    "centos+binary": {
+        "masakari-base",
+    },
+
     'debian': {
         "bifrost-base",  # tries to install 'mysql-server' which is not in
                          # Debian 'buster' (fixed in Yoga)
@@ -112,8 +110,27 @@ UNBUILDABLE_IMAGES = {
         "qdrouterd",     # no qdrouterd package in Debian bullseye
     },
 
+    'debian+binary': {
+        "nova-serialproxy",      # no binary package
+        "tacker-base",           # no binary package
+    },
+
     'ubuntu': {
         "qdrouterd",  # There is no qdrouterd package for Ubuntu
+    },
+
+    'ubuntu+binary': {
+        "senlin-conductor",  # no binary package
+        "senlin-health-manager",  # no binary package
+        "tacker-base",
+        "vitrage-base",
+        "neutron-mlnx-agent",
+    },
+
+    'aarch64': {
+        "bifrost-base",      # someone need to get upstream working first
+        "prometheus-mtail",  # no aarch64 binary
+        "skydive-base",      # no aarch64 binary
     },
 
     'ubuntu+aarch64': {
@@ -131,22 +148,6 @@ UNBUILDABLE_IMAGES = {
         "telegraf",       # no binary package
     },
 
-    "centos+binary": {
-        "masakari-base",
-    },
-
-    'debian+binary': {
-        "nova-serialproxy",      # no binary package
-        "tacker-base",           # no binary package
-    },
-
-    'ubuntu+binary': {
-        "senlin-conductor",  # no binary package
-        "senlin-health-manager",  # no binary package
-        "tacker-base",
-        "vitrage-base",
-        "neutron-mlnx-agent",
-    },
 }
 
 # NOTE(hrw): all non-infra images and their children
