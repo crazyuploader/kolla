@@ -684,10 +684,7 @@ class KollaWorker(object):
             sys.exit(1)
 
         self.image_prefix = self.base + '-' + self.install_type + '-'
-        if self.conf.infra_rename:
-            self.infra_image_prefix = self.base + '-infra-'
-        else:
-            self.infra_image_prefix = self.image_prefix
+        self.infra_image_prefix = self.image_prefix
 
         self.regex = conf.regex
         self.image_statuses_bad = dict()
