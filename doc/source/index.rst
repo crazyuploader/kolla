@@ -70,3 +70,11 @@ Contributor Guide
    :maxdepth: 2
 
    contributor/index
+
+Weekly meetings
+===============
+
+.. toctree::
+   :maxdepth: 2
+
+   meetings
