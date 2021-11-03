@@ -54,6 +54,23 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59dbc1ec_d7693d69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2021-11-03T12:44:12Z",
+      "side": 1,
+      "message": "FYI this shows the situation happening IIUC:\n\n14:38 \u003c hrw\u003e ()[root@jagular /]# apt-cache policy openvswitch-switch\n14:38 \u003c hrw\u003e openvswitch-switch:\n14:38 \u003c hrw\u003e   Installed: 2.15.0+ds1-8~bpo11+1\n14:38 \u003c hrw\u003e   Candidate: 2.15.0+ds1-8~bpo11+1\n14:38 \u003c hrw\u003e   Version table:\n14:38 \u003c hrw\u003e  *** 2.15.0+ds1-8~bpo11+1 100\n14:38 \u003c hrw\u003e         100 http://deb.debian.org/debian bullseye-backports/main arm64 Packages\n14:38 \u003c hrw\u003e         100 /var/lib/dpkg/status\n14:38 \u003c hrw\u003e      2.15.0+ds1-8~bpo11+1 500\n14:38 \u003c hrw\u003e         500 http://osbpo.debian.net/debian bullseye-xena-backports/main arm64 Packages\n14:38 \u003c hrw\u003e      2.15.0+ds1-2 500\n14:38 \u003c hrw\u003e         500 http://deb.debian.org/debian bullseye/main arm64 Packages\n\nThe pkg is installed from backports, the xena comes in with the same version, but higher priority. I\u0027d consider it a bug in apt that it considers that to be an illegal downgrade, but I also still think that pinning to backports is the correct approach in this case.",
+      "revId": "a26f4e3ec68d135112d60a08100289598ddebe61",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65b22207_de3ce4f4",
