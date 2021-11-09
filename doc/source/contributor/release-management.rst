@@ -401,6 +401,24 @@ Several tasks are required to finalise the stable branch for release.
 
   * example: https://review.opendev.org/c/openstack/kolla/+/788304
 
+R+0 to R+13: Prepare master branch for development
+--------------------------------------------------
+
+After the stable branches have been cut, we may prepare the master branches for
+development.
+
+* [kolla-ansible] Set previous release variables to the most recent release.
+
+  * example: https://review.opendev.org/c/openstack/kolla-ansible/+/796422
+
+* [kayobe] Revert the patch pinning dependencies to stable branches.
+
+  * example: https://review.opendev.org/c/openstack/kayobe/+/791764
+
+* [kayobe] Set previous release variable to the most recent release.
+
+  * example: https://review.opendev.org/c/openstack/kayobe/+/789768
+
 R+0 to R+13: Further release candidates and final release
 ---------------------------------------------------------
 
