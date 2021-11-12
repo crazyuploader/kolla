@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "768aefe8_f30ad966",
+        "filename": "docker/cron/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2021-11-12T12:16:32Z",
+      "side": 1,
+      "message": "Is this really needed or could we just have the file with the correct permissions in git directly?",
+      "revId": "4bcd95dbf7507bbfc6582d63eb8854d1dca94a50",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43694519_6402bcce",
         "filename": "docker/cron/kolla_extend_start",
         "patchSetId": 7
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "If I\u0027m setting ENV to hourly|daily|weekly|monthly - so i wanted to compare to same list of hourly|daily|weekly|monthly. So comparing KOLLA_LOGROTATE_SCHEDULE and current_logrotate_schedule below.\n\nConstructed desired path is below and it is /etc/cron.${KOLLA_LOGROTATE_SCHEDULE}/. \nSo, it\u0027s is as you mentioned - but othervise.\n\nNow I\u0027m doing:\n                                                               no - move current to desired\nSearch for current -\u003e check if current is same as desired -\u003e /\n                                                             \\\n                                                               yes - nothing\n\nSo should I rework to as you suggested ? Is it real needed ? :\n\n                            no - search for current, move current to desired\nCheck if desired exist -\u003e /\n                          \\\n                             yes - do nothing\n\nSame idea will be used, same bash code blocks, just little bit different ifs... Is it necessary ?",
       "parentUuid": "43694519_6402bcce",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 123
+      },
+      "revId": "4bcd95dbf7507bbfc6582d63eb8854d1dca94a50",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06553435_67b35cb7",
+        "filename": "docker/cron/kolla_extend_start",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2021-11-12T12:16:32Z",
+      "side": 1,
+      "message": "To me, this whole solution feels very fragile. Maybe refactor this at a higher level and move the job into /etc/cron.d and give it some explicit schedule which could then be anything?",
+      "parentUuid": "83b80785_1241cdb8",
       "range": {
         "startLine": 4,
         "startChar": 0,
@@ -107,6 +148,29 @@
         "startChar": 34,
         "endLine": 6,
         "endChar": 35
+      },
+      "revId": "4bcd95dbf7507bbfc6582d63eb8854d1dca94a50",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8196ef56_a68db424",
+        "filename": "docker/cron/kolla_extend_start",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2021-11-12T12:16:32Z",
+      "side": 1,
+      "message": "If you make this \"Cron schedule\" it might be more clear.",
+      "range": {
+        "startLine": 12,
+        "startChar": 14,
+        "endLine": 12,
+        "endChar": 19
       },
       "revId": "4bcd95dbf7507bbfc6582d63eb8854d1dca94a50",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
