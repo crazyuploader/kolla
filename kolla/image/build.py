@@ -675,6 +675,12 @@ class KollaWorker(object):
 
         self.clean_package_cache = self.conf.clean_package_cache
 
+        if self.install_type == 'binary':
+            LOG.info("Building binary images is now deprecated. Consider "
+                     "switching to source ones.")
+            LOG.info("Build will continue in 5 seconds.")
+            time.sleep(5)
+
         if (self.install_type == 'binary' and self.base == 'debian' and
                 self.base_arch != 'x86_64'):
             LOG.info("Debian/binary target is available only for x86-64 "
