@@ -859,6 +859,7 @@ class KollaWorker(object):
 
     def create_dockerfiles(self):
         kolla_version = version.version_info.cached_version_string()
+        kolla_git_commit = version.git_info
         supported_distro_name = common_config.DISTRO_PRETTY_NAME.get(
             self.base)
         for path in self.docker_build_paths:
@@ -884,6 +885,7 @@ class KollaWorker(object):
                       'tag': self.tag,
                       'maintainer': self.maintainer,
                       'kolla_version': kolla_version,
+                      'kolla_git_commit': kolla_git_commit,
                       'image_name': image_name,
                       'users': self.get_users(),
                       'distro_python_version': self.distro_python_version,
