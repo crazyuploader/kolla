@@ -10,6 +10,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import git
+import os
+import pbr.git
 import pbr.version
 
 version_info = pbr.version.VersionInfo('kolla')
+kolla_path = os.getcwd()
+
+try:
+    _ = git.Repo(kolla_path).git_dir
+    git_info = pbr.git.get_git_short_sha(git_dir="{}/.git".format(kolla_path))
+except git.exc.InvalidGitRepositoryError:
+    git_info = None
