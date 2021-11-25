@@ -86,6 +86,42 @@
       "parentUuid": "553862ca_edaab4fa",
       "revId": "27a0609ab98c80fec4cf3ffab63261f5f00dbf1b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0007317_8f029204",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2021-11-25T15:28:13Z",
+      "side": 1,
+      "message": "\u003e Will write one.\n\nThanks",
+      "parentUuid": "4cc366be_bc26b877",
+      "revId": "27a0609ab98c80fec4cf3ffab63261f5f00dbf1b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78063edb_49066df9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2021-11-25T15:28:13Z",
+      "side": 1,
+      "message": "\u003e \u003e Current patchset covers everything except docker/openvswitch/openvswitch-netcontrold/Dockerfile.j2. Can you add same patch also for this image ? Openvswitch-netcontrold inherits from openvswitch-base and openvswitch-base inherits from base, and this chain doesn\u0027t include patch for upgrade pip and friends.\n\u003e \n\u003e netcontrold is installed into system Python and I do not change system pip/wheel/setuptools. Kolla-toolbox and everything derived from openstack-base use virtualenv.\nOk, makes sense.\n\u003e \n\u003e \u003e I\u0027m just wondering, wouldn\u0027t be fine to add this installation (pip, wheel, setuptools) to base image to have it on one place ?  For me it makes sense, what do you think ? \n\u003e \n\u003e No - infra images do not need to take extra storage space.\nOk,",
+      "parentUuid": "f7a56e4c_57e30b32",
+      "revId": "27a0609ab98c80fec4cf3ffab63261f5f00dbf1b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
