@@ -250,7 +250,9 @@ _CLI_OPTS = [
     cfg.BoolOpt('summary', default=True,
                 help='Show summary at the end of build'),
     cfg.BoolOpt('infra-rename', default=False,
-                help='Rename infrastructure images to infra')
+                help='Rename infrastructure images to infra'),
+    cfg.BoolOpt('yes-i-really-want-to-build-deprecated-binary-images',
+                default=False, help='Confirm building binary images')
 ]
 
 _BASE_OPTS = [
