@@ -638,6 +638,8 @@ class KollaWorker(object):
         self.use_dumb_init = conf.use_dumb_init
         self.base_tag = conf.base_tag
         self.install_type = conf.install_type
+        self.yes_i_really_want_to_build_deprecated_binary_images = \
+            conf.yes_i_really_want_to_build_deprecated_binary_images
         self.tag = conf.tag
         self.base_arch = conf.base_arch
         self.debian_arch = self.base_arch
@@ -680,6 +682,12 @@ class KollaWorker(object):
                 self.base_arch != 'x86_64'):
             LOG.info("Debian/binary target is available only for x86-64 "
                      "due to lack of packages for other architectures.")
+            sys.exit(1)
+
+        if (self.install_type == 'binary' and not
+                self.yes_i_really_want_to_build_deprecated_binary_images):
+            print("Building of binary images is deprecated. You need "
+                  "an additional argument to make your build run.")
             sys.exit(1)
 
         if self.install_type == 'binary':
