@@ -13,7 +13,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% if base_package_type == 'rpm' %}
 
         {% set nova_compute_ironic_packages = nova_compute_ironic_packages + [
-            'nvme-cli',
             'openstack-nova-compute'
         ] %}
 {{ macros.install_packages(nova_compute_ironic_packages | customizable("packages")) }}
@@ -22,6 +21,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
         {% set nova_compute_ironic_packages = nova_compute_ironic_packages + [
             'nova-compute'
+            'nvme-cli',
         ] %}
 {{ macros.install_packages(nova_compute_ironic_packages | customizable("packages")) }}
 
@@ -30,7 +30,9 @@ RUN rm /etc/nova/nova-compute.conf
     {% endif %}
 
 {% elif install_type == 'source'  %}
-
+    {% set nova_compute_ironic_packages = nova_compute_ironic_packages + [
+        'nvme-cli',
+    ] %}
 {{ macros.install_packages(nova_compute_ironic_packages | customizable("packages")) }}
 
 {% endif %}
