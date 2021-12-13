@@ -66,7 +66,7 @@ RUN gem install fpm \
     && npm config set prefix /usr/local -g \
     && npm install npm@6.x -g \
     && /usr/local/bin/npm install \
-    && go run build.go build package \
+    && GO111MODULE=on go run build.go build package \
     && mv ${monasca_grafana_build_path}/dist /grafana_pkgs \
     && rm -rf /grafana
 
