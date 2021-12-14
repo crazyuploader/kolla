@@ -23,7 +23,12 @@ LABEL fluentd_version="0.14" fluentd_binary="td-agent"
 
     {% set fluentd_packages = [
         'gcc-c++',
+<<<<<<< HEAD   (c6a972 Remove missing collectd packages)
         'make'
+=======
+        'make',
+        'td-agent',
+>>>>>>> CHANGE (a8e692 Unpin td-agent and cap elasticsearch gem)
     ] %}
 
     {% if base_arch in ['aarch64', 'x86_64'] %}
@@ -62,7 +67,13 @@ LABEL fluentd_version="0.14" fluentd_binary="td-agent"
 {% endif %}
 
 {{ macros.configure_user(name=fluentd_user, groups='mysql') }}
-{{ macros.install_packages(fluentd_packages | customizable("packages")) }}
+
+# NOTE(frickler): Downgrading elasticsearch gems for compatibility with OSS versions of ES
+{{ macros.install_packages(fluentd_packages | customizable("packages")) }} \
+    && td-agent-gem install elasticsearch:7.13.0 \
+    && td-agent-gem uninstall elasticsearch:7.15.0 \
+    && td-agent-gem uninstall elasticsearch-api:7.15.0 \
+    && td-agent-gem uninstall elasticsearch-transport:7.15.0
 
 # Distro specific files and operations
 # Fluentd on rpm-based non-x86_64 is installed from rpm
