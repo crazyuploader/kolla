@@ -13,11 +13,10 @@ LABEL fluentd_version="0.14" fluentd_binary="td-agent"
 
 {% if base_package_type == 'rpm' %}
 
-    # FIXME(mgoddard): Pinning to 4.0.* to avoid bug 1930867.
     {% set fluentd_packages = [
         'gcc-c++',
         'make',
-        'td-agent-4.0.*',
+        'td-agent',
     ] %}
 
 {% elif base_package_type == 'deb' %}
@@ -46,6 +45,7 @@ RUN chmod 755 /usr/local/bin/kolla_extend_start
 {% block fluentd_plugins_install %}
 
 {% set fluentd_plugins = [
+    'elasticsearch:7.13.0',
     'fluent-plugin-elasticsearch',
     'fluent-plugin-grok-parser',
     'fluent-plugin-prometheus',
