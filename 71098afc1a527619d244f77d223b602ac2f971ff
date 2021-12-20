@@ -103,6 +103,23 @@
       "message": "executing \n td-agent-gem uninstall \u0027elasticsearch-api:\u003e7.13\u0027 \u0027elasticsearch-transport:\u003e7.13\u0027 \u0027elasticsearch:\u003e7.13\u0027\ninside a running container / adding this to Dockerfile after the install_fluent_plugins macro fixes the issue of multiple gem version",
       "revId": "71098afc1a527619d244f77d223b602ac2f971ff",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9637131e_432f5d43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 33712
+      },
+      "writtenOn": "2021-12-20T17:37:42Z",
+      "side": 1,
+      "message": "Hi again,\nsorry for potential spamming. i think adding\n RUN td-agent-gem uninstall --force \u0027elasticsearch-api:\u003e7.13\u0027 \u0027elasticsearch-transport:\u003e7.13\u0027 \u0027elasticsearch:\u003e7.13\u0027\n\njust inside the same conditional block where you define the fluent plugins would be appropriate. force is needed, as the installation of the plugins takes place later on and uninstall bails out otherwise.\ntested successfully on xena stable branch.\nbest\nDaniel",
+      "revId": "71098afc1a527619d244f77d223b602ac2f971ff",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
