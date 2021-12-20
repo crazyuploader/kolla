@@ -86,6 +86,23 @@
       "message": "hi, \ni am not sure if i\u0027m doing it wrong but cherry-picking the fixes onto the stable xena branch (debian-source amd64 images) it seems like the bad behavior is still present.\nit seems like the 7.13 gem is installed alongside the 7.15 gem as seen by \n td-agent-gem list | grep elas\n elasticsearch (7.15.0, 7.13.0)\n\nand both gems are present on the filesystem.\n\nhowever td-agent then uses the 7.15.0 and fails connecting to kolla-provisioned es.\n\nbest,\ndaniel",
       "revId": "71098afc1a527619d244f77d223b602ac2f971ff",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90fece5_5be8e9a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 33712
+      },
+      "writtenOn": "2021-12-20T16:47:08Z",
+      "side": 1,
+      "message": "executing \n td-agent-gem uninstall \u0027elasticsearch-api:\u003e7.13\u0027 \u0027elasticsearch-transport:\u003e7.13\u0027 \u0027elasticsearch:\u003e7.13\u0027\ninside a running container / adding this to Dockerfile after the install_fluent_plugins macro fixes the issue of multiple gem version",
+      "revId": "71098afc1a527619d244f77d223b602ac2f971ff",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
