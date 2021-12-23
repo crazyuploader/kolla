@@ -423,6 +423,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/trove-dashboard/'
                      'trove-dashboard-${openstack_branch}.tar.gz')},
+    'venus-base': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/venus/'
+                     'venus-master.tar.gz')},
     'horizon-plugin-vitrage-dashboard': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/vitrage-dashboard/'
@@ -946,6 +950,10 @@ USERS = {
     'proxysql-user': {
         'uid': 42487,
         'gid': 42487,
+    },
+    'venus-user': {
+        'uid': 42488,
+        'gid': 42488,
     }
 }
 
