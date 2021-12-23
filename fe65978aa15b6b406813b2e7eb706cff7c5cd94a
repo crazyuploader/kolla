@@ -285,6 +285,30 @@
       },
       "revId": "fe65978aa15b6b406813b2e7eb706cff7c5cd94a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c27a101c_47f1d3b9",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2021-12-23T09:57:57Z",
+      "side": 1,
+      "message": "That\u0027s not in the dockerfile.\n\ncat \u003c\u003c EOF \u003e rk.j2\n{% extends parent_template %}\n{% set base_remote_apt_keys_override \u003d [\u0027foo\u0027] %}\nEOF\n\nkolla-build --template-override rk.j2 --base ubuntu --template-only\n\nThen check the content of the generated dockerfile.",
+      "parentUuid": "1081700e_442cbb41",
+      "range": {
+        "startLine": 355,
+        "startChar": 59,
+        "endLine": 355,
+        "endChar": 74
+      },
+      "revId": "fe65978aa15b6b406813b2e7eb706cff7c5cd94a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
