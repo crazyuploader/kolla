@@ -244,6 +244,42 @@
       "message": "with this patch we end up with two elasticsearch plugin versions: 7.8.1 and 7.13.0",
       "revId": "71098afc1a527619d244f77d223b602ac2f971ff",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "010ec193_761be95a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2021-12-28T09:45:35Z",
+      "side": 1,
+      "message": "Yes, in the CI we install \"td-agent amd64 4.0.1-1\", see https://storage.gra.cloud.ovh.net/v1/AUTH_dcaab5e32b234d56b626f72581e3644c/zuul_opendev_logs_688/821695/4/check/kolla-build-ubuntu-source/6880634/kolla/build/fluentd.log\n\nIn the downstream build, we are getting 4.3.0-1 from exactly the same repo, and I don\u0027t see where this difference comes from https://github.com/osism/container-images-kolla/runs/4647704890?check_suite_focus\u003dtrue",
+      "parentUuid": "10ddfaf8_e1e6bfe1",
+      "revId": "71098afc1a527619d244f77d223b602ac2f971ff",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8600ee0_704a580f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2021-12-28T09:45:35Z",
+      "side": 1,
+      "message": "Yes, I finally found that td-agent is pinned by https://bugs.launchpad.net/kolla/+bug/1930867 , which doesn\u0027t seem to be a very sustainable solution. Will propose a revert and see if we can fix that issue properly. In the meantime I\u0027ll try to figure out why we don\u0027t have that pin downstream.",
+      "parentUuid": "4afdd3bd_2b87ed43",
+      "revId": "71098afc1a527619d244f77d223b602ac2f971ff",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
