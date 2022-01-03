@@ -76,6 +76,7 @@ COPY dnf.conf /etc/dnf/dnf.conf
 
 {% if base_arch == 'x86_64' %}
     {% set base_yum_repo_files = [
+        'ceph.repo',
         'elasticsearch.repo',
         'grafana.repo',
         'influxdb.repo',
@@ -96,9 +97,11 @@ COPY dnf.conf /etc/dnf/dnf.conf
         'https://github.com/rabbitmq/signing-keys/releases/download/2.0/rabbitmq-release-signing-key.asc',
         'https://packages.treasuredata.com/GPG-KEY-td-agent',
         'https://repo.proxysql.com/ProxySQL/repo_pub_key',
+        'https://download.ceph.com/keys/release.asc'
     ] %}
 {% elif base_arch == 'aarch64' %}
     {% set base_yum_repo_files = [
+        'ceph.repo',
         'elasticsearch.repo',
         'grafana.repo',
         'mariadb-aarch64.repo',
@@ -112,6 +115,7 @@ COPY dnf.conf /etc/dnf/dnf.conf
         'https://downloads.mariadb.com/MariaDB/RPM-GPG-KEY-MariaDB',
         'https://github.com/rabbitmq/signing-keys/releases/download/2.0/rabbitmq-release-signing-key.asc',
         'https://repo.proxysql.com/ProxySQL/repo_pub_key',
+        'https://download.ceph.com/keys/release.asc'
     ] %}
     # FIXME(mgoddard): Not available for CentOS 8 yet.
     #
@@ -164,7 +168,6 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
 ] %}
 
 {% set base_centos_yum_repo_packages = [
-    'centos-release-ceph-pacific',
     'centos-release-nfv-extras',
     'centos-release-nfv-openvswitch',
     'centos-release-opstools',
@@ -186,7 +189,6 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
     'advanced-virtualization',
     'centos-nfv-extras',
     'centos-nfv-ovs',
-    'centos-ceph-pacific',
     'centos-nfv-openvswitch',
     'centos-opstools',
     'centos-rabbitmq-38',
@@ -333,6 +335,7 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
 
 {# NOTE(hrw): type field defaults to 'asc' which is used for single keys #}
 {% set base_remote_apt_keys = [
+   {'name': 'ceph', 'url': 'https://download.ceph.com/keys/release.asc'},
    {'name': 'elasticsearch', 'url': 'https://artifacts.elastic.co/GPG-KEY-elasticsearch'},
    {'name': 'grafana', 'url': 'https://packages.grafana.com/gpg.key'},
    {'name': 'influxdb', 'url': 'https://repos.influxdata.com/influxdb.key'},
