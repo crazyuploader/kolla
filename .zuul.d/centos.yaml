@@ -49,7 +49,7 @@
 - job:
     name: kolla-build-centos8-binary
     parent: kolla-base
-    nodeset: kolla-centos8
+    nodeset: kolla-ubuntu-bionic
     voting: false
     vars:
       base_distro: centos
@@ -80,7 +80,7 @@
 - job:
     name: kolla-build-centos8-source
     parent: kolla-base
-    nodeset: kolla-centos8
+    nodeset: kolla-ubuntu-bionic
     vars:
       base_distro: centos
       install_type: source
@@ -88,7 +88,7 @@
 - job:
     name: kolla-build-centos8-source-aarch64
     parent: kolla-build-centos8-source
-    nodeset: kolla-centos8-aarch64
+    nodeset: kolla-ubuntu-bionic-aarch64
     voting: false
 
 - job:
