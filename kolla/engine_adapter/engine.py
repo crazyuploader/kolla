@@ -31,12 +31,14 @@ def getEngineException(conf):
 def getEngineClient(conf):
     if conf.engine == "docker":
         kwargs_env = docker.utils.kwargs_from_env()
-        return docker.APIClient(version='auto', **kwargs_env)
+        return docker.DockerClient(version='auto', **kwargs_env)
     else:
         raise Exception(f"Unsupported engine name given: {conf.engine}")
 
 
 def isOldVersion():
     # This function is only for docker
+    # Even through requirements demand docker>=3.0.0, kolla-build should be
+    # working on lower versions, so this function is kept.
     dc_running_ver = StrictVersion(docker.version)
     return dc_running_ver < StrictVersion('3.0.0')

@@ -116,7 +116,7 @@ class PushTask(DockerTask):
             if engine.isOldVersion():
                 kwargs['insecure_registry'] = True
 
-        for response in self.dc.push(image.canonical_name, **kwargs):
+        for response in self.dc.images.push(image.canonical_name, **kwargs):
             if 'stream' in response:
                 self.logger.info(response['stream'])
             elif 'errorDetail' in response:
@@ -339,15 +339,15 @@ class BuildTask(DockerTask):
 
         buildargs = self.update_buildargs()
         try:
-            for stream in self.dc.build(path=image.path,
-                                        tag=image.canonical_name,
-                                        nocache=not self.conf.cache,
-                                        rm=True,
-                                        decode=True,
-                                        network_mode=self.conf.network_mode,
-                                        pull=pull,
-                                        forcerm=self.forcerm,
-                                        buildargs=buildargs):
+            for stream in self.dc.\
+                images.build(path=image.path,
+                             tag=image.canonical_name,
+                             nocache=not self.conf.cache,
+                             rm=True,
+                             network_mode=self.conf.network_mode,
+                             pull=pull,
+                             forcerm=self.forcerm,
+                             buildargs=buildargs)[1]:
                 if 'stream' in stream:
                     for line in stream['stream'].split('\n'):
                         if line:
@@ -378,12 +378,23 @@ class BuildTask(DockerTask):
 
     def squash(self):
         image_tag = self.image.canonical_name
-        image_id = self.dc.inspect_image(image_tag)['Id']
+        image_id = self.dc.images.get(image_tag).id
 
-        parent_history = self.dc.history(self.image.parent_name)
-        parent_last_layer = parent_history[0]['Id']
+        parent = self.dc.images.get(self.image.parent_name)
+        parent_history = parent.history()
+        parent_last_layer = ""
+        for layer in parent_history:
+            if layer["Tags"] is not None and \
+               self.image.parent_name in layer["Tags"]:
+                parent_last_layer = layer["Id"]
+                break
+        if not parent_last_layer:
+            self.logger.error('Parent lastest layer is not found, '
+                              'cannot squash.')
+            self.image.status = Status.ERROR
+            return
+
         self.logger.info('Parent lastest layer is: %s' % parent_last_layer)
-
         utils.squash(image_id, image_tag, from_layer=parent_last_layer,
                      cleanup=self.conf.squash_cleanup,
                      tmp_dir=self.conf.squash_tmp_dir)
