@@ -106,7 +106,7 @@ def run_build():
     if conf.debug:
         LOG.setLevel(logging.DEBUG)
 
-    if conf.engine not in ('docker'):
+    if conf.engine not in ('docker', 'podman'):
         LOG.error(f'Wrong engine name "{conf.engine}", exiting.')
         exit(1)
     LOG.info(f'Using engine: {conf.engine}')
@@ -115,10 +115,19 @@ def run_build():
         try:
             import docker
             docker.version
-        except ImportError:
+        except (ImportError, ModuleNotFoundError):
             LOG.error("Error, you have set docker as container engine, "
                       "but library is not found."
                       "Try running pip install docker")
+            exit(1)
+    if conf.engine == 'podman':
+        try:
+            import podman
+            podman.__version__
+        except (ImportError, ModuleNotFoundError):
+            LOG.error("Error, you have set podman as container engine, "
+                      "but library is not found."
+                      "Try running pip install podman")
             exit(1)
     if conf.engine == 'docker' and conf.squash:
         squash_version = utils.get_docker_squash_version()
