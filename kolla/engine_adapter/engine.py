@@ -20,10 +20,18 @@ except (ImportError, ModuleNotFoundError):
     # Not installed library is covered in build.py
     pass
 
+try:
+    import podman
+except (ImportError, ModuleNotFoundError):
+    pass
+
 
 def getEngineException(conf):
     if conf.engine == "docker":
         return (docker.errors.DockerException)
+    elif conf.engine == "podman":
+        return (podman.errors.exceptions.APIError,
+                podman.errors.exceptions.PodmanError)
     else:
         raise Exception(f"Unsupported engine name given: {conf.engine}")
 
@@ -32,6 +40,16 @@ def getEngineClient(conf):
     if conf.engine == "docker":
         kwargs_env = docker.utils.kwargs_from_env()
         return docker.DockerClient(version='auto', **kwargs_env)
+    elif conf.engine == "podman":
+        client = podman.PodmanClient(base_url=conf.podman_base_url)
+        try:
+            client.version()
+        except podman.errors.exceptions.APIError as e:
+            e.explanation += " Check if podman service is active and address \
+                             to podman.sock is set correctly through \
+                             --podman_base_url"
+            raise e
+        return client
     else:
         raise Exception(f"Unsupported engine name given: {conf.engine}")
 
