@@ -49,6 +49,9 @@ FAKE_IMAGE_GRANDCHILD = kolla_worker.Image(
     'image-grandchild', 'image-grandchild:latest',
     '/fake/path6', parent_name='image-child',
     parent=FAKE_IMAGE_CHILD, status=utils.Status.MATCHED)
+engine_client = "docker.DockerClient"
+if os.getenv("TEST_ENGINE") == "podman":
+    engine_client = "podman.PodmanClient"
 
 
 class TasksTest(base.TestCase):
@@ -62,11 +65,17 @@ class TasksTest(base.TestCase):
         # NOTE(mandre) we want the local copy of FAKE_IMAGE as the parent
         self.imageChild.parent = self.image
         self.imageChild.path = self.useFixture(fixtures.TempDir()).path
+        # NOTE(yarovkon) maybe it would be better to use different config
+        # for podman
+        if "podman" in engine_client:
+            self.conf.set_override('engine', 'podman')
 
     @mock.patch('docker.version', '2.7.0')
     @mock.patch.dict(os.environ, clear=True)
-    @mock.patch('docker.DockerClient')
+    @mock.patch(engine_client)
     def test_push_image_before_v3_0_0(self, mock_client):
+        if "podman" in engine_client:
+            return
         self.dc = mock_client
         pusher = tasks.PushTask(self.conf, self.image)
         pusher.run()
@@ -76,7 +85,7 @@ class TasksTest(base.TestCase):
 
     @mock.patch('docker.version', '3.0.0')
     @mock.patch.dict(os.environ, clear=True)
-    @mock.patch('docker.DockerClient')
+    @mock.patch(engine_client)
     def test_push_image(self, mock_client):
         self.dc = mock_client
         pusher = tasks.PushTask(self.conf, self.image)
@@ -87,7 +96,7 @@ class TasksTest(base.TestCase):
 
     @mock.patch('docker.version', '3.0.0')
     @mock.patch.dict(os.environ, clear=True)
-    @mock.patch('docker.DockerClient')
+    @mock.patch(engine_client)
     def test_push_image_failure(self, mock_client):
         """failure on connecting Docker API"""
         self.dc = mock_client
@@ -101,7 +110,7 @@ class TasksTest(base.TestCase):
 
     @mock.patch('docker.version', '3.0.0')
     @mock.patch.dict(os.environ, clear=True)
-    @mock.patch('docker.DockerClient')
+    @mock.patch(engine_client)
     def test_push_image_failure_retry(self, mock_client):
         """failure on connecting Docker API, success on retry"""
         self.dc = mock_client
@@ -122,7 +131,7 @@ class TasksTest(base.TestCase):
 
     @mock.patch('docker.version', '3.0.0')
     @mock.patch.dict(os.environ, clear=True)
-    @mock.patch('docker.DockerClient')
+    @mock.patch(engine_client)
     def test_push_image_failure_error(self, mock_client):
         """Docker connected, failure to push"""
         self.dc = mock_client
@@ -137,7 +146,7 @@ class TasksTest(base.TestCase):
 
     @mock.patch('docker.version', '3.0.0')
     @mock.patch.dict(os.environ, clear=True)
-    @mock.patch('docker.DockerClient')
+    @mock.patch(engine_client)
     def test_push_image_failure_error_retry(self, mock_client):
         """Docker connected, failure to push, success on retry"""
         self.dc = mock_client
@@ -160,9 +169,13 @@ class TasksTest(base.TestCase):
         self.assertEqual(utils.Status.BUILT, self.image.status)
 
     @mock.patch.dict(os.environ, clear=True)
-    @mock.patch('docker.DockerClient')
+    @mock.patch(engine_client)
     def test_build_image(self, mock_client):
         self.dc = mock_client
+        kwargs = {}
+        if "podman" in engine_client:
+            kwargs["dockerfile"] = self.image.path + '/Dockerfile'
+            kwargs["squash"] = False
         push_queue = mock.Mock()
         builder = tasks.BuildTask(self.conf, self.image, push_queue)
         builder.run()
@@ -170,14 +183,18 @@ class TasksTest(base.TestCase):
         mock_client().images.build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name,
             network_mode='host', nocache=False, rm=True, pull=True,
-            forcerm=True, buildargs=None)
+            forcerm=True, buildargs=None, **kwargs)
 
         self.assertTrue(builder.success)
 
     @mock.patch.dict(os.environ, clear=True)
-    @mock.patch('docker.DockerClient')
+    @mock.patch(engine_client)
     def test_build_image_with_network_mode(self, mock_client):
         self.dc = mock_client
+        kwargs = {}
+        if "podman" in engine_client:
+            kwargs["dockerfile"] = self.image.path + '/Dockerfile'
+            kwargs["squash"] = False
         push_queue = mock.Mock()
         self.conf.set_override('network_mode', 'bridge')
 
@@ -187,14 +204,18 @@ class TasksTest(base.TestCase):
         mock_client().images.build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name,
             network_mode='bridge', nocache=False, rm=True, pull=True,
-            forcerm=True, buildargs=None)
+            forcerm=True, buildargs=None, **kwargs)
 
         self.assertTrue(builder.success)
 
     @mock.patch.dict(os.environ, clear=True)
-    @mock.patch('docker.DockerClient')
+    @mock.patch(engine_client)
     def test_build_image_with_build_arg(self, mock_client):
         self.dc = mock_client
+        kwargs = {}
+        if "podman" in engine_client:
+            kwargs["dockerfile"] = self.image.path + '/Dockerfile'
+            kwargs["squash"] = False
         build_args = {
             'HTTP_PROXY': 'http://localhost:8080',
             'NO_PROXY': '127.0.0.1'
@@ -207,16 +228,20 @@ class TasksTest(base.TestCase):
         mock_client().images.build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name,
             network_mode='host', nocache=False, rm=True, pull=True,
-            forcerm=True, buildargs=build_args)
+            forcerm=True, buildargs=build_args, **kwargs)
 
         self.assertTrue(builder.success)
 
     @mock.patch.dict(os.environ, {'http_proxy': 'http://FROM_ENV:8080'},
                      clear=True)
-    @mock.patch('docker.DockerClient')
+    @mock.patch(engine_client)
     def test_build_arg_from_env(self, mock_client):
         push_queue = mock.Mock()
         self.dc = mock_client
+        kwargs = {}
+        if "podman" in engine_client:
+            kwargs["dockerfile"] = self.image.path + '/Dockerfile'
+            kwargs["squash"] = False
         build_args = {
             'http_proxy': 'http://FROM_ENV:8080',
         }
@@ -226,15 +251,19 @@ class TasksTest(base.TestCase):
         mock_client().images.build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name,
             network_mode='host', nocache=False, rm=True, pull=True,
-            forcerm=True, buildargs=build_args)
+            forcerm=True, buildargs=build_args, **kwargs)
 
         self.assertTrue(builder.success)
 
     @mock.patch.dict(os.environ, {'http_proxy': 'http://FROM_ENV:8080'},
                      clear=True)
-    @mock.patch('docker.DockerClient')
+    @mock.patch(engine_client)
     def test_build_arg_precedence(self, mock_client):
         self.dc = mock_client
+        kwargs = {}
+        if "podman" in engine_client:
+            kwargs["dockerfile"] = self.image.path + '/Dockerfile'
+            kwargs["squash"] = False
         build_args = {
             'http_proxy': 'http://localhost:8080',
         }
@@ -247,11 +276,11 @@ class TasksTest(base.TestCase):
         mock_client().images.build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name,
             network_mode='host', nocache=False, rm=True, pull=True,
-            forcerm=True, buildargs=build_args)
+            forcerm=True, buildargs=build_args, **kwargs)
 
         self.assertTrue(builder.success)
 
-    @mock.patch('docker.DockerClient')
+    @mock.patch(engine_client)
     @mock.patch('requests.get')
     def test_requests_get_timeout(self, mock_get, mock_client):
         self.dc = mock_client
@@ -275,7 +304,7 @@ class TasksTest(base.TestCase):
     @mock.patch('os.utime')
     @mock.patch('shutil.copyfile')
     @mock.patch('shutil.rmtree')
-    @mock.patch('docker.DockerClient')
+    @mock.patch(engine_client)
     @mock.patch('requests.get')
     def test_process_source(self, mock_get, mock_client,
                             mock_rmtree, mock_copyfile, mock_utime):
@@ -324,7 +353,7 @@ class TasksTest(base.TestCase):
         self.assertFalse(builder.success)
         self.assertIsNone(get_result)
 
-    @mock.patch('docker.DockerClient')
+    @mock.patch(engine_client)
     def test_followups_docker_image(self, mock_client):
         self.imageChild.source = {
             'source': 'http://fake/source',
@@ -359,7 +388,7 @@ class KollaWorkerTest(base.TestCase):
 
         self.images = [image, image_child, image_unmatched,
                        image_error, image_built]
-        patcher = mock.patch('docker.DockerClient')
+        patcher = mock.patch(engine_client)
         self.addCleanup(patcher.stop)
         self.mock_client = patcher.start()
 
@@ -655,7 +684,7 @@ class MainTest(base.TestCase):
         self.assertEqual(1, result)
 
     @mock.patch('sys.argv')
-    @mock.patch('docker.DockerClient')
+    @mock.patch(engine_client)
     def test_run_build(self, mock_client, mock_sys):
         result = build.run_build()
         self.assertTrue(result)
