@@ -45,13 +45,21 @@ def getEngineException(conf):
 def getEngineClient(conf):
     if conf.engine == Engine.DOCKER.value:
         kwargs_env = docker.utils.kwargs_from_env()
-        return docker.APIClient(version='auto', **kwargs_env)
+        return docker.DockerClient(version='auto', **kwargs_env)
     else:
         raise UnsupportedEngineError(conf.engine)
 
 
-def getEngineVersion(conf):
+def isOldVersion(conf):
+    # This function is only for docker
+    # Even through requirements demand docker>=3.0.0, kolla-build should be
+    # working on lower versions, so this function is kept.
     if conf.engine == Engine.DOCKER.value:
+<<<<<<< PATCH SET (ad6705 Transition to DockerClient and docker 3.0.0+)
+        engine_client_running_ver = StrictVersion(docker.__version__)
+        return engine_client_running_ver < StrictVersion('3.0.0')
+=======
         return StrictVersion(docker.__version__)
+>>>>>>> BASE      (050e26 Fix docker version check after docker-py>=6.0.0)
     else:
         raise UnsupportedEngineError(conf.engine)
