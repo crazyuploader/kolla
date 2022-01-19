@@ -251,7 +251,9 @@ _CLI_OPTS = [
     cfg.BoolOpt('infra-rename', default=False,
                 help='Rename infrastructure images to infra'),
     cfg.StrOpt('engine', default='docker',
-                help='Engine to build images on. Options: docker; default is docker')
+                help='Engine to build images on. Options: docker, podman; default is docker'),
+    cfg.StrOpt('podman_base_url', default='unix:///run/podman/podman.sock',
+                help='path for podman socket, be sure to have podman.service active.')
 ]
 
 _BASE_OPTS = [
