@@ -229,7 +229,7 @@ _CLI_OPTS = [
                                  ' By default, a temporary dir is created')),
     cfg.BoolOpt('squash', default=False,
                 help=('Squash the image layers. WARNING: it will consume lots'
-                      ' of disk IO. "docker-squash" tool is required, install'
+                      ' of disk IO. "docker-squash" tool is required for docker, install'
                       ' it by "pip install docker-squash"')),
     cfg.StrOpt('openstack-release', default=OPENSTACK_RELEASE,
                help='OpenStack release for building kolla source images and '
@@ -249,7 +249,9 @@ _CLI_OPTS = [
     cfg.BoolOpt('summary', default=True,
                 help='Show summary at the end of build'),
     cfg.BoolOpt('infra-rename', default=False,
-                help='Rename infrastructure images to infra')
+                help='Rename infrastructure images to infra'),
+    cfg.StrOpt('engine', default='docker',
+                help='Engine to build images on. Options: docker; default is docker')
 ]
 
 _BASE_OPTS = [
