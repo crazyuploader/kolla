@@ -41,6 +41,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% endif %}
 
 {{ macros.install_packages(ironic_pxe_packages | customizable("packages")) }}
+
+{# NOTE(mgoddard): For the direct deploy/iPXE web server, the www-data user
+   needs to be a member of the ironic group in order to access images. #}
+RUN usermod -G ironic -a www-data
 {% endif %}
 
 COPY tftp-map-file /map-file
