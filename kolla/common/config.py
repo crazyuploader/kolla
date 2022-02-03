@@ -1264,7 +1264,8 @@ def parse(conf, args, usage=None, prog=None,
 
     # NOTE(jeffrey4l): set the default base tag based on the
     # base option
+
     conf.set_default('base_tag', DEFAULT_BASE_TAGS.get(conf.base))
 
     if not conf.base_image:
-        conf.base_image = conf.base
+        conf.base_image = DEFAULT_BASE_TAGS[conf.base]['name']
