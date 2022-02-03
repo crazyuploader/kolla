@@ -19,8 +19,12 @@ RUN echo registry={{ nodepool_npmjs_proxy }} > /etc/npmrc \
 
 {% block base_centos_repo_overrides_post_copy %}
 {% endraw %}
-
+{# TODO(mnasiadka): remove Ceph part when Nautilus repo shows up on mirror.centos.org #}
 RUN sed -i \
+        -e "s|^\(mirrorlist.*\)|#\1|" \
+        -e -e "s|^#baseurl=http://mirror.centos.org.*|baseurl=https://trunk.rdoproject.org/centos8-master/deps/storage/nautilus/|" \
+        /etc/yum.repos.d/CentOS-Ceph-Nautilus.repo \
+    && sed -i \
         -e "s|^\(mirrorlist.*\)|#\1|" \
         -e "s|^#baseurl=http://mirror.centos.org|baseurl=http://{{ nodepool_mirror_host }}|" \
         /etc/yum.repos.d/CentOS-*.repo
@@ -36,6 +40,11 @@ RUN sed -i \
 
 {% block base_centos_repo_overrides_post_yum -%}
 {%- endraw -%}
+{# TODO(mnasiadka): remove Ceph part when Nautilus repo shows up on mirror.centos.org #}
+    && sed -i \
+        -e "s|^\(mirrorlist.*\)|#\1|" \
+        -e -e "s|^#baseurl=http://mirror.centos.org.*|baseurl=https://trunk.rdoproject.org/centos8-master/deps/storage/nautilus/|" \
+        /etc/yum.repos.d/CentOS-Ceph-Nautilus.repo \
     && sed -i \
         -e "s|^\(mirrorlist.*\)|#\1|" \
         -e "s|^#baseurl=http://mirror.centos.org|baseurl=http://{{ nodepool_mirror_host }}|" \
