@@ -92,15 +92,26 @@ COPY dnf.conf /etc/dnf/dnf.conf
         'https://packages.treasuredata.com/GPG-KEY-td-agent',
     ] %}
 {% elif base_arch == 'aarch64' %}
+<<<<<<< HEAD   (c5f248 Remove missing collectd packages)
     {% set base_yum_repo_files = [
         'elasticsearch.repo',
         'grafana.repo',
         'rabbitmq_rabbitmq-server.repo',
+=======
+    {% set base_yum_repo_files = base_yum_repo_files + [
+        'erlang-solutions.repo',
+        'mariadb-aarch64.repo',
+>>>>>>> CHANGE (f943c7 erlang: use packages from Erlang Solutions on AArch64)
     ] %}
 
+<<<<<<< HEAD   (c5f248 Remove missing collectd packages)
     {% set base_yum_repo_keys = [
         'https://packages.grafana.com/gpg.key',
         'https://github.com/rabbitmq/signing-keys/releases/download/2.0/rabbitmq-release-signing-key.asc',
+=======
+    {% set base_yum_repo_keys = base_yum_repo_keys + [
+        'https://packages.erlang-solutions.com/rpm/erlang_solutions.asc',
+>>>>>>> CHANGE (f943c7 erlang: use packages from Erlang Solutions on AArch64)
     ] %}
     # FIXME(mgoddard): Not available for CentOS 8 yet.
     #
@@ -193,7 +204,10 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
     'centos-release-ceph-nautilus',
     'centos-release-openstack-ussuri',
     'centos-release-opstools',
+<<<<<<< HEAD   (c5f248 Remove missing collectd packages)
 
+=======
+>>>>>>> CHANGE (f943c7 erlang: use packages from Erlang Solutions on AArch64)
     'epel-release',
 ] %}
 
@@ -209,8 +223,11 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
 {% set base_centos_yum_repos_to_disable = [
     'centos-ceph-nautilus',
     'centos-opstools',
+<<<<<<< HEAD   (c5f248 Remove missing collectd packages)
     'centos-rabbitmq-38',
 
+=======
+>>>>>>> CHANGE (f943c7 erlang: use packages from Erlang Solutions on AArch64)
     'epel',
     'epel-modular',
 ] %}
