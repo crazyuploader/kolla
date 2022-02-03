@@ -271,6 +271,7 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
 {% endif %}
 
 
+<<<<<<< HEAD   (b22f8f CI: make it work again)
 RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("centos_yum_repo_packages"), chain=True, clean=False) }} \
 {%- for repo in base_centos_yum_repos_to_enable | customizable('centos_yum_repos_to_enable') %}
 {%- if distro_package_manager == 'dnf' %}
@@ -290,6 +291,21 @@ RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("cen
     && rpm --import {{ key }} \
 {% endfor -%}
 {% block base_centos_repo_overrides_post_yum -%}{% endblock -%}
+=======
+{# TODO(mnasiadka): Remove me once Nautilus C8S lands on mirror.centos.org #}
+
+RUN sed -i \
+        -e "s|^\(mirrorlist.*\)|#\1|" \
+        -e "s|^#baseurl=http://mirror.centos.org.*|baseurl=https://trunk.rdoproject.org/centos8-master/deps/storage/nautilus/|" \
+        /etc/yum.repos.d/CentOS-Ceph-Nautilus.repo
+
+{%- for repo in base_centos_yum_repos_to_enable | customizable('centos_yum_repos_to_enable') %} && dnf config-manager --enable {{ repo }} {% endfor -%}
+
+{%- for repo in base_centos_yum_repos_to_disable | customizable('centos_yum_repos_to_disable') %} && dnf config-manager --disable {{ repo }} {% endfor -%}
+
+{%- for key in base_centos_yum_repo_keys | customizable('centos_yum_repo_keys') %} && rpm --import {{ key }} {% endfor %} \
+{% block base_centos_repo_overrides_post_yum %}{% endblock -%}
+>>>>>>> CHANGE (07f519 Drop CentOS Linux 8 image builds)
     && {{ macros.rpm_security_update(clean_package_cache) }}
 
     {%- endif %}

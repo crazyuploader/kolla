@@ -2,6 +2,7 @@
 - project:
     check:
       jobs:
+<<<<<<< HEAD   (b22f8f CI: make it work again)
         - kolla-build-centos-binary
         - kolla-build-centos-source
         - kolla-build-centos8-binary
@@ -16,9 +17,20 @@
               - ^requirements.txt$
               - ^setup.cfg$
               - ^setup.py$
+=======
+        - kolla-build-centos8s-binary
+        - kolla-build-centos8s-source
+        - kolla-ansible-centos8s-source
+        - kolla-ansible-centos8s-binary
+        - kolla-ansible-centos8s-source-upgrade
+    check-arm64:
+      jobs:
+        - kolla-build-centos8s-source-aarch64
+>>>>>>> CHANGE (07f519 Drop CentOS Linux 8 image builds)
     gate:
       queue: kolla
       jobs:
+<<<<<<< HEAD   (b22f8f CI: make it work again)
         - kolla-build-centos-source
         - kolla-build-centos8-source
         - kolla-ansible-centos-source
@@ -30,21 +42,44 @@
               - ^requirements.txt$
               - ^setup.cfg$
               - ^setup.py$
+=======
+        - kolla-build-centos8s-source
+        - kolla-ansible-centos8s-source
+        - kolla-ansible-centos8s-source-upgrade
+    periodic:
+      jobs:
+        - kolla-publish-centos8s-source-quay
+        - kolla-publish-centos8s-binary-quay
+>>>>>>> CHANGE (07f519 Drop CentOS Linux 8 image builds)
     periodic-weekly:
       jobs:
+<<<<<<< HEAD   (b22f8f CI: make it work again)
         - kolla-publish-centos-source
         - kolla-publish-centos-binary
         - kolla-publish-centos8-source
         - kolla-publish-centos8-binary
+=======
+        - kolla-publish-centos8s-source-dockerhub
+        - kolla-publish-centos8s-binary-dockerhub
+>>>>>>> CHANGE (07f519 Drop CentOS Linux 8 image builds)
     release:
       jobs:
+<<<<<<< HEAD   (b22f8f CI: make it work again)
         - kolla-publish-centos-source
         - kolla-publish-centos-binary
         - kolla-publish-centos8-source
         - kolla-publish-centos8-binary
+=======
+        - kolla-publish-centos8s-source-dockerhub
+        - kolla-publish-centos8s-binary-dockerhub
+>>>>>>> CHANGE (07f519 Drop CentOS Linux 8 image builds)
     experimental:
       jobs:
+<<<<<<< HEAD   (b22f8f CI: make it work again)
         - kolla-ansible-bifrost-centos-source:
+=======
+        - kolla-ansible-centos8s-source-bifrost:
+>>>>>>> CHANGE (07f519 Drop CentOS Linux 8 image builds)
             files: ^docker\/(base|bifrost|openstack-base)\/.*
         # Test rabbitmq & mariadb changes in multinode ceph jobs.
         - kolla-ansible-centos-source-ceph:
@@ -67,6 +102,7 @@
       install_type: binary
 
 - job:
+<<<<<<< HEAD   (b22f8f CI: make it work again)
     name: kolla-build-centos8-binary
     parent: kolla-build-centos-binary
     vars:
@@ -84,10 +120,27 @@
 - job:
     name: kolla-publish-centos8-binary
     parent: kolla-publish-centos-binary
+=======
+    name: kolla-build-centos8s-binary
+    parent: kolla-base
+    nodeset: kolla-centos8-stream
+    voting: false
+    vars:
+      base_distro: centos
+      base_image: quay.io/centos/centos
+      base_tag: stream8
+      install_type: binary
+
+- job:
+    name: kolla-publish-centos8s-binary-dockerhub
+    parent: kolla-build-centos8s-binary
+    post-run: tests/playbooks/publish.yml
+>>>>>>> CHANGE (07f519 Drop CentOS Linux 8 image builds)
     vars:
       base_tag: 8
 
 - job:
+<<<<<<< HEAD   (b22f8f CI: make it work again)
     name: kolla-build-centos-source
     parent: kolla-base
     nodeset: kolla-centos
@@ -95,8 +148,20 @@
       action: build
       base_distro: centos
       install_type: source
+=======
+    name: kolla-publish-centos8s-binary-quay
+    parent: kolla-build-centos8s-binary
+    post-run: tests/playbooks/publish.yml
+    vars:
+      publisher: true
+      kolla_registry: quay.io
+      kolla_namespace: openstack.kolla
+    secrets:
+      - kolla_quay_io_creds
+>>>>>>> CHANGE (07f519 Drop CentOS Linux 8 image builds)
 
 - job:
+<<<<<<< HEAD   (b22f8f CI: make it work again)
     name: kolla-build-centos8-source
     parent: kolla-build-centos-source
     vars:
@@ -114,5 +179,45 @@
 - job:
     name: kolla-publish-centos8-source
     parent: kolla-publish-centos-source
+=======
+    name: kolla-build-centos8s-source
+    parent: kolla-base
+    nodeset: kolla-centos8-stream
     vars:
+      base_distro: centos
+      base_image: quay.io/centos/centos
+      base_tag: stream8
+      install_type: source
+
+- job:
+    name: kolla-build-centos8s-source-aarch64
+    parent: kolla-build-centos8s-source
+    nodeset: kolla-centos8-stream-aarch64
+    voting: false
+
+- job:
+    name: kolla-publish-centos8s-source-dockerhub
+    parent: kolla-build-centos8s-source
+    post-run: tests/playbooks/publish.yml
+>>>>>>> CHANGE (07f519 Drop CentOS Linux 8 image builds)
+    vars:
+<<<<<<< HEAD   (b22f8f CI: make it work again)
       base_tag: 8
+=======
+      publisher: true
+      kolla_registry: dockerhub
+      kolla_namespace: kolla
+    secrets:
+      - kolla_dockerhub_creds
+
+- job:
+    name: kolla-publish-centos8s-source-quay
+    parent: kolla-build-centos8s-source
+    post-run: tests/playbooks/publish.yml
+    vars:
+      publisher: true
+      kolla_registry: quay.io
+      kolla_namespace: openstack.kolla
+    secrets:
+      - kolla_quay_io_creds
+>>>>>>> CHANGE (07f519 Drop CentOS Linux 8 image builds)
