@@ -65,15 +65,14 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
   {% if base_arch =='x86_64' %}
       {% set collectd_packages = collectd_packages + [
         'collectd-hugepages',
+<<<<<<< HEAD   (1edda3 Merge "base: Drop usage of Ceph Nautilus from RDO" into stab)
+=======
+        'collectd-iptables',
+        'collectd-pcie-errors',
+>>>>>>> CHANGE (941d02 collectd: pcie-errors is x86-64 only now)
         'collectd-pmu',
         'collectd-rdt',
         'collectd-turbostat'
-      ] %}
-  {% endif %}
-
-  {% if base_arch != 's390x' %}
-      {% set collectd_packages = collectd_packages + [
-        'collectd-pcie-errors'
       ] %}
   {% endif %}
 
