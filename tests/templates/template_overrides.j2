@@ -38,6 +38,10 @@ RUN sed -i \
 {%- endraw -%}
     && sed -i \
         -e "s|^\(mirrorlist.*\)|#\1|" \
+        -e "s|^#baseurl=http://mirror.centos.org/$contentdir/$releasever|baseurl=http://{{ nodepool_mirror_host }}/$contentdir/$stream|" \
+        /etc/yum.repos.d/CentOS-Ceph*.repo
+    && sed -i \
+        -e "s|^\(mirrorlist.*\)|#\1|" \
         -e "s|^#baseurl=http://mirror.centos.org|baseurl=http://{{ nodepool_mirror_host }}|" \
         -e "s|^#baseurl=https://mirror.centos.org|baseurl=http://{{ nodepool_mirror_host }}|" \
         -e "s|^baseurl=http://mirror.centos.org|baseurl=http://{{ nodepool_mirror_host }}|" \
