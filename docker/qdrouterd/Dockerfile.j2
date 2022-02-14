@@ -7,6 +7,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='qdrouterd') }}
 
+{% if distro_package_manager == 'dnf' %}
+# NOTE(mgoddard): Enable EPEL on CentOS Stream 8 for qpid-dispatch-router and qpid-dispatch-tools.
+RUN dnf config-manager --enable epel
+{% endif %}
+
 {% block qdrouterd_install %}
 {% if base_package_type == 'rpm' %}
     {% set qdrouterd_packages = [

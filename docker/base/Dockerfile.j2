@@ -231,7 +231,6 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
 ] %}
 
 {% set base_centos_yum_repo_packages = [
-    'centos-release-nfs-ganesha28',
     'centos-release-openstack-train',
     'centos-release-opstools',
     'epel-release',
@@ -272,6 +271,8 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
 
 
 RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("centos_yum_repo_packages"), chain=True, clean=False) }} \
+    && sed -i -e 's/releasever/stream/g' -e 's/stream-stream/stream/g' /etc/yum.repos.d/{CentOS*,ceph*}.repo \
+    && rm -f /etc/yum.repos.d/advanced-virtualization.repo \
 {%- for repo in base_centos_yum_repos_to_enable | customizable('centos_yum_repos_to_enable') %}
 {%- if distro_package_manager == 'dnf' %}
     && dnf config-manager --enable {{ repo }} \
@@ -331,6 +332,7 @@ RUN yum-config-manager --enable rhel-7-server-optional-rpms \
 {% set base_centos_binary_packages = [
         'ca-certificates',
         'findutils',
+        'hostname',
         'iproute',
         'iscsi-initiator-utils',
         'lvm2',
