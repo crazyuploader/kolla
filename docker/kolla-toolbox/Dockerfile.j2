@@ -11,6 +11,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.configure_user(name='ansible') }}
 {{ macros.configure_user(name='rabbitmq') }}
 
+{% if distro_package_manager == 'dnf' %}
+# NOTE(mgoddard): Enable EPEL on CentOS Stream 8 for crudini.
+RUN dnf config-manager --enable epel
+{% endif %}
+
 # NOTE(mandre) Remove rabbitmq-server pinning once package dependencies are met
 # https://bugs.launchpad.net/kolla/+bug/1814233
 {% if base_package_type == 'rpm' %}
