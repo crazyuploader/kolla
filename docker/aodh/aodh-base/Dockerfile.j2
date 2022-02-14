@@ -19,7 +19,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
        ] %}
        {% if distro_python_version.startswith('3') %}
        {% set aodh_base_packages = aodh_base_packages + [
-            'python3-ldappool',
             'python3-mod_wsgi'
         ] %}
        {% else %}
@@ -59,7 +58,6 @@ RUN mkdir -p /var/www/cgi-bin/aodh \
         ] %}
        {% if distro_python_version.startswith('3') %}
        {% set aodh_base_packages = aodh_base_packages + [
-            'python3-ldappool',
             'python3-mod_wsgi'
         ] %}
        {% else %}

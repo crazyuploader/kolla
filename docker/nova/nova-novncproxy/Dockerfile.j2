@@ -5,6 +5,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{% if distro_package_manager == 'dnf' %}
+# NOTE(mgoddard): Enable EPEL on CentOS Stream 8 for novnc.
+RUN dnf config-manager --enable epel
+{% endif %}
+
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
 
