@@ -208,6 +208,12 @@ RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("cen
         'which'
 ] %}
 
+{% if patches_path %}
+{% set base_centos_packages = base_centos_packages + [
+    'patch'
+] %}
+{% endif %}
+
 # Install base packages
 {{ macros.install_packages( base_centos_packages | customizable("centos_packages") | customizable("centos_binary_packages") | customizable("centos_source_packages") ) }}
 
@@ -294,6 +300,12 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
    'tgt'
 ] %}
 
+{% if patches_path %}
+{% set base_apt_packages = base_apt_packages + [
+    'patch'
+] %}
+{% endif %}
+
 {% set base_apt_keys = [
    {'name': 'erlang-ppa', 'keyid': 'F77F1EDA57EBB1CC'},
    {'name': 'rabbitmq',   'keyid': '9F4587F226208342'},
@@ -360,6 +372,9 @@ COPY start.sh /usr/local/bin/kolla_start
 COPY copy_cacerts.sh /usr/local/bin/kolla_copy_cacerts
 COPY install_projects.sh /usr/local/bin/kolla_install_projects
 COPY httpd_setup.sh /usr/local/bin/kolla_httpd_setup
+{% if patches_path %}
+COPY kolla_patch.sh /usr/local/bin/kolla_patch
+{% endif %}
 COPY sudoers /etc/sudoers
 
 {% if use_dumb_init %}
@@ -380,6 +395,9 @@ RUN touch /usr/local/bin/kolla_extend_start \
                  /usr/local/bin/kolla_set_configs \
                  /usr/local/bin/kolla_copy_cacerts \
                  /usr/local/bin/kolla_install_projects \
+{% if patches_path %}
+                 /usr/local/bin/kolla_patch \
+{% endif %}
     && chmod 644 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_httpd_setup \
     && chmod 440 /etc/sudoers \
     && mkdir -p /var/log/kolla \
