@@ -25,5 +25,9 @@ RUN if [ "$(ls /plugins)" ]; then \
 
 {{ macros.install_packages(octavia_api_packages | customizable("packages")) }}
 
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block octavia_api_footer %}{% endblock %}
 {% block footer %}{% endblock %}

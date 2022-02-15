@@ -12,6 +12,11 @@ USER root
 
 {% import "macros.j2" as macros with context %}
 
+
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block neutron_infoblox_ipam_agent_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

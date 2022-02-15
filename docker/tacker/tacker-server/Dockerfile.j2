@@ -10,6 +10,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 COPY extend_start.sh /usr/local/bin/kolla_tacker_extend_start
 RUN chmod 644 /usr/local/bin/kolla_tacker_extend_start
 
+
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block tacker_server_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 
