@@ -21,7 +21,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set ironic_pxe_packages = ironic_pxe_packages + [
             'syslinux-tftpboot'
         ] %}
-    {% endif %}
 
 {{ macros.install_packages(ironic_pxe_packages | customizable("packages")) }}
 {% elif base_package_type == 'deb' %}
@@ -38,16 +37,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set ironic_pxe_packages = ironic_pxe_packages + [
             'syslinux'
         ] %}
-    {% endif %}
 
 {{ macros.install_packages(ironic_pxe_packages | customizable("packages")) }}
-{% endif %}
 
 ENV TFTPBOOT_PATH=/tftpboot \
     HTTPBOOT_PATH=/httpboot
 COPY tftp-map-file-template /map-file-template
 COPY extend_start.sh /usr/local/bin/kolla_ironic_extend_start
 RUN chmod 644 /usr/local/bin/kolla_ironic_extend_start
+
+{{ macros.kolla_patch_sources() }}
 
 {% block ironic_pxe_footer %}{% endblock %}
 {% block footer %}{% endblock %}

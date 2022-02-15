@@ -18,7 +18,8 @@ RUN echo 'Not available for {{ base_distro }}' \
 {{ macros.install_packages(tgtd_packages | customizable("packages")) }}
 RUN sed -i '1 i include /var/lib/cinder/volumes/*' /etc/tgt/targets.conf
 
-{% endif %}
+
+{{ macros.kolla_patch_sources() }}
 
 {% block tgtd_footer %}{% endblock %}
 {% block footer %}{% endblock %}

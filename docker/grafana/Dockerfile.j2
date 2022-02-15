@@ -27,12 +27,13 @@ COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
 {% if grafana_plugins | length > 0 %}
 RUN {{ (['grafana-cli plugins install %s'] * grafana_plugins | length ) | join(' && ') | format(*grafana_plugins) }}
-{% endif %}
 {% endblock %}
 
 RUN chmod 750 /etc/sudoers.d \
     && chmod 440 /etc/sudoers.d/kolla_grafana_sudoers \
     && chmod 644 /usr/local/bin/kolla_extend_start
+
+{{ macros.kolla_patch_sources() }}
 
 {% block grafana_footer %}{% endblock %}
 {% block footer %}{% endblock %}

@@ -21,7 +21,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% set proxysql_packages = proxysql_packages + [
         'python3-yaml',
     ] %}
-{% endif %}
 
 {{ macros.configure_user(name='proxysql') }}
 {{ macros.install_packages(proxysql_packages | customizable("packages")) }}
@@ -34,6 +33,8 @@ RUN install -g proxysql -o proxysql -m 770 -d /var/lib/kolla/proxysql \
     && touch /etc/proxysql.cnf \
     && chown proxysql:proxysql /etc/proxysql.cnf \
     && chmod 600 /etc/proxysql.cnf
+
+{{ macros.kolla_patch_sources() }}
 
 {% block proxysql_footer %}{% endblock %}
 {% block footer %}{% endblock %}

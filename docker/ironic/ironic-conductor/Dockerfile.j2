@@ -28,7 +28,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set ironic_conductor_packages = ironic_conductor_packages + [
             'syslinux'
         ] %}
-    {% endif %}
 {% elif base_package_type == 'deb' %}
     {% set ironic_conductor_packages = [
         'bsdmainutils',
@@ -47,7 +46,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'genisoimage',
         'isolinux',
     ] %}
-{% endif %}
 
 {% set ironic_conductor_pip_packages = [
     '-r /ironic/driver-requirements.txt',
@@ -65,6 +63,8 @@ RUN {{ macros.install_pip(ironic_conductor_pip_packages | customizable("pip_pack
     fi
 
 {{ macros.install_packages(ironic_conductor_packages | customizable("packages")) }}
+
+{{ macros.kolla_patch_sources() }}
 
 {% block ironic_conductor_footer %}{% endblock %}
 {% block footer %}{% endblock %}

@@ -29,7 +29,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'tcpdump',
     ] %}
 
-{% endif %}
 
 {{ macros.install_packages(masakari_monitors_packages | customizable("packages")) }}
 
@@ -46,6 +45,8 @@ RUN ln -s masakari-monitors-source/* masakari-monitors \
     && mkdir -p /etc/masakari-monitors \
     && chmod 750 /etc/sudoers.d \
     && chmod 640 /etc/sudoers.d/kolla_masakari_monitors_sudoers
+
+{{ macros.kolla_patch_sources() }}
 
 {% block masakari_monitors_footer %}{% endblock %}
 {% block footer %}{% endblock %}

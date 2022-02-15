@@ -13,7 +13,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% set barbican_base_packages = ['uwsgi-plugin-python3'] %}
 {% elif base_package_type == 'deb' %}
     {% set barbican_base_packages = ['uwsgi-plugin-python3'] %}
-{% endif %}
 
 {{ macros.install_packages(barbican_base_packages | customizable("packages")) }}
 
@@ -37,5 +36,7 @@ RUN ln -s barbican-base-source/* barbican \
     && chmod 640 /etc/sudoers.d/kolla_barbican_sudoers \
     && touch /usr/local/bin/kolla_barbican_extend_start \
     && chmod 644 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_barbican_extend_start
+
+{{ macros.kolla_patch_sources() }}
 
 {% block barbican_base_footer %}{% endblock %}

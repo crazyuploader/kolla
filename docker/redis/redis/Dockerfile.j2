@@ -11,8 +11,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% set redis_packages = ['redis'] %}
 {% elif base_package_type == 'deb' %}
     {% set redis_packages = ['redis-server'] %}
-{% endif %}
 {{ macros.install_packages(redis_packages | customizable("packages")) }}
+
+{{ macros.kolla_patch_sources() }}
 
 {% block redis_footer %}{% endblock %}
 {% block footer %}{% endblock %}

@@ -19,9 +19,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'nfs-common'
     ] %}
 
-{% endif %}
 
 {{ macros.install_packages(manila_data_packages | customizable("packages")) }}
+
+{{ macros.kolla_patch_sources() }}
 
 {% block manila_data_footer %}{% endblock %}
 {% block footer %}{% endblock %}

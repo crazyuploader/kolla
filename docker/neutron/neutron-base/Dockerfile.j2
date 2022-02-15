@@ -49,7 +49,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'uuid-runtime'
     ] %}
 
-{% endif %}
 
 {{ macros.install_packages(neutron_base_packages | customizable("packages")) }}
 
@@ -89,5 +88,7 @@ RUN ln -s neutron-base-source/* neutron \
     && chmod 440 /etc/sudoers.d/kolla_neutron_sudoers \
     && touch /usr/local/bin/kolla_neutron_extend_start \
     && chmod 644 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_neutron_extend_start
+
+{{ macros.kolla_patch_sources() }}
 
 {% block neutron_base_footer %}{% endblock %}

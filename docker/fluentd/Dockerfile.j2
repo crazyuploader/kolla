@@ -28,7 +28,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'fluent-package',
     ] %}
 
-{% endif %}
 
 {{ macros.configure_user(name=fluentd_user, groups='mysql') }}
 
@@ -53,6 +52,8 @@ COPY extend_start.sh /usr/local/bin/kolla_extend_start
 {{ macros.install_fluent_plugins(fluentd_plugins | customizable("plugins")) }}
 
 {% endblock %}
+
+{{ macros.kolla_patch_sources() }}
 
 {% block fluentd_footer %}{% endblock %}
 {% block footer %}{% endblock %}

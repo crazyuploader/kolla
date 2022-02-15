@@ -19,7 +19,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% set masakari_base_packages = [
     ] %}
 
-{% endif %}
 
 {{ macros.install_packages(masakari_base_packages | customizable("packages")) }}
 
@@ -38,5 +37,7 @@ RUN ln -s masakari-base-source/* masakari \
     && chmod 755 /var/www/cgi-bin/masakari \
     && touch /usr/local/bin/kolla_masakari_extend_start \
     && chmod 644 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_masakari_extend_start
+
+{{ macros.kolla_patch_sources() }}
 
 {% block masakari_base_footer %}{% endblock %}

@@ -12,8 +12,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% set hacluster_pacemaker_remote_packages = hacluster_pacemaker_remote_packages + [
         'pacemaker-cli-utils'
     ] %}
-{% endif %}
 
 {{ macros.install_packages(hacluster_pacemaker_remote_packages | customizable("packages")) }}
+
+{{ macros.kolla_patch_sources() }}
 
 {% block hacluster_pacemaker_remote_footer %}{% endblock %}

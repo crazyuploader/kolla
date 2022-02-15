@@ -13,7 +13,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% set ironic_inspector_packages = ['iptables'] %}
 {% elif base_package_type == 'deb' %}
     {% set ironic_inspector_packages = ['iptables'] %}
-{% endif %}
 
 {{ macros.install_packages(ironic_inspector_packages | customizable("packages")) }}
 
@@ -37,6 +36,8 @@ RUN ln -s ironic-inspector-source/* ironic-inspector \
     && chmod 644 /usr/local/bin/kolla_extend_start \
     && mkdir -p /var/lib/ironic-inspector/dhcp-hostsdir \
     && chown -R ironic-inspector: /var/lib/ironic-inspector
+
+{{ macros.kolla_patch_sources() }}
 
 {% block ironic_inspector_footer %}{% endblock %}
 {% block footer %}{% endblock %}

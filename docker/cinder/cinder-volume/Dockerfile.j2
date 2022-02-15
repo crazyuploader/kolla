@@ -28,7 +28,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'thin-provisioning-tools',
         'tgt'
     ] %}
-{% endif %}
 
 {{ macros.install_packages(cinder_volume_packages | customizable("packages")) }}
 
@@ -43,7 +42,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 RUN sed -i '1 i include /var/lib/cinder/volumes/*' /etc/tgt/targets.conf
 {% endblock %}
 
-{% endif %}
 
 COPY cinder_sudoers /etc/sudoers.d/kolla_cinder_volume_sudoers
 COPY extend_start.sh /usr/local/bin/kolla_cinder_extend_start
@@ -51,6 +49,8 @@ COPY extend_start.sh /usr/local/bin/kolla_cinder_extend_start
 RUN chmod 750 /etc/sudoers.d \
     && chmod 440 /etc/sudoers.d/kolla_cinder_volume_sudoers \
     && chmod 644 /usr/local/bin/kolla_cinder_extend_start
+
+{{ macros.kolla_patch_sources() }}
 
 {% block cinder_volume_footer %}{% endblock %}
 {% block footer %}{% endblock %}

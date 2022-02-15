@@ -22,12 +22,13 @@ COPY logrotate /etc/cron.daily/logrotate
         'cron',
         'logrotate'
     ] %}
-{% endif %}
 
 {{ macros.install_packages(cron_packages | customizable("packages")) }}
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 644 /usr/local/bin/kolla_extend_start
+
+{{ macros.kolla_patch_sources() }}
 
 {% block cron_footer %}{% endblock %}
 {% block footer %}{% endblock %}

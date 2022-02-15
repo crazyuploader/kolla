@@ -15,7 +15,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% set blackbox_packages = [
         'libcap2-bin'
     ] %}
-{% endif %}
 
 {{ macros.install_packages(blackbox_packages | customizable("packages")) }}
 
@@ -27,6 +26,8 @@ RUN ln -s /prometheus-blackbox-exporter-source/* prometheus-blackbox-exporter \
     && cp /prometheus-blackbox-exporter/blackbox_exporter /opt/blackbox_exporter/ \
     && setcap cap_net_raw+ep /opt/blackbox_exporter/blackbox_exporter
 {% endblock %}
+
+{{ macros.kolla_patch_sources() }}
 
 {% block prometheus_blackbox_exporter_footer %}{% endblock %}
 {% block footer %}{% endblock %}

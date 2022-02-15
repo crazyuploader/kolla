@@ -28,11 +28,12 @@ RUN echo 'image not yet available for {{ base_distro }}' \
 
 RUN update-alternatives --set ovs-vswitchd /usr/lib/openvswitch-switch-dpdk/ovs-vswitchd-dpdk
 
-{% endif %}
 
 {% endblock %}
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 644 /usr/local/bin/kolla_extend_start
+
+{{ macros.kolla_patch_sources() }}
 
 {% block ovsdpdk_footer %}{% endblock %}

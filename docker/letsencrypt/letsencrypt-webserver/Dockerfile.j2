@@ -16,7 +16,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% set letsencrypt_webserver_packages = [
         'apache2'
     ] %}
-{% endif %}
 {{ macros.install_packages(letsencrypt_webserver_packages | customizable("packages")) }}
 
 {% if base_package_type == 'rpm' %}
@@ -24,9 +23,10 @@ RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
 {% elif base_package_type == 'deb' %}
 RUN echo > /etc/apache2/ports.conf
-{% endif %}
 
 COPY extend_start.sh /usr/local/bin/kolla_letsencrypt_extend_start
+
+{{ macros.kolla_patch_sources() }}
 
 {% block letsencrypt_webserver_footer %}{% endblock %}
 {% block footer %}{% endblock %}

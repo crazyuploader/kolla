@@ -21,7 +21,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'netcat-openbsd',
         'rsync',
     ] %}
-{% endif %}
 
 {{ macros.install_packages(swift_base_packages | customizable("packages")) }}
 
@@ -42,5 +41,7 @@ RUN ln -s swift-base-source/* swift \
     && chmod 750 /etc/sudoers.d \
     && chmod 440 /etc/sudoers.d/kolla_swift_sudoers \
     && mkdir -p /opt/swift
+
+{{ macros.kolla_patch_sources() }}
 
 {% block swift_base_footer %}{% endblock %}

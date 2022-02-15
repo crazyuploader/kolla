@@ -24,7 +24,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set nova_base_packages = nova_base_packages + [
             'edk2-aarch64'
         ] %}
-    {% endif %}
 
 {% elif base_package_type == 'deb' %}
 
@@ -46,9 +45,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% set nova_base_packages = nova_base_packages + [
             'qemu-efi',
         ] %}
-    {% endif %}
 
-{% endif %}
 
 {{ macros.install_packages(nova_base_packages | customizable("packages")) }}
 
@@ -79,5 +76,7 @@ RUN ln -s nova-base-source/* nova \
     && chmod 440 /etc/sudoers.d/kolla_nova_sudoers \
     && touch /usr/local/bin/kolla_nova_extend_start \
     && chmod 644 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_nova_extend_start
+
+{{ macros.kolla_patch_sources() }}
 
 {% block nova_base_footer %}{% endblock %}
