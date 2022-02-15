@@ -75,6 +75,10 @@ CMD ["kolla_start"]
 {% endblock %}
 {% endif %}
 
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block mariadb_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

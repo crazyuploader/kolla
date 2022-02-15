@@ -19,6 +19,10 @@ RUN ln -s skyline-apiserver-source/* skyline-apiserver \
     && {{ macros.install_pip(skyline_apiserver_pip_packages | customizable("pip_packages")) }} \
     && chmod 644 /usr/local/bin/kolla_skyline_extend_start
 
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block skyline_apiserver_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 
