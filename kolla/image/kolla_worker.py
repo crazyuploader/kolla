@@ -148,6 +148,7 @@ class KollaWorker(object):
         self.image_statuses_allowed_to_fail = dict()
         self.maintainer = conf.maintainer
         self.distro_python_version = conf.distro_python_version
+        self.patches_path = conf.patches_path
 
         try:
             self.engine_client = engine.getEngineClient(self.conf)
@@ -330,7 +331,8 @@ class KollaWorker(object):
                       'distro_package_manager': self.distro_package_manager,
                       'rpm_setup': self.rpm_setup,
                       'build_date': build_date,
-                      'clean_package_cache': self.clean_package_cache}
+                      'clean_package_cache': self.clean_package_cache,
+                      'patches_path': self.patches_path}
             env = jinja2.Environment(  # nosec: not used to render HTML
                 loader=jinja2.FileSystemLoader(self.working_dir))
             env.filters.update(self._get_filters())
@@ -356,6 +358,33 @@ class KollaWorker(object):
                 LOG.debug(content)
                 f.write(content)
                 LOG.debug("Wrote it to %s", content_path)
+
+    def create_patch_files(self):
+        if self.patches_path:
+            for path in self.docker_build_paths:
+                patch_files = list()
+                image_name = path.split("/")[-1]
+                src_patch_folder = os.path.join(self.patches_path, image_name)
+                dest_patch_folder = os.path.join(path, "patches")
+                src_series_path = os.path.join(src_patch_folder, "series")
+                dest_series_path = os.path.join(path, "patches", "series")
+                os.makedirs(dest_patch_folder, exist_ok=True)
+                if os.path.isfile(src_series_path):
+                    shutil.copyfile(src_series_path, dest_series_path)
+                    with open(src_series_path) as f:
+                        patch_files = [line.rstrip('\n') for line in f
+                                       if not line.startswith("#")]
+                if len(patch_files) != 0:
+                    for i in patch_files:
+                        os.makedirs(dest_patch_folder, exist_ok=True)
+                        src_patch_file = os.path.join(src_patch_folder, i)
+                        dest_patch_file = os.path.join(path, "patches", i)
+                        if os.path.isfile(src_patch_file):
+                            shutil.copyfile(src_patch_file, dest_patch_file)
+                else:
+                    self.patches_available = False
+        else:
+            self.patches_available = False
 
     def _merge_overrides(self, overrides):
         tpl_name = os.path.basename(overrides[0])
