@@ -3,6 +3,10 @@ FROM {{ base_image }}:{{ base_distro_tag }}
 LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
 {% endblock %}
 
+COPY kolla_patch.sh /usr/local/bin/kolla_patch
+
+RUN chmod 755 /usr/local/bin/kolla_patch
+
 RUN . /etc/os-release;\
     if [ "${PRETTY_NAME#{{ supported_distro_name }}}" = "$PRETTY_NAME" ]; then \
         echo "Only releases \"{{ supported_distro_name }}\" are supported on {{ base_distro }}"; false; \
