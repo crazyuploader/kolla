@@ -16,6 +16,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.install_packages(watcher_applier_packages | customizable("packages")) }}
 {% endif %}
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block watcher_applier_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

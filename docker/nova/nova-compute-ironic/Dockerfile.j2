@@ -34,6 +34,9 @@ RUN rm /etc/nova/nova-compute.conf
 
 {% endif %}
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block nova_compute_ironic_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

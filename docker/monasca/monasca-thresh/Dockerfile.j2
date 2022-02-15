@@ -75,6 +75,9 @@ RUN touch /usr/local/bin/kolla_monasca_extend_start \
     /usr/local/bin/kolla_monasca_extend_start \
     /usr/local/bin/topology_bootstrap
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block monasca_thresh_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

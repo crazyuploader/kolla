@@ -5,6 +5,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block prometheus_alertmanager_header %}{% endblock %}
 
+{% import "macros.j2" as macros with context %}
+
 {% block prometheus_alertmanager_repository_version %}
 ARG prometheus_alertmanager_version=0.23.0
 {% endblock %}
@@ -18,6 +20,9 @@ RUN cd /tmp && curl -o ${prometheus_alertmanager_archive} ${prometheus_alertmana
     && rm -f /tmp/${prometheus_alertmanager_archive} \
     && ln -s /opt/alertmanager* /opt/prometheus_alertmanager
 {% endblock %}
+
+
+{{ macros.kolla_patch_sources() }}
 
 {% block prometheus_alertmanager_footer %}{% endblock %}
 {% block footer %}{% endblock %}

@@ -5,6 +5,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block prometheus_mtail_header %}{% endblock %}
 
+{% import "macros.j2" as macros with context %}
+
 {% if base_arch not in ['x86_64'] %}
 
 RUN echo 'There are no mtail binaries for {{ base_arch }}' \
@@ -21,6 +23,9 @@ ARG prometheus_mtail_url=https://github.com/google/mtail/releases/download/${pro
 RUN curl -o /opt/mtail ${prometheus_mtail_url} \
     && chmod +x /opt/mtail
 {% endblock %}
+
+
+{{ macros.kolla_patch_sources() }}
 
 {% block prometheus_mtail_footer %}{% endblock %}
 {% block footer %}{% endblock %}

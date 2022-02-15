@@ -5,12 +5,17 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block solum_deployer_header %}{% endblock %}
 
+{% import "macros.j2" as macros with context %}
+
 {% if install_type == 'binary' %}
 
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
     && /bin/false
 
 {% endif %}
+
+
+{{ macros.kolla_patch_sources() }}
 
 {% block solum_deployer_footer %}{% endblock %}
 {% block footer %}{% endblock %}

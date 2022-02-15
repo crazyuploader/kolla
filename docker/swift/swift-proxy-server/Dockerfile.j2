@@ -32,6 +32,9 @@ RUN {{ macros.install_pip(swift_proxy_server_pip_packages | customizable("pip_pa
 
 {% endif %}
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block swift_proxy_server_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

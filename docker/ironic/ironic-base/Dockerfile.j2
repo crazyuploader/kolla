@@ -45,4 +45,6 @@ RUN touch /usr/local/bin/kolla_ironic_extend_start \
     && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_ironic_extend_start \
     && chown -R ironic: /etc/ironic
 
+{{ macros.kolla_patch_sources() }}
+
 {% block ironic_base_footer %}{% endblock %}

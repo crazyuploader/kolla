@@ -103,6 +103,9 @@ RUN chmod 440 /etc/sudoers.d/kolla_ansible_sudoers
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block kolla_toolbox_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

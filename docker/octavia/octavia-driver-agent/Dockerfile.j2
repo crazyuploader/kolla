@@ -35,6 +35,9 @@ RUN if [ "$(ls /plugins)" ]; then \
     fi
 {% endif %}
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block octavia_driver_agent_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

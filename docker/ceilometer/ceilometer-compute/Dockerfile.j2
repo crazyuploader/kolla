@@ -42,6 +42,9 @@ RUN {{ macros.install_pip(ceilometer_compute_pip_packages | customizable("pip_pa
 
 {% endif %}
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block ceilometer_compute_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

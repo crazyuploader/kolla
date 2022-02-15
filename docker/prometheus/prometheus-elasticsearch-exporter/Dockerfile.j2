@@ -5,6 +5,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block prometheus_elasticsearch_exporter_header %}{% endblock %}
 
+{% import "macros.j2" as macros with context %}
+
 {% block prometheus_elasticsearch_exporter_repository_version %}
 ENV elasticsearch_exporter_version=1.2.1
 {% endblock %}
@@ -15,6 +17,9 @@ RUN curl -o /tmp/elasticsearch_exporter.tar.gz https://github.com/prometheus-com
     && rm -f /tmp/elasticsearch_exporter.tar.gz \
     && ln -s /opt/elasticsearch_exporter* /opt/elasticsearch_exporter
 {% endblock %}
+
+
+{{ macros.kolla_patch_sources() }}
 
 {% block prometheus_elasticsearch_exporter_footer %}{% endblock %}
 {% block footer %}{% endblock %}

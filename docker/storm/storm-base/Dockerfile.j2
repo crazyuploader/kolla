@@ -55,4 +55,7 @@ ENV PYTHON='/usr/bin/python3'
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block storm_base_footer %}{% endblock %}

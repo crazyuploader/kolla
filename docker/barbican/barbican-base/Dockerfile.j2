@@ -51,4 +51,6 @@ RUN chmod 750 /etc/sudoers.d \
     && touch /usr/local/bin/kolla_barbican_extend_start \
     && chmod 755 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_barbican_extend_start
 
+{{ macros.kolla_patch_sources() }}
+
 {% block barbican_base_footer %}{% endblock %}

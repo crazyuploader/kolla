@@ -31,5 +31,8 @@ RUN chmod 755 /usr/local/bin/kolla_proxysql_start \
     && chmod 755 /usr/local/bin/kolla_proxysql_config_sync \
     && chmod 755 /usr/local/bin/kolla_extend_start
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block proxysql_footer %}{% endblock %}
 {% block footer %}{% endblock %}

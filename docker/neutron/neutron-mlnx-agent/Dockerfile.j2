@@ -34,6 +34,9 @@ RUN {{ macros.install_pip(neutron_mlnx_agent_pip_packages | customizable("pip_pa
 
 {% endif %}
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block neutron_mlnx_agent_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

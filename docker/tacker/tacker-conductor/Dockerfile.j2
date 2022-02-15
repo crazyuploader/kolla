@@ -25,6 +25,9 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 {% endif %}
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block tacker_conductor_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

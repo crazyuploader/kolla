@@ -75,6 +75,9 @@ RUN curl $monasca_output_plugin_url -o /tmp/fluentd-monasca.tar.gz \
 
 {% endblock %}
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block fluentd_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

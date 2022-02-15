@@ -17,6 +17,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.install_packages(mistral_event_engine_packages | customizable("packages")) }}
 {% endif %}
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block mistral_event_engine_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

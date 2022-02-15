@@ -25,6 +25,9 @@ RUN ln -s /usr/share/murano-common/io.murano.zip /io.murano.zip \
 COPY extend_start.sh /usr/local/bin/kolla_murano_extend_start
 RUN chmod 755 /usr/local/bin/kolla_murano_extend_start
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block murano_api_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

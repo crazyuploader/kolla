@@ -5,6 +5,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block zun_api_header %}{% endblock %}
 
+{% import "macros.j2" as macros with context %}
+
 {% if install_type == 'binary' %}
 
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
@@ -14,6 +16,9 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
 
 COPY extend_start.sh /usr/local/bin/kolla_zun_extend_start
 RUN chmod 755 /usr/local/bin/kolla_zun_extend_start
+
+
+{{ macros.kolla_patch_sources() }}
 
 {% block zun_api_footer %}{% endblock %}
 {% block footer %}{% endblock %}

@@ -24,5 +24,8 @@ COPY check_alive.sh /
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start /check_alive.sh
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block keepalived_footer %}{% endblock %}
 {% block footer %}{% endblock %}

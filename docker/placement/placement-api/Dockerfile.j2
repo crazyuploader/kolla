@@ -35,5 +35,8 @@ RUN rm -f /etc/apache2/sites-enabled/placement-api.conf
 
 COPY extend_start.sh /usr/local/bin/kolla_placement_extend_start
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block placement_api_footer %}{% endblock %}
 {% block footer %}{% endblock %}

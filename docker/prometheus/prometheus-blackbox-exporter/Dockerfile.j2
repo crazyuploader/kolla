@@ -31,6 +31,9 @@ RUN curl -o /tmp/blackbox_exporter.tar.gz https://github.com/prometheus/blackbox
 RUN setcap cap_net_raw+ep /opt/blackbox_exporter/blackbox_exporter
 {% endblock %}
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block prometheus_blackbox_exporter_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 

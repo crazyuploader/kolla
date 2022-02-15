@@ -5,6 +5,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block mysqld_exporter_header %}{% endblock %}
 
+{% import "macros.j2" as macros with context %}
+
 {% block mysqld_exporter_repository_version %}
 ENV mysqld_exporter_version=0.12.1
 {% endblock %}
@@ -15,6 +17,9 @@ RUN curl -o /tmp/mysqld_exporter.tar.gz https://github.com/prometheus/mysqld_exp
     && rm -f /tmp/mysqld_exporter.tar.gz \
     && ln -s /opt/mysqld_exporter* /opt/mysqld_exporter
 {% endblock %}
+
+
+{{ macros.kolla_patch_sources() }}
 
 {% block mysqld_exporter_footer %}{% endblock %}
 {% block footer %}{% endblock %}

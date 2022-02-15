@@ -37,6 +37,9 @@ RUN curl -o /tmp/zookeeper.tar.gz ${zookeeper_url} \
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
 
+
+{{ macros.kolla_patch_sources() }}
+
 {% block zookeeper_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 
