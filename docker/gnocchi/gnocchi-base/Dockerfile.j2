@@ -26,7 +26,6 @@ RUN mkdir -p /var/www/cgi-bin/gnocchi
         'python3-rados',
     ] %}
 
-
 {% endif %}
 
 {{ macros.install_packages(gnocchi_base_packages | customizable("packages")) }}
@@ -51,5 +50,9 @@ RUN ln -s gnocchi-base-source/* gnocchi \
     && chmod 640 /etc/sudoers.d/kolla_gnocchi_sudoers \
     && touch /usr/local/bin/kolla_gnocchi_extend_start \
     && chmod 644 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_gnocchi_extend_start
+
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
 
 {% block gnocchi_base_footer %}{% endblock %}

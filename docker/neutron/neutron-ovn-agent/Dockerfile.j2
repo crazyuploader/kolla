@@ -12,6 +12,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.install_packages(neutron_ovn_agent_packages | customizable("packages")) }}
 
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block neutron_ovn_agent_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 
