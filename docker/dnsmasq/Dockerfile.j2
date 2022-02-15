@@ -10,5 +10,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% set dnsmasq_packages = ['dnsmasq'] %}
 {{ macros.install_packages(dnsmasq_packages| customizable("packages")) }}
 
+
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block dnsmasq_footer %}{% endblock %}
 {% block footer %}{% endblock %}

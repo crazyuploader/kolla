@@ -24,4 +24,8 @@ RUN ln -s venus-base-source/* venus \
     && touch /usr/local/bin/kolla_venus_extend_start \
     && chmod 644 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_venus_extend_start
 
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block venus_base_footer %}{% endblock %}

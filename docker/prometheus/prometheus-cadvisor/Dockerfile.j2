@@ -15,5 +15,10 @@ RUN cp /prometheus-cadvisor-source /opt/cadvisor \
 {% endblock %}
 
 
+
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block prometheus_cadvisor_footer %}{% endblock %}
 {% block footer %}{% endblock %}

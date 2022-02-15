@@ -54,6 +54,10 @@ COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
 {% endblock %}
 
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block fluentd_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 
