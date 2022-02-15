@@ -196,7 +196,9 @@ RUN ln -s openstack-base-source/*requirements* /requirements \
 #}
     && {{ macros.upper_constraints_remove("ovs") }} \
     && mkdir -p /var/lib/kolla \
-    && python3 -m venv --system-site-packages /var/lib/kolla/venv
+    && python3 -m venv --system-site-packages /var/lib/kolla/venv \
+    && KOLLA_DISTRO_PYTHON_VERSION_MAJOR=$(echo ${KOLLA_DISTRO_PYTHON_VERSION} | awk -F '.' '{print $1}') \
+    && ln -s python${KOLLA_DISTRO_PYTHON_VERSION} /var/lib/kolla/venv/lib/python${KOLLA_DISTRO_PYTHON_VERSION_MAJOR}
 
 {# Block used for overriding global version constraints.
 
