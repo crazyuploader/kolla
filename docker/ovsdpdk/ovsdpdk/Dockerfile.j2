@@ -35,4 +35,9 @@ RUN update-alternatives --set ovs-vswitchd /usr/lib/openvswitch-switch-dpdk/ovs-
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 644 /usr/local/bin/kolla_extend_start
 
+
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block ovsdpdk_footer %}{% endblock %}

@@ -27,5 +27,10 @@ COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN sed -ri 's/session(\s+)required(\s+)pam_loginuid.so/session\1optional\2pam_loginuid.so/' /etc/pam.d/sshd \
     && chmod 644 /usr/local/bin/kolla_extend_start
 
+
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block nova_ssh_footer %}{% endblock %}
 {% block footer %}{% endblock %}

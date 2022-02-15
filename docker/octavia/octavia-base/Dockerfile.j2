@@ -32,4 +32,8 @@ RUN ln -s /octavia-base-source/* octavia \
     && touch /usr/local/bin/kolla_octavia_extend_start \
     && chmod 644 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_octavia_extend_start
 
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block octavia_base_footer %}{% endblock %}
