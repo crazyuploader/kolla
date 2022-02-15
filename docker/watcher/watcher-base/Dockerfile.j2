@@ -24,4 +24,8 @@ RUN ln -s watcher-base-source/* watcher \
     && touch /usr/local/bin/kolla_watcher_extend_start \
     && chmod 644 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_watcher_extend_start
 
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block watcher_base_footer %}{% endblock %}
