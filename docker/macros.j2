@@ -80,3 +80,8 @@ RUN usermod --append --home {{ homedir }} --groups kolla {{ name }} \
 {% macro add_binary_source_envs() %}
 ENV KOLLA_INSTALL_TYPE={{ install_type }}
 {% endmacro %}
+
+{% macro kolla_patch_sources() -%}
+    COPY patches /patches
+    RUN kolla_patch
+{%- endmacro %}

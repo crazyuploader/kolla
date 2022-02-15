@@ -917,6 +917,28 @@ class KollaWorker(object):
                 f.write(content)
                 LOG.debug("Wrote it to %s", content_path)
 
+    def create_patch_files(self):
+        for path in self.docker_build_paths:
+            patch_files = list()
+            image_name = path.split("/")[-1]
+            src_patch_folder = "{}/{}".format("./patches", image_name)
+            dest_patch_folder = "{}/{}".format(path, "patches")
+            src_series_path = src_patch_folder + "/series"
+            dest_series_path = "{}/{}/{}".format(path, "patches", "series")
+            os.makedirs(dest_patch_folder, exist_ok=True)
+            if os.path.isfile(src_series_path):
+                shutil.copyfile(src_series_path, dest_series_path)
+                with open(src_series_path) as f:
+                    patch_files = [line.rstrip('\n') for line in f
+                                   if not line.startswith("#")]
+            if len(patch_files) != 0:
+                for i in patch_files:
+                    os.makedirs(dest_patch_folder, exist_ok=True)
+                    src_patch_file = "{}/{}".format(src_patch_folder, i)
+                    dest_patch_file = "{}/{}/{}".format(path, "patches", i)
+                    if os.path.isfile(src_patch_file):
+                        shutil.copyfile(src_patch_file, dest_patch_file)
+
     def _merge_overrides(self, overrides):
         tpl_name = os.path.basename(overrides[0])
         with open(overrides[0], 'r') as f:
@@ -1379,6 +1401,7 @@ def run_build():
     kolla.setup_working_dir()
     kolla.find_dockerfiles()
     kolla.create_dockerfiles()
+    kolla.create_patch_files()
     kolla.build_image_list()
     kolla.find_parents()
     kolla.filter_images()
