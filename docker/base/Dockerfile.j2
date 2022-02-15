@@ -412,5 +412,9 @@ RUN touch /usr/local/bin/kolla_extend_start \
 # ENV UPPER_CONSTRAINTS_FILE=https://releases.openstack.org/constraints/upper/{{ openstack_release }}
 {% endblock %}
 
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block base_footer %}{% endblock %}
 CMD ["kolla_start"]

@@ -36,5 +36,9 @@ RUN chmod 644 /usr/local/bin/kolla_extend_start \
 
 COPY update-haproxy-cert.sh /usr/bin/update-haproxy-cert
 
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block haproxy_ssh_footer %}{% endblock %}
 {% block footer %}{% endblock %}
