@@ -16,5 +16,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 RUN {{ macros.install_pip(cyborg_agent_pip_packages | customizable("pip_packages")) }}
 
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block cyborg_agent_footer %}{% endblock %}
 {% block footer %}{% endblock %}

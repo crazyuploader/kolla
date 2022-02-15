@@ -90,4 +90,8 @@ RUN ln -s neutron-base-source/* neutron \
     && touch /usr/local/bin/kolla_neutron_extend_start \
     && chmod 644 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_neutron_extend_start
 
+{% if patches_path %}
+{{ macros.kolla_patch_sources() }}
+{% endif %}
+
 {% block neutron_base_footer %}{% endblock %}
