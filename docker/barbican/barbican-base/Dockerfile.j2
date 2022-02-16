@@ -20,7 +20,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
-        {% set barbican_base_packages = ['uwsgi-plugin-python3'] %}
+            {% if base_distro == 'openeuler' %}
+                {% set barbican_base_packages = ['python3-uWSGI'] %}
+            {% else %}
+                {% set barbican_base_packages = ['uwsgi-plugin-python3'] %}
+            {% endif %}
     {% elif base_package_type == 'deb' %}
         {% set barbican_base_packages = ['uwsgi-plugin-python3'] %}
     {% endif %}

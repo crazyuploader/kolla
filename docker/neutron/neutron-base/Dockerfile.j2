@@ -60,10 +60,18 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'keepalived',
             'net-tools',
             'openvswitch',
-            'python3-openvswitch',
             'radvd',
             'uuid'
         ] %}
+        {% if base_distro == 'openeuler' %}
+            {% set neutron_base_packages = neutron_base_packages + [
+                'python3-ovs'
+            ] %}
+        {% else %}
+            {% set neutron_base_packages = neutron_base_packages + [
+                'python3-openvswitch'
+            ] %}
+        {% endif %}
 
     {% elif base_package_type == 'deb' %}
 

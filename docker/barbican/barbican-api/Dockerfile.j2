@@ -13,6 +13,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
                 'openstack-barbican-api',
                 'uwsgi-plugin-python3'
        ] %}
+        {% if base_distro == 'openeuler' %}
+            {% set barbican_api_packages = barbican_api_packages + [
+                'python3-uWSGI'
+            ] %}
+        {% else %}
+            {% set barbican_api_packages = barbican_api_packages + [
+                'uwsgi-plugin-python3'
+            ] %}
+        {% endif %}
 
 {{ macros.install_packages(barbican_api_packages | customizable("packages")) }}
 

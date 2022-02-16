@@ -106,9 +106,12 @@ def handle_repos(context, reponames, mode):
     try:
         repo_list = repo_data['%s-%s' % (base_distro, base_arch)]
     except KeyError:
-        # NOTE(hrw): Fallback to distro list
-        repo_list = repo_data[base_distro]
-
+        try:
+            # NOTE(hrw): Fallback to distro list
+            repo_list = repo_data[base_distro]
+        except KeyError:
+            # There is no need to update the distro repo
+            reponames = []
     for repo in reponames:
         try:
             if base_package_type == 'rpm':

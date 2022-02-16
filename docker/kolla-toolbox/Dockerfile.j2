@@ -23,8 +23,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if base_package_type == 'rpm' %}
 
     {% set kolla_toolbox_packages = [
-        'crudini',
-        'erlang-24.*',
         'gcc',
         'gdisk',
         'git',
@@ -37,8 +35,20 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'openssl-devel',
         'openvswitch',
         'python3-devel',
-        'rabbitmq-server-3.9.*'
     ] %}
+    {% if base_distro == 'openeuler' %}
+        {% set kolla_toolbox_packages = kolla_toolbox_packages + [
+            'python3-crudini',
+            'erlang',
+            'rabbitmq-server'
+        ] %}
+    {% else %}
+        {% set kolla_toolbox_packages = kolla_toolbox_packages + [
+            'crudini',
+            'erlang-24.*',
+            'rabbitmq-server-3.9.*'
+        ] %}
+    {% endif %}
 
 {% elif base_package_type == 'deb' %}
     {% set kolla_toolbox_packages = [

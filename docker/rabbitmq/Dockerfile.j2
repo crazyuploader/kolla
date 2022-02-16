@@ -20,11 +20,19 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if base_package_type == 'rpm' %}
 
     {% set rabbitmq_packages = [
-        'erlang-24.*',
         'hostname',
-        'rabbitmq-server-3.9.*'
     ] %}
-
+    {% if base_distro == 'openeuler' %}
+        {% set rabbitmq_packages = rabbitmq_packages + [
+            'erlang',
+            'rabbitmq-server'
+        ] %}
+    {% else %}
+        {% set rabbitmq_packages = rabbitmq_packages + [
+            'erlang-24.*',
+            'rabbitmq-server-3.9.*'
+        ] %}
+    {% endif %}
 {% elif base_package_type == 'deb' %}
     {% set rabbitmq_packages = [
         'logrotate',
@@ -39,11 +47,18 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block rabbitmq_install_plugins %}
 
+{% if base_distro == 'openeuler' %}
+RUN rm -rf /var/lib/rabbitmq/* \
+    && mkdir -p /usr/lib/rabbitmq/plugins \
+    && /usr/lib/rabbitmq/bin/rabbitmq-plugins enable --offline \
+       rabbitmq_management
+{% else %}
 RUN rm -rf /var/lib/rabbitmq/* \
     && mkdir -p /usr/lib/rabbitmq/plugins \
     && /usr/lib/rabbitmq/bin/rabbitmq-plugins enable --offline \
        rabbitmq_management \
        rabbitmq_prometheus
+{% endif %}
 
 {% endblock %}
 

@@ -108,6 +108,22 @@ UNBUILDABLE_IMAGES = {
         "tgtd",                  # Not supported on CentOS 8
     },
 
+    'openeuler': {
+        "bifrost-base",          # bifrost doesn't support openEuler yet
+        "elasticsearch",         # Missing elasticsearch package
+        "fluentd",               # Missing td-agent package
+        "hacluster-pcs",         # Missing crmsh package
+        "influxdb",              # Missing influxdb package
+        "ironic-pxe",            # Missing grub2-efi-aa64-modules package
+        "kibana",                # Missing kibana package
+        "logstash",              # Missing logstash package
+        "nova-spicehtml5proxy",  # Missing spicehtml5 package
+        "ovsdpdk",               # Not supported on openEuler
+        "proxysql",              # Missing proxysql package
+        "qdrouterd",             # Missing qpid package
+        "telegraf",              # Missing telegraf package
+    },
+
     'debian': {
         "qdrouterd",     # no qdrouterd package in Debian bullseye
     },
@@ -656,6 +672,10 @@ class KollaWorker(object):
             self.conf.distro_python_version = "3.6"
             self.distro_package_manager = 'dnf'
             self.base_package_type = 'rpm'
+        elif self.base in ['openeuler']:
+            self.conf.distro_python_version = "3.7"
+            self.distro_package_manager = 'dnf'
+            self.base_package_type = 'rpm'
         elif self.base in ['debian']:
             self.conf.distro_python_version = "3.9"
             self.distro_package_manager = 'apt'
@@ -683,6 +703,9 @@ class KollaWorker(object):
             sys.exit(1)
 
         if self.install_type == 'binary':
+            if self.base == 'openeuler':
+                LOG.info("openEuler/binary target doesn't work on openEuler.")
+                sys.exit(1)
             LOG.info("Building binary images is now deprecated. Consider "
                      "switching to source ones.")
             LOG.info("Build will continue in 5 seconds.")

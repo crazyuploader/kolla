@@ -22,9 +22,17 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'libvirt-daemon-config-nwfilter',
         'libvirt-daemon-driver-nwfilter',
         'openvswitch',
-        'qemu-kvm',
         'trousers'
     ] %}
+    {% if base_distro == 'openeuler' %}
+        {% set nova_libvirt_packages = nova_libvirt_packages + [
+            'qemu'
+        ] %}
+    {% else %}
+        {% set nova_libvirt_packages = nova_libvirt_packages + [
+            'qemu-kvm'
+        ] %}
+    {% endif %}
     {% if base_arch == 'x86_64' %}
         {% set nova_libvirt_packages = nova_libvirt_packages + [
             'edk2-ovmf'

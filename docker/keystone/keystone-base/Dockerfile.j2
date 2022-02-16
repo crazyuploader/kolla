@@ -42,14 +42,20 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
     {% endif %}
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
-        {% set keystone_base_packages = [
-            'cyrus-sasl-devel',
-            'mod_auth_mellon',
-            'mod_auth_openidc',
-            'openldap-devel',
-        ] %}
-
+        {% if base_distro == 'openeuler' %}
+            {% set keystone_base_packages = [
+                'cyrus-sasl-devel',
+                'openldap-devel',
+            ] %}
+        {% else %}
+            {% set keystone_base_packages = [
+                'cyrus-sasl-devel',
+                'mod_auth_mellon',
+                'mod_auth_openidc',
+                'openldap-devel',
+            ] %}
 RUN dnf module enable mod_auth_openidc -y
+        {% endif %}
 
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
     {% elif base_package_type == 'deb' %}
