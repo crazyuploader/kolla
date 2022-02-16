@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e960867f_5229fe00",
+        "filename": "kolla/image/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2022-02-16T09:39:51Z",
+      "side": 1,
+      "message": "Before I started I\u0027ve checked osism kolla, and it looks they are doing it *before* kolla build by bash script. It\u0027s little bit visible from first grep on my localhost in git workdir below : \n\n./scripts/001-prepare.sh:# Apply patches\n./scripts/001-prepare.sh:for patch in $(find patches/kolla-build/$OPENSTACK_VERSION -type f -name \u0027*.patch\u0027); do\n./scripts/001-prepare.sh:# Apply patches\n./scripts/001-prepare.sh:find patches/$OPENSTACK_VERSION -mindepth 1 -type d\n./scripts/001-prepare.sh:for project in $(find patches/$OPENSTACK_VERSION -mindepth 1 -type d | grep kolla | grep -v kolla-build); do\n./scripts/001-prepare.sh:    for patch in $(find patches/$OPENSTACK_VERSION/$project -type f -name \u0027*.patch\u0027 | sort); do\n./scripts/003-patch.sh:    if [[ -e ../patches/$OPENSTACK_VERSION/${directory%-*} ]]; then\n./scripts/003-patch.sh:        for patch in $(find ../../patches/$OPENSTACK_VERSION/${directory%-*} -type f -name \u0027*.patch\u0027); do\n./src/generate-kolla-build-config.py:patched_projects \u003d os.listdir(\"patches/%s/\" %\n\nmichalarbet@pixla:/tmp/container-images-kolla$ grep -Ri 003-patch . \n./.github/workflows/build-container-images.yml:          bash scripts/003-patch.sh\n./.github/workflows/release-container-images.yml:          bash scripts/003-patch.sh\n\nmichalarbet@pixla:/tmp/container-images-kolla$ grep -Ri 001-prepare . \n./.github/workflows/build-container-images.yml:          bash scripts/001-prepare.sh\n./.github/workflows/release-container-images.yml:          bash scripts/001-prepare.sh\n\nmichalarbet@pixla:/tmp/container-images-kolla$ cat ./.github/workflows/build-container-images.yml\n .\n .\n .\n .\n  build-container-images:\n    runs-on: ubuntu-latest\n    strategy:\n      fail-fast: false\n      matrix:\n        openstack_version:\n          - victoria\n          - wallaby\n          - xena\n          - latest\n    steps:\n      - uses: actions/checkout@v2\n        with:\n          submodules: true\n      - uses: docker/setup-qemu-action@v1\n      - uses: docker/setup-buildx-action@v1\n      - uses: docker/login-action@v1\n        with:\n          registry: ${{ secrets.DOCKER_REGISTRY }}\n          username: ${{ secrets.DOCKER_USERNAME }}\n          password: ${{ secrets.DOCKER_PASSWORD }}\n        if: github.ref \u003d\u003d \u0027refs/heads/main\u0027\n      - uses: actions/setup-python@v2\n        with:\n          python-version: \u00273.x\u0027\n      - run: |\n          pip3 install -r requirements.txt\n          bash scripts/001-prepare.sh\n          bash scripts/002-generate.sh\n          bash scripts/003-patch.sh\n          bash scripts/004-build.sh\n\n\n\nSo, it looks like they are doing it before kolla in workflow (but maybe I am wrong and I didn\u0027t dive deeper). This is built-in kolla solution.",
+      "parentUuid": "cf343415_027e2bbd",
+      "range": {
+        "startLine": 920,
+        "startChar": 4,
+        "endLine": 920,
+        "endChar": 33
+      },
+      "revId": "268b04518659c5ea827ae6f4e6cb0e9a8ca0be37",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f41f5986_c7d29b0f",
         "filename": "patches/.dockerignore",
         "patchSetId": 1
@@ -71,6 +95,24 @@
       "writtenOn": "2022-02-16T09:21:21Z",
       "side": 1,
       "message": "I would argue against any solution that requires users to modify the kolla source repo. Code and config should be separate.",
+      "revId": "268b04518659c5ea827ae6f4e6cb0e9a8ca0be37",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea965b1_08e7e27b",
+        "filename": "patches/.dockerignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2022-02-16T09:39:51Z",
+      "side": 1,
+      "message": "Hmm, I think this is not big problem to move patches folder outside and make it configurable, I\u0027ve just working in current working directory of git and placed patches folder as I see in osism. Idea of this review was to share overall mechanism.",
+      "parentUuid": "f41f5986_c7d29b0f",
       "revId": "268b04518659c5ea827ae6f4e6cb0e9a8ca0be37",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
