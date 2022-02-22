@@ -1,0 +1,43 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block elasticsearch_curator_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% if base_package_type == 'rpm' %}
+    {% set opensearch_curator_packages = [
+        'cronie',
+        'python3-wheel'
+    ] %}
+{% elif base_package_type == 'deb' %}
+    {% set opensearch_curator_packages = [
+        'cron',
+        'python3-setuptools',
+        'python3-wheel'
+    ] %}
+{% endif %}
+
+{{ macros.install_packages(opensearch_curator_packages | customizable("packages")) }}
+
+{{ macros.configure_user(name='opensearch') }}
+
+{% set opensearch_curator_pip_packages = [
+    'curator-opensearch',
+] %}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+RUN {{ macros.install_pip(['pip', 'wheel', 'setuptools'], constraints=false) }} \
+    && {{ macros.install_pip(opensearch_curator_pip_packages | customizable("pip_packages"), constraints=false) }} \
+    && mkdir -p /etc/opensearch-curator \
+    && chown -R opensearch: /etc/opensearch-curator \
+    && chmod 644 /usr/local/bin/kolla_extend_start
+
+{% block elasticsearch_curator_base_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+# NOTE(dszumski): Cron runs as root but should be configured to launch Curator
+# by the elasticsearch user.
