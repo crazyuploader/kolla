@@ -13,11 +13,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
         {% set octavia_base_packages = [
-            'openstack-octavia-common'
+            'openstack-octavia-common',
+            'python3-openvswitch'
         ] %}
     {% elif base_package_type == 'deb' %}
         {% set octavia_base_packages = [
-            'octavia-common'
+            'octavia-common',
+            'python3-openvswitch'
         ] %}
     {% endif %}
 
