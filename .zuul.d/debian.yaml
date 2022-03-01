@@ -16,8 +16,10 @@
       queue: kolla
       jobs:
         - kolla-build-debian-source
-        - kolla-ansible-debian-source
-        - kolla-ansible-debian-source-upgrade
+        - kolla-ansible-debian-source:
+            voting: false
+        - kolla-ansible-debian-source-upgrade:
+            voting: false
     periodic:
       jobs:
         - kolla-publish-debian-source-quay
