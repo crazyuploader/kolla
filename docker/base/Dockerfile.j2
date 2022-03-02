@@ -269,6 +269,7 @@ COPY dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footpr
 {% block base_ubuntu_package_sources_list %}
 {% if base_distro == 'debian' or ( base_distro == 'ubuntu' and base_arch == 'x86_64' ) %}
 COPY sources.list.{{ base_distro }} /etc/apt/sources.list
+COPY sources.{{ base_distro }} /etc/apt/sources.list.d/kolla.sources
 {% else %}
 COPY sources.list.{{ base_distro }}.{{ base_arch }} /etc/apt/sources.list
 {% endif %}
@@ -276,18 +277,6 @@ COPY sources.list /etc/apt/sources.list.d/kolla-custom.list
 {% endblock %}
 
 {% block base_debian_after_sources_list %}{% endblock %}
-
-{# install Debian Openstack repos - they are not mirrored on CI #}
-{% if base_distro == 'debian' %}
-
-RUN apt update \
- && apt install -y --no-install-recommends extrepo \
- && extrepo enable openstack_xena \
- && apt purge -y extrepo \
- && apt --purge autoremove -y \
- && apt clean
-
-{% endif %}
 
 {% block base_ubuntu_package_apt_preferences %}
 COPY apt_preferences.{{ base_distro }} /etc/apt/preferences
@@ -324,6 +313,7 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
    {'name': 'grafana', 'url': 'https://packages.grafana.com/gpg.key'},
    {'name': 'influxdb', 'url': 'https://repos.influxdata.com/influxdb.key'},
    {'name': 'mariadb', 'url': 'https://downloads.mariadb.com/MariaDB/mariadb-keyring-2019.gpg', 'type': 'gpg'},
+   {'name': 'osbpo', 'url': 'http://osbpo.debian.net/debian/dists/pubkey.gpg'},
    {'name': 'proxysql', 'url': 'https://repo.proxysql.com/ProxySQL/repo_pub_key'},
    {'name': 'treasuredata', 'url': 'https://packages.treasuredata.com/GPG-KEY-td-agent'},
 ] %}
