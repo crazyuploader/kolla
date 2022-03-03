@@ -29,13 +29,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
        {% set neutron_l3_agent_packages = [
             'libreswan',
             'radvd',
+            'dibbler-client'
        ] %}
-       # NOTE(mgoddard): dibblier-client not currently provided by cloud SIG for Train.
-       {% if distro_package_manager != 'dnf' %}
-           {% set neutron_l3_agent_packages = neutron_l3_agent_packages + [
-               'dibbler-client'
-           ] %}
-       {% endif %}
    {% elif base_package_type == 'deb' %}
       {% set neutron_l3_agent_packages = [
             'strongswan',

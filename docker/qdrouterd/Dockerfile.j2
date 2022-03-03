@@ -7,10 +7,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='qdrouterd') }}
 
-{% if distro_package_manager == 'dnf' %}
-RUN dnf config-manager --enable epel
-{% endif %}
-
 {% block qdrouterd_install %}
 {% if base_package_type == 'rpm' %}
     {% set qdrouterd_packages = [
@@ -23,8 +19,7 @@ RUN dnf config-manager --enable epel
 {% if base_distro in ['centos'] %}
 # make sure qpid is pulled from centos-openstack-RELEASE (RDO) repo
 {% if distro_package_manager == 'dnf' %}
-# NOTE(mgoddard): Enable EPEL on CentOS Stream 8 for qpid-dispatch-router and qpid-dispatch-tools.
-RUN dnf config-manager --disable centos-opstools extras || true
+RUN dnf config-manager --disable epel centos-opstools extras || true
 {% else %}
 RUN yum-config-manager --disable epel centos-release-opstools extras
 {% endif %}

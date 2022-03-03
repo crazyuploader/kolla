@@ -176,10 +176,6 @@ UNBUILDABLE_IMAGES = {
     'centos8+source': {
         "bifrost-base",          # Cannot find a valid baseurl for repo: epel
         "cyborg-agent",          # opae-sdk does not support CentOS 8
-        "etcd",                  # Missing etcd
-        "masakari-monitors",     # Fails to install
-        "nova-novncproxy",       # Missing python3-websockify
-        "swift-base",            # Missing liberasurecode-devel
     },
 
     'debian': {

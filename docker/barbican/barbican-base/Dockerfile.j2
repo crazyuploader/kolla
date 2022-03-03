@@ -7,11 +7,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='barbican', groups='nfast') }}
 
-{% if distro_package_manager == 'dnf' %}
-# NOTE(mgoddard): Enable EPEL on CentOS Stream 8 for uwsgi-plugin-python3.
-RUN dnf config-manager --enable epel
-{% endif %}
-
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
         {% set barbican_base_packages = ['openstack-barbican-common'] %}

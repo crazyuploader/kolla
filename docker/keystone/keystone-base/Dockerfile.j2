@@ -20,6 +20,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% if distro_python_version.startswith('3') %}
         {% set keystone_base_packages = keystone_base_packages + [
             'python3-keystoneclient',
+            'python3-ldappool',
             'python3-mod_wsgi'
         ] %}
         {% else %}
@@ -69,6 +70,7 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
         ] %}
         {% if distro_python_version.startswith('3') %}
         {% set keystone_base_packages = keystone_base_packages + [
+            'python3-ldappool',
             'python3-mod_wsgi'
         ] %}
         {% else %}
@@ -103,7 +105,7 @@ RUN echo > /etc/apache2/ports.conf
 ADD keystone-base-archive /keystone-base-source
 
 {% set keystone_base_pip_packages = [
-    '/keystone[ldap]'
+    '/keystone'
 ] %}
 
 RUN ln -s keystone-base-source/* keystone \

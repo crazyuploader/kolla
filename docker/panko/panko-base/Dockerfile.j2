@@ -18,6 +18,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
         {% if distro_python_version.startswith('3') %}
         {% set panko_base_packages = panko_base_packages + [
+            'python3-ldappool',
             'python3-mod_wsgi'
         ] %}
         {% else %}
@@ -46,6 +47,7 @@ RUN echo > /etc/apache2/ports.conf
         ] %}
         {% if distro_python_version.startswith('3') %}
         {% set panko_base_packages = panko_base_packages + [
+            'python3-ldappool',
             'python3-mod_wsgi'
         ] %}
         {% else %}
