@@ -3,12 +3,11 @@
 
 # For x86 legacy BIOS boot mode
 function prepare_pxe_pxelinux {
-    chown -R ironic: /tftpboot
     for pxe_file in /var/lib/tftpboot/pxelinux.0 /var/lib/tftpboot/chain.c32 /usr/lib/syslinux/pxelinux.0 \
                     /usr/lib/syslinux/chain.c32 /usr/lib/PXELINUX/pxelinux.0 \
                     /usr/lib/syslinux/modules/bios/chain.c32 /usr/lib/syslinux/modules/bios/ldlinux.c32; do
         if [[ -e "$pxe_file" ]]; then
-            cp "$pxe_file" /tftpboot
+            cp "$pxe_file" /var/lib/ironic/tftpboot
         fi
     done
 }
@@ -31,8 +30,8 @@ function prepare_pxe_grub {
         grub_dst_file="grubaa64.efi"
     fi
 
-    cp $shim_src_file /tftpboot/$shim_dst_file
-    cp $grub_src_file /tftpboot/$grub_dst_file
+    cp $shim_src_file /var/lib/ironic/tftpboot/$shim_dst_file
+    cp $grub_src_file /var/lib/ironic/tftpboot/$grub_dst_file
 }
 
 function prepare_ipxe {
@@ -41,21 +40,21 @@ function prepare_ipxe {
     # was ipxe.efi. Ensure that both exist, using symlinks where the files are
     # named differently to allow the original names to be used in ironic.conf.
     if [[ "${KOLLA_BASE_DISTRO}" =~ debian|ubuntu ]]; then
-        cp /usr/lib/ipxe/{undionly.kpxe,ipxe.efi} /tftpboot
+        cp /usr/lib/ipxe/{undionly.kpxe,ipxe.efi} /var/lib/ironic/tftpboot
         # NOTE(mgoddard): The 'else' can be removed  when snponly.efi is
         # available in Jammy 22.04.
         if [[ -f /usr/lib/ipxe/snponly.efi ]]; then
-            cp /usr/lib/ipxe/snponly.efi /tftpboot/snponly.efi
-        elif [[ ! -e /tftpboot/snponly.efi ]]; then
-            ln -s /tftpboot/ipxe.efi /tftpboot/snponly.efi
+            cp /usr/lib/ipxe/snponly.efi /var/lib/ironic/tftpboot/snponly.efi
+        elif [[ ! -e /var/lib/ironic/tftpboot/snponly.efi ]]; then
+            ln -s /var/lib/ironic/tftpboot/ipxe.efi /var/lib/ironic/tftpboot/snponly.efi
         fi
     elif [[ "${KOLLA_BASE_DISTRO}" =~ centos ]]; then
-        cp /usr/share/ipxe/{undionly.kpxe,ipxe*.efi} /tftpboot
-        if [[ ! -e /tftpboot/ipxe.efi ]]; then
-            ln -s /tftpboot/ipxe-${KOLLA_BASE_ARCH}.efi /tftpboot/ipxe.efi
+        cp /usr/share/ipxe/{undionly.kpxe,ipxe*.efi} /var/lib/ironic/tftpboot
+        if [[ ! -e /var/lib/ironic/tftpboot/ipxe.efi ]]; then
+            ln -s /var/lib/ironic/tftpboot/ipxe-${KOLLA_BASE_ARCH}.efi /var/lib/ironic/tftpboot/ipxe.efi
         fi
-        if [[ ! -e /tftpboot/snponly.efi ]]; then
-            ln -s /tftpboot/ipxe-snponly-${KOLLA_BASE_ARCH}.efi /tftpboot/snponly.efi
+        if [[ ! -e /var/lib/ironic/tftpboot/snponly.efi ]]; then
+            ln -s /var/lib/ironic/tftpboot/ipxe-snponly-${KOLLA_BASE_ARCH}.efi /var/lib/ironic/tftpboot/snponly.efi
         fi
     fi
 }
@@ -63,6 +62,8 @@ function prepare_ipxe {
 # Bootstrap and exit if KOLLA_BOOTSTRAP variable is set. This catches all cases
 # of the KOLLA_BOOTSTRAP variable being set, including empty.
 if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
+    mkdir -p /var/lib/ironic/tftpboot /var/lib/ironic/httpboot
+    chown ironic: /var/lib/ironic/tftpboot /var/lib/ironic/httpboot
     prepare_pxe_pxelinux
     prepare_pxe_grub
     prepare_ipxe
