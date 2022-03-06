@@ -52,6 +52,24 @@
       "parentUuid": "1fc291a6_4b012b0f",
       "revId": "d8622b6d5dc12a3965b87d4a52b781a30dd330ab",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf81114f_3a93c737",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2022-03-06T19:28:28Z",
+      "side": 1,
+      "message": "A MITM could both replace the key and then serve pkgs signed with the replaced key, so this is in fact a valid concern IMO.\n\nextrepo has the key built into its data, so that makes an attack much more difficult: https://salsa.debian.org/extrepo-team/extrepo-data/-/blob/master/repos/debian/osbpo.yaml\n\nzigo is working on making extrepo have a builtin copy of that data, so as to avoid the dependency on salsa being reachable, I think that that is the better solution. The other way to fix the issue would be to place the key itself into kolla.",
+      "parentUuid": "00c14d33_ee716f10",
+      "revId": "d8622b6d5dc12a3965b87d4a52b781a30dd330ab",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
