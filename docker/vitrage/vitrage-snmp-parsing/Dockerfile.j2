@@ -1,0 +1,42 @@
+FROM {{ namespace }}/{{ image_prefix }}vitrage-base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block vitrage_snmp_parsing_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% if install_type == 'binary' %}
+
+    {% if base_package_type == 'rpm' %}
+
+        {% set vitrage_snmp_parsing_packages = [
+            'openstack-vitrage-snmp-parsing'
+        ] %}
+
+{{ macros.install_packages(vitrage_snmp_parsing_packages | customizable("packages")) }}
+
+    {% elif base_package_type == 'deb' %}
+    {% if base_distro == 'debian' %}
+
+        {% set vitrage_snmp_parsing_packages = [
+            'vitrage-snmp-parsing'
+        ] %}
+
+{{ macros.install_packages(vitrage_snmp_parsing_packages | customizable("packages")) }}
+
+    {% else %}
+
+RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
+    && /bin/false
+
+    {% endif %}
+    {% endif %}
+
+{% endif %}
+
+{% block vitrage_snmp_parsing_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER vitrage
