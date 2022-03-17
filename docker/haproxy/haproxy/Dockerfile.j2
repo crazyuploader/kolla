@@ -11,9 +11,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='haproxy') }}
 
-{% set haproxy_packages = [
-    'haproxy'
-] %}
+{% if base_package_type == 'rpm' %}
+    {% set haproxy_packages = [
+        'haproxy'
+    ] %}
+{% elif base_package_type == 'deb' %}
+    {% set haproxy_packages = [
+        'haproxy'
+    ] %}
+
+{% endif %}
 {{ macros.install_packages(haproxy_packages | customizable("packages")) }}
 
 RUN mkdir -p /var/lib/kolla/haproxy \
