@@ -11,16 +11,18 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}"
 {% if base_package_type == 'rpm' %}
     {% set letsencrypt_packages = [
         'certbot',
+        'openssh-clients',
         'cronie'
     ] %}
+
 {% elif base_package_type == 'deb' %}
     {% set letsencrypt_packages = [
         'certbot',
+        'openssh-client',
         'cron'
     ] %}
 {% endif %}
 {{ macros.install_packages(letsencrypt_packages | customizable("packages")) }}
-
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
