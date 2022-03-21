@@ -11,14 +11,39 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if install_type == 'binary' %}
 
+<<<<<<< HEAD   (b716b5 Fix local sources of git repositories)
 RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
     && /bin/false
+=======
+    {% if base_package_type == 'rpm' %}
+
+        {# not available #}
+        {% set masakari_base_packages = [
+        ] %}
+
+    {% elif base_package_type == 'deb' %}
+
+        {% set masakari_base_packages = [
+            'libsasl2-modules-gssapi-mit',
+            'masakari-host-monitor',
+            'masakari-instance-monitor',
+            'masakari-introspective-instance-monitor',
+            'masakari-process-monitor',
+            'sasl2-bin',
+        ] %}
+
+    {% endif %}
+
+{{ macros.install_packages(masakari_base_packages | customizable("packages")) }}
+>>>>>>> CHANGE (444bdf masakari: add Cyrus SASL packages to monitors image)
 
 {% elif install_type == 'source' %}
 
     {% if base_package_type == 'rpm' %}
 
         {% set masakari_monitors_packages = [
+            'cyrus-sasl-md5',
+            'cyrus-sasl-scram',
             'python3-libvirt',
             'pacemaker-cli',
             'tcpdump',
@@ -27,8 +52,10 @@ RUN echo '{{ install_type }} not yet available for {{ base_distro }}' \
     {% elif base_package_type == 'deb' %}
 
         {% set masakari_monitors_packages = [
+            'libsasl2-modules-gssapi-mit',
             'python3-libvirt',
             'pacemaker-cli-utils',
+            'sasl2-bin',
             'tcpdump',
         ] %}
 
