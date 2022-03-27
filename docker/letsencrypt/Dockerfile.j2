@@ -6,7 +6,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}"
 {% import "macros.j2" as macros with context %}
 
 {# NOTE(jkirsch): EPEL required for lego #}
+{% block letsencrypt_extra_repos %}
 {{ macros.enable_extra_repos(['epel']) }}
+{% endblock %}
 
 {% if base_package_type == 'rpm' %}
     {% set letsencrypt_packages = [
