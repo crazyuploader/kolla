@@ -7,7 +7,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{% block manila_share_extra_repos %}
 {{ macros.enable_extra_repos(['ceph']) }}
+{% endblock %}
 
 {% if base_package_type == 'rpm' %}
     {% set manila_share_packages = [

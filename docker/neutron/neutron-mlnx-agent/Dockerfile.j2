@@ -7,7 +7,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{% block neutron_mlnx_agent_extra_repos %}
 {{ macros.enable_extra_repos(['libvirt']) }}
+{% endblock %}
 
 {% set neutron_mlnx_agent_packages = [
     'python3-libvirt',
