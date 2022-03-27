@@ -10,11 +10,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.configure_user(name='rabbitmq') }}
 
 {# NOTE(hrw): erlang packages from Erlang Solutions needs libwx from EPEL #}
+{% block rabbitmq_extra_repos %}
 {% if base_arch == 'aarch64' %}
 {{ macros.enable_extra_repos(['epel']) }}
 {% endif %}
-
 {{ macros.enable_extra_repos(['erlang', 'powertools', 'rabbitmq']) }}
+{% endblock %}
 
 {% block rabbitmq_install %}
 {% if base_package_type == 'rpm' %}
