@@ -7,7 +7,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{% block ceilometer_compute_extra_repos %}
 {{ macros.enable_extra_repos(['libvirt']) }}
+{% endblock %}
 
 {% if base_package_type == 'rpm' %}
     {% set ceilometer_compute_packages = [

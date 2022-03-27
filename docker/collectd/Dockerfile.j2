@@ -9,7 +9,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='collectd') }}
 
+{% block collectd_extra_repos %}
 {{ macros.enable_extra_repos(['opstools']) }}
+{% endblock %}
 
 {% set collectd_packages = [
     'collectd'

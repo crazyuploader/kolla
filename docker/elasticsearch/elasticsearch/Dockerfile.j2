@@ -9,7 +9,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='elasticsearch', shell='/bin/bash', homedir='/usr/share/elasticsearch') }}
 
+{% block elasticsearch_extra_repos %}
 {{ macros.enable_extra_repos(['elasticsearch']) }}
+{% endblock %}
 
 {% if base_package_type == 'rpm' %}
 
