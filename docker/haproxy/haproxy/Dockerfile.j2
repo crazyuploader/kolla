@@ -7,7 +7,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{% block haproxy_extra_repos %}
 {{ macros.enable_extra_repos(['haproxy']) }}
+{% endblock %}
 
 {{ macros.configure_user(name='haproxy') }}
 

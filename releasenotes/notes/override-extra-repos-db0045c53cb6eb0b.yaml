@@ -1,0 +1,25 @@
+---
+features:
+  - |
+    The macro ``enable_extra_repos`` now can be used with overrides.
+
+    For example, if you have::
+
+      {{ macros.enable_extra_repos(['erlang', 'rabbitmq']) }}
+
+    it can be replaced with::
+
+      {{ macros.enable_extra_repos([
+        {
+          'erlang': {
+            'url': 'http://mirrors.example.local/rabbitmq-erlang/ubuntu',
+            'gpg_key': 'erlang.asc' }
+        },{
+          'rabbitmq': {
+            'url': 'http://mirrors.example.local/rabbitmq-server/ubuntu',
+            'gpg_key': 'rabbitmq.asc' }
+        }
+      ]) }}
+
+    All the instances of the macro ``enable_extra_repos`` in the all Dockerfile
+    files are wrapped with block/endblock stanzas to simplify overriding.

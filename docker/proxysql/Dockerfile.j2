@@ -7,7 +7,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{% block proxysql_extra_repos %}
 {{ macros.enable_extra_repos(['proxysql']) }}
+{% endblock %}
 
 {% set proxysql_packages = [
     'proxysql',

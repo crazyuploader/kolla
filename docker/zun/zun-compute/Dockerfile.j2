@@ -7,7 +7,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{% block zun_compute_extra_repos %}
 {{ macros.enable_extra_repos(['ceph']) }}
+{% endblock %}
 
 {% set zun_compute_packages = [
     'ceph-common',

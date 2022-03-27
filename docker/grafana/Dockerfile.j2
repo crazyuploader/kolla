@@ -7,7 +7,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{% block grafana_extra_repos %}
 {{ macros.enable_extra_repos(['grafana']) }}
+{% endblock %}
 
 {% set grafana_packages = ['grafana'] %}
 
