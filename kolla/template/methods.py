@@ -109,8 +109,16 @@ def handle_repos(context, reponames, mode):
         # NOTE(hrw): Fallback to distro list
         repo_list = repo_data[base_distro]
 
-    for repo in reponames:
+    for reponame in reponames:
         try:
+            if isinstance(reponame, dict):
+                (repo, repos), *_ = reponame.items()
+                if isinstance(repos, dict):
+                    repo_list[repo] = {**repo_list[repo], **repos}
+                else:
+                    repo_list[repo] = repos
+            else:
+                repo = reponame
             if base_package_type == 'rpm':
                 commands += ' %s %s' % (rpm_switch, repo_list[repo])
             elif base_package_type == 'deb':

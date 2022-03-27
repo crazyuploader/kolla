@@ -9,7 +9,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='nova', groups='qemu') }}
 
+{% block nova_libvirt_extra_repos %}
 {{ macros.enable_extra_repos(['ceph', 'libvirt', 'openvswitch']) }}
+{% endblock %}
 
 {% if base_package_type == 'rpm' %}
 
