@@ -9,7 +9,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='telegraf', homedir='/etc/telegraf') }}
 
+{% block telegraf_extra_repos %}
 {{ macros.enable_extra_repos(['influxdb', 'opstools']) }}
+{% endblock %}
 
 {% set telegraf_packages = [
     'chrony',
