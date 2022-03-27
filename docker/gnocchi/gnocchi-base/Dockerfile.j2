@@ -9,7 +9,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='gnocchi') }}
 
+{% block gnocchi_base_extra_repos %}
 {{ macros.enable_extra_repos(['ceph']) }}
+{% endblock %}
 
 {% if base_package_type == 'rpm' %}
 

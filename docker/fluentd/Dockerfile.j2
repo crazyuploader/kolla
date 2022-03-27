@@ -9,7 +9,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+{% block fluentd_extra_repos %}
 {{ macros.enable_extra_repos(['td-agent']) }}
+{% endblock %}
 
 {% if base_package_type == 'rpm' %}
 
