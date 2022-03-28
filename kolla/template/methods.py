@@ -12,6 +12,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+<<<<<<< HEAD   (d967f4 libvirt: add Cyrus SASL packages for DIGEST-MD5)
+=======
+import os
+import yaml
+
+# NOTE: jinja2 3.1.0 dropped contextfilter in favour of pass_context.
+try:
+    from jinja2 import pass_context
+except ImportError:
+    from jinja2 import contextfilter as pass_context
+
+>>>>>>> CHANGE (168866 Use jinja2.pass_context instead of contextfilter)
 
 def debian_package_install(packages, clean_package_cache=True):
     """Jinja utility method for building debian-based package install command.
@@ -64,3 +76,72 @@ def debian_package_install(packages, clean_package_cache=True):
 
     # return the list of commands
     return ' && '.join(cmds)
+<<<<<<< HEAD   (d967f4 libvirt: add Cyrus SASL packages for DIGEST-MD5)
+=======
+
+
+@pass_context
+def handle_repos(context, reponames, mode):
+    """NOTE(hrw): we need to handle CentOS, Debian and Ubuntu with one macro.
+
+    Repo names have to be simple names mapped to proper ones.  So 'ceph' ==
+    'centos-ceph-nautilus' for CentOS, UCA for Ubuntu (enabled by default) and
+    something else for Debian.
+    Distro/arch are not required to have all entries - we ignore missing ones.
+    """
+
+    if mode == 'enable':
+        rpm_switch = '--enable'
+    elif mode == 'disable':
+        rpm_switch = '--disable'
+    else:
+        raise KeyError
+
+    if not isinstance(reponames, list):
+        raise TypeError("First argument should be a list of repositories")
+
+    repofile = os.path.dirname(os.path.realpath(__file__)) + '/repos.yaml'
+    with open(repofile, 'r') as repos_file:
+        repo_data = {}
+        for name, params in yaml.safe_load(repos_file).items():
+            repo_data[name] = params
+
+    base_package_type = context.get('base_package_type')
+    base_distro = context.get('base_distro')
+    base_arch = context.get('base_arch')
+
+    commands = ''
+
+    try:
+        repo_list = repo_data['%s-%s' % (base_distro, base_arch)]
+    except KeyError:
+        # NOTE(hrw): Fallback to distro list
+        repo_list = repo_data[base_distro]
+
+    for repo in reponames:
+        try:
+            if base_package_type == 'rpm':
+                commands += ' %s %s' % (rpm_switch, repo_list[repo])
+            elif base_package_type == 'deb':
+                if mode == 'enable':
+                    commands += 'echo "%s" ' % repo_list[repo]
+                    commands += '>/etc/apt/sources.list.d/%s.list && ' % repo
+        except KeyError:
+            # NOTE(hrw): we ignore missing repositories for a given
+            # distro/arch
+            pass
+
+    if base_package_type == 'rpm' and commands:
+        # NOTE(hrw): if commands is empty then no repos are enabled
+        # otherwise we need to add command to handle repositories
+        # NOTE(hrw) dnf errors out if we enable unknown repo
+        commands = 'dnf config-manager %s || true' % commands
+    elif base_package_type == 'deb':
+        # NOTE(hrw): Debian commands end with '&&'
+        commands = commands[0:-4]
+
+    if commands:
+        commands = "RUN %s" % commands
+
+    return commands
+>>>>>>> CHANGE (168866 Use jinja2.pass_context instead of contextfilter)
