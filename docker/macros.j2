@@ -34,7 +34,11 @@
 
 {% macro install_pip(packages, constraints = true) %}
 {%- if packages is sequence and packages|length > 0 -%}
+<<<<<<< HEAD   (fe872a Merge "enable logging to file for quiet mode" into stable/vi)
     python{{ distro_python_version }} -m pip --no-cache-dir install --upgrade{{ ' ' }}
+=======
+    SETUPTOOLS_USE_DISTUTILS=stdlib python3 -m pip --no-cache-dir install --upgrade{{ ' ' }}
+>>>>>>> CHANGE (497b40 macros/pip: revert to old setuptools way)
     {%- if constraints %}-c /requirements/upper-constraints.txt {% endif -%}
     {{ packages | join(' ') }}
 {%- else -%}
