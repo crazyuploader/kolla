@@ -100,7 +100,8 @@ UNBUILDABLE_IMAGES = {
     },
 
     'source': {
-        "watcher-base",  # https://bugs.launchpad.net/watcher/+bug/1952944
+        "gnocchi-metricd",  # only binary block in Dockerfile
+        "watcher-base",     # https://bugs.launchpad.net/watcher/+bug/1952944
     },
 
     'centos': {
