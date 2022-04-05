@@ -89,10 +89,15 @@ UNBUILDABLE_IMAGES = {
     },
 
     'centos': {
+        "elasticsearch",         # SHA1 gpg key
+        "grafana",               # SHA1 gpg key
         "hacluster-pcs",         # Missing crmsh package
+        "kibana",                # SHA1 gpg key
+        "logstash",              # SHA1 gpg key
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "ovsdpdk",               # Not supported on CentOS
-        "tgtd",                  # Not supported on CentOS 8
+        "proxysql",              # no binary package
+        "tgtd",                  # Not supported on CentOS 8+
     },
 
     'debian': {
@@ -106,9 +111,9 @@ UNBUILDABLE_IMAGES = {
     },
 
     'centos+aarch64': {
-        "influxdb",       # no binary package
-        "kibana",         # no binary package
-        "telegraf",       # no binary package
+        "influxdb",      # no binary package
+        "kibana",        # no binary package
+        "telegraf",      # no binary package
     },
 }
 
@@ -627,9 +632,11 @@ class KollaWorker(object):
         self.rpm_setup = self.build_rpm_setup(rpm_setup_config)
 
         if self.base in ['centos']:
-            self.conf.distro_python_version = "3.6"
+            self.conf.distro_python_version = "3.9"
             self.distro_package_manager = 'dnf'
             self.base_package_type = 'rpm'
+            # NOTE(hrw): we want systemd here
+            self.use_dumb_init = False
         elif self.base in ['debian']:
             self.conf.distro_python_version = "3.9"
             self.distro_package_manager = 'apt'

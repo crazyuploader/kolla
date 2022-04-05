@@ -9,6 +9,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if base_package_type == 'rpm' %}
     {% set ironic_conductor_packages = [
+        'ansible-core',
         'dosfstools',
         'e2fsprogs',
         'fuse',
