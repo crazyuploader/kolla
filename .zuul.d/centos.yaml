@@ -1,21 +1,47 @@
 ---
+- project:
+    check:
+      jobs:
+        - kolla-build-centos9s
+        - kolla-ansible-centos9s-source:
+            vars:
+              kolla_python_version: "3.9"
+    check-arm64:
+      jobs:
+        - kolla-build-centos9s-aarch64
+    gate:
+      jobs:
+        - kolla-build-centos9s
+        - kolla-ansible-centos9s-source:
+            vars:
+              kolla_python_version: "3.9"
+    periodic:
+      jobs:
+        - kolla-publish-centos9s-quay
+    periodic-weekly:
+      jobs:
+        - kolla-publish-centos9s-dockerhub
+    experimental:
+      jobs:
+        - kolla-build-no-infra-wheels-centos9s
+
 - job:
-    name: kolla-build-centos8s
+    name: kolla-build-centos9s
     parent: kolla-base
-    nodeset: kolla-centos8-stream
+    nodeset: kolla-centos-9-stream
     vars:
       base_distro: centos
       base_distro_version: stream8
 
 - job:
-    name: kolla-build-centos8s-aarch64
-    parent: kolla-build-centos8s
-    nodeset: kolla-centos8-stream-aarch64
+    name: kolla-build-centos9s-aarch64
+    parent: kolla-build-centos9s
+    nodeset: kolla-centos-9-stream-aarch64
     voting: false
 
 - job:
-    name: kolla-publish-centos8s-dockerhub
-    parent: kolla-build-centos8s
+    name: kolla-publish-centos9s-dockerhub
+    parent: kolla-build-centos9s
     post-run: tests/playbooks/publish.yml
     vars:
       publisher: true
@@ -25,8 +51,8 @@
       - kolla_dockerhub_creds
 
 - job:
-    name: kolla-publish-centos8s-quay
-    parent: kolla-build-centos8s
+    name: kolla-publish-centos9s-quay
+    parent: kolla-build-centos9s
     post-run: tests/playbooks/publish.yml
     vars:
       publisher: true
@@ -36,8 +62,8 @@
       - kolla_quay_io_creds
 
 - job:
-    name: kolla-build-no-infra-wheels-centos8s
+    name: kolla-build-no-infra-wheels-centos9s
     parent: kolla-build-no-infra-wheels-base
-    nodeset: kolla-centos8-stream
+    nodeset: kolla-centos-9-stream
     vars:
       base_distro: centos
