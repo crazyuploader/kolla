@@ -91,6 +91,17 @@ UNBUILDABLE_IMAGES = {
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "ovsdpdk",               # Not supported on CentOS
         "tgtd",                  # Not supported on CentOS 8
+        "elasticsearch",         # SHA1 repo key
+        "kibana",                # SHA1 repo key
+        "grafana",               # SHA1 repo key
+        "logstash",              # SHA1 repo key
+        "fluentd",               # no CentOS Stream 9 repo
+        "influxdb",              # no CentOS Stream 9 repo
+        "proxysql",              # no CentOS Stream 9 repo
+        "telegraf",              # no CentOS Stream 9 repo
+        "mariadb-clustercheck",  # no xinetd in CentOS Stream 9
+        "letsencrypt",           # no certbot in CentOS Stream 9
+
     },
 
     'debian': {
@@ -106,11 +117,9 @@ UNBUILDABLE_IMAGES = {
     },
 
     'centos+aarch64': {
-        "influxdb",       # no binary package
-        "kibana",         # no binary package
-        "monasca-base",   # 'confluent-kafka' requires newer libfdkafka-dev
-                          # than distribution has
-        "telegraf",       # no binary package
+        "influxdb",           # no binary package
+        "kibana",             # no binary package
+        "telegraf",           # no binary package
     },
 }
 
@@ -616,7 +625,7 @@ class KollaWorker(object):
         self.rpm_setup = self.build_rpm_setup(rpm_setup_config)
 
         if self.base in ['centos']:
-            self.conf.distro_python_version = "3.6"
+            self.conf.distro_python_version = "3.9"
             self.distro_package_manager = 'dnf'
             self.base_package_type = 'rpm'
         elif self.base in ['debian']:
