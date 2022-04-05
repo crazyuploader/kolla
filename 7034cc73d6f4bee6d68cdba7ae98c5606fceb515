@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "87db8ad4_477b126f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 29771
+      },
+      "writtenOn": "2022-04-05T16:31:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee3e4094_627ba785",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 81
+      },
+      "revId": "7034cc73d6f4bee6d68cdba7ae98c5606fceb515",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0b626057_528b6358",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -127,6 +151,24 @@
       "side": 1,
       "message": "I wonder if this is the result of using a non-default umask?",
       "parentUuid": "a8fac92e_49eec081",
+      "revId": "7034cc73d6f4bee6d68cdba7ae98c5606fceb515",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df292cd_b282f049",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 29771
+      },
+      "writtenOn": "2022-04-05T16:31:18Z",
+      "side": 1,
+      "message": "It does appear to be umask related. We have private Kolla builds that are fine, and Jenkins builds with 640 permissions on this file.\n\nEither way, it seems prudent to update the kolla-toolbox, just because it\u0027s the outlier (only Dockerfile without the explicit chmod).\n\nI have surveyed/updated all the chmods to 644 for \"extend\" startup files and am currently testing. Happy to submit all, or just limit it to the toolbox :)",
+      "parentUuid": "aa1d3e48_cf799887",
       "revId": "7034cc73d6f4bee6d68cdba7ae98c5606fceb515",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
