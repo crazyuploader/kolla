@@ -18,26 +18,34 @@
         path: "{{ kolla_build_logs_dir }}"
         state: directory
 
-    - name: Install Python3 setuptools and family
+    - name: Install Python3 pip and setuptools
       package:
         name:
           - python3-pip
           - python3-setuptools
-          - python3-virtualenv
-          - python3-wheel
       become: true
 
-    # NOTE(hrw): On RedHat systems it is part of python3-virtualenv
-    - name: Install virtualenv on Debian systems
+    - name: Install Python3 wheel on Red Hat systems
+      dnf:
+        enablerepo: crb
+        name:
+          - python3-wheel
+      become: true
+      when:
+        ansible_os_family == "RedHat"
+
+    # NOTE(hrw): On RedHat systems venv is part of python3-libs
+    - name: Install wheel and venv on Debian systems
       package:
         name:
-          - virtualenv
+          - python3-venv
+          - python3-wheel
       become: true
       when:
         ansible_os_family == "Debian"
 
     - name: Create virtualenv
-      command: python3 -m virtualenv {{ virtualenv_path }} --python python3
+      command: python3 -m venv {{ virtualenv_path }}
 
     - name: Install kolla
       command: "{{ virtualenv_path }}/bin/python -m pip install {{ zuul.project.src_dir }}"
@@ -58,15 +66,14 @@
 
     - name: Configure Docker repo for CentOS
       block:
-        - name: Add Docker YUM repository
+        - name: Add Docker repository
           yum_repository:
             name: docker
             description: Docker
-            baseurl: "{{ nodepool_docker_proxy }}/centos/7/$basearch/stable"
+            baseurl: "{{ nodepool_docker_proxy }}/centos/9/$basearch/stable"
             enabled: yes
             gpgcheck: yes
             gpgkey: "{{ nodepool_docker_proxy }}/centos/gpg"
-            # module_hotfixes: True  # enabled below (dnf, not yum, feature)
 
         - name: Enable module_hotfixes in Docker YUM repository
           lineinfile:
