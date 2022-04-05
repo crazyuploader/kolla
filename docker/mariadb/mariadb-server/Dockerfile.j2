@@ -13,8 +13,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.enable_extra_repos(['epel']) }}
 
 {% if base_package_type == 'rpm' %}
+    # FIXME(hrw): check do we need 'galera' package once moved to upstream MariaDB packages
     {% set mariadb_packages = [
         'expect',
+        'galera',
         'hostname',
         'mariadb-backup',
         'mariadb-server',
