@@ -11,6 +11,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% if base_package_type == 'rpm' %}
         # TODO(Jeffrey4l): no python-oneviewclient
         {% set ironic_conductor_packages = [
+            'ansible-core',
             'dosfstools',
             'e2fsprogs',
             'gdisk',
@@ -20,7 +21,6 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'openstack-ironic-staging-drivers',
             'parted',
             'psmisc',
-            'python3dist\(ansible\)',
             'python3-dracclient',
             'python3-ironic-inspector-client',
             'python3-proliantutils',
