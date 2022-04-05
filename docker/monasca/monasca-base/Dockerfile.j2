@@ -8,9 +8,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% import "macros.j2" as macros with context %}
 
 {{ macros.configure_user(name='monasca') }}
+{{ macros.enable_extra_repos(['crb']) }}
 
 {% if base_package_type == 'rpm' %}
     {% set monasca_base_packages = [
+            'librdkafka-devel'
     ] %}
 {% elif base_package_type == 'deb' %}
     {% set monasca_base_packages = [
