@@ -14,7 +14,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 # NOTE(hrw): upstream package ships x86_64 binaries for NodeJS. On other
 # architectures we install NodeJS from distro and remove binaries.
 
-{% if base_arch != 'x86_64' and base_distro in ['debian'] %}
+{% if base_arch != 'x86_64' and base_distro in ['debian', 'ubuntu'] %}
 
 RUN dpkg --add-architecture amd64 && \
 {{ macros.install_packages(['nodejs', 'kibana-oss:amd64'], chain=True) }} \
