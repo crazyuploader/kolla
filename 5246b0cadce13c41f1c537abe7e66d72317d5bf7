@@ -18,6 +18,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c8c35d_52fa59c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30810
+      },
+      "writtenOn": "2022-04-11T16:13:52Z",
+      "side": 1,
+      "message": "Only the let\u0027s encrypt container running on the FQDN will successfully retrieve certificates (since that is where the ACME request will be routed). Those certificates need to be distributed to the all the HAProxy nodes in the case that the VIP is changed. \n\nSSH is used to dynamically update the cert in HAproxy using the runtime API - https://www.haproxy.com/blog/dynamic-ssl-certificate-storage-in-haproxy/. \n\nThe certificates are also transferred to the HAProxy nodes via SCP so that in the case of a container restart, the latest certificates are still used.\n\nThis is an exception to containers not having new files injected.",
+      "parentUuid": "e4452196_f711ab33",
+      "revId": "5246b0cadce13c41f1c537abe7e66d72317d5bf7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0462999f_a0521cb3",
