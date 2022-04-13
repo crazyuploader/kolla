@@ -332,11 +332,6 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/glance/'
                      'glance-${openstack_branch}.tar.gz')},
-    'gnocchi-base': {
-        'type': 'git',
-        'reference': '4.4.1',
-        'location': ('https://github.com/gnocchixyz/'
-                     'gnocchi.git')},
     'heat-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/heat/'

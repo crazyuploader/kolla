@@ -31,11 +31,9 @@ RUN mkdir -p /var/www/cgi-bin/gnocchi
 
 {{ macros.install_packages(gnocchi_base_packages | customizable("packages")) }}
 
-ADD gnocchi-base-archive /gnocchi-base-source
-
 {% set gnocchi_base_pip_packages = [
     'gnocchiclient',
-    '/gnocchi[keystone,mysql,file,ceph,s3]'
+    'gnocchi[keystone,mysql,file,ceph,s3]'
 ] %}
 
 RUN ln -s gnocchi-base-source/* gnocchi \
