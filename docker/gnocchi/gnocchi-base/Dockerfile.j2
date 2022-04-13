@@ -39,6 +39,7 @@ ADD gnocchi-base-archive /gnocchi-base-source
 ] %}
 
 RUN ln -s gnocchi-base-source/* gnocchi \
+    && {{ macros.set_me_as_owner("/gnocchi-base-source") }} \
     && {{ macros.install_pip(gnocchi_base_pip_packages | customizable("pip_packages")) }} \
     && mkdir -p /etc/gnocchi \
     && chown -R gnocchi: /etc/gnocchi

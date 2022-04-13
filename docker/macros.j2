@@ -76,3 +76,7 @@ RUN usermod --append --home {{ homedir }} --groups kolla {{ name }} \
 {{ handle_repos(repos, 'disable') }}
 
 {% endmacro %}
+
+{% macro set_me_as_owner(directory) -%}
+   chown -R `id -u`:`id -g` {{ directory }}
+{%- endmacro %}
