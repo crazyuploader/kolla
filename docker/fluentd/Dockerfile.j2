@@ -55,6 +55,7 @@ RUN chmod 644 /usr/local/bin/kolla_extend_start
     'fluent-plugin-grok-parser',
     'fluent-plugin-prometheus',
     'fluent-plugin-rewrite-tag-filter',
+    'fluent-plugin-detect-exceptions -v 0.0.13',
 ] %}
 
 {{ macros.install_fluent_plugins(fluentd_plugins | customizable("plugins")) }}
