@@ -52,7 +52,7 @@
 - job:
     name: kolla-build-ubuntu
     parent: kolla-base
-    nodeset: kolla-ubuntu-focal
+    nodeset: kolla-ubuntu-jammy
     vars:
       base_distro: ubuntu
       base_distro_version: focal
@@ -60,7 +60,7 @@
 - job:
     name: kolla-build-ubuntu-aarch64
     parent: kolla-build-ubuntu
-    nodeset: kolla-ubuntu-focal-aarch64
+    nodeset: kolla-ubuntu-jammy-aarch64
     voting: false
 
 - job:
@@ -88,6 +88,6 @@
 - job:
     name: kolla-build-no-infra-wheels-ubuntu
     parent: kolla-build-no-infra-wheels-base
-    nodeset: kolla-ubuntu-focal
+    nodeset: kolla-ubuntu-jammy
     vars:
       base_distro: ubuntu
