@@ -97,6 +97,8 @@ UNBUILDABLE_IMAGES = {
     },
 
     'ubuntu': {
+        "collectd",              # Missing collectd-core package
+        "telegraf",              # Missing collectd-core package
     },
 
     'ubuntu+aarch64': {
@@ -632,7 +634,7 @@ class KollaWorker(object):
             self.distro_package_manager = 'apt'
             self.base_package_type = 'deb'
         elif self.base in ['ubuntu']:
-            self.conf.distro_python_version = "3.8"
+            self.conf.distro_python_version = "3.10"
             self.distro_package_manager = 'apt'
             self.base_package_type = 'deb'
         else:
