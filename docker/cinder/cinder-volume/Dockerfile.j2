@@ -9,10 +9,18 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if base_package_type == 'rpm' %}
     {% set cinder_volume_packages = [
+<<<<<<< HEAD   (1912c5 [release] Use yoga branch for neutron-vpnaas and monasca-api)
             'nfs-utils',
             'nvmetcli',
             'sysfsutils',
             'targetcli'
+=======
+        'device-mapper-multipath',
+        'nfs-utils',
+        'nvmetcli',
+        'sysfsutils',
+        'targetcli'
+>>>>>>> CHANGE (b9aa91 Add multipath to cinder-volume)
     ] %}
     {% if install_type == 'binary' %}
         {% set cinder_volume_packages = cinder_volume_packages + [
@@ -22,6 +30,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% elif base_package_type == 'deb' %}
     {% set cinder_volume_packages = [
+<<<<<<< HEAD   (1912c5 [release] Use yoga branch for neutron-vpnaas and monasca-api)
             'lsscsi',
             'nfs-common',
             'nvme-cli',
@@ -29,6 +38,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'targetcli-fb',
             'thin-provisioning-tools',
             'tgt'
+=======
+        'lsscsi',
+        'multipath-tools',
+        'nfs-common',
+        'nvme-cli',
+        'sysfsutils',
+        'targetcli-fb',
+        'thin-provisioning-tools',
+        'tgt'
+>>>>>>> CHANGE (b9aa91 Add multipath to cinder-volume)
     ] %}
     {% if install_type == 'binary' %}
         {% set cinder_volume_packages = cinder_volume_packages + [
