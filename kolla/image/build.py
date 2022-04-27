@@ -503,7 +503,7 @@ class BuildTask(DockerTask):
             if archives:
                 for archive in archives:
                     with tarfile.open(archive, 'r') as archive_tar:
-                        archive_tar.extractall(path=items_path)
+                        archive_tar.extractall(path=items_path)  # nosec
             else:
                 try:
                     os.mkdir(items_path)
