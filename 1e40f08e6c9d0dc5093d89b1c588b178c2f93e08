@@ -38,6 +38,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99988676_20d1a1ca",
+        "filename": "kolla/image/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 24072
+      },
+      "writtenOn": "2022-05-05T08:20:05Z",
+      "side": 1,
+      "message": "(kolla) 10:18 (s) marcin@puchatek:kolla$ git diff\ndiff --git a/kolla/image/build.py b/kolla/image/build.py\nindex a186ba4b8..83d216c6a 100755\n--- a/kolla/image/build.py\n+++ b/kolla/image/build.py\n@@ -609,7 +609,6 @@ class KollaWorker(object):\n         self.base \u003d conf.base\n         self.use_dumb_init \u003d conf.use_dumb_init\n         self.base_tag \u003d conf.base_tag\n-        self.tag \u003d conf.tag\n         self.base_arch \u003d conf.base_arch\n         self.debian_arch \u003d self.base_arch\n         if self.base_arch \u003d\u003d \u0027aarch64\u0027:\n@@ -647,10 +646,13 @@ class KollaWorker(object):\n\n         self.clean_package_cache \u003d self.conf.clean_package_cache\n\n+        self.base_distro_version \u003d \u0027bullseye\u0027\n         if self.conf.use_new_naming_scheme:\n             self.image_prefix \u003d \u0027\u0027\n+            self.tag \u003d f\"{self.base}-{self.base_distro_version}-{conf.tag}\"\n         else:\n             self.image_prefix \u003d self.base + \u0027-\u0027\n+            self.tag \u003d conf.tag\n\n         self.regex \u003d conf.regex\n         self.image_statuses_bad \u003d dict()\n(kolla) 10:18 (s) marcin@puchatek:kolla$\n\nBut that\u0027s requires base_distro_version being present somewhere.",
+      "range": {
+        "startLine": 650,
+        "startChar": 0,
+        "endLine": 653,
+        "endChar": 47
+      },
+      "revId": "1e40f08e6c9d0dc5093d89b1c588b178c2f93e08",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fbecc27_1b7e0401",
         "filename": "tests/playbooks/run.yml",
         "patchSetId": 1
