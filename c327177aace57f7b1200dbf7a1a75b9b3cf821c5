@@ -46,6 +46,30 @@
       },
       "revId": "c327177aace57f7b1200dbf7a1a75b9b3cf821c5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd5ae962_c82756e4",
+        "filename": "docker/redis/redis-sentinel/extend_start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2022-05-12T12:07:39Z",
+      "side": 1,
+      "message": "Hmm, ok 644 for log is ok.\nBut why everywhere (*all* images) it\u0027s 755 ? \n\n755 permissions has also redis-base, so if I am replacing kolla_extend_start from redis-base by new one. I should copy what was inherited from redis-base + my code.\n \nmichalarbet@pixla:~/ultimum/git/upstream/kolla$ grep -Ri \u0027stat .*var/log\u0027 | grep redis\ndocker/redis/redis-base/extend_start.sh:if [[ $(stat -c %a /var/log/kolla/redis) !\u003d \"755\" ]]; then\ndocker/redis/redis-sentinel/extend_start.sh:if [[ $(stat -c %a /var/log/kolla/redis) !\u003d \"755\" ]]; then\n\nSo, should I change both to 644 ?\nNo image has 644 for log dir.",
+      "parentUuid": "b0e8b8d5_ee2edfe1",
+      "range": {
+        "startLine": 8,
+        "startChar": 10,
+        "endLine": 8,
+        "endChar": 14
+      },
+      "revId": "c327177aace57f7b1200dbf7a1a75b9b3cf821c5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
