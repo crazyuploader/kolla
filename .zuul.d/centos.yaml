@@ -2,24 +2,24 @@
 - project:
     check:
       jobs:
-        - kolla-build-centos8s
-        - kolla-ansible-centos8s-source
-        - kolla-ansible-centos8s-source-upgrade
+        - kolla-build-centos9s
+        - kolla-ansible-centos9s-source
+        - kolla-ansible-centos9s-source-upgrade
     check-arm64:
       jobs:
-        - kolla-build-centos8s-aarch64
+        - kolla-build-centos9s-aarch64
     gate:
       queue: kolla
       jobs:
-        - kolla-build-centos8s
-        - kolla-ansible-centos8s-source
-        - kolla-ansible-centos8s-source-upgrade
+        - kolla-build-centos9s
+        - kolla-ansible-centos9s-source
+        - kolla-ansible-centos9s-source-upgrade
     periodic:
       jobs:
-        - kolla-publish-centos8s-quay
+        - kolla-publish-centos9s-quay
     periodic-weekly:
       jobs:
-        - kolla-publish-centos8s-dockerhub
+        - kolla-publish-centos9s-dockerhub
     experimental:
       jobs:
         - kolla-build-no-infra-wheels-centos8s
@@ -52,21 +52,21 @@
             files: ^docker/nova/
 
 - job:
-    name: kolla-build-centos8s
+    name: kolla-build-centos9s
     parent: kolla-base
-    nodeset: kolla-centos8-stream
+    nodeset: kolla-centos9-stream
     vars:
       base_distro: centos
 
 - job:
-    name: kolla-build-centos8s-aarch64
-    parent: kolla-build-centos8s
-    nodeset: kolla-centos8-stream-aarch64
+    name: kolla-build-centos9s-aarch64
+    parent: kolla-build-centos9s
+    nodeset: kolla-centos9-stream-aarch64
     voting: false
 
 - job:
-    name: kolla-publish-centos8s-dockerhub
-    parent: kolla-build-centos8s
+    name: kolla-publish-centos9s-dockerhub
+    parent: kolla-build-centos9s
     post-run: tests/playbooks/publish.yml
     vars:
       publisher: true
@@ -76,8 +76,8 @@
       - kolla_dockerhub_creds
 
 - job:
-    name: kolla-publish-centos8s-quay
-    parent: kolla-build-centos8s
+    name: kolla-publish-centos9s-quay
+    parent: kolla-build-centos9s
     post-run: tests/playbooks/publish.yml
     vars:
       publisher: true
@@ -89,6 +89,6 @@
 - job:
     name: kolla-build-no-infra-wheels-centos8s
     parent: kolla-build-no-infra-wheels-base
-    nodeset: kolla-centos8-stream
+    nodeset: kolla-centos9-stream
     vars:
       base_distro: centos
