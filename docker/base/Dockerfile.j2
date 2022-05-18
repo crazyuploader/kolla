@@ -368,6 +368,8 @@ COPY set_configs.py /usr/local/bin/kolla_set_configs
 COPY start.sh /usr/local/bin/kolla_start
 COPY copy_cacerts.sh /usr/local/bin/kolla_copy_cacerts
 COPY httpd_setup.sh /usr/local/bin/kolla_httpd_setup
+COPY httpd_start.sh /usr/local/bin/kolla_httpd_start
+RUN chmod 755 /usr/local/bin/kolla_httpd_start
 COPY sudoers /etc/sudoers
 
 {% if use_dumb_init %}
