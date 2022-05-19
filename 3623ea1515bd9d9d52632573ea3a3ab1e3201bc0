@@ -211,6 +211,24 @@
       "parentUuid": "04f10def_ba2e1ffc",
       "revId": "3623ea1515bd9d9d52632573ea3a3ab1e3201bc0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d0b81d_490d56ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2022-05-19T15:15:31Z",
+      "side": 1,
+      "message": "Ah, no that\u0027s not possible .. kolla_version is used in bash scripts of kolla-ansible to for example cleanup old images.\n\n./tools/cleanup-images:43:            KOLLA_IMAGES\u003d\"$(sudo docker images -a --filter \"label\u003dkolla_version\" --format \"{{.ID}}\")\"\n./tools/cleanup-images:53:            KOLLA_IMAGES\u003d\"$(sudo docker images -a --filter \"label\u003dkolla_version\" --format \"{{.Repository}}\\t{{.ID}}\" | grep -E \"$2\" | awk \u0027{print $2}\u0027)\"\n./tools/cleanup-images:58:            KOLLA_IMAGES\u003d\"$(sudo docker images -a --filter \"label\u003dkolla_version\u003d${2}\" --format \"{{.ID}}\")\"\n./tools/cleanup-containers:3:containers_running\u003d$(sudo docker ps --filter \"label\u003dkolla_version\" --format \"{{.Names}}\")\n./tools/cleanup-containers:14:    containers_to_kill\u003d$(sudo docker ps --filter \"label\u003dkolla_version\" --format \"{{.Names}}\" -a | grep -E \"$1\" | awk \u0027{print $1}\u0027)\n./tools/cleanup-containers:18:    containers_to_kill\u003d$(sudo docker ps --filter \"label\u003dkolla_version\" --format \"{{.Names}}\" -a)\n./ansible/roles/prune-images/tasks/prune_images.yml:7:      label: kolla_version",
+      "parentUuid": "1d6cf435_196a4418",
+      "revId": "3623ea1515bd9d9d52632573ea3a3ab1e3201bc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
