@@ -33,6 +33,24 @@
       "message": "Agree with Michal and also can see your point, but if you really need to have the commit id in your images you can just extend the labels code block with any other label you need https://github.com/openstack/kolla/blob/master/docker/base/Dockerfile.j2#L2",
       "revId": "3623ea1515bd9d9d52632573ea3a3ab1e3201bc0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f836a019_44f39d39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2022-05-19T13:35:17Z",
+      "side": 1,
+      "message": "Point is that we have downstream branches where we are commiting our changes. In case we don\u0027t want to merge always some bugfix or feature from upstream, we are rebasing against upstream to have commits on top of the upstream branch - so we can\u0027t push normally because of rebase.\n\nSo on the end we are tagging every rebase we\u0027ve done (commit is de facto same reference). From this tags we are building images and tag it by openstack version and commit.\n\nThis change just do this automatically (now we have pipelines which is doing also - but it\u0027s not kolish).\n\nSo, my idea was that if there is kolla version ..which is not describing anything ..because images are generated from git) ..commit label from which is image built can be also present, and as I said, it is more specific than kolla version and build date.",
+      "parentUuid": "887730fe_317236a9",
+      "revId": "3623ea1515bd9d9d52632573ea3a3ab1e3201bc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
