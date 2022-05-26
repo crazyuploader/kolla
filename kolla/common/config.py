@@ -249,8 +249,13 @@ _CLI_OPTS = [
                 help='Enable images marked as unbuildable'),
     cfg.BoolOpt('summary', default=True,
                 help='Show summary at the end of build'),
+<<<<<<< HEAD   (744f37 Merge "Fix local sources of git repositories" into stable/yo)
     cfg.BoolOpt('infra-rename', default=False,
                 help='Rename infrastructure images to infra')
+=======
+    cfg.StrOpt('image-name-prefix', default='',
+               help='Prefix prepended to image names'),
+>>>>>>> CHANGE (e5fdc8 Use the new image naming scheme by default)
 ]
 
 _BASE_OPTS = [

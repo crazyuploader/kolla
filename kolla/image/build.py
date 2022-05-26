@@ -695,6 +695,7 @@ class KollaWorker(object):
 
         self.clean_package_cache = self.conf.clean_package_cache
 
+<<<<<<< HEAD   (744f37 Merge "Fix local sources of git repositories" into stable/yo)
         if (self.install_type == 'binary' and self.base == 'debian' and
                 self.base_arch != 'x86_64'):
             LOG.info("Debian/binary target is available only for x86-64 "
@@ -712,6 +713,9 @@ class KollaWorker(object):
             self.infra_image_prefix = self.base + '-infra-'
         else:
             self.infra_image_prefix = self.image_prefix
+=======
+        self.image_prefix = self.conf.image_name_prefix
+>>>>>>> CHANGE (e5fdc8 Use the new image naming scheme by default)
 
         self.regex = conf.regex
         self.image_statuses_bad = dict()
