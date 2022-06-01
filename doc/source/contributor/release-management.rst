@@ -445,11 +445,20 @@ than once every 45 days.
 
 * Create stable releases by submitting patches to the releases repository
 
-  * follow SemVer guidelines
+  * follow SemVer guidelines, for simplicity consider always making minor
+    version bumps
 
-  * example (kolla): https://review.opendev.org/650411
+  * you can use the tooling from the requirements team to prepare the patches::
 
-  * example (kolla-ansible): https://review.opendev.org/650412
+    for rel in wallaby xena yoga; do
+        tox -e venv -- new-release $rel kolla feature
+    done
+    git commit -am "Tag monthly kolla stable releases"
+    git review -f
+
+  * example release patch (kolla): https://review.opendev.org/650411
+
+  * example release patch (kolla-ansible): https://review.opendev.org/650412
 
 * Mark milestones on Launchpad as released
 
