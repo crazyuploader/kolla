@@ -74,6 +74,8 @@ ENV PATH {{ virtualenv_path }}/bin:$PATH
         'ansible-core==2.11.*',
         'cmd2',
         'influxdb',
+        {# NOTE: openstacksdk needs to be capped for ansible-openstack-collection<2 #}
+        'openstacksdk\<0.99.0',
         'os-client-config',
         'pbr',
         'pymysql',
