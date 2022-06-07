@@ -70,10 +70,12 @@ RUN mkdir -p /requirements \
 
 ENV PATH {{ virtualenv_path }}/bin:$PATH
 
+{# NOTE(frickler): openstacksdk currently needs to be capped for ansible-openstack-collection #}
 {% set kolla_toolbox_pip_packages = [
         'ansible-core==2.11.*',
         'cmd2',
         'influxdb',
+        'openstacksdk\<0.99.0',
         'os-client-config',
         'pbr',
         'pymysql',
