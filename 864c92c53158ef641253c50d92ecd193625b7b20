@@ -88,6 +88,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b4d0bd_4de8b6a4",
+        "filename": "kolla/common/config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2022-06-22T05:04:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8fb996a7_ceb83bdf",
+      "revId": "864c92c53158ef641253c50d92ecd193625b7b20",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e98ad705_cacf9470",
@@ -433,6 +451,30 @@
       "writtenOn": "2022-06-18T08:23:11Z",
       "side": 1,
       "message": "IIUC this block must be executed before the kolla imports in order to be able to do what the comment claims.\n\nThis would also have to be in all affected files, otherwise imports will be different depending on the ordering.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "864c92c53158ef641253c50d92ecd193625b7b20",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4610776_05eb27f8",
+        "filename": "kolla/image/kolla_worker.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2022-06-22T05:04:29Z",
+      "side": 1,
+      "message": "Actually this block needs to be executed only once and that is in kolla/cmd/build.py. It was incorrectly copied to kolla/image/build.py when that was created as a library. It should simply be dropped here.",
+      "parentUuid": "8796b333_2c57fe17",
       "range": {
         "startLine": 42,
         "startChar": 0,
