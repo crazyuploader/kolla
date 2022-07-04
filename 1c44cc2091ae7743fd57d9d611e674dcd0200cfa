@@ -38,6 +38,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e98034f0_762b4dad",
+        "filename": "kolla/engine_adapter/engine.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 29858
+      },
+      "writtenOn": "2022-07-04T15:15:35Z",
+      "side": 1,
+      "message": "How about creating Enum for this? Then we could quit repeating pseudo-constant string?\n\n\u003e\u003e\u003e from enum import Enum\n\u003e\u003e\u003e class Engine(Enum):\n...   DOCKER \u003d \u0027docker\u0027\n...   OTHER \u003d \u0027other\u0027\n...\n\n\u003e\u003e\u003e if conf.engine \u003d\u003d Engine.DOCKER.value:\n...    # do something",
+      "range": {
+        "startLine": 23,
+        "startChar": 22,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "1c44cc2091ae7743fd57d9d611e674dcd0200cfa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125a0322_2da0fe85",
+        "filename": "kolla/engine_adapter/engine.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 29858
+      },
+      "writtenOn": "2022-07-04T15:15:35Z",
+      "side": 1,
+      "message": "\u003e\u003e\u003e class UnsupportedEngineError(ValueError):\n...     def __init__(self, engine_name):\n...         super().__init__()\n...         self.engine_name \u003d engine_name\n...     def __str__(self):\n...         return f\u0027Unsupported engine name given: \"{self.engine_name}\"\u0027\n\n# then just do this:\nraise UnsupportedEngineError(conf.engine)",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 72
+      },
+      "revId": "1c44cc2091ae7743fd57d9d611e674dcd0200cfa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78a0fcd1_07328dbd",
         "filename": "kolla/image/kolla_worker.py",
         "patchSetId": 9
