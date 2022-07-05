@@ -708,7 +708,11 @@ class KollaWorker(object):
             LOG.info("Build will continue in 5 seconds.")
             time.sleep(5)
 
-        self.image_prefix = self.base + '-' + self.install_type + '-'
+        if self.conf.image_name_prefix is None:
+            self.image_prefix = self.base + '-' + self.install_type + '-'
+        else:
+            self.image_prefix = self.conf.image_name_prefix
+
         if self.conf.infra_rename:
             self.infra_image_prefix = self.base + '-infra-'
         else:
