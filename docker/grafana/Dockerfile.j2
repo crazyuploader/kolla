@@ -11,6 +11,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% set grafana_packages = ['grafana'] %}
 
+{% set grafana_plugins = [
+    'gnocchixyz-gnocchi-datasource',
+    'monasca-datasource'
+] %}
+
 {{ macros.configure_user(name='grafana', homedir='/usr/share/grafana') }}
 
 {{ macros.install_packages(grafana_packages | customizable("packages")) }}
@@ -22,8 +27,14 @@ COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
 {% block grafana_plugins_install %}
 
-RUN grafana-cli plugins install gnocchixyz-gnocchi-datasource \
-    && grafana-cli plugins install monasca-datasource
+{% if grafana_plugins_offline_install -%}
+    {% for plugin in grafana_plugins -%}
+        RUN curl -o /tmp/{{plugin}}.linux-{{debian_arch}}.zip {{grafana_plugins_repositrory_url}}/{{plugin}}.linux-{{debian_arch}}.zip && \
+        unzip -d /var/lib/grafana/plugins/ /tmp/{{plugin}}.linux-{{debian_arch}}.zip
+    {% endfor -%}
+{% endif -%}
+
+RUN grafana-cli plugins install {{ grafana_plugins }}
 
 {% endblock %}
 
