@@ -93,6 +93,30 @@
       },
       "revId": "c5b9cca9b88a7e9223507618e1cdab34e68b771b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482d3cac_46369f45",
+        "filename": "docker/proxysql/kolla_proxysql_config_sync",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2022-07-26T12:34:33Z",
+      "side": 1,
+      "message": "Well, proxysql container was running as root user, but It\u0027s better to run under proxysql user - as there is no need to run as root.\n\nAnd that\u0027s point, in proxysql is script which is reading proxysql.yaml, users/ rules and generate new proxysql.cnf which is read by proxysql itself.\n\nAs before script was using os.remove(\"/etc/proxysql.cnf\") and it was OK for root user, for proxysql user it\u0027s not ok.\n\nSo, now in image I just touch that file, set ownership and don\u0027t check existence ..because it\u0027s burned into image. Moreover, os.remove was replaced with truncate.",
+      "parentUuid": "22db3f98_1d3bab06",
+      "range": {
+        "startLine": 139,
+        "startChar": 39,
+        "endLine": 139,
+        "endChar": 44
+      },
+      "revId": "c5b9cca9b88a7e9223507618e1cdab34e68b771b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
