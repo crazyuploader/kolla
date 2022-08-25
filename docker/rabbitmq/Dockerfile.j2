@@ -16,6 +16,17 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.enable_extra_repos(['erlang', 'powertools', 'rabbitmq']) }}
 
+{#
+NOTE(hrw): On RHEL9 family hosts we have 1.073.741.816 file descriptors
+available. This results in 1.6GB memory use by Erlang.
+
+Let limit amount of those.
+
+See https://github.com/rabbitmq/erlang-rpm/discussions/104 for discussion.
+
+#}
+ENV ERL_MAX_PORTS 100000
+
 {% block rabbitmq_install %}
 {% if base_package_type == 'rpm' %}
 
