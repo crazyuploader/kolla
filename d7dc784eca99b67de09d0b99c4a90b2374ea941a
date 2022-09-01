@@ -57,6 +57,30 @@
       },
       "revId": "d7dc784eca99b67de09d0b99c4a90b2374ea941a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b76010_4cc2f23e",
+        "filename": "docker/mariadb/mariadb-arbitrator/extend_start.sh",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2022-09-01T18:35:42Z",
+      "side": 1,
+      "message": "In our case we had 3rd location where we had arbitrators, names of containers were constructed from mariadb_arbitrator_ID_OF_SHARD and this inforamtion was also injected to container. So every container was arbitrator for different shard (cluster).\n\nThis was in third location on one VM (don\u0027t need to have fast disk ..because arbitrator just replicating data ..not read/write from disk) .. so decision was to have arbitrators on one VM - because it\u0027s cheap and you have to have only fast connectivity - and they also didn\u0027t want to give as more servers.\n\nBut yeah, we could have 3 VMS and schedule arbitrator to each of them. This was how to say ..kind of hack to have several arbitrators on one sever with different names of container and different configuration while configuration was chosen based on MARIADB_SHARD_ID.\n\nBut, if it is not defined ..it falled back to /etc/garbd/garbd.conf. (not id related).\n\nLet me know if something is not clear. And also please let me know if arbitrator feature for galera is still wanted feature or not. Because, as this wasn\u0027t reviewed for long time (both kolla and k-a patches) we decided to replace arbitrator with real mariadb node (but this will be more expensive because of disk IOs ..)",
+      "parentUuid": "7d140f98_649662c2",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 2
+      },
+      "revId": "d7dc784eca99b67de09d0b99c4a90b2374ea941a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
