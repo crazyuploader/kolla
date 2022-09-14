@@ -33,14 +33,14 @@ from enum import Enum
 import git
 import jinja2
 from oslo_config import cfg
+from pathlib import Path
 from requests import exceptions as requests_exc
 
 
 # NOTE(SamYaple): Update the search path to prefer PROJECT_ROOT as the source
 #                 of packages to import if we are using local tools instead of
 #                 pip installed kolla tools
-PROJECT_ROOT = os.path.abspath(os.path.join(
-    os.path.dirname(os.path.realpath(__file__)), '../..'))
+PROJECT_ROOT = Path(__file__).parent.parent.parent
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
@@ -317,7 +317,7 @@ class BuildTask(DockerTask):
             self.logger.debug("Skipping disabled source %s", source['name'])
             return
 
-        dest_archive = os.path.join(image.path, source['name'] + '-archive')
+        dest_archive = Path(image.path) / f"{source['name']}-archive"
 
         # NOTE(mgoddard): Change ownership of files to root:root. This
         # avoids an issue introduced by the fix for git CVE-2022-24765,
@@ -352,7 +352,7 @@ class BuildTask(DockerTask):
         elif source.get('type') == 'git':
             clone_dir = '{}-{}'.format(dest_archive,
                                        source['reference'].replace('/', '-'))
-            if os.path.exists(clone_dir):
+            if Path(clone_dir).exists():
                 self.logger.info("Clone dir %s exists. Removing it.",
                                  clone_dir)
                 shutil.rmtree(clone_dir)
@@ -374,16 +374,16 @@ class BuildTask(DockerTask):
                 return
 
             with tarfile.open(dest_archive, 'w') as tar:
-                tar.add(clone_dir, arcname=os.path.basename(clone_dir),
+                tar.add(clone_dir, arcname=Path(clone_dir).name,
                         filter=reset_userinfo)
 
         elif source.get('type') == 'local':
             self.logger.debug("Getting local archive from %s",
                               source['source'])
-            if os.path.isdir(source['source']):
+            if Path(source['source']).is_dir():
                 with tarfile.open(dest_archive, 'w') as tar:
                     tar.add(source['source'],
-                            arcname=os.path.basename(source['source']),
+                            arcname=Path(source['source']).name,
                             filter=reset_userinfo)
             else:
                 shutil.copyfile(source['source'], dest_archive)
@@ -421,7 +421,7 @@ class BuildTask(DockerTask):
             if not item_child_path:
                 item_child_path = arcname
             archives = list()
-            items_path = os.path.join(image.path, item_child_path)
+            items_path = Path(image.path) / item_child_path
             for item in items:
                 archive_path = self.process_source(image, item)
                 if image.status in STATUS_ERRORS:
@@ -445,7 +445,7 @@ class BuildTask(DockerTask):
                                           items_path, e)
                         image.status = Status.CONNECTION_ERROR
                         raise ArchivingError
-            arc_path = os.path.join(image.path, '%s-archive' % arcname)
+            arc_path = Path(image.path) / f'{arcname}-archive'
             with tarfile.open(arc_path, 'w') as tar:
                 tar.add(items_path, arcname=arcname)
             return len(os.listdir(items_path))
@@ -675,21 +675,22 @@ class KollaWorker(object):
     def _get_images_dir(self):
         possible_paths = (
             PROJECT_ROOT,
-            os.path.join(sys.prefix, 'share/kolla'),
-            os.path.join(sys.prefix, 'local/share/kolla'),
-            os.path.join(os.getenv('HOME', ''), '.local/share/kolla'),
+            Path(sys.prefix) / 'share/kolla',
+            Path(sys.prefix) / 'local/share/kolla',
+            Path.home() / '.local/share/kolla',
             # NOTE(zioproto): When Kolla is used within a snap, the env var
             #                 $SNAP is the directory where the snap is mounted.
             #                 https://github.com/zioproto/snap-kolla
             #                 More info in snap packages https://snapcraft.io
-            os.path.join(os.environ.get('SNAP', ''), 'share/kolla'))
+            Path(os.environ.get('SNAP', '')) / 'share/kolla'
+        )
 
         for path in possible_paths:
-            image_path = os.path.join(path, 'docker')
+            image_path = Path(path) / 'docker'
             # NOTE(SamYaple): We explicitly check for the base folder to ensure
             #                 this is the correct path
             # TODO(SamYaple): Improve this to make this safer
-            if os.path.exists(os.path.join(image_path, 'base')):
+            if Path(image_path / 'base').exists():
                 LOG.info('Found the docker image folder at %s', image_path)
                 return image_path
         else:
@@ -734,13 +735,13 @@ class KollaWorker(object):
         if self.conf.apt_sources_list:
             shutil.copyfile(
                 self.conf.apt_sources_list,
-                os.path.join(self.working_dir, "base", "sources.list")
+                Path(self.working_dir / "base/sources.list")
             )
 
         if self.conf.apt_preferences:
             shutil.copyfile(
                 self.conf.apt_preferences,
-                os.path.join(self.working_dir, "base", "apt_preferences")
+                Path(self.working_dir / "base/apt_preferences")
             )
 
     def copy_dir(self, src, dest):
@@ -749,13 +750,13 @@ class KollaWorker(object):
     def setup_working_dir(self):
         """Creates a working directory for use while building."""
         if self.conf.work_dir:
-            self.working_dir = os.path.join(self.conf.work_dir, 'docker')
+            self.working_dir = Path(self.conf.work_dir) / 'docker'
         else:
             ts = time.time()
             ts = datetime.datetime.fromtimestamp(ts).strftime(
                 '%Y-%m-%d_%H-%M-%S_')
             self.temp_dir = tempfile.mkdtemp(prefix='kolla-' + ts)
-            self.working_dir = os.path.join(self.temp_dir, 'docker')
+            self.working_dir = Path(self.temp_dir) / 'docker'
         self.copy_dir(self.images_dir, self.working_dir)
         for dir in self.conf.docker_dir:
             self.copy_dir(dir, self.working_dir)
@@ -765,9 +766,9 @@ class KollaWorker(object):
     def set_time(self):
         for root, dirs, files in os.walk(self.working_dir):
             for file_ in files:
-                os.utime(os.path.join(root, file_), (0, 0))
+                os.utime(Path(root) / file_, (0, 0))
             for dir_ in dirs:
-                os.utime(os.path.join(root, dir_), (0, 0))
+                os.utime(Path(root) / dir_, (0, 0))
         LOG.debug('Set atime and mtime to 0 for all content in working dir')
 
     def _get_filters(self):
@@ -867,7 +868,7 @@ class KollaWorker(object):
                 LOG.debug("Wrote it to %s", content_path)
 
     def _merge_overrides(self, overrides):
-        tpl_name = os.path.basename(overrides[0])
+        tpl_name = Path(overrides[0]).name
         with open(overrides[0], 'r') as f:
             tpl_content = f.read()
         for override in overrides[1:]:
@@ -887,7 +888,7 @@ class KollaWorker(object):
         for root, dirs, names in os.walk(path):
             if filename in names:
                 self.docker_build_paths.append(root)
-                LOG.debug('Found %s', root.split(self.working_dir)[1])
+                LOG.debug(f'Found {os.path.relpath(root, self.working_dir)}')
 
         LOG.debug('Found %d Dockerfiles', len(self.docker_build_paths))
 
@@ -1033,8 +1034,8 @@ class KollaWorker(object):
                     'status': status.value,
                 })
                 if self.conf.logs_dir and status == Status.ERROR:
-                    linkname = os.path.join(self.conf.logs_dir,
-                                            "000_FAILED_%s.log" % name)
+                    linkname = Path(self.conf.logs_dir) / \
+                               f"000_FAILED_{name}.log"
                     try:
                         os.lstat(linkname)
                         os.remove(linkname)
@@ -1132,10 +1133,10 @@ class KollaWorker(object):
 
         for path in self.docker_build_paths:
             # Reading parent image name
-            with open(os.path.join(path, 'Dockerfile')) as f:
+            with open(Path(path) / 'Dockerfile') as f:
                 content = f.read()
 
-            image_name = os.path.basename(path)
+            image_name = Path(path).name
             canonical_name = (self.namespace + '/' + self.image_prefix +
                               image_name + ':' + self.tag)
             parent_search_pattern = re.compile(r'^FROM.*$', re.MULTILINE)

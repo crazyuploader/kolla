@@ -10,11 +10,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import os
+from pathlib import Path
 import pbr.git
 import pbr.version
 
-kolla_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+kolla_path = Path(__file__).parent.parent
 
 version_info = pbr.version.VersionInfo('kolla')
-git_info = pbr.git.get_git_short_sha(git_dir=os.path.join(kolla_path, ".git"))
+git_info = pbr.git.get_git_short_sha(git_dir=Path(kolla_path) / ".git")
