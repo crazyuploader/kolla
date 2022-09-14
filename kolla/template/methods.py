@@ -15,6 +15,7 @@
 import os
 import yaml
 
+from pathlib import Path
 from jinja2 import pass_context
 
 
@@ -94,7 +95,7 @@ def handle_repos(context, reponames, mode):
     if context.get('repos_yaml'):
         repofile = context.get('repos_yaml')
     else:
-        repofile = os.path.dirname(os.path.realpath(__file__)) + '/repos.yaml'
+        repofile = Path(__file__).parent / 'repos.yaml'
 
     with open(repofile, 'r') as repos_file:
         repo_data = {}
