@@ -19,6 +19,7 @@ from unittest import mock
 from kolla.cmd import build as build_cmd
 from kolla.image import build
 from kolla.tests import base
+from pathlib import Path
 
 
 FAKE_IMAGE = build.Image(
@@ -616,7 +617,7 @@ class KollaWorkerTest(base.TestCase):
         self.conf.set_override('work_dir', 'tmp/foo')
         kolla = build.KollaWorker(self.conf)
         kolla.setup_working_dir()
-        self.assertEqual('tmp/foo/docker', kolla.working_dir)
+        self.assertEqual(Path('tmp/foo/docker'), kolla.working_dir)
 
 
 class MainTest(base.TestCase):

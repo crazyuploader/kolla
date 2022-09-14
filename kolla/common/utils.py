@@ -11,7 +11,7 @@
 # limitations under the License.
 
 import logging
-import os
+from pathlib import Path
 import subprocess  # nosec
 import sys
 
@@ -39,7 +39,7 @@ def make_a_logger(conf=None, image_name=None):
         log.propagate = False
 
         if conf is not None and conf.logs_dir and image_name:
-            filename = os.path.join(conf.logs_dir, "%s.log" % image_name)
+            filename = Path(conf.logs_dir) / f"{image_name}.log"
             handler = logging.FileHandler(filename, delay=True)
             # NOTE(hrw): logfile will be INFO or DEBUG
             handler.setLevel(loglevel)
