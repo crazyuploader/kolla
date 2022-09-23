@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea959d7e_759bc0df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24072
+      },
+      "writtenOn": "2022-09-23T15:37:42Z",
+      "side": 1,
+      "message": "I like the patchset. Needs to drop one word in graphviz section and docker version check has to go as it is not there anymore.\n\nNext time for such big change I will request split into \"1st patch moves code between files, 2nd changes code\" to make it easier to review.\n\nLeft some resolved comments for other reviewers to make it easier to find where that code went.",
+      "revId": "4bebff5a596ab5ede019d1a9f6a0775f8ddc4844",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938a40ca_1cc4295e",
+        "filename": "kolla/image/build.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 24072
+      },
+      "writtenOn": "2022-09-23T15:37:42Z",
+      "side": 1,
+      "message": "use sys.exit()",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 12
+      },
+      "revId": "4bebff5a596ab5ede019d1a9f6a0775f8ddc4844",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53562951_fd82fd96",
+        "filename": "kolla/image/kolla_worker.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 24072
+      },
+      "writtenOn": "2022-09-23T15:37:42Z",
+      "side": 1,
+      "message": "drop",
+      "range": {
+        "startLine": 694,
+        "startChar": 50,
+        "endLine": 694,
+        "endChar": 56
+      },
+      "revId": "4bebff5a596ab5ede019d1a9f6a0775f8ddc4844",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4125eb_0c6ea319",
+        "filename": "kolla/image/tasks.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 24072
+      },
+      "writtenOn": "2022-09-23T15:37:42Z",
+      "side": 1,
+      "message": "this check was dropped in 0fc8712cace61aee19335951409068cef8009dba",
+      "revId": "4bebff5a596ab5ede019d1a9f6a0775f8ddc4844",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae90e7d9_ed3046b8",
+        "filename": "kolla/image/tasks.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 24072
+      },
+      "writtenOn": "2022-09-23T15:37:42Z",
+      "side": 1,
+      "message": "Can we disable squash if docker-squash is not present instead of checking for \u0027ah, it is docker so we can squash\u0027?\n\nOr implement squash() in a way that if Engine does not support it then it is empty function?",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 29
+      },
+      "revId": "4bebff5a596ab5ede019d1a9f6a0775f8ddc4844",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d32ab0_4763413b",
+        "filename": "kolla/tests/test_build.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 24072
+      },
+      "writtenOn": "2022-09-23T15:37:42Z",
+      "side": 1,
+      "message": "What about\n\nfrom kolla.image.kolla_worker import Image\n\nand then FAKE_IMAGE \u003d Image() etc?",
+      "revId": "4bebff5a596ab5ede019d1a9f6a0775f8ddc4844",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
