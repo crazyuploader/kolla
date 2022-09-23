@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da50c1e2_9507a410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2022-09-23T10:12:59Z",
+      "side": 1,
+      "message": "Thanks for pushing this forwards.\n\nIn summary, I think we should:\n\n- Avoid bringing in the Curator fork here, in favour of the official index state management plugin (could be a separate patch)\n- Make it easier for users to install plugins without having to patch Kolla\n- Consider simplifying the start script to drop some of the stuff\n\nNits: Some lurking Elasticsearch references.\n\n",
+      "revId": "92481a24a21573dc9d9d8251740040417fcc605c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdebdcfd_3b6235f6",
+        "filename": "docker/opensearch/opensearch-curator/Dockerfile.j2",
+        "patchSetId": 17
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2022-09-23T10:12:59Z",
+      "side": 1,
+      "message": "nit: s/elasticsearch/opensearch/g",
+      "revId": "92481a24a21573dc9d9d8251740040417fcc605c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daf2c9c6_198335e5",
+        "filename": "docker/opensearch/opensearch-dashboards/Dockerfile.j2",
+        "patchSetId": 17
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2022-09-23T10:12:59Z",
+      "side": 1,
+      "message": "Should we install plugins in a separate block?",
+      "revId": "92481a24a21573dc9d9d8251740040417fcc605c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ee291ad_04e5fe5e",
+        "filename": "docker/opensearch/opensearch-dashboards/Dockerfile.j2",
+        "patchSetId": 17
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2022-09-23T10:12:59Z",
+      "side": 1,
+      "message": "opensearch",
+      "revId": "92481a24a21573dc9d9d8251740040417fcc605c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60fbf0d7_7a7db443",
+        "filename": "docker/opensearch/opensearch-dashboards/extend_start.sh",
+        "patchSetId": 17
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2022-09-23T10:12:59Z",
+      "side": 1,
+      "message": "Should we do this as part of the image build?\n\nIt would be nice to be able to add additional plugins via a block/footer without having to patch this file.",
+      "revId": "92481a24a21573dc9d9d8251740040417fcc605c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2d031e_1d5563a8",
+        "filename": "docker/opensearch/opensearch/extend_start.sh",
+        "patchSetId": 17
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2022-09-23T10:12:59Z",
+      "side": 1,
+      "message": "I see this is derived from https://github.com/opensearch-project/opensearch-build/blob/main/docker/release/config/opensearch/opensearch-docker-entrypoint.sh\n\nDo we really need all the stuff it pulls in and the plugin activation via env var thing? It\u0027s not easy to extend the plugin management here.\n\nPerformance analyser - it it going to run out of space etc?\nhttps://opensearch.org/docs/latest/monitoring-plugins/pa/index/#performance-analyzer-configuration\nShall we just drop it for now?",
+      "revId": "92481a24a21573dc9d9d8251740040417fcc605c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea3743a_a3da2bc5",
+        "filename": "releasenotes/notes/opensearch-f3a7b8bfc86a16f6.yaml",
+        "patchSetId": 17
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2022-09-23T10:12:59Z",
+      "side": 1,
+      "message": "Instead of Curator we can use the official index state management plugin:\n\nhttps://opensearch.org/docs/latest/im-plugin/ism/index/\n\nAdvantages:\n - We avoid a 3rd party github dependency\n - You can manage the the policies via a dashboards plugin (https://github.com/opensearch-project/index-management-dashboards-plugin)\n \nI could add some documentation on how to manually migrate to it in KA?",
+      "revId": "92481a24a21573dc9d9d8251740040417fcc605c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
