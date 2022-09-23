@@ -35,6 +35,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9388dcd_bb59499d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22629
+      },
+      "writtenOn": "2022-09-23T14:13:58Z",
+      "side": 1,
+      "message": "It\u0027s already in td-agent.",
+      "parentUuid": "8571a6ae_7b398f6a",
+      "revId": "92481a24a21573dc9d9d8251740040417fcc605c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdebdcfd_3b6235f6",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-09-23T10:12:59Z",
       "side": 1,
       "message": "Should we install plugins in a separate block?",
+      "revId": "92481a24a21573dc9d9d8251740040417fcc605c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2001cc86_a46fd90d",
+        "filename": "docker/opensearch/opensearch-dashboards/Dockerfile.j2",
+        "patchSetId": 17
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 22629
+      },
+      "writtenOn": "2022-09-23T14:13:58Z",
+      "side": 1,
+      "message": "This is only to be able to install back securityDashboards plugin when user changes config from non-TLS to TLS (and authentication) (and not fetch the plugin from the internet).",
+      "parentUuid": "daf2c9c6_198335e5",
       "revId": "92481a24a21573dc9d9d8251740040417fcc605c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
@@ -105,6 +141,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1d4edad_219b7fd4",
+        "filename": "docker/opensearch/opensearch-dashboards/extend_start.sh",
+        "patchSetId": 17
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 22629
+      },
+      "writtenOn": "2022-09-23T14:13:58Z",
+      "side": 1,
+      "message": "So, basically - if opensearch has security plugin disabled - we need to remove this plugin for dashboards to work at all. I\u0027m not keen on building two versions of dashboards images...",
+      "parentUuid": "60fbf0d7_7a7db443",
+      "revId": "92481a24a21573dc9d9d8251740040417fcc605c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a2d031e_1d5563a8",
         "filename": "docker/opensearch/opensearch/extend_start.sh",
         "patchSetId": 17
@@ -133,6 +187,24 @@
       "writtenOn": "2022-09-23T10:12:59Z",
       "side": 1,
       "message": "Instead of Curator we can use the official index state management plugin:\n\nhttps://opensearch.org/docs/latest/im-plugin/ism/index/\n\nAdvantages:\n - We avoid a 3rd party github dependency\n - You can manage the the policies via a dashboards plugin (https://github.com/opensearch-project/index-management-dashboards-plugin)\n \nI could add some documentation on how to manually migrate to it in KA?",
+      "revId": "92481a24a21573dc9d9d8251740040417fcc605c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5caf8828_9034764e",
+        "filename": "releasenotes/notes/opensearch-f3a7b8bfc86a16f6.yaml",
+        "patchSetId": 17
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 22629
+      },
+      "writtenOn": "2022-09-23T14:13:58Z",
+      "side": 1,
+      "message": "I\u0027ll drop curator from this patch and im-plugin is in the default plugins set for open search-dashboards.",
+      "parentUuid": "4ea3743a_a3da2bc5",
       "revId": "92481a24a21573dc9d9d8251740040417fcc605c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
