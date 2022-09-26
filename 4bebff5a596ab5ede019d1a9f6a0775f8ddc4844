@@ -106,6 +106,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e18e49b2_d9024deb",
+        "filename": "kolla/image/tasks.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 35104
+      },
+      "writtenOn": "2022-09-26T11:01:39Z",
+      "side": 1,
+      "message": "We can\u0027t implement squash() as a generic method because that approach isn\u0027t suitable for all container engines (Podman i.e.: squash is just a parameter that we send to build function there).\n\nAs for disabling squash - as I have understood - you want to have some check in try-except block, that will be deciding if docker-squash library is present, and if it isn\u0027t - that squash block will be skipped?\nOr, probably, we could use another approach: we could add a check in build.py for engine\u003d\u003ddocker and conf.squash, that will be exiting if user wants to squash with docker, but doesn\u0027t have docker-squash installed",
+      "parentUuid": "ae90e7d9_ed3046b8",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 29
+      },
+      "revId": "4bebff5a596ab5ede019d1a9f6a0775f8ddc4844",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0d32ab0_4763413b",
         "filename": "kolla/tests/test_build.py",
         "patchSetId": 12
