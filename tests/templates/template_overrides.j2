@@ -16,7 +16,10 @@ RUN echo registry={{ nodepool_npmjs_proxy }} > /etc/npmrc \
 
 {% raw %}
 {% endblock %}
+{% endraw %}
 
+{% if base_distro == 'centos' %}
+{% raw %}
 {% block base_centos_repo_overrides_post_copy %}
 {% endraw %}
 
@@ -54,6 +57,7 @@ RUN sed -i \
         /etc/yum.repos.d/epel*.repo
 {%- raw -%}
 {% endblock %}
+{% endif %}
 
 {% block base_debian_after_sources_list %}
 {% if base_distro == "debian" %}
@@ -93,7 +97,7 @@ RUN if [ -f /usr/etc/npmrc ]; then \
     && rm -f /etc/npmrc
 
 {% raw %}
-{% if base_package_type == 'rpm' %}
+{% if base_package_type == 'rpm' and base_distro == 'centos' %}
 {% endraw %}
 RUN sed -i \
         -e "s|^#\(mirrorlist.*\)|\1|" \
