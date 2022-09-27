@@ -24,10 +24,9 @@ RUN echo registry={{ nodepool_npmjs_proxy }} > /etc/npmrc \
 {% block base_centos_repo_overrides_post_copy %}
 {% endraw %}
 
-RUN sed -i \
-        -e "s|^\(mirrorlist.*\)|#\1|" \
-        -e "s|^#baseurl=http://mirror.centos.org|baseurl=http://{{ nodepool_mirror_host }}|" \
-        /etc/yum.repos.d/centos*.repo
+COPY ci-centos.repo /etc/yum.repos.d/
+RUN cd /etc/yum.repos.d/ && mkdir not-for-ci/ && mv centos*.repo not-for-ci/ \
+    && sed -i -e "s/MIRROR/{{ nodepool_mirror_host }}/g" /etc/yum.repos.d/ci-centos.repo
 
 {% raw %}
 {% endblock %}
@@ -44,18 +43,7 @@ RUN sed -i \
 
 {% block base_centos_repo_overrides_post_yum -%}
 {%- endraw -%}
-    && sed -i \
-        -e "s|^\(mirrorlist.*\)|#\1|" \
-        -e "s|^#baseurl=http://mirror.centos.org|baseurl=http://{{ nodepool_mirror_host }}|" \
-        -e "s|^#baseurl=https://mirror.centos.org|baseurl=http://{{ nodepool_mirror_host }}|" \
-        -e "s|^baseurl=http://mirror.centos.org|baseurl=http://{{ nodepool_mirror_host }}|" \
-        -e "s|^baseurl=https://mirror.centos.org|baseurl=http://{{ nodepool_mirror_host }}|" \
-        /etc/yum.repos.d/centos*.repo \
-    && sed -i \
-        -e "s|^\(metalink.*\)|#\1|" \
-        -e "s|^#baseurl=http://download.example/pub|baseurl=http://{{ nodepool_mirror_host }}|" \
-        -e "s|^#baseurl=https://download.example/pub|baseurl=http://{{ nodepool_mirror_host }}|" \
-        /etc/yum.repos.d/epel*.repo \
+    && cd /etc/yum.repos.d/ && mv CentOS*.repo epel*.repo not-for-ci/
 {%- raw -%}
 {% endblock %}
 {% endraw %}
@@ -98,17 +86,16 @@ RUN if [ -f /usr/etc/npmrc ]; then \
     && rm -f /etc/npmrc
 
 {% if base_distro == 'centos' %}
-RUN sed -i \
-        -e "s|^#\(mirrorlist.*\)|\1|" \
-        -e "s|^baseurl=http://{{ nodepool_mirror_host }}|#baseurl=http://mirror.centos.org|" \
-        /etc/yum.repos.d/centos*.repo \
-    && sed -i \
-        -e "s|{{ nodepool_rdo_proxy }}|https://trunk.rdoproject.org|g" \
-        /etc/yum.repos.d/delorean*.repo \
-    && sed -i \
-        -e "s|^#\(metalink.*\)|\1|" \
-        -e "s|^baseurl=http://{{ nodepool_mirror_host }}|#baseurl=http://download.example/pub|" \
-        /etc/yum.repos.d/epel*.repo
+{# NOTE(hrw): Some images have two footer blocks.
+   For example neutron-infobox-ipam-agent being
+   child of neutron-server.
+#}
+RUN if [ -d /etc/yum.repos.d/not-for-ci/ ]; then \
+        cd /etc/yum.repos.d/ && \
+        rm ci-centos.repo && \
+        mv not-for-ci/*.repo . && \
+        rm -rf not-for-ci; \
+    fi
 {% elif base_distro == "debian" %}
 RUN sed -i -e "s|\[trusted=yes\] http://{{ nodepool_mirror_host }}|http://deb.debian.org|" \
         -e "s|\[trusted=yes\] http://{{ nodepool_mirror_host }}|http://security.debian.org|" \
