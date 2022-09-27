@@ -61,16 +61,16 @@ Repo files not available for CentOS Stream 9:
     'elasticsearch.repo',  # signed with SHA1 key https://github.com/elastic/elasticsearch/issues/85876
  #}
 {% set base_yum_repo_files = [
+    'grafana.repo',
     'mariadb.repo',
+    'proxysql.repo',
     'rabbitmq_rabbitmq-server.repo',
     'td.repo',
 ] %}
 
-{% if base_distro == "centos" %}
+{% if base_distro == "centos" and base_distro_tag.startswith('stream8') %}
 {% set base_yum_repo_files = base_yum_repo_files + [
     'elasticsearch.repo',
-    'grafana.repo',
-    'proxysql.repo',
 ] %}
 {% endif %}
 
@@ -85,20 +85,20 @@ SHA1 keys are not supported in RHEL9: https://github.com/rpm-software-management
     'https://downloads.mariadb.com/MariaDB/RPM-GPG-KEY-MariaDB',
     'https://repo.proxysql.com/ProxySQL/repo_pub_key',
     'https://github.com/rabbitmq/signing-keys/releases/download/2.0/rabbitmq-release-signing-key.asc',
+<<<<<<< HEAD
     'https://packages.treasuredata.com/GPG-KEY-td-agent',
+=======
+    'https://repos.influxdata.com/influxdb.key',
+>>>>>>> 088353243 (Add RockyLinux 9 support)
 ] %}
 
 {% if base_arch == 'x86_64' %}
     {% set base_yum_repo_files = base_yum_repo_files + [
-        'influxdb.repo',
         'rabbitmq_rabbitmq-erlang.repo',
     ] %}
     # FIXME(mgoddard): Not available for CentOS 8 yet.
     #   'crmsh.repo',
 
-    {% set base_yum_repo_keys = base_yum_repo_keys + [
-        'https://repos.influxdata.com/influxdb.key',
-    ] %}
 {% elif base_arch == 'aarch64' %}
     {% set base_yum_repo_files = base_yum_repo_files + [
         'hrw-copr-erlang-for-rabbitmq.repo',
@@ -144,8 +144,6 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
 {% endfor %}
 
 {% block base_centos_repo_overrides_post_rpm %}{% endblock %}
-
-    {% if base_distro == 'centos' %}
 
 {% block base_centos_gpg_key_import %}
 {% endblock %}
@@ -208,8 +206,10 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
     'centos-opstools',
     'centos-rabbitmq-38',
     'epel',
+    'influxdb',
 ] %}
 
+<<<<<<< HEAD
 {% endif %}
 
 {% endif %}
@@ -218,6 +218,14 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
     {% set base_centos_yum_repos_to_disable = base_centos_yum_repos_to_disable + [
         'influxdb',
     ] %}
+=======
+{% if base_arch == 'aarch64' %}
+
+{# NOTE(hrw): delorean-deps.repo may force x86-64 repos #}
+
+RUN sed -i -e "s/x86_64/aarch64/g" /etc/yum.repos.d/delorean-deps.repo
+
+>>>>>>> 088353243 (Add RockyLinux 9 support)
 {% endif %}
 
 RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("centos_yum_repo_packages"), chain=True, clean=False) }}
@@ -230,9 +238,6 @@ RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("cen
 {% block base_centos_repo_overrides_post_yum %}{% endblock -%}
     && {{ macros.rpm_security_update(clean_package_cache) }}
 
-    {%- endif %}
-    {# Endif for base_distro centos #}
-
 #### END REPO ENABLEMENT
 
 {# We are back to the basic if conditional here which is:
@@ -243,6 +248,7 @@ RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("cen
 {# NOTE(hrw): CentOS Stream 9 has curl-minimal, Rocky Linux 9 has curl so we do not install any #}
 {% set base_centos_packages = [
         'ca-certificates',
+        'crypto-policies-scripts',
         'dumb-init',
         'findutils',
         'hostname',
