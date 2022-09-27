@@ -151,7 +151,7 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
 
 {% block base_centos_repo_overrides_post_rpm %}{% endblock %}
 
-    {% if base_distro == 'centos' %}
+    {% if base_distro in ['centos', 'rocky'] %}
 
 {% block base_centos_gpg_key_import %}
 {% endblock %}
