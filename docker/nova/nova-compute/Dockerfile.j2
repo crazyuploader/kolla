@@ -12,6 +12,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
 
+<<<<<<< HEAD   (e9f0a9 Merge "CI: Retry docker push on publish jobs" into stable/wa)
         {% set nova_compute_packages = [
             'ceph-common',
             'cyrus-sasl-md5',
@@ -31,6 +32,37 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'sysfsutils',
             'targetcli',
             'xfsprogs'
+=======
+    {% set nova_compute_packages = [
+        'ceph-common',
+        'cyrus-sasl-md5',
+        'cyrus-sasl-scram',
+        'device-mapper-multipath',
+        'dosfstools',
+        'e2fsprogs',
+        'genisoimage',
+        'iscsi-initiator-utils',
+        'libosinfo',
+        'ndctl',
+        'nfs-utils',
+        'nvme-cli',
+        'openvswitch',
+        'parted',
+        'python3-libguestfs',
+        'python3-libvirt',
+        'python3-rtslib',
+        'qemu-img',
+        'qemu-kvm-block-rbd',
+        'sysfsutils',
+        'targetcli',
+        'xfsprogs'
+    ] %}
+
+    # NOTE(hrw): daxio is part of pmdk which is x86-64 only in CentOS 8
+    {% if base_arch == 'x86_64' %}
+        {% set nova_compute_packages = nova_compute_packages + [
+            'daxio'
+>>>>>>> CHANGE (9e92e4 Support qemu block rbd in nova-compute)
         ] %}
 
         # NOTE(hrw): daxio is part of pmdk which is x86-64 only in CentOS 8
@@ -86,6 +118,41 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 RUN rm -f /etc/nova/nova-compute.conf
 
+<<<<<<< HEAD   (e9f0a9 Merge "CI: Retry docker push on publish jobs" into stable/wa)
+=======
+    {% set nova_compute_packages = [
+        'ceph-common',
+        'dosfstools',
+        'e2fsprogs',
+        'genisoimage',
+        'libosinfo-bin',
+        'libsasl2-modules-gssapi-mit',
+        'multipath-tools',
+        'ndctl',
+        'nfs-common',
+        'nvme-cli',
+        'open-iscsi',
+        'parted',
+        'pmdk-tools',
+        'python3-cephfs',
+        'python3-guestfs',
+        'python3-libvirt',
+        'python3-rados',
+        'python3-rbd',
+        'python3-rtslib-fb',
+        'qemu-block-extra',
+        'qemu-utils',
+        'sasl2-bin',
+        'sysfsutils',
+        'targetcli-fb',
+        'xfsprogs'
+    ] %}
+
+    {% if base_arch == "aarch64" %}
+        {% set nova_compute_packages = nova_compute_packages + [
+            'qemu-efi'
+        ] %}
+>>>>>>> CHANGE (9e92e4 Support qemu block rbd in nova-compute)
     {% endif %}
 {% elif install_type == 'source' %}
     {% if base_package_type == 'rpm' %}
