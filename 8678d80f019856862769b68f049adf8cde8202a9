@@ -54,6 +54,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d3855e_59098238",
+        "filename": "kolla/engine_adapter/engine.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 35104
+      },
+      "writtenOn": "2022-10-11T09:04:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28437546_c8f8d4a3",
+      "revId": "8678d80f019856862769b68f049adf8cde8202a9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53c3f974_0ba8862e",
@@ -298,6 +316,30 @@
       "side": 1,
       "message": "For now, let\u0027s ensure that we fail with an appropriate message.",
       "parentUuid": "956ad08e_3cc4bf56",
+      "range": {
+        "startLine": 373,
+        "startChar": 48,
+        "endLine": 374,
+        "endChar": 61
+      },
+      "revId": "8678d80f019856862769b68f049adf8cde8202a9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819afa6b_0f1cfd18",
+        "filename": "kolla/image/tasks.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 35104
+      },
+      "writtenOn": "2022-10-11T09:04:59Z",
+      "side": 1,
+      "message": "I am not sure about where and with what message should we fail. If we are trying to use any other engine than docker - it will fail in build.py:112, in any other cases - problems with squash - shouldn\u0027t appear.\n\nAll of these ifs are used with different purposes:\nimage.status - can squash be done?\nconf.squash - does user wants to squash image?\nconf.engine - do we have to squash in that way (by a separate call to .squash())?",
+      "parentUuid": "7449eb53_4b6fd8e3",
       "range": {
         "startLine": 373,
         "startChar": 48,
