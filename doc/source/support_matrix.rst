@@ -17,7 +17,7 @@ The following base container images are supported:
 ================== =============================== ================
 Distribution       Default base                    Default base tag
 ================== =============================== ================
-CentOS Stream 8    quay.io/centos/centos           stream8
+Rocky Linux 9      quay.io/rockylinux/rockylinux   9
 Debian Bullseye    debian                          bullseye
 Ubuntu Jammy       ubuntu                          22.04
 ================== =============================== ================
