@@ -68,6 +68,7 @@ Repo files not available for CentOS Stream 9:
  #}
 {% set base_yum_repo_files = [
     'grafana.repo',
+    'hrw-copr-erlang-for-rabbitmq.repo',
     'influxdb.repo',
     'mariadb.repo',
     'proxysql.repo',
@@ -89,29 +90,6 @@ SHA1 keys are not supported in RHEL9: https://github.com/rpm-software-management
     'https://github.com/rabbitmq/signing-keys/releases/download/2.0/rabbitmq-release-signing-key.asc',
     'https://repos.influxdata.com/influxdb.key',
 ] %}
-
-{% if base_arch == 'x86_64' %}
-    {% set base_yum_repo_files = base_yum_repo_files + [
-        'rabbitmq_rabbitmq-erlang.repo',
-    ] %}
-    # FIXME(mgoddard): Not available for CentOS 8 yet.
-    #   'crmsh.repo',
-
-{% elif base_arch == 'aarch64' %}
-{#
-Repo files not available for CentOS Stream 9:
-        'erlang-solutions.repo',
- #}
-    {% set base_yum_repo_files = base_yum_repo_files + [
-    ] %}
-
-{#
-SHA1 keys are not supported in RHEL9: https://github.com/rpm-software-management/rpm/issues/1977
-        'https://packages.erlang-solutions.com/rpm/erlang_solutions.asc',
- #}
-    {% set base_yum_repo_keys = base_yum_repo_keys + [
-    ] %}
-{% endif %}
 
 {%- for repo_file in base_yum_repo_files | customizable('yum_repo_files') %}
 COPY {{ repo_file }} /etc/yum.repos.d/{{ repo_file }}
@@ -159,7 +137,6 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
     'centos-release-ceph-quincy',
     'centos-release-nfv-openvswitch',
     'centos-release-opstools',
-    'centos-release-rabbitmq-38',
     'epel-release',
 ] %}
 
@@ -177,7 +154,6 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
     'centos-ceph-quincy',
     'centos-nfv-openvswitch',
     'centos-opstools',
-    'centos-rabbitmq-38',
     'centos9-nfv-ovs',
     'centos9-opstools',
     'centos9-rabbitmq',
