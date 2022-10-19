@@ -10,37 +10,37 @@ information about those which come from 3rdparty sources.
  Name           Minimal Version    Package source information
 ==============  ================  =============================================
  Elasticsearch  7.10               `Elasticsearch install guide`_
- Logstash       7.9                `Logstash install guide`_
+ Logstash       7.17               `Logstash install guide`_
  Kibana         7.10               `Kibana install guide`_
  InfluxDB       1.8.10             `InfluxDB upstream repo`_
- Telegraf       1.23.0             `InfluxDB upstream repo`_
- TD Agent       4.3.1              `TreasureData install guide`_
- ProxySQL       2.4                `ProxySQL repository`_
- HAProxy        2.2                - CentOS: "NFV extras" distro repository
+ Telegraf       1.24.2             `InfluxDB upstream repo`_
+ TD Agent       4.4.1              `TreasureData install guide`_
+ ProxySQL       2.4.4              `ProxySQL repository`_
+ HAProxy        2.4.17             - CentOS: distro repository
                                    - Debian: distro repository
-                                   - Ubuntu 20.04: `HAProxy PPA`_
- Erlang         24.3               - CentOS aarch64:
-                                     `Erlang Solutions`_
+                                   - Ubuntu: distro repository
+ Erlang         25.1.1             - CentOS aarch64:
+                                     `Hrw's COPR`_
                                    - CentOS x86-64:
-                                     `PackageCloud modern Erlang`_
+                                     `Team RabbitMQ 'PackageCloud' repository`_
                                    - Debian/Ubuntu:
-                                     `Cloudsmith.io modern Erlang`_
- Rabbitmq       3.9.20             - CentOS:
-                                     `PackageCloud modern Erlang`_
+                                     `Team RabbitMQ 'Modern Erlang' PPA`_
+ Rabbitmq       3.10.10            - CentOS:
+                                     `Team RabbitMQ 'PackageCloud' repository`_
                                    - Debian/Ubuntu:
-                                     `Cloudsmith.io modern Erlang`_
- Grafana        9.0                `Grafana install guide`_
- OpenVSwitch    2.15               - CentOS: "NFV extras" distro repository
-                                   - Debian: "OpenStack backports" distro
-                                     repository
+                                     `Team RabbitMQ 'Cloudsmith' repository`_
+ Grafana        9.2                `Grafana install guide`_
+ OpenVSwitch    2.15/2.17          - CentOS: RDO repository
+                                   - Debian: 2.15 in "backports" distro repository
                                    - Ubuntu: Ubuntu Cloud Archive repository
- QEMU           6.2                - CentOS: distro repository
+ QEMU           6.2/7.1            - CentOS: distro repository
                                    - Debian: 'backports' distro repository
-                                   - Ubuntu 22.04: distro repository
+                                   - Ubuntu: 6.2 in distro repository
  libvirt        8.0                - CentOS: distro repository
                                    - Debian: 'backports' distro repository
-                                   - Ubuntu 22.04: distro repository
- MariaDB        10.6 (LTS)         `MariaDB Community downloads`_
+                                   - Ubuntu: distro repository
+ MariaDB        10.6.10 (LTS)      `MariaDB Community downloads`_
+ Galera         26.4.12 (LTS)      `MariaDB Community downloads`_
 ==============  ================  =============================================
 
 .. _`InfluxDB upstream repo`: https://repos.influxdata.com/
@@ -50,10 +50,10 @@ information about those which come from 3rdparty sources.
 .. _`TreasureData install guide`: https://www.fluentd.org/download
 .. _`ProxySQL repository`: https://repo.proxysql.com/ProxySQL/proxysql-2.4.x/
 
-.. _`HAProxy PPA`: https://launchpad.net/~vbernat/+archive/ubuntu/haproxy-2.2
-.. _`Cloudsmith.io modern Erlang`: https://www.rabbitmq.com/install-debian.html#apt-cloudsmith
-.. _`PackageCloud modern Erlang`: https://www.rabbitmq.com/install-rpm.html#package-cloud
-.. _`Erlang Solutions`: https://packages.erlang-solutions.com/rpm/centos/
+.. _`Team RabbitMQ 'Cloudsmith' repository`: https://www.rabbitmq.com/install-debian.html#apt-cloudsmith
+.. _`Team RabbitMQ 'Modern Erlang' PPA`: https://launchpad.net/~rabbitmq/+archive/ubuntu/rabbitmq-erlang
+.. _`Team RabbitMQ 'PackageCloud' repository`: https://www.rabbitmq.com/install-rpm.html#package-cloud
+.. _`Hrw's COPR`: https://copr.fedorainfracloud.org/coprs/hrw/erlang-for-rabbitmq/
 
 .. _`Grafana install guide`: https://grafana.com/grafana/download?platform=linux&edition=oss
 .. _`MariaDB Community downloads`: https://mariadb.com/downloads/community/
