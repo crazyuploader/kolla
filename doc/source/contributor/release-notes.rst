@@ -21,6 +21,11 @@ Kolla uses the following release notes sections:
   consist of only the commit message and the release note;
 - ``prelude`` --- filled in by the PTL before each release or RC.
 
+When a release note is required:
+
+- ``feature`` - best included with docs change (if separate from the code)
+- ``user impacting`` - to improve visibility of the change for users
+
 Other release note types may be applied per common sense.
 Each change should include a release note unless being a ``TrivialFix``
 change or affecting only docs or CI. Such changes should `not` include
