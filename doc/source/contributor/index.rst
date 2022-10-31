@@ -13,6 +13,7 @@ We welcome everyone to join our project!
    :maxdepth: 2
 
    contributing
+   what-is-kollish
    running-in-development
    adding-a-new-image
    genconfig
