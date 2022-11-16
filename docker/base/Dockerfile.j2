@@ -250,9 +250,11 @@ ENV DEBIAN_FRONTEND noninteractive
 COPY dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footprint
 
 {% block base_ubuntu_package_pre %}
+# apt-transport-https to install packages via https
 # curl and ca-certificates to fetch remote keys via http
 # gnupg to fetch keys directly from keyserver
 {% set base_ubuntu_package_pre_packages = [
+    'apt-transport-https',
     'ca-certificates',
     'curl',
     'gnupg'
