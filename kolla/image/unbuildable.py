@@ -35,6 +35,7 @@ UNBUILDABLE_IMAGES = {
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "ovsdpdk",               # Not supported on CentOS
         "tgtd",                  # Not supported on CentOS
+        "telegraf",              # https://github.com/influxdata/telegraf/issues/12303
     },
 
     'debian': {
@@ -48,6 +49,7 @@ UNBUILDABLE_IMAGES = {
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "ovsdpdk",               # Not supported on CentOS
         "tgtd",                  # Not supported on CentOS
+        "telegraf",              # https://github.com/influxdata/telegraf/issues/12303
     },
 
     'ubuntu': {
