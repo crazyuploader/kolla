@@ -35,6 +35,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e556fff4_96d38465",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28706
+      },
+      "writtenOn": "2022-12-01T05:48:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d959a6f3_55a775ed",
+      "revId": "22819f3db3dc88a65881756491ba6e22b6b7b352",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4857af04_326df717",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-11-29T11:21:28Z",
       "side": 1,
       "message": "USER skyline-user? I would suggest to add user explicitly, the default user is root.",
+      "revId": "22819f3db3dc88a65881756491ba6e22b6b7b352",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f49f86e7_098bdd0a",
+        "filename": "docker/skyline/skyline-apiserver/Dockerfile.j2",
+        "patchSetId": 35
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 28706
+      },
+      "writtenOn": "2022-12-01T05:48:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4857af04_326df717",
       "revId": "22819f3db3dc88a65881756491ba6e22b6b7b352",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
@@ -69,6 +105,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f0a524_47b6a9ef",
+        "filename": "docker/skyline/skyline-console/Dockerfile.j2",
+        "patchSetId": 35
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 28706
+      },
+      "writtenOn": "2022-12-01T05:48:40Z",
+      "side": 1,
+      "message": "No, skyline-console run in nginx. like apache, we will not run as non-root now.\nlike cinder-api: https://github.com/openstack/kolla/blob/master/docker/cinder/cinder-api/Dockerfile.j2#L23",
+      "parentUuid": "95ec4e47_3863a016",
+      "revId": "22819f3db3dc88a65881756491ba6e22b6b7b352",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d358edd3_9a599cde",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-11-29T11:21:28Z",
       "side": 1,
       "message": "what about we remove this command to kolla-ansible directly and remove this file? https://review.opendev.org/c/openstack/kolla-ansible/+/828464/32/ansible/roles/skyline/templates/skyline-console.json.j2",
+      "revId": "22819f3db3dc88a65881756491ba6e22b6b7b352",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e191c7cc_e64d06f9",
+        "filename": "docker/skyline/skyline-console/skyline_nginx",
+        "patchSetId": 35
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 28706
+      },
+      "writtenOn": "2022-12-01T05:48:40Z",
+      "side": 1,
+      "message": "Try to set this into config.json like:\n{\n    \"command\": \"nginx -g \u0027daemon off;\u0027\",\n    ......\n}\nBut it failed to start the nginx.",
+      "parentUuid": "d358edd3_9a599cde",
       "revId": "22819f3db3dc88a65881756491ba6e22b6b7b352",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
