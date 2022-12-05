@@ -125,7 +125,7 @@ USERS = {
         'uid': 42430,
         'gid': 42430,
     },
-    'monasca-user': {
+    'monasca-user': {  # unused user (monasca dropped)
         'uid': 42431,
         'gid': 42431,
     },
