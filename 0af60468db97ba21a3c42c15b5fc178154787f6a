@@ -88,6 +88,24 @@
       "parentUuid": "b7f900af_f362771c",
       "revId": "0af60468db97ba21a3c42c15b5fc178154787f6a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e993ff28_54766dc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24072
+      },
+      "writtenOn": "2022-12-07T14:26:10Z",
+      "side": 1,
+      "message": "both \"9.?\" and \"9.*\" pass in kolla build:\n\nINFO:kolla.common.utils.base: ---\u003e 7363eec172fc\nINFO:kolla.common.utils.base:Step 3/35 : RUN . /etc/os-release;    if [ \"${PRETTY_NAME#Rocky Linux 9.? (Blue Onyx)}\" \u003d \"$PRETTY_NAME\" ]; then         echo \"Only releases \\\"Rocky Linux 9.? (Blue Onyx)\\\" are supported on rocky\"; false;     fi\nINFO:kolla.common.utils.base: ---\u003e Running in 078f57412c18\n\nINFO:kolla.common.utils.base: ---\u003e 7363eec172fc\nINFO:kolla.common.utils.base:Step 3/35 : RUN . /etc/os-release;    if [ \"${PRETTY_NAME#Rocky Linux 9.* (Blue Onyx)}\" \u003d \"$PRETTY_NAME\" ]; then         echo \"Only releases \\\"Rocky Linux 9.* (Blue Onyx)\\\" are supported on rocky\"; false;     fi\nINFO:kolla.common.utils.base: ---\u003e Running in 027b7380dcd2\n\nWe can also short it to \"Rocky Linux 9.\" and it will pass too:\n\nINFO:kolla.common.utils.base: ---\u003e 7363eec172fc\nINFO:kolla.common.utils.base:Step 3/35 : RUN . /etc/os-release;    if [ \"${PRETTY_NAME#Rocky Linux 9.}\" \u003d \"$PRETTY_NAME\" ]; then         echo \"Only releases \\\"Rocky Linux 9.\\\" are supported on rocky\"; false;     fi\nINFO:kolla.common.utils.base: ---\u003e Running in 88402dddd284",
+      "parentUuid": "b9a2cb29_5ab0ff32",
+      "revId": "0af60468db97ba21a3c42c15b5fc178154787f6a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
