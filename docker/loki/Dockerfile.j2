@@ -1,0 +1,20 @@
+FROM {{ namespace }}/{{ infra_image_prefix }}base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block loki_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.configure_user(name='loki', groups='loki') }}
+
+{{ macros.enable_extra_repos(['grafana']) }}
+
+{% set loki_packages = ['loki'] %}
+
+{{ macros.install_packages(loki_packages | customizable("packages")) }}
+
+{% block loki_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+USER loki
