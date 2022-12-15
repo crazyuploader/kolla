@@ -12,12 +12,12 @@ fi
 ovs-vsctl br-exists $bridge
 if [[ $? -eq 2 ]]; then
     changed=changed
-    ovs-vsctl --no-wait add-br $bridge
+    ovs-vsctl --no-wait add-br $bridge || exit $?
 fi
 
 if [[ ! $(ovs-vsctl list-ports $bridge) =~ $(echo "\<$port\>") ]]; then
     changed=changed
-    ovs-vsctl --no-wait add-port $bridge $port
+    ovs-vsctl --no-wait add-port $bridge $port || exit $?
 fi
 
 echo $changed
