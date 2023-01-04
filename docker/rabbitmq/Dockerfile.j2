@@ -14,7 +14,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.enable_extra_repos(['epel']) }}
 {% endif %}
 
-{{ macros.enable_extra_repos(['erlang', 'powertools', 'rabbitmq']) }}
+{{ macros.enable_extra_repos(['erlang', 'rabbitmq']) }}
+
+{% if base_distro_tag == "stream9" %}
+{{ macros.enable_extra_repos(['crb']) }}
+{% endif %}
 
 {% block rabbitmq_install %}
 {% if base_package_type == 'rpm' %}
