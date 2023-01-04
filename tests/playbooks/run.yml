@@ -42,5 +42,8 @@
         src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/template_overrides.j2"
         dest: /etc/kolla/template_overrides.j2
 
+    - name: Template out dockerfiles
+      command: "{{ virtualenv_path }}/bin/kolla-build --template-only --work-dir {{ kolla_logs_dir }}/templated"
+
     - name: Run kolla-build
       command: "{{ virtualenv_path }}/bin/kolla-build"
