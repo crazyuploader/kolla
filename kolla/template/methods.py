@@ -102,7 +102,12 @@ def handle_repos(context, reponames, mode):
             repo_data[name] = params
 
     base_package_type = context.get('base_package_type')
-    base_distro = context.get('base_distro')
+
+    if context.get('base_distro_tag').startswith('stream9'):
+        base_distro = "centos9"
+    else:
+        base_distro = context.get('base_distro')
+
     base_arch = context.get('base_arch')
 
     commands = ''
