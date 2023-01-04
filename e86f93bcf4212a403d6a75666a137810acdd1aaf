@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7566ac66_7439bdb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2023-01-04T12:45:50Z",
+      "side": 1,
+      "message": "nova-ssh is not primarially for remotefs\n\nit is there to provide a secondary ssh server for live migration so that libvirt/qemu data can be tunneled over ssh.\n\nin more recent releases kolla support native tls with libvirt \nhttps://github.com/openstack/kolla-ansible/blob/master/doc/source/reference/compute/libvirt-guide.rst#libvirt-tls\n\nhowever in the absence of that the nova ssh container is present to provide a seconday ssh server that has keys exchanged so that the qemu instance can comunicate using netcat or the virt-ssh-helper to tunnels the unix socket data.",
+      "revId": "e86f93bcf4212a403d6a75666a137810acdd1aaf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda8d79d_f284c320",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2023-01-04T12:45:50Z",
+      "side": 1,
+      "message": "has this been tested with the rsync remote fs driver.\n\nnova has two remotefs drivers one based on rsync and the other based on ssh\n\nhttps://github.com/openstack/nova/blob/5d66c8963418e34e0643147215ca70bb2d857545/nova/virt/libvirt/volume/remotefs.py#L200",
+      "revId": "e86f93bcf4212a403d6a75666a137810acdd1aaf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "595d7bad_1a61259f",
@@ -14,6 +48,74 @@
       "writtenOn": "2021-12-16T11:15:32Z",
       "side": 1,
       "message": "Is that still required?",
+      "revId": "e86f93bcf4212a403d6a75666a137810acdd1aaf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c40dfb5_df990ac0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2023-01-04T12:45:50Z",
+      "side": 1,
+      "message": "we have a similar script in rdo which is not maintained by the nova team and reluctantly supported by redhats compute team\nhttps://github.com/rdo-packages/nova-distgit/blob/rpm-master/nova-migration-wrapper\n\nwe would remove it if we were allowed as ocationally changes to libvirt break compatiblity.\n\nif kolla was to proceed with this chnage it would take on the responciblity of ensuring the wrapper conitnues to work going forward which may or may not be something you want to do.\n\nin general the securit model of openstack is such that if you cant trust those who have ssh access to the host systems you cant trust the cloud.\n\nthis might improve security in a limited way but there isnt a vector from nova to allow any kind of user input to be passed to the ssh command so in practice this is not closeing any security vuldernablity that exists form an openstack level.\n\nif the ssh private keys that are generatd for each host are leaked this might reduce the impact of someone using that key but honestly im not sure how useful this is to add vs providing it as a template override example that some one can implement themselves fi desired.\n",
+      "revId": "e86f93bcf4212a403d6a75666a137810acdd1aaf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16db1014_855953ab",
+        "filename": "docker/nova/nova-ssh/remote_fs",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2023-01-04T12:45:50Z",
+      "side": 1,
+      "message": "this assuming it is true is an internal implementtion detail of how it currently works and not an api contract. nova is free to chnage that if we wanted too without notice. with that said i dont think it would be likely that we would change it.\n\nif we did however it wold not be a bug in nova if this wrapper broke it would be a kolla bug at that point.",
+      "revId": "e86f93bcf4212a403d6a75666a137810acdd1aaf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "765d43cd_25f3da61",
+        "filename": "docker/nova/nova-ssh/remote_fs",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2023-01-04T12:45:50Z",
+      "side": 1,
+      "message": "nova does not really use rootwap anymore. the rootwap profile nova has is just for os-brick we do not use rootwrap for nova itself.\n\nhttps://github.com/openstack/nova/blob/master/etc/nova/rootwrap.d/compute.filters\n\nthis is the rootwap config we ship today which only allows the privsep deamon to run\nsince rootwrap is deprecated building new code on that infrastructure is generally not recommended.",
+      "revId": "e86f93bcf4212a403d6a75666a137810acdd1aaf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265bbe48_d01ef643",
+        "filename": "docker/nova/nova-ssh/remote_fs",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 11604
+      },
+      "writtenOn": "2023-01-04T12:45:50Z",
+      "side": 1,
+      "message": "im pretty sure we use chown for the vtpm data and we may also use daxio for pmem/nvdimm support its possibel we dont actullly chown the vtpm data via ssh and do that instead via the compute agent in the dest but not sure about that…\n\nlater\n—————\nit looks like we chown the vtpm data seperatly but we do use rsync for the rsync driver which i think can tunnel over ssh. \n\nhttps://github.com/openstack/nova/blob/5d66c8963418e34e0643147215ca70bb2d857545/nova/virt/libvirt/volume/remotefs.py#L200\n\nso you proably at least want to test that before considring this.\n\nnc and virt-ssh-helper also likely need to be in the list.",
       "revId": "e86f93bcf4212a403d6a75666a137810acdd1aaf",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
