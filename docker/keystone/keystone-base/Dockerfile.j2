@@ -49,7 +49,19 @@ RUN mkdir -p /var/www/cgi-bin/keystone \
             'openldap-devel',
         ] %}
 
+{% if base_distro == 'centos' %}
 RUN dnf module enable mod_auth_openidc -y
+{% endif %}
+
+{{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
+
+    {% elif base_package_type == 'deb' %}
+        {% set keystone_base_packages = [
+            'libapache2-mod-auth-mellon',
+            'libapache2-mod-auth-openidc',
+            'libldap2-dev',
+            'libsasl2-dev',
+        ] %}
 
 {{ macros.install_packages(keystone_base_packages | customizable("packages")) }}
     {% elif base_package_type == 'deb' %}
