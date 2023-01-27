@@ -66,6 +66,10 @@ COPY dnf.conf /etc/dnf/dnf.conf
 ] %}
 
 {% set base_yum_repo_keys = [
+    'https://downloads.mariadb.com/MariaDB/RPM-GPG-KEY-MariaDB',
+    'https://packages.treasuredata.com/GPG-KEY-td-agent',
+    'https://github.com/rabbitmq/signing-keys/releases/download/2.0/rabbitmq-release-signing-key.asc',
+    'https://repos.influxdata.com/influxdata-archive_compat.key',
 ] %}
 
 {% if base_arch == 'x86_64' %}
