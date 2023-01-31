@@ -13,6 +13,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
 
+<<<<<<< HEAD   (9516d0 Test for unsafe files in tarfile.extractall)
         {% set neutron_base_packages = [
             'iputils',
             'keepalived',
@@ -26,6 +27,24 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
             'python3-openvswitch',
             'python3-oslo-vmware'
         ] %}
+=======
+    {% set neutron_base_packages = [
+        'conntrack-tools',
+        'dnsmasq',
+        'dnsmasq-utils',
+        'haproxy',
+        'iproute-tc',
+        'ipset',
+        'iptables',
+        'iputils',
+        'keepalived',
+        'net-tools',
+        'openvswitch',
+        'python3-openvswitch',
+        'radvd',
+        'uuid'
+    ] %}
+>>>>>>> CHANGE (d7d43b neutron: Add iproute-tc)
 
     {% elif base_package_type == 'deb' %}
 
