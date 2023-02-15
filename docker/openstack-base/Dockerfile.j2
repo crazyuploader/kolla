@@ -332,7 +332,12 @@ RUN ln -s openstack-base-source/* /requirements \
 
 ENV PATH /var/lib/kolla/venv/bin:$PATH
 
+<<<<<<< HEAD   (e28695 CI: store only templated out Dockerfiles in work_dir)
 RUN {{ macros.install_pip(openstack_base_pip_packages | customizable("pip_packages")) }}
+=======
+RUN {{ macros.install_pip(['pip', 'wheel', 'setuptools==67.2.*']) }} \
+    && {{ macros.install_pip(openstack_base_pip_packages | customizable("pip_packages")) }}
+>>>>>>> CHANGE (a025ab Pin setuptools=67.2.*)
 
 {% endif %}
 
