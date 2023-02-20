@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2f06af1_67673206",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 28048
+      },
+      "writtenOn": "2023-02-20T11:39:24Z",
+      "side": 1,
+      "message": "Note at the moment we can never reach this branch due to an earlier check:\n\nhttps://github.com/openstack/kolla/blob/ca0238598a37c4a174c7b8d55b64c15bb34ef58a/docker/base/set_configs.py#L221-L222\n\nSo, potentially, we could remove this conditional block. I do think it would be nice if we could remove stale files. What do you think about making it so they did? Could we:\n\n- Remove dest if source is missing and dest is a file\n- Remove dest if source is missing, dest is a directory and the merge option (https://docs.openstack.org/kolla/ussuri/admin/kolla_api.html#format-of-the-configuration-file) is false.\n\nThe one scenario I can think of where this wouldn\u0027t work well is if you wanted to use a file that already existed in the container by default, but have the potential to override it. That seems a little bit of an anti-pattern as once you\u0027ve overridden it you can\u0027t easily restore the old contents. This could cause issues if you wanted to revert back to using the old version of the file by removing your override on the host. I Don\u0027t know if this is a pattern of usage used anywhere.\n\nI don\u0027t think returning True here would result in a restart loop as this is the code path used in `kolla_set_configs --check` as used by the compare_container action of the kolla_docker module in kolla-ansible i.e it is used to trigger a restart handler. So it would probably just result in the container being restarted every time you did a deploy (assuming we don\u0027t add logic to remove stale files). Some other code path is used on container start up (I think).",
+      "parentUuid": "79b1c369_c8c115d2",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 24
+      },
+      "revId": "f68b68c6d5e58831f2512dcab4792a2c9f122cf3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f39e2353_0c40c305",
         "filename": "docker/base/set_configs.py",
         "patchSetId": 1
@@ -71,6 +95,24 @@
       "writtenOn": "2023-02-16T10:14:17Z",
       "side": 1,
       "message": "Could we get here if optional is false and neither file exists?",
+      "revId": "f68b68c6d5e58831f2512dcab4792a2c9f122cf3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "108ca24a_f0185b75",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 28048
+      },
+      "writtenOn": "2023-02-20T11:39:24Z",
+      "side": 1,
+      "message": "I believe there is a check before this code:\n\nhttps://github.com/openstack/kolla/blob/ca0238598a37c4a174c7b8d55b64c15bb34ef58a/docker/base/set_configs.py#L219-L220\n\nGuess that is something to check with the testing.",
+      "parentUuid": "f39e2353_0c40c305",
       "revId": "f68b68c6d5e58831f2512dcab4792a2c9f122cf3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
