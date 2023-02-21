@@ -165,11 +165,23 @@
             state: absent
           loop: "{{ ephemeral_partitions.partitions }}"
 
+        - name: Create new disk label
+          community.general.parted:
+            label: msdos
+            device: "{{ ephemeral_device }}"
+
+        - name: Create new partition
+          community.general.parted:
+            device: "{{ ephemeral_device }}"
+            number: 1
+            state: present
+            part_start: '0%'
+            part_end: '100%'
+
         - name: Create filesystem on additional partition
           community.general.filesystem:
             fstype: ext4
-            dev: "{{ ephemeral_device }}"
-            opts: "-L kolla"
+            dev: "{{ ephemeral_device }}1"
 
         - name: Ensure /mnt/kolla mountpoint is created
           ansible.builtin.file:
@@ -182,7 +194,7 @@
         - name: Mount additional filesystem
           ansible.posix.mount:
             path: "/mnt/kolla"
-            src: "LABEL=kolla"
+            src: "{{ ephemeral_device }}"
             fstype: ext4
             state: present
 
