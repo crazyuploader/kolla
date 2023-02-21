@@ -169,7 +169,6 @@
           community.general.filesystem:
             fstype: ext4
             dev: "{{ ephemeral_device }}"
-            opts: "-L kolla"
 
         - name: Ensure /mnt/kolla mountpoint is created
           ansible.builtin.file:
@@ -182,7 +181,7 @@
         - name: Mount additional filesystem
           ansible.posix.mount:
             path: "/mnt/kolla"
-            src: "LABEL=kolla"
+            src: "{{ ephemeral_device }}"
             fstype: ext4
             state: present
 
