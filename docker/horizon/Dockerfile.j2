@@ -3,6 +3,7 @@ FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
 LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
 {% endblock %}
 
+RUN echo 'just trigger build in zuul'
 {% block horizon_header %}{% endblock %}
 
 {% import "macros.j2" as macros with context %}
@@ -132,6 +133,8 @@ ADD plugins-archive /
 {% set horizon_pip_packages = [
     '/horizon'
 ] %}
+
+
 
 {% set horizon_plugins_pip_packages = [
     '/plugins/*'
