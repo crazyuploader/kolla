@@ -157,6 +157,10 @@
             unit: MiB
             state: info
           register: ephemeral_partitions
+        
+        - name: Print existing partitions
+          debug:
+            var: ephemeral_partitions
 
         - name: Remove any existing partitions
           community.general.parted:
@@ -164,12 +168,23 @@
             number: "{{ item.num }}"
             state: absent
           loop: "{{ ephemeral_partitions.partitions }}"
+        
+        - name: Get existing partitions
+          community.general.parted:
+            device: "{{ ephemeral_device }}"
+            unit: MiB
+            state: info
+          register: ephemeral_partitions_after
+
+        - name: Print existing partitions
+          debug:
+            var: ephemeral_partitions_after     
 
         - name: Create filesystem on additional partition
           community.general.filesystem:
             fstype: ext4
             dev: "{{ ephemeral_device }}"
-            opts: "-L kolla"
+            force: yes
 
         - name: Ensure /mnt/kolla mountpoint is created
           ansible.builtin.file:
@@ -182,7 +197,7 @@
         - name: Mount additional filesystem
           ansible.posix.mount:
             path: "/mnt/kolla"
-            src: "LABEL=kolla"
+            src: "{{ ephemeral_device }}"
             fstype: ext4
             state: present
 
@@ -192,4 +207,4 @@
             owner: root
             group: root
             state: directory
-            mode: 0777
+            mode: 0777         
