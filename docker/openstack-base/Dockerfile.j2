@@ -192,7 +192,12 @@ RUN ln -s openstack-base-source/* /requirements \
 #}
     && {{ macros.upper_constraints_remove("ovs") }} \
     && mkdir -p /var/lib/kolla \
+<<<<<<< PATCH SET (3da7f6 Link lib/python version)
+    && python3 -m venv --system-site-packages /var/lib/kolla/venv \
+    && ln -s /var/lib/kolla/venv/lib/python{{ distro_python_version }} /var/lib/kolla/venv/lib/python
+=======
     && python3 -m venv --system-site-packages /var/lib/kolla/venv
+>>>>>>> BASE      (bd68ac Merge "Update stable branch management doc")
 
 ENV PATH /var/lib/kolla/venv/bin:$PATH
 
