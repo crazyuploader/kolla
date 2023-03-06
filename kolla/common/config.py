@@ -36,7 +36,12 @@ DISTRO_PRETTY_NAME = {
     'rocky': 'Rocky Linux 9.* (Blue Onyx)',
     'ubuntu': 'Ubuntu 22.04',
 }
+<<<<<<< PATCH SET (812f6c Revert "Pin setuptools=67.2.*")
+
+OPENSTACK_RELEASE = 'master'
+=======
 OPENSTACK_RELEASE = '2023.2'
+>>>>>>> BASE      (e77002 Merge "Revert "CentOS/Rocky: use CentOS Cloud SIG repo inste)
 
 # This is noarch repository so we will use it on all architectures
 DELOREAN_DEPS = "https://trunk.rdoproject.org/centos9-master/" \
