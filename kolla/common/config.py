@@ -36,6 +36,10 @@ DISTRO_PRETTY_NAME = {
     'rocky': 'Rocky Linux 9.* (Blue Onyx)',
     'ubuntu': 'Ubuntu 22.04',
 }
+<<<<<<< PATCH SET (874b64 Revert "Pin setuptools=67.2.*")
+# NOTE(mnasiadka): Just for testing Horizon setuptools fix, DNM
+=======
+>>>>>>> BASE      (b33167 opensearch: drop unnecessary workarounds)
 OPENSTACK_RELEASE = 'master'
 
 # This is noarch repository so we will use it on all architectures
