@@ -25,6 +25,7 @@ if [[ "$(whoami)" == 'root' ]]; then
     #   SSLCertificateFile: file '/etc/pki/tls/certs/localhost.crt' does not exist or is empty
     # Work around this by generating certificates manually.
     if [[ "${KOLLA_BASE_DISTRO}" =~ centos|rocky ]] && [[ ! -e /etc/pki/tls/certs/localhost.crt ]]; then
+        ls -l /tmp/dhparams.pem || true
         /usr/libexec/httpd-ssl-gencerts
     fi
 fi
