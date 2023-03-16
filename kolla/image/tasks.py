@@ -264,6 +264,15 @@ class BuildTask(EngineTask):
 
     def builder(self, image):
 
+        def _test_malicious_tarball(archive, path):
+            tar_file = tarfile.open(archive, 'r|gz')
+            for n in tar_file.getnames():
+                if not os.path.abspath(os.path.join(path, n)).startswith(path):
+                    tar_file.close()
+                    self.logger.exception('Unsafe filenames in archive '
+                                          f'{archive}')
+                    raise ArchivingError
+
         def make_an_archive(items, arcname, item_child_path=None):
             if not item_child_path:
                 item_child_path = arcname
@@ -278,7 +287,9 @@ class BuildTask(EngineTask):
             if archives:
                 for archive in archives:
                     with tarfile.open(archive, 'r') as archive_tar:
-                        archive_tar.extractall(path=items_path)
+                        archive_tar.extractall(members=_test_malicious_tarball(  # nosec
+                                               archive, items_path),
+                                               path=items_path)
             else:
                 try:
                     os.mkdir(items_path)
