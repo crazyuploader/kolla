@@ -18,10 +18,6 @@
       jobs:
         - kolla-publish-debian-quay
         - kolla-publish-debian-aarch64-quay
-    periodic-weekly:
-      jobs:
-        - kolla-publish-debian-dockerhub
-        - kolla-publish-debian-aarch64-dockerhub
     experimental:
       jobs:
         - kolla-build-no-infra-wheels-debian
@@ -42,17 +38,6 @@
     nodeset: kolla-debian-bullseye-aarch64
 
 - job:
-    name: kolla-publish-debian-dockerhub
-    parent: kolla-build-debian
-    post-run: tests/playbooks/publish.yml
-    vars:
-      publisher: true
-      kolla_registry: dockerhub
-      kolla_namespace: kolla
-    secrets:
-      - kolla_dockerhub_creds
-
-- job:
     name: kolla-publish-debian-quay
     parent: kolla-build-debian
     post-run: tests/playbooks/publish.yml
@@ -62,17 +47,6 @@
       kolla_namespace: openstack.kolla
     secrets:
       - kolla_quay_io_creds
-
-- job:
-    name: kolla-publish-debian-aarch64-dockerhub
-    parent: kolla-build-debian-aarch64
-    post-run: tests/playbooks/publish.yml
-    vars:
-      publisher: true
-      kolla_registry: dockerhub
-      kolla_namespace: kolla
-    secrets:
-      - kolla_dockerhub_creds
 
 - job:
     name: kolla-publish-debian-aarch64-quay
