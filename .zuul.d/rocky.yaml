@@ -16,9 +16,6 @@
     periodic:
       jobs:
         - kolla-publish-rocky9-quay
-    periodic-weekly:
-      jobs:
-        - kolla-publish-rocky9-dockerhub
     experimental:
       jobs:
         - kolla-build-no-infra-wheels-rocky9
@@ -67,17 +64,6 @@
     vars:
       base_distro: rocky
       base_distro_version: 9
-
-- job:
-    name: kolla-publish-rocky9-dockerhub
-    parent: kolla-build-rocky9
-    post-run: tests/playbooks/publish.yml
-    vars:
-      publisher: true
-      kolla_registry: dockerhub
-      kolla_namespace: kolla
-    secrets:
-      - kolla_dockerhub_creds
 
 - job:
     name: kolla-publish-rocky9-quay
