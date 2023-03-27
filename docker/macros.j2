@@ -76,3 +76,11 @@ RUN usermod --append --home {{ homedir }} --groups kolla {{ name }} \
 {{ handle_repos(repos, 'disable') }}
 
 {% endmacro %}
+
+{% macro upper_constrains_remove(package_name) -%}
+sed -e "/^{{ package_name }}/d" -i requirements/upper-constraints.txt
+{%- endmacro %}
+
+{% macro upper_constrains_version_change(from, to) -%}
+sed -e "s/^{{ from }}/{{ to }}/g" -i requirements/upper-constraints.txt
+{%- endmacro %}
