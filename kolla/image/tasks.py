@@ -220,7 +220,7 @@ class BuildTask(EngineTask):
                 image.status = Status.ERROR
                 return
 
-            with tarfile.open(dest_archive, 'w') as tar:
+            with tarfile.open(dest_archive, 'w|gz') as tar:
                 tar.add(clone_dir, arcname=os.path.basename(clone_dir),
                         filter=reset_userinfo)
 
@@ -228,7 +228,7 @@ class BuildTask(EngineTask):
             self.logger.debug("Getting local archive from %s",
                               source['source'])
             if os.path.isdir(source['source']):
-                with tarfile.open(dest_archive, 'w') as tar:
+                with tarfile.open(dest_archive, 'w|gz') as tar:
                     tar.add(source['source'],
                             arcname=os.path.basename(source['source']),
                             filter=reset_userinfo)
@@ -286,7 +286,7 @@ class BuildTask(EngineTask):
             if archives:
                 for archive in archives:
                     _test_malicious_tarball(archive, items_path)
-                    with tarfile.open(archive, 'r') as archive_tar:
+                    with tarfile.open(archive, 'r|gz') as archive_tar:
                         archive_tar.extractall(path=items_path)  # nosec
             else:
                 try:
@@ -312,7 +312,7 @@ class BuildTask(EngineTask):
                 tarinfo.uname = tarinfo.gname = "root"
                 return tarinfo
 
-            with tarfile.open(arc_path, 'w') as tar:
+            with tarfile.open(arc_path, 'w|gz') as tar:
                 tar.add(items_path, arcname=arcname, filter=reset_userinfo)
             return len(os.listdir(items_path))
 
