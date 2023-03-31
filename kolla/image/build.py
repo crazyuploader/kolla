@@ -490,6 +490,19 @@ class BuildTask(DockerTask):
 
     def builder(self, image):
 
+<<<<<<< PATCH SET (cdd3aa Fix test malicious tarball fail)
+<<<<<<< HEAD   (e9f0a9 Merge "CI: Retry docker push on publish jobs" into stable/wa)
+=======
+        def _test_malicious_tarball(archive, path):
+            tar_file = tarfile.open(archive, 'r|*')
+            for n in tar_file.getnames():
+                if not os.path.abspath(os.path.join(path, n)).startswith(path):
+                    tar_file.close()
+                    self.logger.error(f'Unsafe filenames in archive {archive}')
+                    raise ArchivingError
+
+>>>>>>> CHANGE (5da2ff Fix test malicious tarball fail)
+=======
         def _test_malicious_tarball(archive, path):
             tar_file = tarfile.open(archive, 'r|gz')
             for n in tar_file.getnames():
@@ -498,6 +511,7 @@ class BuildTask(DockerTask):
                     self.logger.error(f'Unsafe filenames in archive {archive}')
                     raise ArchivingError
 
+>>>>>>> BASE      (9b350d Test for unsafe files in tarfile.extractall)
         def make_an_archive(items, arcname, item_child_path=None):
             if not item_child_path:
                 item_child_path = arcname
