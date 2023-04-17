@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d040fa08_bb8d877d",
+        "filename": "docker/ceilometer/ceilometer-base/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2023-04-17T18:31:49Z",
+      "side": 1,
+      "message": "There is no need to send \"ceilometer\u003d\u003d\u003d\" to macro as uppper constraints format is always package\u003d\u003d\u003dversion\n\nThere should be \n\n\u0026\u0026 {{ macros.upper_constraints_remove(\"ceilometer\") }} \\\n\nI think.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 63
+      },
+      "revId": "4ef4f8ee251acd6c2cf5f359815f21d82c28a156",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db25518d_669875ed",
+        "filename": "docker/horizon/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2023-04-17T18:31:49Z",
+      "side": 1,
+      "message": "Ditto\n\n\u0026\u0026 {{ macros.upper_constraints_remove(\"horizon\u003d\") }} \\\n\nto\n\n\u0026\u0026 {{ macros.upper_constraints_remove(\"horizon\") }} \\",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 58
+      },
+      "revId": "4ef4f8ee251acd6c2cf5f359815f21d82c28a156",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ebf5fe_9f7e4e80",
+        "filename": "docker/kuryr/kuryr-base/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2023-04-17T18:31:49Z",
+      "side": 1,
+      "message": "Ditto \n\n    \u0026\u0026 {{ macros.upper_constraints_remove(\"kuryr-lib\u003d\u003d\u003d\") }} \\\n    \n    to\n\n    \u0026\u0026 {{ macros.upper_constraints_remove(\"kuryr-lib\") }} \\",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 62
+      },
+      "revId": "4ef4f8ee251acd6c2cf5f359815f21d82c28a156",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6383f237_a5eb91eb",
+        "filename": "docker/macros.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2023-04-17T18:31:49Z",
+      "side": 1,
+      "message": "sed -e \"/^{{ package_name }}/d\" -i requirements/upper-constraints.txt\n\nto \n\nsed -e \"/^{{ package_name }}\u003d\u003d\u003d.*/d\" -i requirements/upper-constraints.txt",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 69
+      },
+      "revId": "4ef4f8ee251acd6c2cf5f359815f21d82c28a156",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8bb5232_15557487",
+        "filename": "docker/neutron/neutron-mlnx-agent/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2023-04-17T18:31:49Z",
+      "side": 1,
+      "message": "RUN {{ macros.upper_constraints_version_change(\"^pyzmq\u003d\u003d\u003d20.0.0\", \"pyzmq\u003d\u003d21.*\") }} \\\n\nto\n\nRUN {{ macros.upper_constraints_version_change(\"pyzmq\u003d\u003d\u003d20.0.0\", \"pyzmq\u003d\u003d21.*\") }} \\",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 85
+      },
+      "revId": "4ef4f8ee251acd6c2cf5f359815f21d82c28a156",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63eb747b_84a18d33",
+        "filename": "docker/openstack-base/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2023-04-17T18:31:49Z",
+      "side": 1,
+      "message": "\u0026\u0026 {{ macros.upper_constraints_remove(\"ovs\u003d\") }} \\\n    \n    to\n    \n    \u0026\u0026 {{ macros.upper_constraints_remove(\"ovs\") }} \\",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 54
+      },
+      "revId": "4ef4f8ee251acd6c2cf5f359815f21d82c28a156",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
