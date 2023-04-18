@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d60492f0_9fe96269",
+        "filename": "docker/ceilometer/ceilometer-base/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2023-04-18T09:47:00Z",
+      "side": 1,
+      "message": "Why ? Did you check my proposal for macros.upper_constraints_remove below ?\n\nProposal  \u003e\u003e\n\nsed -e \"/^{{ package_name }}/d\" -i requirements/upper-constraints.txt\n\nto\n\nsed -e \"/^{{ package_name }}\u003d\u003d\u003d.*/d\" -i requirements/upper-constraints.txt\n\nThere is \u003d\u003d\u003d addded to sed command ..so if u-c will have \n\nceilometer\u003d\u003d\u003d1.2.3\nceilometer-xyz\u003d1.2.3\n\nyou will send ceilometer to macro and sed command will render ceilometer\u003d\u003d\u003d only so it will not take ceilometer-xyz ..because macro changed and added \u003d\u003d\u003d",
+      "parentUuid": "a0715cbd_44771e61",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 63
+      },
+      "revId": "4ef4f8ee251acd6c2cf5f359815f21d82c28a156",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db25518d_669875ed",
         "filename": "docker/horizon/Dockerfile.j2",
         "patchSetId": 5
@@ -97,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a22b90cd_39471e38",
+        "filename": "docker/horizon/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2023-04-18T09:47:00Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "f332d20a_7bb012cd",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 58
+      },
+      "revId": "4ef4f8ee251acd6c2cf5f359815f21d82c28a156",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03ebf5fe_9f7e4e80",
         "filename": "docker/kuryr/kuryr-base/Dockerfile.j2",
         "patchSetId": 5
@@ -108,6 +156,30 @@
       "writtenOn": "2023-04-17T18:31:49Z",
       "side": 1,
       "message": "Ditto \n\n    \u0026\u0026 {{ macros.upper_constraints_remove(\"kuryr-lib\u003d\u003d\u003d\") }} \\\n    \n    to\n\n    \u0026\u0026 {{ macros.upper_constraints_remove(\"kuryr-lib\") }} \\",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 62
+      },
+      "revId": "4ef4f8ee251acd6c2cf5f359815f21d82c28a156",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b232d83_4b68eaaa",
+        "filename": "docker/kuryr/kuryr-base/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2023-04-18T09:47:00Z",
+      "side": 1,
+      "message": "\u003e Ditto \n\u003e \n\u003e     \u0026\u0026 {{ macros.upper_constraints_remove(\"kuryr-lib\u003d\u003d\u003d\") }} \\\n\u003e     \n\u003e     to\n\u003e \n\u003e     \u0026\u0026 {{ macros.upper_constraints_remove(\"kuryr-lib\") }} \\",
+      "parentUuid": "03ebf5fe_9f7e4e80",
       "range": {
         "startLine": 23,
         "startChar": 0,
