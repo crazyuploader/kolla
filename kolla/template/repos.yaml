@@ -10,6 +10,8 @@ centos:
   influxdb: "influxdb"
   mariadb: "mariadb"
   openvswitch: "centos-nfv-openvswitch"
+  opensearch: "opensearch-2.x"
+  opensearch-dashboards: "opensearch-dashboards-2.x"
   opstools: "centos-opstools"
   proxysql: "proxysql"
   rabbitmq: "rabbitmq_rabbitmq-server"
@@ -25,6 +27,8 @@ centos-aarch64:
   hacluster: "highavailability"
   influxdb: "influxdb"
   mariadb: "mariadb"
+  opensearch: "opensearch-2.x"
+  opensearch-dashboards: "opensearch-dashboards-2.x"
   openvswitch: "centos-nfv-openvswitch"
   opstools: "centos-opstools"
   proxysql: "proxysql"
@@ -62,6 +66,16 @@ debian:
     suite: "bullseye"
     component: "contrib"
     gpg_key: "treasuredata.asc"
+  opensearch:
+    url: "https://artifacts.opensearch.org/releases/bundle/opensearch/2.x/apt/"
+    suite: "stable"
+    component: "main"
+    gpg_key: "opensearch.pgp"
+  opensearch-dashboards:
+    url: "https://artifacts.opensearch.org/releases/bundle/opensearch-dashboards/2.x/apt/"
+    suite: "stable"
+    component: "main"
+    gpg_key: "opensearch.pgp"
   proxysql:
     url: "https://repo.proxysql.com/ProxySQL/proxysql-2.4.x/bullseye/"
     suite: "./"
@@ -99,6 +113,16 @@ debian-aarch64:
     suite: "bullseye"
     component: "contrib"
     gpg_key: "treasuredata.asc"
+  opensearch:
+    url: "https://artifacts.opensearch.org/releases/bundle/opensearch/2.x/apt/"
+    suite: "stable"
+    component: "main"
+    gpg_key: "opensearch.pgp"
+  opensearch-dashboards:
+    url: "https://artifacts.opensearch.org/releases/bundle/opensearch-dashboards/2.x/apt/"
+    suite: "stable"
+    component: "main"
+    gpg_key: "opensearch.pgp"
   proxysql:
     url: "https://repo.proxysql.com/ProxySQL/proxysql-2.4.x/bullseye/"
     suite: "./"
@@ -115,6 +139,8 @@ rocky:
   hacluster: "highavailability"
   influxdb: "influxdb"
   mariadb: "mariadb"
+  opensearch: "opensearch-2.x"
+  opensearch-dashboards: "opensearch-dashboards-2.x"
   openvswitch: "centos-nfv-openvswitch"
   opstools: "centos-opstools"
   proxysql: "proxysql"
@@ -131,6 +157,8 @@ rocky-aarch64:
   influxdb: "influxdb"
   hacluster: "highavailability"
   mariadb: "mariadb"
+  opensearch: "opensearch-2.x"
+  opensearch-dashboards: "opensearch-dashboards-2.x"
   openvswitch: "centos-nfv-openvswitch"
   opstools: "centos-opstools"
   proxysql: "proxysql"
@@ -168,6 +196,11 @@ ubuntu:
     suite: "jammy"
     component: "contrib"
     gpg_key: "treasuredata.asc"
+  opensearch:
+    url: "https://artifacts.opensearch.org/releases/bundle/opensearch/2.x/apt/"
+    suite: "stable"
+    component: "main"
+    gpg_key: "opensearch.pgp"
   proxysql:
     url: "https://repo.proxysql.com/ProxySQL/proxysql-2.4.x/jammy/"
     suite: "./"
@@ -205,6 +238,11 @@ ubuntu-aarch64:
     suite: "jammy"
     component: "contrib"
     gpg_key: "treasuredata.asc"
+  opensearch:
+    url: "https://artifacts.opensearch.org/releases/bundle/opensearch/2.x/apt/"
+    suite: "stable"
+    component: "main"
+    gpg_key: "opensearch.pgp"
   proxysql:
     url: "https://repo.proxysql.com/ProxySQL/proxysql-2.4.x/jammy/"
     suite: "./"
