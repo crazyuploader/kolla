@@ -57,6 +57,7 @@ COPY dnf.conf /etc/dnf/dnf.conf
     'grafana.repo',
     'influxdb.repo',
     'mariadb.repo',
+    'opensearch.repo',
     'proxysql.repo',
     'rabbitmq_rabbitmq-server.repo',
     'td.repo',
@@ -157,6 +158,8 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
     'centos9-storage',
     'epel',
     'influxdb',
+    'opensearch-2.x',
+    'opensearch-dashboards-2.x',
 ] %}
 
 {% if base_arch == 'aarch64' %}
