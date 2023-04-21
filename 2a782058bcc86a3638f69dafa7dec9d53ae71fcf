@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c377995_e4ac7b99",
+        "filename": "docker/macros.j2",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2023-04-21T08:25:35Z",
+      "side": 1,
+      "message": "What about expand macro by one parameter ? package, from, to ?\nIt will also address typos as you proposed below in a code \u003e\u003e\n\nRUN {{ macros.upper_constraints_version_change(\"pyzmq\u003d\u003d\u003d20.0.0\", \"pyzmq\u003d\u003d21.*\") \n}} \\\n\n\u003d\u003d\u003d vs \u003d\u003d\n\nSomething like\n\nsed -e \"s/^{{ package }}\u003d\u003d\u003d{{ from }}/{{ package }}\u003d\u003d\u003d{{ to }}/g\" -i requirements/upper-constraints.txt\n\nWhat do u think ?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 55
+      },
+      "revId": "2a782058bcc86a3638f69dafa7dec9d53ae71fcf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
