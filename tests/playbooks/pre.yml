@@ -107,7 +107,10 @@
         ansible_os_family == "Debian"
 
     - name: Create virtualenv
-      command: python3 -m venv {{ virtualenv_path }}
+      command: "python3 -m venv {{ virtualenv_path }}"
+
+    - name: Upgrade pip/setuptools/wheel to use the latest version
+      command: "{{ virtualenv_path }}/bin/python -m pip install --upgrade pip setuptools wheel"
 
     - name: Install kolla
       command: "{{ virtualenv_path }}/bin/python -m pip install {{ zuul.project.src_dir }}"
