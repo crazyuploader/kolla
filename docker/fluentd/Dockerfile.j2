@@ -36,7 +36,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     && td-agent-gem install elasticsearch:7.13.0 \
     && td-agent-gem uninstall "elasticsearch:>7.13.0" \
     && td-agent-gem uninstall "elasticsearch-api:>7.13.0" \
-    && td-agent-gem uninstall "elasticsearch-transport:>7.13.0"
+    && td-agent-gem uninstall "elasticsearch-transport:>7.13.0" \
+    && td-agent-gem uninstall "elastic-transport:>7.13.0" \
+    && td-agent-gem list
 
 COPY fluentd_sudoers /etc/sudoers.d/kolla_fluentd_sudoers
 
