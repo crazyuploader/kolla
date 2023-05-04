@@ -107,8 +107,18 @@
     - name: Create virtualenv
       command: python3 -m venv {{ virtualenv_path }}
 
+    - name: Gather versions
+      shell:
+        cmd: |
+          cat /etc/os-release
+          {{ virtualenv_path }}/bin/python -V
+          {{ virtualenv_path }}/bin/python -m pip list
+        executable: /bin/bash
+
     - name: Install kolla
       command: "{{ virtualenv_path }}/bin/python -m pip install {{ zuul.project.src_dir }}"
+
+    - fail:
 
     - name: Configure Docker repo for Debian/Ubuntu
       block:
