@@ -62,6 +62,7 @@ LABEL fluentd_version="0.14" fluentd_binary="td-agent"
 
 {{ macros.configure_user(name=fluentd_user, groups='mysql') }}
 
+<<<<<<< HEAD   (b6aeeb Support qemu block rbd in nova-compute (source))
 # NOTE(frickler): Downgrading elasticsearch gems for compatibility with OSS versions of ES
 {{ macros.install_packages(fluentd_packages | customizable("packages")) }}{% if base_arch in ['aarch64', 'x86_64'] %} \
     && td-agent-gem install elasticsearch:7.13.0 \
@@ -75,6 +76,9 @@ LABEL fluentd_version="0.14" fluentd_binary="td-agent"
 {% if base_package_type == 'deb' and fluentd_binary == 'fluentd' %}
 RUN /usr/bin/gem install fluentd --no-rdoc --no-ri
 {% endif %}
+=======
+{{ macros.install_packages(fluentd_packages | customizable("packages")) }}
+>>>>>>> CHANGE (8e8ef4 fluentd: cap elasticsearch again)
 
 COPY fluentd_sudoers /etc/sudoers.d/kolla_fluentd_sudoers
 
@@ -99,6 +103,7 @@ RUN chmod 755 /usr/local/bin/kolla_extend_start
     ] %}
 {% endif %}
 
+<<<<<<< HEAD   (b6aeeb Support qemu block rbd in nova-compute (source))
 # NOTE(hrw): one of plugins fetches 'string-scrub' which tries to use
 # /usr/bin/mkdir directly while in Debian it is in /bin
 {% if base_distro == 'debian' and base_arch == 'x86_64' %}
@@ -106,6 +111,15 @@ RUN ln -s /bin/mkdir /usr/bin/mkdir
 {% endif %}
 
 {{ macros.install_fluent_plugins(fluentd_user, fluentd_plugins | customizable("plugins")) }}
+=======
+{# NOTE(frickler): Downgrading elasticsearch gems for compatibility with OSS versions of ES #}
+{{ macros.install_fluent_plugins(fluentd_plugins | customizable("plugins")) }} \
+    && td-agent-gem install elasticsearch:7.13.0 \
+    && td-agent-gem uninstall "elasticsearch:>7.13.0" \
+    && td-agent-gem uninstall "elasticsearch-api:>7.13.0" \
+    && td-agent-gem uninstall "elasticsearch-transport:>7.13.0" \
+    && td-agent-gem uninstall "elastic-transport:>7.13.0"
+>>>>>>> CHANGE (8e8ef4 fluentd: cap elasticsearch again)
 
 {% endblock %}
 
