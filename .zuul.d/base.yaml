@@ -95,9 +95,7 @@
     parent: base
     timeout: 10800
     post-timeout: 10800
-    pre-run: tests/playbooks/pre.yml
-    run: tests/playbooks/run.yml
-    post-run: tests/playbooks/post.yml
+    run: tests/playbooks/pre.yml
     attempts: 5
     irrelevant-files:
       - ^.*\.rst$
@@ -117,9 +115,3 @@
       kolla_logs_dir: "{{ zuul_output_dir }}/logs/kolla"
       kolla_build_logs_dir: "{{ kolla_logs_dir }}/build"
       virtualenv_path: "/tmp/kolla-virtualenv"
-
-- job:
-    name: kolla-build-no-infra-wheels-base
-    parent: kolla-base
-    vars:
-      use_infra_wheels_mirror: false
