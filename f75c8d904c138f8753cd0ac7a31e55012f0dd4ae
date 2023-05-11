@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf47a879_a0f195eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2023-05-11T14:58:32Z",
+      "side": 1,
+      "message": "this fails afaik at:\n\n\u003e TASK [nova : Run Nova upgrade checks]\n\u003e [...]\n\u003e    \"| Check: Service User Token Configuration                             |\",\n        \"| Result: Failure                                                     |\",\n        \"| Details:  Service user token configuration is required for all Nova |\",\n        \"|   services. For more details see the following: https://docs        |\",\n        \"|   .openstack.org/latest/nova/admin/configuration/service-           |\",\n        \"|   user-token.html                                                   |\",\n        \n        \nsee: https://zuul.opendev.org/t/openstack/build/c0bc3f7f6e1d4aa7b3692d09652b47d6/log/primary/logs/ansible/upgrade\n\nI guess this might be broken now, because we don\u0027t have the Fix for CVE-2023-2088 complete? not 100% sure as I\u0027m not that familiar with the tests, but it looks like it.\n\nsee also: https://review.opendev.org/c/openstack/kolla-ansible/+/882893",
+      "revId": "f75c8d904c138f8753cd0ac7a31e55012f0dd4ae",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
