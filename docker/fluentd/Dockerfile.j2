@@ -82,6 +82,7 @@ RUN chmod 755 /usr/local/bin/kolla_extend_start
 
 {% block fluentd_plugins_install %}
 
+<<<<<<< HEAD   (2e1950 toolbox: pin ansible.posix to <1.5.4)
 {% if not (base_package_type == 'rpm' and base_arch != 'x86_64') %}
     {% set fluentd_plugins = [
         'fluent-plugin-elasticsearch',
@@ -98,6 +99,14 @@ RUN chmod 755 /usr/local/bin/kolla_extend_start
 {% if base_distro == 'debian' and base_arch == 'x86_64' %}
 RUN ln -s /bin/mkdir /usr/bin/mkdir
 {% endif %}
+=======
+{% set fluentd_plugins = [
+    'fluent-plugin-elasticsearch:"<5.3.0"',
+    'fluent-plugin-grok-parser',
+    'fluent-plugin-prometheus',
+    'fluent-plugin-rewrite-tag-filter',
+] %}
+>>>>>>> CHANGE (64ab2e fluentd: pin fluent-plugin-elasticsearch to <5.3.0)
 
 {# NOTE(frickler): Downgrading elasticsearch gems for compatibility with OSS versions of ES #}
 {{ macros.install_fluent_plugins(fluentd_user, fluentd_plugins | customizable("plugins")) }} \
