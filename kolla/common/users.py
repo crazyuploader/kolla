@@ -333,5 +333,16 @@ USERS = {
     'opensearch-user': {
         'uid': 42490,
         'gid': 42490,
+<<<<<<< HEAD   (37bc1f Merge "opensearch: move to yum/apt repos" into stable/zed)
+=======
+    },
+    'skyline-user': {
+        'uid': 42491,
+        'gid': 42491,
+    },
+    'opensearch-dashboards-user': {
+        'uid': 42492,
+        'gid': 42492,
+>>>>>>> CHANGE (6786e4 opensearch-dashboards: Fix permissions)
     }
 }
