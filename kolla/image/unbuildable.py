@@ -43,8 +43,12 @@ UNBUILDABLE_IMAGES = {
     },
 
     'ubuntu': {
+<<<<<<< PATCH SET (0ae868 ubuntu: mark collectd and telegraf as buildable)
+        "gnocchi-base",  # https://github.com/gnocchixyz/gnocchi/issues/1304
+=======
         "collectd",      # Missing collectd-core package
         "telegraf",      # Missing collectd-core package
+>>>>>>> BASE      (a004ab Merge "rabbitmq: bump version to 3.12")
     },
 
     'ubuntu+aarch64': {
