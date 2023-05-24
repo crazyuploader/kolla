@@ -46,12 +46,15 @@ UNBUILDABLE_IMAGES = {
         "tgtd",                  # Not supported on CentOS
     },
 
+<<<<<<< PATCH SET (9f2333 ubuntu: mark collectd and telegraf as buildable)
+=======
     'ubuntu': {
         "gnocchi-base",  # https://github.com/gnocchixyz/gnocchi/issues/1304
         "collectd",      # Missing collectd-core package
         "telegraf",      # Missing collectd-core package
     },
 
+>>>>>>> BASE      (b33167 opensearch: drop unnecessary workarounds)
     'ubuntu+aarch64': {
         "gnocchi-base",   # https://github.com/gnocchixyz/gnocchi/issues/1304
         "barbican-base",  # https://github.com/unbit/uwsgi/issues/2434
