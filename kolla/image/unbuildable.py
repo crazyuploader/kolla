@@ -42,8 +42,12 @@ UNBUILDABLE_IMAGES = {
     },
 
     'ubuntu': {
+<<<<<<< PATCH SET (ffe7f3 ubuntu: mark collectd and telegraf as buildable)
+        "bifrost-base",  # Failing on new efi shim file location
+=======
         "collectd",              # Missing collectd-core package
         "telegraf",              # Missing collectd-core package
+>>>>>>> BASE      (81b9a7 Revert "bifrost: mark unbuidable for Ubuntu")
     },
 
     'ubuntu+aarch64': {
