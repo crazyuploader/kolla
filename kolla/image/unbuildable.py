@@ -42,9 +42,12 @@ UNBUILDABLE_IMAGES = {
     },
 
     'ubuntu': {
+<<<<<<< HEAD   (cc9b83 Merge "Add support for running Nova upgrade checks" into sta)
         "bifrost-base",  # Failing on new efi shim file location
         "collectd",      # Missing collectd-core package
         "telegraf",      # Missing collectd-core package
+=======
+>>>>>>> CHANGE (78c62d ubuntu: mark collectd and telegraf as buildable)
     },
 
     'ubuntu+aarch64': {
