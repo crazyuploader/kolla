@@ -43,8 +43,7 @@ UNBUILDABLE_IMAGES = {
     },
 
     'ubuntu': {
-        "collectd",      # Missing collectd-core package
-        "telegraf",      # Missing collectd-core package
+        "gnocchi-base",  # https://github.com/gnocchixyz/gnocchi/issues/1304
     },
 
     'ubuntu+aarch64': {
