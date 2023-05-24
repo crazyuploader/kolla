@@ -3,6 +3,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block mariadb_clustercheck_header %}{% endblock %}
 
+<<<<<<< HEAD   (9c0a62 CI: Fix centos9 builds and drop unnecessary zuul vars)
 {% import "macros.j2" as macros with context %}
 
 {% if not base_distro_tag.startswith('stream9') and not base_distro == 'rocky' %}
@@ -14,6 +15,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.install_packages(mariadb_clustercheck_packages | customizable("packages")) }}
 
 {% endif %}
+=======
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+RUN chmod 644 /usr/local/bin/kolla_extend_start
+>>>>>>> CHANGE (903525 mariadb-clustercheck: ensure /var/log/kolla/mariadb exists)
 
 {% block mariadb_clustercheck_footer %}{% endblock %}
 {% block footer %}{% endblock %}
