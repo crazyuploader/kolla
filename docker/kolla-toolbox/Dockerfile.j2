@@ -77,14 +77,30 @@ ENV PATH {{ venv_path }}/bin:$PATH
         'pyudev',
     ] %}
 
-COPY requirements.yml /var/lib/ansible/
 RUN {{ macros.install_pip(['pip', 'wheel', 'setuptools']) }} \
     && {{ macros.install_pip(kolla_toolbox_pip_packages | customizable("pip_packages")) }} \
     && mkdir -p /etc/ansible /usr/share/ansible \
     && echo 'localhost ansible_connection=local ansible_python_interpreter={{ venv_path }}/bin/python' > /etc/ansible/hosts \
     && sed -i 's|  "identity_api_version": "2.0",|  "identity_api_version": "3",|' {{ os_client_config }} \
-    && for i in {1..5}; do ansible-galaxy collection install --timeout 120 -p /usr/share/ansible/collections -r /var/lib/ansible/requirements.yml \
-    && break || sleep 15; done
+
+{% set kolla_toolbox_ansible_collections = [
+        'ansible-posix': '1.5.4',
+        'community-general': '3.8.9',
+        'community-mysql': '2.4.1',
+        'community-rabbitmq': '1.2.3',
+        'openstack-cloud': '2.1.0',
+        'openvswitch-openvswitch': '2.1.1',
+    ] %}
+
+{% set kolla_toolbox_galaxy_url = 'https://galaxy.ansible.com/download' %}
+
+{% for dict_item in kolla_toolbox_ansible_collections %}
+{% for key, value in dict_item.items() %}
+RUN curl -o /tmp/{{ key }}-{{ value }}.tar.gz ${kolla_toolbox_galaxy_url}/{{ key }}-{{ value }}.tar.gz \
+    && ansible-galaxy collection install /tmp/{{ key }}-{{ value }}.tar.gz --timeout 120  -p /usr/share/ansible/collections \
+    && rm -rf /tmp/{{ key }}-{{ value }}.tar.gz \
+{% endfor %}
+{% endfor %}
 
 ENV ANSIBLE_LIBRARY /usr/share/ansible:$ANSIBLE_LIBRARY
 
