@@ -195,9 +195,13 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
     'centos-opstools',
     'centos-rabbitmq-38',
     'epel',
-    'influxdb',
 ] %}
 
+{% if base_arch == 'x86_64' %}
+    {% set base_centos_yum_repos_to_disable = base_centos_yum_repos_to_disable + [
+        'influxdb.repo',
+    ] %}
+{% endif %}
 {% else %}
 
 {% set base_centos_yum_repos_to_disable = [
