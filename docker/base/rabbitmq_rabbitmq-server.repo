@@ -1,6 +1,11 @@
 [rabbitmq_rabbitmq-server]
 name=rabbitmq_rabbitmq-server
-baseurl=https://packagecloud.io/rabbitmq/rabbitmq-server/el/8/$basearch
+# NOTE(nhanlon) 2023-05-28: packagecloud repositories permanently gone as of 2023-05-28. see bug#2021410
+# It is recommended to use the community mirror of CloudSmith (yum1.novemberain.com) which also has a 
+# longer artifact retention
+#  - https://www.rabbitmq.com/install-rpm.html lists "el/8" for CentOS Stream 9
+baseurl=https://yum1.novemberain.com/rabbitmq/el/8/$basearch
 gpgcheck=1
 enabled=0
-gpgkey = https://github.com/rabbitmq/signing-keys/releases/download/2.0/rabbitmq-release-signing-key.asc
+gpgkey=https://github.com/rabbitmq/signing-keys/releases/download/2.0/rabbitmq-release-signing-key.asc
+       https://dl.cloudsmith.io/public/rabbitmq/rabbitmq-server/gpg.9F4587F226208342.key
