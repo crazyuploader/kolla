@@ -1,7 +1,10 @@
 [rabbitmq_rabbitmq-erlang]
 name=rabbitmq_rabbitmq-erlang
-# https://www.rabbitmq.com/install-rpm.html lists "el/8" for CentOS Stream 9
-baseurl=https://packagecloud.io/rabbitmq/erlang/el/8/$basearch
+# NOTE(nhanlon) 2023-05-28: packagecloud repositories permanently gone as of 2023-05-28. see bug#2021410
+# Additionally, the packages are noarch, not $basearch in this repo.
+#  - https://www.rabbitmq.com/install-rpm.html lists "el/8" for CentOS Stream 9
+baseurl=https://dl.cloudsmith.io/public/rabbitmq/rabbitmq-server/rpm/el/8/noarch
 gpgcheck=1
 enabled=0
-gpgkey = https://github.com/rabbitmq/signing-keys/releases/download/2.0/rabbitmq-release-signing-key.asc
+gpgkey=https://github.com/rabbitmq/signing-keys/releases/download/2.0/rabbitmq-release-signing-key.asc
+       https://dl.cloudsmith.io/public/rabbitmq/rabbitmq-erlang/gpg.E495BB49CC4BBE5B.key
