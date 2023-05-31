@@ -55,10 +55,12 @@ RUN chmod 755 /usr/local/bin/kolla_extend_start
 {# NOTE(frickler): Downgrading elasticsearch gems for compatibility with OSS versions of ES #}
 {{ macros.install_fluent_plugins(fluentd_plugins | customizable("plugins")) }} \
     && td-agent-gem install elasticsearch:7.13.0 \
+    && td-agent-gem install "fluent-plugin-elasticsearch:5.2.5" \
     && td-agent-gem uninstall "elasticsearch:>7.13.0" \
     && td-agent-gem uninstall "elasticsearch-api:>7.13.0" \
     && td-agent-gem uninstall "elasticsearch-transport:>7.13.0" \
-    && td-agent-gem uninstall "elastic-transport:>7.13.0"
+    && td-agent-gem uninstall "elastic-transport:>7.13.0" \
+    && td-agent-gem uninstall "fluent-plugin-elasticsearch:>=5.3.0"
 
 {% endblock %}
 
