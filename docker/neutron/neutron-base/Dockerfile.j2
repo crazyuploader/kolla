@@ -54,11 +54,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.install_packages(neutron_base_packages | customizable("packages")) }}
 
 ADD neutron-base-archive /neutron-base-source
+ADD additions-archive /
 ADD plugins-archive /
 
 {% set neutron_base_pip_packages = [
     '/neutron',
-    'oslo-vmware'
+    'oslo-vmware',
+    '/tap-as-a-service'
 ] %}
 
 {% set neutron_base_plugins_pip_packages = [
@@ -69,6 +71,7 @@ COPY neutron_sudoers /etc/sudoers.d/kolla_neutron_sudoers
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
 RUN ln -s neutron-base-source/* neutron \
+    && ln -s /additions/*tap-as-a-service* /tap-as-a-service \
     && {{ macros.install_pip(neutron_base_pip_packages | customizable("pip_packages")) }} \
     && mkdir -p /etc/neutron \
     && cp -r /neutron/etc/* /etc/neutron/ \
