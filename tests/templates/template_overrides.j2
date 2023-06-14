@@ -64,9 +64,10 @@ RUN cd /etc/yum.repos.d/ && mkdir not-for-ci/ \
 {% endraw %}
 {% if base_distro == "debian" %}
 
-RUN sed -i -e "s|http://deb.debian.org|[trusted=yes] http://{{ nodepool_mirror_host }}|" \
-        -e "s|http://security.debian.org|[trusted=yes] http://{{ nodepool_mirror_host }}|" \
-        /etc/apt/sources.list
+# NOTE(hrw): CI does not have mirrors for Debian/bookworm yet
+# RUN sed -i -e "s|http://deb.debian.org|[trusted=yes] http://{{ nodepool_mirror_host }}|" \
+#         -e "s|http://security.debian.org|[trusted=yes] http://{{ nodepool_mirror_host }}|" \
+#         /etc/apt/sources.list
 
 {% elif base_distro == "ubuntu" %}
 
@@ -106,9 +107,10 @@ RUN if [ -d /etc/yum.repos.d/not-for-ci/ ]; then \
         rm -rf not-for-ci; \
     fi
 {% elif base_distro == "debian" %}
-RUN sed -i -e "s|\[trusted=yes\] http://{{ nodepool_mirror_host }}|http://deb.debian.org|" \
-        -e "s|\[trusted=yes\] http://{{ nodepool_mirror_host }}|http://security.debian.org|" \
-        /etc/apt/sources.list
+# NOTE(hrw): CI does not have mirrors for Debian/bookworm yet
+# RUN sed -i -e "s|\[trusted=yes\] http://{{ nodepool_mirror_host }}|http://deb.debian.org|" \
+#         -e "s|\[trusted=yes\] http://{{ nodepool_mirror_host }}|http://security.debian.org|" \
+#         /etc/apt/sources.list
 {% elif base_distro == "ubuntu" %}
 RUN sed -i -e "s|\[trusted=yes\] http://{{ nodepool_mirror_host }}/ubuntu/|mirror://mirrors.ubuntu.com/mirrors.txt|" \
         -e "s|\[trusted=yes\] http://{{ nodepool_mirror_host }}/ubuntu-cloud-archive|http://ubuntu-cloud.archive.canonical.com/ubuntu|" \
