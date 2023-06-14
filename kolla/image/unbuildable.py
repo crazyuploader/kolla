@@ -35,6 +35,7 @@ UNBUILDABLE_IMAGES = {
 
     'debian': {
         "gnocchi-base",  # https://github.com/gnocchixyz/gnocchi/issues/1304
+        "openvswitch-netcontrold",  # needs rewrite to use virtualenv
     },
 
     'rocky': {
