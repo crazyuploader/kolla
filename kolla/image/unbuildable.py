@@ -35,6 +35,7 @@ UNBUILDABLE_IMAGES = {
 
     'debian': {
         "gnocchi-base",  # https://github.com/gnocchixyz/gnocchi/issues/1304
+        "openvswitch-netcontrold",  # https://bugs.launchpad.net/kolla/+bug/2027668
     },
 
     'rocky': {
