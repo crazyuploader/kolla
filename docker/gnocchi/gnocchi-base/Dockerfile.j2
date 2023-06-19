@@ -34,6 +34,7 @@ RUN mkdir -p /var/www/cgi-bin/gnocchi
 ADD gnocchi-base-archive /gnocchi-base-source
 
 {% set gnocchi_base_pip_packages = [
+    '"setuptools<68.0.0"',
     'gnocchiclient',
     '/gnocchi[keystone,mysql,file,ceph,s3]'
 ] %}
