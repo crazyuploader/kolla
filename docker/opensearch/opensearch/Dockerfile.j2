@@ -14,8 +14,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'opensearch'
     ] %}
 
+<<<<<<< PATCH SET (e9bd5b opensearch: drop unnecessary workarounds)
+=======
 ENV OPENSEARCH_INITIAL_ADMIN_PASSWORD="Kolla24OpenSearch"
 
+>>>>>>> BASE      (a876b1 toolbox: Improve retry loop for ansible-galaxy)
 {{ macros.install_packages(opensearch_packages | customizable("packages")) }}
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
