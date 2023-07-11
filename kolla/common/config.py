@@ -104,6 +104,7 @@ _PROFILE_OPTS = [
                     'telegraf',
                     'trove',
                     'zookeeper',
+                    'zaqar',
                     'zun',
                 ],
                 help='Aux Images'),
