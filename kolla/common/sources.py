@@ -143,6 +143,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/watcher-dashboard/'
                      'watcher-dashboard-${openstack_branch}.tar.gz')},
+    'horizon-plugin-zaqar-ui': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/zaqar-ui/'
+                     'zaqar-ui-${openstack_branch}.tar.gz')},
     'horizon-plugin-zun-ui': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/zun-ui/'
@@ -433,6 +437,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/watcher/'
                      'watcher-${openstack_branch}.tar.gz')},
+    'zaqar-base': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/zaqar/'
+                     'zaqar-${openstack_branch}.tar.gz')},
     'zun-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/zun/'
