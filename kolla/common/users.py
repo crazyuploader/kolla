@@ -341,5 +341,9 @@ USERS = {
     'opensearch-dashboards-user': {
         'uid': 42492,
         'gid': 42492,
+    },
+    'zaqar-user': {
+        'uid': 42493,
+        'gid': 42493,
     }
 }
