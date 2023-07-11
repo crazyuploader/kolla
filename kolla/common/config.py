@@ -109,6 +109,7 @@ _PROFILE_OPTS = [
                     'trove',
                     'vitrage',
                     'zookeeper',
+                    'zaqar',
                     'zun',
                 ],
                 help='Aux Images'),

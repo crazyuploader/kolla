@@ -103,6 +103,7 @@ Kolla provides images to deploy the following OpenStack projects:
 - `Venus <https://docs.openstack.org/venus/latest/>`__
 - `Vitrage <https://docs.openstack.org/vitrage/latest/>`__
 - `Watcher <https://docs.openstack.org/watcher/latest/>`__
+- `Zaqar <https://docs.openstack.org/zaqar/latest/>`__
 - `Zun <https://docs.openstack.org/zun/latest/>`__
 
 Infrastructure components
