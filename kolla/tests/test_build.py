@@ -154,7 +154,7 @@ class TasksTest(base.TestCase):
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name, decode=True,
             network_mode='host', nocache=False, rm=True, pull=True,
-            forcerm=True, buildargs=None)
+            forcerm=True, platform=None, buildargs=None)
 
         self.assertTrue(builder.success)
 
@@ -171,7 +171,7 @@ class TasksTest(base.TestCase):
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name, decode=True,
             network_mode='bridge', nocache=False, rm=True, pull=True,
-            forcerm=True, buildargs=None)
+            forcerm=True, platform=None, buildargs=None)
 
         self.assertTrue(builder.success)
 
@@ -191,7 +191,7 @@ class TasksTest(base.TestCase):
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name, decode=True,
             network_mode='host', nocache=False, rm=True, pull=True,
-            forcerm=True, buildargs=build_args)
+            forcerm=True, platform=None, buildargs=build_args)
 
         self.assertTrue(builder.success)
 
@@ -210,7 +210,7 @@ class TasksTest(base.TestCase):
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name, decode=True,
             network_mode='host', nocache=False, rm=True, pull=True,
-            forcerm=True, buildargs=build_args)
+            forcerm=True, platform=None, buildargs=build_args)
 
         self.assertTrue(builder.success)
 
@@ -231,7 +231,7 @@ class TasksTest(base.TestCase):
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name, decode=True,
             network_mode='host', nocache=False, rm=True, pull=True,
-            forcerm=True, buildargs=build_args)
+            forcerm=True, platform=None, buildargs=build_args)
 
         self.assertTrue(builder.success)
 
