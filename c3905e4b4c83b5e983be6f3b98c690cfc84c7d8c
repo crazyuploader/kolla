@@ -16,6 +16,23 @@
       "message": "Merging this as-is will break cinder-volume in kolla-ansible: https://zuul.opendev.org/t/openstack/build/8d7dc146a09d444dbf2ef8fa854547c6/log/primary/logs/kolla/cinder/cinder-volume.txt",
       "revId": "c3905e4b4c83b5e983be6f3b98c690cfc84c7d8c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86829880_e5aafb5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 25733
+      },
+      "writtenOn": "2023-08-08T15:34:09Z",
+      "side": 1,
+      "message": "Kolla-ansible + cinder should be fixed with https://review.opendev.org/c/openstack/kolla-ansible/+/890465 , but this is a very disruptive upgrade.\n\nzun is definitely incompatible (and will remain until it moves off from its dependency on kuryr-libnetwork https://review.opendev.org/c/openstack/zun/+/875203 )\n\nComplicating the testing is the fact that the cinder / ceph jobs that use etcd seem to be broken with an unrelated issue.",
+      "revId": "c3905e4b4c83b5e983be6f3b98c690cfc84c7d8c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
