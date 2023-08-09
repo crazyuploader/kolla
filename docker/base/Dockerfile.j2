@@ -352,7 +352,7 @@ COPY httpd_setup.sh /usr/local/bin/kolla_httpd_setup
 COPY sudoers /etc/sudoers
 
 {% if use_dumb_init %}
-ENTRYPOINT ["dumb-init", "--single-child", "--"]
+ENTRYPOINT ["dumb-init", "-v", "--single-child", "--"]
 {% endif %}
 
 {% if docker_healthchecks %}

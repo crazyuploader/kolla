@@ -67,7 +67,7 @@ RUN chmod 755 /usr/local/bin/healthcheck_mariadb
 # Without --single-child, the TERM signal is sent to all subprocesses,
 # including mysqld.
 
-ENTRYPOINT ["dumb-init", "--"]
+ENTRYPOINT ["dumb-init", "-v", "--"]
 CMD ["kolla_start"]
 {% endblock %}
 {% endif %}
