@@ -45,6 +45,14 @@ function config_dashboard {
     fi
 }
 
+function config_barbican_dashboard {
+    for file in ${SITE_PACKAGES}/barbican_ui/enabled/_*[^__].py; do
+        config_dashboard "${ENABLE_BARBICAN:-no}" \
+            "${SITE_PACKAGES}/barbican_ui/enabled/${file##*/}" \
+            "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
+    done
+}
+
 function config_blazar_dashboard {
     for file in ${SITE_PACKAGES}/blazar_dashboard/enabled/_*[^__].py; do
         config_dashboard "${ENABLE_BLAZAR:-no}" \
@@ -264,6 +272,7 @@ function settings_changed {
     return ${changed}
 }
 
+config_barbican_dashboard
 config_blazar_dashboard
 config_cloudkitty_dashboard
 config_designate_dashboard
