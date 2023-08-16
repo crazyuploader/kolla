@@ -65,6 +65,8 @@ _PROFILE_OPTS = [
                     'redis',
                     'storm',
                     'tgtd',
+                    'frr',
+                    'ovn-bgp-agent',
                 ],
                 help='Infra images'),
     cfg.ListOpt('main',
