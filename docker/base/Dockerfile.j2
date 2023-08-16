@@ -61,6 +61,7 @@ COPY dnf.conf /etc/dnf/dnf.conf
     'proxysql.repo',
     'rabbitmq_rabbitmq-server.repo',
     'td.repo',
+    'frr.repo',
 ] %}
 
 {% set base_yum_url_packages = [
@@ -298,6 +299,7 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
    {'name': 'opensearch', 'url': 'https://artifacts.opensearch.org/publickeys/opensearch.pgp'},
    {'name': 'proxysql', 'url': 'https://repo.proxysql.com/ProxySQL/proxysql-2.5.x/repo_pub_key'},
    {'name': 'treasuredata', 'url': 'https://packages.treasuredata.com/GPG-KEY-td-agent'},
+   {'name': 'frr', 'url': 'https://deb.frrouting.org/frr/keys.asc'},
 ] %}
 
 {% block base_ubuntu_package_installation %}
