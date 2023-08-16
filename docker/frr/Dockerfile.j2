@@ -1,0 +1,44 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% set frr_user = 'frr' %}
+
+{% block frr_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.configure_user(name=frr_user) }}
+
+{{ macros.enable_extra_repos(['frr']) }}
+
+{% if base_package_type == 'rpm' %}
+
+    {% set frr_packages = [
+        'frr',
+        'frr-pythontools',
+    ] %}
+
+{% elif base_package_type == 'deb' %}
+
+    {% set frr_packages = [
+        'frr',
+        'frr-pythontools',
+    ] %}
+
+{% endif %}
+
+COPY frr_sudoers /etc/sudoers.d/kolla_frr_sudoers
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+{{ macros.install_packages(frr_packages | customizable("packages")) }} \
+    && chmod 440 /etc/sudoers.d/kolla_frr_sudoers \
+    && mkdir -p /etc/frr/ \
+    && rm -Rf /etc/frr/* \
+    && mkdir -p /var/run/frr/ \
+    && chown -R {{ frr_user }}: /var/run/frr/ \
+    && chmod 644 /usr/local/bin/kolla_extend_start
+
+{% block frr_footer %}{% endblock %}
+{% block footer %}{% endblock %}
