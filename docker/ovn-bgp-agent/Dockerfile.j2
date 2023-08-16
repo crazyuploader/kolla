@@ -1,0 +1,65 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% set ovn_bgp_agent_user = 'ovn-bgp-agent' %}
+{% set frr_user = 'frr' %}
+
+{% block ovn_bgp_agent_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.configure_user(name=ovn_bgp_agent_user) }}
+{{ macros.configure_user(name=frr_user) }}
+
+{{ macros.enable_extra_repos(['frr']) }}
+{{ macros.enable_extra_repos(['openvswitch']) }}
+
+{% if base_package_type == 'rpm' %}
+
+    {% set ovn_bgp_agent_packages = [
+        'git',
+        'python3-devel',
+        'python3-setuptools',
+        'frr',
+        'frr-pythontools',
+        'libibverbs',
+        'openvswitch',
+        'python3-netifaces',
+        'python3-openvswitch',
+        'tcpdump'
+    ] %}
+
+{% elif base_package_type == 'deb' %}
+
+    {% set ovn_bgp_agent_packages = [
+        'git',
+        'python3-devel',
+        'python3-setuptools',
+        'frr',
+        'frr-pythontools',
+        'openvswitch-switch',
+        'python3-openvswitch',
+        'python3-netifaces',
+        'tcpdump'
+    ] %}
+
+{% endif %}
+
+COPY ovn_bgp_agent_sudoers /etc/sudoers.d/kolla_ovn_bgp_agent_sudoers
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+{{ macros.install_packages(ovn_bgp_agent_packages | customizable("packages")) }} \
+# NOTE(hrw): Upstream moved tcpdump to /usr/bin/ in 4.99 version (used in Debian)
+    && if [ -e /usr/sbin/tcpdump ]; then mv /usr/sbin/tcpdump /usr/bin/tcpdump; fi \
+    && chmod 440 /etc/sudoers.d/kolla_ovn_bgp_agent_sudoers \
+    && mkdir -p /etc/{{ ovn_bgp_agent_user }} \
+    && mkdir -p /var/run/{{ ovn_bgp_agent_user }} \
+    && chown -R {{ ovn_bgp_agent_user }}: /var/run/{{ ovn_bgp_agent_user }} \
+    && chmod 644 /usr/local/bin/kolla_extend_start
+
+RUN pip3 install git+https://opendev.org/openstack/ovn-bgp-agent.git
+
+{% block ovn_bgp_agent_footer %}{% endblock %}
+{% block footer %}{% endblock %}
