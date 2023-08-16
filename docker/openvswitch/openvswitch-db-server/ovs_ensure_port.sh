@@ -9,9 +9,9 @@ if ! ip link show $port; then
     exit 1
 fi
 
-ovs-vsctl br-exists $bridge || if [[ $? -eq 2 ]]; then
-    changed=changed
-    ovs-vsctl --no-wait add-br $bridge
+if ! ovs-vsctl br-exists $bridge; then
+    # fail when bridge doesn't exist
+    exit 1
 fi
 
 if [[ ! $(ovs-vsctl list-ports $bridge) =~ $(echo "\<$port\>") ]]; then
