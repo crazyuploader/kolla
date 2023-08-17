@@ -16,6 +16,24 @@
       "message": "Needs special handling for CentOS 8 (python 3.6):\n\nINFO:kolla.common.utils.elasticsearch-curator:\u001b[91mERROR: Could not find a version that satisfies the requirement elasticsearch-curator\u003d\u003d7.* (from versions: 0.6.0, 0.6.1, 0.6.2, 1.0.0, 1.1.0, 1.1.2, 1.1.3, 1.2.0, 1.2.1, 1.2.2, 2.0.0, 2.0.1, 2.0.2, 2.1.0, 2.1.1, 2.1.2, 3.0.0, 3.0.1, 3.0.2, 3.0.3, 3.1.0, 3.2.0, 3.2.1, 3.2.2, 3.2.3, 3.3.0, 3.4.0, 3.4.1, 3.5.0, 3.5.1, 4.0.0, 4.0.1, 4.0.3, 4.0.4, 4.0.5, 4.0.6, 4.1.0, 4.1.1, 4.1.2, 4.2.0, 4.2.1, 4.2.3, 4.2.3.post1, 4.2.4, 4.2.5, 4.2.6, 4.3.0, 4.3.1, 5.0.1, 5.0.2, 5.0.3, 5.0.4, 5.1.1, 5.1.2, 5.2.0, 5.3.0, 5.4.0, 5.4.1, 5.5.0, 5.5.1, 5.5.2, 5.5.3, 5.5.4, 5.6.0, 5.7.0, 5.7.2, 5.7.3, 5.7.4, 5.7.5, 5.7.6, 5.8.0, 5.8.1, 5.8.2, 5.8.3, 5.8.4)",
       "revId": "a15a362d3c1db7470a00389779c6d98e3d0f4b77",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ec6574_db5cf676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 33466
+      },
+      "writtenOn": "2023-08-17T19:11:31Z",
+      "side": 1,
+      "message": "Hmmm - we could pin curator to version 5.8.4, which supports elasticsearch 7.x (https://www.elastic.co/guide/en/elasticsearch/client/curator/5.8/version-compatibility.html) and should be functionally identical to 7.0.0 (https://github.com/elastic/curator/releases/tag/v7.0.0). The 5.8.4 is not the newest release, but on the other hand we are already pinning elasticsearch package to relatively old version.\n\nOr is special casing CentOS 8 better/preferred option?",
+      "parentUuid": "4119c155_3bd92500",
+      "revId": "a15a362d3c1db7470a00389779c6d98e3d0f4b77",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
