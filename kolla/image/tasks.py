@@ -366,6 +366,11 @@ class BuildTask(EngineTask):
         pull = self.conf.pull if image.parent is None else False
 
         buildargs = self.update_buildargs()
+        if self.conf.base_arch == 'aarch64':
+            platform = 'linux/arm64'
+        else:
+            platform = 'linux/amd64'
+
         try:
             for stream in \
                 self.engine_client.build(path=image.path,
@@ -374,6 +379,7 @@ class BuildTask(EngineTask):
                                          rm=True,
                                          decode=True,
                                          network_mode=self.conf.network_mode,
+                                         platform=platform,
                                          pull=pull,
                                          forcerm=self.forcerm,
                                          buildargs=buildargs):
