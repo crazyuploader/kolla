@@ -148,13 +148,14 @@ class TasksTest(base.TestCase):
     def test_build_image(self, mock_client):
         self.dc = mock_client
         push_queue = mock.Mock()
+        self.conf.set_override('base_arch', 'x86_64')
         builder = tasks.BuildTask(self.conf, self.image, push_queue)
         builder.run()
 
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name, decode=True,
-            network_mode='host', nocache=False, rm=True, pull=True,
-            forcerm=True, buildargs=None)
+            network_mode='host', nocache=False, rm=True,
+            platform='linux/amd64', pull=True, forcerm=True, buildargs=None)
 
         self.assertTrue(builder.success)
 
@@ -163,6 +164,7 @@ class TasksTest(base.TestCase):
     def test_build_image_with_network_mode(self, mock_client):
         self.dc = mock_client
         push_queue = mock.Mock()
+        self.conf.set_override('base_arch', 'x86_64')
         self.conf.set_override('network_mode', 'bridge')
 
         builder = tasks.BuildTask(self.conf, self.image, push_queue)
@@ -170,8 +172,8 @@ class TasksTest(base.TestCase):
 
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name, decode=True,
-            network_mode='bridge', nocache=False, rm=True, pull=True,
-            forcerm=True, buildargs=None)
+            network_mode='bridge', nocache=False, rm=True,
+            platform='linux/amd64', pull=True, forcerm=True, buildargs=None)
 
         self.assertTrue(builder.success)
 
@@ -184,14 +186,15 @@ class TasksTest(base.TestCase):
             'NO_PROXY': '127.0.0.1'
         }
         self.conf.set_override('build_args', build_args)
+        self.conf.set_override('base_arch', 'x86_64')
         push_queue = mock.Mock()
         builder = tasks.BuildTask(self.conf, self.image, push_queue)
         builder.run()
 
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name, decode=True,
-            network_mode='host', nocache=False, rm=True, pull=True,
-            forcerm=True, buildargs=build_args)
+            network_mode='host', nocache=False, rm=True,
+            platform='linux/amd64', pull=True, forcerm=True, buildargs=build_args)
 
         self.assertTrue(builder.success)
 
@@ -204,13 +207,14 @@ class TasksTest(base.TestCase):
         build_args = {
             'http_proxy': 'http://FROM_ENV:8080',
         }
+        self.conf.set_override('base_arch', 'x86_64')
         builder = tasks.BuildTask(self.conf, self.image, push_queue)
         builder.run()
 
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name, decode=True,
-            network_mode='host', nocache=False, rm=True, pull=True,
-            forcerm=True, buildargs=build_args)
+            network_mode='host', nocache=False, rm=True,
+            platform='linux/amd64', pull=True, forcerm=True, buildargs=build_args)
 
         self.assertTrue(builder.success)
 
@@ -223,6 +227,7 @@ class TasksTest(base.TestCase):
             'http_proxy': 'http://localhost:8080',
         }
         self.conf.set_override('build_args', build_args)
+        self.conf.set_override('base_arch', 'x86_64')
 
         push_queue = mock.Mock()
         builder = tasks.BuildTask(self.conf, self.image, push_queue)
@@ -230,8 +235,24 @@ class TasksTest(base.TestCase):
 
         mock_client().build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name, decode=True,
-            network_mode='host', nocache=False, rm=True, pull=True,
-            forcerm=True, buildargs=build_args)
+            network_mode='host', nocache=False, rm=True,
+            platform='linux/amd64', pull=True, forcerm=True, buildargs=build_args)
+
+        self.assertTrue(builder.success)
+
+    @mock.patch.dict(os.environ, clear=True)
+    @mock.patch('docker.APIClient')
+    def test_build_image_aarch64(self, mock_client):
+        self.dc = mock_client
+        push_queue = mock.Mock()
+        self.conf.set_override('base_arch', 'aarch64')
+        builder = tasks.BuildTask(self.conf, self.image, push_queue)
+        builder.run()
+
+        mock_client().build.assert_called_once_with(
+            path=self.image.path, tag=self.image.canonical_name, decode=True,
+            network_mode='host', nocache=False, rm=True,
+            platform='linux/arm64', pull=True, forcerm=True, buildargs=None)
 
         self.assertTrue(builder.success)
 
