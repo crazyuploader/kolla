@@ -30,7 +30,11 @@ COPY extend_start.sh /usr/local/bin/kolla_extend_start
 {% block grafana_plugins_install %}
 
 RUN grafana-cli plugins install gnocchixyz-gnocchi-datasource \
+<<<<<<< HEAD   (83987b Fix an issue with zun-cni-daemon building images in aarch64)
     && grafana-cli plugins install monasca-datasource
+=======
+    && grafana-cli plugins install grafana-opensearch-datasource
+>>>>>>> CHANGE (a97a56 Fix missing grafana opensearch datasource)
 
 {% endblock %}
 
