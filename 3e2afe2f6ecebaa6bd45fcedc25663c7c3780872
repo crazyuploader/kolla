@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c3d4280_397b87a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 35263
+      },
+      "writtenOn": "2023-08-22T09:57:35Z",
+      "side": 1,
+      "message": "The behaviour in extend_start was cherry-picked. But the backport needs an additional label so we can confirm that the image used in a given KA deployment containers this behaviour.\n\nImo this would still class as a cherry-pick, but I\u0027ll accept if this is not the case.",
+      "parentUuid": "6cd1400f_9d76a89a",
+      "revId": "3e2afe2f6ecebaa6bd45fcedc25663c7c3780872",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a279b789_ada4cfa9",
         "filename": "docker/nova/nova-api/Dockerfile.j2",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2023-08-22T09:48:56Z",
       "side": 1,
       "message": "not certain how this would set KOLLA_UPGRADE_CHECK environment variable.",
+      "range": {
+        "startLine": 3,
+        "startChar": 90,
+        "endLine": 3,
+        "endChar": 108
+      },
+      "revId": "3e2afe2f6ecebaa6bd45fcedc25663c7c3780872",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da4c1844_0ad1f130",
+        "filename": "docker/nova/nova-api/Dockerfile.j2",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 35263
+      },
+      "writtenOn": "2023-08-22T09:57:35Z",
+      "side": 1,
+      "message": "This doesn\u0027t set the variable, it is set in the KA patch. It is just a label so that we can check for the presence of the new extend_start behaviour in Kolla-Ansible. Solution was suggested in this comment chain: https://review.opendev.org/c/openstack/kolla/+/881328/comments/9b9dab05_6d5eef34",
+      "parentUuid": "a279b789_ada4cfa9",
       "range": {
         "startLine": 3,
         "startChar": 90,
