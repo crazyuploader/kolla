@@ -1,5 +1,12 @@
 #!/bin/bash
 
+ls -la /var/log/
+echo ""
+cat /etc/passwd
+echo ""
+stat /var/log/kolla
+
+
 if [[ ! -f "/var/log/kolla/ansible.log" ]]; then
     touch /var/log/kolla/ansible.log
 fi
