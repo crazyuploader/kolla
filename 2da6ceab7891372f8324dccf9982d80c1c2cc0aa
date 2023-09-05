@@ -86,6 +86,24 @@
       "message": "recheck not related rabbitmq issue",
       "revId": "2da6ceab7891372f8324dccf9982d80c1c2cc0aa",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c70754_e95381da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2023-09-05T16:20:00Z",
+      "side": 1,
+      "message": "well. on the one hand, the \"new\" upstream commits only make gnocchi buildable again.\n\nwe _could_ provide release notes, that gnocchi works again. then again, the list of unbuildable images is linked from our docs, and gnocchi is removed from that list, so it is documented, that gnocchi works again.\n\nthe \"new\" version also does not contain any other features I\u0027m aware of, other than being buildable/usable again.\n\nas gnocchi was released before and just temporarily unavailable I would be okay with missing relnotes. It wouldn\u0027t hurt to have them though, that\u0027s true most of the time.\n\nre: waiting for zuul verified:\n\nI\u0027d consider zuul and the devs/reviewers to be orthogonal jobs really.\n\nzuul - like any CI - should check all the stuff that can and should be automated:\nlinting, enforcement of certain rules (e.g. pep8), running automated testsuites, integration tests et cetera.\n\nthe point of a CI system is, to lift some burden from reviewers, by automating stuff. Of course we could check pep8 compliance manually, but I would rather not do that.\n\nso my point of view is: the manual review is for stuff the CI can\u0027t spot, logical mistakes, maybe some spelling stuff, architectural review et cetera.\n\nso neither the manual review should depend on the CI being run nor the other way around, they should complement each other.\n\nthe more stuff we can move to CI, the better - if it works reliable - as it lessens the maintainers burden to check things.\n\nSo in my view I can review a change on it logical merits alone, without waiting for zuul. I can also +1 a change that has verified -1, e.g. for an unrelated build failure imho, because I don\u0027t say \"I checked that all the integration tests run with this\" that would be zuuls job, not mine, really, when doing +1.\n\nOf course it is nice when a reviewer also tests code, maybe even tests stuff the CI can\u0027t currently test. But I don\u0027t think it can be expected, because reviewers might not even have the necessary hardware to test certain stuff.\n\nHTH to explain my point of view on CI systems and the role of code review",
+      "parentUuid": "5d9f25b5_325de5df",
+      "revId": "2da6ceab7891372f8324dccf9982d80c1c2cc0aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
