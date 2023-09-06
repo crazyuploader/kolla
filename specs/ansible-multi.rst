@@ -199,8 +199,8 @@ template for Keystone is:
 
     admin_token = {{ keystone_admin_token }}
 
-    public_endpoint = http://{{ keystone_service_ip }}:{{ keystone_service_public_port }}
-    admin_endpoint = http://{{ keystone_service_ip }}:{{ keystone_service_admin_port }}
+    public_endpoint = https://{{ keystone_service_ip }}:{{ keystone_service_public_port }}
+    admin_endpoint = https://{{ keystone_service_ip }}:{{ keystone_service_admin_port }}
 
     log_file = {{ keystone_log_file }}
     log_dir = {{ keystone_log_dir }}
