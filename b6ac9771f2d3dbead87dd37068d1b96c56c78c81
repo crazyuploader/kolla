@@ -16,6 +16,24 @@
       "message": "For me to get this right - we are installing tap-as-a-service now, but you want a newer version (to be more detailed - unreleased version) - that\u0027s why we remove the upper constraints?",
       "revId": "b6ac9771f2d3dbead87dd37068d1b96c56c78c81",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d69832ae_ec0bb411",
+        "filename": "docker/neutron/neutron-base/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 34579
+      },
+      "writtenOn": "2023-09-11T13:24:57Z",
+      "side": 1,
+      "message": "Kolla doesn\u0027t install TaaS yet, we are adding it as a neutron-base addition here, still there\u0027s a constraint for it.\n\nWe tested TaaS with openstack yoga installing the plugin manually. The pinned version for it on the upper-constraints file, 9.0.0, is not currently working, in order to achieve port mirroring functionalities, the 11.0.0 version was required.\n\nBut, when adding the plugin installation to the kolla Dockerfile, the upper-constraints prevents the TaaS-11 installation, hence our need to remove it.",
+      "parentUuid": "cfac3c45_ced2a022",
+      "revId": "b6ac9771f2d3dbead87dd37068d1b96c56c78c81",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
