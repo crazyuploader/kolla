@@ -8,6 +8,8 @@ RUN . /etc/os-release;\
         echo "Only releases \"{{ supported_distro_name }}\" are supported on {{ base_distro }}"; false; \
     fi
 
+RUN echo 'test' > /tmp/test
+
 # We use curl in this dockerfile so let configure it before first use
 COPY curlrc /root/.curlrc
 
