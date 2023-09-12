@@ -11,6 +11,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.enable_extra_repos(['ceph']) }}
 
+RUN echo 'just-to-not-cache' > /tmp/do-not-cache.txt
+
 {% if base_package_type == 'rpm' %}
     {% set glance_base_packages = [
         'python3-rados',
