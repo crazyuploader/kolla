@@ -37,14 +37,23 @@ COPY etc/glance /etc/glance
 COPY glance_sudoers /etc/sudoers.d/kolla_glance_sudoers
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
-RUN ln -s glance-base-source/* glance \
-    && {{ macros.install_pip(glance_base_pip_packages | customizable("pip_packages")) }} \
-    && mkdir -p /etc/glance \
-    && cp -r /glance/etc/* /etc/glance/ \
-    && sed -i 's|^exec_dirs.*|exec_dirs=/var/lib/kolla/venv/bin,/sbin,/usr/sbin,/bin,/usr/bin,/usr/local/bin,/usr/local/sbin|g' /etc/glance/rootwrap.conf \
-    && chmod 750 /etc/sudoers.d \
-    && chmod 440 /etc/sudoers.d/kolla_glance_sudoers \
-    && touch /usr/local/bin/kolla_glance_extend_start \
-    && chmod 644 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_glance_extend_start
+RUN ln -s glance-base-source/* glance
+RUN echo "DEBUG 1"
+RUN {{ macros.install_pip(glance_base_pip_packages | customizable("pip_packages")) }}
+RUN echo "DEBUG 2"
+RUN mkdir -p /etc/glance
+RUN echo "DEBUG 3"
+RUN cp -r /glance/etc/* /etc/glance/
+RUN echo "DEBUG 4"
+RUN sed -i 's|^exec_dirs.*|exec_dirs=/var/lib/kolla/venv/bin,/sbin,/usr/sbin,/bin,/usr/bin,/usr/local/bin,/usr/local/sbin|g' /etc/glance/rootwrap.conf
+RUN echo "DEBUG 5"
+RUN chmod 750 /etc/sudoers.d
+RUN echo "DEBUG 6"
+RUN chmod 440 /etc/sudoers.d/kolla_glance_sudoers
+RUN echo "DEBUG 7"
+RUN touch /usr/local/bin/kolla_glance_extend_start
+RUN echo "DEBUG 8"
+RUN chmod 644 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_glance_extend_start
+RUN echo "DEBUG 9"
 
 {% block glance_base_footer %}{% endblock %}
