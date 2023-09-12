@@ -12,6 +12,7 @@
 
 import datetime
 import errno
+import json
 import os
 import shutil
 import tarfile
@@ -366,6 +367,13 @@ class BuildTask(EngineTask):
         pull = self.conf.pull if image.parent is None else False
 
         buildargs = self.update_buildargs()
+
+        kwargs = {}
+        if self.conf.engine == engine.Engine.PODMAN.value:
+            # dockerfile path is a workaround,
+            # should be removed as soon as it will be fixed in podman-py
+            kwargs["dockerfile"] = image.path + '/Dockerfile'
+            kwargs["squash"] = self.conf.squash
         try:
             for stream in self.engine_client.images.build(
                     path=image.path,
@@ -375,7 +383,10 @@ class BuildTask(EngineTask):
                     network_mode=self.conf.network_mode,
                     pull=pull,
                     forcerm=self.forcerm,
-                    buildargs=buildargs)[1]:
+                    buildargs=buildargs,
+                    **kwargs)[1]:
+                if self.conf.engine == engine.Engine.PODMAN.value:
+                    stream = json.loads(stream)
                 if 'stream' in stream:
                     for line in stream['stream'].split('\n'):
                         if line:
