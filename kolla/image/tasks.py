@@ -12,6 +12,7 @@
 
 import datetime
 import errno
+import json
 import os
 import shutil
 import tarfile
@@ -366,8 +367,10 @@ class BuildTask(EngineTask):
         pull = self.conf.pull if image.parent is None else False
 
         buildargs = self.update_buildargs()
+
         try:
-            for stream in self.engine_client.images.build(
+            if self.conf.engine == engine.Engine.PODMAN.value:
+                log_stream = self.engine_client.images.build(
                     path=image.path,
                     tag=image.canonical_name,
                     nocache=not self.conf.cache,
@@ -375,7 +378,21 @@ class BuildTask(EngineTask):
                     network_mode=self.conf.network_mode,
                     pull=pull,
                     forcerm=self.forcerm,
-                    buildargs=buildargs)[1]:
+                    buildargs=buildargs, **kwargs)[1]
+            else:
+                log_stream = self.engine_client.images.build(
+                    path=image.path,
+                    tag=image.canonical_name,
+                    nocache=not self.conf.cache,
+                    rm=True,
+                    network_mode=self.conf.network_mode,
+                    pull=pull,
+                    forcerm=self.forcerm,
+                    buildargs=buildargs)[1]
+
+            for stream in log_stream:
+                if self.conf.engine == engine.Engine.PODMAN.value:
+                        stream = json.loads(stream)
                 if 'stream' in stream:
                     for line in stream['stream'].split('\n'):
                         if line:
@@ -391,13 +408,15 @@ class BuildTask(EngineTask):
             if image.status != Status.ERROR and self.conf.squash and \
                self.conf.engine == engine.Engine.DOCKER.value:
                 self.squash()
-        except engine.getEngineException(self.conf):
+        except engine.getEngineException(self.conf) as e:
             image.status = Status.ERROR
             self.logger.exception('Unknown container engine '
                                   'error when building')
-        except Exception:
+            self.logger.info('%s', e)
+        except Exception as e:
             image.status = Status.ERROR
             self.logger.exception('Unknown error when building')
+            self.logger.ifno('%s', e)
         else:
             image.status = Status.BUILT
             now = datetime.datetime.now()
