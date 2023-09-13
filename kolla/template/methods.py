@@ -124,7 +124,15 @@ def handle_repos(context, reponames, mode):
 && echo 'Types: deb' >>/etc/apt/sources.list.d/{repo}.sources \
 && echo 'Suites: {repo_list[repo]['suite']}' \
 >>/etc/apt/sources.list.d/{repo}.sources \
-&& echo 'Signed-By: /etc/kolla/apt-keys/{repo_list[repo]['gpg_key']}' \
+"""
+                    if " " in repo_list[repo]['gpg_key']:
+                        commands += f"""&& echo 'Signed-By: \
+/etc/kolla/apt-keys/{repo_list[repo]['gpg_key'].split(" ")[0]}\
+ /etc/kolla/apt-keys/{repo_list[repo]['gpg_key'].split(" ")[1]}'  \
+>>/etc/apt/sources.list.d/{repo}.sources && """
+                    else:
+                        commands += f"""&& echo 'Signed-By: \
+/etc/kolla/apt-keys/{repo_list[repo]['gpg_key']}' \
 >>/etc/apt/sources.list.d/{repo}.sources \
 && """
                     if repo_list[repo]['arch']:
