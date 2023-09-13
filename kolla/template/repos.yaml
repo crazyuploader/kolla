@@ -5,6 +5,7 @@ centos:
   epel: "epel"
   erlang: "rabbitmq_rabbitmq-erlang"
   extras: "extras"
+  fluentd: "fluent-package-lts"
   grafana: "grafana"
   hacluster: "highavailability"
   influxdb: "influxdb"
@@ -15,7 +16,6 @@ centos:
   opstools: "centos-opstools"
   proxysql: "proxysql"
   rabbitmq: "rabbitmq_rabbitmq-server"
-  td-agent: "treasuredata"
 
 centos-aarch64:
   ceph: "centos-ceph-quincy"
@@ -33,7 +33,7 @@ centos-aarch64:
   opstools: "centos-opstools"
   proxysql: "proxysql"
   rabbitmq: "rabbitmq_rabbitmq-server"
-  td-agent: "treasuredata"
+  fluentd: "fluent-package-lts"
 
 # NOTE(mnasiadka): For RabbitMQ Debuntu suite names is following:
 # https://www.rabbitmq.com/install-debian.html#apt-cloudsmith
@@ -45,6 +45,11 @@ debian:
   #  suite: "jammy"
   #  component: "main"
   #  gpg_key: "erlang-ppa.gpg"
+  fluentd:
+    url: "https://packages.treasuredata.com/lts/5/debian/bookworm"
+    suite: "bookworm"
+    component: "contrib"
+    gpg_key: "treasuredata.asc"
   grafana:
     url: "https://apt.grafana.com"
     suite: "stable"
@@ -80,11 +85,6 @@ debian:
     suite: "bullseye"
     component: "main"
     gpg_key: "rabbitmq.gpg"
-  td-agent:
-    url: "http://packages.treasuredata.com/4/ubuntu/jammy"
-    suite: "jammy"
-    component: "contrib"
-    gpg_key: "treasuredata.asc"
 
 debian-aarch64:
   # NOTE(hrw): Debian/bookworm has Erlang 25 in repo
@@ -132,9 +132,9 @@ debian-aarch64:
     # syncing binary-aarch64 - we're using amd64 here.
     arch: "amd64"
     gpg_key: "rabbitmq.gpg"
-  td-agent:
-    url: "http://packages.treasuredata.com/4/ubuntu/jammy"
-    suite: "jammy"
+  fluentd:
+    url: "https://packages.treasuredata.com/lts/5/debian/bookworm"
+    suite: "bookworm"
     component: "contrib"
     gpg_key: "treasuredata.asc"
 
@@ -154,7 +154,7 @@ rocky:
   opstools: "centos-opstools"
   proxysql: "proxysql"
   rabbitmq: "rabbitmq_rabbitmq-server"
-  td-agent: "treasuredata"
+  fluentd: "fluent-package-lts"
 
 rocky-aarch64:
   ceph: "centos-ceph-quincy"
@@ -172,7 +172,7 @@ rocky-aarch64:
   opstools: "centos-opstools"
   proxysql: "proxysql"
   rabbitmq: "rabbitmq_rabbitmq-server"
-  td-agent: "treasuredata"
+  fluentd: "fluent-package-lts"
 
 ubuntu:
   erlang:
@@ -215,8 +215,8 @@ ubuntu:
     suite: "jammy"
     component: "main"
     gpg_key: "rabbitmq.gpg"
-  td-agent:
-    url: "http://packages.treasuredata.com/4/ubuntu/jammy/"
+  fluentd:
+    url: "https://packages.treasuredata.com/lts/5/ubuntu/jammy/"
     suite: "jammy"
     component: "contrib"
     gpg_key: "treasuredata.asc"
@@ -263,8 +263,8 @@ ubuntu-aarch64:
     component: "main"
     arch: "amd64"
     gpg_key: "rabbitmq.gpg"
-  td-agent:
-    url: "http://packages.treasuredata.com/4/ubuntu/jammy/"
+  fluentd:
+    url: "https://packages.treasuredata.com/lts/5/ubuntu/jammy/"
     suite: "jammy"
     component: "contrib"
     gpg_key: "treasuredata.asc"
