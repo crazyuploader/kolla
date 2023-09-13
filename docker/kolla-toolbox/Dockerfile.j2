@@ -52,6 +52,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'rabbitmq-server',
      ] %}
 {% endif %}
+RUN apt update && apt-cache policy libssl3 && apt rdepends libssl3
 {{ macros.install_packages(kolla_toolbox_packages | customizable("packages")) }}
 
 {% block kolla_toolbox_upper_constraints %}

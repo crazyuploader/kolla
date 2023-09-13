@@ -7,11 +7,11 @@
 # files and sub-directories in that directory inherit its group id ("kolla").
 
 if [[ "${KOLLA_BASE_ARCH}" == "x86_64" && "${KOLLA_BASE_DISTRO}" != "debian" ]]; then
-    USERGROUP="td-agent:kolla"
-    FLUENTD="td-agent"
-else
     USERGROUP="fluentd:kolla"
-    FLUENTD="fluentd"
+    FLUENTDIRECTORY="td-agent"
+else
+    USERGROUP="_fluentd:kolla"
+    FLUENTDIRECTORY="fluent"
 fi
 
 if [ ! -d /var/log/kolla ]; then
@@ -23,6 +23,6 @@ fi
 if [[ $(stat -c %a /var/log/kolla) != "2775" ]]; then
     sudo chmod 2775 /var/log/kolla
 fi
-if [[ (-d /var/lib/${FLUENTD}) && ($(stat -c %U:%G /var/lib/${FLUENTD}) != "${USERGROUP}") ]]; then
-    sudo chown ${USERGROUP} /var/lib/${FLUENTD}
+if [[ (-d /var/lib/${FLUENTDIRECTORY}) && ($(stat -c %U:%G /var/lib/${FLUENTDIRECTORY}) != "${USERGROUP}") ]]; then
+    sudo chown ${USERGROUP} /var/lib/${FLUENTDIRECTORY}
 fi
