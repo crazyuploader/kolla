@@ -11,7 +11,7 @@ if [[ "${KOLLA_BASE_ARCH}" == "x86_64" && "${KOLLA_BASE_DISTRO}" != "debian" ]];
     FLUENTD="td-agent"
 else
     USERGROUP="fluentd:kolla"
-    FLUENTD="fluentd"
+    FLUENTD="fluentd" #TODO: check if this is correct for fluentd-package v5
 fi
 
 if [ ! -d /var/log/kolla ]; then

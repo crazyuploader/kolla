@@ -15,7 +15,7 @@ centos:
   opstools: "centos-opstools"
   proxysql: "proxysql"
   rabbitmq: "rabbitmq_rabbitmq-server"
-  td-agent: "treasuredata"
+  fluentd-package: "fluent-package-lts"
 
 centos-aarch64:
   ceph: "centos-ceph-quincy"
@@ -33,7 +33,7 @@ centos-aarch64:
   opstools: "centos-opstools"
   proxysql: "proxysql"
   rabbitmq: "rabbitmq_rabbitmq-server"
-  td-agent: "treasuredata"
+  fluentd-package: "fluent-package-lts"
 
 debian:
   # NOTE(hrw): Debian/bookworm has Erlang 25 in repo
@@ -77,9 +77,9 @@ debian:
     suite: "bookworm"
     component: "main"
     gpg_key: "rabbitmq.gpg"
-  td-agent:
-    url: "http://packages.treasuredata.com/4/ubuntu/jammy"
-    suite: "jammy"
+  fluentd-package:
+    url: "https://td-agent-package-browser.herokuapp.com/lts/5/debian/bookworm"
+    suite: "bookworm"
     component: "contrib"
     gpg_key: "treasuredata.asc"
 
@@ -126,8 +126,8 @@ debian-aarch64:
     suite: "bookworm"
     component: "main"
     gpg_key: "rabbitmq.gpg"
-  td-agent:
-    url: "http://packages.treasuredata.com/4/ubuntu/jammy"
+  fluentd-package:
+    url: "https://td-agent-package-browser.herokuapp.com/lts/5/debian/bookworm"
     suite: "jammy"
     component: "contrib"
     gpg_key: "treasuredata.asc"
@@ -148,7 +148,7 @@ rocky:
   opstools: "centos-opstools"
   proxysql: "proxysql"
   rabbitmq: "rabbitmq_rabbitmq-server"
-  td-agent: "treasuredata"
+  fluentd-package: "fluent-package-lts"
 
 rocky-aarch64:
   ceph: "centos-ceph-quincy"
@@ -166,7 +166,7 @@ rocky-aarch64:
   opstools: "centos-opstools"
   proxysql: "proxysql"
   rabbitmq: "rabbitmq_rabbitmq-server"
-  td-agent: "treasuredata"
+  td-agent: "fluent-package-lts"
 
 ubuntu:
   erlang:
@@ -210,7 +210,7 @@ ubuntu:
     component: "main"
     gpg_key: "rabbitmq.gpg"
   td-agent:
-    url: "http://packages.treasuredata.com/4/ubuntu/jammy/"
+    url: "https://td-agent-package-browser.herokuapp.com/lts/5/ubuntu/jammy"
     suite: "jammy"
     component: "contrib"
     gpg_key: "treasuredata.asc"
@@ -257,7 +257,7 @@ ubuntu-aarch64:
     component: "main"
     gpg_key: "rabbitmq.gpg"
   td-agent:
-    url: "http://packages.treasuredata.com/4/ubuntu/jammy/"
+    url: "https://td-agent-package-browser.herokuapp.com/lts/5/ubuntu/jammy"
     suite: "jammy"
     component: "contrib"
     gpg_key: "treasuredata.asc"
