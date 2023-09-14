@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e74b1a66_f5ca7eb2",
+        "filename": "docker/fluentd/extend_start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2023-09-14T11:42:30Z",
+      "side": 1,
+      "message": "the package from upstream does the following in it\u0027s postinst script in the deb package:\n\n```\nadduser --group --system --force-badname --home /var/lib/fluent _fluentd\nuseradd -u $TD_UID -g $TD_GID -o -d /var/lib/fluent -s /usr/sbin/nologin _fluentd\n```\n\nso it seems the username is now `_fluentd` and the directory `/var/lib/fluent`\n\nnot sure if we can deviate from this or if we need to migrate data on upgrades. the migration guide doesn\u0027t mention this, so I hope we should be fine with the new directory.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 76
+      },
+      "revId": "aaee6ff55cd00993948737ffb7ab85841a4ad026",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
