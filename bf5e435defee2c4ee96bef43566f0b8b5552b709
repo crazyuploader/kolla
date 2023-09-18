@@ -46,6 +46,30 @@
       },
       "revId": "bf5e435defee2c4ee96bef43566f0b8b5552b709",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f11ccdf1_3e5c2b75",
+        "filename": "docker/haproxy/haproxy-ssh/update-haproxy-cert.sh",
+        "patchSetId": 15
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2023-09-18T08:54:29Z",
+      "side": 1,
+      "message": "it doesn\u0027t matter which tool is used to write there. this is just bad coding practice, because it can introduce vulnerabilities, just don\u0027t write to hardcoded paths in tmp, ever, period.\n\nsee e.g.: https://salvatoresecurity.com/the-many-perils-of-tmp/\n\nhttps://learn.snyk.io/lesson/insecure-temporary-file/\n\nthere are even automatic CI rules available to spot this kind of stuff, e.g.:\n\nhttps://rules.sonarsource.com/python/RSPEC-5445/\n\nhttps://ubuntu.com/blog/spotting-tmp-related-vulnerabilities-with-tmpwatcher",
+      "parentUuid": "1fd64d8e_a1d32ef2",
+      "range": {
+        "startLine": 101,
+        "startChar": 36,
+        "endLine": 101,
+        "endChar": 61
+      },
+      "revId": "bf5e435defee2c4ee96bef43566f0b8b5552b709",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
