@@ -110,6 +110,9 @@
     - name: Install kolla
       command: "{{ virtualenv_path }}/bin/python -m pip install {{ zuul.project.src_dir }}"
 
+    - name: Install podman python library
+      command: "{{ virtualenv_path }}/bin/python -m pip install podman"
+
     - name: Configure Docker repo for Debian/Ubuntu
       block:
         - name: Add key for Docker APT repository
@@ -183,5 +186,16 @@
     - name: Ensure Docker socket is world-writable
       file:
         path: /run/docker.sock
+        mode: 0666
+      become: true
+
+    - name: Install Podman
+      package:
+        name: podman
+      become: true
+
+    - name: Ensure Podman socket is world-writable
+      file:
+        path: /run/podman.sock
         mode: 0666
       become: true
