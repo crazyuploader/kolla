@@ -3,6 +3,10 @@
     check:
       jobs:
         - kolla-build-debian
+<<<<<<< PATCH SET (d89e1b CI: drop temporary vars for Bookworm switch)
+        - kolla-ansible-debian
+        - kolla-ansible-debian-upgrade
+=======
         - kolla-build-debian-podman
         - kolla-ansible-debian:
             vars:
@@ -10,16 +14,18 @@
         - kolla-ansible-debian-upgrade:
             vars:
               kolla_python_version: "3.11"
+>>>>>>> BASE      (91dcde Merge "Drop openvswitch-netcontrold")
     check-arm64:
       jobs:
         - kolla-build-debian-aarch64
-        - kolla-ansible-debian-aarch64:
-            vars:
-              kolla_python_version: "3.11"
-            voting: false
+        - kolla-ansible-debian-aarch64
     gate:
       jobs:
         - kolla-build-debian
+<<<<<<< PATCH SET (d89e1b CI: drop temporary vars for Bookworm switch)
+        - kolla-ansible-debian
+        - kolla-ansible-debian-upgrade
+=======
         - kolla-build-debian-podman
         - kolla-ansible-debian:
             vars:
@@ -27,6 +33,7 @@
         - kolla-ansible-debian-upgrade:
             vars:
               kolla_python_version: "3.11"
+>>>>>>> BASE      (91dcde Merge "Drop openvswitch-netcontrold")
     periodic:
       jobs:
         - kolla-publish-debian-quay
