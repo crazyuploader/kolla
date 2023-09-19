@@ -110,6 +110,9 @@
     - name: Install kolla
       command: "{{ virtualenv_path }}/bin/python -m pip install {{ zuul.project.src_dir }}"
 
+    - name: Install podman lib
+      command: "{{ virtualenv_path }}/bin/python -m pip install podman"
+
     - name: Configure Docker repo for Debian/Ubuntu
       block:
         - name: Add key for Docker APT repository
@@ -185,3 +188,9 @@
         path: /run/docker.sock
         mode: 0666
       become: true
+
+    - name: Install Docker
+      package:
+        name: podman
+      become: true
+
