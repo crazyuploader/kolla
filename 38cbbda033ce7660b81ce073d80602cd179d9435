@@ -41,6 +41,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "269ae34d_2b3c79d1",
+        "filename": "kolla/engine_adapter/engine.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2023-09-19T07:16:08Z",
+      "side": 1,
+      "message": "As you can see there is \u0027+\u003d\u0027 , that means it\u0027s just adding explanation to original error message. Current output is as below : \n\nINFO:kolla.common.utils:Using engine: podman\nINFO:kolla.common.utils:Found the container image folder at /home/michalarbet/ultimum/git/upstream/kolla/docker\nERROR:kolla.common.utils:Unable to connect to container engine daemon, exiting\nINFO:kolla.common.utils:Exception caught: http://%2Frun%2Fpodman%2Fpodman.sock/v4.6.0/libpod/version (GET operation failed Check if podman service is active andthe address to podman.sock is set correctlythrough --podman_base_url)\n\n\nWhat I am going to fix are spaces missing in output, so I am resolving this comment for now.\n\nFixed output : \n\nINFO:kolla.common.utils:Using engine: podman\nINFO:kolla.common.utils:Found the container image folder at /home/michalarbet/ultimum/git/upstream/kolla/docker\nERROR:kolla.common.utils:Unable to connect to container engine daemon, exiting\nINFO:kolla.common.utils:Exception caught: http://%2Frun%2Fpodman%2Fpodman.sock/v4.6.0/libpod/version (GET operation failed. Check if podman service is active and the address to podman.sock is set correctly through --podman_base_url)",
+      "parentUuid": "2dd3ad44_3f65e70e",
+      "range": {
+        "startLine": 63,
+        "startChar": 31,
+        "endLine": 65,
+        "endChar": 57
+      },
+      "revId": "38cbbda033ce7660b81ce073d80602cd179d9435",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2f29153_ed4322c7",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-18T07:30:04Z",
       "side": 1,
       "message": "I\u0027m not so sure. It\u0027s not like both will be active at the same time. What would we gain by that? Podman is 95% like docker, so imho the overlap is sufficient to not warrant a distinct config.",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 20
+      },
+      "revId": "38cbbda033ce7660b81ce073d80602cd179d9435",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7e7045_79233fac",
+        "filename": "kolla/tests/test_build.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2023-09-19T07:16:08Z",
+      "side": 1,
+      "message": "Comment removed.",
+      "parentUuid": "b2f29153_ed4322c7",
       "range": {
         "startLine": 69,
         "startChar": 7,
