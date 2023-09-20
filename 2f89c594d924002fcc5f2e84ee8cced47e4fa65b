@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d43bb27a_d243c218",
+        "filename": "tests/playbooks/pre.yml",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2023-09-20T14:27:16Z",
+      "side": 1,
+      "message": "Well, this is kolla-base and pre.yml playbook is running before everything...\n\n.zuul.d/base.yaml \u003e\u003e\u003e\n\n\n\n- job:\n    name: kolla-base\n    parent: base\n    timeout: 10800\n    post-timeout: 10800\n    pre-run: tests/playbooks/pre.yml\n    run: tests/playbooks/run.yml\n    post-run: tests/playbooks/post.yml\n    attempts: 5\n    irrelevant-files:\n      - ^.*\\.rst$\n      - ^doc/.*\n      - ^etc/.*\n      - ^releasenotes/.*$\n      - ^specs/.*$\n      - ^test-requirements.txt$\n      - ^\\.zuul\\.d/\n      - ^\\..+\n      - ^contrib/\n      - ^LICENSE$\n      - ^tox\\.ini$\n    vars:\n      publisher: false\n    extra-vars:\n      kolla_logs_dir: \"{{ zuul_output_dir }}/logs/kolla\"\n      kolla_build_logs_dir: \"{{ kolla_logs_dir }}/build\"\n      virtualenv_path: \"/tmp/kolla-virtualenv\"\n\n\nSo, I think it is pointless to create another job called kolla-base-podman where podman will be installed instead of docker. Docker and podman can live side by side and podman has only 30 mb on ubuntu (and it will be same for other distros I think).\n\nSo, what do you think ? Copy kolla-base to kolla-base-podman and add container_engine: podman and edit pre.yml to conditional ? Or just leave it as it is ?",
+      "parentUuid": "1d0917a9_6befcc8f",
+      "range": {
+        "startLine": 114,
+        "startChar": 6,
+        "endLine": 114,
+        "endChar": 71
+      },
+      "revId": "2f89c594d924002fcc5f2e84ee8cced47e4fa65b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a55023fc_75182b72",
         "filename": "tests/playbooks/pre.yml",
         "patchSetId": 2
@@ -129,6 +153,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0709ca8_1d1029e2",
+        "filename": "tests/playbooks/pre.yml",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2023-09-20T14:27:16Z",
+      "side": 1,
+      "message": "Yeah, it was just first patchset and I was lazy to amend task name after copy :D",
+      "parentUuid": "9ded174e_4cf9e680",
+      "range": {
+        "startLine": 192,
+        "startChar": 1,
+        "endLine": 195,
+        "endChar": 18
+      },
+      "revId": "2f89c594d924002fcc5f2e84ee8cced47e4fa65b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7358f14b_f3af963f",
@@ -142,6 +190,30 @@
       "writtenOn": "2023-09-20T13:20:48Z",
       "side": 1,
       "message": "do we need that defined in the base jobs?",
+      "range": {
+        "startLine": 13,
+        "startChar": 20,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "2f89c594d924002fcc5f2e84ee8cced47e4fa65b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a79528f_7c03b141",
+        "filename": "tests/playbooks/run.yml",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2023-09-20T14:27:16Z",
+      "side": 1,
+      "message": "I need to check, it was first patchset :D , i just copied almst everywhere",
+      "parentUuid": "7358f14b_f3af963f",
       "range": {
         "startLine": 13,
         "startChar": 20,
