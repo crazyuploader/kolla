@@ -52,8 +52,13 @@ UNBUILDABLE_IMAGES = {
     },
 
     'ubuntu': {
+<<<<<<< PATCH SET (b9cc43 Revert "bifrost: mark unbuidable for Ubuntu")
+        "collectd",              # Missing collectd-core package
+        "telegraf",              # Missing collectd-core package
+=======
         "gnocchi-base",
         # https://bugs.launchpad.net/kolla/+bug/2039051
+>>>>>>> BASE      (4e9591 Merge "Update Ceph repo name for dnf config-manager command")
     },
 
     'ubuntu+aarch64': {
