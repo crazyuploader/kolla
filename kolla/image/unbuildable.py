@@ -42,9 +42,14 @@ UNBUILDABLE_IMAGES = {
     },
 
     'ubuntu': {
+<<<<<<< PATCH SET (95839b Revert "bifrost: mark unbuidable for Ubuntu")
+        "collectd",              # Missing collectd-core package
+        "telegraf",              # Missing collectd-core package
+=======
         "bifrost-base",  # Failing on new efi shim file location
         "collectd",      # Missing collectd-core package
         "telegraf",      # Missing collectd-core package
+>>>>>>> BASE      (cc9b83 Merge "Add support for running Nova upgrade checks" into sta)
     },
 
     'ubuntu+aarch64': {
