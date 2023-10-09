@@ -33,6 +33,24 @@
       "message": "recheck unrelated spurious network error at rackspace",
       "revId": "4ae38d3f675dc05dd9291d5019d1c154be15686a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e15c35_c94fcad7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2023-10-09T14:23:58Z",
+      "side": 1,
+      "message": "I still get:\n\n```\nERROR:kolla.common.utils.fluentd:\u001b[91mE: Failed to fetch https://td-agent-package-browser.herokuapp.com/lts/5/ubuntu/jammy/dists/jammy/InRelease  Clearsigned file isn\u0027t valid, got \u0027NOSPLIT\u0027 (does the network require authentication?)\n\nE: The repository \u0027https://td-agent-package-browser.herokuapp.com/lts/5/ubuntu/jammy jammy InRelease\u0027 is not signed.\n```\n\nso, just in case, I manually checked the signature of said file:\n\n\n```\ngpg --import GPG-KEY-td-agent                                                                                                                                                                             2 ✘  at 16:16:48 \ngpg: Schlüssel 901F9177AB97ACBE: Öffentlicher Schlüssel \"Treasure Data, Inc (Treasure Agent Official Signing key) \u003csupport@treasure-data.com\u003e\" importiert\ngpg: Anzahl insgesamt bearbeiteter Schlüssel: 1\ngpg:                              importiert: 1\n gpg --verify InRelease                                                                                                                                                                                      ✔  at 16:17:26 \ngpg: Signatur vom Fr 25 Aug 2023 07:01:36 CEST\ngpg:                mittels RSA-Schlüssel BEE682289B2217F45AF4CC3F901F9177AB97ACBE\ngpg: Korrekte Signatur von \"Treasure Data, Inc (Treasure Agent Official Signing key) \u003csupport@treasure-data.com\u003e\" [unbekannt]\ngpg: WARNUNG: Dieser Schlüssel trägt keine vertrauenswürdige Signatur!\ngpg:          Es gibt keinen Hinweis, daß die Signatur wirklich dem vorgeblichen Besitzer gehört.\nHaupt-Fingerabdruck  \u003d BEE6 8228 9B22 17F4 5AF4  CC3F 901F 9177 AB97 ACBE\n```\n\nso gpg shows the file is correctly signed but from a key which has itself no trusted signature - which is okay in this case.\n\nat least it\u0027s not an error with this key. I also checked the other fluentd key, which does not work/was not used to sign this file.\n\nso the most likely explanation is, that something is wrong with the download of said file.\n\nthis is the new build log for reference: https://zuul.opendev.org/t/openstack/build/ca7a2a6f88924b458ec32b79d007611b/log/primary/logs/build/000_FAILED_fluentd.log\n\nthe old failing job was in rackspace DC in Dallas.\n\nthis new one is at OVH in region \"GRA1\".\n\nSo I doubt it is anything infrastructure related on the openinfra side.\n\nStill investigating.",
+      "parentUuid": "4072694a_70dd2378",
+      "revId": "4ae38d3f675dc05dd9291d5019d1c154be15686a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
