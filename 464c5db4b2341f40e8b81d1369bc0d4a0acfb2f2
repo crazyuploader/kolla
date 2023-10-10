@@ -16,6 +16,23 @@
       "message": "recheck stale mirror should be fixed now",
       "revId": "464c5db4b2341f40e8b81d1369bc0d4a0acfb2f2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf7d368e_0d39ea05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2023-10-10T15:23:30Z",
+      "side": 1,
+      "message": "so this build has 2.4.10 in it, see: https://zuul.opendev.org/t/openstack/build/598a23bcec0348f19484b74fc4934fcf/log/primary/logs/ansible/deploy?severity\u003d0#2723\n\nbut it still fails while templating:\n\nhttps://zuul.opendev.org/t/openstack/build/598a23bcec0348f19484b74fc4934fcf/log/primary/logs/ansible/deploy?severity\u003d0#9581\n\nto capture the failure in it\u0027s entirety:\n\n```\nTASK [haproxy-config : Copying over nova-cell:nova-novncproxy haproxy config] ***\n\ntask path: /home/zuul/kolla-ansible-venv/share/kolla-ansible/ansible/roles/haproxy-config/tasks/main.yml:2\n\nTuesday 10 October 2023  15:13:56 +0000 (0:00:00.207)       0:01:07.714 ******* \n\nfatal: [primary]: FAILED! \u003d\u003e {\n\n    \"msg\": \"An unhandled exception occurred while templating \u0027{{ cell_proxy_project_services | namespace_haproxy_for_cell(cell_name) }}\u0027. Error was a \u003cclass \u0027ansible.errors.AnsibleError\u0027\u003e, original message: template error while templating string: Could not load \\\"namespace_haproxy_for_cell\\\": \u0027namespace_haproxy_for_cell\u0027. String: {{ cell_proxy_project_services | namespace_haproxy_for_cell(cell_name) }}. Could not load \\\"namespace_haproxy_for_cell\\\": \u0027namespace_haproxy_for_cell\u0027\"\n\n}\n```",
+      "revId": "464c5db4b2341f40e8b81d1369bc0d4a0acfb2f2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
