@@ -19,6 +19,7 @@ UNBUILDABLE_IMAGES = {
         "bifrost-base",        # someone need to get upstream working first
         "prometheus-msteams",  # no aarch64 binary
         "prometheus-mtail",    # no aarch64 binary
+        "gnocchi-base",        # pyparsing incompatible with global-requirements, see: https://github.com/gnocchixyz/gnocchi/issues/1345
     },
 
     # Issues for SHA1 keys:
@@ -29,11 +30,13 @@ UNBUILDABLE_IMAGES = {
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "ovsdpdk",               # Not supported on CentOS
         "tgtd",                  # Not supported on CentOS
+        "gnocchi-base",        # pyparsing incompatible with global-requirements, see: https://github.com/gnocchixyz/gnocchi/issues/1345
     },
 
     'debian': {
         "openvswitch-netcontrold",
         # https://bugs.launchpad.net/kolla/+bug/2027668
+        "gnocchi-base",        # pyparsing incompatible with global-requirements, see: https://github.com/gnocchixyz/gnocchi/issues/1345
     },
 
     'rocky': {
@@ -42,9 +45,11 @@ UNBUILDABLE_IMAGES = {
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "ovsdpdk",               # Not supported on CentOS
         "tgtd",                  # Not supported on CentOS
+        "gnocchi-base",        # pyparsing incompatible with global-requirements, see: https://github.com/gnocchixyz/gnocchi/issues/1345
     },
 
     'ubuntu': {
+        "gnocchi-base",        # pyparsing incompatible with global-requirements, see: https://github.com/gnocchixyz/gnocchi/issues/1345
     },
 
     'ubuntu+aarch64': {
