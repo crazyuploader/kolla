@@ -227,6 +227,14 @@
             name: podman
           become: true
 
+        - name: Enable transientStore
+          ini_file:
+            path: /etc/containers/storage.conf
+            section: storage
+            option: transient_store
+            value: 'true'
+          become: true
+
         - name: Ensure Podman service is started
           service:
             name: podman
