@@ -227,6 +227,14 @@
             name: podman
           become: true
 
+        - name: Remove metacopy, enable native overlay diff
+          ini_file:
+            path: /etc/containers/storage.conf
+            section: storage.options.overlay
+            option: mountopt
+            value: '"nodev"'
+          become: true
+
         - name: Ensure Podman service is started
           service:
             name: podman
