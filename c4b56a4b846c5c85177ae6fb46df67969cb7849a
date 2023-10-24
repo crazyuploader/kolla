@@ -16,6 +16,23 @@
       "message": "nice",
       "revId": "c4b56a4b846c5c85177ae6fb46df67969cb7849a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f0ec1b_446ef62f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 25733
+      },
+      "writtenOn": "2023-10-24T10:46:42Z",
+      "side": 1,
+      "message": "mnasiadka also suggested as a follow-up that we could check for this in kolla-build with the podman SDK and warn users of the performance impact:\nhttps://github.com/containers/podman-py/blob/6edcd2d566ed0d87b98a2be8a869e494dbc21a93/podman/domain/system.py#L32\n\nChecking for the equivalent of:\n  podman info -f \u0027{{index .Store.GraphStatus \"Native Overlay Diff\"}}\u0027 # true \u003d good\n  podman info -f \u0027{{index .Store.GraphStatus \"Using metacopy\"}}\u0027 # true \u003d bad\n  \npodman logs do show it, but finding the right action to take is not obvious.",
+      "revId": "c4b56a4b846c5c85177ae6fb46df67969cb7849a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
