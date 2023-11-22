@@ -39,6 +39,7 @@ ENV ANSIBLE_GATHER_TIMEOUT=30
 RUN apt-get --error-on=any update && \
 {%- else %}
 RUN echo " " && \
+    ls -l /etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-9 && \
 {%- endif %}
     bash -c 'TOX_CONSTRAINTS_FILE=/requirements/upper-constraints.txt ./scripts/env-setup.sh && \
     ansible-playbook -vvvv -i /bifrost/playbooks/inventory/target /bifrost/playbooks/install.yaml \
