@@ -40,7 +40,13 @@ RUN apt-get --error-on=any update && \
 {%- else %}
 RUN echo " " && \
 {%- endif %}
+{%- if base_package_type == 'rpm' %}
+    cp /etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-9 /etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-9.backup && \
+{%- endif %}
     bash -c 'TOX_CONSTRAINTS_FILE=/requirements/upper-constraints.txt ./scripts/env-setup.sh && \
+{%- if base_package_type == 'rpm' %}
+    mv /etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-9.backup /etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-9 && \
+{%- endif %}
     ansible-playbook -vvvv -i /bifrost/playbooks/inventory/target /bifrost/playbooks/install.yaml \
     -e git_branch={{ openstack_branch_slashed }} \
     -e ipa_upstream_release={{ openstack_branch }} \
