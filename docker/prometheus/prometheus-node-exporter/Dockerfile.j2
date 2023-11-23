@@ -7,17 +7,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block node_exporter_repository_version %}
 ARG node_exporter_version=1.7.0
-{% if debian_arch == 'arm64' %}
-ARG node_exporter_sha256sum=f21c69eead923b9762b281788936d11c3276f9505ba20b083f6929487ae8b6bc
-{% else %}
-ARG node_exporter_sha256sum=28ba8d59aaca84455a6caa03e009adf4067fb0b9bbda6003aa17def38ea02370
-{% endif %}
 ARG node_exporter_url=https://github.com/prometheus/node_exporter/releases/download/v{$node_exporter_version}/node_exporter-${node_exporter_version}.linux-{{debian_arch}}.tar.gz
+ARG node_exporter_sha256sums_url=https://github.com/prometheus/node_exporter/releases/download/v{$node_exporter_version}/node_exporter-${node_exporter_version}/sha256sums.txt
 {% endblock %}
 
 {% block node_exporter_install %}
-RUN curl -o /tmp/node_exporter.tar.gz ${node_exporter_url} \
-    && echo "${node_exporter_sha256sum} /tmp/node_exporter.tar.gz" | sha256sum -c \
+RUN cd /tmp && curl -o /tmp/node_exporter.tar.gz ${node_exporter_url} \
+    && curl ${node_exporter_sha256sums_url} -w '' | sha256sum --ignore-missing -c - \
     && tar xvf /tmp/node_exporter.tar.gz -C /opt/ \
     && rm -f /tmp/node_exporter.tar.gz \
     && ln -s /opt/node_exporter* /opt/node_exporter
