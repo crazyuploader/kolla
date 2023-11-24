@@ -5,19 +5,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block loki_header %}{% endblock %}
 
-ARG loki_version=2.7.2
-{% block loki_repository_version %}
-ARG loki_url=https://github.com/grafana/loki/releases/download/v${loki_version}/loki-linux-{{debian_arch}}.zip
-{% endblock %}
-
-
 {% import "macros.j2" as macros with context %}
+
 {{ macros.configure_user(name='loki', groups='loki') }}
 
-RUN cd /opt && \
-    curl -o /opt/loki.zip ${loki_url} && \
-    unzip loki.zip -d /opt/ && \
-    mv /opt/loki-linux-{{debian_arch}} /opt/loki-linux
+{{ macros.enable_extra_repos(['grafana']) }}
+
+{% set loki_packages = ['loki'] %}
+
+{{ macros.install_packages(loki_packages | customizable("packages")) }}
 
 {% block loki_footer %}{% endblock %}
 {% block footer %}{% endblock %}
