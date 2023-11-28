@@ -7,14 +7,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% block prometheus_msteams_repository_version %}
 ARG prometheus_msteams_version=1.5.2
-ARG prometheus_msteams_sha256sum=0f4df9ee31e655d1ec876ea2c53ab5ae5b07143ef21b9190e61b4d52839e135c
-ARG prometheus_msteams_url=https://github.com/prometheus-msteams/prometheus-msteams/releases/download/v${prometheus_msteams_version}/prometheus-msteams-linux-{{debian_arch}}
+ARG prometheus_msteams_archive=prometheus-msteams-linux-{{debian_arch}}
+ARG prometheus_msteams_sha256sums_url=https://github.com/prometheus-msteams/prometheus-msteams/releases/download/v${prometheus_msteams_version}/shasum256.txt
+ARG prometheus_msteams_url=https://github.com/prometheus-msteams/prometheus-msteams/releases/download/v${prometheus_msteams_version}/${prometheus_msteams_archive}
 {% endblock %}
 
 {% block prometheus_msteams_install %}
-RUN curl -o /tmp/prometheus-msteams ${prometheus_msteams_url} \
-    && echo "${prometheus_msteams_sha256sum} /tmp/prometheus-msteams" | sha256sum -c \
-    && mv /tmp/prometheus-msteams /opt \
+RUN cd /tmp && curl -o ${prometheus_msteams_archive} ${prometheus_msteams_url} \
+    && curl ${prometheus_msteams_sha256sums_url} -w '' | sha256sum --ignore-missing -c - \
+    && mv /tmp/${prometheus_msteams_archive} /opt/prometheus-msteams \
     && chmod 0755 /opt/prometheus-msteams \
     && mkdir -p /etc/msteams
 {% endblock %}
