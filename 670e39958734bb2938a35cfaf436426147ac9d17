@@ -39,6 +39,24 @@
       "message": "Well, we link it from openstack-base-source - and then overwrite using curl? I don\u0027t think that\u0027s optimal.",
       "revId": "670e39958734bb2938a35cfaf436426147ac9d17",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5a67af_90e5dca9",
+        "filename": "docker/openstack-base/Dockerfile.j2",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 31827
+      },
+      "writtenOn": "2023-12-05T09:12:41Z",
+      "side": 1,
+      "message": "I refer to  https://opendev.org/openstack/kolla/src/commit/83efe325462e683e2c99d088012cd611d7a0b138/docker/kolla-toolbox/Dockerfile.j2#L67\n\nmaybe there will be better if we use the condiction:\n{% if condition %}\n    \u0026\u0026 curl -o /requirements/upper-constraints.txt $UPPER_CONSTRAINTS_FILE \\\n{% endif %}\nI try to define the condtion, but failed",
+      "parentUuid": "dc6ee159_a2345d0d",
+      "revId": "670e39958734bb2938a35cfaf436426147ac9d17",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
