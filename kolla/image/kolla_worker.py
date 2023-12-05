@@ -299,38 +299,37 @@ class KollaWorker(object):
             version.version_info.cached_version_string()
         supported_distro_name = common_config.DISTRO_PRETTY_NAME.get(
             self.base)
+        values = {'base_distro': self.base,
+                  'base_image': self.conf.base_image,
+                  'base_distro_tag': self.base_tag,
+                  'base_arch': self.base_arch,
+                  'repos_yaml': self.repos_yaml,
+                  'use_dumb_init': self.use_dumb_init,
+                  'base_package_type': self.base_package_type,
+                  'debian_arch': self.debian_arch,
+                  'docker_healthchecks': self.docker_healthchecks,
+                  'supported_distro_name': supported_distro_name,
+                  'image_prefix': self.image_prefix,
+                  'namespace': self.namespace,
+                  'openstack_release': self.openstack_release,
+                  'openstack_branch': self.openstack_branch,
+                  'openstack_branch_slashed':
+                      self.openstack_branch_slashed,
+                  'tag': self.tag,
+                  'maintainer': self.maintainer,
+                  'kolla_version': kolla_version,
+                  'users': self.get_users(),
+                  'distro_python_version': self.distro_python_version,
+                  'distro_package_manager': self.distro_package_manager,
+                  'rpm_setup': self.rpm_setup,
+                  'clean_package_cache': self.clean_package_cache}
         for path in self.docker_build_paths:
             template_name = "Dockerfile.j2"
             image_name = path.split("/")[-1]
             ts = time.time()
             build_date = datetime.datetime.fromtimestamp(ts).strftime(
                 '%Y%m%d')
-            values = {'base_distro': self.base,
-                      'base_image': self.conf.base_image,
-                      'base_distro_tag': self.base_tag,
-                      'base_arch': self.base_arch,
-                      'repos_yaml': self.repos_yaml,
-                      'use_dumb_init': self.use_dumb_init,
-                      'base_package_type': self.base_package_type,
-                      'debian_arch': self.debian_arch,
-                      'docker_healthchecks': self.docker_healthchecks,
-                      'supported_distro_name': supported_distro_name,
-                      'image_prefix': self.image_prefix,
-                      'namespace': self.namespace,
-                      'openstack_release': self.openstack_release,
-                      'openstack_branch': self.openstack_branch,
-                      'openstack_branch_slashed':
-                          self.openstack_branch_slashed,
-                      'tag': self.tag,
-                      'maintainer': self.maintainer,
-                      'kolla_version': kolla_version,
-                      'image_name': image_name,
-                      'users': self.get_users(),
-                      'distro_python_version': self.distro_python_version,
-                      'distro_package_manager': self.distro_package_manager,
-                      'rpm_setup': self.rpm_setup,
-                      'build_date': build_date,
-                      'clean_package_cache': self.clean_package_cache}
+            values.update({'image_name': image_name, 'build_date': build_date})
             env = jinja2.Environment(  # nosec: not used to render HTML
                 loader=jinja2.FileSystemLoader(self.working_dir))
             env.filters.update(self._get_filters())
