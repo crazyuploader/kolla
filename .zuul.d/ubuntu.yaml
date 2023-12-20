@@ -3,6 +3,7 @@
     check:
       jobs:
         - kolla-build-ubuntu
+        - kolla-build-ubuntu-aarch64
         - kolla-build-ubuntu-podman
         - kolla-ansible-ubuntu
         - kolla-ansible-ubuntu-upgrade
@@ -31,9 +32,6 @@
             files: ^docker/proxysql/
         - kolla-ansible-ubuntu-bifrost:
             files: ^docker/bifrost/
-    check-arm64:
-      jobs:
-        - kolla-build-ubuntu-aarch64
     gate:
       jobs:
         - kolla-build-ubuntu
