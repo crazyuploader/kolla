@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e876c992_11107904",
+        "filename": "docker/nova/nova-api/extend_start.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 14826
+      },
+      "writtenOn": "2023-12-21T09:04:51Z",
+      "side": 1,
+      "message": "The nova role in k-a doesn\u0027t use KOLLA_BOOTSTRAP - only KOLLA_UPGRADE. This code could potentially be removed, but that would be a separate change.\n\nUsing --local_cell isn\u0027t just for password rotation, it avoids fanning out to all cells, which is more correct because we\u0027re just interested in syncing cell0 in the nova role - proper cells are synced in the nova-cell role.\n\nI expect this was added for consistency.",
+      "parentUuid": "7f86866e_e380f861",
+      "revId": "055059e13c4bfebed9f488023e7538244fa0a105",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b7c2f79_aca0d529",
         "filename": "releasenotes/notes/nova-sync-local-cell-8e3258f4b410d25c.yaml",
         "patchSetId": 2
