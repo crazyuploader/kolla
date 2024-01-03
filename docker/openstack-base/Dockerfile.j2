@@ -207,6 +207,17 @@ ENV PATH /var/lib/kolla/venv/bin:$PATH
 RUN {{ macros.install_pip(['pip', 'wheel', 'setuptools==67.2.*']) }} \
     && {{ macros.install_pip(openstack_base_pip_packages | customizable("pip_packages")) }}
 
+RUN mkdir -p /etc/pycadf \
+    && chown root:root /etc/pycadf \
+    && chmod 0755 /etc/pycadf \
+    && PYCADF_VERSION=$(pip3 freeze | grep pycadf | awk -F '==' '{print $2}') \
+    && curl -o /tmp/pycadf-${PYCADF_VERSION}.tar.gz https://opendev.org/openstack/pycadf/archive/${PYCADF_VERSION}.tar.gz \
+    && tar xvf /tmp/pycadf-${PYCADF_VERSION}.tar.gz -C /tmp/ \
+    && cp -av /tmp/pycadf/etc/pycadf/*.conf /etc/pycadf/ \
+    && rm -rf /tmp/pycadf /tmp/pycadf*tar.gz \
+    && chown root:root /etc/pycadf/* \
+    && chmod 0644 /etc/pycadf/*.conf
+
 {% if base_package_type == 'rpm' %}
 RUN sed -i -r 's,^(Listen 80),#\1,' /etc/httpd/conf/httpd.conf \
     && sed -i -r 's,^(Listen 443),#\1,' /etc/httpd/conf.d/ssl.conf
