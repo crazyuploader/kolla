@@ -3,8 +3,11 @@
 if [[ ! -d "/var/log/kolla/neutron" ]]; then
     mkdir -p /var/log/kolla/neutron
 fi
+if [[ $(stat -c %U:%G /var/log/kolla/neutron) != "neutron:kolla" ]]; then
+    chown neutron:kolla /var/log/kolla/neutron
+fi
 if [[ $(stat -c %a /var/log/kolla/neutron) != "755" ]]; then
-    chmod 755 /var/log/kolla/neutron
+    chmod 775 /var/log/kolla/neutron
 fi
 
 # NOTE(hrw): from RHEL 9 release notes:
