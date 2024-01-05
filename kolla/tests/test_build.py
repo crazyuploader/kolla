@@ -205,11 +205,7 @@ class TasksTest(base.TestCase):
         mock_client().images.build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name,
             network_mode='host', nocache=False, rm=True, pull=True,
-<<<<<<< HEAD
-            forcerm=True, buildargs=build_args, **self.build_kwargs)
-=======
-            forcerm=True, platform=None, buildargs=build_args)
->>>>>>> 9e6f4c0cd (add: cross-compile support)
+            forcerm=True, platform=None, buildargs=build_args, **self.build_kwargs)
 
         self.assertTrue(builder.success)
 
@@ -228,11 +224,7 @@ class TasksTest(base.TestCase):
         mock_client().images.build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name,
             network_mode='host', nocache=False, rm=True, pull=True,
-<<<<<<< HEAD
-            forcerm=True, buildargs=build_args, **self.build_kwargs)
-=======
-            forcerm=True, platform=None, buildargs=build_args)
->>>>>>> 9e6f4c0cd (add: cross-compile support)
+            forcerm=True, platform=None, buildargs=build_args, **self.build_kwargs)
 
         self.assertTrue(builder.success)
 
@@ -253,11 +245,7 @@ class TasksTest(base.TestCase):
         mock_client().images.build.assert_called_once_with(
             path=self.image.path, tag=self.image.canonical_name,
             network_mode='host', nocache=False, rm=True, pull=True,
-<<<<<<< HEAD
-            forcerm=True, buildargs=build_args, **self.build_kwargs)
-=======
-            forcerm=True, platform=None, buildargs=build_args)
->>>>>>> 9e6f4c0cd (add: cross-compile support)
+            forcerm=True, platform=None, buildargs=build_args, **self.build_kwargs)
 
         self.assertTrue(builder.success)
 
