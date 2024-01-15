@@ -16,6 +16,24 @@
       "message": "this allows ruby do read any file on any reachable filesystem.\n\nThere needs to be stated a strong reason why we can\u0027t simply add the necessary permission bits to log files which fluentd needs to read instead (principle of least privilege).",
       "revId": "a1bc328d40325a4bf8eb0804d0341b1a1b9f932c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b28cd97c_23bc2857",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28048
+      },
+      "writtenOn": "2024-01-15T12:35:17Z",
+      "side": 1,
+      "message": "Agreed that ideally we wouldn\u0027t need this, but it was the only method I could find to collect the libvirt domain logs (which seem to lack any kind of configuration of the permissions and output directory). I don\u0027t think we routinely mount anything sensitive into the fluentd container (apart from /var/log/kolla). It is also opt in so you have to explicitly add the capability like this: https://review.opendev.org/c/openstack/kolla-ansible/+/905590/1/ansible/roles/common/defaults/main.yml#8. Open to suggestions for alternatives.",
+      "parentUuid": "b342e572_9f799b27",
+      "revId": "a1bc328d40325a4bf8eb0804d0341b1a1b9f932c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
