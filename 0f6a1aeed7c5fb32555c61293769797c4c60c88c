@@ -22,6 +22,30 @@
       },
       "revId": "0f6a1aeed7c5fb32555c61293769797c4c60c88c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53618897_636fd99c",
+        "filename": "docker/nova/nova-libvirt/extend_start.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 28048
+      },
+      "writtenOn": "2024-01-16T09:30:25Z",
+      "side": 1,
+      "message": "So this is the kolla-user: \n\nhttps://github.com/openstack/kolla/blob/0eddd35da52c3e74a4c372796bf65247b261f7f0/kolla/common/users.py#L16-L19. \n\nIt was supposed to be the equivalent of this line in the fluentd start up script:\n\nhttps://github.com/openstack/kolla/blob/0eddd35da52c3e74a4c372796bf65247b261f7f0/docker/fluentd/extend_start.sh#L13\n\nbut the kolla user doesn\u0027t exist in this container, so I used the ID instead. Is there a cleaner way? Possibly I could add the kolla user so we could reference it by name?",
+      "parentUuid": "977fb1d3_c9fc143f",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "0f6a1aeed7c5fb32555c61293769797c4c60c88c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
