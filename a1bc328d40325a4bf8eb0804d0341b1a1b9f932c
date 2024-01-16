@@ -34,6 +34,24 @@
       "parentUuid": "b342e572_9f799b27",
       "revId": "a1bc328d40325a4bf8eb0804d0341b1a1b9f932c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba57d131_2cdf24af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-01-16T11:18:21Z",
+      "side": 1,
+      "message": "Well, I also didn\u0027t find a good solution for this so far.\n\nIt might be worth contacting the libvirt/nova folks or see how other projects are handling this case. I did have a quick look at openstack-ansible project, but I have found nothing resembling qemu domain log handling there, so far.\n\nThat being said I\u0027m not terrible familiar with openstack-ansible so it might be I overlooked something.\n\nMaybe one could even persuade the libvirt folks to make this configurable in upstream libvirt, as I think this might be a common problem.\n\nAnother solution I could think of, which still requires less privileges than the current approach would be, to add the fluentd user to the libvirt group, which should afaik be sufficient to read all logs created by libvirt.",
+      "parentUuid": "b28cd97c_23bc2857",
+      "revId": "a1bc328d40325a4bf8eb0804d0341b1a1b9f932c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
