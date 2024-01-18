@@ -41,6 +41,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8bb95f7_f79d2673",
+        "filename": "docker/openstack-base/Dockerfile.j2",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-01-18T10:00:24Z",
+      "side": 1,
+      "message": "It\u0027s because you never know what exact version/directory name it is (check below...). And yes, we are using directories right after symlink is created so you are able to cp /pycadf/... (in this scenario) and don\u0027t need to parse exact pycadf-version-whatever directory name, * will cover this.",
+      "parentUuid": "8bf4f0b4_0d8f5d2e",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 62
+      },
+      "revId": "7f5a904e98d7dd1213517257132d2eff23dfeadb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a473523_b99caca7",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-18T08:40:28Z",
       "side": 1,
       "message": "should we hardcode the version inside the location?\nunfortunately I see no precedence for this case here, but I also don\u0027t know how to encode this better in this specific place.\n\nThis might be hard to remember to update in the future though.\n\nonly gnocchi-base has a reference to a version in this file, but it is a git checkout, not a tar.gz download.",
+      "range": {
+        "startLine": 21,
+        "startChar": 29,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "7f5a904e98d7dd1213517257132d2eff23dfeadb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a6cf1e9_4f8117d8",
+        "filename": "kolla/common/sources.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-01-18T10:00:24Z",
+      "side": 1,
+      "message": "Normally there is a branch variable, but as pycadf is not released very often (they dropped stable branches), I\u0027ve specified latest version. In a future maybe I will rewrite it to master - so no need to update 😊",
+      "parentUuid": "8a473523_b99caca7",
       "range": {
         "startLine": 21,
         "startChar": 29,
