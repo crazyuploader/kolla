@@ -11,6 +11,8 @@ RUN . /etc/os-release;\
 # We use curl in this dockerfile so let configure it before first use
 COPY curlrc /root/.curlrc
 
+RUN echo 'build all fresh images' > /tmp/new
+
 {% block base_lang %}
 # NOTE(yoctozepto): use a UTF-8 (Unicode) locale like standard image installs do
 # fixes issues arising from ascii fallback usage
