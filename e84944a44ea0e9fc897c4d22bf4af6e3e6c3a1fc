@@ -16,6 +16,24 @@
       "message": "recheck: permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock\n\nIt does happen when doing `docker inspect fluentd`, so could be related, but not sure how...",
       "revId": "e84944a44ea0e9fc897c4d22bf4af6e3e6c3a1fc",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dfc5b9f_681502c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28048
+      },
+      "writtenOn": "2024-01-29T09:44:23Z",
+      "side": 1,
+      "message": "Oh, I see it now... we only do docker inspect on the non-running containers: /opt/fluent/bin/ruby: symbol lookup error: /opt/fluent/lib/ruby/gems/3.2.0/gems/capng_c-0.2.2/lib/capng/capng.so: undefined symbol: capng_get_caps_process",
+      "parentUuid": "214769d6_cfaff518",
+      "revId": "e84944a44ea0e9fc897c4d22bf4af6e3e6c3a1fc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
