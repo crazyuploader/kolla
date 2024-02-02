@@ -120,6 +120,10 @@ class KollaWorker(object):
             self.distro_package_manager = 'apt'
             self.base_package_type = 'deb'
         elif self.base in ['ubuntu']:
+<<<<<<< PATCH SET (71082e Switch to Ubuntu 24.04 LTS)
+            self.conf.distro_python_version = "3.12"
+=======
+>>>>>>> BASE      (1cda1a Switch to Dynamic Python Version Detection)
             self.distro_package_manager = 'apt'
             self.base_package_type = 'deb'
 
