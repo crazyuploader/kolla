@@ -76,6 +76,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         {% endif %}
     {% endif %}
 
+<<<<<<< PATCH SET (53d63c Switch to Ubuntu 24.04 LTS)
+    {% if base_arch in ['aarch64', 'x86_64'] %}
+        {% set nova_libvirt_packages = nova_libvirt_packages + [
+            'dmidecode',
+            'xen-utils-4.17'
+        ] %}
+    {% endif %}
+
+=======
+>>>>>>> BASE      (05ffe6 bifrost: bump Ansible version to 8/9 (rpm) and 9/10 (deb))
     {% if base_distro in ['debian'] %}
         {% set nova_libvirt_packages = nova_libvirt_packages + [
             'usermode'
