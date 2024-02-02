@@ -122,7 +122,7 @@ class KollaWorker(object):
             self.distro_package_manager = 'apt'
             self.base_package_type = 'deb'
         elif self.base in ['ubuntu']:
-            self.conf.distro_python_version = "3.10"
+            self.conf.distro_python_version = "3.12"
             self.distro_package_manager = 'apt'
             self.base_package_type = 'deb'
         else:
