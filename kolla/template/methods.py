@@ -92,7 +92,10 @@ def handle_repos(context, reponames, mode):
     if context.get('repos_yaml'):
         repofile = context.get('repos_yaml')
     else:
-        repofile = os.path.dirname(os.path.realpath(__file__)) + '/repos.yaml'
+        if base_distro_tag == '24.04':
+            repofile = os.path.dirname(os.path.realpath(__file__)) + '/repos-nooble.yaml'
+        else:
+            repofile = os.path.dirname(os.path.realpath(__file__)) + '/repos.yaml'
 
     with open(repofile, 'r') as repos_file:
         repo_data = {}
@@ -101,6 +104,7 @@ def handle_repos(context, reponames, mode):
 
     base_package_type = context.get('base_package_type')
     base_distro = context.get('base_distro')
+    base_distro_tag = context.get('base_distro_tag')
     base_arch = context.get('base_arch')
 
     commands = ''
