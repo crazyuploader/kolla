@@ -219,6 +219,10 @@ ENV DEBIAN_FRONTEND noninteractive
 # Reducing disk footprint
 COPY dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footprint
 
+# NOTE(mnasiadka): Remove systemd and deps to match Jammy and make packages that use
+# systemctl daemon-reload installable (e.g. OpenSearch).
+RUN apt remove -y open-iscsi udev systemd
+
 {% block base_ubuntu_package_pre %}
 # curl and ca-certificates to fetch remote keys via http
 # gnupg to fetch keys directly from keyserver
