@@ -16,7 +16,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 ENV OPENSEARCH_INITIAL_ADMIN_PASSWORD="Kolla24OpenSearch"
 
-{{ macros.install_packages(opensearch_packages | customizable("packages")) }}
+RUN touch /usr/bin/systemd-tmpfiles && chmod a+rx /usr/bin/systemd-tmpfiles \
+    && {{ macros.install_packages(opensearch_packages | customizable("packages")) }} \
+    && rm -f /usr/bin/systemd-tmpfiles
 
 RUN chown -R opensearch:opensearch /usr/share/opensearch
 
