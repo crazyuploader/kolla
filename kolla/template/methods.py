@@ -101,6 +101,7 @@ def handle_repos(context, reponames, mode):
 
     base_package_type = context.get('base_package_type')
     base_distro = context.get('base_distro')
+    base_distro_tag = context.get('base_distro_tag')
     base_arch = context.get('base_arch')
 
     commands = ''
@@ -117,7 +118,25 @@ def handle_repos(context, reponames, mode):
                 commands += ' %s %s' % (rpm_switch, repo_list[repo])
             elif base_package_type == 'deb':
                 if mode == 'enable':
-                    commands += f"""echo 'Uris: {repo_list[repo]['url']}' \
+                    if base_distro_tag in {'22.04', '24.04'}:
+                        commands += f"""echo 'Uris: \
+{repo_list[float(base_distro_tag)][repo]['url']}' \
+>/etc/apt/sources.list.d/{repo}.sources \
+&& echo 'Components: {repo_list[float(base_distro_tag)][repo]['component']}' \
+>>/etc/apt/sources.list.d/{repo}.sources \
+&& echo 'Types: deb' >>/etc/apt/sources.list.d/{repo}.sources \
+&& echo 'Suites: {repo_list[float(base_distro_tag)][repo]['suite']}' \
+>>/etc/apt/sources.list.d/{repo}.sources && echo 'Signed-By: \
+/etc/kolla/apt-keys/{repo_list[float(base_distro_tag)][repo]['gpg_key']}' \
+>>/etc/apt/sources.list.d/{repo}.sources \
+&& """
+                        if repo_list[float(base_distro_tag)][repo]['arch']:
+                            commands += f"""echo 'Architectures: \
+{repo_list[float(base_distro_tag)][repo]['arch']}' \
+>>/etc/apt/sources.list.d/{repo}.sources \
+&& """
+                    else:
+                        commands += f"""echo 'Uris: {repo_list[repo]['url']}' \
 >/etc/apt/sources.list.d/{repo}.sources \
 && echo 'Components: {repo_list[repo]['component']}' \
 >>/etc/apt/sources.list.d/{repo}.sources \
@@ -127,8 +146,8 @@ def handle_repos(context, reponames, mode):
 && echo 'Signed-By: /etc/kolla/apt-keys/{repo_list[repo]['gpg_key']}' \
 >>/etc/apt/sources.list.d/{repo}.sources \
 && """
-                    if repo_list[repo]['arch']:
-                        commands += f"""echo 'Architectures: {repo_list[repo]['arch']}' \
+                        if repo_list[repo]['arch']:
+                            commands += f"""echo 'Architectures: {repo_list[repo]['arch']}' \
 >>/etc/apt/sources.list.d/{repo}.sources \
 && """
         except KeyError:
