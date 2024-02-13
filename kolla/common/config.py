@@ -151,6 +151,8 @@ _CLI_OPTS = [
                help='The base architecture. Default is same as host.'),
     cfg.BoolOpt('use-dumb-init', default=True,
                 help='Use dumb-init as init system in containers'),
+    cfg.BoolOpt('use-dinit', default=False,
+                help='Use tozd/dinit as init system in containers'),
     cfg.BoolOpt('debug', short='d', default=False,
                 help='Turn on debugging log level'),
     cfg.BoolOpt('skip-parents', default=False,
