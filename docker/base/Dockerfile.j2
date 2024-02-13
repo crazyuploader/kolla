@@ -189,7 +189,6 @@ RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("cen
 {% set base_centos_packages = [
         'ca-certificates',
         'crypto-policies-scripts',
-        'dumb-init',
         'findutils',
         'hostname',
         'iproute',
@@ -208,6 +207,11 @@ RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("cen
         'which'
 ] %}
 
+{% if use_dumb_init %}
+{% set base_centos_packages = base_centos_packages + [
+    'dumb-init'
+] %}
+{% endif %}
 # Install base packages
 {{ macros.install_packages( base_centos_packages | customizable("centos_packages") | customizable("centos_binary_packages") | customizable("centos_source_packages") ) }}
 
@@ -278,7 +282,6 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
 
 {% set base_apt_packages = [
    'apt-utils',
-   'dumb-init',
    'gawk',
    'iproute2',
    'kmod',
@@ -293,6 +296,12 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
    'sudo',
    'tgt'
 ] %}
+
+{% if use_dumb_init %}
+{% set base_apt_packages = base_apt_packages + [
+    'dumb-init'
+] %}
+{% endif %}
 
 {% set base_apt_keys = [
    {'name': 'erlang-ppa', 'keyid': 'F77F1EDA57EBB1CC'},
@@ -357,6 +366,29 @@ RUN sed -ri '/-session(\s+)optional(\s+)pam_systemd.so/d' /etc/pam.d/system-auth
 
 COPY set_configs.py /usr/local/bin/kolla_set_configs
 COPY start.sh /usr/local/bin/kolla_start
+{% if use_dinit %}
+RUN cd /tmp \
+    && curl -o /tmp/go.tar.gz https://go.dev/dl/go1.21.7.linux-amd64.tar.gz \
+    && rm -rf /usr/local/go \
+    && tar -C /usr/local -xzf go.tar.gz \
+    && rm -f /tmp/go.tar.gz \
+    && curl -o /usr/local/bin/dinit https://gitlab.com/tozd/dinit/-/releases/v0.3.0/downloads/linux-amd64/dinit \
+    && chmod +x /usr/local/bin/dinit
+
+ENV PATH $PATH:/usr/local/go/bin
+
+RUN mkdir -p /etc/service/kolla \
+    && ln -s /usr/local/bin/kolla_start /etc/service/kolla/run
+
+# https://gitlab.com/tozd/dinit
+ENV DINIT_JSON_STDOUT=0
+ENV DINIT_LOG_LEVEL=debug
+ENV DINIT_REPARENTING_POLICY=ignore
+
+ENTRYPOINT ["dinit"]
+
+{% endif %}
+
 COPY copy_cacerts.sh /usr/local/bin/kolla_copy_cacerts
 COPY httpd_setup.sh /usr/local/bin/kolla_httpd_setup
 COPY sudoers /etc/sudoers
@@ -391,4 +423,6 @@ RUN touch /usr/local/bin/kolla_extend_start \
 {% endblock %}
 
 {% block base_footer %}{% endblock %}
+{% if not use_dinit %}
 CMD ["kolla_start"]
+{% endif %}
