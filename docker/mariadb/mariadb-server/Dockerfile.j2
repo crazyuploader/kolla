@@ -59,8 +59,8 @@ RUN chmod 755 /usr/local/bin/healthcheck_mariadb
 {% endblock %}
 {% endif %}
 
-{% if use_dumb_init %}
 {% block mariadb_entrypoint %}
+{% if use_dumb_init %}
 # NOTE(mgoddard): Override the dumb-init arguments to avoid passing
 # --single-child. This does not play well with mysqld_safe, which ignores
 # SIGTERM, meaning Docker needs to forcibly kill the container to stop it.
@@ -69,8 +69,11 @@ RUN chmod 755 /usr/local/bin/healthcheck_mariadb
 
 ENTRYPOINT ["dumb-init", "--"]
 CMD ["kolla_start"]
-{% endblock %}
 {% endif %}
+{% if use_dinit %}
+ENTRYPOINT ["dinit"]
+{% endif %}
+{% endblock %}
 
 {% block mariadb_footer %}{% endblock %}
 {% block footer %}{% endblock %}
