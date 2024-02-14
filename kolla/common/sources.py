@@ -55,6 +55,12 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/designate/'
                      'designate-${openstack_branch}.tar.gz')},
+    'etcd': {
+        'version': 'v3.5.12',
+        'type': 'url',
+        'location': ('https://github.com/etcd-io/etcd/'
+                     'releases/download/${version}'
+                     '/etcd-${version}-linux-${debian_arch}.tar.gz')},
     'freezer-api': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/freezer-api/'
