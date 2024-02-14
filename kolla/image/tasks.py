@@ -12,6 +12,7 @@
 
 import datetime
 import errno
+import hashlib
 import json
 import os
 import shutil
@@ -176,7 +177,6 @@ class BuildTask(EngineTask):
             return
 
         dest_archive = os.path.join(image.path, source['name'] + '-archive')
-
         # NOTE(mgoddard): Change ownership of files to root:root. This
         # avoids an issue introduced by the fix for git CVE-2022-24765,
         # which breaks PBR when the source checkout is not owned by the
@@ -198,6 +198,11 @@ class BuildTask(EngineTask):
                 return
 
             if r.status_code == 200:
+                if source.get('sha256'): 
+                    if source['sha256'][self.conf.debian_arch] != hashlib.sha256(r.content).hexdigest():
+                        self.logger.debug("SHA256 checksum does not match for %s", source['source'])
+                        image.status = Status.ERROR
+                        return
                 with open(dest_archive, 'wb') as f:
                     f.write(r.content)
             else:
