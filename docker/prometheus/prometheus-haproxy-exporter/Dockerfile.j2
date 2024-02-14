@@ -1,0 +1,21 @@
+<<<<<<< PATCH SET (0d6199 WIP: Move curl sources to sources.py)
+FROM {{ namespace }}/{{ image_prefix }}prometheus-base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block haproxy_exporter_header %}{% endblock %}
+
+{% block haproxy_exporter_install %}
+ADD prometheus-haproxy-exporter-archive /prometheus-haproxy-exporter-source
+
+RUN ln -s /prometheus-haproxy-exporter-source/* prometheus-haproxy-exporter \
+    && cp /prometheus-haproxy-exporter/haproxy_exporter /opt/
+{% endblock %}
+
+{% block haproxy_exporter_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER prometheus
+=======
+>>>>>>> BASE      (b276a9 Remove the Prometheus HAProxy exporter image)
