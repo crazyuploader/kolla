@@ -55,6 +55,12 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/designate/'
                      'designate-${openstack_branch}.tar.gz')},
+    'etcd': {
+        'version': '3.5.12',
+        'type': 'url',
+        'location': ('https://github.com/etcd-io/etcd/'
+                     'releases/download/v${version}'
+                     '/etcd-v${version}-linux-${debian_arch}.tar.gz')},
     'freezer-api': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/freezer-api/'
@@ -193,6 +199,12 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/kuryr-libnetwork/'
                      'kuryr-libnetwork-${openstack_branch}.tar.gz')},
+    'letsencrypt-lego': {
+        'version': 'v4.6.0',
+        'type': 'url',
+        'location': ('https://github.com/go-acme/lego/'
+                     'releases/download/${version}/'
+                     'lego_${version}_linux_${debian_arch}.tar.gz')},
     'magnum-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/magnum/'
@@ -277,6 +289,110 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/placement/'
                      'placement-${openstack_branch}.tar.gz')},
+    'prometheus-alertmanager': {
+        'version': '0.26.0',
+        'type': 'url',
+        'location': ('https://github.com/'
+                     'prometheus/alertmanager/'
+                     'releases/download/v${version}/'
+                     'alertmanager'
+                     '-${version}.linux-${debian_arch}.tar.gz')},
+    'prometheus-blackbox-exporter': {
+        'version': '0.24.0',
+        'type': 'url',
+        'location': ('https://github.com/'
+                     'prometheus/blackbox_exporter/'
+                     'releases/download/v${version}/'
+                     'blackbox_exporter'
+                     '-${version}.linux-${debian_arch}.tar.gz')},
+    'prometheus-cadvisor': {
+        'version': '0.47.2',
+        'type': 'url',
+        'location': ('https://github.com/'
+                     'google/cadvisor/'
+                     'releases/download/v${version}/'
+                     'cadvisor'
+                     '-v${version}-linux-${debian_arch}')},
+    'prometheus-elasticsearch-exporter': {
+        'version': '1.6.0',
+        'type': 'url',
+        'location': ('https://github.com/'
+                     'prometheus-community/elasticsearch_exporter/'
+                     'releases/download/v${version}/'
+                     'elasticsearch_exporter'
+                     '-${version}.linux-${debian_arch}.tar.gz')},
+    'prometheus-haproxy-exporter': {
+        'version': '0.15.0',
+        'type': 'url',
+        'location': ('https://github.com/'
+                     'prometheus/haproxy_exporter/'
+                     'releases/download/v${version}/'
+                     'haproxy_exporter'
+                     '-${version}.linux-${debian_arch}.tar.gz')},
+    'prometheus-memcached-exporter': {
+        'version': '0.13.0',
+        'type': 'url',
+        'location': ('https://github.com/'
+                     'prometheus/memcached_exporter/'
+                     'releases/download/v${version}/'
+                     'memcached_exporter'
+                     '-${version}.linux-${debian_arch}.tar.gz')},
+    'prometheus-msteams': {
+        'version': '1.5.2',
+        'type': 'url',
+        'location': ('https://github.com/'
+                     'prometheus-msteams/prometheus-msteams/'
+                     'releases/download/v${version}/'
+                     'prometheus-msteams'
+                     '-linux-${debian_arch}')},
+    'prometheus-mtail': {
+        'version': '3.0.0-rc52',
+        'type': 'url',
+        'location': ('https://github.com/'
+                     'google/mtail/'
+                     'releases/download/v${version}/'
+                     'mtail'
+                     '_${version}_linux_${debian_arch}.tar.gz')},
+    'prometheus-mysqld-exporter': {
+        'version': '0.15.0',
+        'type': 'url',
+        'location': ('https://github.com/'
+                     'prometheus/mysqld_exporter/'
+                     'releases/download/v${version}/'
+                     'mysqld_exporter'
+                     '-${version}.linux-${debian_arch}.tar.gz')},
+    'prometheus-node-exporter': {
+        'version': '1.7.0',
+        'type': 'url',
+        'location': ('https://github.com/'
+                     'prometheus/node_exporter/'
+                     'releases/download/v${version}/'
+                     'node_exporter'
+                     '-${version}.linux-${debian_arch}.tar.gz')},
+    'prometheus-openstack-exporter': {
+        'version': '1.6.0',
+        'type': 'url',
+        'location': ('https://github.com/'
+                     'openstack-exporter/openstack-exporter/'
+                     'releases/download/v${version}/'
+                     'openstack-exporter'
+                     '_${version}_linux_${debian_arch}.tar.gz')},
+    'prometheus-ovn-exporter': {
+        'version': '1.0.7',
+        'type': 'url',
+        'location': ('https://github.com/'
+                     'greenpau/ovn_exporter/'
+                     'releases/download/v${version}/'
+                     'ovn-exporter'
+                     '_${version}_linux_${debian_arch}.tar.gz')},
+    'prometheus-v2-server': {
+        'version': '2.48.0',
+        'type': 'url',
+        'location': ('https://github.com/'
+                     'prometheus/prometheus/'
+                     'releases/download/v${version}/'
+                     'prometheus'
+                     '-${version}.linux-${debian_arch}.tar.gz')},
     'sahara-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/sahara/'
