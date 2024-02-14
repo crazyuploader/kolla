@@ -12,6 +12,7 @@
 
 import datetime
 import errno
+import hashlib
 import json
 import os
 import shutil
@@ -198,6 +199,13 @@ class BuildTask(EngineTask):
                 return
 
             if r.status_code == 200:
+                if source.get('sha256'):
+                    if source['sha256'][self.conf.debian_arch] != \
+                         hashlib.sha256(r.content).hexdigest():
+                        self.logger.debug("%s SHA256 checksum does not match",
+                                          source['source'])
+                        image.status = Status.ERROR
+                        return
                 with open(dest_archive, 'wb') as f:
                     f.write(r.content)
             else:
