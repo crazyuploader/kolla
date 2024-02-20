@@ -341,6 +341,15 @@ SOURCES = {
                      'releases/download/v${version}/'
                      'elasticsearch_exporter'
                      '-${version}.linux-${debian_arch}.tar.gz')},
+    'prometheus-libvirt-exporter': {
+        'version': '1.5.1',
+        'type': 'url',
+        'sha256': {
+            'amd64': '74102db77477dba0edc03348f3831ae89ea2e03e695daf720c1357f68c0e62d3',  # noqa: E501
+            'arm64': '74102db77477dba0edc03348f3831ae89ea2e03e695daf720c1357f68c0e62d3'},  # noqa: E501
+        'location': ('https://github.com/'
+                     'inovex/prometheus-libvirt-exporter/'
+                     'archive/refs/tags/v${version}.tar.gz')},
     'prometheus-memcached-exporter': {
         'version': '0.14.2',
         'type': 'url',
