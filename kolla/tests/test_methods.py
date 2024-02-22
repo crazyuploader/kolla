@@ -22,7 +22,7 @@ class MethodsTest(base.TestCase):
         expectCmd = 'apt-get -y install --no-install-recommends package2.deb'
         self.assertEqual(expectCmd, result.split("&&")[1].strip())
 
-    def test_enable_repos_centos(self):
+    def test_enable_repos_centos_baseurl(self):
         template_vars = {
             'base_arch': 'x86_64',
             'base_distro': 'centos',
@@ -30,32 +30,58 @@ class MethodsTest(base.TestCase):
         }
 
         result = methods.handle_repos(template_vars, ['grafana'], 'enable')
-        expectCmd = 'RUN dnf config-manager  --enable grafana || true'
+        expectCmd = "RUN echo '[grafana]' "
+        expectCmd += ">/etc/yum.repos.d/grafana.repo && "
+        expectCmd += "echo 'gpgcheck=1' "
+        expectCmd += ">>/etc/yum.repos.d/grafana.repo && "
+        expectCmd += "echo 'gpgkey=https://rpm.grafana.com/gpg.key' "
+        expectCmd += ">>/etc/yum.repos.d/grafana.repo && "
+        expectCmd += "echo 'enabled=1' "
+        expectCmd += ">>/etc/yum.repos.d/grafana.repo && "
+        expectCmd += "echo 'baseurl=https://rpm.grafana.com' "
+        expectCmd += ">>/etc/yum.repos.d/grafana.repo"
         self.assertEqual(expectCmd, result)
 
-    def test_enable_repos_centos_missing_repo(self):
+    def test_enable_repos_centos_metalink(self):
         template_vars = {
             'base_arch': 'x86_64',
             'base_distro': 'centos',
             'base_package_type': 'rpm',
         }
 
-        result = methods.handle_repos(template_vars, ['missing_repo'],
-                                      'enable')
-        expectCmd = ''
+        result = methods.handle_repos(template_vars, ['ceph'], 'enable')
+        expectCmd = "RUN echo '[centos-ceph-reef]' "
+        expectCmd += ">/etc/yum.repos.d/ceph.repo && "
+        expectCmd += "echo 'gpgcheck=1' "
+        expectCmd += ">>/etc/yum.repos.d/ceph.repo && "
+        expectCmd += "echo 'gpgkey=https://www.centos.org/keys/RPM-GPG-KEY-CentOS-SIG-Storage' "  # noqa: E501
+        expectCmd += ">>/etc/yum.repos.d/ceph.repo && "
+        expectCmd += "echo 'enabled=1' "
+        expectCmd += ">>/etc/yum.repos.d/ceph.repo && "
+        expectCmd += "echo 'metalink=https://mirrors.centos.org/metalink?repo=centos-storage-sig-ceph-reef-9-stream&arch=$basearch' "  # noqa: E501
+        expectCmd += ">>/etc/yum.repos.d/ceph.repo"
         self.assertEqual(expectCmd, result)
 
-    def test_enable_repos_centos_multiple(self):
+# NOTE(gkoper): test enabling multiple repos
+#               (test_enable_repos_centos_multiple in master)
+    def test_enable_repos_centos_arch(self):
         template_vars = {
-            'base_arch': 'x86_64',
+            'base_arch': 'aarch64',
             'base_distro': 'centos',
             'base_package_type': 'rpm',
         }
 
-        result = methods.handle_repos(template_vars, ['grafana', 'ceph'],
-                                      'enable')
-        expectCmd = 'RUN dnf config-manager  --enable grafana '
-        expectCmd += '--enable centos-ceph-squid || true'
+        result = methods.handle_repos(template_vars, ['grafana'], 'enable')
+        expectCmd = "RUN echo '[grafana]' "
+        expectCmd += ">/etc/yum.repos.d/grafana.repo && "
+        expectCmd += "echo 'gpgcheck=1' "
+        expectCmd += ">>/etc/yum.repos.d/grafana.repo && "
+        expectCmd += "echo 'gpgkey=https://rpm.grafana.com/gpg.key' "
+        expectCmd += ">>/etc/yum.repos.d/grafana.repo && "
+        expectCmd += "echo 'enabled=1' "
+        expectCmd += ">>/etc/yum.repos.d/grafana.repo && "
+        expectCmd += "echo 'baseurl=https://rpm.grafana.com' "
+        expectCmd += ">>/etc/yum.repos.d/grafana.repo"
         self.assertEqual(expectCmd, result)
 
     def test_enable_repos_debian(self):
@@ -144,30 +170,6 @@ class MethodsTest(base.TestCase):
         expectCmd += "echo 'Signed-By: /etc/kolla/apt-keys/rabbitmq.gpg' "
         expectCmd += ">>/etc/apt/sources.list.d/rabbitmq.sources"
 
-        self.assertEqual(expectCmd, result)
-
-    def test_disable_repos_centos(self):
-        template_vars = {
-            'base_arch': 'x86_64',
-            'base_distro': 'centos',
-            'base_package_type': 'rpm',
-        }
-
-        result = methods.handle_repos(template_vars, ['grafana'], 'disable')
-        expectCmd = 'RUN dnf config-manager  --disable grafana || true'
-        self.assertEqual(expectCmd, result)
-
-    def test_disable_repos_centos_multiple(self):
-        template_vars = {
-            'base_arch': 'x86_64',
-            'base_distro': 'centos',
-            'base_package_type': 'rpm',
-        }
-
-        result = methods.handle_repos(template_vars, ['grafana', 'ceph'],
-                                      'disable')
-        expectCmd = 'RUN dnf config-manager  --disable grafana '
-        expectCmd += '--disable centos-ceph-squid || true'
         self.assertEqual(expectCmd, result)
 
     # NOTE(hrw): there is no disabling of repos for Debian/Ubuntu
