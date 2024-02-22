@@ -138,9 +138,9 @@ _PROFILE_OPTS = [
 
 hostarch = os.uname()[4]
 if hostarch == 'aarch64':
-    debianarch = 'arm64'
+    debian_arch = 'arm64'
 elif hostarch == 'x86_64':
-    debianarch = 'amd64'
+    debian_arch = 'amd64'
 
 _CLI_OPTS = [
     cfg.StrOpt('base', short='b', default='rocky',
@@ -153,7 +153,6 @@ _CLI_OPTS = [
     cfg.StrOpt('base-arch', default=hostarch,
                choices=BASE_ARCH,
                help='The base architecture. Default is same as host.'),
-    cfg.StrOpt('debian-arch', default=debianarch),
     cfg.BoolOpt('use-dumb-init', default=True,
                 help='Use dumb-init as init system in containers'),
     cfg.BoolOpt('debug', short='d', default=False,
@@ -378,4 +377,3 @@ def parse(conf, args, usage=None, prog=None,
     if not conf.base_image:
         conf.base_image = DEFAULT_BASE_TAGS[conf.base]['name']
 
-    conf.debian_arch = 'amd64'
