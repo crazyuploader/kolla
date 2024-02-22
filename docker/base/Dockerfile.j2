@@ -54,13 +54,6 @@ COPY dnf.conf /etc/dnf/dnf.conf
 
 #### BEGIN REPO ENABLEMENT
 {% set base_yum_repo_files = [
-    'grafana.repo',
-    'influxdb.repo',
-    'mariadb.repo',
-    'opensearch.repo',
-    'proxysql.repo',
-    'rabbitmq_rabbitmq-server.repo',
-    'td.repo',
 ] %}
 
 {% set base_yum_url_packages = [
@@ -69,23 +62,12 @@ COPY dnf.conf /etc/dnf/dnf.conf
 {% set base_yum_repo_keys = [
 ] %}
 
-{% if base_arch == 'x86_64' %}
-    {% set base_yum_repo_files = base_yum_repo_files + [
-        'rabbitmq_rabbitmq-erlang.repo',
-    ] %}
-
-{% elif base_arch == 'aarch64' %}
-    {% set base_yum_repo_files = base_yum_repo_files + [
-        'hrw-copr-erlang-for-rabbitmq.repo',
-    ] %}
-
 {#
 SHA1 keys are not supported in RHEL9: https://github.com/rpm-software-management/rpm/issues/1977
         'https://packages.erlang-solutions.com/rpm/erlang_solutions.asc',
  #}
     {% set base_yum_repo_keys = base_yum_repo_keys + [
     ] %}
-{% endif %}
 
 {%- for repo_file in base_yum_repo_files | customizable('yum_repo_files') %}
 COPY {{ repo_file }} /etc/yum.repos.d/{{ repo_file }}
@@ -117,6 +99,9 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
 {%- if not loop.last %} \{% endif %}
 {% endfor -%}
 
+{# NOTE(mnasiadka): Remove all pre-existing repo files #}
+RUN find /etc/yum.repos.d -type f ! -name "centos*.repo" ! -name "rocky*.repo" -exec rm -f {} \;
+
 {% for cmd in rpm_setup %}
 {{ cmd }}
 {% endfor %}
@@ -130,43 +115,12 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
 ] %}
 
 {% set base_centos_yum_repo_packages = [
-    'centos-release-ceph-reef',
-    'centos-release-nfv-openvswitch',
-    'centos-release-opstools',
-    'epel-release',
 ] %}
 
 # We need 'dnf-plugins-core' for 'dnf config-manager'
 {% set base_centos_yum_repo_packages = base_centos_yum_repo_packages + [
     'dnf-plugins-core'
 ] %}
-{% set base_centos_yum_repos_to_enable = [
-] %}
-
-# FIXME(hrw): entries not starting with 'centos-' (and 'centos-nfv-ovs') are
-# from delorean or rdo-release-* package
-# https://review.rdoproject.org/r/c/rdo-infra/ansible-role-dlrn/+/33241
-{% set base_centos_yum_repos_to_disable = [
-    'centos-ceph-reef',
-    'centos-nfv-openvswitch',
-    'centos-opstools',
-    'centos9-nfv-ovs',
-    'centos9-opstools',
-    'centos9-rabbitmq',
-    'centos9-storage',
-    'epel',
-    'influxdb',
-    'opensearch-2.x',
-    'opensearch-dashboards-2.x',
-] %}
-
-{% if base_arch == 'aarch64' %}
-
-{# NOTE(hrw): delorean-deps.repo may force x86-64 repos #}
-
-RUN sed -i -e "s/x86_64/aarch64/g" /etc/yum.repos.d/delorean-deps.repo
-
-{% endif %}
 
 RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("centos_yum_repo_packages"), chain=True, clean=False) }}
 
