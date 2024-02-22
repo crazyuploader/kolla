@@ -10,12 +10,33 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from kolla.image.utils import LOG
 import os
 import typing as t
 
 import yaml
 
 from jinja2 import pass_context
+
+APT_ARCH = "echo 'Architectures: {arch}' \
+>>/etc/apt/sources.list.d/{repo}.sources"
+APT_REPO = "echo 'Uris: {url}' >/etc/apt/sources.list.d/{repo}.sources && \
+echo 'Components: {component}' >>/etc/apt/sources.list.d/{repo}.sources && \
+echo 'Types: deb' >>/etc/apt/sources.list.d/{repo}.sources && \
+echo 'Suites: {suite}' >>/etc/apt/sources.list.d/{repo}.sources && \
+echo 'Signed-By: /etc/kolla/apt-keys/{gpg_key}' \
+>>/etc/apt/sources.list.d/{repo}.sources"
+DNF_BASEURL = "&& echo 'baseurl={baseurl}' >>/etc/yum.repos.d/{repo}.repo"
+DNF_ENABLE = "dnf config-manager enable {repo} || true"
+DNF_DISABLE = "dnf config-manager disable {repo} || true"
+DNF_METALINK = "&& echo 'metalink={metalink}' >>/etc/yum.repos.d/{repo}.repo"
+DNF_MIRRORLIST = "&& \
+echo 'mirrorlist= mirrorlist} >>/etc/yum.repos.d/{repo}.repo"
+DNF_REPO = "echo '[{name}]' >etc/yum.repos.d/{repo}.repo && \
+echo 'name={name}' >>etc/yum.repos.d/{repo}.repo && \
+echo 'gpgcheck={gpgcheck}' >>etc/yum.repos.d/{repo}.repo && \
+echo 'gpgkey={gpgkey}' >>etc/yum.repos.d/{repo}.repo && \
+echo 'enabled=1' >>etc/yum.repos.d/{repo}.repo"
 
 
 def debian_package_install(packages, clean_package_cache=True):
@@ -81,13 +102,6 @@ def handle_repos(context, reponames, mode):
     Distro/arch are not required to have all entries - we ignore missing ones.
     """
 
-    if mode == 'enable':
-        rpm_switch = '--enable'
-    elif mode == 'disable':
-        rpm_switch = '--disable'
-    else:
-        raise KeyError
-
     if not isinstance(reponames, list):
         raise TypeError("First argument should be a list of repositories")
 
@@ -115,38 +129,48 @@ def handle_repos(context, reponames, mode):
 
     for repo in reponames:
         try:
-            if base_package_type == 'rpm':
-                commands += ' %s %s' % (rpm_switch, repo_list[repo])
+            if base_package_type == 'rpm' and type(repo) == dict:
+                if mode == 'enable':
+                    commands += DNF_REPO.format(
+                                    gpgcheck=repo_list[repo]['gpgcheck'],
+                                    gpgkey=repo_list[repo]['gpgkey'],
+                                    name=repo_list[repo]['name'],
+                                    repo=repo)
+                    if 'baseurl' in repo_list[repo]:
+                        commands += DNF_BASEURL.format(
+                                        baseurl=repo_list[repo]['baseurl'],
+                                        repo=repo)
+                    elif 'metalink' in repo_list[repo]:
+                        commands += DNF_METALINK.format(
+                                        metalink=repo_list[repo]['metalink'],
+                                        repo=repo)
+                    elif 'mirrorlist' in repo_list[repo]:
+                        commands += DNF_MIRRORLIST.format(
+                                        mirrorlist=repo_list[repo]['mirrorlist'],
+                                        repo=repo)
+                    if repo != reponames[-1]:
+                        commands += " && "
+            elif base_package_type == 'rpm' and type(repo) == string:
+                if mode == 'enable':
+                    commands += DNF_ENABLE.format(repo=repo_list[repo])
+                elif mode == 'disable':
+                    commands += DNF_DISABLE.format(repo=repo_list[repo])
             elif base_package_type == 'deb':
                 if mode == 'enable':
-                    commands += f"""echo 'Uris: {repo_list[repo]['url']}' \
->/etc/apt/sources.list.d/{repo}.sources \
-&& echo 'Components: {repo_list[repo]['component']}' \
->>/etc/apt/sources.list.d/{repo}.sources \
-&& echo 'Types: deb' >>/etc/apt/sources.list.d/{repo}.sources \
-&& echo 'Suites: {repo_list[repo]['suite']}' \
->>/etc/apt/sources.list.d/{repo}.sources \
-&& echo 'Signed-By: /etc/kolla/apt-keys/{repo_list[repo]['gpg_key']}' \
->>/etc/apt/sources.list.d/{repo}.sources \
-&& """
+                    commands += APT_REPO.format(
+                                    component=repo_list[repo]['component'],
+                                    gpg_key=repo_list[repo]['gpg_key'],
+                                    suite=repo_list[repo]['suite'],
+                                    url=repo_list[repo]['url'],
+                                    repo=repo)
                     if repo_list[repo]['arch']:
-                        commands += f"""echo 'Architectures: \
-{repo_list[repo]['arch']}' \
->>/etc/apt/sources.list.d/{repo}.sources \
-&& """
-        except KeyError:
-            # NOTE(hrw): we ignore missing repositories for a given
-            # distro/arch
-            pass
-
-    if base_package_type == 'rpm' and commands:
-        # NOTE(hrw): if commands is empty then no repos are enabled
-        # otherwise we need to add command to handle repositories
-        # NOTE(hrw) dnf errors out if we enable unknown repo
-        commands = 'dnf config-manager %s || true' % commands
-    elif base_package_type == 'deb':
-        # NOTE(hrw): Debian commands end with '&&'
-        commands = commands[0:-4]
+                        commands += APT_ARCH.format(
+                                    arch=repo_list[repo]['arch'],
+                                    repo=repo)
+                    if repo != reponames[-1]:
+                        commands += " && "
+        except KeyError as e:
+            LOG.error("An exception occurred: %s", e)
 
     if commands:
         commands = "RUN %s" % commands
