@@ -129,10 +129,6 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
 ] %}
 
 {% set base_centos_yum_repo_packages = [
-    'centos-release-ceph-reef',
-    'centos-release-nfv-openvswitch',
-    'centos-release-opstools',
-    'epel-release',
 ] %}
 
 # We need 'dnf-plugins-core' for 'dnf config-manager'
@@ -146,17 +142,9 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
 # from delorean or rdo-release-* package
 # https://review.rdoproject.org/r/c/rdo-infra/ansible-role-dlrn/+/33241
 {% set base_centos_yum_repos_to_disable = [
-    'centos-ceph-reef',
-    'centos-nfv-openvswitch',
-    'centos-opstools',
-    'centos9-nfv-ovs',
-    'centos9-opstools',
     'centos9-rabbitmq',
     'centos9-storage',
-    'epel',
-    'influxdb',
-    'opensearch-2.x',
-    'opensearch-dashboards-2.x',
+    'centos9-opstools'
 ] %}
 
 {% if base_arch == 'aarch64' %}

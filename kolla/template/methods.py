@@ -81,13 +81,6 @@ def handle_repos(context, reponames, mode):
     Distro/arch are not required to have all entries - we ignore missing ones.
     """
 
-    if mode == 'enable':
-        rpm_switch = '--enable'
-    elif mode == 'disable':
-        rpm_switch = '--disable'
-    else:
-        raise KeyError
-
     if not isinstance(reponames, list):
         raise TypeError("First argument should be a list of repositories")
 
@@ -116,7 +109,35 @@ def handle_repos(context, reponames, mode):
     for repo in reponames:
         try:
             if base_package_type == 'rpm':
-                commands += ' %s %s' % (rpm_switch, repo_list[repo])
+                if repo in repo_list:
+                    if mode == 'enable':
+
+                        commands += f"""echo '[{repo_list[repo]['name']}]' \
+>/etc/yum.repos.d/{repo}.repo \
+&& echo 'gpgcheck={repo_list[repo]['gpgcheck']}' \
+>>/etc/yum.repos.d/{repo}.repo \
+&& echo 'gpgkey={repo_list[repo]['gpgkey']}' \
+>>/etc/yum.repos.d/{repo}.repo \
+&& echo 'enabled=1' \
+>>/etc/yum.repos.d/{repo}.repo"""
+
+                        if 'baseurl' in repo_list[repo]:
+                            commands += f"""echo 'baseurl={repo_list[repo]['baseurl']}' \
+>>/etc/yum.repos.d/{repo}.repo"""
+
+                        elif 'metalink' in repo_list[repo]:
+                            commands += f"""echo 'metalink={repo_list[repo]['metalink']}' \
+>>/etc/yum.repos.d/{repo}.repo"""
+
+                        elif 'mirrorlist' in repo_list[repo]:
+                            commands += f"""echo 'mirrorlist={repo_list[repo]['mirrorlist']} \
+>>/etc/yum.repos.d/{repo}.repo"""
+
+                else:
+                    if mode == 'enable':
+                        commands = f"""dnf config-manager --enable {repo}"""
+                    elif mode == 'disable':
+                        commands = f"""dnf config-manager --disable {repo}"""
             elif base_package_type == 'deb':
                 if mode == 'enable':
                     commands += f"""echo 'Uris: {repo_list[repo]['url']}' \
@@ -127,26 +148,15 @@ def handle_repos(context, reponames, mode):
 && echo 'Suites: {repo_list[repo]['suite']}' \
 >>/etc/apt/sources.list.d/{repo}.sources \
 && echo 'Signed-By: /etc/kolla/apt-keys/{repo_list[repo]['gpg_key']}' \
->>/etc/apt/sources.list.d/{repo}.sources \
-&& """
+>>/etc/apt/sources.list.d/{repo}.sources"""
                     if repo_list[repo]['arch']:
                         commands += f"""echo 'Architectures: \
 {repo_list[repo]['arch']}' \
->>/etc/apt/sources.list.d/{repo}.sources \
-&& """
+>>/etc/apt/sources.list.d/{repo}.sources"""
         except KeyError:
             # NOTE(hrw): we ignore missing repositories for a given
             # distro/arch
             pass
-
-    if base_package_type == 'rpm' and commands:
-        # NOTE(hrw): if commands is empty then no repos are enabled
-        # otherwise we need to add command to handle repositories
-        # NOTE(hrw) dnf errors out if we enable unknown repo
-        commands = 'dnf config-manager %s || true' % commands
-    elif base_package_type == 'deb':
-        # NOTE(hrw): Debian commands end with '&&'
-        commands = commands[0:-4]
 
     if commands:
         commands = "RUN %s" % commands
