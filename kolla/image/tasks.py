@@ -200,6 +200,8 @@ class BuildTask(EngineTask):
 
             if r.status_code == 200:
                 if source.get('sha256'):
+                    self.logger.debug("Base arch is %s", self.conf.base_arch)
+                    self.logger.debug("Debian arch is %s", self.conf.debian_arch)
                     conf_sha = source['sha256'][self.conf.debian_arch]
                     computed_sha = hashlib.sha256(r.content).hexdigest()
                     if conf_sha != computed_sha:
