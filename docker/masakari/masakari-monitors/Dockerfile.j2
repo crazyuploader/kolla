@@ -7,7 +7,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+<<<<<<< PATCH SET (7980e1 WIP: Add support for rpm to repos.yaml)
+RUN dnf config-manager --enable highavailability
+=======
 {{ macros.enable_extra_repos(['hacluster']) }}
+>>>>>>> BASE      (f18b91 Merge "openstack-base: Pin tooz to 5.0.0")
 
 {% if base_package_type == 'rpm' %}
 
