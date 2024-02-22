@@ -200,7 +200,11 @@ class BuildTask(EngineTask):
 
             if r.status_code == 200:
                 if source.get('sha256'):
-                    conf_sha = source['sha256'][self.conf.debian_arch]
+                    if self.conf.base_arch == 'aarch64':
+                        debian_arch = 'arm64'
+                    else:
+                        debian_arch = 'amd64'
+                    conf_sha = source['sha256'][debian_arch]
                     computed_sha = hashlib.sha256(r.content).hexdigest()
                     if conf_sha != computed_sha:
                         self.logger.error("%s SHA256 checksum does not match"
