@@ -33,6 +33,8 @@ UNBUILDABLE_IMAGES = {
     'debian': {
         "openvswitch-netcontrold",
         # https://bugs.launchpad.net/kolla/+bug/2027668
+        "rabbitmq",
+        # https://github.com/rabbitmq/rabbitmq-server/discussions/10599
     },
 
     'rocky': {
@@ -43,6 +45,8 @@ UNBUILDABLE_IMAGES = {
     },
 
     'ubuntu': {
+       "rabbitmq",
+        # https://github.com/rabbitmq/rabbitmq-server/discussions/10599
     },
 
     'ubuntu+aarch64': {
