@@ -34,6 +34,24 @@
       "parentUuid": "ea90842a_7fa298ae",
       "revId": "b6fa1946d4e79042b7d5c86683f8523b18f20516",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaee0115_b849f617",
+        "filename": "docker/ovn/ovn-base/extend_start.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-02-23T11:30:29Z",
+      "side": 1,
+      "message": "I honestly hard disagree on this attitude to refactoring code.\n\nthe benefit of the refactor clearly outweights the small inconsistency of not having the same - useless - code pattern everywhere.\n\nYou can and absolutely should allow iterative code refactoring activities.\n\nBecause if you ask of contributors to refactor code \"everywhere\" they will very likely never do it.\n\nInstead with an incremental approach, you can refactor bad code patterns file by file, or function by function.\n\nThis is also easier to review (nobody can reasonably read thousand line changes).\n\nI\u0027m honestly baffled I have to argue for that, the CompSci literature and the internet is full with arguments about this stuff. This really should not be controversial.\n\nsee e.g. here for a non scientific article why this approach is better:\n\nhttps://medium.com/@klappy/why-you-no-iterative-refactoring-18280a01b123\n\nor to quote someone maybe more authorative - Martin Fowler -:\n\n```\nRefactoring is the first technique I’ve come across that is\nexplicitly about doing iterative development in a controlled\nmanner. It starts with software that currently works but is not\nwell suited to an enhancement you wish to make. \n```\n\nFrom: https://martinfowler.com/distributedComputing/refactoring.pdf\n\nsorry for the rant, but I really wish we could improve our codebase and I feel actively discouraged from doing refactorings myself because it\u0027s always this huge task of \"you have to change this everywhere, in 50k lines of mostly yaml code\".\n\nThis would be much more feasible if we can tackle it file by file.\n\nThanks.",
+      "parentUuid": "b216dfbe_0468dec1",
+      "revId": "b6fa1946d4e79042b7d5c86683f8523b18f20516",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
