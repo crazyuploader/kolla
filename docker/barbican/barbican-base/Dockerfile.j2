@@ -33,6 +33,9 @@ RUN ln -s barbican-base-source/* barbican \
     && {{ macros.install_pip(barbican_base_pip_packages | customizable("pip_packages")) }} \
     && mkdir -p /etc/barbican \
     && cp -r /barbican/etc/barbican/* /etc/barbican/ \
+    && mv /etc/barbican/api_audit_map.conf /etc/barbican/barbican_api_audit_map.conf \
+    && chown barbican:barbican /etc/barbican/barbican-api-paste.ini \
+    && sed -i '/^[^[]/ s/^\([^=]*\):/\1 =/' /etc/barbican/barbican-api-paste.ini \
     && chmod 750 /etc/sudoers.d \
     && chmod 640 /etc/sudoers.d/kolla_barbican_sudoers \
     && touch /usr/local/bin/kolla_barbican_extend_start \
