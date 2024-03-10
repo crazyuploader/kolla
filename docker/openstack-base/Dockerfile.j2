@@ -198,6 +198,7 @@ RUN ln -s openstack-base-source/*requirements* /requirements \
                     in venv (see https://launchpad.net/bugs/1961874).
 #}
     && {{ macros.upper_constraints_remove("ovs") }} \
+    && {{ macros.upper_constraints_version_change("tooz", "6.0.0", "6.0.1") }} \
     && mkdir -p /var/lib/kolla \
     && python3 -m venv --system-site-packages /var/lib/kolla/venv
 
