@@ -22,7 +22,7 @@ information about package sources.
  MariaDB        10.11 (LTS)        `MariaDB Community downloads`_
  Galera         26.4 (LTS)         `MariaDB Community downloads`_
  OpenSearch     2.x                `OpenSearch install guide`_
- ProxySQL       2.4.x              `ProxySQL repository`_
+ ProxySQL       2.6.x              `ProxySQL repository`_
  Rabbitmq       3.10.x             - CentOS:
                                      `Team RabbitMQ 'PackageCloud' repository`_
                                    - Debian/Ubuntu:
