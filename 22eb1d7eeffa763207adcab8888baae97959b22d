@@ -18,6 +18,57 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e934ad_ca36c64d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2024-03-14T15:34:38Z",
+      "side": 1,
+      "message": "This shouldn\u0027t break people using the existing approach of using the image footer or overwriting `grafana_plugins_install` to install custom plugins. It\u0027s slightly nicer this way. I gave it a quick test and it seems fine:\n\nSetting:\n\n`grafana_plugins_append: [timomyl-organisations-panel, vertica-grafana-datasource]`\n\nResults in the expected behaviour:\n\n```\nINFO:kolla.common.utils.grafana:Step 9/11 : RUN grafana-cli plugins install gnocchixyz-gnocchi-datasource \u0026\u0026 grafana-cli\n plugins install grafana-opensearch-datasource \u0026\u0026 grafana-cli plugins install timomyl-organisations-panel \u0026\u0026 grafana-cli\n plugins install vertica-grafana-datasource\n ```",
+      "revId": "22eb1d7eeffa763207adcab8888baae97959b22d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d22b9d95_706b5fc9",
+        "filename": "docker/grafana/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2024-03-14T15:34:38Z",
+      "side": 1,
+      "message": "I\u0027ve checked that grafana-cli doesn\u0027t support installing them all at once to simplify this (in a single command). It doesn\u0027t. This looks good.",
+      "revId": "22eb1d7eeffa763207adcab8888baae97959b22d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "772ba689_45d1174f",
+        "filename": "releasenotes/notes/merge-grafana-plugins-b9a837b9fccff691.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2024-03-14T15:34:38Z",
+      "side": 1,
+      "message": "You could mention that the old way of using the footer still continues to work",
+      "revId": "22eb1d7eeffa763207adcab8888baae97959b22d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37605933_f8e76f39",
