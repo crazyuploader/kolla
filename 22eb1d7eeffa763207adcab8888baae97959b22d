@@ -35,6 +35,23 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f565368_89bdc123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2024-03-18T12:20:13Z",
+      "side": 1,
+      "message": "Looks good, but it seems worth tweaking for the corner case Will pointed out",
+      "revId": "22eb1d7eeffa763207adcab8888baae97959b22d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d22b9d95_706b5fc9",
@@ -83,6 +100,24 @@
       "writtenOn": "2024-03-18T09:45:00Z",
       "side": 1,
       "message": "Just thought... we probably need to make this conditional on grafana_plugins not being an empty list otherwise we will end up with an empty RUN statement.",
+      "revId": "22eb1d7eeffa763207adcab8888baae97959b22d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d179ceb_add0fdab",
+        "filename": "docker/grafana/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2024-03-18T12:20:13Z",
+      "side": 1,
+      "message": "Fair point. It seems unlikely to remove all plugins, and you could just override the block in that case, but still a rough edge that could easily be fixed..\n\n@Dawud, setting this in kolla.yml should trigger the issue:\nkolla_build_customizations:\n    grafana_plugins_remove: [gnocchixyz-gnocchi-datasource, grafana-opensearch-datasource]",
+      "parentUuid": "ad1f44ab_9aac5731",
       "revId": "22eb1d7eeffa763207adcab8888baae97959b22d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
