@@ -325,6 +325,10 @@ RUN ln -s openstack-base-source/* /requirements \
     && sed -i /^ovs=/d /requirements/upper-constraints.txt \
 {# NOTE(mnasiadka): Remove neutron from upper-constraints.txt LP#1979703 #}
     && sed -i /^neutron=/d /requirements/upper-constraints.txt \
+{% if base_package_type == 'deb' %}
+{# NOTE(mnasiadka): Remove pyroute2 from upper-constraints.txt LP#2042954 #}
+    && sed -i s/^pyroute2===0.6.6/pyroute2===0.6.4/ /requirements/upper-constraints.txt \
+{% endif %}
     && mkdir -p /var/lib/kolla \
     && {{ macros.install_pip(['virtualenv'])}} \
     && virtualenv --system-site-packages /var/lib/kolla/venv
