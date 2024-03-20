@@ -160,7 +160,7 @@ class BuildTask(DockerTask):
         return followups
 
     def process_source(self, image, source):
-        if not source['enabled']:
+        if not source.get('enabled'):
             self.logger.debug("Skipping disabled source %s", source['name'])
             return
 
