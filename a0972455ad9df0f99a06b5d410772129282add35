@@ -69,6 +69,24 @@
       "message": "upgrade test fails in test-core-openstack with:\n\n```\n+ openstack server create --wait --image cirros --flavor m1.tiny --key-name mykey --network demo-net kolla_boot_test\nget() takes 1 positional argument but 2 were given\n```\n\nI found this code to be somewhat flaky in that the ipv4 call site has an empty argument which resurfaces here.\n\nI fixed this in the shellcheck change by changing the code to be:\n\n```\nif [[ $IP_VERSION -eq 6 ]]; then\n        # NOTE(yoctozepto): CirrOS has no IPv6 metadata support, hence need to use configdrive\n        openstack server create --wait --image cirros --flavor m1.tiny --key-name mykey --network demo-net --config-drive True \"${name}\"\n    else\n        openstack server create --wait --image cirros --flavor m1.tiny --key-name mykey --network demo-net \"${name}\"\n    fi\n```\n\ncurrently it is this instead:\n\n```\n\n    if [[ $IP_VERSION -eq 6 ]]; then\n        # NOTE(yoctozepto): CirrOS has no IPv6 metadata support, hence need to use configdrive\n        server_create_extra\u003d\"${server_create_extra} --config-drive True\"\n    fi\n\n    openstack server create --wait --image cirros --flavor m1.tiny --key-name mykey --network demo-net ${server_create_extra} ${name}\n```\n\nthe current version has the disadvantage to supply the `server_create_extra` var to the openstack server create command, even if it is empty, and it is empty by default in the ipv4 case which led to errors in the shellcheck change because you suddenly have `\u0027\u0027` on the command line.\n\nNot 100% sure this is the same error here, but it might be the case.",
       "revId": "a0972455ad9df0f99a06b5d410772129282add35",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a137ecfd_4c055429",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-03-20T16:59:20Z",
+      "side": 1,
+      "message": "I actually think this must be something else, because we don\u0027t see spurious \u0027\u0027 on the commandline and also the specific error message was afaik another one.",
+      "parentUuid": "0a05f69b_c500bf80",
+      "revId": "a0972455ad9df0f99a06b5d410772129282add35",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
