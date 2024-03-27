@@ -320,9 +320,8 @@ class BuildTask(EngineTask):
                         file_name = archive.split('/')[-1]
                         file_extension = file_name.split('-')[-2]
                         full_file_name = file_name + '.' + file_extension
-                        self.logger.debug('"Debug bialego z tarfile:" %s' , full_file_name)
                         archive_location = os.path.join(items_path, full_file_name)
-                        shutil.move(archive, archive_location)          
+                        shutil.move(archive, archive_location)
             else:
                 try:
                     os.mkdir(items_path)
@@ -344,7 +343,7 @@ class BuildTask(EngineTask):
             def reset_userinfo(tarinfo):
                 tarinfo.uid = tarinfo.gid = 0
                 tarinfo.uname = tarinfo.gname = "root"
-                return tarinfo           
+                return tarinfo
             with tarfile.open(arc_path, 'w') as tar:
                 tar.add(items_path, arcname=arcname, filter=reset_userinfo)
             return len(os.listdir(items_path))
