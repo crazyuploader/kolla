@@ -177,7 +177,6 @@ class BuildTask(EngineTask):
             return
 
         dest_archive = os.path.join(image.path, source['name'] + '-archive')
-
         # NOTE(mgoddard): Change ownership of files to root:root. This
         # avoids an issue introduced by the fix for git CVE-2022-24765,
         # which breaks PBR when the source checkout is not owned by the
@@ -265,7 +264,6 @@ class BuildTask(EngineTask):
 
         # Set time on destination archive to epoch 0
         os.utime(dest_archive, (0, 0))
-
         return dest_archive
 
     def update_buildargs(self):
@@ -297,7 +295,7 @@ class BuildTask(EngineTask):
 
         def make_an_archive(items, arcname, item_child_path=None):
             if not item_child_path:
-                item_child_path = arcname
+                item_child_path = arcname 
             archives = list()
             items_path = os.path.join(image.path, item_child_path)
             for item in items:
@@ -306,11 +304,25 @@ class BuildTask(EngineTask):
                     raise ArchivingError
                 if archive_path:
                     archives.append(archive_path)
+
             if archives:
                 for archive in archives:
-                    _test_malicious_tarball(archive, items_path)
-                    with tarfile.open(archive, 'r') as archive_tar:
-                        archive_tar.extractall(path=items_path)  # nosec
+                    if tarfile.is_tarfile(archive):
+                        _test_malicious_tarball(archive, items_path)
+                        with tarfile.open(archive, 'r') as archive_tar:
+                            archive_tar.extractall(path=items_path)  # nosec
+                else:
+                    for archive in archives:
+                        try:
+                            os.mkdir(items_path)
+                        except:
+                            pass
+                        file_name = archive.split('/')[-1]
+                        file_extension = file_name.split('-')[-2]
+                        full_file_name = file_name + '.' + file_extension
+                        self.logger.debug('"Debug bialego z tarfile:" %s' , full_file_name)
+                        archive_location = os.path.join(items_path, full_file_name)
+                        shutil.move(archive, archive_location)          
             else:
                 try:
                     os.mkdir(items_path)
@@ -325,7 +337,6 @@ class BuildTask(EngineTask):
                         image.status = Status.CONNECTION_ERROR
                         raise ArchivingError
             arc_path = os.path.join(image.path, '%s-archive' % arcname)
-
             # NOTE(jneumann): Change ownership of files to root:root. This
             # avoids an issue introduced by the fix for git CVE-2022-24765,
             # which breaks PBR when the source checkout is not owned by the
@@ -333,8 +344,7 @@ class BuildTask(EngineTask):
             def reset_userinfo(tarinfo):
                 tarinfo.uid = tarinfo.gid = 0
                 tarinfo.uname = tarinfo.gname = "root"
-                return tarinfo
-
+                return tarinfo           
             with tarfile.open(arc_path, 'w') as tar:
                 tar.add(items_path, arcname=arcname, filter=reset_userinfo)
             return len(os.listdir(items_path))
