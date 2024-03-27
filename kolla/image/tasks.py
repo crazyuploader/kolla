@@ -297,7 +297,7 @@ class BuildTask(EngineTask):
 
         def make_an_archive(items, arcname, item_child_path=None):
             if not item_child_path:
-                item_child_path = arcname
+                item_child_path = arcname 
             archives = list()
             items_path = os.path.join(image.path, item_child_path)
             for item in items:
@@ -306,11 +306,29 @@ class BuildTask(EngineTask):
                     raise ArchivingError
                 if archive_path:
                     archives.append(archive_path)
+
             if archives:
                 for archive in archives:
-                    _test_malicious_tarball(archive, items_path)
-                    with tarfile.open(archive, 'r') as archive_tar:
-                        archive_tar.extractall(path=items_path)  # nosec
+                    if tarfile.is_tarfile(archive):
+                        _test_malicious_tarball(archive, items_path)
+                        with tarfile.open(archive, 'r') as archive_tar:
+                            archive_tar.extractall(path=items_path)  # nosec
+                else:
+                    #NOTE(gbialas):This is an atempt to add support
+                    #for instaling rpm/deb files in containers build,
+                    #without rewriting whole script. Current aproach
+                    #is that only tar.gz archives are used during builds,
+                    #and this using current loginc to implement that.
+                    for archive in archives:
+                        try:
+                            os.mkdir(items_path)
+                        except:
+                            pass
+                        file_name = archive.split('/')[-1]
+                        file_extension = file_name.split('-')[-2]
+                        full_file_name = file_name + '.' + file_extension
+                        archive_location = os.path.join(items_path, full_file_name)
+                        shutil.move(archive, archive_location)
             else:
                 try:
                     os.mkdir(items_path)
@@ -325,7 +343,6 @@ class BuildTask(EngineTask):
                         image.status = Status.CONNECTION_ERROR
                         raise ArchivingError
             arc_path = os.path.join(image.path, '%s-archive' % arcname)
-
             # NOTE(jneumann): Change ownership of files to root:root. This
             # avoids an issue introduced by the fix for git CVE-2022-24765,
             # which breaks PBR when the source checkout is not owned by the
@@ -334,7 +351,6 @@ class BuildTask(EngineTask):
                 tarinfo.uid = tarinfo.gid = 0
                 tarinfo.uname = tarinfo.gname = "root"
                 return tarinfo
-
             with tarfile.open(arc_path, 'w') as tar:
                 tar.add(items_path, arcname=arcname, filter=reset_userinfo)
             return len(os.listdir(items_path))
