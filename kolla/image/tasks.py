@@ -306,6 +306,7 @@ class BuildTask(EngineTask):
                     raise ArchivingError
                 if archive_path:
                     archives.append(archive_path)
+
             if archives:
                 for archive in archives:
                     if tarfile.is_tarfile(archive):
@@ -313,8 +314,25 @@ class BuildTask(EngineTask):
                         with tarfile.open(archive, 'r') as archive_tar:
                             archive_tar.extractall(path=items_path)  # nosec
                     else:
+<<<<<<< PATCH SET (e70a54 adding rpm/deb support)
+                    # NOTE(gbialas):Create plugins dir if does not
+                    # exist, move the downloaded file and restore
+                    # file extension for clarity file if it's not a tarball
+                      for archive in archives:
+                          try:
+                              os.mkdir(items_path)
+                          except Exception:
+                              pass
+                          file_name = archive.split('/')[-1]
+                          file_extension = file_name.split('-')[-2]
+                          full_file_name = file_name + '.' + file_extension
+                          archive_location = os.path.join(items_path,
+                                                          full_file_name)
+                          shutil.move(archive, archive_location)
+=======
                         self.logger.error("Archive %s is not a tarfile", archive)
                         raise ArchivingError
+>>>>>>> BASE      (dedfe7 Check if archive is tarfile)
             else:
                 try:
                     os.mkdir(items_path)
