@@ -407,6 +407,61 @@ SOURCES = {
                      'releases/download/v${version}/'
                      'prometheus'
                      '-${version}.linux-${debian_arch}.tar.gz')},
+<<<<<<< PATCH SET (e0e8ed add scaphandre image)
+    'sahara-base': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/sahara/'
+                     'sahara-${openstack_branch}.tar.gz')},
+    'sahara-base-plugin-ambari': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/sahara-plugin-ambari/'
+                     'sahara-plugin-ambari-${openstack_branch}.tar.gz')},
+    'sahara-base-plugin-cdh': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/sahara-plugin-cdh/'
+                     'sahara-plugin-cdh-${openstack_branch}.tar.gz')},
+    'sahara-base-plugin-mapr': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/sahara-plugin-mapr/'
+                     'sahara-plugin-mapr-${openstack_branch}.tar.gz')},
+    'sahara-base-plugin-spark': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/sahara-plugin-spark/'
+                     'sahara-plugin-spark-${openstack_branch}.tar.gz')},
+    'sahara-base-plugin-storm': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/sahara-plugin-storm/'
+                     'sahara-plugin-storm-${openstack_branch}.tar.gz')},
+    'sahara-base-plugin-vanilla': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/sahara-plugin-vanilla/'
+                     'sahara-plugin-vanilla-${openstack_branch}.tar.gz')},
+    'scaphandre-plugin-deb': {
+        'version': '1.0.0',
+        'type': 'url',
+        'sha256': {
+           'amd64': '2ea5325164d9e44663f75719329259e2eca9586e9c83862950f206593794cc43'},  # noqa: E501
+        'location': ('https://github.com/'
+                     'hubblo-org/scaphandre/'
+                     'releases/download/v${version}/'
+                     'scaphandre'
+                     '_v${version}-deb12_${debian_arch}.deb')},
+    'scaphandre-plugin-rpm': {
+        'version': '1.0.0',
+        'type': 'url',
+        'sha256': {
+            'amd64': 'c7175c40e7f93729c7d393bf2eeab23a9d8d030b598f78b154143089a033422e'},  # noqa: E501
+        'location': ('https://github.com/'
+                     'hubblo-org/scaphandre/'
+                     'releases/download/v${version}/'
+                     'scaphandre'
+                     '-${version}-1.el9.x86_64.rpm')},
+    'senlin-base': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/senlin/'
+                     'senlin-${openstack_branch}.tar.gz')},
+=======
+>>>>>>> BASE      (d74c82 adding rpm/deb support)
     'skyline-apiserver': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/skyline-apiserver/'
