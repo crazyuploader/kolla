@@ -407,6 +407,30 @@ SOURCES = {
                      'releases/download/v${version}/'
                      'prometheus'
                      '-${version}.linux-${debian_arch}.tar.gz')},
+    'scaphandre-plugin-deb': {
+        'version': '1.0.0',
+        'type': 'url',
+        'sha256': {
+           'amd64': '2ea5325164d9e44663f75719329259e2eca9586e9c83862950f206593794cc43'},  # noqa: E501
+        'location': ('https://github.com/'
+                     'hubblo-org/scaphandre/'
+                     'releases/download/v${version}/'
+                     'scaphandre'
+                     '_v${version}-deb12_${debian_arch}.deb')},
+    'scaphandre-plugin-rpm': {
+        'version': '1.0.0',
+        'type': 'url',
+        'sha256': {
+            'amd64': 'c7175c40e7f93729c7d393bf2eeab23a9d8d030b598f78b154143089a033422e'},  # noqa: E501
+        'location': ('https://github.com/'
+                     'hubblo-org/scaphandre/'
+                     'releases/download/v${version}/'
+                     'scaphandre'
+                     '-${version}-1.el9.x86_64.rpm')},
+    'senlin-base': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/senlin/'
+                     'senlin-${openstack_branch}.tar.gz')},
     'skyline-apiserver': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/skyline-apiserver/'
