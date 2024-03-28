@@ -1,0 +1,39 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% set scaphandre_user = 'scaphandre' %}
+
+{% block scaphandre_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.configure_user(name=scaphandre_user) }}
+
+COPY scaphandre_sudoers /etc/sudoers.d/kolla_scaphandre_sudoers
+ADD plugins-archive /
+
+{% if base_package_type == 'rpm' %}
+{% block scapahndre_rpm_install %}
+
+RUN dnf install -y /plugins/scaphandre-plugin-rpm-archive.rpm
+
+{% endblock %}
+
+{% elif base_package_type == 'deb' %}
+{% block scapahndre_deb_install %}
+
+RUN apt install /plugins/scaphandre-plugin-deb-archive.deb
+
+{% endblock %}
+{% endif %}
+
+COPY configure_sys.sh /configure_sys.sh
+RUN chmod 750 /configure_sys.sh
+
+{% block scaphandre_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER {{ scaphandre_user }}
