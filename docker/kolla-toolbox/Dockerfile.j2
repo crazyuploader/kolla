@@ -31,6 +31,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'openssh-clients',
         'openssl-devel',
         'openvswitch',
+        'python3.11',
         'python3-devel',
         'rabbitmq-server-3.13.*'
     ] %}
@@ -64,7 +65,7 @@ RUN mkdir -p /requirements \
 ENV PATH {{ venv_path }}/bin:$PATH
 
 {% set kolla_toolbox_pip_packages = [
-        'ansible-core==2.14.*',
+        'ansible-core==2.16.*',
         'cmd2',
         'influxdb',
         'openstacksdk',
