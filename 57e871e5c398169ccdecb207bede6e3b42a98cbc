@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0b21210_830e7ba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-04-02T09:37:35Z",
+      "side": 1,
+      "message": "job kolla-ansible-debian-upgrade fails in check-logs.sh with critical errors in:\nhttps://zuul.opendev.org/t/openstack/build/92f59659d69d4e5ca63a9b5190890f75/log/primary/logs/kolla/all-CRITICAL.txt\n\n\n```\n/var/log/kolla/nova/privsep-helper.log\n\n2024-03-28 11:01:27.496 1065 CRITICAL privsep [-] Unhandled error: FileNotFoundError: [Errno 2] No such file or directory\n```\n\nthe complete errror is:\n\n```\n2024-03-28 11:01:27.496 1065 CRITICAL privsep [-] Unhandled error: FileNotFoundError: [Errno 2] No such file or directory\n\n2024-03-28 11:01:27.496 1065 ERROR privsep Traceback (most recent call last):\n\n2024-03-28 11:01:27.496 1065 ERROR privsep   File \"/var/lib/kolla/venv/bin/privsep-helper\", line 8, in \u003cmodule\u003e\n\n2024-03-28 11:01:27.496 1065 ERROR privsep     sys.exit(helper_main())\n\n2024-03-28 11:01:27.496 1065 ERROR privsep              ^^^^^^^^^^^^^\n\n2024-03-28 11:01:27.496 1065 ERROR privsep   File \"/var/lib/kolla/venv/lib/python3.11/site-packages/oslo_privsep/daemon.py\", line 568, in helper_main\n\n2024-03-28 11:01:27.496 1065 ERROR privsep     sock.connect(cfg.CONF.privsep_sock_path)\n\n2024-03-28 11:01:27.496 1065 ERROR privsep FileNotFoundError: [Errno 2] No such file or directory\n\n2024-03-28 11:01:27.496 1065 ERROR privsep \n```\n\nit seems a socket was not reachable, looking at the traceback.",
+      "revId": "57e871e5c398169ccdecb207bede6e3b42a98cbc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c55e4441_7e8a9ba4",
         "filename": "docker/frr/Dockerfile.j2",
         "patchSetId": 30
