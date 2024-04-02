@@ -95,6 +95,17 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/designate-dashboard/'
                      'designate-dashboard-${openstack_branch}.tar.gz')},
+<<<<<<< PATCH SET (4fd65f horizon/neutron: Add FWaaS plugin)
+    'horizon-plugin-fwaas-dashboard': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/neutron-fwaas-dashboard/'
+                     'neutron-fwaas-dashboard-${openstack_branch}.tar.gz')},
+    'horizon-plugin-freezer-web-ui': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/freezer-web-ui/'
+                     'freezer-web-ui-${openstack_branch}.tar.gz')},
+=======
+>>>>>>> BASE      (c9e46b Merge "[release] Use Caracal sources by default")
     'horizon-plugin-heat-dashboard': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/heat-dashboard/'
@@ -213,6 +224,10 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/neutron/'
                      'neutron-${openstack_branch}.tar.gz')},
+    'neutron-base-plugin-neutron-fwaas': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/neutron-fwaas/'
+                     'neutron-fwaas-${openstack_branch}.tar.gz')},
     'neutron-base-plugin-networking-baremetal': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/networking-baremetal/'

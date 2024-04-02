@@ -69,6 +69,25 @@ function config_designate_dashboard {
     done
 }
 
+<<<<<<< PATCH SET (4fd65f horizon/neutron: Add FWaaS plugin)
+function config_fwaas_dashboard {
+    for file in ${SITE_PACKAGES}/neutron_fwaas_dashboard/enabled/_*[^__].py; do
+        config_dashboard "${ENABLE_FWAAS:-no}" \
+            "${SITE_PACKAGES}/neutron_fwaas_dashboard/enabled/${file##*/}" \
+            "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
+    done
+}
+
+function config_freezer_ui {
+    for file in ${SITE_PACKAGES}/disaster_recovery/enabled/_*[^__].py; do
+        config_dashboard "${ENABLE_FREEZER:-no}" \
+            "${SITE_PACKAGES}/disaster_recovery/enabled/${file##*/}" \
+            "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
+    done
+}
+
+=======
+>>>>>>> BASE      (c9e46b Merge "[release] Use Caracal sources by default")
 function config_heat_dashboard {
     for file in ${SITE_PACKAGES}/heat_dashboard/enabled/_*[^__].py; do
         config_dashboard "${ENABLE_HEAT:-no}" \
@@ -225,6 +244,11 @@ function settings_changed {
 config_blazar_dashboard
 config_cloudkitty_dashboard
 config_designate_dashboard
+<<<<<<< PATCH SET (4fd65f horizon/neutron: Add FWaaS plugin)
+config_fwaas_dashboard
+config_freezer_ui
+=======
+>>>>>>> BASE      (c9e46b Merge "[release] Use Caracal sources by default")
 config_heat_dashboard
 config_ironic_dashboard
 config_magnum_dashboard
