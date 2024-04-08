@@ -101,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ebb0fff_422f9783",
+        "filename": "kolla/image/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-04-08T15:59:16Z",
+      "side": 1,
+      "message": "yes, this is correct, we patch the sources before we build the image with kolla, see:\n\nhttps://github.com/osism/container-images-kolla/tree/main/scripts\n\nfor the actual scripts and:\n\nhttps://github.com/osism/container-images-kolla/blob/main/playbooks/build.yml#L32\n\nfor the call site (ansible playbook just calling these scripts in the alphabetical order).\n\nthe patches are in https://github.com/osism/container-images-kolla/tree/main/patches\n\nand we try to keep this list as small as possible, but not all stuff is wanted by all upstreams. Still, the list of patches is rather small.\n\nI\u0027m not sure what the history there is, so why we first patch and then do kolla-build. I guess it was easier to first clone repos, apply patches and then utilize plain kolla-build without having to patch kolla-build itself too.",
+      "parentUuid": "e960867f_5229fe00",
+      "range": {
+        "startLine": 920,
+        "startChar": 4,
+        "endLine": 920,
+        "endChar": 33
+      },
+      "revId": "268b04518659c5ea827ae6f4e6cb0e9a8ca0be37",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f41f5986_c7d29b0f",
         "filename": "patches/.dockerignore",
         "patchSetId": 1
