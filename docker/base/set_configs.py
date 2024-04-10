@@ -25,9 +25,15 @@ import sys
 
 
 # TODO(rhallisey): add docstring.
-logging.basicConfig()
+logging.basicConfig(
+    format='%(asctime)s.%(msecs)03d %(levelname)s %(message)s',
+    level=logging.INFO, datefmt='%Y-%m-%d %H:%M:%S'
+)
 LOG = logging.getLogger(__name__)
 LOG.setLevel(logging.INFO)
+
+KOLLA_DEFAULTS = "/etc/kolla/defaults"
+KOLLA_DEFAULTS_STATE = KOLLA_DEFAULTS + '/' + 'state'
 
 
 class ExitingException(Exception):
@@ -296,8 +302,68 @@ def load_config():
     return config
 
 
+def default_exist(path):
+    if os.path.exists(KOLLA_DEFAULTS_STATE):
+        with open(KOLLA_DEFAULTS_STATE, 'r') as f:
+            state = json.load(f)
+        return path in state
+    return False
+
+
+def save_defaults(config):
+    if 'config_files' in config:
+        if not os.path.exists(KOLLA_DEFAULTS):
+            os.makedirs(KOLLA_DEFAULTS)
+        if not os.path.exists(KOLLA_DEFAULTS_STATE):
+            with open(KOLLA_DEFAULTS_STATE, 'w') as f:
+                f.write('{}')
+        for data in config['config_files']:
+            src = data['source']
+            dst = data['dest']
+            dflt = KOLLA_DEFAULTS + dst
+            if os.path.exists(src):
+                copy = {'source': dst, 'preserve_properties': True}
+                if os.path.exists(dst):
+                    copy['dest'] = dflt
+                    if not default_exist(dst):
+                        config_file = ConfigFile(**copy)
+                        config_file.copy()
+                else:
+                    copy['dest'] = 'ABSENT'
+                with open(KOLLA_DEFAULTS_STATE, 'r') as f:
+                    state = json.load(f)
+                    state[copy['source']] = copy
+                with open(KOLLA_DEFAULTS_STATE, 'w') as f:
+                    sorted_state = {
+                        k: v
+                        for k, v in sorted(
+                            state.items(),
+                            key=lambda item: item[1]['dest'] != 'ABSENT'
+                        )
+                    }
+                    json.dump(sorted_state, f, indent=4)
+
+
+def handle_defaults():
+    with open(KOLLA_DEFAULTS_STATE, 'r') as f:
+        state = json.load(f)
+    for k, v in state.items():
+        if v['dest'] == 'ABSENT':
+            if os.path.exists(k):
+                if os.path.isfile(k):
+                    os.remove(k)
+                else:
+                    shutil.rmtree(k)
+        else:
+            v['source'], v['dest'] = v['dest'], v['source']
+            config_file = ConfigFile(**v)
+            config_file.copy()
+
+
 def copy_config(config):
     if 'config_files' in config:
+        save_defaults(config)
+        handle_defaults()
         LOG.info('Copying service configuration files')
         for data in config['config_files']:
             config_file = ConfigFile(**data)
