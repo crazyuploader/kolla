@@ -415,3 +415,95 @@ class ConfigFileTest(base.BaseTestCase):
         self.assertIs(False,
                       config_file._cmp_file('/var/lib/kolla/config_files/bar',
                                             '/foo'))
+
+    @mock.patch('os.makedirs')
+    @mock.patch('os.path.exists', return_value=False)
+    @mock.patch('builtins.open', new_callable=mock.mock_open, read_data="{}")
+    def test_get_defaults_state_no_existing_state(self, mock_open, mock_exists,
+                                                  mock_makedirs):
+        result = set_configs.get_defaults_state()
+        self.assertEqual(result, {})
+        mock_makedirs.assert_called_once_with(set_configs.KOLLA_DEFAULTS,
+                                              exist_ok=True)
+        mock_exists.assert_called_once_with(set_configs.KOLLA_DEFAULTS_STATE)
+        mock_open.assert_not_called()
+
+    @mock.patch('os.makedirs')
+    @mock.patch('os.path.exists')
+    @mock.patch('builtins.open', new_callable=mock.mock_open,
+                read_data='{"foo": "bar"}')
+    def test_get_defaults_state_existing_state(self, mock_open, mock_exists,
+                                               mock_makedirs):
+        # Simulate the state file existing
+        mock_exists.side_effect = [True]
+
+        result = set_configs.get_defaults_state()
+
+        self.assertEqual(result, {"foo": "bar"})
+
+        # Assert that the state file was checked for existence
+        mock_exists.assert_called_once_with(set_configs.KOLLA_DEFAULTS_STATE)
+
+        # Assert that the file was opened for reading
+        mock_open.assert_called_once_with(set_configs.KOLLA_DEFAULTS_STATE,
+                                          'r')
+
+        # Ensure that the directory was not created
+        mock_makedirs.assert_called_once_with(set_configs.KOLLA_DEFAULTS,
+                                              exist_ok=True)
+
+    @mock.patch('builtins.open', new_callable=mock.mock_open)
+    def test_set_defaults_state(self, mock_open):
+        state = {"foo": "bar"}
+        set_configs.set_defaults_state(state)
+
+        mock_open.assert_called_once_with(set_configs.KOLLA_DEFAULTS_STATE,
+                                          'w')
+
+        # Collect all calls to write into a single string
+        written_data = ''.join(
+            call.args[0] for call in mock_open().write.mock_calls)
+
+        # Compare the aggregated data with the expected JSON output
+        self.assertEqual(written_data, json.dumps(state, indent=4))
+
+    @mock.patch('glob.glob', return_value=[])
+    def test_handle_defaults_no_existing_state(self, mock_glob):
+        config_file = [
+            {'source': '/var/lib/kolla/config_files/foo', 'dest': '/foo'}]
+        config = {'config_files': config_file}
+
+        with mock.patch.object(set_configs, 'get_defaults_state',
+                               return_value={}):
+            with mock.patch.object(set_configs,
+                                   'set_defaults_state') \
+                    as mock_set_defaults_state:
+                # Run the handle_defaults function
+                set_configs.handle_defaults(config)
+
+                # Ensure set_defaults_state is called to update the state
+                mock_set_defaults_state.assert_called_once()
+
+                mock_glob.assert_not_called()
+
+    @mock.patch('os.makedirs')
+    @mock.patch.object(set_configs.ConfigFile, 'copy')
+    @mock.patch('os.path.exists', return_value=True)
+    @mock.patch(
+        'builtins.open',
+        new_callable=mock.mock_open,
+        read_data=json.dumps({"bar": {"source": "bar", "dest": "/foo"}}))
+    def test_handle_defaults_copies(self, mock_open, mock_exists, mock_copy,
+                                    mock_makedirs):
+        config = {"config_files": [{"source": "bar", "dest": "/foo"}]}
+        set_configs.handle_defaults(config)
+
+        # Assert that copy was called twice
+        self.assertEqual(mock_copy.call_count, 2)
+
+        # Assert that "/foo" was checked for existence
+        mock_exists.assert_any_call("/foo")
+
+        # Assert that os.makedirs was called to create the directory
+        mock_makedirs.assert_called_once_with('/etc/kolla/defaults',
+                                              exist_ok=True)
