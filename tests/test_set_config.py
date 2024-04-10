@@ -415,3 +415,268 @@ class ConfigFileTest(base.BaseTestCase):
         self.assertIs(False,
                       config_file._cmp_file('/var/lib/kolla/config_files/bar',
                                             '/foo'))
+
+    @mock.patch('os.makedirs')
+    @mock.patch('os.path.exists')
+    @mock.patch('builtins.open', new_callable=mock.mock_open,
+                read_data='{"foo": "bar"}')
+    def test_get_default_state_existing(self, mock_open, mock_exists,
+                                         mock_makedirs):
+        # Simulate file exist
+        mock_exists.side_effect = lambda \
+            path: path == set_configs.KOLLA_DEFAULTS_STATE
+
+        result = set_configs.get_defaults_state()
+
+        mock_makedirs.assert_called_once_with(set_configs.KOLLA_DEFAULTS,
+                                              exist_ok=True)
+        mock_open.assert_called_once_with(
+            set_configs.KOLLA_DEFAULTS_STATE, 'r')
+        self.assertEqual(result, {"foo": "bar"})
+
+    @mock.patch('os.makedirs')
+    @mock.patch('os.path.exists', return_value=False)
+    def test_get_default_state_no_existing(self, mock_exists, mock_makedirs):
+
+        # Simulate file not exist
+        mock_exists.side_effect = lambda \
+            path: path == 'NOT EXIST'
+
+        result = set_configs.get_defaults_state()
+
+        mock_makedirs.assert_called_once_with(set_configs.KOLLA_DEFAULTS,
+                                              exist_ok=True)
+        mock_exists.assert_called_once_with(set_configs.KOLLA_DEFAULTS_STATE)
+
+        self.assertEqual(result, {})
+
+    @mock.patch('builtins.open', new_callable=mock.mock_open)
+    @mock.patch('json.dump')
+    def test_set_default_state(self, mock_json_dump, mock_open):
+        state = {"foo": "bar"}
+
+        set_configs.set_defaults_state(state)
+
+        mock_open.assert_called_once_with(set_configs.KOLLA_DEFAULTS_STATE, 'w')
+        mock_json_dump.assert_called_once_with(state, mock_open(), indent=4)
+
+    @mock.patch.object(set_configs, 'set_defaults_state')
+    @mock.patch.object(set_configs, 'ConfigFile')
+    @mock.patch('os.path.exists')
+    @mock.patch.object(set_configs, 'get_defaults_state', return_value={})
+    def test_handle_defaults_no_existing_default(self, mock_get_defaults_state,
+                                                  mock_exists,
+                                                  mock_config_file,
+                                                  mock_set_defaults_state):
+        config = {
+            'config_files': [
+                {
+                    'source': '/source/file', 'dest': '/dest/file'
+                 }
+            ]
+        }
+
+        # Mock return values
+        mock_exists.return_value = True
+
+        copy = {
+            'source': '/dest/file',
+            'dest': set_configs.KOLLA_DEFAULTS + '/dest/file',
+            'preserve_properties': True
+        }
+
+        expected_state = {
+            '/dest/file': copy
+        }
+
+        # Create a mock instance of ConfigFile
+        mock_config_file_instance = mock_config_file.return_value
+        mock_config_file_instance.copy = mock.MagicMock()
+
+        # Call the function under test
+        set_configs.handle_defaults(config)
+
+        # Verify that get_defaults_state was called once
+        mock_get_defaults_state.assert_called_once()
+
+        # Check that ConfigFile was instantiated with the correct parameters
+        mock_config_file.assert_called_once_with(**copy)
+
+        # Check that the copy method was called on the instance of ConfigFile
+        mock_config_file_instance.copy.assert_called_once()
+
+        # Verify that set_defaults_state was called with the correct state
+        mock_set_defaults_state.assert_called_once_with(expected_state)
+
+    @mock.patch.object(set_configs, 'set_defaults_state')
+    @mock.patch.object(set_configs, 'ConfigFile')
+    @mock.patch('os.path.exists')
+    @mock.patch.object(set_configs, 'get_defaults_state', return_value={})
+    def test_handle_defaults_no_existing_default_no_existing_dst(
+            self, mock_get_defaults_state, mock_exists, mock_config_file,
+            mock_set_defaults_state):
+
+        config = {
+            'config_files': [
+                {
+                    'source': '/source/file', 'dest': '/dest/file'
+                 }
+            ]
+        }
+
+        # Mock the os.path.exists to simulate source exists but dest doesn't
+        def mock_exists_side_effect(path):
+            if path == '/source/file':
+                return True  # Source exists
+            return False  # Destination does not exist
+
+        mock_exists.side_effect = mock_exists_side_effect
+
+        copy = {
+            'source': '/dest/file',
+            'dest': None,
+            'preserve_properties': True
+        }
+
+        expected_state = {
+            '/dest/file': copy
+        }
+
+        # Create a mock instance of ConfigFile
+        mock_config_file_instance = mock_config_file.return_value
+        mock_config_file_instance.copy = mock.MagicMock()
+
+        # Call the function under test
+        set_configs.handle_defaults(config)
+
+        # Verify that get_defaults_state was called once
+        mock_get_defaults_state.assert_called_once()
+
+        # Since dest doesn't exist, ConfigFile should not be instantiated
+        mock_config_file.assert_not_called()
+
+        # Verify that set_defaults_state was called with the correct state
+        mock_set_defaults_state.assert_called_once_with(expected_state)
+
+    @mock.patch.object(set_configs, 'set_defaults_state')
+    @mock.patch.object(set_configs, 'ConfigFile')
+    @mock.patch('os.remove')
+    @mock.patch('shutil.rmtree')
+    @mock.patch('os.path.isfile')
+    @mock.patch('os.path.exists')
+    @mock.patch.object(set_configs, 'get_defaults_state', return_value={
+        "/dest/file": {
+            "source": "/dest/file",
+            "preserve_properties": True,
+            "dest": None
+        }
+    })
+    def test_handle_defaults_existing_default_existing_dst_and_is_file(
+            self, mock_get_defaults_state, mock_exists, mock_isfile,
+            mock_rmtree, mock_remove, mock_config_file,
+            mock_set_defaults_state):
+
+        config = {
+            'config_files': [
+                {
+                    'source': '/source/file', 'dest': '/dest/file'
+                 }
+            ]
+        }
+
+        # Mock return values
+        mock_exists.side_effect = lambda path: path == "/dest/file"
+        mock_isfile.side_effect = lambda path: path == "/dest/file"
+
+        # Expected state after handling defaults
+        expected_state = {
+            "/dest/file": {
+                "source": "/dest/file",
+                "preserve_properties": True,
+                "dest": None
+            }
+        }
+
+        # Create a mock instance of ConfigFile
+        mock_config_file_instance = mock_config_file.return_value
+        mock_config_file_instance.copy = mock.MagicMock()
+
+        # Call the function under test
+        set_configs.handle_defaults(config)
+
+        # Verify that get_defaults_state was called once
+        mock_get_defaults_state.assert_called_once()
+
+        # Check that os.path.isfile was called to verify that the path is a file
+        mock_isfile.assert_called_once_with("/dest/file")
+
+        # Check that os.remove was called for the existing file
+        mock_remove.assert_called_once_with("/dest/file")
+
+        # Ensure that shutil.rmtree was not called since this is a file, not a directory
+        mock_rmtree.assert_not_called()
+
+        # Verify that set_defaults_state was called with the correct state
+        mock_set_defaults_state.assert_called_once_with(expected_state)
+
+    @mock.patch.object(set_configs, 'set_defaults_state')
+    @mock.patch.object(set_configs, 'ConfigFile')
+    @mock.patch('os.remove')
+    @mock.patch('shutil.rmtree')
+    @mock.patch('os.path.isfile')
+    @mock.patch('os.path.exists')
+    @mock.patch.object(set_configs, 'get_defaults_state', return_value={
+        "/dest/file": {
+            "source": "/dest/file",
+            "preserve_properties": True,
+            "dest": None
+        }
+    })
+    def test_handle_defaults_existing_default_existing_dst_and_is_dir(
+            self, mock_get_defaults_state, mock_exists, mock_isfile,
+            mock_rmtree, mock_remove, mock_config_file,
+            mock_set_defaults_state):
+
+        config = {
+            'config_files': [
+                {
+                    'source': '/source/file', 'dest': '/dest/file'
+                 }
+            ]
+        }
+
+        # Mock return values
+        mock_exists.side_effect = lambda path: path == "/dest/file"
+        mock_isfile.side_effect = lambda path: False  # It's a directory, not a file
+
+        # Expected state after handling defaults
+        expected_state = {
+            "/dest/file": {
+                "source": "/dest/file",
+                "preserve_properties": True,
+                "dest": None
+            }
+        }
+
+        # Create a mock instance of ConfigFile
+        mock_config_file_instance = mock_config_file.return_value
+        mock_config_file_instance.copy = mock.MagicMock()
+
+        # Call the function under test
+        set_configs.handle_defaults(config)
+
+        # Verify that get_defaults_state was called once
+        mock_get_defaults_state.assert_called_once()
+
+        # Check that os.path.isfile was called to verify that the path is a file
+        mock_isfile.assert_called_once_with("/dest/file")
+
+        # Check that os.remove was called for the existing file
+        mock_remove.assert_not_called()
+
+        # Ensure that shutil.rmtree was not called since this is a file, not a directory
+        mock_rmtree.assert_called_once_with("/dest/file")
+
+        # Verify that set_defaults_state was called with the correct state
+        mock_set_defaults_state.assert_called_once_with(expected_state)
+
