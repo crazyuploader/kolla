@@ -48,6 +48,9 @@ def debian_package_install(packages, clean_package_cache=True):
     # handle the apt-get install
     if reg_packages:
         cmds.append('apt-get --error-on=any update')
+        for p in reg_packages:
+            if not '.deb' in p:
+                cmds.append('apt-cache policy {}'.format(p))
         cmds.append('apt-get -y install --no-install-recommends {}'.format(
             ' '.join(reg_packages)
         ))
