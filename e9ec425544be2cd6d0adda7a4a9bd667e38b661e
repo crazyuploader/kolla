@@ -16,6 +16,57 @@
       "message": "recheck grafan upstream apt repo problem should be fixed: https://github.com/grafana/grafana/issues/85827",
       "revId": "e9ec425544be2cd6d0adda7a4a9bd667e38b661e",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a4b69f_96c10573",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2024-04-12T10:31:12Z",
+      "side": 1,
+      "message": "Great job Sven, I think this is an important step forward in general.\n\nIf we agree on keeping the pin around in the future, it might be nice to parameterise the release to install (if easily done).",
+      "revId": "e9ec425544be2cd6d0adda7a4a9bd667e38b661e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdd74e65_2150b1da",
+        "filename": "docker/base/apt_preferences.debian",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2024-04-12T10:31:12Z",
+      "side": 1,
+      "message": "I think we should go one step further and pin it indefinitely. There was another recent issue with the new discover UI, which became mandatory (and less functional). This was then reverted in a later release [1]. \n\n[1] https://github.com/opensearch-project/OpenSearch-Dashboards/pull/5789",
+      "revId": "e9ec425544be2cd6d0adda7a4a9bd667e38b661e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69691124_1d51aae6",
+        "filename": "docker/opensearch/opensearch-dashboards/Dockerfile.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2024-04-12T10:31:12Z",
+      "side": 1,
+      "message": "Can you pin it to allow new patch releases? `2.12.*`? See [1]\n\n[1] https://dnf-plugins-core.readthedocs.io/en/latest/versionlock.html#options",
+      "revId": "e9ec425544be2cd6d0adda7a4a9bd667e38b661e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
