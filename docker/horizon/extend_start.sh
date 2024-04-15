@@ -155,12 +155,15 @@ function config_octavia_dashboard {
         "${SITE_PACKAGES}/openstack_dashboard/local/enabled/_1482_project_load_balancer_panel.py"
 }
 
+<<<<<<< PATCH SET (d6d002 Drop Solum)
+=======
 function config_solum_dashboard {
     for file in ${SITE_PACKAGES}/solumdashboard/local/enabled/_*[^__].py; do
         config_dashboard "${ENABLE_SOLUM:-no}" \
             "${SITE_PACKAGES}/solumdashboard/local/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
+>>>>>>> BASE      (4d9379 Drop Sahara)
 }
 
 function config_tacker_dashboard {
@@ -249,7 +252,6 @@ config_masakari_dashboard
 config_mistral_dashboard
 config_neutron_vpnaas_dashboard
 config_octavia_dashboard
-config_solum_dashboard
 config_tacker_dashboard
 config_trove_dashboard
 config_venus_dashboard
