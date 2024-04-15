@@ -139,10 +139,21 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/octavia-dashboard/'
                      'octavia-dashboard-${openstack_branch}.tar.gz')},
+<<<<<<< PATCH SET (c4e2c0 Drop Solum)
+    'horizon-plugin-sahara-dashboard': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/sahara-dashboard/'
+                     'sahara-dashboard-${openstack_branch}.tar.gz')},
+    'horizon-plugin-senlin-dashboard': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/senlin-dashboard/'
+                     'senlin-dashboard-${openstack_branch}.tar.gz')},
+=======
     'horizon-plugin-solum-dashboard': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/solum-dashboard/'
                      'solum-dashboard-${openstack_branch}.tar.gz')},
+>>>>>>> BASE      (1b52ce Drop Sahara)
     'horizon-plugin-tacker-dashboard': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/tacker-horizon/'
@@ -420,10 +431,6 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/skyline-console/'
                      'skyline-console-${openstack_branch}.tar.gz')},
-    'solum-base': {
-        'type': 'url',
-        'location': ('$tarballs_base/openstack/solum/'
-                     'solum-${openstack_branch}.tar.gz')},
     'swift-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/swift/'
