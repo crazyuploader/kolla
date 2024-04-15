@@ -103,7 +103,6 @@ _PROFILE_OPTS = [
                     'murano',
                     'octavia',
                     'redis',
-                    'sahara',
                     'senlin',
                     'solum',
                     'tacker',
