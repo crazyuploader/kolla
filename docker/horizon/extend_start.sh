@@ -190,14 +190,6 @@ function config_senlin_dashboard {
         "/etc/openstack-dashboard/senlin_policy.json"
 }
 
-function config_solum_dashboard {
-    for file in ${SITE_PACKAGES}/solumdashboard/local/enabled/_*[^__].py; do
-        config_dashboard "${ENABLE_SOLUM:-no}" \
-            "${SITE_PACKAGES}/solumdashboard/local/enabled/${file##*/}" \
-            "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
-    done
-}
-
 function config_tacker_dashboard {
     for file in ${SITE_PACKAGES}/tacker_horizon/enabled/_*[^__].py; do
         config_dashboard "${ENABLE_TACKER:-no}" \
@@ -287,7 +279,6 @@ config_neutron_vpnaas_dashboard
 config_octavia_dashboard
 config_sahara_dashboard
 config_senlin_dashboard
-config_solum_dashboard
 config_tacker_dashboard
 config_trove_dashboard
 config_venus_dashboard

@@ -105,7 +105,6 @@ _PROFILE_OPTS = [
                     'redis',
                     'sahara',
                     'senlin',
-                    'solum',
                     'tacker',
                     'telegraf',
                     'trove',
