@@ -102,7 +102,11 @@ _PROFILE_OPTS = [
                     'mistral',
                     'octavia',
                     'redis',
+<<<<<<< PATCH SET (3f4434 Drop Sahara)
+                    'senlin',
+=======
                     'sahara',
+>>>>>>> BASE      (ba2aba Drop Senlin)
                     'solum',
                     'tacker',
                     'telegraf',

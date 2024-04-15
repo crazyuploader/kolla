@@ -155,12 +155,25 @@ function config_octavia_dashboard {
         "${SITE_PACKAGES}/openstack_dashboard/local/enabled/_1482_project_load_balancer_panel.py"
 }
 
+<<<<<<< PATCH SET (3f4434 Drop Sahara)
+function config_senlin_dashboard {
+    for file in ${SITE_PACKAGES}/senlin_dashboard/enabled/_*[^__].py; do
+        config_dashboard "${ENABLE_SENLIN:-no}" \
+            "${SITE_PACKAGES}/senlin_dashboard/enabled/${file##*/}" \
+            "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
+    done
+
+    config_dashboard "${ENABLE_SENLIN:-no}" \
+        "${SITE_PACKAGES}/senlin_dashboard/conf/senlin_policy.json" \
+        "/etc/openstack-dashboard/senlin_policy.json"
+=======
 function config_sahara_dashboard {
     for file in ${SITE_PACKAGES}/sahara_dashboard/enabled/_*[^__].py; do
         config_dashboard "${ENABLE_SAHARA:-no}" \
             "${SITE_PACKAGES}/sahara_dashboard/enabled/${file##*/}" \
             "${SITE_PACKAGES}/openstack_dashboard/local/enabled/${file##*/}"
     done
+>>>>>>> BASE      (ba2aba Drop Senlin)
 }
 
 function config_solum_dashboard {
@@ -257,7 +270,11 @@ config_masakari_dashboard
 config_mistral_dashboard
 config_neutron_vpnaas_dashboard
 config_octavia_dashboard
+<<<<<<< PATCH SET (3f4434 Drop Sahara)
+config_senlin_dashboard
+=======
 config_sahara_dashboard
+>>>>>>> BASE      (ba2aba Drop Senlin)
 config_solum_dashboard
 config_tacker_dashboard
 config_trove_dashboard

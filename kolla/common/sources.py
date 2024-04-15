@@ -139,10 +139,17 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/octavia-dashboard/'
                      'octavia-dashboard-${openstack_branch}.tar.gz')},
+<<<<<<< PATCH SET (3f4434 Drop Sahara)
+    'horizon-plugin-senlin-dashboard': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/senlin-dashboard/'
+                     'senlin-dashboard-${openstack_branch}.tar.gz')},
+=======
     'horizon-plugin-sahara-dashboard': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/sahara-dashboard/'
                      'sahara-dashboard-${openstack_branch}.tar.gz')},
+>>>>>>> BASE      (ba2aba Drop Senlin)
     'horizon-plugin-solum-dashboard': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/solum-dashboard/'
@@ -416,6 +423,12 @@ SOURCES = {
                      'releases/download/v${version}/'
                      'prometheus'
                      '-${version}.linux-${debian_arch}.tar.gz')},
+<<<<<<< PATCH SET (3f4434 Drop Sahara)
+    'senlin-base': {
+        'type': 'url',
+        'location': ('$tarballs_base/openstack/senlin/'
+                     'senlin-${openstack_branch}.tar.gz')},
+=======
     'sahara-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/sahara/'
@@ -444,6 +457,7 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/sahara-plugin-vanilla/'
                      'sahara-plugin-vanilla-${openstack_branch}.tar.gz')},
+>>>>>>> BASE      (ba2aba Drop Senlin)
     'skyline-apiserver': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/skyline-apiserver/'
