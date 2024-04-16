@@ -11,6 +11,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.enable_extra_repos(['opensearch']) }}
 
 # (SvenKieske): Workaround for https://bugs.launchpad.net/kolla/+bug/2060668
+{% set opensearch_packages = ['opensearch'] %}
 {% if base_package_type == 'rpm' %}
 RUN dnf -y install 'dnf-command(versionlock)' && \
     dnf versionlock add --raw 'opensearch-0:2.12.*'
@@ -22,6 +23,8 @@ RUN dnf -y install 'dnf-command(versionlock)' && \
 ENV OPENSEARCH_INITIAL_ADMIN_PASSWORD="Kolla24OpenSearch"
 
 {{ macros.install_packages(opensearch_packages | customizable("packages")) }}
+
+RUN chown -R opensearch:opensearch /usr/share/opensearch
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
