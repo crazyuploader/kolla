@@ -15,10 +15,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 RUN dnf -y install 'dnf-command(versionlock)' && \
     dnf versionlock add  --raw 'opensearch-dashboards-0:2.12.*'
 {% endif %}
+{{ macros.install_packages(opensearch_dashboards_packages | customizable("packages")) }}
 
 {% set opensearch_dashboards_packages = ['opensearch-dashboards'] %}
 
-{{ macros.install_packages(opensearch_dashboards_packages | customizable("packages")) }}
+RUN chown -R opensearch-dashboards:opensearch-dashboards /usr/share/opensearch-dashboards
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
