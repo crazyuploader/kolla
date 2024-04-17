@@ -31,7 +31,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'openssh-clients',
         'openssl-devel',
         'openvswitch',
-        'python3-devel',
+        'python3.11',
+        'python3.11-devel',
         'rabbitmq-server-3.13.*'
     ] %}
 
@@ -64,6 +65,7 @@ RUN mkdir -p /requirements \
 ENV PATH {{ venv_path }}/bin:$PATH
 
 {% set kolla_toolbox_pip_packages = [
+        'ansible-core==2.16.*',
         'cmd2',
         'influxdb',
         'openstacksdk',
@@ -77,11 +79,8 @@ ENV PATH {{ venv_path }}/bin:$PATH
     ] %}
 
 {% if base_package_type == 'rpm' %}
-{% set kolla_toolbox_pip_packages = kolla_toolbox_pip_packages + ['ansible-core==2.15.*'] %}
+RUN {{ macros.install_pip(['pip', 'wheel', 'setuptools'], python=python3.11) }} \
 {% else %}
-{% set kolla_toolbox_pip_packages = kolla_toolbox_pip_packages + ['ansible-core==2.16.*'] %}
-{% endif %}
-
 RUN {{ macros.install_pip(['pip', 'wheel', 'setuptools']) }} \
     && {{ macros.install_pip(kolla_toolbox_pip_packages | customizable("pip_packages")) }} \
     && mkdir -p /etc/ansible /usr/share/ansible \
