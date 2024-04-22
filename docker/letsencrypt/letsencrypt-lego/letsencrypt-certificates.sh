@@ -20,6 +20,7 @@ function obtain_or_renew_certificate {
     local acme_url="${5}"
     local mail="${6}"
     local letsencrypt_ssh_port="${7}"
+    local letsencrypt_extra_args="${8}"
 
     certificate_domain_opts=$(echo ${certificate_fqdns} | sed -r -e 's/^/,/g' -e 's/,/--domains=/g' -e 's/--/ --/g')
     certificate_fqdn=$(echo ${certificate_fqdns} | awk -F ',' '{print $1}')
@@ -65,7 +66,11 @@ function obtain_or_renew_certificate {
                                         --accept-tos \
                                         --http \
                                         --pem ${lego_action} \
-                                        --${lego_action}-hook="/usr/bin/sync-and-update-certificate --${certificate_type} --fqdn ${certificate_fqdn} --haproxies-ssh ${letsencrypt_ssh_port}" 2>&1)
+                                        --${lego_action}-hook="/usr/bin/sync-and-update-certificate \
+                                        --${certificate_type} \
+                                        --fqdn ${certificate_fqdn} \
+                                        --haproxies-ssh ${letsencrypt_ssh_port}" \
+                                        ${letsencrypt_extra_args} 2>&1)
 
     # Fix LOG formatting as some output has no same format
     #
