@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d455d53d_b9379ca1",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-04-30T15:17:24Z",
+      "side": 1,
+      "message": "Yeah, state can be empty and this code count with it. If it is empty, no defaults will be restored or files removed. Iterate through empty dict is completly valid.\n\nPython 3.11.6 (main, Oct  8 2023, 05:06:43) [GCC 13.2.0] on linux\nType \"help\", \"copyright\", \"credits\" or \"license\" for more information.\n\u003e\u003e\u003e state \u003d {}\n\u003e\u003e\u003e for k,v in state.items():\n...     print(f\"{k}:{v}\")\n... \n\n\nBut on the end of the function state is setted by set_defaults_state.\n\nI don\u0027t see any problem ... Where you can see a problem ? I think i don\u0027t understand.",
+      "parentUuid": "d295f306_d850714e",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 408,
+        "endChar": 30
+      },
+      "revId": "a84ce7436e571dc7a059f41d869d01f0e2d6a0b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19929fff_3148a4ad",
         "filename": "docker/base/set_configs.py",
         "patchSetId": 9
@@ -108,6 +132,30 @@
       "writtenOn": "2024-04-30T12:56:42Z",
       "side": 1,
       "message": "not sure this is needed here, as said in IRC, I\u0027m not terribly familiar with this code part, but this ends up just calling ConfigFile.copy() function which already checks that the source exists.",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 2
+      },
+      "revId": "a84ce7436e571dc7a059f41d869d01f0e2d6a0b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90e821b_64acfe6c",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-04-30T15:17:24Z",
+      "side": 1,
+      "message": "That might be true, but from the perspective of the concept in this function, the logic is beautifully visible when it\u0027s written like this. That means this first \u0027if\u0027 and then another \u0027if\u0027 checking destination, and \u0027else\u0027 associated with it... \n\nIt makes it more visible and gives more sense at first glance.",
+      "parentUuid": "cc8645c9_2a02aa04",
       "range": {
         "startLine": 427,
         "startChar": 0,
