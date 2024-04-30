@@ -112,6 +112,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d353dcd5_679dc1d0",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-04-30T10:25:47Z",
+      "side": 1,
+      "message": "1, shutil.rmtree can\u0027t \n\ncheck below : \n\nmichalarbet@pixla:~/ultimum/git/ultimum/kolla-config$ touch /tmp/sven_test\nmichalarbet@pixla:~/ultimum/git/ultimum/kolla-config$ python3\nPython 3.11.6 (main, Oct  8 2023, 05:06:43) [GCC 13.2.0] on linux\nType \"help\", \"copyright\", \"credits\" or \"license\" for more information.\n\u003e\u003e\u003e import shutil\n\u003e\u003e\u003e shutil.rmtree(\u0027/tmp/sven_test\u0027)\nTraceback (most recent call last):\n  File \"\u003cstdin\u003e\", line 1, in \u003cmodule\u003e\n  File \"/usr/lib/python3.11/shutil.py\", line 732, in rmtree\n    _rmtree_safe_fd(fd, path, onerror)\n  File \"/usr/lib/python3.11/shutil.py\", line 635, in _rmtree_safe_fd\n    onerror(os.scandir, path, sys.exc_info())\n  File \"/usr/lib/python3.11/shutil.py\", line 631, in _rmtree_safe_fd\n    with os.scandir(topfd) as scandir_it:\n         ^^^^^^^^^^^^^^^^^\nNotADirectoryError: [Errno 20] Not a directory: \u0027/tmp/sven_test\u0027\n\u003e\u003e\u003e import os\n\u003e\u003e\u003e os.remove(\u0027/tmp/sven_test\u0027)\n\nAre you sure about that statement when you wrote it ? \n\n2, shutil.rmtree function in Python has the ability to avoid symlink attacks by default, starting from Python 3.8 with the shutil.avoids_symlink_attacks parameter. This parameter, when set to True, prevents rmtree from following symbolic links during directory tree removal, thereby mitigating symlink attacks.\n\n\nmichalarbet@pixla:~/ultimum/git/ultimum/kolla-ansible$ python3\nPython 3.11.6 (main, Oct  8 2023, 05:06:43) [GCC 13.2.0] on linux\nType \"help\", \"copyright\", \"credits\" or \"license\" for more information.\n\u003e\u003e\u003e import os\n\u003e\u003e\u003e import shutil\n\u003e\u003e\u003e os.path.isfile(\u0027/tmp/sven_link\u0027)\nFalse\n\u003e\u003e\u003e os.path.isdir(\u0027/tmp/sven_link\u0027)\nTrue\n\u003e\u003e\u003e shutil.rmtree(\u0027/tmp/sven_link\u0027)\nTraceback (most recent call last):\n  File \"\u003cstdin\u003e\", line 1, in \u003cmodule\u003e\n  File \"/usr/lib/python3.11/shutil.py\", line 744, in rmtree\n    onerror(os.path.islink, path, sys.exc_info())\n  File \"/usr/lib/python3.11/shutil.py\", line 742, in rmtree\n    raise OSError(\"Cannot call rmtree on a symbolic link\")\nOSError: Cannot call rmtree on a symbolic link\n\nSo where is the problem ? Handle exception ? Because there is also rmtree used in function _delete_path (not my code) and used in same way below ...\n\n    def _delete_path(self, path):\n        if not os.path.lexists(path):\n            return\n        LOG.info(\u0027Deleting %s\u0027, path)\n        if os.path.isdir(path):\n            shutil.rmtree(path)\n        else:\n            os.remove(path)\n            \nMarking as resolved ... reopen if you don\u0027t agree.",
+      "parentUuid": "465150aa_81a1e52e",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 36
+      },
+      "revId": "cb233d1ed0f38043978322ec697f07f18b73611c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25a792d2_c6ca0798",
