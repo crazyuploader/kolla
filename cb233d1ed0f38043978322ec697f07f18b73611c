@@ -18,6 +18,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3301924_87519608",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-04-30T10:40:15Z",
+      "side": 1,
+      "message": "Actually this is not bug about policy.yaml/json only, this is bug about any file injected into container and no way how to restore the original file.\n\nLet\u0027s say i will create /etc/kolla/{service}/apache2.conf with \n\necho \u0027this is not about policy.json/yaml only\u0027 \u003e  /etc/kolla/{service}/apache2.conf\n\nI will manually edit /etc/kolla/{service}/config.json and i will add entry for copying apache2.conf\n\nAfter restart container, I have not-working apache2 configuration, totally broken.... and even if i revert back changes in config.json, from moment the container was restarted ..there will be the copied file ...no way how to restore.\n\nWhat new proposed functions does is only : \n\n1. Before copying file, check if the file exists in path\n2. If exist, backup it and mark in state that file existed and backup created\n3. Copy file\n\nand vice versa : \n\n1. Check and apply state \n2. Then copy everything from /var/lib/kolla/config_files...\n\n\nYes it will work for everything, did you review the code ? There isn\u0027t any condiditonal for some filenames or something ... Actually that code is very simple...",
+      "parentUuid": "84874daf_7c77c6bc",
+      "revId": "cb233d1ed0f38043978322ec697f07f18b73611c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb72c84c_53360ad3",
