@@ -47,6 +47,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c051091f_27293c7d",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-04-30T13:22:38Z",
+      "side": 1,
+      "message": "Okay, no problem to explain of course : \n\nInside container : \n(glance-api)[root@controller0 /]# echo \u0027original kevko created\u0027 \u003e /tmp/kevko\n\nCreated new file and add entry to config.json for glance-api service\n\nroot@controller0:~# docker exec -itu root glance_api bash \n(glance-api)[root@controller0 /]# find /etc/kolla/defaults/\n/etc/kolla/defaults/\n/etc/kolla/defaults/etc\n/etc/kolla/defaults/etc/glance\n/etc/kolla/defaults/etc/glance/glance-api.conf\n/etc/kolla/defaults/etc/ceph\n/etc/kolla/defaults/etc/ceph/ceph.conf\n/etc/kolla/defaults/etc/ceph/ceph.client.glance.keyring\n/etc/kolla/defaults/state\n/etc/kolla/defaults/tmp\n/etc/kolla/defaults/tmp/kevko\n\n\nYou can see that tmp/kevko is backuped now, so let\u0027s check what was the state ...\n\n(glance-api)[root@controller0 /]# cat /etc/kolla/defaults/state \n{\n    \"/etc/glance/glance-api.conf\": {\n        \"source\": \"/etc/glance/glance-api.conf\",\n        \"preserve_properties\": true,\n        \"dest\": \"/etc/kolla/defaults/etc/glance/glance-api.conf\"\n    },\n    \"/tmp/kevko\": {\n        \"source\": \"/tmp/kevko\",\n        \"preserve_properties\": true,\n        \"dest\": \"/etc/kolla/defaults/tmp/kevko\"\n    },\n    \"/etc/ceph\": {\n        \"source\": \"/etc/ceph\",\n        \"preserve_properties\": true,\n        \"dest\": \"/etc/kolla/defaults/etc/ceph\"\n    }\n}\n\nSo, you can see the structure is dict where key is the dest path from config.json ... but source and destination is different as this is used by my handle function and others ...\n\nSo if the code is backuping ...it\u0027s copying src -\u003e dst \n\nSo for /tmp/kevko it\u0027s    /tmp/kevko -\u003e /etc/kolla/defaults/tmp/kevko\n\nBut there is also reverse functionality when container starting and restoring defaults ...so we are copying dest -\u003e src  soooooo\n\n/etc/kolla/defaults/tmp/kevko -\u003e /tmp/kevko\n\nAfter this if config.json still have an entry for copying kevko file ..it\u0027s just copied ..no problem .... but if not ... default is there as it is restored ..or deleted if the state of that file was absent on the beginning\n\nOn the end let\u0027s check the content \n\n}(glance-api)[root@controller0 /]# cat /tmp/kevko \ninjected from host into container\n\n\nOkay, let\u0027s remove entry from config.json and check again \n\nroot@controller0:~# cp -av /etc/kolla/glance-api/config.json.backup /etc/kolla/glance-api/config.json \n\u0027/etc/kolla/glance-api/config.json.backup\u0027 -\u003e \u0027/etc/kolla/glance-api/config.json\u0027\nroot@controller0:~# docker restart glance_api\nglance_api\nroot@controller0:~# docker exec -itu root glance_api bash \n(glance-api)[root@controller0 /]# cat /tmp/kevko \noriginal kevko created\n\n\n\nWorking ...\n\n\nTLDR : \n\nsrc \u003c-\u003e dst is switched when restoring defaults to their paths",
+      "parentUuid": "19929fff_3148a4ad",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 2
+      },
+      "revId": "a84ce7436e571dc7a059f41d869d01f0e2d6a0b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc8645c9_2a02aa04",
