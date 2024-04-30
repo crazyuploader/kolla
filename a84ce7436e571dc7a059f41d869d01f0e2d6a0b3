@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d295f306_d850714e",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-04-30T12:56:42Z",
+      "side": 1,
+      "message": "imho you need to check here if state actually contains anything because `get_defaults_state()` might return an empty dict.\n\nor maybe just return an error in the get_defaults_state() function if we never expect defaults to not be available, not sure.",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 408,
+        "endChar": 30
+      },
+      "revId": "a84ce7436e571dc7a059f41d869d01f0e2d6a0b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19929fff_3148a4ad",
         "filename": "docker/base/set_configs.py",
         "patchSetId": 9
@@ -18,6 +41,29 @@
         "startLine": 416,
         "startChar": 0,
         "endLine": 416,
+        "endChar": 2
+      },
+      "revId": "a84ce7436e571dc7a059f41d869d01f0e2d6a0b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc8645c9_2a02aa04",
+        "filename": "docker/base/set_configs.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-04-30T12:56:42Z",
+      "side": 1,
+      "message": "not sure this is needed here, as said in IRC, I\u0027m not terribly familiar with this code part, but this ends up just calling ConfigFile.copy() function which already checks that the source exists.",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 427,
         "endChar": 2
       },
       "revId": "a84ce7436e571dc7a059f41d869d01f0e2d6a0b3",
