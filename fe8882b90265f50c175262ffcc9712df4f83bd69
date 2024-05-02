@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1c5d9f1_8655b6b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12898
+      },
+      "writtenOn": "2024-05-02T14:51:14Z",
+      "side": 1,
+      "message": "A quick check of the kolla-ansible-debian-upgrade job shows:\n\nThe conflict is caused by:\n    neutron 24.0.1.dev3 depends on neutron-lib\u003e\u003d3.9.0\n    The user requested (constraint) neutron-lib\u003d\u003d\u003d3.8.1\n    \nThe conflict is caused by:\n    horizon 24.0.1.dev5 depends on Django\u003c4.3 and \u003e\u003d4.2\n    The user requested (constraint) django\u003d\u003d\u003d3.2.18\n    \nI\u0027m not particularly invested in this change but I couldn\u0027t approve the requirements change without creating it.  I leave it up to the kolla team to shepherd this or abandon it.",
+      "revId": "fe8882b90265f50c175262ffcc9712df4f83bd69",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
