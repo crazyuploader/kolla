@@ -32,16 +32,19 @@ UNBUILDABLE_IMAGES = {
     },
 
     'debian': {
+        "murano",                # Missing tarball image
     },
 
     'rocky': {
         "hacluster-pcs",         # Missing crmsh package
+        "murano",                # Missing tarball image
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "ovsdpdk",               # Not supported on CentOS
         "tgtd",                  # Not supported on CentOS
     },
 
     'ubuntu': {
+        "murano",                # Missing tarball image
     },
 
     'ubuntu+aarch64': {
