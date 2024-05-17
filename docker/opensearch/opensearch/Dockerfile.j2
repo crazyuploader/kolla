@@ -16,8 +16,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 ENV OPENSEARCH_INITIAL_ADMIN_PASSWORD="Kolla24OpenSearch"
 
+<<<<<<< PATCH SET (687a01 opensearch: remove example certs and securityadmin_demo.sh)
+{{ macros.install_packages(opensearch_packages | customizable("packages")) }}
+
+RUN chown -R opensearch:opensearch /usr/share/opensearch \
+    && rm -f /etc/opensearch/*.pem \
+    && rm -f /etc/opensearch/securityadmin_demo.sh
+=======
 {{ macros.install_packages(opensearch_packages | customizable("packages")) }} \
     && chown -R opensearch:opensearch /usr/share/opensearch
+>>>>>>> BASE      (a0af54 Merge "rabbitmq: Bump to 4.0")
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 755 /usr/local/bin/kolla_extend_start
