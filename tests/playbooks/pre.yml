@@ -40,7 +40,7 @@
       command: python3 -m venv {{ virtualenv_path }}
 
     - name: Install kolla
-      command: "{{ virtualenv_path }}/bin/python -m pip install {{ zuul.project.src_dir }}"
+      command: "{{ virtualenv_path }}/bin/python -m pip install requests==2.31.0 {{ zuul.project.src_dir }}"
 
     - name: Install docker python library
       command: "{{ virtualenv_path }}/bin/python -m pip install 'docker<7'"
