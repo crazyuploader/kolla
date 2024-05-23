@@ -42,6 +42,9 @@
         src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/template_overrides.j2"
         dest: /etc/kolla/template_overrides.j2
 
+    - name: Run pip3 freeze
+      command: "{{ virtualenv_path }}/bin/pip3 freeze"
+
     - name: Run kolla-build to template out dockerfiles
       command: "{{ virtualenv_path }}/bin/kolla-build --template-only --work-dir {{ kolla_build_logs_dir }}/work_dir"
 
