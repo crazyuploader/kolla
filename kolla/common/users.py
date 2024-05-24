@@ -201,7 +201,7 @@ USERS = {
         'uid': 42451,
         'gid': 42451,
     },
-    'zookeeper-user': {  # unused user (zookeeper dropped)
+    'zookeeper-user': {
         'uid': 42453,
         'gid': 42453,
     },
