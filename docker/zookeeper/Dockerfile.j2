@@ -1,0 +1,44 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block zookeeper_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.configure_user(name='zookeeper', homedir='/opt/zookeeper') }}
+
+{% if base_package_type == 'rpm' %}
+    {% set zookeeper_packages = [
+        'java-1.8.0-openjdk-headless',
+    ] %}
+{% elif base_package_type == 'deb' %}
+    {% set zookeeper_packages = [
+        'default-jre-headless',
+    ] %}
+{% endif %}
+
+{{ macros.install_packages(zookeeper_packages | customizable("packages")) }}
+
+{% block zookeeper_version %}
+ARG zookeeper_version=3.8.4
+ARG zookeeper_url=http://archive.apache.org/dist/zookeeper/zookeeper-${zookeeper_version}/apache-zookeeper-${zookeeper_version}-bin.tar.gz
+ARG zookeeper_pkg_sha512sum=4d85d6f7644d5f36d9c4d65e78bd662ab35ebe1380d762c24c12b98af029027eee453437c9245dbdf2b9beb77cd6b690b69e26f91cf9d11b0a183a979c73fa43
+{% endblock %}
+
+
+{% block zookeeper_binary_install %}
+RUN curl -o /tmp/zookeeper.tar.gz ${zookeeper_url} \
+    && echo "${zookeeper_pkg_sha512sum} /tmp/zookeeper.tar.gz" | sha512sum -c \
+    && tar --strip 1 -xvf /tmp/zookeeper.tar.gz -C /opt/zookeeper \
+    && rm -f /tmp/zookeeper.tar.gz
+{% endblock %}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 644 /usr/local/bin/kolla_extend_start
+
+{% block zookeeper_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER zookeeper
