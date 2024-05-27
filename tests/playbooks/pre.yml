@@ -4,6 +4,8 @@
     - ../vars/zuul.yml
   roles:
     - configure-ephemeral
+    - kolla-build-deps
+    - "{{ container_engine }}"
   tasks:
     - name: Create dir for kolla logs
       file:
@@ -201,3 +203,4 @@
           become: true
       when:
         - container_engine == "podman"
+>>>>>>> BASE      (fd4f1a CI: Disable CentOS/Rocky/Ubuntu aarch64 jobs)
