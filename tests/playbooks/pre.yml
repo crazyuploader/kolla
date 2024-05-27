@@ -4,6 +4,10 @@
     - ../vars/zuul.yml
   roles:
     - configure-ephemeral
+<<<<<<< PATCH SET (ef854b WIP: Move pre tasks into roles)
+    - kolla-build-deps
+    - "{{ container_engine }}"
+=======
   tasks:
     - name: Create dir for kolla logs
       file:
@@ -199,3 +203,4 @@
         cmd: "{{ container_engine }} run --rm --privileged multiarch/qemu-user-static --reset -p yes"
       become: true
       when: ansible_facts.architecture != (base_arch | default('x86_64'))
+>>>>>>> BASE      (dca846 Merge "Add mechanism for patching files in containers")
