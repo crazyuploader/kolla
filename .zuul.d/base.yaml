@@ -126,6 +126,10 @@
     run: tests/playbooks/run.yml
     post-run: tests/playbooks/post.yml
     attempts: 5
+    required-projects:
+      - openstack/ansible-collection-kolla
+    roles:
+      - zuul: opendev/system-config
     irrelevant-files:
       - ^.*\.rst$
       - ^doc/.*
