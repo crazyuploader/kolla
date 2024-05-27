@@ -4,6 +4,11 @@
       jobs:
         - kolla-build-rocky9
         - kolla-build-rocky9-podman
+<<<<<<< PATCH SET (161f04 WIP: Move pre tasks into roles)
+    check-arm64:
+      jobs:
+        - kolla-build-rocky9-aarch64
+=======
         - kolla-ansible-rocky9
         - kolla-ansible-rocky9-upgrade
         # Test rabbitmq and mariadb in multinode ceph jobs.
@@ -31,6 +36,7 @@
             files: ^docker/proxysql/
         - kolla-ansible-rocky9-bifrost:
             files: ^docker/bifrost/
+>>>>>>> BASE      (fd4f1a CI: Disable CentOS/Rocky/Ubuntu aarch64 jobs)
     gate:
       jobs:
         - kolla-build-rocky9
