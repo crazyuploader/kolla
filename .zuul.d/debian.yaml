@@ -1,15 +1,16 @@
 ---
 - project:
-    check:
-      jobs:
-        - kolla-build-debian
-        - kolla-build-debian-podman
-        - kolla-ansible-debian
-        - kolla-ansible-debian-upgrade
-    check-arm64:
-      jobs:
-        - kolla-build-debian-aarch64
-        - kolla-ansible-debian-aarch64
+#    check:
+#      jobs:
+#        - kolla-publish-debian-quay
+#        - kolla-build-debian
+#        - kolla-build-debian-podman
+#        - kolla-ansible-debian
+#        - kolla-ansible-debian-upgrade
+#    check-arm64:
+#      jobs:
+#        - kolla-build-debian-aarch64
+#        - kolla-ansible-debian-aarch64
     gate:
       jobs:
         - kolla-build-debian
@@ -71,9 +72,9 @@
       publisher: true
       kolla_registry: quay.io
       kolla_namespace: openstack.kolla
-    secrets:
-      - kolla_quay_io_creds
-      - kolla_quay_io_api
+#    secrets:
+#      - kolla_quay_io_creds
+#      - kolla_quay_io_api
 
 - job:
     name: kolla-publish-debian-aarch64-dockerhub
