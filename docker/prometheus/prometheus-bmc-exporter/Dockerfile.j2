@@ -1,0 +1,18 @@
+FROM {{ namespace }}/{{ image_prefix }}prometheus-base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block prometheus_bmc_exporter_header %}{% endblock %}
+
+{% block prometheus_bmc_exporter_install %}
+ADD prometheus-bmc-exporter-archive /prometheus-bmc-exporter-source
+
+RUN mkdir /opt/bmc-exporter \
+    && cp /prometheus-bmc-exporter-source/bmc-exporter /opt/bmc-exporter/
+{% endblock %}
+
+{% block prometheus_bmc_exporter_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER prometheus
