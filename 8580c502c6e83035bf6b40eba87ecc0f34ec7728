@@ -18,6 +18,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aadf5578_b87b086f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 23084
+      },
+      "writtenOn": "2024-06-11T09:56:29Z",
+      "side": 1,
+      "message": "not really, we cannot manage galaxy collections as ansible runs from venv on zuul executor servers, invoked from an isolated sandbox container.",
+      "parentUuid": "eb880a5e_56dc9663",
+      "revId": "8580c502c6e83035bf6b40eba87ecc0f34ec7728",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0c96bf2_6f820e0b",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "that reads like a good idea imho.",
       "parentUuid": "c0c96bf2_6f820e0b",
+      "revId": "8580c502c6e83035bf6b40eba87ecc0f34ec7728",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "481cd7ba_eeda0f4e",
+        "filename": "tests/playbooks/pre.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 23084
+      },
+      "writtenOn": "2024-06-11T09:56:29Z",
+      "side": 1,
+      "message": "to use dedicated venv we would need to migrate this playbook to run nested ansible, as we cannot manage galaxy collections here, because ansible runs from venv on zuul executor servers, invoked from an isolated sandbox container. I proposed different approach just to downgrade requests for publish playbook - which runs last - tested here https://review.opendev.org/c/openstack/kolla/+/921505",
+      "parentUuid": "6ee234d9_e30f79d4",
       "revId": "8580c502c6e83035bf6b40eba87ecc0f34ec7728",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
