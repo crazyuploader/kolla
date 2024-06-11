@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f0f59d1_4842d5fa",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-06-11T07:58:08Z",
+      "side": 1,
+      "message": "agreed, you could first check if there are any patches to be applied at $configured_patch_file_location and only then copy the script.",
+      "parentUuid": "dd84a46b_2834ed07",
+      "revId": "8034798ffd007135bd194f4955bea5518fca9808",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74fad430_466c70a3",
         "filename": "docker/base/kolla_patch.sh",
         "patchSetId": 5
@@ -31,6 +49,75 @@
       "writtenOn": "2024-06-11T07:18:05Z",
       "side": 1,
       "message": "so why just not use quilt?",
+      "revId": "8034798ffd007135bd194f4955bea5518fca9808",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad59fe5_e7804f51",
+        "filename": "docker/base/kolla_patch.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-06-11T07:58:08Z",
+      "side": 1,
+      "message": "please don\u0027t use hardcoded path\u0027 in /tmp/ sub directories, you know it better :)\n\nIf we need a well known path that survives script re-execution use something under `/var/cache/kolla/`. if this is not necessary just use tmp_file\u003d$(mktemp).",
+      "range": {
+        "startLine": 22,
+        "startChar": 47,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "8034798ffd007135bd194f4955bea5518fca9808",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84dfa12_1c435442",
+        "filename": "docker/base/kolla_patch.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-06-11T07:58:08Z",
+      "side": 1,
+      "message": "we could get away without a /etc/kolla/patched like this (complete example with dummy files):\n\n```\necho \"original content\" \u003e file1.txt\necho \"original content\" \u003e file2.txt\necho -e \"--- file1.txt\\n+++ file1.txt\\n@@ -1 +1 @@\\n-original content\\n+modified content\" \u003e diff.txt\npatch -p0 --fuzz\u003d0 --ignore-whitespace \u003c diff.txt\npatching file file1.txt\npatch --dry-run -p0 --fuzz\u003d0 --ignore-whitespace \u003c diff.txt | grep -q \"^Reversed\" \u0026\u0026 echo \"patch already applied\"\n```\n\nSo I would change the code like this:\n\n\n```suggestion\nif ! $(patch --dry-run -p0 --fuzz\u003d0 --ignore-whitespace \u003c /patches/${i}/${patchfile} | grep -q \"^Reversed\"); then\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "8034798ffd007135bd194f4955bea5518fca9808",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "469b0f30_a0771dd3",
+        "filename": "docker/base/kolla_patch.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-06-11T07:58:08Z",
+      "side": 1,
+      "message": "mhm, not sure how to deal with intermediate containers/if this is the best way.\nmarking as resolved, as I need to think about this for a bit.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 43
+      },
       "revId": "8034798ffd007135bd194f4955bea5518fca9808",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
