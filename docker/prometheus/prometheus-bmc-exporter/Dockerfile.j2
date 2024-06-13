@@ -1,0 +1,43 @@
+FROM {{ namespace }}/{{ image_prefix }}prometheus-base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block prometheus_bmc_exporter_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% block prometheus_bmc_exporter_packages %}
+{% if base_package_type == 'rpm' %}
+  {{ macros.enable_extra_repos(['crb']) }}
+  {% set prometheus_bmc_exporter_packages = [
+      'git',
+      'go',
+      'libvirt-devel',
+  ] %}
+{% elif base_package_type == 'deb' %}
+  {% set prometheus_bmc_exporter_packages = [
+      'build-essential',
+      'git',
+      'golang-go',
+      'libvirt-dev',
+      'pkg-config',
+  ] %}
+{% endif %}
+
+{{ macros.install_packages(prometheus_libvirt_exporter_packages | customizable("packages")) }}
+
+{% endblock %}
+
+{% block prometheus_bmc_exporter_install %}
+ARG prometheus-bmc-exporter-version=0.1.8
+WORKDIR /opt/bmc-exporter/
+ADD prometheus-bmc-exporter-archive src/
+ENV GOPATH=/opt/bmc-exporter/src/idrac_exporter-helm-idrac-exporter-${prometheus-bmc-exporter-version}/
+RUN go build -o /opt/bmc-exporter/bmc-exporter ./idrac_exporter-helm-idrac-exporter-${prometheus-bmc-exporter-version}/cmd/idrac_exporter && rm -rf /opt/bmc-exporter/src/
+{% endblock %}
+
+{% block prometheus_bmc_exporter_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER prometheus
