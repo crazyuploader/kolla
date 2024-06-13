@@ -291,6 +291,14 @@ SOURCES = {
                      'releases/download/v${version}/'
                      'blackbox_exporter'
                      '-${version}.linux-${debian_arch}.tar.gz')},
+    'prometheus-bmc-exporter': {
+        'version': '0.1.8',
+        'type': 'url',
+        'location': ('https://github.com/'
+                     'mrlhansen/idrac_exporter/'
+                     'archive/refs/tags/'
+                     'helm-idrac-exporter'
+                     '-${version}.tar.gz')},
     'prometheus-cadvisor': {
         'version': '0.49.1',
         'type': 'url',
