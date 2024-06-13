@@ -291,6 +291,14 @@ SOURCES = {
                      'releases/download/v${version}/'
                      'blackbox_exporter'
                      '-${version}.linux-${debian_arch}.tar.gz')},
+    'prometheus-bmc-exporter': {
+        'version': '1.2.15',
+        'type': 'url',
+        'location': ('https://github.com/'
+                     'gebn/bmc_exporter/'
+                     'releases/download/v${version}/'
+                     'bmc_exporter'
+                     '-${version}.linux-${debian_arch}.tar.gz')},
     'prometheus-cadvisor': {
         'version': '0.49.1',
         'type': 'url',
