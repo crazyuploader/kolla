@@ -1,0 +1,8 @@
+---
+
+- name: Run kolla-build to template out dockerfiles
+  command: "{{ kolla_build_venv_path }}/bin/kolla-build --template-only --work-dir {{ kolla_build_logs_dir }}/work_dir"
+
+- name: Run kolla-build
+  ansible.builtin.command:
+    name: "{{ kolla_build_venv_path }}/bin/kolla-build"
