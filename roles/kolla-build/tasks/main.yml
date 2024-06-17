@@ -1,0 +1,26 @@
+---
+- name: Run registry container using Docker
+  community.docker.docker_container:
+    env:
+      REGISTRY_HTTP_ADDR: "0.0.0.0:4000"
+    detach: true
+    image: registry:2
+    name: registry
+    network_mode: host
+    volumes:
+      - /opt/kolla_registry/:/var/lib/registry
+  become: true
+  when: container_image == 'docker'
+    
+#TODO: - name: Run registry container using Podman
+
+- name: Install Kolla in a venv
+  ansible.builtin.pip:
+    name: "{{ kolla_build_venv_packages }}"
+    virtualenv: "{{ kolla_build_venv_path }}"
+    virtualenv_command: "{{ ansible_python_interpreter }} -m venv"
+
+- name: Run kolla-build
+  ansible.builtin.command:
+    name: "{{ kolla_build_venv_path }}/bin/kolla-build"
+  become: true
