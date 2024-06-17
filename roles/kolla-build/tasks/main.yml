@@ -1,0 +1,28 @@
+---
+- name: Ensure required directories exist
+  ansible.builtin.file:
+    mode: "644"
+    path:
+      - "{{ kolla_build_registry_path }}"
+    state: directory
+  become: true
+
+- name: Run registry container using Docker
+  community.docker.docker_container:
+    env:
+      REGISTRY_HTTP_ADDR: "0.0.0.0:4000"
+    detach: true
+    image: registry:2
+    name: registry
+    network_mode: host
+    volumes:
+      - /opt/kolla_registry/:/var/lib/registry
+  become: true
+  when: container_engine == 'docker'
+
+#TODO: - name: Run registry container using Podman
+
+- name: Run kolla-build
+  ansible.builtin.command:
+    name: "{{ kolla_build_venv_path }}/bin/kolla-build"
+  become: true
