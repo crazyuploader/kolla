@@ -36,6 +36,11 @@
       when:
         ansible_os_family == "Debian"
 
+    - name: Ensure requests is installed for Ansible docker module
+      pip:
+        name: requests
+      when: container_engine == "docker"
+
     - name: Create virtualenv
       command: python3 -m venv {{ virtualenv_path }}
 
