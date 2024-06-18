@@ -175,6 +175,42 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24884fad_f94d5f55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 35263
+      },
+      "writtenOn": "2024-06-18T11:07:10Z",
+      "side": 1,
+      "message": "I\u0027ve fixed this now, I\u0027d missed updating the enabled repos for kolla-toolbox.",
+      "parentUuid": "ad787bb6_803e9dd5",
+      "revId": "5a666fc40fdc460f55ba4e379a6160083e975f42",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecfe3005_d39b3717",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 35263
+      },
+      "writtenOn": "2024-06-18T11:07:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6adf70e1_abf7ccf3",
+      "revId": "5a666fc40fdc460f55ba4e379a6160083e975f42",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7a3d9ea_a3a222e0",
@@ -236,6 +272,30 @@
       "side": 1,
       "message": "I would prefer to be explicit here.",
       "parentUuid": "7aa1a581_b5e4b54e",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 2
+      },
+      "revId": "5a666fc40fdc460f55ba4e379a6160083e975f42",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8120ea29_4adb1ae7",
+        "filename": "docker/rabbitmq/rabbitmq/apt_preferences_rabbitmq.debian",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 35263
+      },
+      "writtenOn": "2024-06-18T11:07:10Z",
+      "side": 1,
+      "message": "To update on progress: The easy fix for being explicit here would have been to use `esl-erlang` which bundles all the erlang packages into one. Unfortunately, this doesn\u0027t seem to be available for the older Erlang versions anymore.\n\nI\u0027ve been working on getting individual package pins to work, but I\u0027m hitting a weird issue where pinning these causes an older version of RabbitMQ (3.8) to be installed. If you think being explicit is a hard blocker here, I\u0027ll continue investigating :)",
+      "parentUuid": "90880ee2_dd78ba7b",
       "range": {
         "startLine": 5,
         "startChar": 0,
