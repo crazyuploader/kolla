@@ -1,0 +1,75 @@
+FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block rally_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.configure_user(name='rally', shell='/bin/bash') }}
+
+{% if base_package_type == 'rpm' %}
+    {% set rally_packages = [
+        'openssh-clients',
+        'rsync',
+        'iputils'
+    ] %}
+{% elif base_package_type == 'deb' %}
+    {% set rally_packages = [
+        'openssh-client',
+        'rsync',
+        'mariadb-client',
+        'iputils-ping'
+    ] %}
+{% endif %}
+
+{{ macros.install_packages(rally_packages | customizable("packages")) }}
+
+ADD rally-archive /rally-source
+ADD plugins-archive /rally-source
+
+ADD gitconfig /root/.gitconfig
+
+{% set rally_pip_packages = [
+    '/rally',
+    '/rally_openstack',
+    'fixtures',
+    '-r /tempest/requirements.txt'
+] %}
+
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+COPY healthcheck.sh /usr/local/bin/rally_healthcheck
+COPY kolla-rally-verify-start-and-report-html.sh /usr/local/bin/kolla-rally-verify-start-and-report-html
+
+RUN chmod +x /usr/local/bin/kolla-rally-verify-start-and-report-html
+
+RUN ln -s rally-source/rally-archive* rally \
+    && ln -s rally-source/plugins/rally-plugin-rally_openstack* rally_openstack \
+    && ln -s rally-source/plugins/rally-plugin-tempest* tempest \
+    && chown -R rally:rally tempest \
+    && chown -R rally:rally rally \
+    && chown -R rally:rally rally_openstack \
+    && {{ macros.install_pip(rally_pip_packages | customizable("pip_packages")) }} \
+    && rally db ensure \
+    && rally verify create-verifier --source /tempest --type tempest --name tempest-verifier --system-wide \
+    && ls /root/.rally/verification/ | grep 'verifier\-' | sed -e 's/verifier-//g' > /verifier_uuid \
+    && mv /root/.rally /var/lib//rally/.rally \
+    && mv /var/lib/rally/.rally/verification/verifier-$(cat /verifier_uuid) /var/lib/rally/.rally/verification/verifier-00000000-0000-0000-0000-000000000000 \
+    && sed -i "s/$(cat /verifier_uuid)/00000000-0000-0000-0000-000000000000/g" /var/lib/rally/.rally/globals \
+    && chown -R rally:rally /var/lib//rally/.rally \
+    && rm -f /tmp/rally.sqlite \
+    && mkdir -p /var/lib/rally/.ssh \
+    && chown -R rally:rally /var/lib/rally/.ssh \
+    && {{ macros.install_pip(rally_pip_packages | customizable("pip_packages")) }} \
+    && mkdir -p /etc/rally \
+    && chown rally:rally /etc/rally \
+    && chmod 644 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_extend_start \
+    && chmod +x /usr/local/bin/rally_healthcheck \
+    && rm -f /verifier_uuid
+
+{% block rally_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER rally

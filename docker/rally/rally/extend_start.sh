@@ -1,0 +1,63 @@
+#!/bin/bash
+
+mkdir -p /var/log/kolla/rally
+
+if [[ $(stat -c %a /var/log/kolla/rally) != "755" ]]; then
+    chmod 755 /var/log/kolla/rally
+fi
+
+# Bootstrap and exit if KOLLA_BOOTSTRAP variable is set. This catches all cases
+# of the KOLLA_BOOTSTRAP variable being set, including empty.
+if [[ "${!KOLLA_BOOTSTRAP[@]}" ]]; then
+    rally db ensure
+    exit 0
+fi
+
+# Migrate database and exit if KOLLA_UPGRADE variable is set. This catches all cases
+# of the KOLLA_UPGRADE variable being set, including empty.
+if [[ "${!KOLLA_UPGRADE[@]}" ]]; then
+    rally db upgrade
+    exit 0
+fi
+
+function create_verifier {
+    local sql_query="INSERT INTO \`verifiers\` VALUES (NOW(), NOW(), 1, '00000000-0000-0000-0000-000000000000', 'tempest-verifier', NULL, 'tempest', 'openstack', '/tempest', 'master', 1, 'installed', NULL);"
+    mysql -h ${KOLLA_INTERNAL_VIP} -u ${RALLY_USER} -p${RALLY_PASS} -D rally -e "${sql_query}"
+    rally verify use-verifier --id 00000000-0000-0000-0000-000000000000
+}
+
+function verifier_exist {
+    local sql_query="SELECT uuid FROM verifiers WHERE name = 'tempest-verifier';"
+    local id=$(mysql -h ${KOLLA_INTERNAL_VIP} -u ${RALLY_USER} -p${RALLY_PASS} -D rally -se "${sql_query}")
+
+
+    if [ "${id}" == "00000000-0000-0000-0000-000000000000" ]; then
+        return 0
+    else
+        return 1
+    fi
+}
+
+
+if [ -e "/etc/rally/deployment.yaml" ]; then
+    if /usr/sbin/ip a | egrep -q "${KOLLA_INTERNAL_VIP}/|${KOLLA_EXTERNAL_VIP}/" || [ "$(echo "${RALLY_SSH_HOSTS}" | wc -w)" -eq 1 ]; then
+        if ! rally deployment list | grep -q "kolla"; then
+            echo "[i] Creating deployment kolla."
+            rally deployment create --filename /etc/rally/deployment.yaml --name kolla
+        else
+            echo "[i] Deployment kolla already created."
+        fi
+        if ! verifier_exist; then
+            create_verifier
+        else
+            echo "[i] Tempest verifier already created."
+        fi
+    fi
+fi
+
+if [ -e /etc/rally/tempest-verifier.conf ]; then
+    rally verify configure-verifier --extend /etc/rally/tempest-verifier.conf
+    if [ -e /etc/rally/tempest-verifier-network.conf ]; then
+        rally verify configure-verifier --extend /etc/rally/tempest-verifier-network.conf
+    fi
+fi
