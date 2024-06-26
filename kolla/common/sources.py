@@ -446,5 +446,20 @@ SOURCES = {
     'zun-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/zun/'
-                     'zun-${openstack_branch}.tar.gz')}
+                     'zun-${openstack_branch}.tar.gz')},
+    'rally': {
+        'type': 'git',
+        'reference': 'master',
+        'location': ('https://github.com/openstack/'
+                     'rally.git')},
+    'rally-plugin-rally_openstack': {
+        'type': 'git',
+        'reference': 'master',
+        'location': ('https://github.com/openstack/'
+                     'rally-openstack.git')},
+    'rally-plugin-tempest': {
+        'type': 'git',
+        'reference': 'master',
+        'location': ('https://github.com/openstack/'
+                     'tempest.git')}
 }
