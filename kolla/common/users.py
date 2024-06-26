@@ -157,7 +157,7 @@ USERS = {
         'uid': 42439,
         'gid': 42439,
     },
-    'rally-user': {  # unused user (rally dropped)
+    'rally-user': {
         'uid': 42440,
         'gid': 42440,
     },
