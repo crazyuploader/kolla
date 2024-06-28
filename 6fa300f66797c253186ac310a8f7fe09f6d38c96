@@ -50,6 +50,24 @@
       "message": "So I pulled this in, and it looks like the latest frr package from that repository is broken. \n\nStderr: \u0027/usr/bin/vtysh: symbol lookup error: /lib64/libfrr.so.0: undefined symbol: lyd_parent\n\nThat appears in both the frr log and the ovn-bgp-agent log, preventing them from starting up.",
       "revId": "6fa300f66797c253186ac310a8f7fe09f6d38c96",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b7f5af9_337f1ab4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 36670
+      },
+      "writtenOn": "2024-06-28T19:08:23Z",
+      "side": 1,
+      "message": "Broke down the container that got built, and this is the version that was installed:\n\n()[root@6d5957391ccd /]# rpm -qa | grep frr\nfrr-9.1.1-01.el9.x86_64\nfrr-pythontools-9.1.1-01.el9.x86_64\n\nOn the previous iteration (2 weeks or so ago):\n\n(frr)[root@arcosl0011104 /]# rpm -qa | grep frr\nfrr-9.1-01.el9.x86_64\nfrr-pythontools-9.1-01.el9.x86_64\n\nLooks like its been updated in the repos and that breaks.",
+      "parentUuid": "fdd82e7e_aec58f60",
+      "revId": "6fa300f66797c253186ac310a8f7fe09f6d38c96",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
