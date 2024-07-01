@@ -216,6 +216,8 @@ RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("cen
 # This will prevent questions from being asked during the install
 ENV DEBIAN_FRONTEND noninteractive
 
+RUN find /etc/apt/sources.lis* -type f | xargs cat | grep -v '^#' | awk NF
+
 # Reducing disk footprint
 COPY dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footprint
 

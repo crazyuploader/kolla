@@ -56,6 +56,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% endif %}
 
+RUN echo "Kevko: Test something" && apt update && apt-cache policy libssl-dev >> /tmp/apt 2>&1 && apt-cache policy libssl3 >> /tmp/apt 2>&1 && cat /tmp/apt
+
 {{ macros.install_packages(openstack_base_packages | customizable("packages")) }}
 
 {% set openstack_base_pip_packages = [
