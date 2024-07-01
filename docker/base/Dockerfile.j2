@@ -219,6 +219,18 @@ ENV DEBIAN_FRONTEND noninteractive
 # Reducing disk footprint
 COPY dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footprint
 
+{% block base_ubuntu_package_sources_list %}
+{% if base_distro == 'debian' or ( base_distro == 'ubuntu' and base_arch == 'x86_64' ) %}
+RUN rm -f /etc/apt/sources.list.d/debian.sources
+COPY sources.list.{{ base_distro }} /etc/apt/sources.list
+{% else %}
+COPY sources.list.{{ base_distro }}.{{ base_arch }} /etc/apt/sources.list
+{% endif %}
+COPY sources.list /etc/apt/sources.list.d/kolla-custom.list
+{% endblock %}
+
+{% block base_debian_after_sources_list %}{% endblock %}
+
 {% block base_ubuntu_package_pre %}
 # curl and ca-certificates to fetch remote keys via http
 # gnupg to fetch keys directly from keyserver
@@ -226,7 +238,8 @@ COPY dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footpr
     'adduser',
     'ca-certificates',
     'curl',
-    'gnupg'
+    'gnupg',
+    'libssl-dev'
 ] %}
 # ubuntu-cloud-keyring to install UCA packages
 {% if base_distro == 'ubuntu' %}
@@ -246,18 +259,6 @@ COPY dpkg_reducing_disk_footprint /etc/dpkg/dpkg.cfg.d/dpkg_reducing_disk_footpr
 RUN cat /tmp/kolla_bashrc >> /etc/bash.bashrc \
     && sed -i -e s/#*LAST_SYSTEM_UID=999/LAST_SYSTEM_UID=59999/g \
               -e s/#*LAST_SYSTEM_GID=999/LAST_SYSTEM_GID=59999/g /etc/adduser.conf
-
-{% block base_ubuntu_package_sources_list %}
-{% if base_distro == 'debian' or ( base_distro == 'ubuntu' and base_arch == 'x86_64' ) %}
-RUN rm -f /etc/apt/sources.list.d/debian.sources
-COPY sources.list.{{ base_distro }} /etc/apt/sources.list
-{% else %}
-COPY sources.list.{{ base_distro }}.{{ base_arch }} /etc/apt/sources.list
-{% endif %}
-COPY sources.list /etc/apt/sources.list.d/kolla-custom.list
-{% endblock %}
-
-{% block base_debian_after_sources_list %}{% endblock %}
 
 {# install Debian Openstack repos - they are not mirrored on CI #}
 {% if base_distro == 'debian' %}
