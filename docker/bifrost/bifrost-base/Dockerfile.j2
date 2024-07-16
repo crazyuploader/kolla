@@ -16,6 +16,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     'cpio',
 ] %}
 
+{% set venv_path='/var/lib/kolla/venv' %}
+{% if base_package_type == 'rpm' %}
+    {% set distro_python_version = '3.12' %}
+    {% set bifrost_base_packages = bifrost_base_packages + ['python3.12', 'python3.12-devel'] %}
+{% endif %}
+
 {{ macros.install_packages(bifrost_base_packages | customizable("packages")) }}
 
 ENV VENV /var/lib/kolla/venv
@@ -41,9 +47,12 @@ RUN apt-get --error-on=any update && \
 RUN echo " " && \
 {%- endif %}
     bash -c 'export VENV=/var/lib/kolla/venv && \
-    $VENV/bin/pip install "ansible>=6,<7" && \
+    rm -rf $VENV && \
+    python{{ distro_python_version }} -m venv $VENV && \
+    $VENV/bin/pip install -U pip && \
+    $VENV/bin/pip install "ansible>=8,<9" && \
     $VENV/bin/ansible-galaxy collection install -r /bifrost/ansible-collections-requirements.yml && \
-    ansible-playbook -vvvv -i /bifrost/playbooks/inventory/target \
+    $VENV/bin/ansible-playbook -vvvv -i /bifrost/playbooks/inventory/target \
     /bifrost/playbooks/install.yaml \
     -e git_branch={{ openstack_branch_slashed }} \
     -e ipa_upstream_release={{ openstack_branch }} \
