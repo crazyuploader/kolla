@@ -1,4 +1,4 @@
-FROM {{ namespace }}/{{ image_prefix }}openstack-base:{{ tag }}
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
 {% block labels %}
 LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
 {% endblock %}
@@ -15,6 +15,12 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% set bifrost_base_packages = [
     'cpio',
 ] %}
+
+{% set venv_path='/var/lib/kolla/venv' %}
+{% if base_package_type == 'rpm' %}
+    {% set distro_python_version = '3.12' %}
+    {% set bifrost_base_packages = bifrost_base_packages + ['python3.12', 'python3.12-devel'] %}
+{% endif %}
 
 {{ macros.install_packages(bifrost_base_packages | customizable("packages")) }}
 
@@ -40,9 +46,9 @@ RUN apt-get --error-on=any update && \
 {%- else %}
 RUN echo " " && \
 {%- endif %}
-    bash -c 'export VENV=/var/lib/kolla/venv && \
-    $VENV/bin/pip install "ansible>=6,<7" && \
-    $VENV/bin/ansible-galaxy collection install -r /bifrost/ansible-collections-requirements.yml && \
+    python{{ distro_python_version }} -m venv {{ venv_path }} && \
+    {{ venv_path }}/bin/pip install "ansible-core==2.17.*" && \
+    {{ venv_path }}/bin/ansible-galaxy collection install -r /bifrost/ansible-collections-requirements.yml && \
     ansible-playbook -vvvv -i /bifrost/playbooks/inventory/target \
     /bifrost/playbooks/install.yaml \
     -e git_branch={{ openstack_branch_slashed }} \
