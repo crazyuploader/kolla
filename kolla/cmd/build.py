@@ -16,7 +16,7 @@ import jinja2
 import os
 import sys
 
-
+# testing build
 # NOTE(SamYaple): Update the search path to prefer PROJECT_ROOT as the source
 #                 of packages to import if we are using local tools instead of
 #                 pip installed kolla tools
