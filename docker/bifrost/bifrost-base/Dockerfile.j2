@@ -9,12 +9,15 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='bifrost') }}
 
-{# NOTE(mgoddard): EPEL required for nginx #}
-{{ macros.enable_extra_repos(['epel']) }}
-
 {% set bifrost_base_packages = [
     'cpio',
 ] %}
+
+{% set venv_path='/var/lib/kolla/venv' %}
+{% if base_package_type == 'rpm' %}
+    {% set distro_python_version = '3.12' %}
+    {% set bifrost_base_packages = bifrost_base_packages + ['python3.12', 'python3.12-devel'] %}
+{% endif %}
 
 {{ macros.install_packages(bifrost_base_packages | customizable("packages")) }}
 
@@ -40,10 +43,12 @@ RUN apt-get --error-on=any update && \
 {%- else %}
 RUN echo " " && \
 {%- endif %}
-    bash -c 'export VENV=/var/lib/kolla/venv && \
-    $VENV/bin/pip install "ansible>=6,<7" && \
+    bash -c 'export PATH={{ venv_path }}/bin:$PATH && \
+    source /bifrost/scripts/env-setup.sh && \
+    $VENV/bin/pip install "ansible${DEFAULT_PIP_ANSIBLE}" && \
     $VENV/bin/ansible-galaxy collection install -r /bifrost/ansible-collections-requirements.yml && \
-    ansible-playbook -vvvv -i /bifrost/playbooks/inventory/target \
+    $VENV/bin/ansible-playbook -vvvv -i \
+    /bifrost/playbooks/inventory/target \
     /bifrost/playbooks/install.yaml \
     -e git_branch={{ openstack_branch_slashed }} \
     -e ipa_upstream_release={{ openstack_branch }} \
