@@ -41,7 +41,7 @@ RUN apt-get --error-on=any update && \
 RUN echo " " && \
 {%- endif %}
     bash -c 'export VENV=/var/lib/kolla/venv && \
-    $VENV/bin/pip install "ansible>=6,<7" && \
+    $VENV/bin/pip install "ansible-core==2.17.*" && \
     $VENV/bin/ansible-galaxy collection install -r /bifrost/ansible-collections-requirements.yml && \
     ansible-playbook -vvvv -i /bifrost/playbooks/inventory/target \
     /bifrost/playbooks/install.yaml \
