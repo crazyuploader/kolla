@@ -16,16 +16,20 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     'cpio',
 ] %}
 
-{{ macros.install_packages(bifrost_base_packages | customizable("packages")) }}
-
 ENV VENV /var/lib/kolla/venv
 
+{{ macros.install_packages(bifrost_base_packages | customizable("packages")) }}
+
 {% set bifrost_base_pip_packages = [
-    '/bifrost'
+    '/bifrost',
+    'python-openstackclient',
+    'python-ironicclient',
+    'python-ironic-inspector-client'
 ] %}
 
 ADD bifrost-base-archive /bifrost-base-source
 COPY build_arg.yml /tmp/build_arg.yml
+
 RUN ln -s bifrost-base-source/* bifrost \
     && {{ macros.install_pip(bifrost_base_pip_packages | customizable("pip_packages")) }}
 
@@ -40,10 +44,9 @@ RUN apt-get --error-on=any update && \
 {%- else %}
 RUN echo " " && \
 {%- endif %}
-    bash -c 'export VENV=/var/lib/kolla/venv && \
-    $VENV/bin/pip install "ansible>=6,<7" && \
+    bash -c '$VENV/bin/pip install "ansible>=8,<9" && \
     $VENV/bin/ansible-galaxy collection install -r /bifrost/ansible-collections-requirements.yml && \
-    ansible-playbook -vvvv -i /bifrost/playbooks/inventory/target \
+    $VENV/bin/ansible-playbook -vvvv -i /bifrost/playbooks/inventory/target \
     /bifrost/playbooks/install.yaml \
     -e git_branch={{ openstack_branch_slashed }} \
     -e ipa_upstream_release={{ openstack_branch }} \
