@@ -371,6 +371,9 @@ ENTRYPOINT ["dumb-init", "--single-child", "--"]
 COPY healthcheck_curl healthcheck_filemod healthcheck_listen healthcheck_port healthcheck_socket /usr/local/bin/
 RUN chmod 755 /usr/local/bin/healthcheck_*
 
+COPY kolla-cron.py /usr/local/bin/kolla-cron
+RUN chmod 755 /usr/local/bin/kolla-cron
+
 {% endblock %}
 {% endif %}
 
