@@ -325,6 +325,13 @@ def get_user_opts(uid, gid, group):
 
 
 def gen_all_user_opts():
+    yield None, [
+        cfg.ListOpt(
+            'additional_users', default=[],
+            help='Additional users allowed to be specified in config '
+                 'and used in templates'
+        ),
+    ]
     for name, params in USERS.items():
         uid = params['uid']
         gid = params['gid']
@@ -336,6 +343,12 @@ def gen_all_user_opts():
 
 
 def gen_all_source_opts():
+    yield None, [
+        cfg.ListOpt(
+            'additional_source_projects', default=[],
+            help='Additional source projects allowed to be specified in config'
+        ),
+    ]
     for name, params in SOURCES.items():
         type_ = params['type']
         location = params['location']
@@ -372,6 +385,14 @@ def parse(conf, args, usage=None, prog=None,
          prog=prog,
          version=version.cached_version_string(),
          default_config_files=default_config_files)
+
+    for name in conf.additional_users:
+        conf.register_opts(
+            get_user_opts(None, None, name), group=f"{name}-user"
+        )
+
+    for name in conf.additional_source_projects:
+        conf.register_opts(get_source_opts(), group=name)
 
     # NOTE(jeffrey4l): set the default base tag based on the
     # base option
