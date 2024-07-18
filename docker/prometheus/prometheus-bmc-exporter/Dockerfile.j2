@@ -1,0 +1,27 @@
+FROM {{ namespace }}/{{ image_prefix }}prometheus-base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block prometheus_bmc_exporter_header %}{% endblock %}
+
+
+{% block install_prometheus_bmc_exporter_packages %}
+{% import "macros.j2" as macros with context %}
+{{ macros.install_packages(prometheus_bmc_exporter_packages | customizable("packages")) }}
+{% endblock %}
+
+{% block prometheus_bmc_exporter_install %}
+ADD prometheus-bmc-exporter-archive /prometheus-bmc-exporter-source
+
+RUN ln -s /prometheus-bmc-exporter-source/* /prometheus-bmc-exporter \
+    && mkdir /opt/bmc-exporter \
+    && cp /prometheus-bmc-exporter/bmc_exporter /opt/bmc-exporter \
+    && rm -rf /prometheus-bmc-exporter-source/ \
+    && rm -rf /prometheus-bmc-exporter
+{% endblock %}
+
+{% block prometheus_bmc_exporter_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER prometheus
