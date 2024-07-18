@@ -39,6 +39,24 @@
       "message": "I agree with Sven here, this doesn\u0027t seem to be a proper solution from a security perspective, in particular if this only for a very limited subset of logfiles.\n\nIn this case I would ask the following questions about libvirt: Why are permissions for those log files so restricted? Maybe it isn\u0027t a good idea to digest them by fluentd then? Why is it so important for you to have their content in fluentd? Would it be possible to run a special fluentd instance just for this use case?",
       "revId": "a2034e299be947540b41c73ae5c967b2bd2941c4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a560ca81_4ed9d802",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-07-18T12:47:38Z",
+      "side": 1,
+      "message": "Thanks Jens, there is this old bug report for nova about this same topic which has also pointers to some upstream sources and other bug reports. I\u0027ll work through them and will have a look if I can come up with a less invasive solution:\n\nhttps://bugs.launchpad.net/nova/+bug/1549828\n\n\nfrom what I read so far calling ` nova console-log \u003cinstance\u003e` moves the log files and changes their permission bits, so there must be some functionality for this already be present inside nova, maybe we can reuse that somehow.",
+      "parentUuid": "77a43eb5_4866cf40",
+      "revId": "a2034e299be947540b41c73ae5c967b2bd2941c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
