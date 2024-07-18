@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d44c2b_e5b7f839",
+        "filename": "docker/frr/Dockerfile.j2",
+        "patchSetId": 40
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-07-18T15:54:39Z",
+      "side": 1,
+      "message": "for 99% of usecases we don\u0027t use a variable here:\n\n```suggestion\n{{ macros.configure_user(name\u003d\u0027frr\u0027) }}\n```\n\na notable exception to the above is fluentd, because upstream changed the used name frequently. I don\u0027t expect that for frr though, or do you?",
+      "range": {
+        "startLine": 12,
+        "startChar": 30,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "9235bbc2da9c296efc520552a5f046705e292437",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea56cab6_1b34dcd9",
+        "filename": "docker/neutron/ovn-bgp-agent/Dockerfile.j2",
+        "patchSetId": 40
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-07-18T15:54:39Z",
+      "side": 1,
+      "message": "```suggestion\n{% block ovn_bgp_agent_header %}{% endblock %}\n\n{% import \"macros.j2\" as macros with context %}\n\n{{ macros.configure_user(name\u003d\u0027ovn-bgp-agent\u0027) }}\n{{ macros.configure_user(name\u003d\u0027frr\u0027) }}\n```",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 42
+      },
+      "revId": "9235bbc2da9c296efc520552a5f046705e292437",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87a5089_a02216a2",
+        "filename": "docker/neutron/ovn-bgp-agent/extend_start.sh",
+        "patchSetId": 40
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-07-18T15:54:39Z",
+      "side": 1,
+      "message": "not sure what we are gaining by checking for this first?",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "9235bbc2da9c296efc520552a5f046705e292437",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
