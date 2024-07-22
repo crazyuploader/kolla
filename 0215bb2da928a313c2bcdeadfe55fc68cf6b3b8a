@@ -212,6 +212,24 @@
       "parentUuid": "b66ec5e6_236092ce",
       "revId": "0215bb2da928a313c2bcdeadfe55fc68cf6b3b8a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5882ffe2_100d4c2d",
+        "filename": "docker/neutron/neutron-ovn-vpn-agent/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 34380
+      },
+      "writtenOn": "2024-07-22T12:14:27Z",
+      "side": 1,
+      "message": "@yurus1@o2.pl Did you potentially build the container with a specific openstack release in your kolla build config? The neutron-ovn-vpn-agent code was first released with 2024.1.\nAs I mentioned in an earlier comment the vpnaas plugin is installed in the neutron base image so the neutron-ovn-vpn-agent code is available in any neutron container. (At least I can see it in avilable in every neutron container.)\n\nHere is a bit of output from this Dockerfile running in my kolla-ansible patched deployment:\n\nDocker container running healthy:\n```\nf13851f94993   kolla/neutron-ovn-vpn-agent:18.1.0    \"dumb-init --single-…\"   4 hours ago   Up 4 hours (healthy)             neutron_ovn_vpn_agent\n```\n\nNeutron vpn agent output showing both alive and state as \u0027true\u0027:\n```\nopenstack network agent list -f json | jq \u0027.[] | select(.\"Agent Type\" \u003d\u003d \"VPN Agent\")\u0027\n{\n  \"ID\": \"23c69b5a-031f-5a15-9b41-b03750f206e1\",\n  \"Agent Type\": \"VPN Agent\",\n  \"Host\": \"kolla-docker\",\n  \"Availability Zone\": \"\",\n  \"Alive\": true,\n  \"State\": true,\n  \"Binary\": \"neutron-ovn-vpn-agent\"\n}\n```",
+      "parentUuid": "c2826cee_e502cfe3",
+      "revId": "0215bb2da928a313c2bcdeadfe55fc68cf6b3b8a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
