@@ -1,0 +1,32 @@
+FROM {{ namespace }}/{{ infra_image_prefix }}ovn-base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block ovn_relay_db_server_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% if base_package_type == 'rpm' %}
+    {% set ovn_relay_db_server_packages = [
+        'openvswitch-ovn-central',
+    ] %}
+
+{% elif base_package_type == 'deb' %}
+    {% set ovn_relay_db_server_packages = [
+        'ovn-central',
+    ] %}
+
+{% endif %}
+{{ macros.install_packages(ovn_relay_db_server_packages | customizable("packages")) }}
+
+
+# this is needed until ovn-ctl will support config-file and relay socket parameter
+COPY ovn-ctl /usr/share/ovn/scripts/ovn-ctl
+RUN chmod 755 /usr/share/ovn/scripts/ovn-ctl
+# this is needed until ovsdb-server will handle non-writable config files
+COPY run_relay.sh /run_relay.sh
+RUN chmod 755 /run_relay.sh
+
+{% block ovn_relay_db_server_footer %}{% endblock %}
+{% block footer %}{% endblock %}
