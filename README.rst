@@ -143,6 +143,7 @@ Kolla provides images to deploy the following infrastructure components:
 - `ZooKeeper <https://zookeeper.apache.org/>`__ as a centralized service for maintaining
   configuration information, naming, providing distributed synchronization, and providing
   group services.
+- `FRR <https://frrouting.org/>`__ as a routing daemon for OVN-BGP-Agent.
 
 Directories
 ===========
