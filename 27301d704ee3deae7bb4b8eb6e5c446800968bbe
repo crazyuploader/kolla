@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2821c894_407abb32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 9545
+      },
+      "writtenOn": "2024-07-25T09:57:35Z",
+      "side": 1,
+      "message": "yes, thanks",
+      "parentUuid": "26664b66_e41f2d31",
+      "revId": "27301d704ee3deae7bb4b8eb6e5c446800968bbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd61ec4f_88a4db87",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -65,6 +83,24 @@
       "writtenOn": "2024-07-22T15:52:21Z",
       "side": 1,
       "message": "I\u0027m not convinced that this belongs into kolla, managing users that are out of the scope of kolla is IMO also out of scope for kolla",
+      "revId": "27301d704ee3deae7bb4b8eb6e5c446800968bbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be0ece7_81fd4ce1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9545
+      },
+      "writtenOn": "2024-07-25T09:57:35Z",
+      "side": 1,
+      "message": "As you have not put -2, I assume there is still a place for discussion :)\n\n\u003e I\u0027m not convinced that this belongs into kolla, managing users that are out of the scope of kolla is IMO also out of scope for kolla\n\nI would agree(maybe) if there were no \"--docker-dir\" option, but this option exists and provides an excellent extension potential for Kolla.\n\nLet me talk about my real-life use-case.\nI work for GoDaddy in a team that manages several OpenStack clouds using Kolla\u0026Kolla-Ansible (thanks for developing this great software). We created several microservices to integrate OpenStack into our infrastructure and cover inner business logic. There are several ways to implement the deployment/management of those external services/tools, such as writing separate build \u0026 deployment processes (i.e., standalone way) or unifying the processes \u0026 workflow. We decided to go with the second option - manage the whole cloud, all OpenStack-related things, in a single way.\nCurrently, we have a patched version of Kolla that allows us to have a single Jenkins job for building docker images with Kolla for any OpenStack-specific service. The patches add templates for new services, and those templates were implemented just by taking existing templates from upstream as examples and adapting them to our needs; that is why they are using all of Kolla\u0027s macros, particularly the one for setting users. I think there is no need to explain why patching is terrible in terms of maintenance pain and the potential temptation not to contribute even bug fixes to the upstream.\nFrom time to time, I check for ways to get rid of patched products, and the recent discovery of the \"--docker-dir\" option excited me that I could keep managing \"external\" services with Kolla but get rid of \u0027patching\u0027.\nYes, I understand that I still can rewrite \"my\" custom templates to avoid \u0027configure_user\u0027 macros usage, but imo, this has a huge downside - the introduction of several implementations and sources of truth, not to mention the style difference. To avoid the problem with several sources of truth, I would add a wrapper to split \"users.yaml\" and put a part of the data in Kolla\u0027s config and another in template_override. This adds extra complexity, which I would like to avoid but consolidates user-configuration into one place that suits as a source of truth at least.\n\n\u003e managing users that are out of the scope of kolla is IMO also out of scope for kolla\n\nwhat about sources? :)",
+      "parentUuid": "2a07f0ac_8c7768c3",
       "revId": "27301d704ee3deae7bb4b8eb6e5c446800968bbe",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
