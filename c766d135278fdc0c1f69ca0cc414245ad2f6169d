@@ -123,6 +123,24 @@
       "parentUuid": "aa62ff82_a30afa07",
       "revId": "c766d135278fdc0c1f69ca0cc414245ad2f6169d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916b2889_3f89ce7d",
+        "filename": "docker/openstack-base/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 36765
+      },
+      "writtenOn": "2024-07-26T10:19:41Z",
+      "side": 1,
+      "message": "I found more precise reason why keystone build fails.\nWith plugins directory now in root and it has one item pycadf.\n\nFrom Dockerfile.j2 of keystone https://opendev.org/openstack/kolla/src/branch/master/docker/keystone/keystone/Dockerfile.j2#L22-L25 , unlike other kolla services, we can see keystone has its own plugin option \u0027requests-kerberos\u0027. \n\nhttps://opendev.org/openstack/kolla/src/branch/master/docker/keystone/keystone/Dockerfile.j2#L32-L33 shows that plugin install can be performed when /plugins is not empty. As we now moved openstack-base\u0027s plugins to root, it has one item pycadf, so the ``pip install pycadf requests-kerberos`` runs and fails on some environment because krb5-config is not installed.\n\nSo, I suggest removing the /plugins/pycadf directory and its symlink /pycadf after openstack-base python module installation.\n\nBy doing this we can\nA. fix this keystone build failure\nB. prevent unnecessary installation of pycadf on each image build\nC. important contents inside /plugins/pycadf/etc/pycadf is already copied to /etc/pycadf",
+      "parentUuid": "88312771_ed0d2c0d",
+      "revId": "c766d135278fdc0c1f69ca0cc414245ad2f6169d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
