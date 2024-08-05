@@ -1,0 +1,11 @@
+---
+fixes:
+  - |
+    Fix dev mode
+    Build upon changes in kolla which change strategy of installing projects
+    in containers when in dev mode. Instead of bind mounting the git
+    repository to the venv of the container, the repository with the given
+    package is bind mounted to /dev-mode/<project_name> and installed
+    using pip on every startup of a container.
+
+    `LP#1814515 <https://launchpad.net/bugs/1814515>`__
