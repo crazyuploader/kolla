@@ -159,6 +159,24 @@
       "parentUuid": "916b2889_3f89ce7d",
       "revId": "c766d135278fdc0c1f69ca0cc414245ad2f6169d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "991a0b68_f121fbbf",
+        "filename": "docker/openstack-base/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-08-06T15:14:09Z",
+      "side": 1,
+      "message": "I\u0027m sorry, but I also fail to see the connection here, if \"on some environments\" (which ones exactly?) krb5-config is missing, the correct action is to install it there.\n\nLooking at https://opendev.org/openstack/kolla/src/branch/master/docker/keystone/keystone/Dockerfile.j2#L32-L33 doesn\u0027t convince me to fix this in openstack-base via magic folder movement and symlinks. I would advise instead to have some proper program logic (maybe a macro like @michal.arbet@ultimum.io is suggesting) which does not rely on a magic folder check like `ls /plugins` to install something, so imho this should be fixed in the keystone dockerfile (if parts of this are really keystone specific) or via a change/introduction of proper macro code.\n\nWhat do you think?\nThanks!",
+      "parentUuid": "831404f2_8b3b6e8f",
+      "revId": "c766d135278fdc0c1f69ca0cc414245ad2f6169d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
