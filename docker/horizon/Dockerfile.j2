@@ -63,6 +63,8 @@ RUN ln -s horizon-source/* horizon \
     && rm -rf $local_settings_d \
     && ln -s /etc/openstack-dashboard/local_settings.d $local_settings_d \
     && cp /horizon/manage.py /var/lib/kolla/venv/bin/manage.py \
+    && cp /horizon/openstack_dashboard/wsgi.py /etc/openstack-dashboard/ \
+    && cp -Rf /horizon/openstack_dashboard/static /etc/openstack-dashboard/ \
     && if [ "$(ls /plugins)" ]; then \
            {{ macros.install_pip(horizon_plugins_pip_packages) }}; \
        fi \
