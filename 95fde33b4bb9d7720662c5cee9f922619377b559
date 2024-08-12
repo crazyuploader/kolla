@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f389065_b124cde3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 36702
+      },
+      "writtenOn": "2024-08-12T07:47:37Z",
+      "side": 1,
+      "message": "In the container, the default python3 executable is from the venv. So installing new packages with just `pip install` installs the packages into the venv.\n\n```\n$ which python3\n/var/lib/kolla/venv/bin/python3\n```\n\nWithout any modifications (so installed by kolla-build):\n```\n\u003e\u003e\u003e import horizon\n\u003e\u003e\u003e horizon.__file__\n\u0027/var/lib/kolla/venv/lib64/python3.9/site-packages/horizon/__init__.py\u0027\n\u003e\u003e\u003e horizon.__doc__\n\u0027 The Horizon interface.\\n\\nContains the core Horizon classes--:class:`~horizon.Dashboard` and\\n:class:`horizon.Panel`--the dynamic URLconf for Horizon, and common interface\\nmethods like :func:`~horizon.register` and :func:`~horizon.unregister`.\\n\\n\u0027\n```\n\nWith this patchset and modified horizon repository (so installed at container startup):\n```\n\u003e\u003e\u003e import horizon\n\u003e\u003e\u003e horizon.__file__\n\u0027/var/lib/kolla/venv/lib64/python3.9/site-packages/horizon/__init__.py\u0027\n\u003e\u003e\u003e horizon.__doc__\n\u0027 TESTING, TESTING, MODIFIED! The Horizon interface.\\n\\nContains the core Horizon classes--:class:`~horizon.Dashboard` and\\n:class:`horizon.Panel`--the dynamic URLconf for Horizon, and common interface\\nmethods like :func:`~horizon.register` and :func:`~horizon.unregister`.\\n\\n\u0027\n```",
+      "parentUuid": "8cfe0199_6e762891",
+      "revId": "95fde33b4bb9d7720662c5cee9f922619377b559",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e339a2d_29ccaf13",
         "filename": "docker/base/install_projects.sh",
         "patchSetId": 3
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9adcdce0_62c49ac3",
+        "filename": "docker/base/install_projects.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 36702
+      },
+      "writtenOn": "2024-08-12T07:47:37Z",
+      "side": 1,
+      "message": "I tried to lookup the documentation for this, but was unable to find it. But from my experience, when you are installing packages from local directory, they always override the already installed package, even if you are installing a lower version. I made sure to test this.",
+      "parentUuid": "9e339a2d_29ccaf13",
+      "revId": "95fde33b4bb9d7720662c5cee9f922619377b559",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bea8f25_0cacdf0c",
         "filename": "docker/base/start.sh",
         "patchSetId": 3
@@ -48,6 +84,24 @@
       "writtenOn": "2024-08-07T13:19:21Z",
       "side": 1,
       "message": "comment says it\u0027s conditional, the code is not",
+      "revId": "95fde33b4bb9d7720662c5cee9f922619377b559",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9931fe95_5d3a6cc2",
+        "filename": "docker/base/start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 36702
+      },
+      "writtenOn": "2024-08-12T07:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bea8f25_0cacdf0c",
       "revId": "95fde33b4bb9d7720662c5cee9f922619377b559",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
