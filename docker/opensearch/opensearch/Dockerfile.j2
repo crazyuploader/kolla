@@ -10,9 +10,21 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.configure_user(name='opensearch', shell='/bin/bash', homedir='/usr/share/opensearch') }}
 {{ macros.enable_extra_repos(['opensearch']) }}
 
+# NOTE(mgoddard): Pinning to 2.15 to match OpenSearch Dashboards which is
+# pinned due to https://bugs.launchpad.net/kolla/+bug/2077319
+{% if base_package_type == 'deb' %}
+COPY apt_preferences_opensearch /etc/apt/preferences.d/opensearch
+{% endif %}
+
+{% if base_package_type == 'rpm' %}
+    {% set opensearch_packages = [
+        'opensearch-2.15.*'
+    ] %}
+{% elif base_package_type == 'deb' %}
     {% set opensearch_packages = [
         'opensearch'
     ] %}
+{% endif %}
 
 ENV OPENSEARCH_INITIAL_ADMIN_PASSWORD="Kolla24OpenSearch"
 
