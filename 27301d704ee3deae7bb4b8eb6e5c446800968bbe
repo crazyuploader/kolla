@@ -139,6 +139,23 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f791d1_9d159cb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9545
+      },
+      "writtenOn": "2024-08-20T13:08:07Z",
+      "side": 1,
+      "message": "Hi folks!\nThank you for your feedback, and I\u0027m sorry for disappearing for some time. I wanted to recheck everything as extending sources did work for my project.\nAfter digging deeper into Kolla\u0027s code, I found that `additional_source_projects` is unnecessary as Kolla automatically registers the sources section for an image when it was not registered in the kolla/common/config.py file - https://github.com/openstack/kolla/blob/18.1.0/kolla/image/kolla_worker.py#L665-L669. My original tests with `--docker-dir` failed due to configuration typos (the image used \u0027one-another\u0027 format versus config section was \u0027one_another\u0027).\n\nIf Kolla already performs section auto-registration for sources, does it make sense to do the same for users by extending https://github.com/openstack/kolla/blob/18.1.0/kolla/image/kolla_worker.py#L288-L289 without introducing new option `additional_users`:\n\n```diff\n             if match:\n-                user \u003d self.conf[match.group(0)]\n+                cfg_group_name \u003d match.group(0)\n+                if cfg_group_name not in self.conf._groups:\n+                    self.conf.register_opts(\n+                        common_config.get_user_opts(\n+                            None, None,\n+                            # cut `-user` suffix\n+                            group\u003dcfg_group_name[:-5]\n+                        ),\n+                        group\u003dcfg_group_name\n+                     )\n+                user \u003d self.conf[cfg_group_name]\n                 ret[match.group(0)[:-5]] \u003d {\n\n```\n\nThoughts?",
+      "revId": "27301d704ee3deae7bb4b8eb6e5c446800968bbe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de71b2ff_f37217f1",
