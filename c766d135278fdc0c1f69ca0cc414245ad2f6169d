@@ -195,6 +195,24 @@
       "parentUuid": "991a0b68_f121fbbf",
       "revId": "c766d135278fdc0c1f69ca0cc414245ad2f6169d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbb5bca2_0f8c3bad",
+        "filename": "docker/openstack-base/Dockerfile.j2",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 36765
+      },
+      "writtenOn": "2024-08-21T02:02:05Z",
+      "side": 1,
+      "message": "Sorry for the late reply, I was on holiday. \u0027some environments\u0027 are Rocky Linux 9.4 and Debian 12. I agree that we need better solution like new macro for plugin installation but I have a couple of questions just to make sure.\n\nDo we want to keep the source of ``pycadf`` after installation?\n\n\u003e if \"on some environments\" (which ones exactly?) krb5-config is missing, the correct action is to install it there.\n\nAfter seeing this from Sven, I got confused.\n\nDo we want to install ``requests-kerberos`` by default on keystone? The condition for installing ``requests-kerberos`` is when /plugins is not empty and I thought we expect it to be empty on keystone build.",
+      "parentUuid": "4bd403cc_12bbe8c4",
+      "revId": "c766d135278fdc0c1f69ca0cc414245ad2f6169d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
