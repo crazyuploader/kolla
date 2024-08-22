@@ -11,15 +11,18 @@
 # limitations under the License.
 
 import itertools
+import json
 import os
 
 from oslo_config import cfg
 from oslo_config import types
 
-from kolla.common.sources import SOURCES
 from kolla.common.users import USERS
 from kolla.version import version_info as version
 
+with open('sources.json') as f:
+    SOURCES = json.load(f)
+    f.close()
 
 BASE_OS_DISTRO = ['centos', 'debian', 'rocky', 'ubuntu']
 BASE_ARCH = ['x86_64', 'aarch64']
