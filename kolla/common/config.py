@@ -16,10 +16,13 @@ import os
 from oslo_config import cfg
 from oslo_config import types
 
-from kolla.common.sources import SOURCES
 from kolla.common.users import USERS
 from kolla.version import version_info as version
+from ruamel.yaml import YAML
 
+yaml = YAML(typ='safe')
+with open(os.path.join(os.getcwd(), 'kolla/common/sources.yaml')) as f:
+    SOURCES = yaml.load(f)
 
 BASE_OS_DISTRO = ['centos', 'debian', 'rocky', 'ubuntu']
 BASE_ARCH = ['x86_64', 'aarch64']
