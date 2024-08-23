@@ -42,6 +42,16 @@
 {%- endif -%}
 {% endmacro %}
 
+{% macro install_pip_plugins(python_version='3') %}
+    if [ -d "/plugins" ]; then
+        python{{ python_version }} -m pip --no-cache-dir install --upgrade
+        /plugins/*
+    fi
+{%- else -%}
+    true
+{%- endif -%}
+{% endmacro %}
+
 {% macro configure_user(name, groups=None, shell=None, homedir=None) %}
 {%- if name not in users %}
 {{ raise_error("Failed to find configuration for '" + name + "' user. Try specifying '" + name + "-user' config section.") }}
