@@ -37,9 +37,7 @@ COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
 RUN chmod 644 /usr/local/bin/kolla_extend_start \
     && chmod 755 /usr/local/bin/kolla_keystone_bootstrap \
-    && if [ "$(ls /plugins)" ]; then \
-        {{ macros.install_pip(keystone_plugins_pip_packages) }}; \
-    fi
+    && {{ macros.install_pip(keystone_plugins_pip_packages) }};
 
 {{ macros.kolla_patch_sources() }}
 
