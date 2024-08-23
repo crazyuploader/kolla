@@ -87,6 +87,24 @@
       "parentUuid": "67b40a7f_c7b97003",
       "revId": "91d7b812ea9d7ef4a077210836e6542ca1e5173f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe41246_045b3df6",
+        "filename": "docker/openstack-base/Dockerfile.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 36765
+      },
+      "writtenOn": "2024-08-23T05:11:44Z",
+      "side": 1,
+      "message": "The location of source of ``pycadf`` was moved from ``/openstack-base-source/plugins``to ``/plugins`` to match what others do with their plugins (e.g. nova-base).\n\nHowever, that affects plugin install condition that is used for many kolla images (such as horizon, octavia, keystone, nova, neutron, ironic, ceilometer, mistral, tacker) which installs plugins under ``/plugins`` if ``/plugins`` is not empty.\n\nBecause ``/plugins`` is not empty now thanks to ``pycadf``, that condition is always true.\n\nKeystone has one extra plugins compared to other affected kolla images, which is ``requests-kerberos``.\n\nKeystone build fails at plugin installation stage for Debian 12 and RL 9.4 because  krb5-config is not installed for them.\n\nMy understanding is that this condition is meant to be false with default state and installing requests-kerberos on keystone is not a default behaviour.\n\nSo, this was my attempt to make the condition false after installing ``pycadf``\n\nBut I agree this is not ideal. I\u0027ll propose new method.",
+      "parentUuid": "803b4cf2_196e529d",
+      "revId": "91d7b812ea9d7ef4a077210836e6542ca1e5173f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
