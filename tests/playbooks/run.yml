@@ -45,6 +45,10 @@
       when:
         - publisher
 
+    - name: Run fio for /
+      become: true
+      command: "fio --randrepeat=1 --ioengine=libaio --direct=1 --gtod_reduce=1 --name=test --filename=/4g.file --bs=4k --iodepth=64 --size=4G --readwrite=randwrite"
+
     - name: Add external docker dir config
       vars:
         kolla_build_external_docker_config:
@@ -66,6 +70,6 @@
       import_role:
         name: kolla-build-config
 
-    - name: Import kolla-build role
-      import_role:
-        name: kolla-build
+    - name: Run fio for /var/lib/docker
+      become: true
+      command: "fio --randrepeat=1 --ioengine=libaio --direct=1 --gtod_reduce=1 --name=test --filename=/var/lib/docker/4g.file --bs=4k --iodepth=64 --size=4G --readwrite=randwrite"
