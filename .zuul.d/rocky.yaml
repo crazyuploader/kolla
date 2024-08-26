@@ -45,6 +45,26 @@
             files: ^docker/(base|opensearch|fluentd|grafana|prometheus)/
         - kolla-ansible-rocky9-kvm:
             files: ^docker/nova/
+<<<<<<< HEAD   (a7a602 Configure Apache services to use correct locale)
+=======
+        - kolla-ansible-rocky9-cells:
+            files: ^docker/proxysql/
+    gate:
+      jobs:
+        - kolla-build-rocky9
+        - kolla-build-rocky9-podman
+        - kolla-ansible-rocky9
+        - kolla-ansible-rocky9-upgrade
+    periodic:
+      jobs:
+        - kolla-publish-rocky9-quay
+    periodic-weekly:
+      jobs:
+        - kolla-publish-rocky9-dockerhub
+    experimental:
+      jobs:
+        - kolla-build-no-infra-wheels-rocky9
+>>>>>>> CHANGE (ae2036 CI: Disable CentOS/Rocky/Ubuntu aarch64 jobs)
 
 - job:
     name: kolla-build-rocky9
