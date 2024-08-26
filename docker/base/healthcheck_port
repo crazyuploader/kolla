@@ -5,4 +5,14 @@ shift 1
 args=$@
 ports=${args// /|}
 pids=$(pgrep -d '|' -f $process)
-ss -ntp | grep -qE ":($ports).*,pid=($pids),"
+echo "Checking for port(s) ${ports} connections for process ${process}"
+if [[ ! $(ss -ntp | grep -E ":($ports).*,pid=($pids),") ]]; then
+    conns=$(ss -ntp)
+    echo "Could not find any connections"
+    echo "DEBUG: ${conns}"
+    exit 1
+else
+    echo "Found, returning 0"
+    exit 0
+fi
+
