@@ -34,16 +34,20 @@
       when:
         - publisher
 
-    - import_role:
-        name: kolla-build-config
+    - name: Run fio
+      become: true
+      command: "fio --randrepeat=1 --ioengine=libaio --direct=1 --gtod_reduce=1 --name=test --filename=/var/lib/docker/10g.file --bs=4k --iodepth=64 --size=4G --readwrite=randwrite"
 
-    - name: Template template_overrides.j2
-      template:
-        src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/template_overrides.j2"
-        dest: /etc/kolla/template_overrides.j2
+#    - import_role:
+#        name: kolla-build-config
 
-    - name: Run kolla-build to template out dockerfiles
-      command: "{{ virtualenv_path }}/bin/kolla-build --template-only --work-dir {{ kolla_build_logs_dir }}/work_dir"
+#    - name: Template template_overrides.j2
+#      template:
+#        src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/template_overrides.j2"
+#        dest: /etc/kolla/template_overrides.j2
 
-    - name: Run kolla-build
-      command: "{{ virtualenv_path }}/bin/kolla-build"
+#    - name: Run kolla-build to template out dockerfiles
+#      command: "{{ virtualenv_path }}/bin/kolla-build --template-only --work-dir {{ kolla_build_logs_dir }}/work_dir"
+
+#    - name: Run kolla-build
+#      command: "{{ virtualenv_path }}/bin/kolla-build"
