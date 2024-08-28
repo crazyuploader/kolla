@@ -33,6 +33,47 @@
       "message": "The changes in this file look completely unrelated and are not mentioned in the commit message. please make this a dedicated patch if it is really needed or add an explanation in the commit message as to why this is needed",
       "revId": "65f6597358b75a005d76743a8e61033b3f3f651f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91659fcf_29d9d47e",
+        "filename": "docker/keystone/keystone/Dockerfile.j2",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2024-08-28T15:39:43Z",
+      "side": 1,
+      "message": "Ok, reading all the previous comments, this was mentioned, but I don\u0027t understand why this is needed now but wasn\u0027t needed before? So please still explain in the commit message.\n\nAlso `\"libk\" \u003e \"liba\"`, please keep the list ordered.",
+      "parentUuid": "4bd21ea9_69d32c45",
+      "revId": "65f6597358b75a005d76743a8e61033b3f3f651f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b958c974_02a7250d",
+        "filename": "docker/openstack-base/Dockerfile.j2",
+        "patchSetId": 11
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2024-08-28T15:39:43Z",
+      "side": 1,
+      "message": "I know that `plugins-archive` is meant to only contain some controlled directories, but I\u0027m still not comfortable with blindly (from the pov of this dockerfile) copying it into `/`. Can we use some safer subdirectory please? Maybe `/opt` if you want to keep it short, or `/src`?",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 19
+      },
+      "revId": "65f6597358b75a005d76743a8e61033b3f3f651f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
