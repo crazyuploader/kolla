@@ -12,9 +12,9 @@
 
 SOURCES = {
     'openstack-base': {
-        'type': 'url',
-        'location': ('$tarballs_base/openstack/requirements/'
-                     'requirements-${openstack_branch}.tar.gz')},
+        'type': 'git',
+        'location': "https://opendev.org/openstack/requirements",
+        'version': "master"},
     'openstack-base-plugin-pycadf': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/pycadf/'
