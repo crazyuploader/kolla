@@ -71,6 +71,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5bf3e9b_d76f0c2c",
+        "filename": "docker/keystone/keystone/Dockerfile.j2",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 22629
+      },
+      "writtenOn": "2024-08-28T16:00:18Z",
+      "side": 1,
+      "message": "Found it:\n{% set keystone_plugins_pip_packages \u003d [\n    \u0027/plugins/*\u0027,\n    \u0027requests-kerberos\u0027,\n] %}\n\nCOPY keystone_bootstrap.sh /usr/local/bin/kolla_keystone_bootstrap\nCOPY extend_start.sh /usr/local/bin/kolla_extend_start\n\nRUN chmod 644 /usr/local/bin/kolla_extend_start \\\n    \u0026\u0026 chmod 755 /usr/local/bin/kolla_keystone_bootstrap \\\n    \u0026\u0026 if [ \"$(ls /plugins)\" ]; then \\\n        {{ macros.install_pip(keystone_plugins_pip_packages) }}; \\\n    fi\n\nThat basically means we only installed requests-kerberos when /plugins/ was not empty (and since there are no plugins in sources.py - it was always empty).",
+      "parentUuid": "483011c6_2a4510f6",
+      "revId": "65f6597358b75a005d76743a8e61033b3f3f651f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b958c974_02a7250d",
