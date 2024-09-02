@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "22554dfd_724f15d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-09-02T08:48:36Z",
+      "side": 1,
+      "message": "slightly off topic:\n\nlooking at that blog post I read:\n\n\u003e Early February, we announced that we were adjusting the MariaDB Server release model. As part of that, we already announced our move towards a yearly LTS cycle.\n\nIf they do \"a yearly LTS cycle\", don\u0027t we also need slurp upgrade jobs for mariadb then, depending on when they exactly release?\n\nReading the blog post it\u0027s imho entirely unclear though, how long an LTS release will be supported, at least I couldn\u0027t find that information there.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "ab86c55b19b4e62e7b78cc4af7e4f2f8c4f18395",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "06cb5dd5_47886f94",
@@ -48,6 +71,46 @@
       "writtenOn": "2024-08-27T18:04:09Z",
       "side": 1,
       "message": "recheck (depends on changed)",
+      "revId": "ab86c55b19b4e62e7b78cc4af7e4f2f8c4f18395",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0347dfce_4e86b423",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-09-02T08:48:36Z",
+      "side": 1,
+      "message": "code itself looks good to me. apart from the missing licence header.\nI also found a somewhat less outdated clustercheck script, but I didn\u0027t run it myself, it\u0027s in python instead of bash which might, or might not be considered an advantage:\nhttps://github.com/matthanley/haproxy-galera\n\nmy favorite solution would still be to get proxysql running by default though. ;)",
+      "revId": "ab86c55b19b4e62e7b78cc4af7e4f2f8c4f18395",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93271885_02939496",
+        "filename": "docker/mariadb/mariadb-base/clustercheck.sh",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-09-02T08:48:36Z",
+      "side": 1,
+      "message": "I think we must add the LICENCE header to this file, no?\n\nIt\u0027s BSD-3 clause, see:\n\nhttps://github.com/olafz/percona-clustercheck/blob/master/LICENSE",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 75
+      },
       "revId": "ab86c55b19b4e62e7b78cc4af7e4f2f8c4f18395",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
