@@ -7,6 +7,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
+<<<<<<< HEAD   (09fa1b Configure Apache services to use correct locale)
 {% if install_type == 'binary' %}
     {% if base_package_type == 'rpm' %}
         {% set cinder_backup_packages = [
@@ -34,6 +35,22 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         ] %}
     {% endif %}
 
+=======
+{% if base_package_type == 'rpm' %}
+    {% set cinder_backup_packages = [
+        'device-mapper-multipath',
+        'nfs-utils',
+        'sysfsutils',
+        'lsscsi'
+    ] %}
+{% elif base_package_type == 'deb' %}
+    {% set cinder_backup_packages = [
+        'multipath-tools',
+        'nfs-common',
+        'sysfsutils',
+        'lsscsi'
+    ] %}
+>>>>>>> CHANGE (bf8a8d Fix cinder-backup: add missing sysfsutils,lsscsi package)
 {% endif %}
 
 {{ macros.install_packages(cinder_backup_packages | customizable("packages")) }}
