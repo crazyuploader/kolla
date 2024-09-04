@@ -11,13 +11,17 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% if base_package_type == 'rpm' %}
         {% set cinder_backup_packages = [
                 'device-mapper-multipath',
-                'nfs-utils'
+                'lsscsi',
+                'nfs-utils',
+                'sysfsutils'
         ] %}
     {% elif base_package_type == 'deb' %}
         {% set cinder_backup_packages = [
                 'cinder-backup',
+                'lsscsi',
                 'multipath-tools',
-                'nfs-common'
+                'nfs-common',
+                'sysfsutils'
         ] %}
     {% endif %}
 
@@ -25,15 +29,18 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
     {% if base_package_type == 'rpm' %}
         {% set cinder_backup_packages = [
                 'device-mapper-multipath',
-                'nfs-utils'
+                'lsscsi',
+                'nfs-utils',
+                'sysfsutils'     
         ] %}
      {% elif base_package_type == 'deb' %}
         {% set cinder_backup_packages = [
+                'lsscsi',
                 'multipath-tools',
-                'nfs-common'
+                'nfs-common',
+                'sysfsutils'
         ] %}
     {% endif %}
-
 {% endif %}
 
 {{ macros.install_packages(cinder_backup_packages | customizable("packages")) }}
