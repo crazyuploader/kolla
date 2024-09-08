@@ -16,6 +16,24 @@
       "message": "libnetfilter_log seems to only be available in some external repo which we don\u0027t use anywhere else - are you sure it\u0027s required?\n\nhttps://rhel.pkgs.org/9/lux/libnetfilter_log-1.0.2-21.el9.lux.x86_64.rpm.html",
       "revId": "fe20322c48fd83ac1bb874a9ef06c8000a2debda",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2542e1af_c56a714c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6994
+      },
+      "writtenOn": "2024-09-08T01:43:53Z",
+      "side": 1,
+      "message": "It\u0027s required when fwaas logging is enabled. It gets loaded via cffi here https://opendev.org/openstack/neutron-fwaas/src/branch/master/neutron_fwaas/privileged/netfilter_log/libnetfilter_log.py\n\nlibnetfilter_log is listed in the bindep for that project so I wasn\u0027t expecting an issue, but I only tested the debian build locally. I\u0027ll remove it from the rpm list if it\u0027s not easily available and someone on that side can always add it back if there\u0027s someone out there who wants it.\n\nAs an aside this is my first contribution to kolla so apologies if I\u0027ve not done this correctly and the package inclusion should be gated based on plugin presence somehow.",
+      "parentUuid": "e4bdefd7_05175c49",
+      "revId": "fe20322c48fd83ac1bb874a9ef06c8000a2debda",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
