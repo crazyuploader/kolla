@@ -3,12 +3,18 @@
 set -eu
 set -o pipefail
 
+BACKUP_DIR=/backup/
+DEFAULT_MY_CNF="/etc/mysql/my.cnf"
+ACTIVE_MY_CNF="/etc/mysql/my_active.cnf"
+
+cd $BACKUP_DIR
+
 # Execute a full backup
 backup_full() {
     echo "Taking a full backup"
     LAST_FULL_DATE=$(date +%d-%m-%Y)
     mariabackup \
-        --defaults-file=/etc/mysql/my.cnf \
+        --defaults-file=$ACTIVE_MY_CNF \
         --backup \
         --stream=xbstream \
         --history=$LAST_FULL_DATE | gzip > \
@@ -34,10 +40,20 @@ backup_incremental() {
         $BACKUP_DIR/incremental-$(date +%H)-mysqlbackup-$(date +%d-%m-%Y-%s).qp.xbc.xbs.gz
 }
 
-BACKUP_DIR=/backup/
-cd $BACKUP_DIR
+get_and_set_active_server() {
+    local host=$(grep "^host" $DEFAULT_MY_CNF | awk -F '=' '{print $2}' | xargs)
+    local user=$(grep "^user" $DEFAULT_MY_CNF | awk -F '=' '{print $2}' | xargs)
+    local pass=$(grep "^password" $DEFAULT_MY_CNF | awk -F '=' '{print $2}' | xargs)
+
+    local select="SELECT HOST FROM information_schema.PROCESSLIST WHERE ID = CONNECTION_ID();"
+    active_host=$(getent hosts $(mysql -h $host -u ${user} -p${pass} -s -N -e "$select" | awk -F ':' '{print $1}') | awk '{print $1}')
+    cp $DEFAULT_MY_CNF $ACTIVE_MY_CNF
+    sed -i "s/$host/$active_host/g" $ACTIVE_MY_CNF
+}
+
 
 if [ -n $BACKUP_TYPE ]; then
+    get_and_set_active_server
     case $BACKUP_TYPE in
         "full")
         backup_full
