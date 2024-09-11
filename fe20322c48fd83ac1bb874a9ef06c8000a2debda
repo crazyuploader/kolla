@@ -52,6 +52,24 @@
       "parentUuid": "2542e1af_c56a714c",
       "revId": "fe20322c48fd83ac1bb874a9ef06c8000a2debda",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3ed8a0_310263c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6994
+      },
+      "writtenOn": "2024-09-11T04:53:49Z",
+      "side": 1,
+      "message": "OK I\u0027ve looked into this a bit and just to add some detail before I propose a patch:\n\nThe GPG key doesn\u0027t seem to be published anywhere other than within the lux-release rpm\nThe lux release rpm is only served over http, as is the rest of the repository\nThe lux release rpm also contains other repository data for \"frank\" and \"maxi\".\nThe repo appears to be maintained by a single person.\n\nI don\u0027t think in the era of supply chain attacks this is a good idea. I would gate its inclusion behind a feature flag for those comfortable with the risk but that\u0027s not really how kolla seems to work for anything else. I\u0027m open to suggestions on the correct way to handle this case. There is a RH KB article asking about this package here but I can\u0027t read it: https://access.redhat.com/solutions/6801311\n\nThere\u0027s other libnetfilters in the NFV repos for el9 so if there\u0027s anyone from RedHat who can take this up, I think adding libnetfilter_log there is probably the best long term fix.",
+      "parentUuid": "0c12c50e_d4d7c292",
+      "revId": "fe20322c48fd83ac1bb874a9ef06c8000a2debda",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
