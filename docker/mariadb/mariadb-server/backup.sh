@@ -3,12 +3,28 @@
 set -eu
 set -o pipefail
 
+BACKUP_DIR=/backup/
+DEFAULT_MY_CNF="/etc/mysql/my.cnf"
+REPLICA_MY_CNF="$(mktemp)"
+RETRY_INTERVAL=5  # Interval between retries (in seconds)
+MAX_RETRIES=12    # Max retries (12 retries * 5 seconds = 60 seconds)
+
+# Cleanup function to remove the REPLICA_MY_CNF file
+cleanup() {
+    rm -f $REPLICA_MY_CNF
+}
+
+# Set trap to ensure cleanup occurs on exit or error
+trap cleanup EXIT
+
+cd $BACKUP_DIR
+
 # Execute a full backup
 backup_full() {
     echo "Taking a full backup"
     LAST_FULL_DATE=$(date +%d-%m-%Y)
     mariabackup \
-        --defaults-file=/etc/mysql/my.cnf \
+        --defaults-file=$REPLICA_MY_CNF \
         --backup \
         --stream=xbstream \
         --history=$LAST_FULL_DATE | gzip > \
@@ -26,7 +42,7 @@ backup_incremental() {
         LAST_FULL_DATE=$(date +%d-%m-%Y)
     fi
     mariabackup \
-        --defaults-file=/etc/mysql/my.cnf \
+        --defaults-file=$REPLICA_MY_CNF \
         --backup \
         --stream=xbstream \
         --incremental-history-name=$LAST_FULL_DATE \
@@ -34,10 +50,58 @@ backup_incremental() {
         $BACKUP_DIR/incremental-$(date +%H)-mysqlbackup-$(date +%d-%m-%Y-%s).qp.xbc.xbs.gz
 }
 
-BACKUP_DIR=/backup/
-cd $BACKUP_DIR
+# Retry logic for database queries
+retry_mysql_query() {
+    local query="$1"
+    local result=""
+    local attempt=1
 
-if [ -n $BACKUP_TYPE ]; then
+    while [ $attempt -le $MAX_RETRIES ]; do
+        result=$(mysql -h $HOST -u ${USER} -p${PASS} -s -N -e "$query" 2>/dev/null || true)
+        if [ -n "$result" ]; then
+            echo "$result"
+            return 0
+        fi
+        echo "Attempt $attempt/$MAX_RETRIES failed. Retrying in $RETRY_INTERVAL seconds..."
+        sleep $RETRY_INTERVAL
+        attempt=$((attempt + 1))
+    done
+
+    echo "Error: Failed to execute the query after $MAX_RETRIES attempts."
+    return 1
+}
+
+get_and_set_replica_server() {
+    HOST="$(grep '^host' $DEFAULT_MY_CNF | awk -F '=' '{print $2}' | xargs)"
+    USER="$(grep '^user' $DEFAULT_MY_CNF | awk -F '=' '{print $2}' | xargs)"
+    PASS="$(grep '^password' $DEFAULT_MY_CNF | awk -F '=' '{print $2}' | xargs)"
+
+    ALL_HOSTS_SELECT="SELECT REGEXP_REPLACE(VARIABLE_VALUE, ':[0-9]*','') FROM information_schema.GLOBAL_STATUS WHERE VARIABLE_NAME = 'wsrep_incoming_addresses';"
+    ALL_HOSTS=$(retry_mysql_query "$ALL_HOSTS_SELECT")
+    if [ -z "$ALL_HOSTS" ]; then
+        echo "Backup failed due to inability to fetch replica server."
+        exit 1
+    fi
+
+    ACTIVE_HOST_SELECT='SELECT @@hostname;'
+    ACTIVE_HOST=$(retry_mysql_query "$ACTIVE_HOST_SELECT" | xargs getent hosts | awk '{print $1}')
+    if [ -z "$ACTIVE_HOST" ]; then
+        echo "Backup failed due to inability to fetch active host."
+        exit 1
+    fi
+
+    REPLICA_HOST=$(echo $ALL_HOSTS | sed -e "s/$ACTIVE_HOST//g" | awk -F ',' '{print $1}')
+    if [ -z "$REPLICA_HOST" ]; then
+        echo "Backup failed due to inability to determine replica host."
+        exit 1
+    fi
+
+    cp $DEFAULT_MY_CNF $REPLICA_MY_CNF
+    sed -i "s/$HOST/$REPLICA_HOST/g" $REPLICA_MY_CNF
+}
+
+if [ -n "$BACKUP_TYPE" ]; then
+    get_and_set_replica_server
     case $BACKUP_TYPE in
         "full")
         backup_full
