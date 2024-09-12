@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac0c8efa_e1c6ea0b",
+        "filename": "docker/base/rabbitmq_rabbitmq-erlang.repo",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-09-12T07:25:56Z",
+      "side": 1,
+      "message": "not 100% sure I\u0027ve seen the usage of `\\n` here before. According to dnf docs:\n\nhttps://dnf.readthedocs.io/en/latest/conf_ref.html#baseurl-label\n\n\u003e List of URLs for the repository. Defaults to [].\n\nand according to: https://dnf.readthedocs.io/en/latest/conf_ref.html#list-label\n\n\u003e It is an option that could represent one or more strings separated by space or comma characters.\n\nNot sure if \"space\" here includes line breaks. Might be safer to write:\n\n\n```suggestion\nbaseurl\u003dhttps://yum1.rabbitmq.com/erlang/el/9/$basearch https://yum2.rabbitmq.com/erlang/el/9/$basearch\n```",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 55
+      },
+      "revId": "185d5e44231153bc07c8615cf5bd0bf08fbe507d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981e0230_bbd46fbe",
+        "filename": "docker/base/rabbitmq_rabbitmq-server.repo",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-09-12T07:25:56Z",
+      "side": 1,
+      "message": "see my other comment",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 2
+      },
+      "revId": "185d5e44231153bc07c8615cf5bd0bf08fbe507d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
