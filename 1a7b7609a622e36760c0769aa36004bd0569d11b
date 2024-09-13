@@ -59,6 +59,37 @@
     },
     {
       "submitRequirement": {
+        "name": "NonZeroBackportCandidate",
+        "description": {
+          "value": "A non-zero vote on Backport-Candidate is required before submitting changes"
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "branch:master"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "label:Backport-Candidate\u003d1 OR label:Backport-Candidate\u003d-1 OR label:Backport-Candidate\u003d-2 OR label:Backport-Candidate\u003d2"
+        },
+        "overrideExpression": {},
+        "allowOverrideInChildProjects": false
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"branch:master"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["branch:master"],"failingAtoms":[]}
+      },
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Backport-Candidate=1 OR label:Backport-Candidate=-1 OR label:Backport-Candidate=-2 OR label:Backport-Candidate=2"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Backport-Candidate=1","label:Backport-Candidate=-1","label:Backport-Candidate=-2","label:Backport-Candidate=2"]}
+      },
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "1a7b7609a622e36760c0769aa36004bd0569d11b",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
         "name": "Review-Priority",
         "description": {
           "value": "Review priority"
