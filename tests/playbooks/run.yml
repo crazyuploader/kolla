@@ -15,6 +15,7 @@
         # NOTE(yoctozepto): to avoid issues with IPv6 not enabled in the docker daemon
         # and since we don't need isolated networks here, use host networking
         network_mode: host
+        patches_path: "patches"
   tasks:
     - name: Ensure /etc/kolla exists
       file:
