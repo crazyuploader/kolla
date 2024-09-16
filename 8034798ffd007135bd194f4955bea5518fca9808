@@ -130,6 +130,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46501b81_f5ff75a6",
+        "filename": "docker/base/kolla_patch.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-09-16T17:36:52Z",
+      "side": 1,
+      "message": "Hmm, I already had it changed and functional as you wanted - changed to /var/cache/kolla, but then I noticed that /tmp is used by several scripts similarly. If needed, we can then change it globally so that grep can be used  to easily list what need to be changed/migrated to use /var/cache/kolla. Mixing one with the other at this moment I don\u0027t consider important.\n\nPlease, reopen this comment if you think it\u0027s important for you at the moment.",
+      "parentUuid": "2ad59fe5_e7804f51",
+      "range": {
+        "startLine": 22,
+        "startChar": 47,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "8034798ffd007135bd194f4955bea5518fca9808",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c84dfa12_1c435442",
@@ -143,6 +167,30 @@
       "writtenOn": "2024-06-11T07:58:08Z",
       "side": 1,
       "message": "we could get away without a /etc/kolla/patched like this (complete example with dummy files):\n\n```\necho \"original content\" \u003e file1.txt\necho \"original content\" \u003e file2.txt\necho -e \"--- file1.txt\\n+++ file1.txt\\n@@ -1 +1 @@\\n-original content\\n+modified content\" \u003e diff.txt\npatch -p0 --fuzz\u003d0 --ignore-whitespace \u003c diff.txt\npatching file file1.txt\npatch --dry-run -p0 --fuzz\u003d0 --ignore-whitespace \u003c diff.txt | grep -q \"^Reversed\" \u0026\u0026 echo \"patch already applied\"\n```\n\nSo I would change the code like this:\n\n\n```suggestion\nif ! $(patch --dry-run -p0 --fuzz\u003d0 --ignore-whitespace \u003c /patches/${i}/${patchfile} | grep -q \"^Reversed\"); then\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "8034798ffd007135bd194f4955bea5518fca9808",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e898cc_a53b3852",
+        "filename": "docker/base/kolla_patch.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-09-16T17:36:52Z",
+      "side": 1,
+      "message": "Why would I do that? On the contrary, I want the image to have the information burned in that a patch was applied. And it is done in such a way that in any image, even if you patched it in another layer, you can clearly see which patch was applied.\n\nProd example : \n\n```\nroot@controller0:~# docker exec -itu root cinder_volume bash \n(cinder-volume)[root@controller0 /]# cat /etc/kolla/patched \n[i] Applied /patches/928034-fix-queue-manager-in-containerized-environment.patch\n(cinder-volume)[root@controller0 /]# cat /patches/928034-fix-queue-manager-in-containerized-environment.patch  | head -n 15\n--- /var/lib/kolla/venv/lib/python3/site-packages/oslo_messaging/_drivers/amqpdriver.py\n+++ /var/lib/kolla/venv/lib/python3/site-packages/oslo_messaging/_drivers/amqpdriver.py\n@@ -66,6 +66,13 @@\n         # We use the process group to restart the counter on service restart\n         self.pg \u003d os.getpgrp()\n \n+        # We need to also handle containerized deployments, so let\u0027s\n+        # parse number of jiffies since start\n+        #\n+        # https://www.man7.org/linux/man-pages//man5/proc_pid_stat.5.html\n+        with open(f\u0027/proc/{self.pg}/stat\u0027, \u0027r\u0027) as f:\n+            self.t \u003d int(f.read().split()[21])\n+\n     def get(self):\n         lock_name \u003d \u0027oslo_read_shm_%s_%s\u0027 % (self.hostname, self.processname)\n\n```\n\nPlease reopen the comment if you are still not ok with it.",
+      "parentUuid": "c84dfa12_1c435442",
       "range": {
         "startLine": 31,
         "startChar": 0,
