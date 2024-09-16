@@ -323,6 +323,7 @@ should be as follows:
 
 - ``<patches_path>/image_name/`` : The directory for the specific image.
 - ``<patches_path>/image_name/some-patch`` : Contains the patch content.
+- ``<patches_path>/image_name/another-patch`` : Contains the patch content.
 - ``<patches_path>/image_name/series`` : Lists the order in which the patches
   will be applied.
 
@@ -332,6 +333,7 @@ look like this:
 .. code-block:: console
 
    /path/to/your/patches/nova-api/some-patch
+   /path/to/your/patches/nova-api/another-patch
    /path/to/your/patches/nova-api/series
 
 The ``series`` file should list the patches in the order they should be
@@ -340,6 +342,7 @@ applied:
 .. code-block:: console
 
    some-patch
+   another-patch
 
 When the images are built using ``kolla-build``, the patches defined in the
 ``patches_path`` will automatically be applied to the corresponding images.
