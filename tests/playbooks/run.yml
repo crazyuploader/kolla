@@ -16,6 +16,7 @@
         # NOTE(yoctozepto): to avoid issues with IPv6 not enabled in the docker daemon
         # and since we don't need isolated networks here, use host networking
         network_mode: host
+        patches_path: "/tmp/kolla-patches"
   tasks:
     - name: Ensure /etc/kolla exists
       file:
@@ -23,6 +24,29 @@
         state: directory
         mode: 0777
       become: true
+
+    - name: Ensure patches folder exists
+      file:
+        path: /tmp/kolla-patches/base
+        state: directory
+        recurse: yes
+        mode: 0777
+      become: true
+
+    - name: Add test patchfile
+      template:
+        src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/kolla-patch-test.patch.j2"
+        dest: /tmp/kolla-patches/base/kolla-patch-test.patch
+        mode: 0666
+      become: true
+
+    - name: Create series file
+      copy:
+        content: |
+          kolla-patch-test.patch
+        dest: /tmp/kolla-patches/base/series
+        mode: 0666
+      become: yes
 
     - name: Add publisher config
       vars:
