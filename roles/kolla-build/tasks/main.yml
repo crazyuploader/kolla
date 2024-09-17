@@ -9,6 +9,7 @@
   ansible.builtin.command:
     cmd: >-
       {{ kolla_build_venv_path }}/bin/kolla-build --template-only
+      {% if kolla_build_external_docker_dir %}--docker-dir {{ kolla_build_external_docker_dir }}{% endif %}
       --work-dir {{ kolla_build_logs_dir }}/work_dir
 
 - name: Run kolla-build
