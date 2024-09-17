@@ -12,9 +12,18 @@
         base: "{{ base_distro }}"
         engine: "{{ container_engine }}"
         template_override: /etc/kolla/template_overrides.j2
+        additional_users: releaser
+        additional_source_projects: releaser
         # NOTE(yoctozepto): to avoid issues with IPv6 not enabled in the docker daemon
         # and since we don't need isolated networks here, use host networking
         network_mode: host
+        releaser:
+          type: git
+          reference: master
+          location: "https://opendev.org/openstack/releases.git"
+        releaser-user:
+          uid: 56000
+          gid: 56000
   tasks:
     - name: Ensure /etc/kolla exists
       file:
@@ -43,7 +52,11 @@
         dest: /etc/kolla/template_overrides.j2
 
     - name: Run kolla-build to template out dockerfiles
-      command: "{{ virtualenv_path }}/bin/kolla-build --template-only --work-dir {{ kolla_build_logs_dir }}/work_dir"
+      command: >
+        {{ virtualenv_path }}/bin/kolla-build
+        --template-only
+        --docker-dir {{ ansible_user_dir }}/{{ zuul.project.src_dir }}/tests/templates/docker
+        --work-dir {{ kolla_build_logs_dir }}/work_dir
 
     - name: Run kolla-build
       command: "{{ virtualenv_path }}/bin/kolla-build"

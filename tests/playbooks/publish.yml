@@ -3,6 +3,9 @@
   vars:
     # NOTE(yoctozepto): We need Docker SDK, the best source is Kolla venv.
     ansible_python_interpreter: "{{ virtualenv_path }}/bin/python"
+    ignore_projects:
+      # it is test image
+      - "releaser"
   tasks:
     # TODO(bbezak): Currently Zuul supports Ansible 8 or 9, which
     # uses community.docker collection that needs requests<2.32.
@@ -31,10 +34,11 @@
             name: "{{ item.RepoTags.0 }}"
             push: yes
             source: local
-          loop: "{{ docker_host_info.images }}"
           register: push_status
           until: push_status.failed is false
           retries: 5
+          when: "{{ len([project in item['RepoTags'][0] for project in ignore_projects] == 0 }}"
+          loop: "{{ docker_host_info.images }}"
       when: kolla_registry == 'dockerhub'
 
     - block:
