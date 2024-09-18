@@ -16,6 +16,24 @@
       "message": "probably worth figuring out why kolla-ansible-ubuntu-mariadb (non-voting)FAILURE failed in reconfigure step.",
       "revId": "320263c8bc6edf4b964e6e1efae31768cf0d69c1",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660c1917_5d952f1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-09-18T08:02:25Z",
+      "side": 1,
+      "message": "reason:\n\n```\n\nTASK [mariadb : Fail when MariaDB services are not synced across the whole cluster] ***\n\ntask path: /home/zuul/kolla-ansible-venv/share/kolla-ansible/ansible/roles/mariadb/tasks/lookup_cluster.yml:72\n\nTuesday 17 September 2024  12:05:46 +0000 (0:00:00.177)       0:00:49.647 ***** \n\nfatal: [primary]: FAILED! \u003d\u003e {\n\n    \"changed\": false,\n\n    \"msg\": \"MariaDB cluster is not synced. Please wait for WSREP sync before proceeding.\"\n\n}\n```\n\nweird, not sure if this can be a result of this patchset (need more caffein)",
+      "parentUuid": "d159c0e1_77ca657e",
+      "revId": "320263c8bc6edf4b964e6e1efae31768cf0d69c1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
