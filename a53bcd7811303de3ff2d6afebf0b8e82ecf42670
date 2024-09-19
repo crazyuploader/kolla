@@ -33,6 +33,24 @@
       "message": "Need a comment why are we doing that, but personally I feel this is a bit unnecessary and unreadable - let\u0027s just run python3.12 on EL and python3 on every other bistro in L72",
       "revId": "a53bcd7811303de3ff2d6afebf0b8e82ecf42670",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c361a7d3_90c9addd",
+        "filename": "docker/kolla-toolbox/Dockerfile.j2",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-09-19T09:53:13Z",
+      "side": 1,
+      "message": "I wrote a comment there, let me know if you\u0027re okay with it. Or are we unnecessarily adding an if for EL? Especially in the Kolla toolbox, where we can expect use outside of a virtual environment with a python3 shebang, this will be pointing to the quite old Python 3.9.\n\nWhat I mean is – if a service or scripts running in a container (which is dedicated, like kolla-toolbox) do not work with Python 3.9, and that\u0027s why Python 3.12 is installed. Why should the default Python in such a container be set to the old Python 3.9?",
+      "parentUuid": "f6741a29_fd977f91",
+      "revId": "a53bcd7811303de3ff2d6afebf0b8e82ecf42670",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
