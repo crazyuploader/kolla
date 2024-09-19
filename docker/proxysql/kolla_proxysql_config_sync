@@ -93,14 +93,16 @@ class ProxySQLConfig:
         rules = list()
         rule_id = 1
         for rule in self.config['mysql_query_rules']:
-            if rule['schemaname'] not in rules_added:
-                rules_added.append(rule['schemaname'])
+            # Handle both 'schemaname' and 'username'
+            key = rule.get('schemaname') or rule.get('username')
+            if key not in rules_added:
+                rules_added.append(key)
                 rule['rule_id'] = rule_id
                 rules.append(rule)
                 rule_id += 1
             else:
-                LOG.warning("Rule witch schemaname {} already exist, ignoring."
-                            .format(rule['schemaname']))
+                LOG.warning("Rule with key {} already exists, ignoring."
+                            .format(key))
         self.config['mysql_query_rules'] = rules
 
     def _write_dict(self, key, value):
