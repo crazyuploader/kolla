@@ -22,6 +22,30 @@
       },
       "revId": "453c7adf4cd289cabc9cb5cc84c76f0a70e4be5f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f53e36_d9fffb28",
+        "filename": "docker/mariadb/mariadb-server/backup.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-09-21T20:54:27Z",
+      "side": 1,
+      "message": "Why ? \n\ntrap cleanup EXIT : \n\nThis implementation sets a trap to call the cleanup function when the script exits (on receiving the EXIT signal). So, when the script finishes, it simply runs the cleanup function.\nAfter that, the script will terminate as usual with whatever exit status the script has.\n\ntrap \"{ cleanup; exit 0; }\" EXIT\n\nIn this case, when the script exits (on the EXIT signal), it calls the cleanup function, and then it explicitly calls exit 0.. So, it means that if backup failed ansible playbook will will be green and success which we of course don\u0027t want, right ?\n\nWe want to fail if backup failed and don\u0027t mask with exit 0 in any case.",
+      "parentUuid": "9c2a04f6_663525d6",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "453c7adf4cd289cabc9cb5cc84c76f0a70e4be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
