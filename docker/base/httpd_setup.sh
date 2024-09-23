@@ -46,6 +46,8 @@ LANG=C.UTF-8
 # Override the default locale if configured
 if [[ "${KOLLA_BASE_DISTRO}" =~ debian|ubuntu ]]; then
     [ -f /etc/default/locale ] && . /etc/default/locale
+    export APACHE_EXECUTABLE="/usr/sbin/apache2"
 else
     [ -f /etc/locale.conf ] && . /etc/locale.conf
+    export APACHE_EXECUTABLE="/usr/sbin/httpd"
 fi
