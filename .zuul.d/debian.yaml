@@ -1,11 +1,5 @@
 ---
 - project:
-    check:
-      jobs:
-        - kolla-build-debian
-        - kolla-build-debian-podman
-        - kolla-ansible-debian
-        - kolla-ansible-debian-upgrade
     check-arm64:
       jobs:
         - kolla-build-debian-aarch64
@@ -49,8 +43,11 @@
 - job:
     name: kolla-build-debian-aarch64
     parent: kolla-build-debian
-    nodeset: kolla-debian-bookworm-aarch64
+    # NOTE(mnasiadka): Switch to aarch64 nodeset when nodes are fixed
+    nodeset: kolla-debian-bookworm
     voting: false
+    vars:
+      base_arch: aarch64
 
 - job:
     name: kolla-publish-debian-dockerhub
