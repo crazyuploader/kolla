@@ -51,6 +51,7 @@
     parent: kolla-build-debian
     nodeset: kolla-debian-bookworm-aarch64
     voting: false
+    timeout: 21600
 
 - job:
     name: kolla-publish-debian-dockerhub
@@ -79,6 +80,7 @@
     name: kolla-publish-debian-aarch64-dockerhub
     parent: kolla-build-debian-aarch64
     post-run: tests/playbooks/publish.yml
+    timeout: 21600
     vars:
       publisher: true
       kolla_registry: dockerhub
@@ -90,6 +92,7 @@
     name: kolla-publish-debian-aarch64-quay
     parent: kolla-build-debian-aarch64
     post-run: tests/playbooks/publish.yml
+    timeout: 21600
     vars:
       publisher: true
       kolla_registry: quay.io
