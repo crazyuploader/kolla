@@ -131,6 +131,18 @@
             path: /run/docker.sock
             mode: 0666
           become: true
+
+        - name: Run multiarch/qemu-user-static image to support cross-arch build
+          community.general.docker_container:
+            command: "--reset -p yes"
+            cleanup: true
+            detach: false
+            image: "multiarch/qemu-user-static"
+            name: "qemu_user_static"
+            privileged: true
+            state: "started"
+            network_mode: "host"
+          when: ansible_facts.architecture != base_arch
       when:
         - container_engine == "docker"
 
