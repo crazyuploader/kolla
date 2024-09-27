@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9fbc54b_cc63e57a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-09-27T09:25:35Z",
+      "side": 1,
+      "message": "Why do you think this approach wouldn\u0027t work generally? (Except for the SELECT issue — I’ll fix that - you are right)\n\nWhy is this necessary? Well, because MariaDB/xtrabackup is dumb and checks the wrong version. It should be checking the server version, not the client binary version. This is a bug in mariabackup/xtrabackup that\u0027s been around for years, and I don\u0027t think anyone is going to fix it.\n\nHere\u0027s the relevant bug which is already 5 years old:\n\nhttps://bugs.launchpad.net/ubuntu/+source/percona-xtrabackup/+bug/1826556\n\nThis is the block of code responsible: \n\nhttps://github.com/percona/percona-xtrabackup/blob/cc111bf9309c0dcd9e19aca3c5c884a4001c4050/storage/innobase/xtrabackup/src/backup_mysql.cc#L408-L420\n\nIn the end, I really don’t see any problem with this approach. The mariabackup container connects, detects which server it is connected to (since ProxySQL reliably routes connections, checking ping, wsrep status, replication, etc.), and then proceeds to make a backup from that server.\n\nIn fact, this approach has some advantages because it avoids targeting a VIP where network load could significantly increase because of backup (and where there are, of course, many other services).\n\nIt’s also resilient to VIP failovers.\n\n\n\n\nSo, what specific issue do you actually have with this approach?",
+      "parentUuid": "e7819ccb_58f34331",
+      "revId": "453c7adf4cd289cabc9cb5cc84c76f0a70e4be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c2a04f6_663525d6",
         "filename": "docker/mariadb/mariadb-server/backup.sh",
         "patchSetId": 8
@@ -132,6 +150,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e491976c_1cff0690",
+        "filename": "docker/mariadb/mariadb-server/backup.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-09-27T09:25:35Z",
+      "side": 1,
+      "message": "Hmm, yeah you are probably right, good catch. I will use \u0027select @@hostname\u0027.",
+      "parentUuid": "d0827696_a7dd2727",
+      "revId": "453c7adf4cd289cabc9cb5cc84c76f0a70e4be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd6af2a1_35fe4717",
         "filename": "docker/mariadb/mariadb-server/backup.sh",
         "patchSetId": 8
@@ -143,6 +179,30 @@
       "writtenOn": "2024-09-27T07:37:53Z",
       "side": 1,
       "message": "Why is the getent needed, shouldn\u0027t it be enough to let the mariabackup command resolve this?\n\nAlso wouldn\u0027t this need some better error handling?",
+      "range": {
+        "startLine": 57,
+        "startChar": 18,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "453c7adf4cd289cabc9cb5cc84c76f0a70e4be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93332ad0_67d7b152",
+        "filename": "docker/mariadb/mariadb-server/backup.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-09-27T09:25:35Z",
+      "side": 1,
+      "message": "yes, it can be resolved by mariabackup ...i just wanted IP.",
+      "parentUuid": "cd6af2a1_35fe4717",
       "range": {
         "startLine": 57,
         "startChar": 18,
