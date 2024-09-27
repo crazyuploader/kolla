@@ -36,6 +36,41 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d3bad2_42b08df4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2024-09-27T12:47:20Z",
+      "side": 1,
+      "message": "-1 just for the actual issue that needs fixing, everything else can be discussed IMO and it would be nice to hear what other reviewers think",
+      "revId": "453c7adf4cd289cabc9cb5cc84c76f0a70e4be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616ca5ad_6151a87b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2024-09-27T12:47:20Z",
+      "side": 1,
+      "message": "The bug that you cite seems only remotely related, I\u0027d like to have one specific to proxysql + mariabackup.\n\nIf you cite performance reason, that could be valid, but I think in that case it should be more sophisticated and actually disable the backend in the proxy for other client while the backup is running?",
+      "parentUuid": "d9fbc54b_cc63e57a",
+      "revId": "453c7adf4cd289cabc9cb5cc84c76f0a70e4be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c2a04f6_663525d6",
@@ -203,6 +238,30 @@
       "side": 1,
       "message": "yes, it can be resolved by mariabackup ...i just wanted IP.",
       "parentUuid": "cd6af2a1_35fe4717",
+      "range": {
+        "startLine": 57,
+        "startChar": 18,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "453c7adf4cd289cabc9cb5cc84c76f0a70e4be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0adbdc0a_2748001b",
+        "filename": "docker/mariadb/mariadb-server/backup.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2024-09-27T12:47:20Z",
+      "side": 1,
+      "message": "Making this whole action as simple as possible would likely improve the confidence of reviewers that this will actually work.\n\nAnother thing: Instead of passing all the dedicated options on the command line (which I think is particularly bad for a password), can\u0027t you just use `--defaults-file\u003d$DEFAULT_MY_CNF`? Or wouldn\u0027t that even be the default?",
+      "parentUuid": "93332ad0_67d7b152",
       "range": {
         "startLine": 57,
         "startChar": 18,
