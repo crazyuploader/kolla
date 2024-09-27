@@ -12,6 +12,10 @@ sudo -E kolla_set_configs
 CMD=$(cat /run_command)
 ARGS=""
 
+if [[ -e /etc/apache2 ]] || [[ -e /etc/httpd ]]; then
+    . /usr/local/bin/kolla_httpd_setup
+fi
+
 # Install/remove custom CA certificates
 sudo kolla_copy_cacerts
 
