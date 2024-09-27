@@ -12,6 +12,7 @@
         base: "{{ base_distro }}"
         engine: "{{ container_engine }}"
         template_override: /etc/kolla/template_overrides.j2
+        threads: "{{ ansible_processor_vcpus }}"
         # NOTE(yoctozepto): to avoid issues with IPv6 not enabled in the docker daemon
         # and since we don't need isolated networks here, use host networking
         network_mode: host
