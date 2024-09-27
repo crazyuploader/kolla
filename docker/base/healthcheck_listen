@@ -1,6 +1,14 @@
 #!/bin/bash
 process=$1
 
+if [ "$process" == "apache2" ] || [ "$process" == "httpd" ]; then
+    if [ -f /etc/debian_version ]; then
+        process="apache2"
+    elif [ -f /etc/redhat-release ]; then
+        process="httpd"
+    fi
+fi
+
 shift 1
 args=$@
 ports=${args// /|}

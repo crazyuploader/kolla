@@ -1,0 +1,36 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block apache_base_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% if base_package_type == 'rpm' %}
+    {% set apache_base_packages = [
+        'httpd',
+        'mod_ssl',
+        'python3-mod_wsgi',
+    ] %}
+
+{% elif base_package_type == 'deb' %}
+    {% set apache_base_packages = [
+        'apache2',
+        'ca-certificates',
+        'libapache2-mod-wsgi-py3',
+    ] %}
+
+{% endif %}
+
+{{ macros.install_packages(apache_base_packages | customizable("packages")) }}
+
+COPY normalize_httpd.sh /usr/local/bin/kolla_normalize_httpd
+RUN chmod 755 /usr/local/bin/kolla_normalize_httpd \
+    && /usr/local/bin/kolla_normalize_httpd \
+    && rm /usr/local/bin/kolla_normalize_httpd
+
+COPY httpd_setup.sh /usr/local/bin/kolla_httpd_setup
+RUN chmod 644 /usr/local/bin/kolla_httpd_setup
+
+{% block apache_base_footer %}{% endblock %}
