@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7819ccb_58f34331",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2024-09-27T07:37:53Z",
+      "side": 1,
+      "message": "All in all this looks like a hacky workaround to me, and I don\u0027t think that it even would work in the general case, see inline comments.\n\nBut I\u0027m also wondering why it isn\u0027t possible to solve the underlying issue between proxysql and mariabackup? It doesn\u0027t make sense to me to have a proxy setup and then go through such a hassle to circumvent it. If it turns out to really be needed after all, I think a static configuration of the mysql host to connect to would be better than such a fragile setup.",
+      "revId": "453c7adf4cd289cabc9cb5cc84c76f0a70e4be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c2a04f6_663525d6",
@@ -91,6 +108,46 @@
         "startChar": 0,
         "endLine": 16,
         "endChar": 17
+      },
+      "revId": "453c7adf4cd289cabc9cb5cc84c76f0a70e4be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0827696_a7dd2727",
+        "filename": "docker/mariadb/mariadb-server/backup.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2024-09-27T07:37:53Z",
+      "side": 1,
+      "message": "This seems to be plain wrong to me, the \"HOST\" field shows the IP of the client, not the one of the server.",
+      "revId": "453c7adf4cd289cabc9cb5cc84c76f0a70e4be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd6af2a1_35fe4717",
+        "filename": "docker/mariadb/mariadb-server/backup.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2024-09-27T07:37:53Z",
+      "side": 1,
+      "message": "Why is the getent needed, shouldn\u0027t it be enough to let the mariabackup command resolve this?\n\nAlso wouldn\u0027t this need some better error handling?",
+      "range": {
+        "startLine": 57,
+        "startChar": 18,
+        "endLine": 57,
+        "endChar": 30
       },
       "revId": "453c7adf4cd289cabc9cb5cc84c76f0a70e4be5f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
