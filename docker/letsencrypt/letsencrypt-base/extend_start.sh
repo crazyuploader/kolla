@@ -14,17 +14,10 @@ fi
 FOLDERS_LEGO="/etc/letsencrypt /etc/letsencrypt/lego /etc/letsencrypt/lego/internal /etc/letsencrypt/lego/external"
 FOLDERS_WEBSERVER="/etc/letsencrypt/http-01 /etc/letsencrypt/http-01/.well-known /etc/letsencrypt/http-01/.well-known/acme-challenge"
 
-if [[ "${KOLLA_BASE_DISTRO}" =~ debian|ubuntu ]]; then
-    USER="www-data"
-    GROUP="www-data"
-    USERGROUP_WEBSERVER="${USER}:${GROUP}"
-    USERGROUP="haproxy:haproxy"
-else
-    USER="apache"
-    GROUP="apache"
-    USERGROUP_WEBSERVER="${USER}:${GROUP}"
-    USERGROUP="haproxy:haproxy"
-fi
+USER="www-kolla"
+GROUP="www-kolla"
+USERGROUP_WEBSERVER="${USER}:${GROUP}"
+USERGROUP="haproxy:haproxy"
 
 for folder in ${FOLDERS_LEGO}; do
     if [[ ! -d "${folder}" ]]; then
