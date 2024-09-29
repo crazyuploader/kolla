@@ -1,3 +1,4 @@
+FROM {{ namespace }}/{{ image_prefix }}cron-base:{{ tag }} AS build
 FROM {{ namespace }}/{{ image_prefix }}keystone-base:{{ tag }}
 {% block labels %}
 LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
@@ -9,24 +10,19 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% if base_package_type == 'rpm' %}
     {% set keystone_fernet_packages = [
-        'cronie',
         'openssh-clients',
         'rsync'
     ] %}
 {% elif base_package_type == 'deb' %}
     {% set keystone_fernet_packages = [
-        'cron',
         'openssh-client',
         'rsync'
     ] %}
 {% endif %}
 {{ macros.install_packages(keystone_fernet_packages | customizable("packages")) }}
 
-COPY fetch_fernet_tokens.py /usr/bin/
-COPY keystone_bootstrap.sh /usr/local/bin/kolla_keystone_bootstrap
-COPY extend_start.sh /usr/local/bin/kolla_extend_start
-RUN chmod 644 /usr/local/bin/kolla_extend_start \
-    && chmod 755 /usr/local/bin/kolla_keystone_bootstrap /usr/bin/fetch_fernet_tokens.py
+COPY --from=build /usr/local/bin/supercronic /usr/local/bin/supercronic
+COPY --from=build /usr/local/bin/kolla-supercronic /usr/local/bin/kolla-supercronic
 
 {{ macros.kolla_patch_sources() }}
 

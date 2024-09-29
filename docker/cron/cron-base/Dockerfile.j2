@@ -1,0 +1,18 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block cron_base_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+ADD cron-base-archive /usr/local/bin/supercronic
+ADD kolla_supercronic.py /usr/local/bin/kolla-supercronic
+
+RUN chown root:kolla /usr/local/bin/kolla-supercronic \
+    && chown root:kolla /usr/local/bin/supercronic \
+    && chmod 755 /usr/local/bin/kolla-supercronic \
+    && chmod 755 /usr/local/bin/supercronic
+
+{% block cron_base_footer %}{% endblock %}
