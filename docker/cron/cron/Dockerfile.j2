@@ -1,0 +1,19 @@
+FROM {{ namespace }}/{{ image_prefix }}cron-base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block cron_base_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{% set cron_packages = [
+    'logrotate'
+] %}
+
+{{ macros.install_packages(cron_packages | customizable("packages")) }}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 644 /usr/local/bin/kolla_extend_start
+
+{% block cron_base_footer %}{% endblock %}

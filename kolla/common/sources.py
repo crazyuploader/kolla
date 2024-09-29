@@ -47,6 +47,15 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/cloudkitty/'
                      'cloudkitty-${openstack_branch}.tar.gz')},
+    'cron-base': {
+        'version': '0.2.32',
+        'type': 'url',
+        'sha256': {
+            'amd64': '023a6aff43a5a7eb8d7e61c6dd7495bed243c5b3ab74c9075c04953bea0297d3',  # noqa: E501
+            'arm64': '86af00fbacaa12b83efef409db23c8f6cb05248ebee986aa1ea28750e4267198'},  # noqa: E501
+        'location': ('https://github.com/aptible/supercronic/'
+                     'releases/download/v${version}'
+                     '/supercronic-linux-${debian_arch}')},
     'cyborg-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/cyborg/'
