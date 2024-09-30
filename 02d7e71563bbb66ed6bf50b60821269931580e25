@@ -93,6 +93,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dac81d4_0cf5fce9",
+        "filename": "docker/mariadb/mariadb-server/backup.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-09-30T12:22:26Z",
+      "side": 1,
+      "message": "Added retry mechanism.\n\nHowever, if we were to really go into detail ... even without my patch, the backup should use SET GLOBAL wsrep_desync \u003d ON and SET GLOBAL wsrep_on \u003d OFF during the backup. \n\nFor example, during a backup, if the node is busy syncing large data changes from the cluster, it could lead to inconsistencies or slow down the backup process.",
+      "parentUuid": "ba485294_824591a7",
+      "revId": "02d7e71563bbb66ed6bf50b60821269931580e25",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b38da91_3ec4af16",
@@ -106,6 +124,24 @@
       "writtenOn": "2024-09-30T11:51:20Z",
       "side": 1,
       "message": "the same here",
+      "revId": "02d7e71563bbb66ed6bf50b60821269931580e25",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46d0cd48_e75a45ec",
+        "filename": "docker/mariadb/mariadb-server/backup.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-09-30T12:22:26Z",
+      "side": 1,
+      "message": "Added retry mechanism.",
+      "parentUuid": "4b38da91_3ec4af16",
       "revId": "02d7e71563bbb66ed6bf50b60821269931580e25",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
