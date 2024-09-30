@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4913fdf9_c183e6cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-09-30T09:34:54Z",
+      "side": 1,
+      "message": "The bug that you cite seems only remotely related, I\u0027d like to have one specific to proxysql + mariabackup. \n\n^^ Regarding this, i really don\u0027t understand what you are talking about. Problem is that xtrabackup is parsing binary version ... not version which actually mariadb node reports...\n\n\n```\n(kolla-ansible)[root]# mysql -h 192.168.205.254 -u root_shard_1 -p\nWelcome to the MariaDB monitor.  Commands end with ; or \\g.\nYour MySQL connection id is 117470\nServer version: 8.0.11 (ProxySQL)  \u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c THIS STRING IS PROBLEM ||| VIP\n\nCopyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.\n\nType \u0027help;\u0027 or \u0027\\h\u0027 for help. Type \u0027\\c\u0027 to clear the current input statement.\n\nMySQL [(none)]\u003e select @@version;\n+---------------------------+\n| @@version                 |\n+---------------------------+\n| 10.11.9-MariaDB-deb12-log |     \u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c THIS SHOULD BE READ, BUT IT\u0027S NOT ||\n+---------------------------+\n1 row in set (0.003 sec)\n\nMySQL [(none)]\u003e exit\nBye\n(kolla-ansible)[root]# mysql -h 192.168.205.10 -u root_shard_1 -pultimum \nWelcome to the MariaDB monitor.  Commands end with ; or \\g.\nYour MariaDB connection id is 222747\nServer version: 10.11.9-MariaDB-deb12-log mariadb.org binary distribution\n\n^^^^^^ THIS IS NOT PROBLEM, referenced bug is little bit different, but still about parsing\n\nCopyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.\n\nType \u0027help;\u0027 or \u0027\\h\u0027 for help. Type \u0027\\c\u0027 to clear the current input statement.\n\n````\n\nServer version can be set on ProxySQL side, but can be only hardcoded ...so it means every mariadb version change in kolla repo ..you need to also change the version in ProxySQL kolla-ansible template (or leave 10.11.9-MariaDB-deb12-log there forever ...so mariabackup will be happy ...then this patch is not needed).\n\n\n\n\nIn the end, I still don’t understand what bothers you about this approach. Even before, it connected through the VIP, but thanks to the MariaDB cluster check, it always went to just one node and performed the backup. However, if the VIP switched during the backup, the MariaDB backup wasn\u0027t valid.\n\nHere, it’s exactly the same, but instead of going through the load balancer, it first checks the address of the active node, connects to it, and starts the backup.\n\nHowever, if you prefer to back up from a non-active node that is a replica, I can certainly do that. Currently, in ProxySQL, we have the setup where requests through the load balancer always go to one host while the others are replicas. What do you think?\n\n\n\n```\nMySQL [(none)]\u003e select hostgroup_id,hostname,status,weight from runtime_mysql_servers where hostgroup_id \u003d 10 ;\n+--------------+----------------+---------+--------+\n| hostgroup_id | hostname       | status  | weight |\n+--------------+----------------+---------+--------+\n| 10           | 192.168.205.10 | ONLINE  | 100    |\n| 10           | 192.168.205.11 | SHUNNED | 10     |\n| 10           | 192.168.205.12 | SHUNNED | 10     |\n+--------------+----------------+---------+--------+\n```\n\n^^^ requests are sent only to first mariadb in kolla inventory ... i can do backup from secondary node ... WDYT ?",
+      "parentUuid": "616ca5ad_6151a87b",
+      "revId": "453c7adf4cd289cabc9cb5cc84c76f0a70e4be5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c2a04f6_663525d6",
         "filename": "docker/mariadb/mariadb-server/backup.sh",
         "patchSetId": 8
