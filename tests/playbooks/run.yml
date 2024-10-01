@@ -38,5 +38,18 @@
     - import_role:
         name: kolla-build-config
 
+<<<<<<< PATCH SET (43ef3a CI: Move aarch64 jobs to check queue and mark them as voting)
+    - name: Template template_overrides.j2
+      template:
+        src: "{{ zuul.executor.work_root }}/{{ zuul.project.src_dir }}/tests/templates/template_overrides.j2"
+        dest: /etc/kolla/template_overrides.j2
+
+    - name: Run kolla-build to template out dockerfiles
+      command: "{{ virtualenv_path }}/bin/kolla-build --template-only --work-dir {{ kolla_build_logs_dir }}/work_dir"
+
+    - name: Run kolla-build
+      command: "{{ virtualenv_path }}/bin/kolla-build {{ '--platform linux/arm64' if base_arch == 'aarch64' and base_arch != ansible_facts.architecture }}"
+=======
     - import_role:
         name: kolla-build
+>>>>>>> BASE      (01515c Merge "erlang/aarch64: Move to openstack-kolla owned COPR")
