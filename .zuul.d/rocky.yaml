@@ -3,6 +3,7 @@
     check:
       jobs:
         - kolla-build-rocky9
+        - kolla-build-rocky9-aarch64
         - kolla-build-rocky9-podman
         - kolla-ansible-rocky9
         - kolla-ansible-rocky9-upgrade
@@ -31,12 +32,10 @@
             files: ^docker/proxysql/
         - kolla-ansible-rocky9-bifrost:
             files: ^docker/bifrost/
-    check-arm64:
-      jobs:
-        - kolla-build-rocky9-aarch64
     gate:
       jobs:
         - kolla-build-rocky9
+        - kolla-build-rocky9-aarch64
         - kolla-build-rocky9-podman
         - kolla-ansible-rocky9
         - kolla-ansible-rocky9-upgrade
@@ -69,10 +68,10 @@
 - job:
     name: kolla-build-rocky9-aarch64
     parent: kolla-build-rocky9
-    nodeset: kolla-rockylinux-9
+    # NOTE(mnasiadka): Switch to aarch64 nodeset when nodes are fixed
+    nodeset: kolla-rockylinux-9-nested-virt
     vars:
       base_arch: aarch64
-    voting: false
 
 - job:
     name: kolla-build-no-infra-wheels-rocky9
