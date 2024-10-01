@@ -291,6 +291,17 @@ SOURCES = {
                      'releases/download/v${version}/'
                      'blackbox_exporter'
                      '-${version}.linux-${debian_arch}.tar.gz')},
+    'prometheus-ipmi-exporter': {
+        'version': '1.2.15',
+        'type': 'url',
+        'sha256': {
+            'amd64': '932a5ffa6f5a5ab0b46dfcdf6bbb7e14b9204165170a5ab9969f82dca19fcf44',  # noqa: E501
+            'arm64': '8a041f625f018b7db6ea91e5881d9724366c6a36930f5f1b53a8518e94b514e3'},  # noqa: E501
+        'location': ('https://github.com/'
+                     'gebn/bmc_exporter/'
+                     'releases/download/v${version}/'
+                     'bmc_exporter'
+                     '-${version}.linux-${debian_arch}.tar.gz')},
     'prometheus-cadvisor': {
         'version': '0.49.1',
         'type': 'url',

@@ -1,0 +1,27 @@
+FROM {{ namespace }}/{{ image_prefix }}prometheus-base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block prometheus_ipmi_exporter_header %}{% endblock %}
+
+
+{% block install_prometheus_ipmi_exporter_packages %}
+{% import "macros.j2" as macros with context %}
+{{ macros.install_packages(prometheus_ipmi_exporter_packages | customizable("packages")) }}
+{% endblock %}
+
+{% block prometheus_ipmi_exporter_install %}
+ADD prometheus-ipmi-exporter-archive /prometheus-ipmi-exporter-source
+
+RUN ln -s /prometheus-ipmi-exporter-source/* /prometheus-ipmi-exporter \
+    && mkdir /opt/ipmi-exporter \
+    && cp /prometheus-ipmi-exporter/bmc_exporter /opt/ipmi-exporter/ipmi_exporter \
+    && rm -rf /prometheus-ipmi-exporter-source/ \
+    && rm -rf /prometheus-ipmi-exporter
+{% endblock %}
+
+{% block prometheus_ipmi_exporter_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER prometheus
