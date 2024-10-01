@@ -47,4 +47,4 @@
       command: "{{ virtualenv_path }}/bin/kolla-build --template-only --work-dir {{ kolla_build_logs_dir }}/work_dir"
 
     - name: Run kolla-build
-      command: "{{ virtualenv_path }}/bin/kolla-build"
+      command: "{{ virtualenv_path }}/bin/kolla-build {{ '--platform linux/arm64' if base_arch == 'aarch64' and base_arch != ansible_facts.architecture }}"
