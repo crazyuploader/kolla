@@ -3,13 +3,11 @@
     check:
       jobs:
         - kolla-build-debian
+        - kolla-build-debian-aarch64
         - kolla-build-debian-podman
         - kolla-ansible-debian
-        - kolla-ansible-debian-upgrade
-    check-arm64:
-      jobs:
-        - kolla-build-debian-aarch64
         - kolla-ansible-debian-aarch64
+        - kolla-ansible-debian-upgrade
     gate:
       jobs:
         - kolla-build-debian
@@ -50,8 +48,7 @@
     name: kolla-build-debian-aarch64
     parent: kolla-build-debian
     # NOTE(mnasiadka): Switch to aarch64 nodeset when nodes are fixed
-    nodeset: kolla-debian-bookworm
-    voting: false
+    nodeset: kolla-debian-bookworm-nested-virt
     vars:
       base_arch: aarch64
 
