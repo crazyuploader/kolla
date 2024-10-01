@@ -3,13 +3,11 @@
     check:
       jobs:
         - kolla-build-debian
+        - kolla-build-debian-aarch64
         - kolla-build-debian-podman
         - kolla-ansible-debian
-        - kolla-ansible-debian-upgrade
-    check-arm64:
-      jobs:
-        - kolla-build-debian-aarch64
         - kolla-ansible-debian-aarch64
+        - kolla-ansible-debian-upgrade
     gate:
       jobs:
         - kolla-build-debian
