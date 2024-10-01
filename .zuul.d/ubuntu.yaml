@@ -3,6 +3,7 @@
     check:
       jobs:
         - kolla-build-ubuntu
+        - kolla-build-ubuntu-aarch64
         - kolla-build-ubuntu-podman
         - kolla-ansible-ubuntu
         - kolla-ansible-ubuntu-upgrade
@@ -31,12 +32,10 @@
             files: ^docker/proxysql/
         - kolla-ansible-ubuntu-bifrost:
             files: ^docker/bifrost/
-    check-arm64:
-      jobs:
-        - kolla-build-ubuntu-aarch64
     gate:
       jobs:
         - kolla-build-ubuntu
+        - kolla-build-ubuntu-aarch64
         - kolla-build-ubuntu-podman
         - kolla-ansible-ubuntu
         - kolla-ansible-ubuntu-upgrade
@@ -59,6 +58,14 @@
       base_distro_version: noble
 
 - job:
+    name: kolla-build-ubuntu-aarch64
+    parent: kolla-build-ubuntu
+    # NOTE(mnasiadka): Switch to aarch64 nodeset when nodes are fixed
+    nodeset: kolla-ubuntu-noble
+    vars:
+      base_arch: aarch64
+
+- job:
     name: kolla-build-ubuntu-podman
     parent: kolla-base-podman
     nodeset: kolla-ubuntu-noble
@@ -67,6 +74,8 @@
       base_distro_version: noble
 
 - job:
+<<<<<<< PATCH SET (d05e32 CI: Move aarch64 jobs to check queue and mark them as voting)
+=======
     name: kolla-build-ubuntu-aarch64
     parent: kolla-build-ubuntu
     nodeset: kolla-ubuntu-noble
@@ -75,6 +84,7 @@
     voting: false
 
 - job:
+>>>>>>> BASE      (672601 aarch64: fix name of rabbitmq copr repo)
     name: kolla-publish-ubuntu-dockerhub
     parent: kolla-build-ubuntu
     post-run: tests/playbooks/publish.yml
