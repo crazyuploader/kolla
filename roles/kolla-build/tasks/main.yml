@@ -14,5 +14,5 @@
 - name: Run kolla-build
   vars:
     platform: "{{ '--platform linux/arm64' if base_arch == 'aarch64' and base_arch != ansible_facts.architecture }}"
-  ansible.builtin.command:
-    cmd: "{{ kolla_build_venv_path }}/bin/kolla-build {{ platform }}"
+  ansible.builtin.shell:
+    cmd: "{{ kolla_build_venv_path }}/bin/kolla-build {{ platform }} | tee -a {{ kolla_build_logs_dir }}/kolla-build.log"
