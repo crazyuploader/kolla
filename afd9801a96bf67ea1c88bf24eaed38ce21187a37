@@ -33,6 +33,24 @@
       "message": "Shouldn\u0027t we just fully move the logic into Kolla-Ansible? It seems it\u0027s artificially in Kolla?",
       "revId": "afd9801a96bf67ea1c88bf24eaed38ce21187a37",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3d2a77c_2dcfe595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-10-07T13:11:18Z",
+      "side": 1,
+      "message": "What does \"artificially in Kolla\" mean? Isn’t Kolla specifically designed to provide images that expose certain APIs as scripts, which are then utilized by Kolla-Ansible? Aren\u0027t other scripts also \"artificially\" in Kolla? Are we planning to move everything into Kolla-Ansible? We could remove all similar elements from images, move them into Kolla-Ansible, and eventually end up with images that only contain the software without \"artificial\" scripts. At that point, we could also drop Kolla and just use upstream images, couldn\u0027t we ? \n\nAnsible is a fantastic tool, but it\u0027s important to remember that it’s not meant for programming. Each additional task involves SSH, rsync, Python on the target server, registering variables, and so on, which unnecessarily adds complexity. Why go through all that when a well-functioning script exists in the image, in a normal scripting language, which I can simply run with Ansible and evaluate the output? Instead, the trend should be towards wrapping the logic in the image itself, whether in Python, Bash, Go, or something else. Ansible should be used for templating, deploying the images, restarting services, and general management—not for programming complex tasks. That\u0027s my perspective. So what does \"artificial\" actually mean? Let\u0027s Encrypt, for example, has several scripts, as or as haproxy-ssh does. Rewriting those in Ansible would be extremely complex and unnecessary for example, so why here ? Because it\u0027s simpler ? \n\nMoreover, there are patches that focus more on generating config tasks and then, for example, restarting services. For this reason alone, we should minimize \"programming\" tasks in Ansible and avoid using cmd: and shell:. These should rather be part of the image, exposed to Kolla-Ansible as some form of API.\n\nAlso, an operator might have a simple cron job that starts a mariadb_backup container to make a backup—without needing to use Ansible at all. Why should we force that into Kolla-Ansible? What\u0027s the point? What would be the benefit?\n\nI\u0027d like to hear some arguments on why this approach is better and why the current setup is considered problematic.",
+      "parentUuid": "ce2a07ea_ed152a1d",
+      "revId": "afd9801a96bf67ea1c88bf24eaed38ce21187a37",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
