@@ -39,10 +39,6 @@ DISTRO_PRETTY_NAME = {
 }
 OPENSTACK_RELEASE = 'master'
 
-# This is noarch repository so we will use it on all architectures
-DELOREAN_DEPS = "https://trunk.rdoproject.org/centos9-dalmatian/" \
-    "delorean-deps.repo"
-
 # TODO(mandre) check for file integrity instead of downloading from an HTTPS
 # source
 TARBALLS_BASE = "https://tarballs.opendev.org"
