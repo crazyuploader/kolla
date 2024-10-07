@@ -56,9 +56,15 @@ SOURCES = {
         'location': ('$tarballs_base/openstack/designate/'
                      'designate-${openstack_branch}.tar.gz')},
     'etcd': {
+<<<<<<< PATCH SET (2b0861 CI: bump hacking)
+        # NOTE(wszumski): Upgrade one minor version at a time:
+        # https://etcd.io/docs/v3.4/upgrades/upgrade_3_4/
+        'version': '3.4.27',
+=======
     # NOTE(wszumski): It is suggested to upgrade one minor version at a time:
     # https://github.com/etcd-io/website/blob/cf046546dec9e1dcea966dc21ea38027c3290e9a/content/en/docs/v3.4/upgrades/upgrade_3_4.md#upgrade-requirements
         'version': '3.5.16',
+>>>>>>> BASE      (830500 Merge "etcd: Bump version to v3.5.16")
         'type': 'url',
         'sha256': {
             'amd64': 'b414b27a5ad05f7cb01395c447c85d3227e3fb1c176e51757a283b817f645ccc',  # noqa: E501
