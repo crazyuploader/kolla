@@ -9,6 +9,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.enable_extra_repos(['openvswitch']) }}
 {{ macros.configure_user(name='nova', groups='qemu') }}
+{{ macros.configure_user(name='tss',  shell='/usr/sbin/nologin', homedir='/var/lib/tpm') }}
 
 {% if base_package_type == 'rpm' %}
 
