@@ -52,6 +52,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.install_packages(nova_base_packages | customizable("packages")) }}
 
+{% if base_package_type == 'deb' %}
+    if $(grep -q tss /etc/passwd)
+    then
+        useradd -c "TPM software stack" -d /var/lib/tpm -s /usr/sbin/nologin tss
+    fi
+{% endif %}
+
 ADD nova-base-archive /nova-base-source
 ADD plugins-archive /
 
