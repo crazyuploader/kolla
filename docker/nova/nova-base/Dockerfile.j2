@@ -78,6 +78,9 @@ RUN ln -s nova-base-source/* nova \
     && chmod 750 /etc/sudoers.d \
     && chmod 440 /etc/sudoers.d/kolla_nova_sudoers \
     && touch /usr/local/bin/kolla_nova_extend_start \
-    && chmod 644 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_nova_extend_start
+    && chmod 644 /usr/local/bin/kolla_extend_start /usr/local/bin/kolla_nova_extend_start \
+    && if ! $(grep -q "^tss:" /etc/passwd); then \
+        useradd -c "TPM software stack" -d /var/lib/tpm -s /usr/sbin/nologin tss ; \
+       fi
 
 {% block nova_base_footer %}{% endblock %}
