@@ -342,8 +342,13 @@ USERS = {
         'uid': 42492,
         'gid': 42492,
     },
+<<<<<<< PATCH SET (eadf85 WIP: Add Valkey)
+    'valkey-user': {
+        'uid': 42493,
+=======
     'hsmusers-user': {
         'uid': 42493,  # This is not used, but the group ID is required.
+>>>>>>> BASE      (8dbb71 Merge "ironic: Stop copying rootwrap since Ironic dropped it)
         'gid': 42493,
     }
 }
