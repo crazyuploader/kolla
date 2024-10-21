@@ -33,6 +33,24 @@
       "message": "I think sth like that would be cleaner and also would create user group and user as a system user\n\u0026\u0026 id -u tss \u003e/dev/null 2\u003e\u00261 || \\\n   useradd --system --user-group -c \"TPM software stack\" -d /var/lib/tpm -s /usr/sbin/nologin tss\n\n\nhowever wouldn\u0027t it be better to install tpm2-tss package? it also handles tss user creation and provides libraries to interact with tpm\nI\u0027ve checked tpm2-tss package set up user as follows:\ntss:x:59:59:Account used for TPM access:/dev/null:/sbin/nologin",
       "revId": "3bc2889d9d4f249b75b9e5ed905785fd34743dfd",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "261193a2_d7ae141e",
+        "filename": "docker/nova/nova-base/Dockerfile.j2",
+        "patchSetId": 18
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 34940
+      },
+      "writtenOn": "2024-10-21T09:50:51Z",
+      "side": 1,
+      "message": "Unfortunately this package is not available for Ubuntu, however I found out \ntpm2-tools add the user so I\u0027ll go with this one, cheers :).",
+      "parentUuid": "5d8f7067_caff23f6",
+      "revId": "3bc2889d9d4f249b75b9e5ed905785fd34743dfd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
