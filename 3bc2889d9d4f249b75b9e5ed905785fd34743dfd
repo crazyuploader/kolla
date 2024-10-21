@@ -16,6 +16,23 @@
       "message": "recheck (kolla-ansible-ubuntu)",
       "revId": "3bc2889d9d4f249b75b9e5ed905785fd34743dfd",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8f7067_caff23f6",
+        "filename": "docker/nova/nova-base/Dockerfile.j2",
+        "patchSetId": 18
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 23084
+      },
+      "writtenOn": "2024-10-21T09:08:56Z",
+      "side": 1,
+      "message": "I think sth like that would be cleaner and also would create user group and user as a system user\n\u0026\u0026 id -u tss \u003e/dev/null 2\u003e\u00261 || \\\n   useradd --system --user-group -c \"TPM software stack\" -d /var/lib/tpm -s /usr/sbin/nologin tss\n\n\nhowever wouldn\u0027t it be better to install tpm2-tss package? it also handles tss user creation and provides libraries to interact with tpm\nI\u0027ve checked tpm2-tss package set up user as follows:\ntss:x:59:59:Account used for TPM access:/dev/null:/sbin/nologin",
+      "revId": "3bc2889d9d4f249b75b9e5ed905785fd34743dfd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
