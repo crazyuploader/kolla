@@ -24,6 +24,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71451ac8_ec9a5dae",
+        "filename": "docker/macros.j2",
+        "patchSetId": 21
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-11-04T16:44:02Z",
+      "side": 1,
+      "message": "patches_path is a config option for Kolla itself as a program. In Python, within the function that processes it, the contents of patches_path are copied to the image root directory where the Dockerfile is ...so COPY patches /patches work of course.\n\nSo no, it’s not the same thing.",
+      "parentUuid": "d30bee8f_6e02efe0",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 16
+      },
+      "revId": "6069f610b6ee38cea09d4bd333370080c335e23f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9b7c3dc_7ea3faf5",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-04T16:32:59Z",
       "side": 1,
       "message": "for example like: macros.kolla_patch_sources(patches_path) ?",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "6069f610b6ee38cea09d4bd333370080c335e23f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "323743c1_f3e6447e",
+        "filename": "docker/magnum/magnum-api/Dockerfile.j2",
+        "patchSetId": 21
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-11-04T16:44:02Z",
+      "side": 1,
+      "message": "Ditto, check my above comment, patches_path !\u003d patches_path_in_docker_image_root_directory. And doesn\u0027t makes sense to make it configurable...",
+      "parentUuid": "b9b7c3dc_7ea3faf5",
       "range": {
         "startLine": 14,
         "startChar": 3,
