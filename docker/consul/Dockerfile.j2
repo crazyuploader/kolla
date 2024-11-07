@@ -1,0 +1,39 @@
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+{% block labels %}
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+{% endblock %}
+
+{% block consul_header %}{% endblock %}
+
+{% import "macros.j2" as macros with context %}
+
+{{ macros.configure_user(name='consul') }}
+
+{% if base_package_type == 'rpm' %}
+    {% set consul_base_packages = ['unzip'] %}
+{% elif base_package_type == 'deb' %}
+    {% set consul_base_packages = ['unzip'] %}
+{% endif %}
+
+{{ macros.install_packages(consul_base_packages | customizable("packages")) }}
+
+{% block consul_repository_version %}
+ARG consul_version=1.20.1
+ARG consul_url=https://github.com/consul-io/consul/releases/download/${consul_version}/consul-${consul_version}-linux-{{debian_arch}}.tar.gz
+ARG consul_url=https://releases.hashicorp.com/consul/${consul_version}/consul_${consul_version}_linux_{{debian_arch}}.zip
+{% endblock %}
+
+RUN curl ${consul_url} -o /tmp/consul.zip \
+    && unzip /tmp/consul.zip -d /usr/local/bin
+
+COPY consul_sudoers /etc/sudoers.d/kolla_consul_sudoers
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+
+RUN chmod 644 /usr/local/bin/kolla_extend_start \
+    && chmod 750 /etc/sudoers.d \
+    && chmod 440 /etc/sudoers.d/kolla_consul_sudoers
+
+{% block consul_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+USER consul

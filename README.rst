@@ -112,6 +112,9 @@ Kolla provides images to deploy the following infrastructure components:
 - `Elasticsearch <https://www.elastic.co/de/products/elasticsearch>`__ and
   `Kibana <https://www.elastic.co/products/kibana>`__ to search, analyze,
   and visualize log messages.
+- `Consul <https://www.consul.io/>`__ a distributed, highly available, and data
+  center aware solution to connect and configure applications across dynamic,
+  distributed infrastructure.
 - `Cron <https://cron-job.org>`__ for log rotation.
 - `Etcd <https://etcd.io/>`__ a distributed key value store that provides
   a reliable way to store data across a cluster of machines.
