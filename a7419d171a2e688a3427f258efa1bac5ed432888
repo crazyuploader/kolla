@@ -36,6 +36,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9436b7_3f94c543",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-11-07T10:00:03Z",
+      "side": 1,
+      "message": "```\n#!/bin/bash\n\n\nfind . -name \u0027Dockerfile.j2\u0027 -print0 | while IFS\u003d read -r -d \u0027\u0027 i; do\n    if grep -q \u0027{% import \"macros.j2\" as macros with context %}\u0027 $i 2\u003e/dev/null; then\n        echo \"$i : OK\"\n    else\n        echo \"$i MISSING\"\n    fi;done | grep MISSING\n\nfind . -name \u0027Dockerfile.j2\u0027 -print0 | while IFS\u003d read -r -d \u0027\u0027 i; do\n    if grep -qPzo \u0027{% if patches_path %}\\n{{ macros.kolla_patch_sources\\(\\) }}\\n{% endif %}\u0027 $i 2\u003e/dev/null; then\n        echo \"$i : OK\"\n    else\n        echo \"$i MISSING\"\n    fi;done | grep MISSING\n```\n./kolla/tests/docker/base/Dockerfile.j2 MISSING\n./kolla/tests/docker/neutron-server/Dockerfile.j2 MISSING\n./kolla/tests/docker/base/Dockerfile.j2 MISSING\n./kolla/tests/docker/neutron-server/Dockerfile.j2 MISSING\n```\n\nWhich is OK.",
+      "parentUuid": "6401ed32_325f236c",
+      "revId": "a7419d171a2e688a3427f258efa1bac5ed432888",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28598b21_8b827f5b",
