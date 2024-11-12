@@ -1,0 +1,17 @@
+---
+fixes:
+  - |
+    Fixed Bifrost install playbook ignoring upper-constraints of openstack-base
+    and using upstream upper-constraints even if it was overridden from
+    kolla-build.conf `LP#2087960 <https://launchpad.net/bugs/2087960>`__
+features:
+  - |
+    Updated the contents of Python package options in documentation to reflect
+    latest customisation methods.
+upgrade:
+  - |
+    The use of UPPER_CONSTRAINTS_FILE environment variable was moved from
+    ``base_pip_conf`` block in base Dockerfile to ``kolla_toolbox_pip_conf``
+    block in kolla-toolbox Dockerfile as the environment variable now only
+    affects Kolla-toolbox build with the fix of Bifrost image build bug.
+    `LP#2087960 <https://launchpad.net/bugs/2087960>`__
