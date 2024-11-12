@@ -3,7 +3,9 @@ FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
 LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
 {% endblock %}
 
-{% block kolla_toolbox_header %}{% endblock %}
+{% block kolla_toolbox_header %}
+# ENV UPPER_CONSTRAINTS_FILE=https://releases.openstack.org/constraints/upper/{{ openstack_release }}
+{% endblock %}
 
 {% set venv_path='/opt/ansible' %}
 {% set os_client_config= venv_path + '/lib/python3/site-packages/os_client_config/defaults.json' %}
