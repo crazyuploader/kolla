@@ -16,6 +16,23 @@
       "message": "can we have a corresponding k-a CI run that checks everything is working?\nfrom my understanding this should _not_ work at all, as the old queue system should now be removed and we didn\u0027t complete the transition to streams or quorum queues for fanout/transient queues just yet.\n\nSee: https://bugs.launchpad.net/kolla-ansible/+bug/2077448\n\nand my downstream documentation of the current state of affairs (the docs in the kolla whiteboard have vanished it seems, but I preserved this in my downstream bug):\n\nhttps://github.com/osism/issues/issues/1110#issue-2496462662\n\nrelated commits:\n\nhttps://review.opendev.org/c/openstack/kolla-ansible/+/927497 (by myself) uses quorum queues for all transient/fanout queues, always on if quorum queues are configured\nhttps://review.opendev.org/c/openstack/kolla-ansible/+/916911 (by mnasiadka) uses stream queues instead, always on if quorum queues are configured\nhttps://review.opendev.org/c/openstack/kolla-ansible/+/924615 (by kevko) only  enables quorum queues for transient heat queues, it\u0027s always on\n\nhttps://review.opendev.org/c/openstack/kolla-ansible/+/924623 (by kevko) adds queue manager option to all services, which basically makes queue naming consistent, is depended on by the first and third patch\n\nI think we agreed to some solution but I can\u0027t find the minutes for this right now.",
       "revId": "59dbd2fa7f37e970089a424a71df237eac10819d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef539525_71773a3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32553
+      },
+      "writtenOn": "2024-11-13T08:57:27Z",
+      "side": 1,
+      "message": "erlang version looks good, we should stick with 26.2.z for now, as 27 seems to have performance regressions:\nhttps://www.rabbitmq.com/docs/which-erlang#supported-version-policy",
+      "revId": "59dbd2fa7f37e970089a424a71df237eac10819d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
