@@ -12,14 +12,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'device-mapper-multipath',
         'lsscsi',
         'nfs-utils',
-        'sysfsutils'
+        'sysfsutils',
+        'nvme-cli'
     ] %}
 {% elif base_package_type == 'deb' %}
     {% set cinder_backup_packages = [
         'lsscsi',
         'multipath-tools',
         'nfs-common',
-        'sysfsutils'
+        'sysfsutils',
+        'nvme-cli'
     ] %}
 {% endif %}
 
