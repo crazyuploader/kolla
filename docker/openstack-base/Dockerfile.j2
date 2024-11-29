@@ -135,7 +135,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'pika',
         'prettytable',
         'psutil',
-        '/plugins/pycadf*',
+        'pycadf',
         'pymysql',
         'pyngus',
         'pyparsing',
@@ -192,6 +192,10 @@ RUN ln -s openstack-base-source/* /requirements \
     && {{ macros.upper_constraints_remove("ovs") }} \
     && mkdir -p /var/lib/kolla \
     && python3 -m venv --system-site-packages /var/lib/kolla/venv \
+<<<<<<< PATCH SET (8c44cf openstack-base: Install pycadf from pypi)
+    && rm -f /var/lib/kolla/venv/etc \
+=======
+>>>>>>> BASE      (37204c openstack-base: link venv/etc to /etc)
     && ln -sf /etc /var/lib/kolla/venv/etc \
     && KOLLA_DISTRO_PYTHON_VERSION=$(/usr/bin/python3 -c "import sys; print('{}.{}'.format(sys.version_info.major, sys.version_info.minor))") \
     && ln -s python${KOLLA_DISTRO_PYTHON_VERSION} /var/lib/kolla/venv/lib/python3
