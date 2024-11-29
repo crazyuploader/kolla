@@ -15,10 +15,13 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/requirements/'
                      'requirements-${openstack_branch}.tar.gz')},
+<<<<<<< PATCH SET (9843b4 openstack-base: Install pycadf from pypi)
+=======
     'openstack-base-plugin-pycadf': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/pycadf/'
                      'pycadf-4.0.0.tar.gz')},
+>>>>>>> BASE      (9bf382 openstack-base: link venv/etc to /etc)
     'aodh-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/aodh/'
