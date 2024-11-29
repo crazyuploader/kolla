@@ -87,9 +87,6 @@ function config_heat_dashboard {
     config_dashboard "${ENABLE_HEAT:-no}" \
         "${SITE_PACKAGES}/heat_dashboard/conf/heat_policy.yaml" \
         "/etc/openstack-dashboard/heat_policy.yaml"
-    config_dashboard "${ENABLE_HEAT:-no}" \
-        "${SITE_PACKAGES}/heat_dashboard/conf/default_policies/heat.yaml" \
-        "/etc/openstack-dashboard/default_policies/heat.yaml"
 }
 
 function config_ironic_dashboard {
@@ -118,9 +115,6 @@ function config_manila_ui {
     config_dashboard "${ENABLE_MANILA:-no}" \
         "${SITE_PACKAGES}/manila_ui/conf/manila_policy.yaml" \
         "/etc/openstack-dashboard/manila_policy.yaml"
-    config_dashboard "${ENABLE_MANILA:-no}" \
-        "${SITE_PACKAGES}/manila_ui/conf/default_policies/manila.yaml" \
-        "/etc/openstack-dashboard/default_policies/manila.yaml"
 }
 
 function config_masakari_dashboard {
