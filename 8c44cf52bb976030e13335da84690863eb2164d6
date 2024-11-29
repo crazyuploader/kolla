@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aada4194_514d43f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-11-29T13:19:20Z",
+      "side": 1,
+      "message": "This was not about missing pip package, it was because of pypi package crap itself.\n\nThey (maintainers) are not packaging audit maps for projects to pycadf package and then it\u0027s not working of course. Check below : \n\n```\n(pycadf) michalarbet@pixla:/tmp/kolla$ # PYTHON ENV installed pycadf\u003d\u003d4.0.0\n(pycadf) michalarbet@pixla:/tmp/kolla$ \n(pycadf) michalarbet@pixla:/tmp/kolla$ env | grep -i env\nVIRTUAL_ENV\u003d/tmp/pycadf\nVIRTUAL_ENV_PROMPT\u003d(pycadf) \n_\u003d/usr/bin/env\n(pycadf) michalarbet@pixla:/tmp/kolla$ pip3 freeze | grep pycadf\npycadf\u003d\u003d4.0.0\n(pycadf) michalarbet@pixla:/tmp/kolla$ pip3 show -f pycadf | grep etc\n  ../../../etc/pycadf/ceilometer_api_audit_map.conf\n  ../../../etc/pycadf/cinder_api_audit_map.conf\n  ../../../etc/pycadf/glance_api_audit_map.conf\n  ../../../etc/pycadf/neutron_api_audit_map.conf\n  ../../../etc/pycadf/nova_api_audit_map.conf\n  ../../../etc/pycadf/swift_api_audit_map.conf\n  ../../../etc/pycadf/trove_api_audit_map.conf\n(pycadf) michalarbet@pixla:/tmp/kolla$ \n(pycadf) michalarbet@pixla:/tmp/kolla$ # GITHUB 4.0.0 tag\n(pycadf) michalarbet@pixla:/tmp/kolla$ \n(pycadf) michalarbet@pixla:/tmp/kolla$ curl -s \"https://api.github.com/repos/openstack/pycadf/contents/etc/pycadf?ref\u003d4.0.0\" | jq -r \u0027.[].path\u0027\netc/pycadf/ceilometer_api_audit_map.conf\netc/pycadf/cinder_api_audit_map.conf\netc/pycadf/glance_api_audit_map.conf\netc/pycadf/gnocchi_api_audit_map.conf\netc/pycadf/heat_api_audit_map.conf\netc/pycadf/ironic_api_audit_map.conf\netc/pycadf/neutron_api_audit_map.conf\netc/pycadf/nova_api_audit_map.conf\netc/pycadf/panko_api_audit_map.conf\netc/pycadf/swift_api_audit_map.conf\netc/pycadf/trove_api_audit_map.conf\n\n```\nPATCH \u003e\n\nhttps://review.opendev.org/c/openstack/kolla/+/904576\n\nNow everything is working as expected and handled really nice. Why to do step backwards ?",
+      "revId": "8c44cf52bb976030e13335da84690863eb2164d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
