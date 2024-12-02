@@ -72,6 +72,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58a8ab29_fbdaec14",
+        "filename": "docker/base/copy_cacerts.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-12-02T10:53:10Z",
+      "side": 1,
+      "message": "Well, this is, of course, up for discussion, but I honestly don’t see any real reason to have an ENV variable in the container. From inside the container, you can determine the distro in many ways — you can even write a simple script that tells you the system you’re on and bake it into the image as your helper. From the outside in kolla-ansible, you can check the TAG, for instance, or even better, set a LABEL for the image.\n\nI don’t know — I always try to simplify things, and this feels unnecessary in the long run.\n\nAnyway, please let’s focus on this review as it is. The way it’s written was already in place before and is not part of this patch — I’d prefer to handle this in a separate patch - if you will say you want it.",
+      "parentUuid": "d5222375_a54af7b5",
+      "revId": "d22245c71125c8c1c053fa772a362f0446467d0b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cccf967_315a4091",
