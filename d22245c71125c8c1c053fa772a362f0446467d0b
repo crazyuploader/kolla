@@ -59,6 +59,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e726ac29_3ccd115b",
+        "filename": "docker/base/copy_cacerts.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-12-02T10:24:17Z",
+      "side": 1,
+      "message": "This is how debian/ubuntu works, user\u0027s certs are copied from /usr/local/share/ca-certificates/user.crt\n\nAnd update-ca-certificates is copying to /ets/ssl/certs, that\u0027s how it works.\nSo, it\u0027s system PATH debian specific ... and what script is doing is just cleanup (original script currently working in kolla just didn\u0027t take into account this path - /ets/ssl/certs ...this patch correctly adding it).\n\nExample below (debian):\n\n```\n[root@controller0 /]# find /usr/local/share/ | grep kolla\n[root@controller0 /]# find /etc/ssl/ | grep kolla\n[root@controller0 /]# cp -av /var/lib/kolla/config_files/ca-certificates/root.crt /usr/local/share/ca-certificates/kolla-customca-root.crt\n\u0027/var/lib/kolla/config_files/ca-certificates/root.crt\u0027 -\u003e \u0027/usr/local/share/ca-certificates/kolla-customca-root.crt\u0027\n[root@controller0 /]# update-ca-certificates \nUpdating certificates in /etc/ssl/certs...\nrehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL\n1 added, 0 removed; done.\nRunning hooks in /etc/ca-certificates/update.d...\ndone.\n[root@controller0 /]# find /etc/ssl/ | grep kolla\n/etc/ssl/certs/kolla-customca-root.pem\n[root@controller0 /]# find /usr/local/share/ | grep kolla\n/usr/local/share/ca-certificates/kolla-customca-root.crt\n```\n\nSo, debuntu two paths:\n\n```\n(proxysql)[root@controller0 /]# find / -name \u0027kolla-customca*\u0027 2\u003e/dev/null\n/usr/local/share/ca-certificates/kolla-customca-root.crt\n/etc/ssl/certs/kolla-customca-root.pem\n```\n\nRHEL systems it\u0027s only one path:\n\n```\n[root@controller1 /]# find / -name \u0027kolla-customca*\u0027\n/etc/pki/ca-trust/source/anchors/kolla-customca-root.crt\n\n```\n\nAlso, if find worked and removed something - so RC is 0 ..it will register update_needed, if nothing was removed, register not happened.",
+      "parentUuid": "4cccf967_315a4091",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "d22245c71125c8c1c053fa772a362f0446467d0b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69934026_d607a581",
