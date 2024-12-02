@@ -134,6 +134,24 @@
       "message": "why is this check needed? won\u0027t kolla be broken if we don\u0027t copy the certs?",
       "revId": "d22245c71125c8c1c053fa772a362f0446467d0b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b25ce06_53e318e9",
+        "filename": "docker/base/copy_cacerts.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-12-02T10:43:56Z",
+      "side": 1,
+      "message": "No, it won\u0027t break. Why should it? Not copying certificates is a completely valid state. After all, you don’t have to have TLS enabled, and even if you do, you don’t need to have your own CA – meaning you don’t need to import it.\n\nHowever, consider the following scenario:\n\nThe user had TLS enabled in the past and then disabled it – in this case, things would break if there wasn’t a check. Why? Let me explain below.\n\nTLS enabled -\u003e /var/lib/kolla/share exists.\nTLS disabled -\u003e /var/lib/kolla/share doesn’t exist (thanks to review [1], anything not in config.json is correctly removed).\n\nBut since /var/lib/kolla/share already exists in the state file, it means the new system ( path /var/lib/kolla/share) was being used. However, because TLS isn’t currently enabled, it also needs to be checked for existence – otherwise, it would fail to copy the files - as even directory not exist.\n\n[1] https://review.opendev.org/c/openstack/kolla/+/915440\n\nNOTE: Grepping state file is mainly because we want to pass KOLLA \u003c-\u003e KOLLA_ANSIBLE circular dependency and handle it in proper way. Before certs were copied everytime which is bad (kolla-ansible is not cleaning /etc/kolla/service ..so /var/lib/kolla/config_files/ca-certificates were mounted every time)\n\nBut, it\u0027s nice and clear why it\u0027s written as it is.",
+      "parentUuid": "69934026_d607a581",
+      "revId": "d22245c71125c8c1c053fa772a362f0446467d0b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
