@@ -56,7 +56,70 @@ function haproxy_upload_to_memory {
     fi
 }
 
-function haproxy_write_to_disk {
+function proxysql_upload_to_memory {
+    local cert_input=${1}
+    local cert_dest=${2}
+    local key_dest=${3}
+    local ca_dest=${4}
+    local proxysql_admin_user=${5}
+    local proxysql_admin_pass=${6}
+
+    log_info "[${cert_dest} - update] Extracting the first certificate ${cert_input} -> ${cert_dest}."
+    openssl x509 -in ${cert_input} -out ${cert_dest} -outform PEM
+    original_cert_sha256sum="$(openssl x509 -in ${cert_input} -outform PEM | sha256sum)"
+    extracted_cert_sha256sum="$(openssl x509 -in ${cert_dest} -outform PEM | sha256sum)"
+    if [ "${original_cert_sha256sum}" == "${extracted_cert_sha256sum}" ]; then
+        log_info "[${cert_dest} - update] Extraction of certificate ${cert_input} -> ${cert_dest} was successful."
+    else
+        log_error "[${cert_dest} - update] Extraction of certificate ${cert_input} -> ${cert_dest} failed."
+        exit 1
+    fi
+
+    log_info "[${cert_dest} - update] Extracting the private key file ${cert_input} -> ${key_dest}."
+    if grep -q '\-----BEGIN EC PRIVATE KEY-----' ${cert_input}; then
+        openssl ec -in ${cert_input} -out ${key_dest} -outform PEM 2>/dev/null
+        original_key_sha256sum="$(openssl ec -in ${cert_input} -pubout -outform PEM 2>/dev/null | sha256sum)"
+        extracted_key_sha256sum="$(openssl ec -in ${key_dest} -pubout -outform PEM 2>/dev/null | sha256sum)"
+    elif grep -q '\-----BEGIN RSA PRIVATE KEY-----' ${cert_input}; then
+        openssl rsa -in ${cert_input} -out ${key_dest} -outform PEM 2>/dev/null
+        original_key_sha256sum="$(openssl rsa -in ${cert_input} -pubout -outform PEM 2>/dev/null | sha256sum)"
+        extracted_key_sha256sum="$(openssl rsa -in ${key_dest} -pubout -outform PEM 2>/dev/null | sha256sum)"
+    else
+        openssl pkey -in ${cert_input} -out ${key_dest} -outform PEM 2>/dev/null
+        original_key_sha256sum="$(openssl pkey -in ${cert_input} -pubout -outform PEM 2>/dev/null | sha256sum)"
+        extracted_key_sha256sum="$(openssl pkey -in ${key_dest} -pubout -outform PEM 2>/dev/null | sha256sum)"
+    fi
+    if [ "${original_key_sha256sum}" == "${extracted_key_sha256sum}" ]; then
+        log_info "[${key_dest} - update] Extraction of private key ${cert_input} -> ${key_dest} was successful."
+    else
+        log_error "[${key_dest} - update] Extraction of private key ${cert_input} -> ${key_dest} failed."
+        exit 1
+    fi
+
+    local cert_count=""
+    cert_count=$(grep -c "\-----BEGIN CERTIFICATE-----" ${cert_input})
+
+    if [ ${cert_count} -gt 1 ]; then
+        openssl crl2pkcs7 -nocrl -certfile ${cert_input} | openssl pkcs7 -print_certs  | awk '/-----BEGIN CERTIFICATE-----/{n++} n>1' | awk NF > ${ca_dest}
+        if [[ -s ${ca_dest} ]]; then
+            log_info "[${ca_dest} - update] Intermediate CA extracted successfuly ${cert_input} -> ${ca_dest}."
+        else
+            log_error "[${ca_dest} - update] Intermediate CA extract failed ${cert_input} -> ${ca_dest}."
+            exit 1
+        fi
+    else
+        log_error "[${ca_dest} - update] No certificates found in ${cert_input}."
+        exit 1
+    fi
+
+    chown proxysql:proxysql ${cert_dest}
+    chown proxysql:proxysql ${key_dest}
+    chown proxysql:proxysql ${ca_dest}
+
+    mysql -S /var/lib/kolla/proxysql/admin.sock -u ${proxysql_admin_user} -p${proxysql_admin_pass} -e "PROXYSQL RELOAD TLS"
+}
+
+function write_to_disk {
     local cert_input=${1}
     local cert_haproxy_path=${2}
 
@@ -79,10 +142,12 @@ function haproxy_write_to_disk {
 
 INTERNAL_SET="false"
 EXTERNAL_SET="false"
+PROXYSQL_ADMIN_USER="NONE"
+PROXYSQL_ADMIN_PASS="NONE"
 
-VALID_ARGS=$(getopt -o ie --long internal,external -- "$@")
+VALID_ARGS=$(getopt -o ieu:P: --long internal,external,proxysql-admin-user:,proxysql-admin-pass: -- "$@")
 if [[ $? -ne 0 ]]; then
-    exit 1;
+    exit 1
 fi
 
 eval set -- "$VALID_ARGS"
@@ -98,6 +163,14 @@ while [ : ]; do
             EXTERNAL_SET="true"
             shift
             ;;
+        -u | --proxysql-admin-user)
+            PROXYSQL_ADMIN_USER="${2}"
+            shift 2
+            ;;
+        -P | --proxysql-admin-pass)
+            PROXYSQL_ADMIN_PASS="${2}"
+            shift 2
+            ;;
         --) shift;
             break
             ;;
@@ -112,9 +185,15 @@ if [ "${INTERNAL_SET}" = "true" ] || [ "${EXTERNAL_SET}" = "true" ]; then
     if [ "${INTERNAL_SET}" = "true" ]; then
         HAPROXY_CERT_INCOMING_PATH="/var/lib/haproxy/haproxy-internal.pem"
         HAPROXY_CERT_PATH="/etc/haproxy/certificates/haproxy-internal.pem"
+        PROXYSQL_CERT_PATH="/etc/proxysql/certificates/proxysql-cert.pem"
+        PROXYSQL_KEY_PATH="/etc/proxysql/certificates/proxysql-key.pem"
+        PROXYSQL_CA_PATH="/etc/proxysql/certificates/proxysql-ca.pem"
     else
         HAPROXY_CERT_INCOMING_PATH="/var/lib/haproxy/haproxy.pem"
         HAPROXY_CERT_PATH="/etc/haproxy/certificates/haproxy.pem"
+        PROXYSQL_CERT_PATH=""
+        PROXYSQL_KEY_PATH=""
+        PROXYSQL_CA_PATH=""
     fi
 fi
 
@@ -122,4 +201,5 @@ fi
 
 haproxy_transaction_start ${HAPROXY_CERT_INCOMING_PATH} ${HAPROXY_CERT_PATH}
 haproxy_upload_to_memory ${HAPROXY_CERT_INCOMING_PATH} ${HAPROXY_CERT_PATH}
-haproxy_write_to_disk ${HAPROXY_CERT_INCOMING_PATH} ${HAPROXY_CERT_PATH}
+proxysql_upload_to_memory ${HAPROXY_CERT_INCOMING_PATH} ${PROXYSQL_CERT_PATH} ${PROXYSQL_KEY_PATH} ${PROXYSQL_CA_PATH} ${PROXYSQL_ADMIN_USER} ${PROXYSQL_ADMIN_PASS}
+write_to_disk ${HAPROXY_CERT_INCOMING_PATH} ${HAPROXY_CERT_PATH} ${PROXYSQL_ADMIN_USER} ${PROXYSQL_ADMIN_PASS}
