@@ -20,10 +20,17 @@ function obtain_or_renew_certificate {
     local acme_url="${5}"
     local mail="${6}"
     local letsencrypt_ssh_port="${7}"
+    local proxysql_admin_user="${8}"
+    local proxysql_admin_pass="${9}"
 
     certificate_domain_opts=$(echo ${certificate_fqdns} | sed -r -e 's/^/,/g' -e 's/,/--domains=/g' -e 's/--/ --/g')
     certificate_fqdn=$(echo ${certificate_fqdns} | awk -F ',' '{print $1}')
     certificate_fqdns=$(echo ${certificate_fqdns} | sed -r 's/,/\ /g')
+
+    local proxysql_args=""
+    if [ "$proxysql_admin_user" != "NONE" ] && [ "$proxysql_admin_pass" != "NONE" ] && [ "$certificate_type" == "internal" ]; then
+        proxysql_args="--proxysql-admin-user ${proxysql_admin_user} --proxysql-admin-pass ${proxysql_admin_pass}"
+    fi
 
     if [ -d "/etc/letsencrypt/lego/${certificate_type}/certificates" ]; then
         garbage_count=$(find /etc/letsencrypt/lego/${certificate_type}/certificates/ -type f | grep -v "${certificate_fqdn}" | wc -l)
@@ -65,7 +72,7 @@ function obtain_or_renew_certificate {
                                         --accept-tos \
                                         --http \
                                         --pem ${lego_action} \
-                                        --${lego_action}-hook="/usr/bin/sync-and-update-certificate --${certificate_type} --fqdn ${certificate_fqdn} --haproxies-ssh ${letsencrypt_ssh_port}" 2>&1)
+                                        --${lego_action}-hook="/usr/bin/sync-and-update-certificate --${certificate_type} --fqdn ${certificate_fqdn} --haproxies-ssh ${letsencrypt_ssh_port} ${proxysql_args}" 2>&1)
 
     # Fix LOG formatting as some output has no same format
     #
@@ -98,10 +105,12 @@ function obtain_or_renew_certificate {
 
 INTERNAL_SET="false"
 EXTERNAL_SET="false"
+PROXYSQL_ADMIN_USER="NONE"
+PROXYSQL_ADMIN_PASS="NONE"
 LOG_FILE="/var/log/kolla/letsencrypt/lesencrypt-lego.log"
 
 
-VALID_ARGS=$(getopt -o ief:p:d:m:a:v:h: --long internal,external,fqdns:,port:,days:,mail:,acme:,vips:,haproxies-ssh: -- "$@")
+VALID_ARGS=$(getopt -o ief:p:d:m:a:v:h:u:P: --long internal,external,fqdns:,port:,days:,mail:,acme:,vips:,haproxies-ssh:,proxysql-admin-user:,proxysql-admin-pass: -- "$@")
 if [[ $? -ne 0 ]]; then
     exit 1;
 fi
@@ -147,6 +156,14 @@ while [ : ]; do
             LETSENCRYPT_SSH_PORT="${2}"
             shift 2
             ;;
+        --proxysql-admin-user)
+            PROXYSQL_ADMIN_USER="${2}"
+            shift 2
+            ;;
+        --proxysql-admin-pass)
+            PROXYSQL_ADMIN_PASS="${2}"
+            shift 2
+            ;;
         --) shift;
             break
             ;;
@@ -175,7 +192,7 @@ if [ "${INTERNAL_SET}" = "true" ] || [ "${EXTERNAL_SET}" = "true" ]; then
         log_info "[${FQDN} - cron] This Letsencrypt-lego host is active..."
         if [ "${LETSENCRYPT_INTERNAL_FQDNS}" != "" ]; then
             log_info "[${FQDN} - cron] Processing domains ${LETSENCRYPT_INTERNAL_FQDNS}"
-            obtain_or_renew_certificate ${LETSENCRYPT_INTERNAL_FQDNS} internal ${PORT} ${DAYS} ${ACME} ${MAIL} ${LETSENCRYPT_SSH_PORT}
+            obtain_or_renew_certificate ${LETSENCRYPT_INTERNAL_FQDNS} internal ${PORT} ${DAYS} ${ACME} ${MAIL} ${LETSENCRYPT_SSH_PORT} ${PROXYSQL_ADMIN_USER} ${PROXYSQL_ADMIN_PASS}
         fi
 
         if [ "${LETSENCRYPT_EXTERNAL_FQDNS}" != "" ]; then

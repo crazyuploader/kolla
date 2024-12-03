@@ -8,6 +8,20 @@ if [[ ! -d "${PROXYSQL_LOG_DIR}" ]]; then
 fi
 chown -R proxysql:kolla "${PROXYSQL_LOG_DIR}"
 
+if [ -e "/etc/debian_version" ]; then
+    OS_CA_PATH="/etc/ssl/certs/ca-certificates.crt"
+elif [ -e "/etc/redhat-release" ]; then
+    OS_CA_PATH=/etc/pki/tls/certs/ca-bundle.crt
+fi
+
+if [ -e "${PROXYSQL_LIB_DIR}/proxysql-key.pem" ]; then
+    cat ${OS_CA_PATH} > ${PROXYSQL_LIB_DIR}/proxysql-ca.pem
+fi
+
+if [ -e "${PROXYSQL_LIB_DIR}/mariadb-key.pem" ]; then
+    cat ${OS_CA_PATH} > ${PROXYSQL_LIB_DIR}/mariadb-ca.pem
+fi
+
 # Remove old pid
 rm -f ${PROXYSQL_LIB_DIR}/proxysql.pid
 
