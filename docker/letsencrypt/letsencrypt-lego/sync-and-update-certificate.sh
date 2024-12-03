@@ -17,12 +17,14 @@ function log_error {
 
 INTERNAL_SET="false"
 EXTERNAL_SET="false"
+PROXYSQL_ADMIN_USER="NONE"
+PROXYSQL_ADMIN_PASS="NONE"
 LOG_FILE="/var/log/kolla/letsencrypt/lesencrypt-lego.log"
 
 
-VALID_ARGS=$(getopt -o ief:l: --long internal,external,fqdn:,haproxies-ssh: -- "$@")
+VALID_ARGS=$(getopt -o ief:l:u:P: --long internal,external,fqdn:,haproxies-ssh:,proxysql-admin-user:,proxysql-admin-pass: -- "$@")
 if [[ $? -ne 0 ]]; then
-    exit 1;
+    exit 1
 fi
 
 eval set -- "$VALID_ARGS"
@@ -44,6 +46,14 @@ while [ : ]; do
             ;;
         -l | --haproxies-ssh)
             HAPROXIES_SSH_HOSTS_PORT="${2}"
+            shift 2
+            ;;
+        -u | --proxysql-admin-user)
+            PROXYSQL_ADMIN_USER="${2}"
+            shift 2
+            ;;
+        -P | --proxysql-admin-pass)
+            PROXYSQL_ADMIN_PASS="${2}"
             shift 2
             ;;
         --) shift;
@@ -77,16 +87,22 @@ if [ "${INTERNAL_SET}" = "true" ] || [ "${EXTERNAL_SET}" = "true" ]; then
             log_info "[${FQDN} - hook] Rsync lego data /etc/letsencrypt/lego/ to server ${server} and port ${port} not needed."
         fi
 
+        if [ "$PROXYSQL_ADMIN_USER" != "NONE" ] && [ "$PROXYSQL_ADMIN_PASS" != "NONE" ]; then
+            PROXYSQL_ARGS="--proxysql-admin-user ${PROXYSQL_ADMIN_USER} --proxysql-admin-pass ${PROXYSQL_ADMIN_PASS}"
+        else
+            PROXYSQL_ARGS=""
+        fi
+
         if [ "${INTERNAL_SET}" = "true" ]; then
             internal_cert_path=$(find /etc/letsencrypt/lego/internal/ -name '*.pem')
             sed -i '/^$/d' ${internal_cert_path}
             rsync -av -e "ssh -p ${port} -o StrictHostKeyChecking=no -o IdentityFile=/var/lib/letsencrypt/.ssh/id_rsa" ${internal_cert_path} haproxy@${server}:/var/lib/haproxy/haproxy-internal.pem --delete >/dev/null 2>&1
-            ssh -p ${port} -i /var/lib/letsencrypt/.ssh/id_rsa -o StrictHostKeyChecking=no haproxy@${server} "/usr/bin/update-loadbalancer-cert --internal"
+            ssh -p ${port} -i /var/lib/letsencrypt/.ssh/id_rsa -o StrictHostKeyChecking=no haproxy@${server} "sudo /usr/bin/update-loadbalancer-cert --internal ${PROXYSQL_ARGS}"
         else
             external_cert_path=$(find /etc/letsencrypt/lego/external/ -name '*.pem')
             sed -i '/^$/d' ${external_cert_path}
             rsync -av -e "ssh -p ${port} -o StrictHostKeyChecking=no -o IdentityFile=/var/lib/letsencrypt/.ssh/id_rsa" ${external_cert_path} haproxy@${server}:/var/lib/haproxy/haproxy.pem --delete >/dev/null 2>&1
-            ssh -p ${port} -i /var/lib/letsencrypt/.ssh/id_rsa -o StrictHostKeyChecking=no haproxy@${server} "/usr/bin/update-loadbalancer-cert --external"
+            ssh -p ${port} -i /var/lib/letsencrypt/.ssh/id_rsa -o StrictHostKeyChecking=no haproxy@${server} "sudo /usr/bin/update-loadbalancer-cert --external"
         fi
 
     done
