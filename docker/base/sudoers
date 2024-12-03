@@ -23,4 +23,7 @@ root ALL=(ALL) ALL
 # Install projects in dev-mode
 %kolla ALL=(root) NOPASSWD: /usr/local/bin/kolla_install_projects
 
+# Allow to change permissions for loadbalancer certs
+%kolla ALL=(root) NOPASSWD: /usr/bin/update-loadbalancer-cert
+
 #includedir /etc/sudoers.d
