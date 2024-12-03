@@ -14,6 +14,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'openssh-server',
         'openssh-clients',
         'rsync',
+        'mariadb',
     ] %}
 
 {% elif base_package_type == 'deb' %}
@@ -21,6 +22,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'openssh-server',
         'openssh-client',
         'rsync',
+        'mariadb-client',
     ] %}
 
 RUN mkdir -p /var/run/sshd \
