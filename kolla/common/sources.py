@@ -390,12 +390,12 @@ SOURCES = {
                      'releases/download/v${version}/'
                      'ovn-exporter'
                      '_${version}_linux_${debian_arch}.tar.gz')},
-    'prometheus-v2-server': {
-        'version': '2.50.1',
+    'prometheus-server': {
+        'version': '3.1.0',
         'type': 'url',
         'sha256': {
-            'amd64': '936f3777f8c3a4a90d3c58a6f410350d5932c79367b99771d002bd36e48bd05b',  # noqa: E501
-            'arm64': '9f1a65cf08cef3dcd5f0d38d8673ecfaf1054aa9e1e5c18c94efd8546c1fdd96'},  # noqa: E501
+            'amd64': '9a9d1e115d1745826b13aec3f1409780b9fcf1d4206746cb4faee46ca5add70c',  # noqa: E501
+            'arm64': 'c12b9e368006873df0c8865771af0434a3edfc8c8eaeea62b73d3974bff7f2a1'},  # noqa: E501
         'location': ('https://github.com/'
                      'prometheus/prometheus/'
                      'releases/download/v${version}/'
