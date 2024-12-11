@@ -50,6 +50,24 @@
       "message": "so, if somebody sets eab, but hmac and key_id are NONE - we just silently ignore it?",
       "revId": "3e69a4d7944f6a1adf7152138be0536feda077a9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10a75fe3_18365ee3",
+        "filename": "docker/letsencrypt/letsencrypt-lego/letsencrypt-certificates.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2024-12-11T11:51:30Z",
+      "side": 1,
+      "message": "Well, I can add log_error and exit 1 of course, but this can be handled with prechecks in kolla-ansible in https://review.opendev.org/c/openstack/kolla-ansible/+/935656/11 as it is for example for letsencrypt_email.\n\nThis patch fixing the script, and original script also ignored EAB if it was not set ...\n\nSo, what is your opinion ? \nI think it\u0027s enough if @piotr@stackhpc.com will add prechecks as HMAC and KEY_ID are required when EAB turned on.",
+      "parentUuid": "69ee5040_6075dfe2",
+      "revId": "3e69a4d7944f6a1adf7152138be0536feda077a9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
