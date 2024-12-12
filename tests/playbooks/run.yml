@@ -1,5 +1,6 @@
 ---
 - hosts: all
+  name: Zuul run playbook
   vars_files:
     - ../vars/zuul.yml
   vars:
@@ -21,7 +22,7 @@
       file:
         path: /etc/kolla
         state: directory
-        mode: 0777
+        mode: "0777"
       become: true
 
     - name: Use ubuntu/debian base image from mirror
@@ -61,8 +62,10 @@
       when:
         - not publisher
 
-    - import_role:
+    - name: Import kolla-build-config role
+      import_role:
         name: kolla-build-config
 
-    - import_role:
+    - name: Import kolla-build role
+      import_role:
         name: kolla-build
