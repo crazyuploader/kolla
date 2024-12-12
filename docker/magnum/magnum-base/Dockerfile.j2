@@ -10,6 +10,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.configure_user(name='magnum') }}
 
 ADD magnum-base-archive /magnum-base-source
+ADD plugins-archive /
 
 {% set magnum_base_pip_packages = [
     '/magnum[osprofiler]',
@@ -20,6 +21,7 @@ COPY extend_start.sh /usr/local/bin/kolla_extend_start
 
 RUN ln -s magnum-base-source/* magnum \
     && {{ macros.install_pip(magnum_base_pip_packages | customizable("pip_packages")) }} \
+    && cp /plugins/helm*/helm /usr/local/bin/helm \
     && mkdir -p /etc/magnum \
     && cp -r /magnum/etc/magnum/* /etc/magnum \
     && mv /etc/magnum/keystone_auth_default_policy.sample /etc/magnum/keystone_auth_default_policy.json \
