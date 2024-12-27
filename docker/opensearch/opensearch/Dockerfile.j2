@@ -10,9 +10,21 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.configure_user(name='opensearch', shell='/bin/bash', homedir='/usr/share/opensearch') }}
 {{ macros.enable_extra_repos(['opensearch']) }}
 
+{% block opensearch_apt_preferences %}
+{% if base_package_type == 'deb' %}
+COPY apt_preferences_opensearch.{{ base_distro }} /etc/apt/preferences.d/opensearch
+{% endif %}
+{% endblock %}
+
+{% if base_package_type == 'rpm' %}
+    {% set opensearch_packages = [
+        'opensearch-2.17.*'
+    ] %}
+{% elif base_package_type == 'deb' %}
     {% set opensearch_packages = [
         'opensearch'
     ] %}
+{% endif %}
 
 ENV OPENSEARCH_INITIAL_ADMIN_PASSWORD="Kolla24OpenSearch"
 
