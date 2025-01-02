@@ -31,4 +31,12 @@ if [[ ! ${KOLLA_BASE_DISTRO} =~ centos|rocky ]]; then
     fi
 fi
 
+if [[ ! -d "/var/log/kolla/neutron" ]]; then
+    mkdir -p /var/log/kolla/neutron
+fi
+if [[ $(stat -c %U:%G /var/log/kolla/neutron) != "neutron:kolla" ]]; then
+    chown -R neutron:kolla /var/log/kolla/neutron/dnsmasq*
+    chown -R neutron:kolla /var/log/kolla/neutron/neutron*
+fi
+
 . /usr/local/bin/kolla_neutron_extend_start
