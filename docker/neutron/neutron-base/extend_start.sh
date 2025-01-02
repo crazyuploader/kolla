@@ -31,4 +31,12 @@ if [[ ! ${KOLLA_BASE_DISTRO} =~ centos|rocky ]]; then
     fi
 fi
 
+if [[ ! -d "/var/log/kolla/neutron" ]]; then
+    mkdir -p /var/log/kolla/neutron
+fi
+# NOTE(mnasiadka): Omit privsep-helper.log which is root owned
+if [[ $(stat -c %U:%G /var/log/kolla/neutron) != "neutron:kolla" ]]; then
+    find /var/log/kolla/neutron ! -name privsep-helper.log -exec chown neutron:kolla '{}' \;
+fi
+
 . /usr/local/bin/kolla_neutron_extend_start
