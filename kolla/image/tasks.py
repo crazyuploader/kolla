@@ -188,6 +188,14 @@ class BuildTask(EngineTask):
             return tarinfo
 
         if source.get('type') == 'url':
+            if 'location' in source:
+                source['source'] = source['location']
+                # Direct substitutions for all known variables
+                source['source'] = (source['source']
+                    .replace('${version}', source.get('version', ''))
+                    .replace('${debian_arch}', self.conf.debian_arch)
+                    .replace('${openstack_branch}', self.conf.openstack_branch)
+                    .replace('$tarballs_base', self.conf.tarballs_base))
             self.logger.debug("Getting archive from %s", source['source'])
             try:
                 r = requests.get(source['source'], timeout=self.conf.timeout)
