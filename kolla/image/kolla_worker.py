@@ -22,6 +22,7 @@ import time
 
 import jinja2
 from kolla.common import config as common_config
+from kolla.common.sources import SOURCES
 from kolla.common import utils
 from kolla.engine_adapter import engine
 from kolla import exception
@@ -653,13 +654,22 @@ class KollaWorker(object):
                     LOG.debug('No source location found in section %s',
                               section)
             else:
-                installation['type'] = self.conf[section]['type']
-                installation['source'] = self.conf[section]['location']
-                installation['name'] = section
-                if installation['type'] == 'git':
-                    installation['reference'] = self.conf[section]['reference']
-                installation['enabled'] = self.conf[section]['enabled']
-                installation['sha256'] = self.conf[section]['sha256']
+                if section in SOURCES:
+                    source_config = SOURCES[section]
+                    installation.update(source_config)
+                    installation['name'] = section
+                    installation['source'] = source_config.get(
+                        'source', source_config['location'])
+                    installation['enabled'] = True
+                else:
+                    installation['type'] = self.conf[section]['type']
+                    installation['source'] = self.conf[section]['location']
+                    installation['name'] = section
+                    if installation['type'] == 'git':
+                        installation['reference'] = (
+                            self.conf[section]['reference'])
+                    installation['enabled'] = self.conf[section]['enabled']
+                    installation['sha256'] = self.conf[section]['sha256']
             return installation
 
         all_sections = (set(self.conf._groups.keys()) |
