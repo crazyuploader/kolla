@@ -30,7 +30,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% endif %}
 
-{{ macros.configure_user(name=fluentd_user, groups='mysql') }}
+{{ macros.configure_user(name=fluentd_user, groups='mysql root') }}
 
 COPY fluentd_sudoers /etc/sudoers.d/kolla_fluentd_sudoers
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
