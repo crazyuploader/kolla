@@ -19,6 +19,7 @@ from oslo_config import types
 from kolla.common.sources import SOURCES
 from kolla.common.users import USERS
 from kolla.version import version_info as version
+from kolla.common.utils import LOG
 
 
 BASE_OS_DISTRO = ['centos', 'debian', 'rocky', 'ubuntu']
@@ -137,11 +138,6 @@ hostarch = os.uname()[4]
 if hostarch == "arm64":
     hostarch = "aarch64"
 
-if hostarch == 'aarch64':
-    debianarch = 'arm64'
-elif hostarch == 'x86_64':
-    debianarch = 'amd64'
-
 _CLI_OPTS = [
     cfg.StrOpt('base', short='b', default='rocky',
                choices=BASE_OS_DISTRO,
@@ -153,7 +149,7 @@ _CLI_OPTS = [
     cfg.StrOpt('base-arch', default=hostarch,
                choices=BASE_ARCH,
                help='The base architecture. Default is same as host.'),
-    cfg.StrOpt('debian-arch', default=debianarch,
+    cfg.StrOpt('debian-arch', default=None,
                choices=DEBIAN_ARCH,
                help='The base architecture used for downloading external '
                'packages. Default is derived from base-arch.'),
@@ -386,3 +382,17 @@ def parse(conf, args, usage=None, prog=None,
 
     if not conf.base_image:
         conf.base_image = DEFAULT_BASE_TAGS[conf.base]['name']
+
+    LOG.debug("post-load: base_arch=%s, debian_arch=%s before fixup",
+              conf.base_arch, conf.debian_arch)
+
+    if not conf.debian_arch:
+        if conf.base_arch == "aarch64":
+            conf.debian_arch = "arm64"
+        elif conf.base_arch == "x86_64":
+            conf.debian_arch = "amd64"
+        else:
+            conf.debian_arch = "amd64"
+
+    LOG.debug("post-load: base_arch=%s, debian_arch=%s after fixup",
+              conf.base_arch, conf.debian_arch)
