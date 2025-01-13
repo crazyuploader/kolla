@@ -6,5 +6,8 @@ fi
 if [[ $(stat -c %a /var/log/kolla/openvswitch) != "755" ]]; then
     chmod 755 /var/log/kolla/openvswitch
 fi
+if [[ $(stat -c %U:%G /var/log/kolla/openvswitch) != "openvswitch:openvswitch" ]]; then
+    chown -R openvswitch:openvswitch /var/log/kolla/openvswitch
+fi
 
 . /usr/local/bin/kolla_openvswitch_extend_start
