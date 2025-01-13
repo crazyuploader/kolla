@@ -10,5 +10,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% set dnsmasq_packages = ['dnsmasq'] %}
 {{ macros.install_packages(dnsmasq_packages| customizable("packages")) }}
 
+<<<<<<< HEAD   (0972d8 neutron-dhcp-agent: change dnsmasq.log rights)
+=======
+{{ macros.kolla_patch_sources() }}
+
+COPY extend_start.sh /usr/local/bin/kolla_extend_start
+RUN chmod 644 /usr/local/bin/kolla_extend_start
+
+>>>>>>> CHANGE (ac2bbc ironic: Fix dnsmasq.log permissions)
 {% block dnsmasq_footer %}{% endblock %}
 {% block footer %}{% endblock %}
