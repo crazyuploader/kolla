@@ -16,6 +16,24 @@
       "message": "the idea is people might have their own downstream base images, that are tagged 22.04-my-image - so startswith was a better solution",
       "revId": "110b141515e15986d76487654df2d8c60e2ca7f0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a802a4b_58fff5b3",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 34076
+      },
+      "writtenOn": "2025-01-13T17:27:37Z",
+      "side": 1,
+      "message": "I can live with that!\n\nRight now I moved sources.list.ubuntu to sources.list.ubuntu.jammy, and split it into sources.list.ubuntu.noble with Noble config - so we no longer have sources.list.ubuntu.\n\nDo we want to have it back and support it with L248-249:\n\n{% else %}\nCOPY sources.list.{{ base_distro }} /etc/apt/sources.list\n{% endif %}\n\n(We still have sources for non x86_64 architecture support in line 252.)",
+      "parentUuid": "bd26705b_87ae3893",
+      "revId": "110b141515e15986d76487654df2d8c60e2ca7f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
