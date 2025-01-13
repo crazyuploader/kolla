@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4547ee69_d8e9cafb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22629
+      },
+      "writtenOn": "2025-01-13T16:05:29Z",
+      "side": 1,
+      "message": "Now we need jammy/noble handling here: https://github.com/openstack/kolla/blob/5e942154060cf9865639de6b30413667a23c4e68/docker/base/Dockerfile.j2#L240\n\nSomething like:\n\n{% if base_distro_tag.startswith(\u002722.04\u0027) %}\nCOPY sources.list.{{ base_distro }}.jammy /etc/apt/sources.list\n{% elif base_distro_tag.startswith(\u002724.04\u0027) %}\nCOPY sources.list.{{ base_distro }}.noble /etc/apt/sources.list\n{% else %}\nCOPY sources.list.{{ base_distro }} /etc/apt/sources.list\n{% endif %}",
+      "revId": "d49a5a0a0dbd86b3ce340db9e3ed0cae930bae62",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
