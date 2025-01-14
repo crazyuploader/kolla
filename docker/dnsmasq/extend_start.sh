@@ -10,3 +10,9 @@ if [[ ! -r "/var/log/kolla/ironic/dnsmasq.log" ]]; then
     touch /var/log/kolla/ironic/dnsmasq.log
     chown ironic:ironic /var/log/kolla/ironic/dnsmasq.log
 fi
+
+if [[ ! -d "/run/ironic/" ]]; then
+    mkdir -p /run/ironic/
+fi
+
+echo $$ > /run/ironic/dnsmasq.pid
