@@ -1,0 +1,9 @@
+{% set base_distro = 'ubuntu' -%}
+{% set install_type = 'binary' -%}
+
+FROM {{ namespace }}/{{ image_prefix }}base:{{ tag }}
+
+LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build_date }}"
+
+# Dummy Dockerfile for testing that we download the correct etcd tarball
+RUN echo "Building test etcd image"

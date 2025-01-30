@@ -24,6 +24,7 @@ from kolla.image.kolla_worker import Image
 from kolla.image import tasks
 from kolla.image import utils
 from kolla.tests import base
+from kolla.common import config as common_config
 
 
 FAKE_IMAGE = Image(
@@ -840,3 +841,44 @@ class MainTest(base.TestCase):
         mock_run_build.return_value = image_statuses
         result = build_cmd.main()
         self.assertEqual(0, result)
+
+    @mock.patch('requests.get')
+    @mock.patch(engine_client)
+    def test_build_etcd_cross_arch(self, mock_docker, mock_requests_get):
+        """Test that 'kolla-build --base-arch aarch64 etcd' fetches an arm64 tarball."""
+        mock_response = mock.Mock()
+        mock_response.status_code = 404  # Force error so we can inspect the URL
+        mock_requests_get.return_value = mock_response
+
+        argv = ['kolla-build', '--base-arch', 'aarch64', 'etcd']
+        with mock.patch.object(sys, 'argv', argv):
+            build_cmd.main()
+
+        self.assertTrue(
+            mock_requests_get.called,
+            "requests.get was never called. 'etcd' might not have been built or matched."
+        )
+
+        found_url = None
+        for call_args in mock_requests_get.call_args_list:
+            url = call_args[0][0]
+            # Look for a string like 'etcd-vX.Y.Z-linux-...'
+            if 'etcd-v' in url and 'linux-' in url:
+                found_url = url
+                break
+
+        self.assertIsNotNone(
+            found_url,
+            "No GET request found for the etcd tarball (expected 'etcd-v' and 'linux-' in the URL)."
+        )
+
+        self.assertIn(
+            'arm64',
+            found_url,
+            f"Expected 'arm64' in the etcd URL for aarch64 build, got: {found_url}"
+        )
+        self.assertNotIn(
+            'amd64',
+            found_url,
+            f"Should not be 'amd64' in the URL for aarch64 build, got: {found_url}"
+        )
