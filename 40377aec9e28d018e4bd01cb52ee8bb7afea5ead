@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5014c344_ea83e524",
+        "filename": "docker/ironic/ironic-base/extend_start.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2025-02-06T06:17:03Z",
+      "side": 1,
+      "message": "Yes, you are right, but at the same time, you are not. Essentially, if mkdir -p /var/log/kolla is supposed to remain here, it should be run with sudo. The reason is that the image runs under the ironic user, and in kolla_start, kolla_extend_start is executed, which is essentially this script.\n\nThis means that the ironic user is currently trying to create /var/log/kolla using mkdir (without sudo). This works only because if the path already exists (which, as you said, it does—since it is mounted as a volume from kolla-ansible), mkdir simply completes successfully.\n\nNow that I think about it, mkdir could be removed entirely from all images. The directory is owned by kolla, but that’s only because the Fluentd container changes it. However, what if the user does not use Fluentd in kolla-ansible? In that case, the necessary sudo permissions come from this Fluentd sudoers file, if user is not using fluentd from kolla-ansible /var/log/kolla don\u0027t exist anywhere.\n\nSo yes, you are correct—sudo does not have to be there, but neither should mkdir itself. And if mkdir should remain everywhere, then chown should also be included. It actually seems like we should come up with a more general solution.\n\nSimply said I\u0027ve just added sudo to follow the same pattern in a script.\n\nSo what should I do now ?",
+      "parentUuid": "2ebc3253_bc0bbd0f",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "40377aec9e28d018e4bd01cb52ee8bb7afea5ead",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bde251a4_6775cc7f",
         "filename": "docker/ironic/ironic-base/extend_start.sh",
         "patchSetId": 8
@@ -54,6 +78,24 @@
       "writtenOn": "2025-02-06T05:54:30Z",
       "side": 1,
       "message": "can we keep things consistent here? e.g. use `[[` and have `\"` around the variable like for LOG_PATH above?",
+      "revId": "40377aec9e28d018e4bd01cb52ee8bb7afea5ead",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "147d8b3b_d3400d29",
+        "filename": "docker/ironic/ironic-base/extend_start.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2025-02-06T06:17:03Z",
+      "side": 1,
+      "message": "Of course - done.",
+      "parentUuid": "bde251a4_6775cc7f",
       "revId": "40377aec9e28d018e4bd01cb52ee8bb7afea5ead",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
