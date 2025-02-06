@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73acee46_129b0c14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2025-02-06T05:54:30Z",
+      "side": 1,
+      "message": "I have seen the same issue when deploying ironic, so it would be good to have a solution, but I don\u0027t like having to give the ironic user essentially full root access. can\u0027t we ensure proper permissions otherwise, like from kolla-ansible maybe?",
+      "revId": "40377aec9e28d018e4bd01cb52ee8bb7afea5ead",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ebc3253_bc0bbd0f",
+        "filename": "docker/ironic/ironic-base/extend_start.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2025-02-06T05:54:30Z",
+      "side": 1,
+      "message": "this change looks unrelated, is it an accident or why is it needed? /var/log/kolla should already be owned by kolla?",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "40377aec9e28d018e4bd01cb52ee8bb7afea5ead",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde251a4_6775cc7f",
+        "filename": "docker/ironic/ironic-base/extend_start.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2025-02-06T05:54:30Z",
+      "side": 1,
+      "message": "can we keep things consistent here? e.g. use `[[` and have `\"` around the variable like for LOG_PATH above?",
+      "revId": "40377aec9e28d018e4bd01cb52ee8bb7afea5ead",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "976f43e2_2fdf84ab",
+        "filename": "docker/ironic/ironic-base/ironic_sudoers",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2025-02-06T05:54:30Z",
+      "side": 1,
+      "message": "I\u0027m sceptical about this, as essentially it makes the ironic user root",
+      "revId": "40377aec9e28d018e4bd01cb52ee8bb7afea5ead",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
