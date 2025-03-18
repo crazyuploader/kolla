@@ -42,8 +42,14 @@ function prepare_ipxe {
     # uefi_ipxe_bootfile_name since Xena. In Wallaby and earlier releases it
     # was ipxe.efi. Ensure that both exist, using symlinks where the files are
     # named differently to allow the original names to be used in ironic.conf.
-    if [[ "${KOLLA_BASE_DISTRO}" =~ debian|ubuntu ]]; then
+    if [[ "${KOLLA_BASE_DISTRO}" =~ debian ]]; then
+        # NOTE(m-anson): Debian ipxe package doesn't create /boot/ipxe-arm64.efi
         cp /usr/lib/ipxe/{undionly.kpxe,ipxe.efi,snponly.efi} ${TFTPBOOT_PATH}/
+    elif [[ "${KOLLA_BASE_DISTRO}" =~ ubuntu ]]; then
+        # NOTE(m-anson): ipxe-arm64.efi is not symlinked from /boot to
+        # /usr/lib/ipxe by the Ubuntu ipxe package, so fix that here.
+        ln -s /boot/ipxe-arm64.efi /usr/lib/ipxe/
+        cp /usr/lib/ipxe/{undionly.kpxe,ipxe.efi,ipxe-arm64.efi,snponly.efi} ${TFTPBOOT_PATH}/
     elif [[ "${KOLLA_BASE_DISTRO}" =~ centos|rocky ]]; then
         cp /usr/share/ipxe/{undionly.kpxe,ipxe*.efi} ${TFTPBOOT_PATH}/
         if [[ ! -e ${TFTPBOOT_PATH}/ipxe.efi ]]; then
