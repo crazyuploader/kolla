@@ -12,11 +12,26 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {# NOTE(mgoddard): EPEL required for nginx #}
 {{ macros.enable_extra_repos(['epel']) }}
 
-{% set bifrost_base_packages = [
-    'cpio',
-] %}
+{% if base_package_type == 'rpm' %}
+    {% set bifrost_base_packages = [
+        'cpio',
+        'python3.12',
+        'python3.12-devel'
+    ] %}
+{% else %}
+    {% set bifrost_base_packages = [
+        'cpio'
+    ] %}
+{% endif %}
 
 {{ macros.install_packages(bifrost_base_packages | customizable("packages")) }}
+
+{# Ensure we use Python 3.12 on RPM-based systems #}
+{% if base_package_type == 'rpm' %}
+RUN cd /usr/bin && \
+    rm -f python3 && \
+    ln -s python3.12 python3
+{% endif %}
 
 ENV VENV /var/lib/kolla/venv
 
@@ -27,6 +42,7 @@ ENV VENV /var/lib/kolla/venv
 ADD bifrost-base-archive /bifrost-base-source
 COPY build_arg.yml /tmp/build_arg.yml
 RUN ln -s bifrost-base-source/* bifrost \
+    && {{ macros.install_pip(['pip', 'wheel', 'setuptools']) }} \
     && {{ macros.install_pip(bifrost_base_pip_packages | customizable("pip_packages")) }}
 
 WORKDIR /bifrost
@@ -37,11 +53,10 @@ ENV ANSIBLE_GATHER_TIMEOUT=30
 {% block bifrost_ansible_install %}
 {%- if base_package_type == 'deb' %}
 RUN apt-get --error-on=any update && \
-    bash -c '$VENV/bin/pip install "ansible>=9,<10" && \
 {%- else %}
 RUN echo " " && \
-    bash -c '$VENV/bin/pip install "ansible>=8,<9" && \
 {%- endif %}
+    bash -c '$VENV/bin/pip install "ansible>=11,<12" && \
     $VENV/bin/ansible-galaxy collection install -r /bifrost/ansible-collections-requirements.yml && \
     $VENV/bin/ansible-playbook -vvvv -i /bifrost/playbooks/inventory/target \
     /bifrost/playbooks/install.yaml \
