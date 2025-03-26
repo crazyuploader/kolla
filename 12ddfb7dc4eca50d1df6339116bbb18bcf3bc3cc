@@ -35,6 +35,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ffa040e_c9c5f9ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 34212
+      },
+      "writtenOn": "2025-03-26T18:29:35Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "3cd678b6_c85f1928",
+      "revId": "12ddfb7dc4eca50d1df6339116bbb18bcf3bc3cc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce9cc204_681f5a20",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-03-25T16:14:02Z",
       "side": 1,
       "message": "What\u0027s the relevance of that NOTE since the next line has not been changed in any way? \nDo you mean that Debian packaged files only end up in /usr/lib/ipxe so no need for linking? \nIf that\u0027s the case, we could just check for the existence of /usr/lib/ipxe/ipxe-arm64.efi instead of multiplying the same code?",
+      "revId": "12ddfb7dc4eca50d1df6339116bbb18bcf3bc3cc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b68155_fdcf2474",
+        "filename": "docker/ironic/ironic-pxe/extend_start.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 34212
+      },
+      "writtenOn": "2025-03-26T18:29:35Z",
+      "side": 1,
+      "message": "The Debian package doesn\u0027t build ipxe-arm64.efi at all. The Ubuntu package does build it, and puts the resulting file at /boot, but doesn\u0027t symlink it back to /usr/lib/ipxe like it does the other (x86-related) files in /boot.\n\nI suggested this approach as it obviously splits the Debian and Ubuntu approaches to packaging, and there\u0027s some obvious notes to come back to, though I\u0027m happy to try and reduce the code duplication if that\u0027s more important",
+      "parentUuid": "ce9cc204_681f5a20",
       "revId": "12ddfb7dc4eca50d1df6339116bbb18bcf3bc3cc",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
