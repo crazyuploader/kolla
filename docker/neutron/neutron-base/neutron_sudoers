@@ -8,3 +8,6 @@ neutron ALL = (root) NOPASSWD: /usr/sbin/update-alternatives --set iptables /usr
 neutron ALL = (root) NOPASSWD: /usr/sbin/update-alternatives --set ip6tables /usr/sbin/ip6tables-legacy
 neutron ALL = (root) NOPASSWD: /usr/sbin/update-alternatives --auto iptables
 neutron ALL = (root) NOPASSWD: /usr/sbin/update-alternatives --auto ip6tables
+neutron ALL = (root) NOPASSWD: cp /usr/local/neutron-wrappers/(dnsmasq|haproxy|keepalived|neutron-keepalived-state-change|radvd) /usr/local/bin/(dnsmasq|haproxy|keepalived|neutron-keepalived-state-change|radvd)
+neutron ALL = (root) NOPASSWD: chmod +x /usr/local/bin/(dnsmasq|haproxy|keepalived|neutron-keepalived-state-change|radvd)
+neutron ALL = (root) NOPASSWD: rm -f /usr/local/bin/(dnsmasq|haproxy|keepalived|neutron-keepalived-state-change|radvd)
