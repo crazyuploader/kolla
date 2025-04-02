@@ -70,6 +70,12 @@ ADD plugins-archive /
 
 COPY neutron_sudoers /etc/sudoers.d/kolla_neutron_sudoers
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
+COPY dnsmasq haproxy keepalived neutron-keepalived-state-change radvd /usr/local/bin/
+RUN chmod +x /usr/local/bin/dnsmasq \
+             /usr/local/bin/haproxy \
+             /usr/local/bin/keepalived \
+             /usr/local/bin/neutron-keepalived-state-change \
+             /usr/local/bin/radvd
 
 RUN ln -s neutron-base-source/* neutron \
     && {{ macros.install_pip(neutron_base_pip_packages | customizable("pip_packages")) }} \
