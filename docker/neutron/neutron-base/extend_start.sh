@@ -31,4 +31,11 @@ if [[ ! ${KOLLA_BASE_DISTRO} =~ centos|rocky ]]; then
     fi
 fi
 
+
+if [[ "${KOLLA_NEUTRON_WRAPPERS:-false}" == "true" ]]; then
+    sudo /usr/local/neutron-wrappers/copy_wrappers.sh
+else
+    sudo /usr/local/neutron-wrappers/delete_wrappers.sh
+fi
+
 . /usr/local/bin/kolla_neutron_extend_start
