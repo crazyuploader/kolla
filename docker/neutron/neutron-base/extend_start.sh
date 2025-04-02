@@ -31,4 +31,16 @@ if [[ ! ${KOLLA_BASE_DISTRO} =~ centos|rocky ]]; then
     fi
 fi
 
+
+if [[ "${KOLLA_NEUTRON_WRAPPERS:-false}" == "true" ]]; then
+    for binary in dnsmasq haproxy keepalived neutron-keepalived-state-change radvd; do
+        cp /usr/local/bin/neutron-wrappers/$binary /usr/local/bin/
+        chmod +x /usr/local/bin/$binary
+    done
+else
+    for binary in dnsmasq haproxy keepalived neutron-keepalived-state-change radvd; do
+        rm -f /usr/local/bin/$binary
+    done
+fi
+
 . /usr/local/bin/kolla_neutron_extend_start
