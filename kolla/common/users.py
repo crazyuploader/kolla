@@ -341,5 +341,9 @@ USERS = {
     'opensearch-dashboards-user': {
         'uid': 42492,
         'gid': 42492,
+    },
+    'hsmusers': {
+        'uid': 42493, # This is not exactly going to be used, but the group ID is required.
+        'gid': 42493,
     }
 }
