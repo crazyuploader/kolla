@@ -13,7 +13,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.configure_user(name='ansible') }}
 {{ macros.configure_user(name='rabbitmq') }}
 
-{{ macros.enable_extra_repos(['crb', 'erlang', 'openvswitch', 'rabbitmq']) }}
+{{ macros.enable_extra_repos(['crb', 'epel', 'erlang', 'openvswitch', 'rabbitmq']) }}
 
 {% block rabbitmq_apt_preferences %}
 {% if base_package_type == 'deb' %}
@@ -34,10 +34,17 @@ COPY apt_preferences_rabbitmq.{{ base_distro }} /etc/apt/preferences.d/rabbitmq
         'make',
         'openssh-clients',
         'openssl-devel',
+<<<<<<< PATCH SET (6806d2 DNM: Test removing Delorean)
+        'openvswitch3.3',
+        'python3.12',
+        'python3.12-devel',
+        'rabbitmq-server-4.0.*'
+=======
         'openvswitch',
         'python3',
         'python3-devel',
         'rabbitmq-server-4.1.*'
+>>>>>>> BASE      (d3e3f6 Merge "[release] Use Flamingo Ubuntu Cloud Archive")
     ] %}
 
 {% elif base_package_type == 'deb' %}
