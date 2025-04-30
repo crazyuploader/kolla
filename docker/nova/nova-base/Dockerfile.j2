@@ -13,8 +13,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if base_package_type == 'rpm' %}
 
     {% set nova_base_packages = [
-            'openvswitch',
-            'python3-openvswitch'
+            'openvswitch$ovsver',
+            'python3-openvswitch$ovsver'
     ] %}
     {% if base_arch == 'x86_64' %}
         {% set nova_base_packages = nova_base_packages + [
