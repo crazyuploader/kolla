@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e251a3a_22ad888c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2025-05-02T09:25:52Z",
+      "side": 1,
+      "message": "I wrote all the inline comments about using different directories and then I saw how much more complicated this would make other places in the code, so now I\u0027m not so sure anymore. leaving this here anyway for discussion.\n\nalso it looks like there is no way to make this optional, so that would make it material for 2025.2?",
+      "revId": "bad208fe35b5df05b85b1ef92aeda0f26530e088",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb48b4d_f7c074c1",
+        "filename": "docker/neutron/neutron-base/copy-wrappers",
+        "patchSetId": 35
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2025-05-02T09:25:52Z",
+      "side": 1,
+      "message": "can we use /usr/local/lib as source to avoid cluttering?\n```suggestion\n    cp /usr/local/lib/neutron-wrappers/${binary} /usr/local/bin/${binary}\n```",
+      "revId": "bad208fe35b5df05b85b1ef92aeda0f26530e088",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80916992_61e29f01",
+        "filename": "docker/neutron/neutron-base/copy-wrappers",
+        "patchSetId": 35
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2025-05-02T09:25:52Z",
+      "side": 1,
+      "message": "nit: since you use `\u003e` for the first `echo`, this is not necessary?",
+      "revId": "bad208fe35b5df05b85b1ef92aeda0f26530e088",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59da0a28_e79725b0",
+        "filename": "docker/neutron/neutron-base/copy-wrappers",
+        "patchSetId": 35
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 13252
+      },
+      "writtenOn": "2025-05-02T09:25:52Z",
+      "side": 1,
+      "message": "```suggestion\necho \"KOLLA_IMAGE\u003d${KOLLA_IMAGE}\" \u003e /usr/local/etc/neutron-wrappers/config\necho \"KOLLA_NAME\u003d${KOLLA_NAME}\" \u003e\u003e /usr/local/etc/neutron-wrappers/config\necho \"KOLLA_SERVICE_NAME\u003d${KOLLA_SERVICE_NAME}\" \u003e\u003e /usr/local/etc/neutron-wrappers/config\n\n```\neither this or also `lib` if you want one directory less?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "bad208fe35b5df05b85b1ef92aeda0f26530e088",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
