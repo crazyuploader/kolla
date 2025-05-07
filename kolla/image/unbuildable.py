@@ -24,6 +24,7 @@ UNBUILDABLE_IMAGES = {
     # Issues for SHA1 keys:
     # https://github.com/grafana/grafana/issues/41036
     'centos': {
+        "bifrost-base",          # using stable/2023.2 instead of EOL tag
         "hacluster-pcs",         # Missing crmsh package
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "ovsdpdk",               # Not supported on CentOS
@@ -36,6 +37,7 @@ UNBUILDABLE_IMAGES = {
     },
 
     'rocky': {
+        "bifrost-base",          # using stable/2023.2 instead of EOL tag
         "collectd",              # Missing libpqos.so.4()(64bit)
         "hacluster-pcs",         # Missing crmsh package
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
@@ -44,6 +46,7 @@ UNBUILDABLE_IMAGES = {
     },
 
     'ubuntu': {
+        "bifrost-base",          # using stable/2023.2 instead of EOL tag
     },
 
     'ubuntu+aarch64': {
