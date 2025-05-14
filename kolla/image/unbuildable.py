@@ -35,6 +35,8 @@ UNBUILDABLE_IMAGES = {
     'debian': {
         "openvswitch-netcontrold",
         # https://bugs.launchpad.net/kolla/+bug/2027668
+        'skyline-apiserver',
+        # Fails on pydantic install
     },
 
     'rocky': {
@@ -43,9 +45,6 @@ UNBUILDABLE_IMAGES = {
         "nova-spicehtml5proxy",  # Missing spicehtml5 package
         "ovsdpdk",               # Not supported on CentOS
         "tgtd",                  # Not supported on CentOS
-    },
-
-    'ubuntu': {
     },
 
     'ubuntu+aarch64': {
