@@ -40,7 +40,15 @@ ADD keystone-base-archive /keystone-base-source
 
 RUN ln -s keystone-base-source/* keystone \
     && {{ macros.install_pip(keystone_base_pip_packages | customizable("pip_packages")) }} \
+<<<<<<< PATCH SET (097e27 Revert "Switch to 2025.1 sources")
+<<<<<<< PATCH SET (b8bcf6 Revert "Switch to 2025.1 sources")
     && mkdir -p /etc/keystone \
+=======
+    && mkdir -p /etc/keystone /var/www/cgi-bin/keystone \
+>>>>>>> BASE      (c5430c manila: Drop copying of wsgi files)
+=======
+    && mkdir -p /etc/keystone \
+>>>>>>> BASE      (489e09 manila: Drop copying of wsgi files)
     && cp -r /keystone/etc/* /etc/keystone/
 {% endblock %}
 
