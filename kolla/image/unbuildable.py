@@ -32,6 +32,8 @@ UNBUILDABLE_IMAGES = {
     'debian': {
         "openvswitch-netcontrold",
         # https://bugs.launchpad.net/kolla/+bug/2027668
+        'skyline-apiserver',
+        # Fails on pydantic install
     },
 
     'rocky': {
@@ -43,6 +45,7 @@ UNBUILDABLE_IMAGES = {
     },
 
     'ubuntu': {
+        'skyline-apiserver',     # Fails on pydantic install
     },
 
     'ubuntu+aarch64': {
