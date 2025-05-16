@@ -14,7 +14,7 @@ USER root
     {% set ironic_prometheus_exporter_packages = [
         'httpd',
         'mod_ssl',
-        'python3-mod_wsgi'
+        'python3.12-mod_wsgi'
     ] %}
 
 {{ macros.install_packages(ironic_prometheus_exporter_packages | customizable("packages")) }}
