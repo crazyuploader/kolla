@@ -27,8 +27,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
         'pcre-devel',
         'postgresql',
         'postgresql-devel',
-        'python3-devel',
-        'python3-mod_wsgi',
+        'python3.12-devel',
+        'python3.12-mod_wsgi',
         'sqlite-devel',
         'uwsgi-plugin-python3',
         'zip'
@@ -194,8 +194,8 @@ RUN ln -s openstack-base-source/* /requirements \
 #}
     && {{ macros.upper_constraints_remove("ovs") }} \
     && mkdir -p /var/lib/kolla \
-    && python3 -m venv --system-site-packages /var/lib/kolla/venv \
-    && KOLLA_DISTRO_PYTHON_VERSION=$(/usr/bin/python3 -c "import sys; print('{}.{}'.format(sys.version_info.major, sys.version_info.minor))") \
+    && python3.12 -m venv --system-site-packages /var/lib/kolla/venv \
+    && KOLLA_DISTRO_PYTHON_VERSION=$(/usr/bin/python3.12 -c "import sys; print('{}.{}'.format(sys.version_info.major, sys.version_info.minor))") \
     && ln -s python${KOLLA_DISTRO_PYTHON_VERSION} /var/lib/kolla/venv/lib/python3
 
 {# Block used for overriding global version constraints.
