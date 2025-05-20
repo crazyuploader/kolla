@@ -14,9 +14,17 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if base_package_type == 'rpm' %}
     {% set openvswitch_base_packages = [
         'libibverbs',
+<<<<<<< PATCH SET (73fc2e WIP: Move to CentOS Stream 10)
+        'openvswitch3.5',
+=======
         'openvswitch',
+>>>>>>> BASE      (32d2f1 Merge "Drop environments for nose")
         'python3-netifaces',
+<<<<<<< PATCH SET (73fc2e WIP: Move to CentOS Stream 10)
+        'python3-openvswitch3.5',
+=======
         'python3-openvswitch',
+>>>>>>> BASE      (32d2f1 Merge "Drop environments for nose")
         'tcpdump'
     ] %}
 {% elif base_package_type == 'deb' %}

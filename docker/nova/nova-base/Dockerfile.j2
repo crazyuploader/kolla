@@ -13,8 +13,13 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if base_package_type == 'rpm' %}
 
     {% set nova_base_packages = [
+<<<<<<< PATCH SET (73fc2e WIP: Move to CentOS Stream 10)
+            'openvswitch3.5',
+            'python3-openvswitch3.5'
+=======
             'openvswitch',
             'python3-openvswitch'
+>>>>>>> BASE      (32d2f1 Merge "Drop environments for nose")
     ] %}
     {% if base_arch == 'x86_64' %}
         {% set nova_base_packages = nova_base_packages + [

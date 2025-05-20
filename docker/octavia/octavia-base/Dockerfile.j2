@@ -10,9 +10,25 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.enable_extra_repos(['openvswitch']) }}
 {{ macros.configure_user(name='octavia') }}
 
+<<<<<<< PATCH SET (73fc2e WIP: Move to CentOS Stream 10)
+{% if base_package_type == 'rpm' %}
+
+    {% set octavia_base_packages = [
+        'python3-openvswitch3.5'
+    ] %}
+
+{% elif base_package_type == 'deb' %}
+
+    {% set octavia_base_packages = [
+        'python3-openvswitch'
+    ] %}
+
+{% endif %}
+=======
 {% set octavia_base_packages = [
     'python3-openvswitch'
 ] %}
+>>>>>>> BASE      (32d2f1 Merge "Drop environments for nose")
 
 {{ macros.install_packages(octavia_base_packages | customizable("packages")) }}
 
