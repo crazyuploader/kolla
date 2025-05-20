@@ -23,8 +23,12 @@ COPY apt_preferences_rabbitmq.{{ base_distro }} /etc/apt/preferences.d/rabbitmq
 
 {% if base_package_type == 'rpm' %}
     {% set kolla_toolbox_packages = [
+<<<<<<< PATCH SET (f6dbf4 WIP: Move to CentOS Stream 10)
+        'erlang-26.2.*',
+=======
         'crudini',
         'erlang-27.*',
+>>>>>>> BASE      (7db1ac Merge "rabbitmq: Update to 4.1")
         'gcc',
         'gdisk',
         'git',
@@ -36,16 +40,21 @@ COPY apt_preferences_rabbitmq.{{ base_distro }} /etc/apt/preferences.d/rabbitmq
         'openssh-clients',
         'openssl-devel',
         'openvswitch',
+<<<<<<< PATCH SET (f6dbf4 WIP: Move to CentOS Stream 10)
+        'python3',
+        'python3-devel',
+        'rabbitmq-server-4.0.*'
+=======
         'python3.12',
         'python3.12-devel',
         'rabbitmq-server-4.1.*'
+>>>>>>> BASE      (7db1ac Merge "rabbitmq: Update to 4.1")
     ] %}
 
 {% elif base_package_type == 'deb' %}
     {% set kolla_toolbox_packages = [
         'build-essential',
         'ca-certificates',
-        'crudini',
         'gdisk',
         'git',
         'jq',
