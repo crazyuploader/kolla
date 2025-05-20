@@ -23,7 +23,10 @@ COPY apt_preferences_rabbitmq.{{ base_distro }} /etc/apt/preferences.d/rabbitmq
 
 {% if base_package_type == 'rpm' %}
     {% set kolla_toolbox_packages = [
+<<<<<<< PATCH SET (b4f81d WIP: Move to CentOS Stream 10)
+=======
         'crudini',
+>>>>>>> BASE      (9a5315 Merge "Update OpenSearch and OpenSearch Dashboards to versio)
         'erlang-27.*',
         'gcc',
         'gdisk',
@@ -36,8 +39,13 @@ COPY apt_preferences_rabbitmq.{{ base_distro }} /etc/apt/preferences.d/rabbitmq
         'openssh-clients',
         'openssl-devel',
         'openvswitch',
+<<<<<<< PATCH SET (b4f81d WIP: Move to CentOS Stream 10)
+        'python3',
+        'python3-devel',
+=======
         'python3.12',
         'python3.12-devel',
+>>>>>>> BASE      (9a5315 Merge "Update OpenSearch and OpenSearch Dashboards to versio)
         'rabbitmq-server-4.1.*'
     ] %}
 
@@ -45,7 +53,6 @@ COPY apt_preferences_rabbitmq.{{ base_distro }} /etc/apt/preferences.d/rabbitmq
     {% set kolla_toolbox_packages = [
         'build-essential',
         'ca-certificates',
-        'crudini',
         'gdisk',
         'git',
         'jq',
