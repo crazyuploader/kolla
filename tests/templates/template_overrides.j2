@@ -16,8 +16,9 @@ RUN echo registry={{ nodepool_npmjs_proxy }} > /etc/npmrc \
 
 {% raw %}
 {% endblock %}
-{% endraw %}
 
+<<<<<<< PATCH SET (4da1b7 WIP: Move to CentOS Stream 10)
+=======
 {% if base_distro in ['centos', 'rocky'] %}
     {% if base_distro == 'centos' %}
 
@@ -60,7 +61,9 @@ RUN cd /etc/yum.repos.d/ && mkdir not-for-ci/ \
 {% endif %}
 
 {% raw %}
+>>>>>>> BASE      (fc7fb1 DNM: Test removing Delorean)
 {% block base_debian_after_sources_list %}
+
 {% endraw %}
 {% if base_distro == "debian" %}
 
@@ -94,6 +97,9 @@ RUN if [ -f /usr/etc/npmrc ]; then \
     fi \
     && rm -f /etc/npmrc
 
+<<<<<<< PATCH SET (4da1b7 WIP: Move to CentOS Stream 10)
+{% if base_distro == "debian" %}
+=======
 {% if base_distro in ['centos', 'rocky'] %}
 {# NOTE(hrw): Some images have two footer blocks.
    For example neutron-infobox-ipam-agent being
@@ -106,6 +112,7 @@ RUN if [ -d /etc/yum.repos.d/not-for-ci/ ]; then \
         rm -rf not-for-ci; \
     fi;
 {% elif base_distro == "debian" %}
+>>>>>>> BASE      (fc7fb1 DNM: Test removing Delorean)
 RUN sed -i -e "s|\[trusted=yes\] http://{{ nodepool_mirror_host }}|http://deb.debian.org|" \
         -e "s|\[trusted=yes\] http://{{ nodepool_mirror_host }}|http://security.debian.org|" \
         /etc/apt/sources.list

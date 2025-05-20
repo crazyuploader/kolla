@@ -129,9 +129,8 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
 ] %}
 
 {% set base_centos_yum_repo_packages = [
-    'centos-release-ceph-reef',
+    'centos-release-ceph-squid',
     'centos-release-nfv-openvswitch',
-    'centos-release-opstools',
     'epel-release',
 ] %}
 
@@ -143,9 +142,16 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
 ] %}
 
 {% set base_centos_yum_repos_to_disable = [
-    'centos-ceph-reef',
+    'centos-ceph-squid',
     'centos-nfv-openvswitch',
+<<<<<<< PATCH SET (4da1b7 WIP: Move to CentOS Stream 10)
+    'centos10-nfv-ovs',
+    'centos10-opstools',
+    'centos10-rabbitmq',
+    'centos10-storage',
+=======
     'centos-opstools',
+>>>>>>> BASE      (fc7fb1 DNM: Test removing Delorean)
     'epel',
     'influxdb',
     'opensearch-2.x',
