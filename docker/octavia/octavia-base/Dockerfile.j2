@@ -11,7 +11,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {{ macros.configure_user(name='octavia') }}
 
 {% set octavia_base_packages = [
-    'python3-openvswitch'
+    'python3-openvswitch3.5'
 ] %}
 
 {{ macros.install_packages(octavia_base_packages | customizable("packages")) }}
