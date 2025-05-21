@@ -173,7 +173,7 @@ USERS = {
         'uid': 42444,
         'gid': 42444,
     },
-    'swift-user': {  # unused user (swift dropped)
+    'swift-user': {
         'uid': 42445,
         'gid': 42445,
     },
