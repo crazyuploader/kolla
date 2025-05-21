@@ -1,0 +1,13 @@
+---
+- project-template:
+    name: kolla-scenario-swift
+    description: |
+      Runs Kolla-Ansible Swift scenario jobs on particular Kolla changes.
+    check:
+      jobs:
+        - kolla-ansible-ubuntu-noble-swift:
+            files: ^docker/(base|swift|openstack-base)/
+        - kolla-ansible-debian-bookworm-swift:
+            files: ^docker/(base|swift|openstack-base)/
+        - kolla-ansible-rocky-10-swift:
+            files: ^docker/(base|swift|openstack-base)/
