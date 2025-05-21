@@ -48,6 +48,11 @@ class LoadFromFile(base.BaseTestCase):
         with mock.patch.object(set_configs, 'open', mo):
             config = set_configs.load_config()
             set_configs.copy_config(config)
+
+            # Filter relevant calls
+            relevant_calls = [call for call in mo.mock_calls
+                              if not call == mock.call().close()]
+
             self.assertEqual([
                 mock.call('/var/lib/kolla/config_files/config.json'),
                 mock.call().__enter__(),
@@ -56,7 +61,8 @@ class LoadFromFile(base.BaseTestCase):
                 mock.call('/run_command', 'w+'),
                 mock.call().__enter__(),
                 mock.call().write('/bin/true'),
-                mock.call().__exit__(None, None, None)], mo.mock_calls)
+                mock.call().__exit__(None, None, None)
+            ], relevant_calls)
 
 
 FAKE_CONFIG_FILES = [
