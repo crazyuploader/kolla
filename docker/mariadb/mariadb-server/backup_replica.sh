@@ -19,6 +19,16 @@ trap cleanup EXIT
 
 cd "${BACKUP_DIR}"
 
+get_aio_option() {
+    if mariabackup --help 2>/dev/null | grep -q -- '--skip-innodb-use-native-aio'; then
+        echo "--skip-innodb-use-native-aio"
+    else
+        echo "--innodb_use_native_aio=0"
+    fi
+}
+
+AIO_OPTION=$(get_aio_option)
+
 # Execute a full backup
 backup_full() {
     echo "Taking a full backup"
@@ -27,7 +37,7 @@ backup_full() {
         --defaults-file="${REPLICA_MY_CNF}" \
         --backup \
         --stream=mbstream \
-        --history="${LAST_FULL_DATE}" | gzip > \
+        --history="${LAST_FULL_DATE}" ${AIO_OPTION} | gzip > \
         "${BACKUP_DIR}/mysqlbackup-${LAST_FULL_DATE}.qp.mbc.mbs.gz" && \
     echo "${LAST_FULL_DATE}" > "${BACKUP_DIR}/last_full_date"
 }
@@ -46,7 +56,7 @@ backup_incremental() {
             --backup \
             --stream=mbstream \
             --incremental-history-name="${LAST_FULL_DATE}" \
-            --history="${LAST_FULL_DATE}" | gzip > \
+            --history="${LAST_FULL_DATE}" ${AIO_OPTION} | gzip > \
             "${BACKUP_DIR}/incremental-$(date +%H)-mysqlbackup-${LAST_FULL_DATE}.qp.mbc.mbs.gz"
     else
         echo "Error: Full backup don't exist."
