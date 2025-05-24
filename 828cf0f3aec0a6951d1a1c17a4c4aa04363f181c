@@ -449,6 +449,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16e42914_7ac52acd",
+        "filename": "docker/swift/swift-base/swift_sudoers",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2025-05-24T09:47:31Z",
+      "side": 1,
+      "message": "I just think it\u0027s unnecessary—after all, you can create /srv inside the container already with the correct swift:swift ownership... and inside, Swift can do whatever it wants...\n\nAlternatively, if you need to modify permissions after the container starts, you can use something like:\n\nFor example, for RabbitMQ:\n\n```\n\"permissions\": [\n    {\n        \"path\": \"/var/lib/rabbitmq\",\n        \"owner\": \"rabbitmq:rabbitmq\",\n        \"recurse\": true\n    },\n    {\n        \"path\": \"/var/log/kolla/rabbitmq\",\n        \"owner\": \"rabbitmq:rabbitmq\",\n        \"recurse\": true\n    }\n]\n```\n\nOr for cinder:\n\n```\n\"permissions\": [\n    {\n        \"path\": \"/var/lib/cinder\",\n        \"owner\": \"cinder:cinder\",\n        \"recurse\": true\n    },\n    {\n        \"path\": \"/var/log/kolla/cinder\",\n        \"owner\": \"cinder:cinder\",\n        \"recurse\": true\n    }\n]\n```\n\n...and others:\n\n```\nroot@controller1:/home/kolla# grep -Ri recurse /etc/kolla/\n/etc/kolla/cinder-scheduler/config.json:            \"recurse\": true\n/etc/kolla/cinder-scheduler/config.json:            \"recurse\": true\n/etc/kolla/nova-api/config.json:            \"recurse\": true\n/etc/kolla/nova-metadata/config.json:            \"recurse\": true\n/etc/kolla/ovn-controller/config.json:            \"recurse\": true\n/etc/kolla/nova-novncproxy/config.json:            \"recurse\": true\n/etc/kolla/fluentd/config.json:            \"recurse\": true\n/etc/kolla/fluentd/config.json:            \"recurse\": true\n/etc/kolla/fluentd/config.json:            \"recurse\": true\n/etc/kolla/ovn-nb-db/config.json:            \"recurse\": true\n/etc/kolla/nova-conductor/config.json:            \"recurse\": true\n/etc/kolla/placement-api/config.json:            \"recurse\": true\n/etc/kolla/ovn-northd/config.json:            \"recurse\": true\n/etc/kolla/redis/config.json:            \"recurse\": true\n/etc/kolla/nova-scheduler/config.json:            \"recurse\": true\n/etc/kolla/ovn-sb-db-relay-1/config.json:            \"recurse\": true\n/etc/kolla/glance-api/config.json:            \"recurse\": true\n/etc/kolla/glance-api/config.json:            \"recurse\": true\n/etc/kolla/neutron-server/config.json:            \"recurse\": true\n/etc/kolla/ovn-sb-db/config.json:            \"recurse\": true\n/etc/kolla/rabbitmq/config.json:            \"recurse\": true\n/etc/kolla/rabbitmq/config.json:            \"recurse\": true\n/etc/kolla/heat-engine/config.json:            \"recurse\": true\n/etc/kolla/cinder-api/config.json:            \"recurse\": true\n/etc/kolla/cinder-api/config.json:            \"recurse\": true\n/etc/kolla/octavia-api/config.json:            \"recurse\": true\n/etc/kolla/cinder-volume/config.json:            \"recurse\": true\n/etc/kolla/cinder-volume/config.json:            \"recurse\": true\n/etc/kolla/heat-api/config.json:            \"recurse\": true\n/etc/kolla/redis-sentinel/config.json:            \"recurse\": true\n/etc/kolla/mariadb/config.json:            \"recurse\": true\n/etc/kolla/mariadb/config.json:            \"recurse\": true\n/etc/kolla/heat-api-cfn/config.json:            \"recurse\": true\n/etc/kolla/neutron-ovn-metadata-agent/config.json:            \"recurse\": true\n/etc/kolla/neutron-ovn-metadata-agent/config.json:            \"recurse\": true\n```\n\nIf Swift already has /srv owned by swift:swift at the container level, and Swift is the only process writing there—why waste time with chown? What\u0027s the point? I don’t know Swift that well—I\u0027m asking you for arguments, I\u0027ve given mine.",
+      "parentUuid": "d034a927_d5e1221c",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 99
+      },
+      "revId": "828cf0f3aec0a6951d1a1c17a4c4aa04363f181c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "087e8a31_9a6ae529",
         "filename": "docker/swift/swift-container/extend_start.sh",
         "patchSetId": 2
