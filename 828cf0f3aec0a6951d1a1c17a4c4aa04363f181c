@@ -215,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a3649bd_c105c2ee",
+        "filename": "docker/swift/swift-base/swift_sudoers",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 37855
+      },
+      "writtenOn": "2025-05-24T08:26:28Z",
+      "side": 1,
+      "message": "In the swift_sudoers file, the swift user is granted permission to run a specific sudo command—changing ownership of directories under /srv/node/—without a password.\n\nSince /srv/node/ resides on the host and may be owned by root, the swift user inside the container may lack the necessary permissions to modify it. This ownership change is essential for Swift to function properly.\n\nAs noted in Kolla Ansible\u0027s security.rst, it\u0027s acceptable to allow limited sudo access for specific operations like this, without granting full root privileges. This is a controlled and secure way to handle host-mounted paths.",
+      "parentUuid": "4bdce9b7_01e865d4",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 99
+      },
+      "revId": "828cf0f3aec0a6951d1a1c17a4c4aa04363f181c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "087e8a31_9a6ae529",
         "filename": "docker/swift/swift-container/extend_start.sh",
         "patchSetId": 2
