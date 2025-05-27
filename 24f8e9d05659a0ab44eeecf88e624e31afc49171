@@ -70,6 +70,24 @@
       "parentUuid": "04a39982_f137e931",
       "revId": "24f8e9d05659a0ab44eeecf88e624e31afc49171",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32fd1d00_4e5ff138",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 27339
+      },
+      "writtenOn": "2025-05-27T10:09:37Z",
+      "side": 1,
+      "message": "@frickler@offenerstapel.de\n\nWell, people will give it a +2 because kolla-ansible-ubuntu-prometheus-opensearch is non-voting and the other CI jobs just working, and since they\u0027re reviewing it, they know what\u0027s going on :)\n\nI don\u0027t know... how else would you make it so that kolla depends on kolla-ansible and at the same time kolla-ansible depends on kolla?\nBasically, kolla needs to be merged... and then kolla-ansible should be merged.\n\n```\n2025-05-27T09:45:18.302669986Z uncaught exception in thread [main]\n2025-05-27T09:45:18.302714392Z SettingsException[unknown setting [gateway.recover_after_nodes] did you mean any of [gateway.recover_after_time, gateway.recover_after_data_nodes]?]\n2025-05-27T09:45:18.302941572Z \tSuppressed: org.opensearch.common.settings.SettingsException: unknown setting [gateway.expected_nodes] did you mean [gateway.expected_data_nodes]?\n```\n```\n2-\u003e3\ngateway.recover_after_nodes → gateway.recover_after_data_nodes\ngateway.expected_nodes → gateway.expected_data_nodes\n\n```\nhttps://docs.opensearch.org/docs/latest/install-and-configure/configuring-opensearch/discovery-gateway-settings/",
+      "parentUuid": "280481e6_7d928c36",
+      "revId": "24f8e9d05659a0ab44eeecf88e624e31afc49171",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
