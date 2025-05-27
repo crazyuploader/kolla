@@ -196,7 +196,9 @@ RUN ln -s openstack-base-source/* /requirements \
     && mkdir -p /var/lib/kolla \
     && python3 -m venv --system-site-packages /var/lib/kolla/venv \
     && KOLLA_DISTRO_PYTHON_VERSION=$(/usr/bin/python3 -c "import sys; print('{}.{}'.format(sys.version_info.major, sys.version_info.minor))") \
-    && ln -s python${KOLLA_DISTRO_PYTHON_VERSION} /var/lib/kolla/venv/lib/python3
+    && ln -s python${KOLLA_DISTRO_PYTHON_VERSION} /var/lib/kolla/venv/lib/python3 \
+    && echo 'KEVKO' \
+    && ls -la /var/lib/kolla/venv/lib/
 
 {# Block used for overriding global version constraints.
 
