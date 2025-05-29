@@ -16,6 +16,23 @@
       "message": "lab tested. For sample services \u0027keystone\u0027 results\npip: real    26m26.374s\nuv:  real    6m7.574s",
       "revId": "ef111f65e1a1d15b2a4645bdfac3be65c3d020cc",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1ca50c2_f79c0f3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37306
+      },
+      "writtenOn": "2025-05-29T14:19:05Z",
+      "side": 1,
+      "message": "If you are concerned about other services, you can introduce it in stages:\n\n{% macro install_pip(packages, constraints\u003dtrue, python_version\u003d\u00273\u0027, use_uv\u003dfalse) %}\n{%- if packages is sequence and packages|length \u003e 0 -%}\n    {%- if use_uv -%}\n        uv pip install --upgrade\n        {%- if constraints %} --constraint /requirements/upper-constraints.txt {% endif -%}\n    {%- else -%}\n        python{{ python_version }} -m pip --no-cache-dir install --upgrade\n        {%- if constraints %} -c /requirements/upper-constraints.txt {% endif -%}\n    {%- endif -%}\n    {{ packages | join(\u0027 \u0027) }}\n{%- else -%}\n    true\n{%- endif -%}\n{% endmacro %}",
+      "revId": "ef111f65e1a1d15b2a4645bdfac3be65c3d020cc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
