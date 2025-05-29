@@ -60,6 +60,11 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.install_packages(openstack_base_packages | customizable("packages")) }}
 
+RUN curl -LsSf https://astral.sh/uv/install.sh -o /tmp/install_uv.sh && \
+    bash /tmp/install_uv.sh && \
+    rm /tmp/install_uv.sh
+ENV PATH="/root/.local/bin:$PATH"
+
 {% set openstack_base_pip_packages = [
         'Babel',
         'Mako',

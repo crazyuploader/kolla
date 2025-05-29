@@ -94,6 +94,11 @@ RUN mkdir -p /requirements \
 
 ENV PATH {{ venv_path }}/bin:$PATH
 
+RUN curl -LsSf https://astral.sh/uv/install.sh -o /tmp/install_uv.sh && \
+    bash /tmp/install_uv.sh && \
+    rm /tmp/install_uv.sh
+ENV PATH="/root/.local/bin:$PATH"
+
 {% set kolla_toolbox_pip_packages = [
         'ansible-core==2.18.*',
         'cmd2',
