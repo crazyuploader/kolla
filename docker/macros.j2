@@ -34,8 +34,8 @@
 
 {% macro install_pip(packages, constraints=true, python_version='3') %}
 {%- if packages is sequence and packages|length > 0 -%}
-    python{{ python_version }} -m pip --no-cache-dir install --upgrade{{ ' ' }}
-    {%- if constraints %}-c /requirements/upper-constraints.txt {% endif -%}
+    uv pip install --upgrade
+    {%- if constraints %} -c /requirements/upper-constraints.txt {% endif -%}
     {{ packages | join(' ') }}
 {%- else -%}
     true
