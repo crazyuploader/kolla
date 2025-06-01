@@ -16,6 +16,7 @@
 
 import logging
 import os
+import re
 import yaml
 
 # Default paths
@@ -64,12 +65,30 @@ class ProxySQLConfig:
                         for i in tmp_users['mysql_users']:
                             users['mysql_users'].append(i)
                 self.config.update(users)
+
                 for rule_conf in rule_paths:
                     with open(rule_conf) as config_file:
                         tmp_rules = yaml.safe_load(config_file)
                         for i in tmp_rules['mysql_query_rules']:
                             rules['mysql_query_rules'].append(i)
                 self.config.update(rules)
+
+        # Získaj existujúce restapi z YAML
+        restapi_from_yaml = []
+        if "restapi" in self.config and isinstance(self.config["restapi"], list):
+            restapi_from_yaml = self.config["restapi"]
+
+        # Získaj zo skriptov
+        restapi_from_scripts = self._scan_scripts_restapi()
+
+        # Spoj a pridaj ID od 1
+        merged_restapi = restapi_from_yaml + restapi_from_scripts
+        for i, entry in enumerate(merged_restapi, start=1):
+            entry["id"] = i
+
+        if merged_restapi:
+            self.config["restapi"] = merged_restapi
+
         self._sanity()
 
     def _sanity(self):
@@ -133,6 +152,45 @@ class ProxySQLConfig:
             if isinstance(value, str):
                 value = '"{}"'.format(value)
             f.write("{} = {}\n".format(key, value))
+
+    def _scan_scripts_restapi(self):
+        restapi = []
+
+        if not os.path.isdir("/scripts"):
+            LOG.warning("/scripts directory not found, skipping restapi scan.")
+            return restapi
+
+        for filename in sorted(os.listdir("/scripts")):
+            full_path = os.path.join("/scripts", filename)
+            if os.path.isfile(full_path) and os.access(full_path, os.X_OK):
+                entry = {
+                    "active": 1,
+                    "script": full_path
+                }
+                LOG.debug(f"Checking script: {full_path}")
+                try:
+                    with open(full_path, "r") as f:
+                        for line in f:
+                            stripped = line.strip()
+                            if not stripped.startswith("#") or stripped.startswith("#!"):
+                                continue
+                            match = re.search(r"#\s*kolla_(\w+)\s*:\s*(.+)", stripped)
+                            if match:
+                                key, value = match.groups()
+                                key = key.lower()
+                                value = value.strip()
+                                LOG.debug(f"Matched: {key} = {value}")
+                                if key == "interval_ms":
+                                    try:
+                                        entry["interval_ms"] = int(value)
+                                    except ValueError:
+                                        LOG.warning(f"Invalid interval_ms: {value}")
+                                elif key in ("method", "uri", "comment"):
+                                    entry[key] = value
+                except Exception as e:
+                    LOG.warning(f"Could not parse metadata from {full_path}: {e}")
+                restapi.append(entry)
+        return restapi
 
     def write_config(self):
         LOG.info("Writing config to {}".format(self.conf_file))
