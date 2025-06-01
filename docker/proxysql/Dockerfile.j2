@@ -16,19 +16,27 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 {% if base_package_type == 'rpm' %}
     {% set proxysql_packages = proxysql_packages + [
         'python3-PyYAML',
+        'python-PyMySQL',
     ] %}
 {% elif base_package_type == 'deb' %}
     {% set proxysql_packages = proxysql_packages + [
         'python3-yaml',
+        'python3-pymysql'
     ] %}
 {% endif %}
 
 {{ macros.configure_user(name='proxysql') }}
 {{ macros.install_packages(proxysql_packages | customizable("packages")) }}
 
+RUN mkdir -p /scripts \
+    && chown proxysql:proxysql /scripts
+
 COPY kolla_proxysql_config_sync kolla_extend_start /usr/local/bin/
-RUN chmod 755 /usr/local/bin/kolla_proxysql_config_sync \
-    && chmod 644 /usr/local/bin/kolla_extend_start
+COPY kolla_proxysql_set_backend_status /scripts/
+
+RUN chmod 755 /usr/local/bin/kolla_proxysql_config_sync /scripts/kolla_proxysql_set_backend_status \
+    && chmod 644 /usr/local/bin/kolla_extend_start \
+    && chown proxysql:proxysql /scripts/*
 
 RUN install -g proxysql -o proxysql -m 770 -d /var/lib/kolla/proxysql \
     && touch /etc/proxysql.cnf \

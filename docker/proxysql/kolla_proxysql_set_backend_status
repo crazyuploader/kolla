@@ -1,0 +1,204 @@
+#!/usr/bin/python3
+
+# Copyright 2025 Michal Arbet
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# kolla_interval_ms: 300000
+# kolla_method: POST
+# kolla_uri: set-backend-status
+# kolla_comment: Set backend status
+
+import sys
+import json
+import pymysql
+import yaml
+import logging
+import time
+
+logging.basicConfig(
+    filename='/var/log/kolla/proxysql/proxysql-restapi.log',
+    level=logging.INFO,
+    format='%(asctime)s [INFO] %(message)s',
+    datefmt='%Y-%m-%d %H:%M:%S'
+)
+
+def respond(status, message):
+    print(json.dumps({"status": status, "message": message}))
+    sys.exit(0 if status == "ok" else 1)
+
+def get_admin_credentials():
+    try:
+        with open("/etc/proxysql/proxysql.yaml", "r") as f:
+            data = yaml.safe_load(f)
+        creds = data["admin_variables"]["admin_credentials"]
+        user, password = creds.strip().split(":", 1)
+        return user, password
+    except Exception as e:
+        respond("error", f"Unable to load admin_credentials: {str(e)}")
+
+def get_hostgroup_from_yaml(hostname):
+    try:
+        with open("/etc/proxysql/proxysql.yaml", "r") as f:
+            data = yaml.safe_load(f)
+        for entry in data.get("mysql_servers", []):
+            if entry.get("address") == hostname:
+                return int(entry["hostgroup"])
+    except Exception as e:
+        respond("error", f"Unable to determine hostgroup_id: {str(e)}")
+    respond("error", f"No hostgroup_id found for hostname {hostname}")
+
+def get_backend_credentials(target_hg):
+    try:
+        with open("/etc/proxysql/users/mariadb.yaml", "r") as f:
+            data = yaml.safe_load(f)
+        for user in data.get("mysql_users", []):
+            if user.get("default_hostgroup") == target_hg:
+                return user["username"], user["password"]
+    except Exception as e:
+        respond("error", f"Unable to load backend credentials: {str(e)}")
+    respond("error", f"No backend credentials found for hostgroup {target_hg}")
+
+def print_table(label, rows):
+    if not rows:
+        logging.info(f"{label}: no rows")
+        return
+    headers = list(rows[0].keys())
+    col_widths = {h: max(len(h), max(len(str(row[h])) for row in rows)) for h in headers}
+    sep = "+" + "+".join("-" * (col_widths[h] + 2) for h in headers) + "+"
+    header_row = "| " + " | ".join(h.ljust(col_widths[h]) for h in headers) + " |"
+    logging.info(f"{label}")
+    logging.info(sep)
+    logging.info(header_row)
+    logging.info(sep)
+    for row in rows:
+        row_line = "| " + " | ".join(str(row[h]).ljust(col_widths[h]) for h in headers) + " |"
+        logging.info(row_line)
+    logging.info(sep)
+
+def check_backend_connections(hostname, port, username, password, timeout):
+    deadline = time.time() + timeout
+    wait_interval = 5  # overovanie každých 5 sekúnd
+
+    logging.info(f"Monitoring draining connections on {hostname}:{port}, timeout {timeout}s")
+
+    while time.time() < deadline:
+        try:
+            conn = pymysql.connect(
+                host=hostname,
+                port=int(port),
+                user=username,
+                password=password,
+                connect_timeout=5,
+                cursorclass=pymysql.cursors.DictCursor
+            )
+            with conn.cursor() as cursor:
+                cursor.execute("SHOW FULL PROCESSLIST")
+                rows = cursor.fetchall()
+
+                active = [
+                    r for r in rows
+                    if r['Command'] not in ('Sleep', 'Connect')
+                    and not r['User'].startswith('monitor')
+                    and not (r['User'] == username and (r.get('Info') or '').upper().startswith("SHOW FULL PROCESSLIST"))
+                ]
+
+                if not active:
+                    logging.info("No active backend connections — drain complete.")
+                    return
+
+                logging.info(f"{len(active)} active connection(s), waiting to drain...")
+                print_table("Active backend connections", active)
+
+        except Exception as e:
+            logging.warning(f"Error checking processlist: {str(e)}")
+
+        time.sleep(wait_interval)
+
+    respond("error", "Timeout while waiting for backend connections to drain.")
+
+def main():
+    logging.info("=== Executing set-backend-status script ===")
+
+    if len(sys.argv) < 2:
+        respond("error", "Missing JSON argument")
+
+    try:
+        payload = json.loads(sys.argv[1])
+        logging.info(f"Received payload: {payload}")
+    except json.JSONDecodeError as e:
+        respond("error", f"Invalid JSON: {str(e)}")
+
+    hostname = payload.get("hostname")
+    action = payload.get("action")
+    drain_timeout = int(payload.get("drain_timeout", 60))
+
+    if not hostname or action not in ("OFFLINE_SOFT", "ONLINE"):
+        respond("error", "Missing or invalid 'hostname' or 'action'")
+
+    hostgroup_id = get_hostgroup_from_yaml(hostname)
+    admin_user, admin_pass = get_admin_credentials()
+    backend_user, backend_pass = get_backend_credentials(hostgroup_id)
+
+    try:
+        conn = pymysql.connect(
+            unix_socket="/var/lib/kolla/proxysql/admin.sock",
+            user=admin_user,
+            password=admin_pass,
+            cursorclass=pymysql.cursors.DictCursor
+        )
+        with conn:
+            with conn.cursor() as cursor:
+                cursor.execute("SELECT * FROM runtime_mysql_servers WHERE hostname = %s", (hostname,))
+                before = cursor.fetchall()
+                print_table("Current DB state before update", before)
+
+                if action == "OFFLINE_SOFT":
+                    offline_hostgroup = 999
+                    cursor.execute(
+                        "UPDATE mysql_servers SET status=%s, hostgroup_id=%s WHERE hostname=%s",
+                        (action, offline_hostgroup, hostname)
+                    )
+                    new_hg = offline_hostgroup
+                elif action == "ONLINE":
+                    cursor.execute(
+                        "UPDATE mysql_servers SET status=%s, hostgroup_id=%s WHERE hostname=%s",
+                        (action, hostgroup_id, hostname)
+                    )
+                    new_hg = hostgroup_id
+
+                logging.info(f"Updated hostname={hostname}, action={action}, new_hostgroup_id={new_hg}, affected_rows={cursor.rowcount}")
+                cursor.execute("LOAD MYSQL SERVERS TO RUNTIME")
+                cursor.execute("SAVE MYSQL SERVERS TO DISK")
+                conn.commit()
+
+                cursor.execute("SELECT * FROM runtime_mysql_servers WHERE hostname = %s", (hostname,))
+                after = cursor.fetchall()
+                print_table("Current DB state after update", after)
+
+                if action == "OFFLINE_SOFT":
+                    port = after[0]['port']
+                    check_backend_connections(hostname, port, backend_user, backend_pass, drain_timeout)
+
+    except Exception as e:
+        logging.exception("Database error occurred")
+        respond("error", f"DB error: {str(e)}")
+
+    respond("ok", {
+        "hostname": hostname,
+        "action": action,
+        "hostgroup_id": new_hg
+    })
+
+if __name__ == "__main__":
+    main()
