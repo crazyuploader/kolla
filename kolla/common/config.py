@@ -270,6 +270,17 @@ _CLI_OPTS = [
                help='Path to podman socket.')
 ]
 
+_AUTH_OPTS = [
+    cfg.StrOpt('auth_username',
+               help='Username for registry login'),
+    cfg.StrOpt('auth_password', secret=True,
+               help='Password for registry login'),
+    cfg.StrOpt('auth_registry',
+               help='Registry URL for login'),
+    cfg.StrOpt('auth_email',
+               help='Email for registry login (optional)'),
+]
+
 _BASE_OPTS = [
     cfg.StrOpt('maintainer',
                default='Kolla Project (https://launchpad.net/kolla)',
@@ -370,6 +381,7 @@ def parse(conf, args, usage=None, prog=None,
           default_config_files=None):
     conf.register_cli_opts(_CLI_OPTS)
     conf.register_opts(_BASE_OPTS)
+    conf.register_opts(_AUTH_OPTS)
     conf.register_opts(_PROFILE_OPTS, group='profiles')
     for name, opts in gen_all_source_opts():
         conf.register_opts(opts, name)
