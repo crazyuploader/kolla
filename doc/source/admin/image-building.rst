@@ -116,6 +116,11 @@ To push images to a :kolla-ansible-doc:`local registry
 
    kolla-build --registry 172.22.2.81:4000 --push
 
+.. note::
+
+   When pushing an image, if registry credentials are provided via CLI or kolla-build.conf,
+   a docker login will be automatically performed before pushing.
+
 Build OpenStack from source
 ===========================
 
