@@ -50,6 +50,13 @@ FAKE_IMAGE_GRANDCHILD = Image(
     'image-grandchild', 'image-grandchild:latest',
     '/fake/path6', parent_name='image-child',
     parent=FAKE_IMAGE_CHILD, status=utils.Status.MATCHED)
+FAKE_DATA = {
+    'params': {
+        'auth_username': 'testuser',
+        'auth_password': 'testpass',  # nosec: B106
+        'registry': 'localhost:5000'
+    }
+}
 engine_client = "docker.DockerClient"
 if os.getenv("TEST_ENGINE") == "podman":
     engine_client = "podman.PodmanClient"
@@ -85,6 +92,28 @@ class TasksTest(base.TestCase):
         pusher.run()
         mock_client().images.push.assert_called_once_with(
             self.image.canonical_name, decode=True, stream=True)
+        self.assertTrue(pusher.success)
+
+    @mock.patch.dict(os.environ, clear=True)
+    @mock.patch(engine_client)
+    def test_push_image_login(self, mock_client):
+        image = FAKE_IMAGE.copy()
+        pusher = tasks.PushTask(self.conf, image)
+
+        self.conf.set_override('auth_username',
+                               FAKE_DATA['params']['auth_username'])
+        self.conf.set_override('auth_password',
+                               FAKE_DATA['params']['auth_password'])
+        self.conf.set_override('auth_registry',
+                               FAKE_DATA['params']['registry'])
+        mock_client().images.push.return_value = [{'stream': 'pushed\n'}]
+        pusher.run()
+        mock_client().login.assert_called_once_with(
+            username=FAKE_DATA['params']['auth_username'],
+            password=FAKE_DATA['params']['auth_password'],
+            registry=FAKE_DATA['params']['registry']
+        )
+
         self.assertTrue(pusher.success)
 
     @mock.patch.dict(os.environ, clear=True)
