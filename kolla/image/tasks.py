@@ -118,6 +118,15 @@ class PushTask(EngineTask):
                 self.success = False
 
     def push_image(self, image):
+
+        if self.conf.auth_username and self.conf.auth_password:
+            self.engine_client.login(
+                username=self.conf.auth_username,
+                password=self.conf.auth_password,
+                registry=self.conf.auth_registry,
+                email=self.conf.auth_email
+            )
+
         kwargs = dict(stream=True, decode=True)
 
         for response in self.engine_client.images.push(image.canonical_name,
