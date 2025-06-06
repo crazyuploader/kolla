@@ -16,6 +16,9 @@ USERS = {
     'kolla-user': {
         'uid': 42400,
         'gid': 42400,
+        'images': {
+            '*': { },
+        }
     },
     'ansible-user': {
         'uid': 42401,
@@ -28,6 +31,9 @@ USERS = {
     'barbican-user': {
         'uid': 42403,
         'gid': 42403,
+        'images': {
+            '*': { },
+        }
     },
     'bifrost-user': {
         'uid': 42404,
@@ -84,6 +90,9 @@ USERS = {
     'heat-user': {
         'uid': 42418,
         'gid': 42418,
+        'images': {
+            'heat*': {}
+        }
     },
     'horizon-user': {
         'uid': 42420,
@@ -104,6 +113,15 @@ USERS = {
     'keystone-user': {
         'uid': 42425,
         'gid': 42425,
+        'images': {
+            'keystone-ssh': {
+                'home': '/var/lib/keystone',
+                'shell': '/bin/bash'
+            },
+            'keystone*': {
+                'home': '/var/lib/keystone'
+            },
+        }
     },
     'kibana-user': {  # unused user (kibana dropped)
         'uid': 42426,

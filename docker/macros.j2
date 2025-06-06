@@ -61,6 +61,23 @@ RUN usermod --append --home {{ homedir }} --groups kolla {{ name }} \
     && chown -R {{ user.uid }}:{{ user.gid }} {{ homedir }}
 {% endmacro %}
 
+{% macro configure_users_advanced(image_name) -%}
+{%- set users_list = image_users.get(image_name, []) -%}
+{%- if users_list -%}
+RUN {% for user in users_list -%}
+{% if not loop.first %}    {% endif -%}
+    getent group {{ user.gid }} || groupadd --gid {{ user.gid }} {{ user.name }} && \
+    getent passwd {{ user.uid }} || useradd \
+        --uid {{ user.uid }} \
+        --gid {{ user.gid }} \
+        --shell {{ user.shell }} \
+        --home-dir {{ user.home }} \
+        --create-home {{ user.name }}{% if not loop.last %} && \
+{% endif %}
+{%- endfor %}
+{%- endif -%}
+{% endmacro %}
+
 {% macro install_fluent_plugins(plugins, chain=False) -%}
 {% if plugins is defined and plugins|length > 0 -%}
     {% if not chain -%} RUN {% endif -%}

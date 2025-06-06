@@ -7,7 +7,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% import "macros.j2" as macros with context %}
 
-{{ macros.configure_user(name='keystone') }}
+{{ macros.configure_users_advanced(image_name) }}
 
 {% if base_package_type == 'rpm' %}
     {% set keystone_base_packages = [

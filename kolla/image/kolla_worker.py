@@ -11,6 +11,7 @@
 # limitations under the License.
 
 import datetime
+import fnmatch
 import json
 import os
 import queue
@@ -22,7 +23,9 @@ import time
 
 import jinja2
 from kolla.common import config as common_config
+from kolla.common import users as users_module
 from kolla.common import utils
+from kolla.common import users
 from kolla.engine_adapter import engine
 from kolla import exception
 from kolla.image.tasks import BuildTask
@@ -87,6 +90,7 @@ class KollaWorker(object):
 
     def __init__(self, conf):
         self.conf = conf
+        self.users = users.USERS
         self.images_dir = self._get_images_dir()
         self.registry = conf.registry
         if self.registry:
@@ -97,6 +101,7 @@ class KollaWorker(object):
         self.use_dumb_init = conf.use_dumb_init
         self.base_tag = conf.base_tag
         self.tag = conf.tag
+        self.image_users = {}
         self.repos_yaml = conf.repos_yaml
         self.base_arch = conf.base_arch
         self.debian_arch = self.base_arch
@@ -304,6 +309,7 @@ class KollaWorker(object):
             version.version_info.cached_version_string()
         supported_distro_name = common_config.DISTRO_PRETTY_NAME.get(
             self.base)
+        self.generate_user_configurations()
         for path in self.docker_build_paths:
             template_name = "Dockerfile.j2"
             image_name = path.split("/")[-1]
@@ -330,6 +336,7 @@ class KollaWorker(object):
                       'maintainer': self.maintainer,
                       'kolla_version': kolla_version,
                       'image_name': image_name,
+                      'image_users': self.image_users,
                       'users': self.get_users(),
                       'distro_package_manager': self.distro_package_manager,
                       'rpm_setup': self.rpm_setup,
@@ -361,6 +368,44 @@ class KollaWorker(object):
                 LOG.debug(content)
                 f.write(content)
                 LOG.debug("Wrote it to %s", content_path)
+
+    def generate_user_configurations(self):
+        """
+        Builds self.image_users in the format:
+          { image_name: [ {name, uid, gid, shell, home}, ... ], ... }
+        where `name` is the user name without the "-user" suffix.
+        """
+        self.image_users = {}
+        for path in self.docker_build_paths:
+            image_name = path.split("/")[-1]
+            self.image_users[image_name] = []
+            for full_username, config in users_module.USERS.items():
+                # Skip users without a defined 'images' field
+                if 'images' not in config:
+                    continue
+
+                image_config_map = config['images']
+                for pattern, details in image_config_map.items():
+                    if fnmatch.fnmatch(image_name, pattern):
+                        # Strip "-user" suffix from the full username
+                        if full_username.endswith('-user'):
+                            name = full_username[:-5]
+                        else:
+                            name = full_username
+
+                        # If details is None, treat it as an empty dictionary
+                        if details is None:
+                            details = {}
+
+                        user_data = {
+                            'name': name,
+                            'uid': config['uid'],
+                            'gid': config['gid'],
+                            'shell': details.get('shell', '/usr/sbin/nologin'),
+                            'home': details.get('home', f"/home/{name}")
+                        }
+                        self.image_users[image_name].append(user_data)
+                        break
 
     def create_patch_files(self):
         for path in self.docker_build_paths:
