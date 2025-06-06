@@ -142,6 +142,7 @@ class KollaWorker(object):
         self.image_statuses_allowed_to_fail = dict()
         self.maintainer = conf.maintainer
         self.patches_path = conf.patches_path
+        self.rabbitmq_version = conf.rabbitmq_version
 
         try:
             self.engine_client = engine.getEngineClient(self.conf)
@@ -335,7 +336,8 @@ class KollaWorker(object):
                       'rpm_setup': self.rpm_setup,
                       'build_date': build_date,
                       'clean_package_cache': self.clean_package_cache,
-                      'patches_path': self.patches_path}
+                      'patches_path': self.patches_path,
+                      'rabbitmq_version': self.rabbitmq_version}
             env = jinja2.Environment(  # nosec: not used to render HTML
                 loader=jinja2.FileSystemLoader(self.working_dir))
             env.filters.update(self._get_filters())
@@ -682,6 +684,8 @@ class KollaWorker(object):
                 content = f.read()
 
             image_name = os.path.basename(path)
+            if image_name == 'rabbitmq':
+                image_name = 'rabbitmq-' + self.rabbitmq_version.replace('.', '-')
             canonical_name = (self.namespace + '/' + self.image_prefix +
                               image_name + ':' + self.tag)
             parent_search_pattern = re.compile(r'^FROM.*$', re.MULTILINE)
