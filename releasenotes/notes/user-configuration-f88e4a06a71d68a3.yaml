@@ -1,0 +1,34 @@
+---
+features:
+  - |
+    Introduced new user configuration logic in `KollaWorker.generate_user_configurations()`
+    to dynamically associate users with specific images based on glob patterns.
+
+    The user definitions in ``kolla/common/users.py`` can now specify an ``images`` section,
+    where each key is a glob pattern matching image names (e.g., ``keystone*``), and each value
+    allows per-image override of ``home`` and ``shell``.
+
+    Example format:
+
+    .. code-block:: python
+
+       'keystone-user': {
+           'uid': 42425,
+           'gid': 42425,
+           'images': {
+               'keystone-ssh': {
+                   'home': '/var/lib/keystone',
+                   'shell': '/bin/bash'
+               },
+               'keystone*': {
+                   'home': '/var/lib/keystone'
+               },
+               'glance*': {
+                   'home': '/var/lib/glance',
+                   'shell': '/bin/bash'
+               },
+           }
+       }
+
+    This allows a single user definition to apply selectively to multiple Docker images,
+    avoiding global user declarations and enabling more flexible and maintainable configuration.
