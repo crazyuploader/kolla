@@ -89,6 +89,7 @@ RUN rm -f /etc/libvirt/qemu/networks/default.xml /etc/libvirt/qemu/networks/auto
 
 COPY extend_start.sh /usr/local/bin/kolla_extend_start
 RUN chmod 644 /usr/local/bin/kolla_extend_start
+RUN sed -i '/sudo kolla_install_projects/s/^/# /' "/usr/local/bin/kolla_start"
 
 {{ macros.kolla_patch_sources() }}
 
