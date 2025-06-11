@@ -16,7 +16,9 @@ ARGS=""
 sudo kolla_copy_cacerts
 
 # Install projects that are in /dev-mode
-sudo kolla_install_projects
+if [[ "${KOLLA_SERVICE_NAME:-}" != "nova-libvirt" ]]; then
+    sudo kolla_install_projects
+fi
 
 if [[ ! "${!KOLLA_SKIP_EXTEND_START[@]}" ]]; then
     # Run additional commands if present
