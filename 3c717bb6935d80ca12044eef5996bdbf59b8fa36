@@ -85,6 +85,24 @@
       "message": "recheck - get new data",
       "revId": "3c717bb6935d80ca12044eef5996bdbf59b8fa36",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8fbab42_241c1156",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 35263
+      },
+      "writtenOn": "2025-06-23T08:59:22Z",
+      "side": 1,
+      "message": "Looking closer, I\u0027m seeing the opposite issue when I run locally. Both 4.0 and 4.1 images are having erlang 1.27 installed:\n\n```\nINFO:kolla.common.utils.rabbitmq:Setting up erlang-inets (1:27.3.4.1-1rmq1ppa1~ubuntu22.04.1) ...                                                                                              \nINFO:kolla.common.utils.rabbitmq:Setting up rabbitmq-server (4.0.9-1) ... \n\nINFO:kolla.common.utils.rabbitmq-4-1:Setting up erlang-inets (1:27.3.4.1-1rmq1ppa1~ubuntu22.04.1) ...\nINFO:kolla.common.utils.rabbitmq-4-1:Setting up rabbitmq-server (4.1.1-1) ...\n```\n\nMy guess is some issue from enabling both erlang-26 and erlang-27 repos, but it\u0027s odd because I\u0027d expect apt.preferences to check both and find the right requested version.",
+      "parentUuid": "37623490_169638eb",
+      "revId": "3c717bb6935d80ca12044eef5996bdbf59b8fa36",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
