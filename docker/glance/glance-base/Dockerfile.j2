@@ -9,9 +9,10 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='glance') }}
 
-{{ macros.enable_extra_repos(['ceph']) }}
-
 {% if base_package_type == 'rpm' %}
+
+    RUN dnf config-manager --enable centos-ceph-reef
+
     {% set glance_base_packages = [
         'python3-rados',
         'python3-rbd'

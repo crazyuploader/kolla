@@ -9,9 +9,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {{ macros.configure_user(name='gnocchi') }}
 
-{{ macros.enable_extra_repos(['ceph']) }}
-
 {% if base_package_type == 'rpm' %}
+
+    RUN dnf config-manager --enable centos-ceph-reef
 
     {% set gnocchi_base_packages = [
         'librados2-devel',
