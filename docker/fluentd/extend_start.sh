@@ -18,3 +18,8 @@ fi
 if [[ (-d /var/lib/fluentd) && ($(stat -c %U:%G /var/lib/fluentd) != "fluentd:kolla") ]]; then
     sudo chown fluentd:kolla /var/lib/fluentd
 fi
+
+# Allow fluentd to read the systemd journal
+if [ ! $(id -nG fluentd | grep -o 'systemd-journal') ]; then
+    sudo usermod -aG systemd-journal fluentd
+fi
