@@ -268,7 +268,6 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
 {% set base_apt_packages = [
    'apt-utils',
    'dumb-init',
-   'systemd-standalone-sysusers',
    'gawk',
    'iproute2',
    'kmod',
@@ -326,6 +325,15 @@ RUN apt-get --error-on=any update \
     && locale-gen "$LANG" \
     && apt-get -y upgrade \
     && apt-get -y dist-upgrade \
+    && apt-get -y install systemd-standalone-sysusers \
+    && mkdir -p /etc/sysusers.d \
+    # NOTE: This workaround is required so that we can map the systemd-journal group ID
+    # (GID) to the same GID as used on the host. If we don't pre-emptively reserve the group ID
+    # then it is taken by another group during the base apt package install below. This happens
+    # because the files used to create the systemd-journal group are removed when
+    # systemd-standalone-sysusers is installed.
+    && echo "g systemd-journal 999 -" >> /etc/sysusers.d/systemd-journal.conf \
+    && systemd-sysusers \
     && {{ macros.install_packages(base_apt_packages | customizable('apt_packages'), True) }} \
     # NOTE: python3-pip installs dependent tzdata package and blocks mount in docker - 2091161
     && unlink /etc/localtime
