@@ -6,3 +6,6 @@
 %kolla ALL=(root) NOPASSWD: /bin/chmod 2775 /var/log/kolla, /usr/bin/chmod 2775 /var/log/kolla
 %kolla ALL=(root) NOPASSWD: /bin/chmod 2775 /var/lib/fluentd, /usr/bin/chmod 2775 /var/lib/fluentd
 %kolla ALL=(root) NOPASSWD: /bin/chmod 2775 /var/lib/td-agent, /usr/bin/chmod 2775 /var/lib/td-agent
+%kolla ALL=(root) NOPASSWD: /usr/sbin/usermod -aG systemd-journal fluentd
+%kolla ALL=(root) NOPASSWD: /usr/sbin/stat *
+%kolla ALL=(root) NOPASSWD: /usr/bin/groups
