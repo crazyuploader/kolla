@@ -16,6 +16,24 @@
       "message": "Works for Centos, but not Debian/Ubuntu:\n\n```\n2025-07-25T09:48:47.174223204Z ++ sudo usermod -aG systemd-journal fluentd\n2025-07-25T09:48:47.186426022Z usermod: group \u0027systemd-journal\u0027 does not exist\n```",
       "revId": "f935b856c520ccbc57eee6bf1d6ef2e6194ae6e8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4aebdd5_cfe06f83",
+        "filename": "docker/fluentd/extend_start.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2025-08-01T15:55:39Z",
+      "side": 1,
+      "message": "What appears to be going wrong, is that during the base image build the systemd groups get trashed. On Ubuntu/Debian, systemd-journal takes GID 999, but then something awful happens:\n\nINFO:kolla.common.utils.base:Creating group \u0027input\u0027 with GID 999.\nINFO:kolla.common.utils.base:Creating group \u0027sgx\u0027 with GID 998.\nINFO:kolla.common.utils.base:Creating group \u0027kvm\u0027 with GID 997.",
+      "parentUuid": "80d24747_c071f112",
+      "revId": "f935b856c520ccbc57eee6bf1d6ef2e6194ae6e8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
