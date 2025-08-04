@@ -118,7 +118,14 @@ class PushTask(EngineTask):
                 self.success = False
 
     def push_image(self, image):
+        # NOTE(bbezak): Docker ≥ 28.3.3 fails if **no** X-Registry-Auth header
+        # is sent (moby/moby #50371, docker/docker-py #3348). The SDK adds the
+        # real header when credentials are present; otherwise we pass an empty
+        # one `{}` so anonymous pushes still succeed.
+        # TODO(bbezak): Remove fallback once docker-py handles empty auth
         kwargs = dict(stream=True, decode=True)
+        if not self.engine_client.api._auth_configs:
+            kwargs["auth_config"] = {}
 
         for response in self.engine_client.images.push(image.canonical_name,
                                                        **kwargs):
