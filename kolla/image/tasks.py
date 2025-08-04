@@ -118,7 +118,11 @@ class PushTask(EngineTask):
                 self.success = False
 
     def push_image(self, image):
-        kwargs = dict(stream=True, decode=True)
+        # NOTE(bbezak): Docker ≥ 28.3.3 errors when X-Registry-Auth
+        # is missing (moby/moby #50371, docker-py #3348). Setting
+        # auth_config={} makes the SDK send '{}' and keeps anonymous
+        # pushes working.
+        kwargs = dict(stream=True, decode=True, auth_config={})
 
         for response in self.engine_client.images.push(image.canonical_name,
                                                        **kwargs):
