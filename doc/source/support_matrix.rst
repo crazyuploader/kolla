@@ -18,8 +18,12 @@ The following base container images are supported:
 Distribution       Default base                    Default base tag
 ================== =============================== ================
 Rocky Linux        quay.io/rockylinux/rockylinux   9
+<<<<<<< HEAD   (2a6a90 change erlang arm64 repo to rhel based)
 Debian Bullseye    debian                          bullseye
 Ubuntu Jammy       ubuntu                          22.04
+=======
+Debian Bookworm    debian                          bookworm
+>>>>>>> CHANGE (f25cf1 update debian release in support matrix)
 Ubuntu Noble       ubuntu                          24.04
 ================== =============================== ================
 
