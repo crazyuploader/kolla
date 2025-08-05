@@ -1,0 +1,41 @@
+---
+- project:
+    check:
+      jobs:
+        - kolla-build-rocky
+        - kolla-build-rocky-podman
+    check-arm64:
+      jobs:
+        - kolla-build-rocky-aarch64
+    experimental:
+      jobs:
+        - kolla-build-no-infra-wheels-rocky
+
+- job:
+    name: kolla-build-rocky
+    parent: kolla-base
+    nodeset: kolla-rockylinux-10
+    vars:
+      base_distro: rocky
+
+- job:
+    name: kolla-build-rocky-podman
+    parent: kolla-base-podman
+    nodeset: kolla-rockylinux-10
+    vars:
+      base_distro: rocky
+
+- job:
+    name: kolla-build-rocky-aarch64
+    parent: kolla-build-rocky
+    nodeset: kolla-rockylinux-10-aarch64
+    vars:
+      base_arch: aarch64
+    voting: false
+
+- job:
+    name: kolla-build-no-infra-wheels-rocky
+    parent: kolla-build-no-infra-wheels-base
+    nodeset: kolla-rockylinux-10
+    vars:
+      base_distro: rocky

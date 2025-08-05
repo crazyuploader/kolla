@@ -134,7 +134,8 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
 
 {% set base_centos_yum_repo_packages = [
     'centos-release-ceph-squid',
-    'centos-release-nfv-openvswitch',
+    'https://kojidev.rockylinux.org/kojifiles/work/tasks/93/490093/centos-release-nfv-common-1-7.el10.noarch.rpm',
+    'https://kojidev.rockylinux.org/kojifiles/work/tasks/93/490093/centos-release-nfv-openvswitch-1-7.el10.noarch.rpm',
     'epel-release',
 ] %}
 
@@ -163,6 +164,8 @@ RUN {{ macros.install_packages(base_centos_yum_repo_packages | customizable("cen
 {%- for key in base_centos_yum_repo_keys | customizable('centos_yum_repo_keys') %} && rpm --import {{ key }} {% endfor %} \
 {% block base_centos_repo_overrides_post_yum %}{% endblock -%}
     && {{ macros.rpm_security_update(clean_package_cache) }}
+
+RUN dnf config-manager --save --setopt=*.metalink="https://mirrors.fedoraproject.org/metalink?repo=epel-z-10.1&arch=\$basearch" epel
 
 #### END REPO ENABLEMENT
 
