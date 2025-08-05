@@ -129,11 +129,23 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
 {% set base_centos_yum_repo_keys = [
 ] %}
 
+{% if base_distro == 'rocky' %}
+
+{% set base_centos_yum_repo_packages = [
+    'https://mirror.stream.centos.org/SIGs/10-stream/extras/x86_64/extras-common/Packages/c/centos-release-ceph-squid-1.0-2.el10s.noarch.rpm',
+    'https://mirror.stream.centos.org/SIGs/10-stream/extras/x86_64/extras-common/Packages/c/centos-release-nfv-openvswitch-1-5.el10s.noarch.rpm',
+    'epel-release',
+] %}
+
+{% else %}
+
 {% set base_centos_yum_repo_packages = [
     'centos-release-ceph-squid',
     'centos-release-nfv-openvswitch',
     'epel-release',
 ] %}
+
+{% endif %}
 
 # We need 'dnf-plugins-core' for 'dnf config-manager'
 {% set base_centos_yum_repo_packages = base_centos_yum_repo_packages + [
