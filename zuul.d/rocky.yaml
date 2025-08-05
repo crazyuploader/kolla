@@ -1,0 +1,37 @@
+---
+- job:
+    name: kolla-build-rocky-10
+    parent: kolla-base
+    nodeset: kolla-rocky-10-8GB
+
+- job:
+    name: kolla-build-rocky-10-podman
+    parent: kolla-base-podman
+    nodeset: kolla-rocky-10-8GB
+
+- job:
+    name: kolla-build-rocky-10-aarch64
+    parent: kolla-build-rocky-10
+    nodeset: kolla-rocky-10-aarch64-8GB
+    vars:
+      base_arch: aarch64
+    voting: false
+
+- job:
+    name: kolla-build-no-infra-wheels-rocky-10
+    parent: kolla-build-no-infra-wheels-base
+    nodeset: kolla-rocky-10-8GB
+
+- project-template:
+    name: kolla-build-rocky
+    description: |
+      Runs Kolla Rocky Linux build jobs.
+    check:
+      jobs:
+        - kolla-build-rocky-10
+    check-arm64:
+      jobs:
+        - kolla-build-rocky-10-aarch64
+    experimental:
+      jobs:
+        - kolla-build-no-infra-wheels-rocky-10
