@@ -18,6 +18,8 @@ RUN echo registry={{ nodepool_npmjs_proxy }} > /etc/npmrc \
 {% endblock %}
 {% endraw %}
 
+<<<<<<< PATCH SET (4a46cf Add support for Rocky Linux 10)
+=======
 {% if base_distro == 'rocky' %}
 {#
 NOTE(hrw): Rocky is not mirrored but it uses CentOS repos which are
@@ -44,6 +46,7 @@ RUN cd /etc/yum.repos.d/ && mkdir not-for-ci/ \
 {% endraw %}
 {% endif %}
 
+>>>>>>> BASE      (aa4860 Remove RDO/Delorean)
 {% raw %}
 {% block base_debian_after_sources_list %}
 {% endraw %}
