@@ -131,11 +131,27 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
 {% set base_centos_yum_repo_keys = [
 ] %}
 
+{% if base_distro == 'rocky' %}
+
+COPY CentOS-Ceph-Squid.repo /etc/yum.repos.d/CentOS-Ceph-Squid.repo
+COPY CentOS-NFV-OpenvSwitch.repo /etc/yum.repos.d/CentOS-NFV-OpenvSwitch.repo
+
+RUN curl https://www.centos.org/keys/RPM-GPG-KEY-CentOS-SIG-NFV -o /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-NFV
+RUN curl https://www.centos.org/keys/RPM-GPG-KEY-CentOS-SIG-Storage -o /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Storage
+
+{% set base_centos_yum_repo_packages = [
+    'epel-release',
+] %}
+
+{% else %}
+
 {% set base_centos_yum_repo_packages = [
     'centos-release-ceph-squid',
     'centos-release-nfv-openvswitch',
     'epel-release',
 ] %}
+
+{% endif %}
 
 # We need 'dnf-plugins-core' for 'dnf config-manager'
 {% set base_centos_yum_repo_packages = base_centos_yum_repo_packages + [
