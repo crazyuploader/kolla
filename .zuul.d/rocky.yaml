@@ -1,0 +1,35 @@
+---
+- project:
+    check:
+      jobs:
+        - kolla-build-rocky10
+    check-arm64:
+      jobs:
+        - kolla-build-rockylinux10-aarch64
+        - kolla-ansible-rockylinux10-aarch64
+    experimental:
+      jobs:
+        - kolla-build-no-infra-wheels-centos10s
+
+- job:
+    name: kolla-build-rocky10
+    parent: kolla-base
+    nodeset: kolla-rockylinux-10
+    vars:
+      base_distro: rocky
+    voting: false
+
+- job:
+    name: kolla-build-rocky10-aarch64
+    parent: kolla-build-rocky10
+    nodeset: kolla-rockylinux-10-aarch64
+    vars:
+      base_arch: aarch64
+    voting: false
+
+- job:
+    name: kolla-build-no-infra-wheels-rocky10
+    parent: kolla-build-no-infra-wheels-base
+    nodeset: kolla-rockylinux-10
+    vars:
+      base_distro: rocky
