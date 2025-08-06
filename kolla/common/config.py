@@ -37,7 +37,9 @@ DISTRO_PRETTY_NAME = {
     'rocky': 'Rocky Linux 9.* (Blue Onyx)',
     'ubuntu': 'Ubuntu 24.04.* LTS',
 }
+
 OPENSTACK_RELEASE = 'master'
+OPENSTACK_RELEASE_CODENAME = 'Flamingo'
 
 # TODO(mandre) check for file integrity instead of downloading from an HTTPS
 # source
