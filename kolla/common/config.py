@@ -37,7 +37,16 @@ DISTRO_PRETTY_NAME = {
     'rocky': 'Rocky Linux 9.* (Blue Onyx)',
     'ubuntu': 'Ubuntu 24.04.* LTS',
 }
+<<<<<<< PATCH SET (72241c debian: Use {{ openstack_release_codename }} for extrepo)
+OPENSTACK_RELEASE = '2025.1'
+OPENSTACK_RELEASE_CODENAME = 'Epoxy'
+
+# This is noarch repository so we will use it on all architectures
+DELOREAN_DEPS = "https://trunk.rdoproject.org/centos10-master/" \
+    "delorean-deps.repo"
+=======
 OPENSTACK_RELEASE = 'master'
+>>>>>>> BASE      (4f9d8c gnocchi: Bump to 4.7.0)
 
 # TODO(mandre) check for file integrity instead of downloading from an HTTPS
 # source
