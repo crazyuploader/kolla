@@ -38,6 +38,7 @@ DISTRO_PRETTY_NAME = {
     'ubuntu': 'Ubuntu 24.04.* LTS',
 }
 OPENSTACK_RELEASE = '2025.1'
+OPENSTACK_RELEASE_CODENAME = 'epoxy'
 
 # This is noarch repository so we will use it on all architectures
 DELOREAN_DEPS = "https://trunk.rdoproject.org/centos10-master/" \
