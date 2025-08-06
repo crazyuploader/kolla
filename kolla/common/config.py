@@ -37,7 +37,9 @@ DISTRO_PRETTY_NAME = {
     'rocky': 'Rocky Linux 9.* (Blue Onyx)',
     'ubuntu': 'Ubuntu 24.04.* LTS',
 }
+
 OPENSTACK_RELEASE = 'master'
+OPENSTACK_RELEASE_CODENAME = 'Flamingo'
 
 # TODO(mandre) check for file integrity instead of downloading from an HTTPS
 # source
@@ -242,6 +244,8 @@ _CLI_OPTS = [
     cfg.StrOpt('openstack-release', default=OPENSTACK_RELEASE,
                help='OpenStack release for building kolla source images and '
                     'kolla-toolbox image'),
+    cfg.StrOpt('openstack-release-codename', default=OPENSTACK_RELEASE_CODENAME,
+               help='OpenStack release codename for Debian OpenStack extrepo'),
     cfg.StrOpt('openstack-branch',
                help='Branch for source images (internal; with a dash; '
                     'please set openstack-release instead)'),
