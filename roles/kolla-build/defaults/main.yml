@@ -1,4 +1,8 @@
 ---
+kolla_build_enable_registry: false
 kolla_build_logs_dir: "{{ zuul_output_dir }}/logs/kolla/build"
-kolla_build_template_overrides_path: ""
+kolla_build_template_overrides_path: "{{ zuul.executor.work_root }}\
+  /{{ zuul.projects['opendev.org/openstack/kolla'].src_dir }}\
+  /tests/templates/template_overrides.j2"
 kolla_build_venv_path: "/tmp/kolla-virtualenv"
+kolla_logs_dir: "{{ zuul_output_dir }}/logs/kolla"
