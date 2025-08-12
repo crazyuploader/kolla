@@ -73,4 +73,4 @@
           {{ ansible_user_dir }}/{{ zuul.project.src_dir }}/tests/files/process_build_logs.py \
           -l build -b {{ base_distro }} > packages-info.txt
         executable: /bin/bash
-        chdir: "{{ kolla_logs_dir }}"
+        chdir: "{{ kolla_logs_dir | default(zuul_output_dir + '/logs/kolla') }}"

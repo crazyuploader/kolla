@@ -19,6 +19,7 @@
   ansible.builtin.package:
     name:
       - python3-pip
+      - python3-requests
       - python3-setuptools
   become: true
 
@@ -36,17 +37,20 @@
       - "pip"
       - "."
     state: latest
-    virtualenv: "{{ virtualenv_path }}"
+    virtualenv: "{{ kolla_build_venv_path }}"
     virtualenv_command: "python3.{{ ansible_facts.python.version.minor }} -m venv"
-    chdir: "{{ zuul.project.src_dir }}"
+    chdir: "{{ zuul.projects['opendev.org/openstack/kolla'].src_dir }}"
 
 - name: Configure container engine
+  vars:
+    podman_registry: "localhost"
+    podman_registry_insecure: true
   ansible.builtin.include_role:
     name: "{{ container_engine }}"
 
 - name: Install podman/docker_sdk in a venv
   vars:
-    virtualenv: "{{ virtualenv_path }}"
+    virtualenv: "{{ kolla_build_venv_path }}"
     docker_sdk_virtualenv_owner: "{{ lookup('env', 'USER') }}"
   ansible.builtin.include_role:
     name: "{{ container_engine }}_sdk"
