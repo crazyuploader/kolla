@@ -18,22 +18,6 @@
         # and since we don't need isolated networks here, use host networking
         network_mode: host
   tasks:
-    - name: Ensure /etc/kolla exists
-      ansible.builtin.file:
-        path: /etc/kolla
-        state: directory
-        mode: "0777"
-      become: true
-
-    - name: Use ubuntu/debian base image from mirror
-      vars:
-        kolla_mirror_config:
-          DEFAULT:
-            base_image: "quay.io/opendevmirror/{{ base_distro }}"
-      ansible.builtin.set_fact:
-        kolla_build_config: "{{ kolla_build_config | combine(kolla_mirror_config, recursive=True) }}"
-      when: base_distro in ['debian', 'ubuntu']
-
     - name: Add publisher config
       vars:
         kolla_publisher_config:
