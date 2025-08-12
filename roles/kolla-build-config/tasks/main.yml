@@ -1,4 +1,11 @@
 ---
+- name: Ensure kolla_build_config_path exists
+  ansible.builtin.file:
+    path: "{{ kolla_build_config_path | dirname }}""
+    state: "directory"
+    mode: 0777
+  become: true
+
 - name: Ensure kolla-build.conf exists
   ansible.builtin.template:
     src: kolla-build.conf.j2
