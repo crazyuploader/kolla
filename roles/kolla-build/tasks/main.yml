@@ -15,9 +15,32 @@
       --work-dir {{ kolla_build_logs_dir }}/work_dir
   changed_when: true
 
+- name: Create /opt/kolla_registry mountpoint for registry
+  become: true
+  ansible.builtin.file:
+    path: /opt/kolla_registry
+    state: directory
+    mode: '0755'
+  when: kolla_build_enable_registry | bool
+
+- name: Run registry
+  become: true
+  community.docker.docker_container:
+    env:
+      REGISTRY_HTTP_ADDR: "0.0.0.0:4000"
+    image: "quay.io/opendevmirror/registry:2"
+    name: registry
+    network: host
+    restart_policy: always
+    volumes:
+      - /opt/kolla_registry:/var/lib/registry
+  when: kolla_build_enable_registry | bool
+
 - name: Run kolla-build
   vars:
-    platform: "{{ '--platform linux/arm64' if base_arch == 'aarch64' and base_arch != ansible_facts.architecture }}"
+    platform: >-
+      {{ '--platform linux/arm64' if kolla_build_base_arch == 'aarch64' and
+      base_arch != ansible_facts.architecture }}
   ansible.builtin.command:
     cmd: "{{ kolla_build_venv_path }}/bin/kolla-build {{ platform }}"
   changed_when: true
