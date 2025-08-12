@@ -36,7 +36,7 @@
       - "pip"
       - "."
     state: latest
-    virtualenv: "{{ virtualenv_path }}"
+    virtualenv: "{{ kolla_build_venv_path }}"
     virtualenv_command: "python3.{{ ansible_facts.python.version.minor }} -m venv"
     chdir: "{{ zuul.project.src_dir }}"
 
@@ -46,7 +46,7 @@
 
 - name: Install podman/docker_sdk in a venv
   vars:
-    virtualenv: "{{ virtualenv_path }}"
+    virtualenv: "{{ kolla_build_venv_path }}"
     docker_sdk_virtualenv_owner: "{{ lookup('env', 'USER') }}"
   ansible.builtin.include_role:
     name: "{{ container_engine }}_sdk"
