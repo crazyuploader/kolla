@@ -15,6 +15,19 @@
       --work-dir {{ kolla_build_logs_dir }}/work_dir
   changed_when: true
 
+- name: Run registry
+  become: true
+  community.docker.docker_container:
+    env:
+      REGISTRY_HTTP_ADDR: "0.0.0.0:4000"
+    image: "quay.io/opendevmirror/registry:2"
+    name: registry
+    network: host 
+    restart_policy: always
+    volumes:
+      - /opt/kolla_registry:/var/lib/registry
+  when: kolla_build_enable_registry | bool
+
 - name: Run kolla-build
   vars:
     platform: "{{ '--platform linux/arm64' if base_arch == 'aarch64' and base_arch != ansible_facts.architecture }}"
