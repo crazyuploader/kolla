@@ -47,6 +47,10 @@
     chdir: "{{ zuul.project.src_dir }}"
 
 - name: Configure container engine
+  vars:
+    docker_custom_config:
+      data-dir: "/opt/docker"
+    docker_systemd_reload: true
   ansible.builtin.include_role:
     name: "{{ container_engine }}"
 
