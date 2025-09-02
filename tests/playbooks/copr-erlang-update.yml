@@ -1,0 +1,78 @@
+---
+- name: COPR Erlang update
+  hosts: all
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+    virtualenv_path: "{{ virtualenv_path | default('/tmp/kolla-copr-venv') }}"
+    copr_url: https://copr.fedorainfracloud.org
+  tasks:
+    - name: Ensure Python tooling is present
+      become: true
+      ansible.builtin.package:
+        name:
+          - python3-pip
+          - python3-venv
+          - python3-setuptools
+        state: present
+
+    - name: Create virtualenv for copr-cli
+      ansible.builtin.command: "python3 -m venv {{ virtualenv_path }}"
+      args:
+        creates: "{{ virtualenv_path }}/bin/activate"
+
+    - name: Install copr (copr-cli) into venv
+      ansible.builtin.pip:
+        name: copr
+        state: latest
+        virtualenv: "{{ virtualenv_path }}"
+
+    - name: Ensure ~/.config exists
+      ansible.builtin.file:
+        path: "{{ ansible_user_dir }}/.config"
+        state: directory
+        mode: "0700"
+
+    - name: Write copr CLI config
+      no_log: true
+      ansible.builtin.copy:
+        dest: "{{ ansible_user_dir }}/.config/copr"
+        mode: "0600"
+        content: |
+          [copr-cli]
+          copr_url = {{ copr_url }}
+          login = {{ kolla_copr_credentials.login | trim }}
+          token = {{ kolla_copr_credentials.token | trim }}
+      when:
+        - kolla_copr_credentials is defined
+        - kolla_copr_credentials.login is defined
+        - kolla_copr_credentials.token is defined
+
+    - name: Fail if COPR credentials are not set
+      ansible.builtin.fail:
+        msg: "Missing COPR credentials secret 'kolla_copr_credentials' (login/token)."
+      when:
+        - kolla_copr_credentials is not defined
+          or kolla_copr_credentials.login is not defined
+          or kolla_copr_credentials.token is not defined
+
+    - name: Trigger COPR build for rabbitmq-erlang-26
+      ansible.builtin.command: >-
+        {{ virtualenv_path }}/bin/copr-cli build-package @openstack-kolla/rabbitmq-erlang-26 --name erlang
+        --chroot centos-stream-9-aarch64 --chroot centos-stream-10-aarch64
+        --chroot rhel-9-aarch64 --chroot rhel-10-aarch64
+      register: copr_26
+      changed_when: true
+
+    - name: Trigger COPR build for rabbitmq-erlang-27
+      ansible.builtin.command: >-
+        {{ virtualenv_path }}/bin/copr-cli build-package @openstack-kolla/rabbitmq-erlang-27 --name erlang
+        --chroot centos-stream-9-aarch64 --chroot centos-stream-10-aarch64
+        --chroot rhel-9-aarch64 --chroot rhel-10-aarch64
+      register: copr_27
+      changed_when: true
+
+    - name: Show COPR command outputs
+      ansible.builtin.debug:
+        msg:
+          - "erlang 26: {{ copr_26.stdout | default('') }}"
+          - "erlang 27: {{ copr_27.stdout | default('') }}"
