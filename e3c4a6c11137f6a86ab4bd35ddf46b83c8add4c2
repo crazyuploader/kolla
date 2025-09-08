@@ -67,6 +67,24 @@
       "message": "Do we really need that? if there are a lot of files in /srv/node - it\u0027s going to take ages",
       "revId": "e3c4a6c11137f6a86ab4bd35ddf46b83c8add4c2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7727a463_b41b1019",
+        "filename": "docker/swift/swift-rsyncd/extend_start.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 37509
+      },
+      "writtenOn": "2025-09-08T08:27:36Z",
+      "side": 1,
+      "message": "You’re right, this operation would indeed be time-consuming if the Swift disks are already full of data.\nThe intention behind this was to fix cases where those disks might have previously been owned by wrong user (e.g., if a different Swift deployment was in place earlier, or if ownership was accidentally set to root,...).\n\nHowever, it seems better to only perform a simple check in the \"precheck\" step: if the top-level directories are not owned by correct user, just fail with a proper error instead of trying to recursively change ownership.",
+      "parentUuid": "572096f4_17ad2486",
+      "revId": "e3c4a6c11137f6a86ab4bd35ddf46b83c8add4c2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
