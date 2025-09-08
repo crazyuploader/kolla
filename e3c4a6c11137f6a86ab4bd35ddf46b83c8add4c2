@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8056c2cb_9457d6e2",
+        "filename": "docker/kolla-toolbox/Dockerfile.j2",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 37509
+      },
+      "writtenOn": "2025-09-08T08:39:31Z",
+      "side": 1,
+      "message": "A simplifying view: two things shouldn’t be in kolla-ansible scope, but prepared beforehand — disk setup (format + mount) and ring building. They’re related. Deprecated swift role didn’t build rings (just checked); same for disks, it didn’t format but it had find_disks for mounting. That approach isn’t ideal, since it doesn’t really remove the need for pre-deploy steps anyway.\n\nDo you agree that mounting disks should also happen before 4 kolla_actions, at the same time as other disk/ring prep? If so, simple bash scripts can be written for it.",
+      "parentUuid": "30d4f871_9932e1ba",
+      "revId": "e3c4a6c11137f6a86ab4bd35ddf46b83c8add4c2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02a34ac3_3a03ed1d",
         "filename": "docker/kolla-toolbox/Dockerfile.j2",
         "patchSetId": 10
