@@ -46,6 +46,30 @@
       },
       "revId": "abcf83c992514f02849c40c7a402664d044b48d5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33ec8691_578f24d0",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 13
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 14200
+      },
+      "writtenOn": "2025-09-10T12:53:56Z",
+      "side": 1,
+      "message": "yep.\n1. the GID is taken dynamically because not declared in the /usr/lib/sysusers.d/systemd-journal.conf on plain installed systems.\n2. sysusers.d(5) don\u0027t declare any defaults for now.\nIMHO we should declare some env variable with 999 value that would be visible in the Dockerfile and use it. later we can change the constant the right way.\n@doug@stackhpc.com what about do it this way right now?",
+      "parentUuid": "cf08ce81_ef2b138c",
+      "range": {
+        "startLine": 334,
+        "startChar": 22,
+        "endLine": 334,
+        "endChar": 25
+      },
+      "revId": "abcf83c992514f02849c40c7a402664d044b48d5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
