@@ -22,6 +22,30 @@
       },
       "revId": "abcf83c992514f02849c40c7a402664d044b48d5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf08ce81_ef2b138c",
+        "filename": "docker/base/Dockerfile.j2",
+        "patchSetId": 13
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 17669
+      },
+      "writtenOn": "2025-09-10T10:46:08Z",
+      "side": 1,
+      "message": "Fair point- I don\u0027t believe GID 999 is reserved specifically for systemd-journal in Debuntu. At least I can\u0027t find anything setting SYSTEMD_JOURNAL_GID [1].  Various bugs report that it gets mapped to 999 in practice. Eg [2].\n\nI can think of various alternatives. None are optimal.\n\n1. Revert the patch that triggered this issue [3]. Not ideal. Would cause other minor issues that need fixing.\n\n2. Open up read permissions on the systemd-journal. Ruled out due to security risk.\n\n3. At container run time, find the systemd-journal group GID on host. Add the fluentd user to that group in the container. Not ideal, because we will be adding fluentd to some random group, which could theoretically create a security risk. Not as bad as 2 perhaps.\n\n4. Stop dynamic allocation of GID 999 in Kolla containers I.e. reduce available range to 998 in base container. This allows option 3) to work smoothly. Perhaps this is slighter better than the approach taken here?\n\nAny preference / other idea?\n\n[1] https://github.com/systemd/systemd/blob/main/sysusers.d/systemd-journal.conf.in  \n[2] https://bugs.launchpad.net/ubuntu/+source/casper/+bug/2004092\n[3] https://review.opendev.org/c/openstack/kolla/+/958284",
+      "parentUuid": "c0a75d99_9a8c0b16",
+      "range": {
+        "startLine": 334,
+        "startChar": 22,
+        "endLine": 334,
+        "endChar": 25
+      },
+      "revId": "abcf83c992514f02849c40c7a402664d044b48d5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
