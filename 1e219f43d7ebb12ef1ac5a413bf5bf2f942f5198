@@ -69,6 +69,24 @@
       "parentUuid": "a72441c4_93bedf78",
       "revId": "1e219f43d7ebb12ef1ac5a413bf5bf2f942f5198",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45075dc0_e2e77316",
+        "filename": "docker/dnsmasq/extend_start.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 28048
+      },
+      "writtenOn": "2025-09-12T17:35:47Z",
+      "side": 1,
+      "message": "Seems like that is the behaviour:\n\n    [1]+  Stopped                 dnsmasq -x /tmp/test --no-daemon\n    (ironic-dnsmasq)[root@kayobe-dev-ubuntu /]# cat /tmp/test\n    cat: /tmp/test: No such file or directory\n\nBut without --no-daemon:\n\n\t(ironic-dnsmasq)[root@kayobe-dev-ubuntu /]# dnsmasq -x /tmp/test\n\t(ironic-dnsmasq)[root@kayobe-dev-ubuntu /]# cat /tmp/test\n\t42420",
+      "parentUuid": "252071c8_d9dd2bf9",
+      "revId": "1e219f43d7ebb12ef1ac5a413bf5bf2f942f5198",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
