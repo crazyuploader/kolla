@@ -1,0 +1,32 @@
+---
+- project:
+    queue: kolla
+
+- project:
+    templates:
+      - check-requirements
+      - kolla-ansible-aio
+      - kolla-ansible-scenario-bifrost
+      - kolla-ansible-scenario-cells
+      - kolla-ansible-scenario-cephadm
+      - kolla-ansible-scenario-ironic
+      - kolla-ansible-scenario-mariadb
+      - kolla-ansible-scenario-masakari
+      - kolla-ansible-scenario-octavia
+      - kolla-ansible-scenario-ovn
+      - kolla-build-centos
+      - kolla-build-debian
+      - kolla-build-ubuntu
+      - kolla-periodic-copr
+      - openstack-python3-jobs
+      - openstack-python3-jobs-arm64
+      - openstack-cover-jobs
+      - periodic-stable-jobs
+      - publish-openstack-docs-pti
+      - release-notes-jobs-python3
+    check:
+      jobs:
+        - kolla-tox-genconfig
+    gate:
+      jobs:
+        - kolla-tox-genconfig
