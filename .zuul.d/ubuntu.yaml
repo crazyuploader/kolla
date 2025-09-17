@@ -2,10 +2,10 @@
 - project:
     check:
       jobs:
-        - kolla-build-ubuntu
-        - kolla-build-ubuntu-podman
-        - kolla-ansible-ubuntu
-        - kolla-ansible-ubuntu-upgrade
+        - kolla-build-ubuntu-noble
+        - kolla-build-ubuntu-noble-podman
+        - kolla-ansible-ubuntu-noble
+        - kolla-ansible-ubuntu-noble-upgrade
         # Test rabbitmq and mariadb in multinode ceph jobs.
         - kolla-ansible-ubuntu-cephadm:
             files: ^docker\/(base|cinder|glance|mariadb|openstack-base|rabbitmq)\/.*
@@ -33,13 +33,13 @@
             files: ^docker/bifrost/
     check-arm64:
       jobs:
-        - kolla-build-ubuntu-aarch64
+        - kolla-build-ubuntu-noble-aarch64
     gate:
       jobs:
-        - kolla-build-ubuntu
-        - kolla-build-ubuntu-podman
-        - kolla-ansible-ubuntu
-        - kolla-ansible-ubuntu-upgrade
+        - kolla-build-ubuntu-noble
+        - kolla-build-ubuntu-noble-podman
+        - kolla-ansible-ubuntu-noble
+        - kolla-ansible-ubuntu-noble-upgrade
     periodic:
       jobs:
         - kolla-publish-ubuntu-quay
@@ -51,9 +51,9 @@
         - kolla-build-no-infra-wheels-ubuntu
 
 - job:
-    name: kolla-build-ubuntu
+    name: kolla-build-ubuntu-noble
     parent: kolla-base
-    nodeset: kolla-ubuntu-noble
+    nodeset: kolla-ubuntu-noble-8GB
     vars:
       base_distro: ubuntu
       base_distro_version: noble
@@ -61,22 +61,22 @@
 - job:
     name: kolla-build-ubuntu-podman
     parent: kolla-base-podman
-    nodeset: kolla-ubuntu-noble
+    nodeset: kolla-ubuntu-noble-8GB
     vars:
       base_distro: ubuntu
       base_distro_version: noble
 
 - job:
-    name: kolla-build-ubuntu-aarch64
+    name: kolla-build-ubuntu-noble-aarch64
     parent: kolla-build-ubuntu
-    nodeset: kolla-ubuntu-noble-aarch64
+    nodeset: kolla-ubuntu-noble-aarch64-8GB
     vars:
       base_arch: aarch64
     voting: false
 
 - job:
-    name: kolla-publish-ubuntu-quay
-    parent: kolla-build-ubuntu
+    name: kolla-publish-ubuntu-noble-quay
+    parent: kolla-build-ubuntu-noble
     post-run: tests/playbooks/publish.yml
     vars:
       publisher: true
