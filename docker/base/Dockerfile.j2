@@ -54,6 +54,21 @@ COPY dnf.conf /etc/dnf/dnf.conf
 {% endblock %}
 
 #### BEGIN REPO ENABLEMENT
+<<<<<<< PATCH SET (c67659 Update Fluentd from v5 LTS to v6 LTS)
+{% set base_yum_repo_files = [
+    'docker-ce.repo',
+    'fluentd.repo',
+    'grafana.repo',
+    'influxdb.repo',
+    'kolla_el10.repo',
+    'mariadb.repo',
+    'opensearch.repo',
+    'proxysql.repo',
+    'rabbitmq_rabbitmq-server.repo',
+] %}
+
+=======
+>>>>>>> BASE      (90d255 neutron: keepalived wrapper script does not rm containers)
 {% set base_yum_url_packages = [
 ] %}
 
@@ -250,12 +265,12 @@ COPY apt_preferences /etc/apt/preferences.d/kolla-custom
 {# NOTE(hrw): type field defaults to 'asc' which is used for single keys #}
 {% set base_remote_apt_keys = [
    {'name': 'docker-ce', 'url': 'https://download.docker.com/linux/debian/gpg'},
+   {'name': 'fluentd', 'url': 'https://fluentd.cdn.cncf.io/GPG-KEY-fluent-package'},
    {'name': 'grafana', 'url': 'https://rpm.grafana.com/gpg.key'},
    {'name': 'influxdb', 'url': 'https://repos.influxdata.com/influxdata-archive_compat.key'},
    {'name': 'mariadb', 'url': 'https://downloads.mariadb.com/MariaDB/mariadb-keyring-2019.gpg', 'type': 'gpg'},
    {'name': 'opensearch', 'url': 'https://artifacts.opensearch.org/publickeys/opensearch-release.pgp'},
    {'name': 'proxysql', 'url': 'https://repo.proxysql.com/ProxySQL/proxysql-3.0.x/repo_pub_key'},
-   {'name': 'treasuredata', 'url': 'https://packages.treasuredata.com/GPG-KEY-td-agent'},
 ] %}
 
 {% block base_ubuntu_package_installation %}
