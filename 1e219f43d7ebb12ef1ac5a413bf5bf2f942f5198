@@ -123,6 +123,24 @@
       "parentUuid": "32a4cde9_2afc3f8a",
       "revId": "1e219f43d7ebb12ef1ac5a413bf5bf2f942f5198",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef86bae5_8f2e3d7a",
+        "filename": "docker/dnsmasq/extend_start.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 28048
+      },
+      "writtenOn": "2025-09-19T10:17:04Z",
+      "side": 1,
+      "message": "Seems like we should use `—keep-in-foreground ` given the comment: \"to stop dnsmasq daemonising in production, use --keep-in-foreground\". That said, it still doesn\u0027t create the pidfile. I did some digging and that only seems to get created when the process forks i.e not using --keep-in-foreground or --no-daemon. So if we wanted to use the pid file feature, I guess we\u0027d need some other process to manage the forked process (systemd?), which doesn\u0027t seem desirable.",
+      "parentUuid": "ac70e2c0_00e48b9c",
+      "revId": "1e219f43d7ebb12ef1ac5a413bf5bf2f942f5198",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
