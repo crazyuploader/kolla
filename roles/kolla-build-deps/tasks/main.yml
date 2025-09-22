@@ -15,6 +15,39 @@
     owner: zuul
     group: zuul
 
+- name: Debug
+  become: true
+  shell: |
+    iptables -t filter -L -n
+    iptables -t nat -L -n
+    iptables -t mangle -L -n
+    iptables -t raw -L -n
+    iptables -t security -L -n
+    firewall-cmd --list-all-zones
+
+- fail:
+
+- name: Accept traffic on the managed network (IN)
+  become: true
+  iptables:
+    state: present
+    action: insert
+    chain: INPUT
+    ip_version: ipv4
+    in_interface: "{{ ansible_facts.ansible_default_ipv4.interface }}"
+    jump: ACCEPT
+
+# NOTE(yoctozepto): the default policy is ACCEPT but it is nicer to get statistics
+- name: Accept traffic on the managed network (OUT)
+  become: true
+  iptables:
+    state: present
+    action: insert
+    chain: OUTPUT
+    ip_version: ipv4
+    out_interface: "{{ ansible_facts.ansible_default_ipv4.interface }}"
+    jump: ACCEPT
+
 - name: Install Python3 pip and setuptools
   ansible.builtin.package:
     name:
