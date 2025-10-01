@@ -18,6 +18,8 @@ RUN echo registry={{ nodepool_npmjs_proxy }} > /etc/npmrc \
 {% endblock %}
 {% endraw %}
 
+<<<<<<< PATCH SET (abd237 Add support for rpm to repos.yaml)
+=======
 {% if base_distro == 'rocky' %}
 {% raw %}
 {% block base_centos_repo_overrides_post_copy %}
@@ -29,6 +31,7 @@ RUN sed -i -e "s/^mirrorlist/#mirrorlist/g" -e "s/^#baseurl/baseurl/g" \
 {% endraw %}
 {% endif %}
 
+>>>>>>> BASE      (17727e Move repo enablement to respective rpm blocks)
 {% raw %}
 {% block base_debian_after_sources_list %}
 {% endraw %}
@@ -65,18 +68,7 @@ RUN if [ -f /usr/etc/npmrc ]; then \
     fi \
     && rm -f /etc/npmrc
 
-{% if base_distro in ['centos', 'rocky'] %}
-{# NOTE(hrw): Some images have two footer blocks.
-   For example neutron-infobox-ipam-agent being
-   child of neutron-server.
-#}
-RUN if [ -d /etc/yum.repos.d/not-for-ci/ ]; then \
-        cd /etc/yum.repos.d/ && \
-        rm ci-{{ base_distro }}.repo && \
-        mv not-for-ci/*.repo . && \
-        rm -rf not-for-ci; \
-    fi;
-{% elif base_distro == "debian" %}
+{% if base_distro == "debian" %}
 RUN sed -i -e "s|\[trusted=yes\] http://{{ nodepool_mirror_host }}|http://deb.debian.org|" \
         -e "s|\[trusted=yes\] http://{{ nodepool_mirror_host }}|http://security.debian.org|" \
         /etc/apt/sources.list
