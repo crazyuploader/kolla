@@ -193,6 +193,12 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/manila/'
                      'manila-${openstack_branch}.tar.gz')},
+    'mariadb-base-additions-mariadb-healthcheck': {
+        'version': '10.11',
+        'type': 'url',
+        'location': ('https://raw.githubusercontent.com/'
+                     'MariaDB/mariadb-docker/refs/heads/master/'
+                     '${version}/healthcheck.sh')},
     'masakari-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/masakari/'
