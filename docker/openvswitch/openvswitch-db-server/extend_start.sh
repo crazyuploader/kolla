@@ -11,5 +11,5 @@ fi
 
 if [[ ! -r "/var/log/kolla/openvswitch/ovsdb-server.log" ]]; then
     touch /var/log/kolla/openvswitch/ovsdb-server.log
-    chown openvswitch:openvswitch /var/log/kolla/openvswitch/ovsdb-server.log
+    chown openvswitch:kolla /var/log/kolla/openvswitch/ovsdb-server.log
 fi
