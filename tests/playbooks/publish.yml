@@ -41,3 +41,4 @@
             body: '{"visibility": "public"}'
             body_format: json
           loop: "{{ docker_host_info.images }}"
+          when: zuul.branch == 'master'
