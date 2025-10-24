@@ -16,6 +16,24 @@
       "message": "Don\u0027t you need that for EC?",
       "revId": "a097d9bc9b00497fd899b3d12386f6b35abea54c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbae645_78694169",
+        "filename": "docker/swift/swift-base/Dockerfile.j2",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 37855
+      },
+      "writtenOn": "2025-10-24T16:59:25Z",
+      "side": 1,
+      "message": "Hi Michal\n\nThanks for pointing that out. I checked and it looks like liberasurecode-devel is not currently available in the official repos for Rocky Linux 10 (or RHEL10) at the moment.\n\nSince our target build on Rocky 10 is more important right now, I’ve temporarily ignored the package in the RPM branch so that the build for Rocky 10 can proceed.\n\nIf we decide we still need EC support for RHEL/Rocky10, we can instead use the upstream source from liberasurecode (https://github.com/openstack/liberasurecode\n) and build it manually in the Dockerfile rather than relying on a repo package.\n\nDo you have any better recommendation / preferred approach for RHEL/Rocky10 for EC support?",
+      "parentUuid": "266db4a2_f224f7d8",
+      "revId": "a097d9bc9b00497fd899b3d12386f6b35abea54c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
